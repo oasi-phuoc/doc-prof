@@ -4,19 +4,19 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9428,
-    "visually_reviewed": 5877,
+    "total": 9430,
+    "visually_reviewed": 5879,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
-      "Identité visuelle": 12,
       "Gattegno": 225,
       "Grammaire": 176,
+      "Identité visuelle": 12,
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vocabulaire": 2226,
-      "Vie scolaire": 49
+      "Vie scolaire": 51,
+      "Vocabulaire": 2226
     }
   },
   "images": [
@@ -164152,6 +164152,49 @@
       ],
       "review_note": "Même autocar bleu et gris entier que le parent, stationné devant la façade de gare avec quais et train en arrière-plan. Aucun bâtiment scolaire dans ce choix ; roues et places de stationnement cohérentes.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/vie-scolaire/reglement/attendre-son-tour.webp",
+      "sha256": "e579d64ccd1c6b2f629b3ca2d11e15fad04bdbdb5a51f51c94a0fab5cdd67245",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une élève lève la main pendant qu’un camarade parle",
+      "current_keywords": "classe élève enseignante lever la main écouter parler cahiers pupitres",
+      "visual_label": "Une élève lève la main pendant qu’un camarade parle",
+      "visual_keywords": [
+        "classe",
+        "élève",
+        "enseignante",
+        "lever la main",
+        "écouter",
+        "parler",
+        "cahiers",
+        "pupitres"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/heure/fixer-un-rendez-vous.webp",
+      "sha256": "bb8c5a96facd53eb415c12b2f703266a3b348a430c9da85876cd0f7f254bbfc1",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux personnes discutent avec un agenda et un plan",
+      "current_keywords": "agenda plan de ville stylo table ronde conversation livres bibliothèque",
+      "visual_label": "Deux personnes discutent avec un agenda et un plan",
+      "visual_keywords": [
+        "agenda",
+        "plan de ville",
+        "stylo",
+        "table ronde",
+        "conversation",
+        "livres",
+        "bibliothèque"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
     }
   ]
 }

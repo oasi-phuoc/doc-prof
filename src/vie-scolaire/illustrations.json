@@ -1,8 +1,7 @@
 {
   "reglement/attendre-son-tour": {
-    "source": "/lib/images/tcf/co/scenes/ecole/48-ecole-venir-au-tableau.webp",
-    "alt": "Un élève lève la main pendant que l’enseignante est près du tableau.",
-    "sha256": "f4199e206859508348b32c0bba9b4e3ab1f4ccb2540d3507591ba7a944c6a3f7"
+    "alt": "Une élève lève la main et attend. À côté d’elle, un camarade parle à l’enseignante.",
+    "sha256": "e579d64ccd1c6b2f629b3ca2d11e15fad04bdbdb5a51f51c94a0fab5cdd67245"
   },
   "reglement/ecouter-un-camarade": {
     "alt": "L’élève au pull mauve parle. Ses deux camarades la regardent.",
@@ -87,9 +86,8 @@
     "sha256": "9f1636d818556f380b2937da6c87b5830f1741277581e000ce0122e539562f21"
   },
   "heure/fixer-un-rendez-vous": {
-    "source": "/lib/images/grammaire/communication/f10-09-deux-collegues-parlent-pres-dun-bureau-et-dun-agenda.webp",
-    "alt": "Deux collègues discutent près d’un agenda ouvert.",
-    "sha256": "2d0635a457b48c74faeb4ee92fd754b9e4258358588cf764b42b7d1ba668f746"
+    "alt": "Deux personnes se parlent à table. La femme tient un stylo au-dessus d’un agenda ouvert. L’homme pose la main sur un plan.",
+    "sha256": "bb8c5a96facd53eb415c12b2f703266a3b348a430c9da85876cd0f7f254bbfc1"
   },
   "horaires/lire-lemploi-du-temps": {
     "source": "/lib/images/tcf/catalogue/actions/lire-l-emploi-du-temps.webp",
