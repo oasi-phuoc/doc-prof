@@ -34,10 +34,10 @@
       "packet": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json",
       "status": "preparing",
       "activated_trios": 0,
-      "prepared_trios": 75,
-      "published_images": 216,
+      "prepared_trios": 86,
+      "published_images": 238,
       "planned_trios": 100,
-      "images_still_to_finalize": 49,
+      "images_still_to_finalize": 27,
       "published_images_requested_for_redraw": 0
     },
     {
@@ -46,10 +46,10 @@
       "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
       "status": "preparing",
       "activated_trios": 0,
-      "prepared_trios": 9,
+      "prepared_trios": 10,
       "published_images": 11,
       "planned_trios": 61,
-      "images_still_to_finalize": 136,
+      "images_still_to_finalize": 127,
       "published_images_requested_for_redraw": 0
     }
   ],
