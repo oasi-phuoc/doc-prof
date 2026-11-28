@@ -166,6 +166,13 @@ function height(item: MathItem, a5: boolean, scale: number): number {
     return a5TheoryHeight(theory, scale)
   }
   if (item.theoryBlock) return theoryHeight(item.theoryBlock, a5 ? width * 0.9 : width, scale, a5)
+  const visual = item.logistiqueVisualExercise
+  if (visual) {
+    const prompt = 24 * lineCount(item.prompt ?? '', width * 1.2) * scale
+    if (a5) return 112 + prompt + visual.targets.reduce((sum, { text }) => sum + 6 + 20 * lineCount(text, width * .92) * scale, 0)
+    const target = Math.max(...visual.targets.map(({ text }) => 20 * lineCount(text, width * .42) * scale))
+    return 22 + prompt + visual.photos.length * (8 + Math.max(84, target))
+  }
   const image = item.logistiqueImage
   const captionColumns = image ? Math.max(8, (image.width - 12) / (7 * scale)) : 1
   const imageHeight = image ? (a5 ? 99 : 136) + (image.caption ? lineCount(image.caption, captionColumns) * 17 * scale : 0) : 0
@@ -245,6 +252,7 @@ export function splitLogistiquePages(
     LogistiquePageLayout & { firstPageHasHeader?: boolean } = {},
 ): WorksheetPage[] {
   const compactWording = a5 && page.blocks.some((block) => block.items.some((item) => {
+    if (item.logistiqueVisualExercise) return true
     if (!item.logistiqueWording || item.logistiqueTable) return false
     if (block.exerciseType.endsWith('-situation')) return true
     return block.exerciseType.endsWith('-maths') && item.prompt === item.logistiqueWording.falc &&

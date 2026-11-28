@@ -442,7 +442,8 @@ export type DivisionStep = {
 export type LogistiqueGapMode = 'sans-liste' | 'avec-liste'
 export type LogistiqueResponsePresentation = 'qcm' | 'qcm-multiple' | 'vrai-faux' | 'lignes-simples' | 'lignes-numerotees' | 'associer-textes'
 export type LogistiquePhotoPresentation = 'identifier-photo' | 'decrire-photo'
-export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePresentation | LogistiquePhotoPresentation | import('@/logistique/tables').LogistiqueTablePresentation
+export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePresentation | LogistiquePhotoPresentation |
+  import('@/logistique/tables').LogistiqueTablePresentation | import('@/logistique/visual-exercises').LogistiqueVisualPresentation
 export type LogistiqueResponseLines =
   | { kind: 'simple'; count: number }
   | { kind: 'numbered'; answers: string[]; ordered?: boolean }
@@ -497,6 +498,7 @@ export type MathItem = {
   logistiqueSubquestionOffset?: number
   logistiqueImage?: LogistiqueQuestionImage
   logistiquePhotoPresentation?: LogistiquePhotoPresentation
+  logistiqueVisualExercise?: import('@/logistique/visual-exercises').LogistiqueVisualExercise
   logistiqueWording?: import('@/logistique/wording').LogistiqueWording
   logistiqueGlossaryFigure?: LogistiqueGlossaryFigure
   logistiqueGlossaryEntry?: { term: string; definition: string }

@@ -6,6 +6,7 @@ import { validLogistiqueMatching } from './matching'
 import { isLogistiqueTablePresentation, logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
 import { logistiqueStorySelectionCompatible, validLogistiqueAssessment, validLogistiqueEvaluation } from './evaluation'
 import { validLogistiqueWording } from './wording'
+import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
 
 export const LOGISTIQUE_DOMAINS = [
   { id: 'logistique-afp', label: 'Logistique AFP', diploma: 'AFP' },
@@ -151,6 +152,9 @@ export const logistiquePresentationLabels = {
   'completer-graphique': 'Graphique à compléter',
   'identifier-photo': 'Identification sur photo',
   'decrire-photo': 'Description d’une photo',
+  'associer-photos-termes': 'Association de photos et de termes',
+  'associer-photos-definitions': 'Association de photos et de définitions',
+  'classer-photos': 'Classement de photos',
   'cas-mixte': 'Cas mixte',
 } as const satisfies Record<LogistiquePresentation, string>
 
@@ -160,7 +164,7 @@ export function isLogistiquePhotoPresentation(value: unknown): value is Logistiq
 
 export function validLogistiquePresentation(type: LogistiqueType, presentation: unknown): boolean {
   if (presentation === 'cas-mixte') return type.kind === 'situation'
-  if (isLogistiquePhotoPresentation(presentation)) return type.kind === 'verification'
+  if (isLogistiquePhotoPresentation(presentation) || isLogistiqueVisualPresentation(presentation)) return type.kind === 'verification'
   if (isLogistiqueTablePresentation(presentation)) return type.kind === 'verification' || type.kind === 'situation' ||
     (type.kind === 'maths' && (presentation === 'tableau-donnees' || presentation === 'tableau-dates'))
   if (presentation === 'qcm' || presentation === 'qcm-multiple' || presentation === 'vrai-faux' ||
@@ -249,6 +253,10 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
         (item?.logistiquePhotoPresentation === undefined || (type.kind === 'verification' && item.layout === 'text' &&
           isLogistiquePhotoPresentation(item.logistiquePhotoPresentation) && !item.logistiqueGaps && !item.logistiqueTable && !item.options &&
           item.logistiqueImage?.visibility === 'both' && Boolean(item.logistiqueImage.alt.trim()))) &&
+        (item?.logistiqueVisualExercise === undefined || (type.kind === 'verification' && item.layout === 'text' &&
+          !item.logistiqueImage && !item.logistiqueGaps && !item.logistiqueTable && !item.logistiqueResponseLines && !item.options &&
+          validLogistiqueVisualExercise(item.logistiqueVisualExercise, (src) => logistiquePhotoPath(src, type.diploma)) &&
+          item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise))) &&
         (item?.logistiqueChoice === undefined || (type.kind === 'verification' && validLogistiqueChoice(item))) &&
         (item?.logistiqueMatching === undefined || (type.kind === 'verification' && validLogistiqueMatching(item))) &&
         (item?.logistiqueResponseLines === undefined || (type.kind === 'verification' && item.layout === 'text' &&

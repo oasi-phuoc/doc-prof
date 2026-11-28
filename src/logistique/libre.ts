@@ -1,11 +1,12 @@
 import { createRng, shuffle } from '@/math/rng'
 import type { ExerciseBlock, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
-import { isLogistiqueDomain, type LogistiqueType } from './catalog'
+import { isLogistiqueDomain, logistiquePhotoPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
 import { validLogistiqueExerciseTable } from './tables'
 import type { LogistiqueWordingMode } from './wording'
+import { logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
 
 export type LogistiqueQuestionFormat = 'open' | 'qcm' | 'qcm-multiple' | 'vrai-faux' | 'associer-textes'
 
@@ -30,6 +31,7 @@ export function newLogistiqueQuestion(module: string, kind: LogistiqueType['kind
 
 export function completeLogistiquePrompt(item: MathItem): boolean {
   if (!item.prompt?.trim()) return false
+  if (item.logistiqueVisualExercise) return validLogistiqueVisualExercise(item.logistiqueVisualExercise, logistiquePhotoPath)
   if (item.logistiquePhotoPresentation && (!item.logistiqueImage?.alt.trim() || item.logistiqueImage.visibility !== 'both')) return false
   if (item.logistiqueMatching) return Boolean(item.vocabPairs?.length) && validLogistiqueMatching(item)
   if (item.layout !== 'select') return true
@@ -38,6 +40,7 @@ export function completeLogistiquePrompt(item: MathItem): boolean {
 }
 
 export function reviewableLogistiqueAnswer(item: MathItem): boolean {
+  if (item.logistiqueVisualExercise) return completeLogistiquePrompt(item) && item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise)
   if (item.logistiqueMatching) return completeLogistiquePrompt(item) && validLogistiqueMatching(item)
   if (item.logistiqueTable && item.calcAnswer === undefined) {
     return completeLogistiquePrompt(item) && validLogistiqueExerciseTable(item.logistiqueTable)
@@ -65,7 +68,7 @@ export function availableLogistiqueQuestions(candidates: readonly MathItem[], ex
 }
 
 export function logistiqueItemPresentation(item: MathItem): LogistiquePresentation | undefined {
-  return item.logistiquePhotoPresentation ?? item.logistiqueTable?.presentation ??
+  return item.logistiquePhotoPresentation ?? item.logistiqueVisualExercise?.presentation ?? item.logistiqueTable?.presentation ??
     (item.logistiqueGaps ? item.logistiqueGaps.words ? 'avec-liste' : 'sans-liste'
       : item.logistiqueResponseLines?.kind === 'simple' ? 'lignes-simples'
       : item.logistiqueResponseLines?.kind === 'numbered' ? 'lignes-numerotees'

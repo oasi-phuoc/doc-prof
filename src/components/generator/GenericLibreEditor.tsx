@@ -3,11 +3,13 @@ import type { MathItem } from '@/math/types'
 import { assignLogistiqueReplacement, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
 import { logistiqueBloomLevels, logistiqueDifficultyLabels, logistiqueQuestionMinutes, type LogistiqueAssessment } from '@/logistique/evaluation'
 import { logistiqueCasePoints } from '@/logistique/tables'
+import { logistiqueVisualAnswers } from '@/logistique/visual-exercises'
 import type { LogistiqueType } from '@/logistique/catalog'
 import { LogistiqueImageFields, type LogistiquePhotoChoice } from './LogistiqueImageFields'
 import { LogistiqueGapEditor } from './LogistiqueGapEditor'
 import { LogistiqueTableEditor } from './LogistiqueTableEditor'
 import { LogistiqueMatchingEditor } from './LogistiqueMatchingEditor'
+import { LogistiqueVisualEditor } from './LogistiqueVisualEditor'
 import { SelectBox } from './SelectBox'
 
 /**
@@ -108,6 +110,7 @@ export function GenericLibreEditor({
         {items.map((item, index) => {
           const choice = item.logistiqueChoice
           const casePoints = logistiqueCasePoints(item.logistiqueTable)
+          const modulePhotos = logistiquePhotos?.byModule.get(item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiquePhotos.defaultModule) ?? []
           const choosing = replacement && item.libreId === replacement.slot && !item.libreLocked && logistiqueReplacements
           const candidates = choosing ? logistiqueReplacements(item, items) : []
           const selected = candidates.find((candidate) => candidate.logistiqueSource!.id === replacement?.choice)
@@ -138,7 +141,8 @@ export function GenericLibreEditor({
                     }
                   />
                 </label>
-                {!(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' && !item.logistiqueTable?.questions && !item.logistiqueMatching ? <label className="libre-field is-line">
+                {!(direct && item.layout === 'select') && item.logistiqueResponseLines?.kind !== 'numbered' &&
+                  !item.logistiqueTable?.questions && !item.logistiqueMatching && !item.logistiqueVisualExercise ? <label className="libre-field is-line">
                   <span>Réponse</span>
                   <TextField
                     className={logistique ? 'libre-line-input is-textarea' : 'libre-line-input'}
@@ -195,6 +199,10 @@ export function GenericLibreEditor({
               )}
               {item.logistiqueMatching && item.vocabPairs && item.options && <LogistiqueMatchingEditor
                 pairs={item.vocabPairs} definitions={item.options} onChange={(patch) => patchItem(index, patch)} />}
+              {item.logistiqueVisualExercise && <LogistiqueVisualEditor exercise={item.logistiqueVisualExercise}
+                library={modulePhotos} onChange={(logistiqueVisualExercise) => patchItem(index, {
+                  logistiqueVisualExercise, answer: logistiqueVisualAnswers(logistiqueVisualExercise), libreCorrectionPending: true,
+                })} />}
               {!item.logistiqueMatching && item.options && item.options.length > 0 ? (
                 <div className="libre-options">
                   <b>Choix</b>
@@ -315,8 +323,8 @@ export function GenericLibreEditor({
                     onChangeItems(items.toSpliced(index, 1))
                   }}>Supprimer</button>
               </div>}
-              {logistiquePhotos && <LogistiqueImageFields
-                photos={logistiquePhotos.byModule.get(item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiquePhotos.defaultModule) ?? []}
+              {logistiquePhotos && !item.logistiqueVisualExercise && <LogistiqueImageFields
+                photos={modulePhotos}
                 image={item.logistiqueImage}
                 required={Boolean(item.logistiquePhotoPresentation)}
                 onChange={(logistiqueImage) => patchItem(index, { logistiqueImage,

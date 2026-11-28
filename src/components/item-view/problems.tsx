@@ -19,6 +19,7 @@ import { problemAid } from '@/math/problem-help'
 import { ShortProblemDiagram } from './short-problems'
 import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
+import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { formatPointsLabel } from '@/tpm/test'
 import type { MathItem, PreviewMode } from '@/math/types'
 import {
@@ -664,6 +665,12 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   const show = mode === 'answers'
   const prompt = item.prompt ?? ''
   if (item.readingText) return <p className="prompt-stack-text">{prompt}</p>
+  if (item.logistiqueVisualExercise) return (
+    <div className="prompt-stack logistique-visual-prompt">
+      <p className="prompt-stack-text">{prompt}</p>
+      <LogistiqueVisualExerciseView exercise={item.logistiqueVisualExercise} mode={mode} />
+    </div>
+  )
   if (item.logistiqueGaps) {
     const { answers, words } = item.logistiqueGaps
     return (

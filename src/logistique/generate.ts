@@ -7,6 +7,8 @@ import { logistiqueMatchContent } from './matching'
 import { logistiqueCasePoints } from './tables'
 import { completeLogistiqueGlossaryItem } from './glossary'
 import { applyLogistiqueWording, logistiqueWordingMode, type LogistiqueWordingMode } from './wording'
+import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, shuffleLogistiqueVisualExercise,
+  validLogistiqueVisualExercise } from './visual-exercises'
 import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelectionCompatible, validLogistiqueEvaluation,
   type LogistiqueEvaluation } from './evaluation'
 import {
@@ -55,6 +57,12 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
         ...(unit.table ? { logistiqueTable: unit.table } : {}),
       }]
     case 'verification':
+      if (unit.visualExercise) {
+        const logistiqueVisualExercise = presentationRng
+          ? shuffleLogistiqueVisualExercise(unit.visualExercise, presentationRng) : unit.visualExercise
+        return [{ logistiqueSource, layout: 'text', prompt: unit.prompt,
+          answer: logistiqueVisualAnswers(logistiqueVisualExercise), logistiqueVisualExercise }]
+      }
       if (unit.pairs) {
         const pairs = [...unit.pairs]
         const definitions = pairs.map(({ right }) => right)
@@ -107,6 +115,7 @@ function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'
 
 function hasPresentation(unit: LogistiqueUnit, presentation?: LogistiquePresentation): boolean {
   if (unit.kind === 'verification' && unit.photoTask) return unit.photoTask.presentation === presentation
+  if (unit.kind === 'verification' && unit.visualExercise) return unit.visualExercise.presentation === presentation
   if ('table' in unit && unit.table) return unit.table.presentation === presentation
   if (unit.kind === 'verification' && unit.gaps) return presentation === 'sans-liste' || presentation === 'avec-liste'
   if (unit.kind === 'verification') {
@@ -123,7 +132,10 @@ function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], m
   const codes = new Set(modules)
   const matching = units.filter((unit) =>
     codes.has(unit.module) && unit.kind === type.kind && unit.approvedFor.includes(type.diploma) &&
-    (unit.kind !== 'verification' || !unit.photoTask || logistiquePhotoPath(unit.photoTask.image.src, type.diploma)) &&
+    (unit.kind !== 'verification' || (
+      (!unit.photoTask || logistiquePhotoPath(unit.photoTask.image.src, type.diploma)) &&
+      (!unit.visualExercise || validLogistiqueVisualExercise(unit.visualExercise, (src) => logistiquePhotoPath(src, type.diploma)))
+    )) &&
     hasPresentation(unit, presentation),
   )
   return [...new Map(matching.map((unit) => [unit.id, unit])).values()]
@@ -152,7 +164,7 @@ export function logistiqueQuestionItems(type: LogistiqueType, modules: string[],
   wording = logistiqueWordingMode({}, type.diploma)): MathItem[] {
   if (!validLogistiqueSelection(type, { modules }) || !validLogistiquePresentation(type, presentation)) return []
   const presentationRng = presentation === 'avec-liste' || presentation === 'qcm' || presentation === 'qcm-multiple' ||
-    presentation === 'associer-textes' ? createRng(20261127) : undefined
+    presentation === 'associer-textes' || isLogistiqueVisualPresentation(presentation) ? createRng(20261127) : undefined
   return eligibleUnits(type, logistiquePublication(revision)?.units ?? [], modules, presentation)
     .flatMap((unit) => unitItems(unit, undefined, presentation, presentationRng, wording))
 }
@@ -251,7 +263,8 @@ export function generateLogistique(
         : presentation === 'sans-liste' || presentation === 'avec-liste' ? 'Complétez les textes.' : type.instruction
       : modules.length ? 'Contenu à compléter pour cette sélection.' : 'Sélectionnez au moins un sous-thème.',
     items: selected.flatMap((unit) => unitItems(unit, config.logistiqueTheoryView, presentation,
-      presentation === 'avec-liste' || presentation === 'qcm' || presentation === 'qcm-multiple' || presentation === 'associer-textes' ? rng : undefined,
+      presentation === 'avec-liste' || presentation === 'qcm' || presentation === 'qcm-multiple' ||
+        presentation === 'associer-textes' || isLogistiqueVisualPresentation(presentation) ? rng : undefined,
       logistiqueWordingMode(config, type.diploma))),
     bankQuestionCap: reference && eligible.length ? undefined : eligible.length,
   }

@@ -287,6 +287,7 @@ import { module602 as photoDistribution602 } from './banks/module-602-v004.gener
 import { module603 as photoDistribution603 } from './banks/module-603-v004.generated.ts'
 import { module604 as photoDistribution604 } from './banks/module-604-v004.generated.ts'
 import { logistiquePhotoExercises } from './banks/questions-photo-v023'
+import { logistiqueVisualExercises } from './banks/associations-photos-v031'
 import { module306 as independentPalletPhotos306 } from './banks/module-306-v006.generated.ts'
 import { module403 as independentStoragePhotos403 } from './banks/module-403-v007.generated.ts'
 import { module404 as independentStoragePhotos404 } from './banks/module-404-v006.generated.ts'
@@ -298,6 +299,7 @@ import { reviewLogistiqueVerificationWording } from './banks/verification-formul
 import type { LogistiquePair } from './matching'
 import type { LogistiqueChoice } from './choices'
 import type { LogistiqueExerciseTable } from './tables'
+import type { LogistiqueVisualExercise } from './visual-exercises'
 import type { LogistiqueGlossaryFigure, LogistiquePhotoPresentation, LogistiqueQuestionImage } from '@/math/types'
 import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import type { LogistiqueDiploma } from './catalog'
@@ -314,7 +316,8 @@ type UnitContent =
   | { kind: 'verification'; prompt: string; answer: string; options?: readonly string[]; theorySection?: string;
       gaps?: { answers: readonly string[]; distractors?: readonly string[] }; table?: LogistiqueExerciseTable;
       numberedAnswers?: readonly string[]; orderedAnswers?: boolean; choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
-      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number } }
+      photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number };
+      visualExercise?: LogistiqueVisualExercise }
   | { kind: 'situation'; prompt: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
 
 export type LogistiqueUnit = UnitContent & {
@@ -756,6 +759,9 @@ const clearCapacityWordingPublication: LogistiquePublication = {
 }
 const distributionChannelsPublication = reviewedIllustrationPublication(clearCapacityWordingPublication,
   'logistique-canaux-illustres-v030', photoDistribution604)
+const visualExercisesPublication: LogistiquePublication = {
+  revision: 'logistique-associations-photos-v031', units: [...distributionChannelsPublication.units, ...logistiqueVisualExercises],
+}
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -868,6 +874,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearFoundationWordingPublication,
   clearCapacityWordingPublication,
   distributionChannelsPublication,
+  visualExercisesPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

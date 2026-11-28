@@ -941,10 +941,42 @@ test('les questions sur photo imposent un support élève et conservent leur pr�
   }
 })
 
+test('les associations et classements gardent les paires en changeant de tirage et de formulation', () => {
+  const units = currentLogistiquePublication.units.filter((unit) => unit.visualExercise)
+  assert.equal(new Set(units.map(({ visualExercise }) => visualExercise.presentation)).size, 3)
+  for (const unit of units) {
+    const { presentation, photos } = unit.visualExercise
+    assert(photos.every(({ src }) => existsSync(`${root}/public${src}`)), unit.id)
+    for (const diploma of ['CFC', 'AFP']) {
+      const page = { ...config(diploma, unit.module, 'verification'), logistiquePresentation: presentation }
+      const read = (exercise) => new Map(exercise.photos.map(({ src, target }) => [src, target]))
+      const letterOrders = new Set()
+      for (const seed of [6, 13, 29, 43, 109, 293, 1821, 4053]) {
+        const [item] = generateLogistique(page, seed).items
+        const [falc] = generateLogistique({ ...page, logistiqueWordingMode: 'falc' }, seed).items
+        assert.deepEqual(item.logistiqueVisualExercise, falc.logistiqueVisualExercise, unit.id)
+        assert.deepEqual(read(item.logistiqueVisualExercise), read(unit.visualExercise), unit.id)
+        assert.equal(falc.prompt, unit.wording.falc)
+        assert(reviewableLogistiqueAnswer(item))
+        const letters = item.logistiqueVisualExercise.targets.map(({ id }) => id)
+        letterOrders.add(letters.join('|'))
+        const [frozen] = freezeLogistiquePages([{ ...page, libreItems: [falc] }])
+        assert(validLogistiquePages([frozen]))
+        assert.deepEqual(buildPage(frozen, 50).items, [falc])
+        const invalid = { ...falc, logistiqueVisualExercise: { ...falc.logistiqueVisualExercise,
+          photos: [{ ...photos[0], src: '/assets/logistique/600/604/cfc/log-604-canal-direct-photo-v010.webp' }, ...photos.slice(1)],
+        } }
+        if (diploma === 'AFP') assert(!validLogistiquePages([{ ...frozen, libreItems: [invalid] }]))
+      }
+      assert(letterOrders.size > 1, unit.id)
+    }
+  }
+})
+
 test('les formulations relues gardent les données, le corrigé et les droits des mêmes exercices', () => {
   const previous = new Map(logistiquePublications.find(({ revision }) => revision === 'logistique-supports-4-3-v024').units
     .map((unit) => [unit.id, unit]))
-  const units = currentLogistiquePublication.units.filter((unit) => unit.wording)
+  const units = currentLogistiquePublication.units.filter((unit) => unit.wording && previous.has(unit.id))
   const values = (text) => (text.match(/\d+(?:[’'.,]\d+)*/g) ?? []).sort()
   assert(units.length >= 600)
   assert.equal(new Set(units.filter(({ approvedFor }) => approvedFor.includes('AFP')).map(({ module }) => module)).size, 63)
