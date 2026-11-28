@@ -169,6 +169,12 @@ Les 178 SVG logistiques des anciennes révisions ont été convertis en WebP san
 
 Chromium a ouvert les fiches historiques des modules 101, 105, 306, 409, 604 et 901, ainsi qu’une fiche Libre contenant une ancienne URL. Les 14 PDF ont chargé les WebP dans les deux formats. Le contrôle de compatibilité a aussi vérifié les remplacements d’images enregistrés avec l’ancienne et la nouvelle clé. [Résolution des archives](../../src/logistique/archive-images.ts).
 
+### Pictogrammes de danger et placement des figures
+
+La révision `logistique-pictogrammes-sgh-v033` ajoute les neuf pictogrammes normalisés au 105, avec leur nom et un repère bref. Le 405 reprend trois exemples en lien avec la lecture de l’étiquette et de la fiche de données de sécurité. Chaque pictogramme est fourni séparément en WebP et conserve les proportions et les couleurs du symbole. Les cours et résumés CFC et AFP ont été exportés en 16 PDF A4 et double A5, avec une réserve minimale de 55,31 px. [Préparation du 105](preparation/105-v004.json) · [du 405](preparation/405-v005.json) · [Source et licence](preparation/licence-pictogrammes-sgh.txt).
+
+Le placement d’une figure encadrée peut être défini à gauche ou à droite dans la préparation d’un cours. Le paragraphe commence à côté de la figure et s’étend sur toute la largeur en dessous. Le saut manuel prévaut et les passages trop courts ou trop étroits gardent une composition verticale.
+
 ## Glossaires illustrés
 
 La révision `logistique-glossaires-tableaux-v006` couvre les 1 170 entrées des 80 modules CFC et des 63 modules AFP qui en partagent le contenu. La fiche présente les colonnes Image, Notion et Explication / définition. Chaque notion dispose d’un fichier d’image distinct dans son glossaire, avec un texte alternatif. Le lot publie 967 schémas en couleur et neuf reconstitutions photographiques individuelles, dont cinq pour les supports du 306. Les définitions et leur ordre proviennent de la révision enregistrée. Les en-têtes sont répétés après chaque saut en A4 et en double A5. [Registre des visuels](../../src/logistique/banks/glossaires-visuels-v006.json).

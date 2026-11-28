@@ -1,6 +1,6 @@
 # Cahier des charges — Logistique CFC et Logistique AFP dans Doc-Prof
 
-**Version 2.15 — 28 novembre 2026**
+**Version 2.16 — 28 novembre 2026**
 **Produit cible :** [Doc-Prof / ClairFLE](https://github.com/oasi-phuoc/doc-prof)
 **Source pédagogique :** [EPCAS Logistique](https://github.com/oasi-phuoc/epcas) — contenus pédagogiques originaux de l’auteur du projet ; EnterSite est une entreprise fictive créée pour enseigner la logistique, parcours CFC et AFP.
 **Statut :** spécification de réalisation ; les contenus exploitables sont activés après relecture de réalisation selon le §0. Ce document ne constitue ni une migration déjà exécutée, ni une validation des banques, ni une modification des dépôts.
@@ -26,6 +26,8 @@ La v2.13 précise la présentation de la théorie. Dans ce type, le réglage des
 Reprendre chacun des 80 modules chapitre par chapitre. Insérer les images en couleur, les mises en scène et les schémas à côté des notions qu’ils expliquent. Donner une légende qui indique quoi observer et reprendre les repères utiles dans le résumé. Pour les objets d’une même famille, adopter un angle et une lumière comparables. Comparer notamment les formats EUR et CHEP et les engins de manutention. Dans le 101, présenter Chasser, Transformer et Consommer en trois cases légendées. Illustrer les pyramides de Gizeh, les routes de l’ambre et de la soie, le ravitaillement des armées napoléoniennes et les repères datés, puis montrer l’évolution du registre papier au suivi informatisé. Identifier les reconstitutions historiques comme telles. Vérifier l’aperçu et le PDF de chaque version publiée.
 
 La V2.15 impose la publication des médias logistiques en WebP ou PNG. Les photos des cours et glossaires sont individuelles, en couleur et au format 4:3. Les visuels d’anciennes fiches conservent leur composition dans des archives WebP. La galerie propose les visuels des cours et exercices publiés. Les archives restent accessibles depuis les fiches enregistrées.
+
+La V2.16 prévoit des figures encadrées à gauche ou à droite. Le texte commence à côté du cadre et reprend toute la largeur en dessous lorsque la place le permet. La légende identifie le visuel en quelques mots. Les neuf pictogrammes SGH gardent leur dessin normalisé. Les modules numériques 804 à 809 reprennent les gestes du guide numérique en français simple, avec les parcours de l’ENT et de Word dans les modules correspondants.
 
 Le texte source reste archivé au commit EPCAS fixé. Les corrections linguistiques, les corrections métier identifiées et les exclusions d’items sont consignées avec le contenu d’origine. Les générateurs de révisions maintiennent la séparation AFP/CFC. Cette décision remplace les clauses antérieures d’attente d’accord pédagogique externe et autorise la résolution documentée des anomalies de fond constatées pendant la relecture.
 

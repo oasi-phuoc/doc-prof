@@ -70,7 +70,12 @@ export function insertLogistiqueFigures(blocks, figures, publicDirectory, direct
         cells: cells.map((cell) => figureImage(cell, publicDirectory, directory)),
       }
     } else {
-      block = { kind: 'image', ...figureImage(figure, publicDirectory, directory) }
+      const placement = figure.logistiquePlacement
+      if (placement !== undefined && placement !== 'gauche' && placement !== 'droite') {
+        throw new Error('Placement de la figure invalide : ' + figure.file)
+      }
+      block = { kind: 'image', ...figureImage(figure, publicDirectory, directory),
+        ...(placement ? { logistiquePlacement: placement } : {}) }
     }
     const additions = [block]
     if (figure.prose?.trim()) additions.push({ kind: 'paragraph', text: figure.prose.trim() })

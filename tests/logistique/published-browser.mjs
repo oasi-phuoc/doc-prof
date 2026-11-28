@@ -69,7 +69,8 @@ try {
           range.selectNodeContents(paragraph)
           const beside = [...range.getClientRects()].filter((line) =>
             line.width > 0 && line.top < image.bottom && line.bottom > image.top)
-          return beside.length > 0 && beside.every((line) => line.right < image.left)
+          const onLeft = wrap.classList.contains('is-left')
+          return beside.length > 0 && beside.every((line) => onLeft ? line.left > image.right : line.right < image.left)
             && parseFloat(getComputedStyle(figure).borderRightWidth) > 0
         })
         return {

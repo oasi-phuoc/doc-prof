@@ -9,7 +9,7 @@ export type TheoryImageCell = { src: string; alt: string; caption: string; descr
 
 export type GrammarTheoryBlock =
   | { kind: 'section'; role: 'regarder' | 'expliquer' | 'retenir'; blocks: GrammarTheoryBlock[] }
-  | { kind: 'image'; src: string; alt: string; caption: string }
+  | { kind: 'image'; src: string; alt: string; caption: string; logistiquePlacement?: 'gauche' | 'droite' }
   | { kind: 'image-row'; label: string; caption?: string; cells: TheoryImageCell[] }
   | { kind: 'practice'; instruction: string; items: { prompt: string; answer: string; explanation: string }[] }
   | { kind: 'heading'; text: string; sub?: boolean }

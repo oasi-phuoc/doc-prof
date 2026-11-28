@@ -1,0 +1,220 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-105-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "Symboles de danger (à partir de 2012) — repères",
+      "label": "Pictogrammes SGH 01 à 03",
+      "tableCaption": "Pictogrammes SGH 01 à 03",
+      "cells": [
+        {
+          "file": "log-105-ghs-01-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-01-pictogramme-v001.webp",
+          "alt": "Une bombe éclate.",
+          "caption": "Explosif",
+          "description": "Risque d’explosion.",
+          "sha256": "37a0c5ee083a00b8358a9ac103f78235cbfdfb9be966db98b78281449d0844de",
+          "origin": "Symbole GHS01 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-02-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-02-pictogramme-v001.webp",
+          "alt": "Une flamme noire.",
+          "caption": "Inflammable",
+          "description": "Prend feu facilement.",
+          "sha256": "b7965ee815d45cd7485329df4a4123f7ce9797a9bd45bafd0800eab05a130cb0",
+          "origin": "Symbole GHS02 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-03-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-03-pictogramme-v001.webp",
+          "alt": "Une flamme au-dessus d’un cercle.",
+          "caption": "Comburant",
+          "description": "Peut intensifier un incendie.",
+          "sha256": "2675f337039ab168c63b624a0d2aeba764d166e3b245286a92fdbbf6d69f6b59",
+          "origin": "Symbole GHS03 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ]
+    },
+    {
+      "anchor": "Symboles de danger (à partir de 2012) — repères",
+      "label": "Pictogrammes SGH 04 à 06",
+      "tableCaption": "Pictogrammes SGH 04 à 06",
+      "cells": [
+        {
+          "file": "log-105-ghs-04-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-04-pictogramme-v001.webp",
+          "alt": "Une bouteille de gaz.",
+          "caption": "Gaz sous pression",
+          "description": "Le récipient chauffé peut éclater.",
+          "sha256": "0d58106d2786b303b8a910ef52a3f2bd51d38f664c42aaf7324fcedf11875fc7",
+          "origin": "Symbole GHS04 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-05-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-05-pictogramme-v001.webp",
+          "alt": "Deux éprouvettes attaquent une main et du métal.",
+          "caption": "Corrosif",
+          "description": "Brûle la peau ou les yeux.",
+          "sha256": "c70053fc57eca36573cc4b7e903ec66412f5236b5a5e640c7b675af614e475c4",
+          "origin": "Symbole GHS05 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-06-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-06-pictogramme-v001.webp",
+          "alt": "Une tête de mort et deux os.",
+          "caption": "Toxicité aiguë",
+          "description": "Peut intoxiquer gravement.",
+          "sha256": "7f71e3146dd0815c0b9c2991eb51de2f85d58e236fa77908e53b47510e7a2f02",
+          "origin": "Symbole GHS06 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ]
+    },
+    {
+      "anchor": "Symboles de danger (à partir de 2012) — repères",
+      "label": "Pictogrammes SGH 07 à 09",
+      "tableCaption": "Pictogrammes SGH 07 à 09",
+      "cells": [
+        {
+          "file": "log-105-ghs-07-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-07-pictogramme-v001.webp",
+          "alt": "Un point d’exclamation noir.",
+          "caption": "Attention danger",
+          "description": "Peut être irritant ou nocif.",
+          "sha256": "927d03b6e1e83a2a5d11f564bd8a8128086cd4eb1adc84e04536b17ef8bd867f",
+          "origin": "Symbole GHS07 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-08-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-08-pictogramme-v001.webp",
+          "alt": "Une silhouette avec une marque sur la poitrine.",
+          "caption": "Danger grave pour la santé",
+          "description": "Peut causer des atteintes graves à la santé.",
+          "sha256": "628f8d3eba4d20704d3d8eaf6420e2400767ff46ba055ebf1223adfeb6f8c127",
+          "origin": "Symbole GHS08 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-09-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-09-pictogramme-v001.webp",
+          "alt": "Un arbre mort et un poisson.",
+          "caption": "Danger pour le milieu aquatique",
+          "description": "Peut nuire à la vie aquatique.",
+          "sha256": "c800ca4fc05089f4090fb026d05d8a2d68f46cc662532165679c62e0eeaed244",
+          "origin": "Symbole GHS09 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ],
+      "prose": "Repérez le losange rouge sur l’étiquette. Un même produit peut porter plusieurs symboles. Lisez l’étiquette et la {g}fiche de données de sécurité{/g} pour connaître le danger et les consignes du produit."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "5.7 Dangerosité et manutention",
+      "label": "Pictogrammes SGH 01 à 03",
+      "tableCaption": "Pictogrammes SGH 01 à 03",
+      "cells": [
+        {
+          "file": "log-105-ghs-01-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-01-pictogramme-v001.webp",
+          "alt": "Une bombe éclate.",
+          "caption": "Explosif",
+          "description": "Risque d’explosion.",
+          "sha256": "37a0c5ee083a00b8358a9ac103f78235cbfdfb9be966db98b78281449d0844de",
+          "origin": "Symbole GHS01 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-02-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-02-pictogramme-v001.webp",
+          "alt": "Une flamme noire.",
+          "caption": "Inflammable",
+          "description": "Prend feu facilement.",
+          "sha256": "b7965ee815d45cd7485329df4a4123f7ce9797a9bd45bafd0800eab05a130cb0",
+          "origin": "Symbole GHS02 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-03-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-03-pictogramme-v001.webp",
+          "alt": "Une flamme au-dessus d’un cercle.",
+          "caption": "Comburant",
+          "description": "Peut intensifier un incendie.",
+          "sha256": "2675f337039ab168c63b624a0d2aeba764d166e3b245286a92fdbbf6d69f6b59",
+          "origin": "Symbole GHS03 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ]
+    },
+    {
+      "anchor": "5.7 Dangerosité et manutention",
+      "label": "Pictogrammes SGH 04 à 06",
+      "tableCaption": "Pictogrammes SGH 04 à 06",
+      "cells": [
+        {
+          "file": "log-105-ghs-04-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-04-pictogramme-v001.webp",
+          "alt": "Une bouteille de gaz.",
+          "caption": "Gaz sous pression",
+          "description": "Le récipient chauffé peut éclater.",
+          "sha256": "0d58106d2786b303b8a910ef52a3f2bd51d38f664c42aaf7324fcedf11875fc7",
+          "origin": "Symbole GHS04 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-05-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-05-pictogramme-v001.webp",
+          "alt": "Deux éprouvettes attaquent une main et du métal.",
+          "caption": "Corrosif",
+          "description": "Brûle la peau ou les yeux.",
+          "sha256": "c70053fc57eca36573cc4b7e903ec66412f5236b5a5e640c7b675af614e475c4",
+          "origin": "Symbole GHS05 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-06-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-06-pictogramme-v001.webp",
+          "alt": "Une tête de mort et deux os.",
+          "caption": "Toxicité aiguë",
+          "description": "Peut intoxiquer gravement.",
+          "sha256": "7f71e3146dd0815c0b9c2991eb51de2f85d58e236fa77908e53b47510e7a2f02",
+          "origin": "Symbole GHS06 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ]
+    },
+    {
+      "anchor": "5.7 Dangerosité et manutention",
+      "label": "Pictogrammes SGH 07 à 09",
+      "tableCaption": "Pictogrammes SGH 07 à 09",
+      "cells": [
+        {
+          "file": "log-105-ghs-07-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-07-pictogramme-v001.webp",
+          "alt": "Un point d’exclamation noir.",
+          "caption": "Attention danger",
+          "description": "Peut être irritant ou nocif.",
+          "sha256": "927d03b6e1e83a2a5d11f564bd8a8128086cd4eb1adc84e04536b17ef8bd867f",
+          "origin": "Symbole GHS07 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-08-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-08-pictogramme-v001.webp",
+          "alt": "Une silhouette avec une marque sur la poitrine.",
+          "caption": "Danger grave pour la santé",
+          "description": "Peut causer des atteintes graves à la santé.",
+          "sha256": "628f8d3eba4d20704d3d8eaf6420e2400767ff46ba055ebf1223adfeb6f8c127",
+          "origin": "Symbole GHS08 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-09-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-09-pictogramme-v001.webp",
+          "alt": "Un arbre mort et un poisson.",
+          "caption": "Danger pour le milieu aquatique",
+          "description": "Peut nuire à la vie aquatique.",
+          "sha256": "c800ca4fc05089f4090fb026d05d8a2d68f46cc662532165679c62e0eeaed244",
+          "origin": "Symbole GHS09 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ],
+      "prose": "Repérez le losange rouge sur l’étiquette. Un même produit peut porter plusieurs symboles. Lisez l’étiquette et la {g}fiche de données de sécurité{/g} pour connaître le danger et les consignes du produit."
+    }
+  ]
+}

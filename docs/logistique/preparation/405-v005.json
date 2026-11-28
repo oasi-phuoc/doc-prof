@@ -1,0 +1,84 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-405-v004",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "5.4 Matières dangereuses",
+      "label": "Reconnaître trois dangers sur l’étiquette",
+      "tableCaption": "Reconnaître trois dangers sur l’étiquette",
+      "cells": [
+        {
+          "file": "log-105-ghs-02-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-02-pictogramme-v001.webp",
+          "alt": "Une flamme noire.",
+          "caption": "Inflammable",
+          "description": "Prend feu facilement.",
+          "sha256": "b7965ee815d45cd7485329df4a4123f7ce9797a9bd45bafd0800eab05a130cb0",
+          "origin": "Symbole GHS02 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-05-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-05-pictogramme-v001.webp",
+          "alt": "Deux éprouvettes attaquent une main et du métal.",
+          "caption": "Corrosif",
+          "description": "Brûle la peau ou les yeux.",
+          "sha256": "c70053fc57eca36573cc4b7e903ec66412f5236b5a5e640c7b675af614e475c4",
+          "origin": "Symbole GHS05 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-08-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-08-pictogramme-v001.webp",
+          "alt": "Une silhouette avec une marque sur la poitrine.",
+          "caption": "Danger grave pour la santé",
+          "description": "Peut causer des atteintes graves à la santé.",
+          "sha256": "628f8d3eba4d20704d3d8eaf6420e2400767ff46ba055ebf1223adfeb6f8c127",
+          "origin": "Symbole GHS08 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ],
+      "prose": "Au stockage, vérifiez les symboles de l’étiquette. La {g}FDS{/g} indique les précautions, les protections et les conditions à respecter. Demandez la consigne du site si la situation est nouvelle."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "5.4 Matières dangereuses",
+      "label": "Trois pictogrammes fréquents",
+      "tableCaption": "Trois pictogrammes fréquents",
+      "cells": [
+        {
+          "file": "log-105-ghs-02-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-02-pictogramme-v001.webp",
+          "alt": "Une flamme noire.",
+          "caption": "Inflammable",
+          "description": "Prend feu facilement.",
+          "sha256": "b7965ee815d45cd7485329df4a4123f7ce9797a9bd45bafd0800eab05a130cb0",
+          "origin": "Symbole GHS02 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-05-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-05-pictogramme-v001.webp",
+          "alt": "Deux éprouvettes attaquent une main et du métal.",
+          "caption": "Corrosif",
+          "description": "Brûle la peau ou les yeux.",
+          "sha256": "c70053fc57eca36573cc4b7e903ec66412f5236b5a5e640c7b675af614e475c4",
+          "origin": "Symbole GHS05 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        },
+        {
+          "file": "log-105-ghs-08-pictogramme-v001.webp",
+          "path": "assets/logistique/100/105/commun/log-105-ghs-08-pictogramme-v001.webp",
+          "alt": "Une silhouette avec une marque sur la poitrine.",
+          "caption": "Danger grave pour la santé",
+          "description": "Peut causer des atteintes graves à la santé.",
+          "sha256": "628f8d3eba4d20704d3d8eaf6420e2400767ff46ba055ebf1223adfeb6f8c127",
+          "origin": "Symbole GHS08 normalisé, issu de @ghs-hazard-pictograms/assets 2.1.0 (MIT), https://github.com/karlnorling/ghs-hazard-pictograms."
+        }
+      ],
+      "prose": "Au stockage, vérifiez les symboles de l’étiquette. La {g}FDS{/g} indique les précautions, les protections et les conditions à respecter. Demandez la consigne du site si la situation est nouvelle."
+    }
+  ]
+}

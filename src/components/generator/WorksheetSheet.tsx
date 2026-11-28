@@ -103,9 +103,9 @@ function wrapLogistiqueFigures(figures: WorksheetBlock['logistiqueWrappedFigures
   if (!figures?.length) return items
   const result: ReactElement[] = []
   let offset = 0
-  for (const { start, end } of figures) {
+  for (const { start, end, placement } of figures) {
     result.push(...items.slice(offset, start),
-      <div className="logistique-theory-wrap" key={items[start]?.key}>
+      <div className={`logistique-theory-wrap${placement === 'gauche' ? ' is-left' : ''}`} key={items[start]?.key}>
         {items.slice(start, end)}
       </div>,
     )

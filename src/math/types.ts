@@ -1348,7 +1348,7 @@ export type WorksheetBlock = {
   columnGapPx?: number
   exerciseType: string
   /** Photo et paragraphes successifs qui l’habillent, dans la tranche de la feuille. */
-  logistiqueWrappedFigures?: { start: number; end: number }[]
+  logistiqueWrappedFigures?: { start: number; end: number; placement: 'gauche' | 'droite' }[]
   /** Nombre de notions de la source, avant pagination du tableau du glossaire. */
   logistiqueGlossaryLength?: number
   /** Disposition imprimée des listes et tableaux A5, avec l’index du bloc d’origine. */

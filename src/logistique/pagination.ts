@@ -365,7 +365,7 @@ export function splitLogistiquePages(
         } : {}),
         ...(wrappedFigures.length ? {
           logistiqueWrappedFigures: wrappedFigures.filter((figure) => figure.start >= start && figure.end <= end)
-            .map((figure) => ({ start: figure.start - start, end: figure.end - start })),
+            .map(({ start: from, end: to, placement }) => ({ start: from - start, end: to - start, placement })),
         } : {}),
         problemDraftGrids: block.problemDraftGrids?.slice(offset, (slice.at(-1)?.sourceIndex ?? -1) + 1),
       })
@@ -385,12 +385,13 @@ export function splitLogistiquePages(
       const criteria = item.logistiqueAssessment?.criteria
       return base + (criteria ? lineCount(criteria, (a5 ? 48 : 65) / fontScale) * 19 * fontScale + 7 : 0) + 16 * fontScale
     })
-    const wrappedFigures: { start: number; end: number }[] = []
+    const wrappedFigures: NonNullable<WorksheetBlock['logistiqueWrappedFigures']> = []
     const wrappedParagraphs = new Set<number>()
     for (let index = 0; index + 1 < slices.length; index++) {
       const slice = slices[index]!
       const image = slice.item.theoryBlock
-      if (image?.kind !== 'image' || !/-photo-v\d+\.webp$/i.test(image.src) || breakAfter(slice) || (a5 && fontScale > 1.15)) continue
+      if (image?.kind !== 'image' || (!image.logistiquePlacement && !/-photo-v\d+\.webp$/i.test(image.src)) ||
+          breakAfter(slice) || (a5 && fontScale > 1.15)) continue
       const paragraphs: string[] = []
       let estimate: number | undefined
       for (let next = index + 1; next < slices.length && !breakAfter(slices[next - 1]!); next++) {
@@ -405,9 +406,10 @@ export function splitLogistiquePages(
         estimate = measure.height
         if (!measure.roomBeside) break
       }
-      if (estimate === undefined || paragraphs.join('').length < 85) continue
+      const minimumText = image.logistiquePlacement ? 55 : 85
+      if (estimate === undefined || paragraphs.join('').length < minimumText) continue
       const end = index + 1 + paragraphs.length
-      wrappedFigures.push({ start: index, end })
+      wrappedFigures.push({ start: index, end, placement: image.logistiquePlacement === 'gauche' ? 'gauche' : 'droite' })
       heights[index] = estimate
       for (let next = index + 1; next < end; next++) {
         wrappedParagraphs.add(next)

@@ -287,6 +287,8 @@ import { module602 as photoDistribution602 } from './banks/module-602-v004.gener
 import { module603 as photoDistribution603 } from './banks/module-603-v004.generated.ts'
 import { module604 as photoDistribution604 } from './banks/module-604-v004.generated.ts'
 import { module605 as photoDistribution605 } from './banks/module-605-v004.generated.ts'
+import { module105 as hazardPictograms105 } from './banks/module-105-v004.generated.ts'
+import { module405 as hazardPictograms405 } from './banks/module-405-v005.generated.ts'
 import { logistiquePhotoExercises } from './banks/questions-photo-v023'
 import { logistiqueVisualExercises } from './banks/associations-photos-v031'
 import { module306 as independentPalletPhotos306 } from './banks/module-306-v006.generated.ts'
@@ -765,6 +767,8 @@ const visualExercisesPublication: LogistiquePublication = {
 }
 const postalIllustrationsPublication = reviewedIllustrationPublication(visualExercisesPublication,
   'logistique-envoi-postal-illustre-v032', photoDistribution605)
+const illustratedHazardsPublication = reviewedIllustrationPublication(postalIllustrationsPublication,
+  'logistique-pictogrammes-sgh-v033', [...hazardPictograms105, ...hazardPictograms405])
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -879,6 +883,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   distributionChannelsPublication,
   visualExercisesPublication,
   postalIllustrationsPublication,
+  illustratedHazardsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

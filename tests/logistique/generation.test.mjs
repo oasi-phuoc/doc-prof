@@ -8,7 +8,12 @@ const require = createRequire(import.meta.url)
 const fixture = require('./fixture.json')
 const palletPhoto = require('../../docs/logistique/preparation/306-v004.json').visuals[0]
 const illustratedRevisions = new Map([
-  ['405', require('../../docs/logistique/preparation/405-v004.json')],
+  ['105', require('../../docs/logistique/preparation/105-v004.json')],
+  ['405', { ...require('../../docs/logistique/preparation/405-v005.json'),
+    visuals: [...require('../../docs/logistique/preparation/405-v004.json').visuals,
+      ...require('../../docs/logistique/preparation/405-v005.json').visuals],
+    summaryVisuals: [...require('../../docs/logistique/preparation/405-v004.json').summaryVisuals,
+      ...require('../../docs/logistique/preparation/405-v005.json').summaryVisuals] }],
   ['406', require('../../docs/logistique/preparation/406-v004.json')],
   ['408', require('../../docs/logistique/preparation/408-v006.json')],
   ['503', require('../../docs/logistique/preparation/503-v004.json')],
@@ -170,8 +175,10 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
           const additions = code === '306' ? [palletPhoto] :
             (view.logistiqueTheoryView === 'resume' ? plan?.summaryVisuals : undefined) ?? plan?.visuals ?? []
           for (const addition of code === '306' ? [] : additions) {
-            const position = version.findIndex((block) => block.kind === 'image' && block.src.endsWith(addition.file))
-            assert(position > 0, `${diploma} ${code} ${addition.file}`)
+            const position = version.findIndex((block) => addition.cells
+              ? block.kind === 'image-row' && block.label === addition.label
+              : block.kind === 'image' && block.src.endsWith(addition.file))
+            assert(position > 0, `${diploma} ${code} ${addition.file ?? addition.label}`)
             if (addition.prose) assert.equal(version[position + 1].text, addition.prose)
           }
           const originalText = textBlocks(version).filter((block) => !additions.some(({ prose }) => prose && block.text === prose))
@@ -1358,14 +1365,15 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
 
 test('les paragraphes continuent à habiller la même photo jusqu’au saut de page explicite', () => {
   const items = [
-    { kind: 'image', src: '/assets/logistique/log-101-ambre-photo-v003.webp', alt: 'Ambre', caption: 'Échange d’ambre sur la côte baltique.' },
+    { kind: 'image', src: '/assets/logistique/log-101-ambre-photo-v003.webp', alt: 'Ambre',
+      caption: 'Échange d’ambre sur la côte baltique.', logistiquePlacement: 'gauche' },
     { kind: 'paragraph', text: 'Des marchands examinent l’ambre sur les plages de la côte baltique. ' },
     { kind: 'paragraph', text: 'La résine est utilisée pour faire des bijoux et se vend plus au sud.' },
     { kind: 'heading', text: 'Suivre la route' },
   ].map((theoryBlock) => ({ layout: 'theory', theoryBlock, answer: '' }))
   const block = { title: 'Théorie', items, exerciseIndex: 1, exerciseType: 'log-afp-101-theorie' }
   const [sheet] = splitLogistiquePages({ items, blocks: [block] })
-  assert.deepEqual(sheet.blocks[0].logistiqueWrappedFigures, [{ start: 0, end: 3 }])
+  assert.deepEqual(sheet.blocks[0].logistiqueWrappedFigures, [{ start: 0, end: 3, placement: 'gauche' }])
   const pages = splitLogistiquePages({ items, blocks: [{ ...block, tcfPageBreakAfter: [false, true] }] })
   assert.deepEqual(pages[0].items, items.slice(0, 2))
   assert.deepEqual(pages[1].items, items.slice(2))
