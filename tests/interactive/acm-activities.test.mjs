@@ -48,20 +48,21 @@ test('ACM exposes at least twenty distinct activities in each expanded theme', (
 test('ACM keeps each photo or brief paired with its numbered step across worksheet pages', async () => {
   for (const { id, topic } of catalog.ACM_EXERCISE_TYPES) {
     const activity = catalog.getAcmActivity(id)
-    const pages = buildWorksheets([{ ...defaultPage('acm'), topic, exerciseType: id }], 42)
-    const items = pages.flatMap(({ items }) => items)
-    assert.equal(items.length, pages.length, id)
-    assert.ok(items.every((item) => item.layout === 'acm'), id)
     assert.equal(activity.stepImages.length, activity.steps.length, id)
-    assert.deepEqual(items.flatMap(({ acm }) => acm.steps), activity.steps, id)
-    assert.deepEqual(items.flatMap(({ acm }) => acm.stepImages), activity.stepImages, id)
+    for (const [worksheetPaper, fontScale, continuationSteps] of [[undefined, 1, 4], ['a5', 1, 2], [undefined, 1.5, 2]]) {
+      const pages = buildWorksheets([{ ...defaultPage('acm'), topic, exerciseType: id, worksheetPaper }], 42, 1, { fontScale })
+      const items = pages.flatMap(({ items }) => items)
+      assert.equal(items.length, pages.length, id)
+      assert.ok(items.every((item) => item.layout === 'acm'), id)
+      assert.deepEqual(items.flatMap(({ acm }) => acm.steps), activity.steps, id)
+      assert.deepEqual(items.flatMap(({ acm }) => acm.stepImages), activity.stepImages, id)
 
-    let offset = 0
-    for (const item of items) {
-      assert.equal(item.acmStepOffset ?? 0, offset, id)
-      const hasBriefs = activity.stepImages.some((visual) => 'brief' in visual)
-      assert.ok(item.acm.steps.length <= (hasBriefs ? 4 : 6), id)
-      offset += item.acm.steps.length
+      items.forEach((item, index) => {
+        const offset = index === 0 ? 0 : 2 + (index - 1) * continuationSteps
+        const stepsPerPage = index === 0 ? 2 : continuationSteps
+        assert.equal(item.acmStepOffset ?? 0, offset, id)
+        assert.equal(item.acm.steps.length, Math.min(stepsPerPage, activity.steps.length - offset), id)
+      })
     }
     for (const [index, visual] of activity.stepImages.entries()) {
       if ('src' in visual) {

@@ -283,7 +283,7 @@ export function WorksheetSheet({
     : page.columns
   const isSoutienFr = page.domain === 'soutien-fr'
   const isAlphabetisation = page.domain === 'alphabetisation'
-  const compactHeader = asHalf && (page.domain === 'grammaire' || page.domain === 'société' || page.domain === 'vie-scolaire' || isTpfFamilyDomain(page.domain))
+  const compactHeader = asHalf && (page.domain === 'acm' || page.domain === 'grammaire' || page.domain === 'société' || page.domain === 'vie-scolaire' || isTpfFamilyDomain(page.domain))
   const hasLogistiqueStory = isLogistiqueDomain(page.domain) && page.blocks.some((block) =>
     block.logistiqueDetachedNarratives?.length || block.items.some((item) => item.logistiqueNarrative))
   const hasCompactLogistiqueActivity = Boolean(asHalf && (page.logistiqueCompactWording || page.items.some(({ logistiqueTable }) =>

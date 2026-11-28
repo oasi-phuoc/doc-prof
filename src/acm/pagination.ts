@@ -1,16 +1,15 @@
 import type { WorksheetPage } from '@/math/types'
 
-// Keep two rows on A4. Long instructions and photo briefs need wider columns.
-const MAX_PHOTO_STEPS = 6
-const MAX_DETAILED_STEPS = 4
-
-export function paginateAcmWorksheet(worksheet: WorksheetPage): WorksheetPage[] {
+export function paginateAcmWorksheet(worksheet: WorksheetPage, singleRow = false): WorksheetPage[] {
   const hasIllustrations = worksheet.blocks.some(({ items }) => {
     const activity = items[0]?.acm
     return activity?.stepImages && activity.stepImages.length === activity.steps.length
   })
   if (!hasIllustrations) return [worksheet]
 
+  // The first page also carries the header and materials. Keep rows of two intact.
+  const firstPageSteps = 2
+  const continuationSteps = singleRow ? 2 : 4
   const pages = worksheet.blocks.flatMap((block, sourceBlockIndex) => {
     const source = { ...block, sourceBlockIndex }
     const item = block.items[0]
@@ -20,16 +19,12 @@ export function paginateAcmWorksheet(worksheet: WorksheetPage): WorksheetPage[] 
     }
 
     const illustrations = activity.stepImages
-    const detailed = illustrations.some((visual) => 'brief' in visual) ||
-      activity.steps.some((step) => step.length > 160)
-    const maxSteps = detailed ? MAX_DETAILED_STEPS : MAX_PHOTO_STEPS
-    if (activity.steps.length <= maxSteps) return [{ ...worksheet, blocks: [source], items: source.items }]
+    if (activity.steps.length <= firstPageSteps) return [{ ...worksheet, blocks: [source], items: source.items }]
 
-    const pageCount = Math.ceil(activity.steps.length / maxSteps)
-    const stepsPerPage = Math.ceil(activity.steps.length / pageCount)
+    const pageCount = 1 + Math.ceil((activity.steps.length - firstPageSteps) / continuationSteps)
     return Array.from({ length: pageCount }, (_, index) => {
-      const offset = index * stepsPerPage
-      const end = offset + stepsPerPage
+      const offset = index === 0 ? 0 : firstPageSteps + (index - 1) * continuationSteps
+      const end = offset + (index === 0 ? firstPageSteps : continuationSteps)
       const title = index ? `${activity.title} (suite)` : activity.title
       const items = [{
         ...item,

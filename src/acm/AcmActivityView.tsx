@@ -10,7 +10,7 @@ function StepPhoto({ src, alt, nextFold }: { src: string; alt: string; nextFold?
   const dx = to[0] - from[0]
   const dy = (to[1] - from[1]) / ratio
   return (
-    <div className="acm-fold-photo" style={{ maxWidth: `calc(var(--acm-photo-height) * ${ratio})` }}>
+    <div className="acm-fold-photo" style={{ maxWidth: `calc(var(--acm-photo-height) * ${ratio})`, aspectRatio: ratio }}>
       {photo}
       <span className="acm-fold-label" aria-hidden="true">Pli suivant</span>
       <span
@@ -34,28 +34,30 @@ export function AcmActivityView({ activity, stepOffset = 0 }: { activity: AcmAct
     <div className={`acm-activity acm-${activity.theme}`}>
       {stepOffset === 0 && (
         <div className="acm-materials">
-          <div>
-            <h3>Matériel</h3>
-            <ul>
-              {activity.materials.map((material) => <li key={material}>{material}</li>)}
-            </ul>
-          </div>
+          <h3>Matériel</h3>
           <span className="acm-duration">Environ {activity.minutes} min</span>
+          <ul>
+            {activity.materials.map((material) => <li key={material}>{material}</li>)}
+          </ul>
         </div>
       )}
-      <ol className={illustrations ? 'acm-steps has-visuals' : 'acm-steps'} aria-label="Étapes" start={stepOffset + 1}>
+      <ol className="acm-steps" role="list" aria-label="Étapes" start={stepOffset + 1}>
         {activity.steps.map((step, index) => {
           const visual = illustrations?.[index]
           return (
             <li key={step}>
-              <span>{step}</span>
-              {visual?.src !== undefined && <StepPhoto {...visual} />}
-              {visual && 'brief' in visual && (
-                <div className="acm-photo-placeholder">
-                  <strong>Photo à générer</strong>
-                  <span>{visual.brief}</span>
+              <span className="acm-step-number">{stepOffset + index + 1}</span>
+              {visual && (
+                <div className="acm-step-visual">
+                  {'brief' in visual ? (
+                    <div className="acm-photo-placeholder">
+                      <strong>Photo à générer</strong>
+                      <span>{visual.brief}</span>
+                    </div>
+                  ) : <StepPhoto {...visual} />}
                 </div>
               )}
+              <p className="acm-step-text">{step}</p>
             </li>
           )
         })}

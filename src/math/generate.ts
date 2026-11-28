@@ -873,7 +873,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
 
     if (page.domain === 'acm') {
-      out.push(...paginateAcmWorksheet(worksheet).map((sheet) => ({ ...sheet, configIndex: index })))
+      const singleRow = page.worksheetPaper === 'a5' || (logisticsLayout?.fontScale ?? 1) > 1.25
+      out.push(...paginateAcmWorksheet(worksheet, singleRow).map((sheet) => ({ ...sheet, configIndex: index })))
       return
     }
 
