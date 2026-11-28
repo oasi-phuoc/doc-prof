@@ -2849,28 +2849,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande rouge de 28 cm et trois petites bandes roses de 10 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande rouge et trois petites bandes roses sont alignées sous la règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-2-enrouler-une-bande-rose.webp",
+        "alt": "Une main tient le crayon. L’autre guide une bande rose autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer trois boucles roses de 10 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-3-former-les-boucles-roses.webp",
+        "alt": "Trois petites boucles roses sont séparées sur la table. Un doigt tient le bout de l’une d’elles."
       },
       {
-        "brief": "V rouge aux deux extrémités roulées vers l’intérieur et trois boucles roses à côté."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-4-former-le-v.webp",
+        "alt": "Une seule bande rouge forme un V en bas, avec ses deux bouts roulés vers l’intérieur. Les trois boucles roses sont à côté."
       },
       {
-        "brief": "Cœur rouge ouvert dans sa partie basse, courbes jointes en haut."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-5-joindre-les-deux-rouleaux.webp",
+        "alt": "Une petite goutte de colle réunit les deux rouleaux rouges au sommet du cœur. L’intérieur du cœur est encore vide."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Cœur en bande roulée ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-6-coller-le-contour.webp",
+        "alt": "Une main soulève la pointe du cœur. Du côté du carton, un filet de colle suit le bas du V."
       },
       {
-        "brief": "Cœur rouge délimité par une seule bande, trois spirales roses dans le creux."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-7-placer-les-boucles-roses.webp",
+        "alt": "Un doigt place l’une des trois boucles roses à l’intérieur du cœur rouge."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Cœur en bande roulée » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-coeur-ouvert/etape-8-coeur-termine.webp",
+        "alt": "Le cœur terminé est formé par une bande rouge aux deux bouts roulés. Trois petites boucles roses se trouvent à l’intérieur."
       }
     ]
   },
@@ -2900,28 +2908,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande rouge de 34 cm et quatre bandes noires de 8 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande rouge et quatre petites bandes noires sont alignées sous une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-2-enrouler-la-bande-rouge.webp",
+        "alt": "Les doigts guident la bande rouge autour du crayon. Les bords de la bande restent alignés."
       },
       {
-        "brief": "Sur la table, montrer une boucle rouge de 28 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-3-former-le-corps-rond.webp",
+        "alt": "Un doigt maintient le bout d’une grande boucle rouge à plat sur la table."
       },
       {
-        "brief": "Un grand cercle rouge et quatre petits disques noirs."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-4-preparer-les-disques-noirs.webp",
+        "alt": "Une grande boucle rouge est séparée de quatre petits disques noirs serrés."
       },
       {
-        "brief": "Coccinelle ronde avec tête visible et trois points noirs posés par-dessus les spires."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-5-placer-la-tete-et-les-points.webp",
+        "alt": "Un disque noir touche le haut du corps rouge. Les trois autres disques sont répartis sur les spires rouges."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Coccinelle aux points roulés ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-6-coller-un-point.webp",
+        "alt": "Une main soulève un petit disque noir et montre la colle sous son bord."
       },
       {
-        "brief": "Coccinelle terminée, avec deux antennes minces et trois points noirs visibles."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-7-poser-les-antennes.webp",
+        "alt": "Les deux antennes noires s’écartent depuis la tête. Les trois points sont visibles sur le corps rouge."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Coccinelle aux points roulés » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-coccinelle/etape-8-coccinelle-terminee.webp",
+        "alt": "La coccinelle terminée a un corps rouge rond, trois points noirs, une tête noire et deux fines antennes."
       }
     ]
   },
