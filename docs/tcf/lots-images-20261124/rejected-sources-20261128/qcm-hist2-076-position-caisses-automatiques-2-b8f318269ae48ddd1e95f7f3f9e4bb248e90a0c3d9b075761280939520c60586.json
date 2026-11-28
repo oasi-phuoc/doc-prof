@@ -1,0 +1,113 @@
+{
+  "id": "qcm-hist2-076-position-caisses-automatiques-2",
+  "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même borne d’encaissement automatique avec écran, lecteur et plateau à sacs, des caisses à délimiter des simples rayons. Magasin peint en coupe oblique, même accès au rez-de-chaussée et perspective comparables. Aucun numéro. Les mêmes bornes sont tout près de l’entrée du magasin, avant les rayons. Aucun dispositif au fond. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-1.png",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+  ],
+  "packet": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json",
+  "job_spec": {
+    "id": "qcm-hist2-076-position-caisses-automatiques-2",
+    "desc": "Les mêmes bornes sont tout près de l’entrée du magasin, avant les rayons. Aucun dispositif au fond.",
+    "type": "Scène",
+    "seed": "qcm-hist2-076-position-caisses-automatiques-1",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png",
+    "refs": [
+      "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même borne d’encaissement automatique avec écran, lecteur et plateau à sacs, des caisses à délimiter des simples rayons. Magasin peint en coupe oblique, même accès au rez-de-chaussée et perspective comparables. Aucun numéro. Les mêmes bornes sont tout près de l’entrée du magasin, avant les rayons. Aucun dispositif au fond.",
+    "status": "pending_generation",
+    "question_key": "tcf-a2j-s2-co-1#14",
+    "choice": 2
+  },
+  "question_context": {
+    "key": "tcf-a2j-s2-co-1#14",
+    "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+    "exercise": "tcf-a2j-s2-co-1",
+    "question": 14,
+    "level": "A1-A2",
+    "source": "Le magasin va fermer ses portes dans 20 minutes. Merci de terminer vos achats et de vous rapprocher des caisses automatiques situées au fond du magasin.",
+    "source_sha256": "94d744f93b1a6add0c337cb66b156d3f298499120eeb62bf3c3bdb140a8a15dd",
+    "semantic_sha256": "abc54c212b394743d1ffd8d5987b027c9cb350a804f2aa44ed059ee155a36ed5",
+    "audio": "/lib/audio/tcf/co/radio/les-annonces-publiques-2-4.mp3",
+    "audio_sha256": "1195a43e59b746551ffe59cb28405daf230dc931beabc7d1b8061c3b9665d5ec",
+    "question_snapshot": {
+      "enonce": "Où les caisses automatiques sont-elles situées ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Au fond du magasin",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "À l’entrée du magasin"
+        },
+        {
+          "id": "c",
+          "texte": "Au premier étage"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Au fond du magasin"
+        }
+      },
+      "audio": 4
+    },
+    "prior_context_review": {
+      "key": "tcf-a2j-s2-co-1#14",
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s2-co-1",
+      "question": 14,
+      "enonce": "Où les caisses automatiques sont-elles situées ?",
+      "labels": [
+        "Au fond du magasin",
+        "À l’entrée du magasin",
+        "Au premier étage"
+      ],
+      "status": "artwork_needed_contextual_locations",
+      "source_sha256": "94d744f93b1a6add0c337cb66b156d3f298499120eeb62bf3c3bdb140a8a15dd",
+      "audio": "/lib/audio/tcf/co/radio/les-annonces-publiques-2-4.mp3",
+      "review_index": 562,
+      "semantic_sha256": "abc54c212b394743d1ffd8d5987b027c9cb350a804f2aa44ed059ee155a36ed5",
+      "reviewed": true,
+      "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
+      "reason": "Le lieu, la position et les éventuels objets repères doivent être représentés ensemble. Une image du seul meuble ou du seul bâtiment ne suffit pas pour une relation spatiale.",
+      "brief": {
+        "context_question": "Où les caisses automatiques sont-elles situées ?",
+        "choices_to_illustrate": [
+          "Au fond du magasin",
+          "À l’entrée du magasin",
+          "Au premier étage"
+        ],
+        "source_bank": "src/tcf/content/a1-a2/co.json",
+        "source_exercise": "tcf-a2j-s2-co-1",
+        "source_question": 14,
+        "source_sha256": "94d744f93b1a6add0c337cb66b156d3f298499120eeb62bf3c3bdb140a8a15dd",
+        "constraints": [
+          "Relire la source complète liée avant génération et identifier précisément le sujet/objet du récit.",
+          "Trois illustrations distinctes ; mêmes objets et repères quand la relation spatiale change.",
+          "Style peint semi-réaliste validé, contours fins, paysage 4:3 exact, sujets entiers.",
+          "Réutiliser les images existantes seulement si le sens entier correspond ; aucune activation partielle.",
+          "Pas de prix, dates, jours ou mois ; pas de propriété privée ou de lien familial déduit de l’apparence.",
+          "Revue visuelle et corrigé synchronisé avant toute activation."
+        ]
+      }
+    }
+  },
+  "source_sha256": "b8f318269ae48ddd1e95f7f3f9e4bb248e90a0c3d9b075761280939520c60586",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "rejected",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Les caisses automatiques restent au fond du magasin ; seul un comptoir classique est ajouté à l’entrée. Les déplacer toutes au premier plan près de la porte et supprimer celles du fond."
+}

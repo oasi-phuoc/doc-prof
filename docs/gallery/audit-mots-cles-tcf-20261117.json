@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9388,
-    "visually_reviewed": 5837,
+    "total": 9406,
+    "visually_reviewed": 5855,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5642,
+      "TCF": 5660,
       "Vocabulaire": 2226,
       "Vie scolaire": 49
     }
@@ -163411,6 +163411,348 @@
       ],
       "review_note": "Portefeuille brun sur la tablette des toilettes, cuvette et lavabo visibles depuis le couloir du train. Petit schéma d’orientation à côté de la porte ; aucun portefeuille sur un siège ou sur un comptoir de bar. Pas de personne ajoutée.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-2.png",
+      "sha256": "1bacb86e6ee0534c471cccae7efd2fc9507a9984200465d044a1a5d1e7d05bed",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Thomas dépose son CV dans un restaurant",
+      "previous_keywords": "CV, restaurant, candidature, accueil",
+      "current_label": "Thomas dépose son CV dans un restaurant",
+      "current_keywords": "CV, restaurant, candidature, accueil",
+      "visual_label": "Thomas dépose son CV dans un restaurant",
+      "visual_keywords": [
+        "CV",
+        "restaurant",
+        "candidature",
+        "accueil"
+      ],
+      "review_note": "Même jeune homme en pull rouille et sac brun, même interlocutrice et feuille que le parent. Tables dressées, cuisine et carte illustrée identifient le restaurant ; les deux personnes se regardent et tiennent naturellement le document.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-3.png",
+      "sha256": "c46d376acffc62237ca04dbd2f7369d66a6e617a7454bff6cccd302f2f7c9e0c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Thomas dépose son CV dans une université",
+      "previous_keywords": "CV, université, candidature, accueil",
+      "current_label": "Thomas dépose son CV dans une université",
+      "current_keywords": "CV, université, candidature, accueil",
+      "visual_label": "Thomas dépose son CV dans une université",
+      "visual_keywords": [
+        "CV",
+        "université",
+        "candidature",
+        "accueil"
+      ],
+      "review_note": "Même duo et même CV. Hall avec livres, panneau d’orientation portant un pictogramme de diplôme et brochures de campus, sans biens immobiliers en vitrine ni menu. Supports et mains cohérents.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-2.png",
+      "sha256": "c9ea42d913a47883c33fce775ffeb12d402a842de97668a0a602503f2e41382a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un lieu de travail au centre de Genève",
+      "previous_keywords": "Genève, centre-ville, tram, lac",
+      "current_label": "Un lieu de travail au centre de Genève",
+      "current_keywords": "Genève, centre-ville, tram, lac",
+      "visual_label": "Un lieu de travail au centre de Genève",
+      "visual_keywords": [
+        "Genève",
+        "centre-ville",
+        "tram",
+        "lac"
+      ],
+      "review_note": "Bâtiments denses, tram urbain et jet d’eau reconnaissable au bord du lac. Devanture similaire au parent mais contexte urbain, distinct du village valaisan et du front de mer.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-3.png",
+      "sha256": "e26e0555d51ab7b63697855f7f469bf4dfb845252b64306c626146a509406228",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un lieu de travail dans une station balnéaire",
+      "previous_keywords": "station balnéaire, mer, commerce, promenade",
+      "current_label": "Un lieu de travail dans une station balnéaire",
+      "current_keywords": "station balnéaire, mer, commerce, promenade",
+      "visual_label": "Un lieu de travail dans une station balnéaire",
+      "visual_keywords": [
+        "station balnéaire",
+        "mer",
+        "commerce",
+        "promenade"
+      ],
+      "review_note": "Devanture de même type au bord d’une promenade littorale, mer et plage visibles. Pas de centre urbain genevois ni de village de montagne comme lieu principal.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-2.png",
+      "sha256": "2bb7e6caa5707cb55fa9093ba911f8a6ed7cbeb6f29d18ab467203d5991d60c0",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des livres anciens dans l’espace multimédia",
+      "previous_keywords": "livres anciens, manuscrits, multimédia, ordinateurs",
+      "current_label": "Des livres anciens dans l’espace multimédia",
+      "current_keywords": "livres anciens, manuscrits, multimédia, ordinateurs",
+      "visual_label": "Des livres anciens dans l’espace multimédia",
+      "visual_keywords": [
+        "livres anciens",
+        "manuscrits",
+        "multimédia",
+        "ordinateurs"
+      ],
+      "review_note": "Les mêmes livres reliés et manuscrits sont visibles dans des vitrines ; écrans, tablettes et postes informatiques identifient la zone multimédia proposée en leurre. Aucun montant ou date.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-3.png",
+      "sha256": "1885d04847447391460725b9106059b635aa40736227f0a709e70217ff398256",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des livres anciens près de l’atelier Petits Chefs",
+      "previous_keywords": "livres anciens, manuscrits, atelier de cuisine, Petits Chefs",
+      "current_label": "Des livres anciens près de l’atelier Petits Chefs",
+      "current_keywords": "livres anciens, manuscrits, atelier de cuisine, Petits Chefs",
+      "visual_label": "Des livres anciens près de l’atelier Petits Chefs",
+      "visual_keywords": [
+        "livres anciens",
+        "manuscrits",
+        "atelier de cuisine",
+        "Petits Chefs"
+      ],
+      "review_note": "Les mêmes collections que le parent côtoient un plan de travail de cuisine avec tabliers, ustensiles, bols et tabourets pour atelier. Le lieu et les collections sont ensemble dans un seul fichier.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-2.png",
+      "sha256": "51582f6fcfd3e71a424aa3cddfc507dc15df88556447bcf7360ef7b72a70cabc",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un marché dans le hall de la gare",
+      "previous_keywords": "marché, gare, étals, train",
+      "current_label": "Un marché dans le hall de la gare",
+      "current_keywords": "marché, gare, étals, train",
+      "visual_label": "Un marché dans le hall de la gare",
+      "visual_keywords": [
+        "marché",
+        "gare",
+        "étals",
+        "train"
+      ],
+      "review_note": "Même famille d’étals de légumes et de pain, sous une verrière de gare avec train et voie visibles. Pas d’église ou de musée dans le cadre principal.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-3.png",
+      "sha256": "ec6287d6dc7e4c29ad44786f31f660aadf1080ff973f93127b04447bce69e694",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un marché à l’entrée du musée",
+      "previous_keywords": "marché, musée, entrée, étals",
+      "current_label": "Un marché à l’entrée du musée",
+      "current_keywords": "marché, musée, entrée, étals",
+      "visual_label": "Un marché à l’entrée du musée",
+      "visual_keywords": [
+        "marché",
+        "musée",
+        "entrée",
+        "étals"
+      ],
+      "review_note": "Les étals sont immédiatement devant l’entrée d’un bâtiment de musée, signalé par deux bannières à pictogramme culturel. La façade ne porte pas MAIRIE ; aucun clocher ni train. Image entière relue en grand.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-3.png",
+      "sha256": "82a917c90b8d7eb1b391f3912ffd201db4b1398fa57e546254ff26761efd9bcf",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Le règlement sur un support au bord du parking",
+      "previous_keywords": "règlement, parking, support bleu",
+      "current_label": "Le règlement sur un support au bord du parking",
+      "current_keywords": "règlement, parking, support bleu",
+      "visual_label": "Le règlement sur un support au bord du parking",
+      "visual_keywords": [
+        "règlement",
+        "parking",
+        "support bleu"
+      ],
+      "review_note": "Même feuille blanche à bouclier turquoise et six lignes grises que les deux autres choix. Le support repose sur une borne près de places de stationnement et de voitures. Aucun personnage ni autre règlement ajouté.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-2.png",
+      "sha256": "1e5fa07c0d83e337bbec81c39724dbdf95b299dfe26180936d11de7c7d55d416",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Acheter des places au guichet de la mairie",
+      "previous_keywords": "places, concert, mairie, guichet",
+      "current_label": "Acheter des places au guichet de la mairie",
+      "current_keywords": "places, concert, mairie, guichet",
+      "visual_label": "Acheter des places au guichet de la mairie",
+      "visual_keywords": [
+        "places",
+        "concert",
+        "mairie",
+        "guichet"
+      ],
+      "review_note": "Transaction physique entre deux femmes au guichet municipal ; mairie et drapeaux visibles dehors. Pochette de chanteuse et billets sans prix sur le comptoir. Aucun site Internet consulté dans ce choix.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-2.png",
+      "sha256": "8bb35f2075feff4154327d78c1f9b34bd374570c14fcacc2af5c9bb03e38e0fe",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une personne patine librement sur la glace",
+      "previous_keywords": "patinage, glace, patins",
+      "current_label": "Une personne patine librement sur la glace",
+      "current_keywords": "patinage, glace, patins",
+      "visual_label": "Une personne patine librement sur la glace",
+      "visual_keywords": [
+        "patinage",
+        "glace",
+        "patins"
+      ],
+      "review_note": "Une seule patineuse glisse sur un plan d’eau gelé, sans crosse, palet, but ou équipe. Casque et tenue de club sont compatibles avec du patinage libre ; patins en appui naturel.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-2.png",
+      "sha256": "88a8243a172a8cd2fa3d8b184a873a6cdafdeab6773cace73be1446de17d14a7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un groupe se produit dans un théâtre",
+      "previous_keywords": "concert, théâtre, scène, musiciens",
+      "current_label": "Un groupe se produit dans un théâtre",
+      "current_keywords": "concert, théâtre, scène, musiciens",
+      "visual_label": "Un groupe se produit dans un théâtre",
+      "visual_keywords": [
+        "concert",
+        "théâtre",
+        "scène",
+        "musiciens"
+      ],
+      "review_note": "Le même trio guitare, djembé et flûte que le parent joue devant des rangées de public. Rideaux rouges, scène et décor de théâtre, sans ciel de place publique ni matériel sportif.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-3.png",
+      "sha256": "b31c185ac76d900a74b07d5f1f769cda81a77e52f5eb1b40bb37e1bc1815695b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un groupe se produit dans un gymnase",
+      "previous_keywords": "concert, gymnase, scène, musiciens",
+      "current_label": "Un groupe se produit dans un gymnase",
+      "current_keywords": "concert, gymnase, scène, musiciens",
+      "visual_label": "Un groupe se produit dans un gymnase",
+      "visual_keywords": [
+        "concert",
+        "gymnase",
+        "scène",
+        "musiciens"
+      ],
+      "review_note": "Même trio, mêmes tenues et instruments. Lignes de terrain, panier, cage de but et espaliers rendent le gymnase visible derrière la scène temporaire. Aucun rideau de théâtre.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png",
+      "sha256": "0b2d94e9f8536eb7946e17e75e68c6c5a5e26835cdd7eac38669ff18332093a9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un rassemblement dans la cour d’un lycée",
+      "previous_keywords": "rassemblement, lycée, cour, animaux",
+      "current_label": "Un rassemblement dans la cour d’un lycée",
+      "current_keywords": "rassemblement, lycée, cour, animaux",
+      "visual_label": "Un rassemblement dans la cour d’un lycée",
+      "visual_keywords": [
+        "rassemblement",
+        "lycée",
+        "cour",
+        "animaux"
+      ],
+      "review_note": "Même trio central que le parent, avec public varié et panneaux illustrés d’animaux. La façade et les fenêtres de classes identifient la cour scolaire ; le stade et la mairie ne sont pas montrés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png",
+      "sha256": "b5dea87aae76fa512931d632fbb72fc13edbcd1c0b07ed9849f7e49c6a239cbe",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un rassemblement à l’entrée d’un stade",
+      "previous_keywords": "rassemblement, stade, entrée, animaux",
+      "current_label": "Un rassemblement à l’entrée d’un stade",
+      "current_keywords": "rassemblement, stade, entrée, animaux",
+      "visual_label": "Un rassemblement à l’entrée d’un stade",
+      "visual_keywords": [
+        "rassemblement",
+        "stade",
+        "entrée",
+        "animaux"
+      ],
+      "review_note": "Même trio au premier plan, public et panneaux d’animaux. Portail, terrain et tribunes du stade sont visibles ensemble, sans façade de lycée ou mairie comme repère principal.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-grand-huit-corrigees-1.png",
+      "sha256": "0672896e965fc028d27b7d924ebba6516a745dbdba164039fa10ecbf5157f4e3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Lunettes, bijoux et appareil photo rangés dans un sac au manège",
+      "previous_keywords": "lunettes, bijoux, appareil photo, sac, montagnes russes",
+      "current_label": "Lunettes, bijoux et appareil photo rangés dans un sac au manège",
+      "current_keywords": "lunettes, bijoux, appareil photo, sac, montagnes russes",
+      "visual_label": "Lunettes, bijoux et appareil photo rangés dans un sac au manège",
+      "visual_keywords": [
+        "lunettes",
+        "bijoux",
+        "appareil photo",
+        "sac",
+        "montagnes russes"
+      ],
+      "review_note": "Les trois familles énumérées dans l’audio sont visibles ensemble dans le sac bleu ouvert : lunettes, collier et appareil photo compact. Voiture rouge de montagnes russes avec barres de retenue et rails courbes en arrière-plan. Cahier, stylo, trousse et locomotive de promenade supprimés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-093-stand-photo-grand-huit-corrige-1.png",
+      "sha256": "0ee1b0802f8ee6180383a20a7231cd985f85f85c9d4666dcdbf85a7a4a4f57a6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "La photo du grand huit au stand de sortie",
+      "previous_keywords": "photo, montagnes russes, stand, sortie",
+      "current_label": "La photo du grand huit au stand de sortie",
+      "current_keywords": "photo, montagnes russes, stand, sortie",
+      "visual_label": "La photo du grand huit au stand de sortie",
+      "visual_keywords": [
+        "photo",
+        "montagnes russes",
+        "stand",
+        "sortie"
+      ],
+      "review_note": "Une grande photo illustrée de deux passagers fictifs dans une voiture rouge est sur le comptoir. Stand près de la sortie, pictogramme de sortie et rails de montagnes russes visibles. Aucun mug ou sac souvenir substitué à la photo, aucun prix.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-095-nourriture-chat-placard-corrigee-1.png",
+      "sha256": "a75c7b51a9df969d5d3ec3928f24b5f5773bf07e198980b593fdcb441bf30010",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Pâtée et croquettes pour chat dans le placard de l’entrée",
+      "previous_keywords": "chat, pâtée, croquettes, placard, entrée",
+      "current_label": "Pâtée et croquettes pour chat dans le placard de l’entrée",
+      "current_keywords": "chat, pâtée, croquettes, placard, entrée",
+      "visual_label": "Pâtée et croquettes pour chat dans le placard de l’entrée",
+      "visual_keywords": [
+        "chat",
+        "pâtée",
+        "croquettes",
+        "placard",
+        "entrée"
+      ],
+      "review_note": "Le paquet et les boîtes montrent des pictogrammes de chat et les deux nourritures ; quelques croquettes dans une coupelle. L’étagère appartient au placard ouvert contigu à la porte d’entrée et aux chaussures. Aucun lait ni sac de voyage.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json"
     }
   ]
 }

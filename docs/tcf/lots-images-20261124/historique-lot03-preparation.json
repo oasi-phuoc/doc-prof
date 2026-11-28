@@ -6729,36 +6729,6 @@
       "choice": 1
     },
     {
-      "id": "qcm-hist3-047-metier-musique-frere-2",
-      "desc": "Il dirige un orchestre symphonique avec baguette et pupitres, debout sur un petit podium.",
-      "type": "Scène",
-      "seed": "qcm-hist3-047-metier-musique-frere-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même musicien de fiction, peau claire et cheveux bruns bouclés à mi-longueur, grand et fin, sans ressemblance recherchée avec une personne réelle. Le rôle doit se lire dans l’action. Il dirige un orchestre symphonique avec baguette et pupitres, debout sur un petit podium.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s6-co-2#10",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-047-metier-musique-frere-3",
-      "desc": "Il est luthier dans un atelier de bois calme, debout à un établi et examinant un violon à côté de ses outils.",
-      "type": "Scène",
-      "seed": "qcm-hist3-047-metier-musique-frere-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même musicien de fiction, peau claire et cheveux bruns bouclés à mi-longueur, grand et fin, sans ressemblance recherchée avec une personne réelle. Le rôle doit se lire dans l’action. Il est luthier dans un atelier de bois calme, debout à un établi et examinant un violon à côté de ses outils.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s6-co-2#10",
-      "choice": 3
-    },
-    {
       "id": "qcm-hist3-048-metier-henri-pick-1",
       "desc": "Pizzaiolo vêtu d’un tablier, il prépare une pizza sur un plan de travail fariné, avec pelle et four de pizzeria derrière.",
       "type": "Scène",
@@ -6774,21 +6744,6 @@
       "choice": 1
     },
     {
-      "id": "qcm-hist3-048-metier-henri-pick-2",
-      "desc": "Critique littéraire, il annote un roman dans un espace de rédaction avec carnet d’articles et piles de livres.",
-      "type": "Scène",
-      "seed": "qcm-hist3-048-metier-henri-pick-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Critique littéraire, il annote un roman dans un espace de rédaction avec carnet d’articles et piles de livres.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s6-co-4#5",
-      "choice": 2
-    },
-    {
       "id": "qcm-hist3-048-metier-henri-pick-3",
       "desc": "Éditeur, il échange avec une collègue autour de maquettes, épreuves et couvertures dans une maison d’édition.",
       "type": "Scène",
@@ -6801,51 +6756,6 @@
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Éditeur, il échange avec une collègue autour de maquettes, épreuves et couvertures dans une maison d’édition.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s6-co-4#5",
-      "choice": 3
-    },
-    {
-      "id": "qcm-hist3-049-metier-julia-1",
-      "desc": "Chorégraphe, elle montre un geste à trois danseurs qui reprennent son mouvement dans un studio de répétition. La position de chaque personne est lisible.",
-      "type": "Scène",
-      "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Chorégraphe, elle montre un geste à trois danseurs qui reprennent son mouvement dans un studio de répétition. La position de chaque personne est lisible.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s7-co-1#10",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-049-metier-julia-2",
-      "desc": "Journaliste, elle mène un entretien dans une petite salle, micro et carnet au premier plan.",
-      "type": "Scène",
-      "seed": "qcm-hist3-049-metier-julia-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Journaliste, elle mène un entretien dans une petite salle, micro et carnet au premier plan.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s7-co-1#10",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-049-metier-julia-3",
-      "desc": "Costumière, elle présente un costume sur mannequin d’atelier et ajuste un tissu lors d’une répétition.",
-      "type": "Scène",
-      "seed": "qcm-hist3-049-metier-julia-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Costumière, elle présente un costume sur mannequin d’atelier et ajuste un tissu lors d’une répétition.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s7-co-1#10",
       "choice": 3
     },
     {
@@ -7029,51 +6939,6 @@
       "choice": 3
     },
     {
-      "id": "qcm-hist3-054-metier-gaspard-film-1",
-      "desc": "Il chante dans un micro filaire sur une petite scène intime, avec éclairage doux et accompagnement de fond discret.",
-      "type": "Scène",
-      "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il chante dans un micro filaire sur une petite scène intime, avec éclairage doux et accompagnement de fond discret.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s11-co-2#10",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-054-metier-gaspard-film-2",
-      "desc": "Il fait un reportage dans une rue calme, micro de journaliste et carnet, devant une petite caméra tenue par une autre personne.",
-      "type": "Scène",
-      "seed": "qcm-hist3-054-metier-gaspard-film-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il fait un reportage dans une rue calme, micro de journaliste et carnet, devant une petite caméra tenue par une autre personne.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s11-co-2#10",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-054-metier-gaspard-film-3",
-      "desc": "Il donne un cours en salle de classe et s’adresse à des élèves avec tableau derrière et livres posés.",
-      "type": "Scène",
-      "seed": "qcm-hist3-054-metier-gaspard-film-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il donne un cours en salle de classe et s’adresse à des élèves avec tableau derrière et livres posés.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s11-co-2#10",
-      "choice": 3
-    },
-    {
       "id": "qcm-hist3-055-metier-pere-lucy-1",
       "desc": "Rappeur connu, il se produit au micro devant le public d’une grande salle, deux éclairages chauds et une foule composée de silhouettes distinctes.",
       "type": "Scène",
@@ -7132,36 +6997,6 @@
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s11-co-4#6",
       "choice": 1
-    },
-    {
-      "id": "qcm-hist3-056-lieu-travail-pere-sarah-2",
-      "desc": "Entrée d’un hôpital, hall de soins et petit pictogramme de santé.",
-      "type": "Scène",
-      "seed": "qcm-hist3-056-lieu-travail-pere-sarah-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même père d’origine sud-asiatique d’une cinquantaine d’années, de taille moyenne, yeux sombres et cheveux grisonnants, arrivant devant son lieu de travail. Les lieux se distinguent par leur accès et non par un drapeau national inventé. Entrée d’un hôpital, hall de soins et petit pictogramme de santé.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s11-co-4#6",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-056-lieu-travail-pere-sarah-3",
-      "desc": "Entrée d’une boulangerie, pain sur étagères et vitrine de viennoiseries.",
-      "type": "Scène",
-      "seed": "qcm-hist3-056-lieu-travail-pere-sarah-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même père d’origine sud-asiatique d’une cinquantaine d’années, de taille moyenne, yeux sombres et cheveux grisonnants, arrivant devant son lieu de travail. Les lieux se distinguent par leur accès et non par un drapeau national inventé. Entrée d’une boulangerie, pain sur étagères et vitrine de viennoiseries.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s11-co-4#6",
-      "choice": 3
     },
     {
       "id": "qcm-hist3-057-informations-numismatique-1",
@@ -7254,49 +7089,18 @@
       "choice": 3
     },
     {
-      "id": "qcm-hist3-059-atelier-couturiere-adolescence-1",
-      "desc": "Elle visite l’atelier domestique d’une couturière plus âgée, petite, cheveux noirs et gris attachés, qui travaille avec machine, patron et tissu. L’adolescente regarde depuis une place distincte.",
+      "id": "qcm-hist3-059-atelier-couturiere-adolescence-2",
+      "desc": "Une usine de fabrication automobile, avec chaîne d’assemblage de carrosseries et bras robotisés dans un vaste hall industriel, sans atelier de couture ni cinéma.",
       "type": "Scène",
       "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Anne-Laure de fiction à l’adolescence garde ses cheveux bruns bouclés et sa silhouette grande et fine dans les trois choix. L’action est un souvenir distinct de l’interview adulte. Elle visite l’atelier domestique d’une couturière plus âgée, petite, cheveux noirs et gris attachés, qui travaille avec machine, patron et tissu. L’adolescente regarde depuis une place distincte.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s12-co-4#2",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-059-atelier-couturiere-adolescence-2",
-      "desc": "Elle visite une usine automobile, avec carrosserie sur une chaîne et éclairage d’atelier, depuis une zone piétonne.",
-      "type": "Scène",
-      "seed": "qcm-hist3-059-atelier-couturiere-adolescence-1",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
       "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Anne-Laure de fiction à l’adolescence garde ses cheveux bruns bouclés et sa silhouette grande et fine dans les trois choix. L’action est un souvenir distinct de l’interview adulte. Elle visite une usine automobile, avec carrosserie sur une chaîne et éclairage d’atelier, depuis une zone piétonne.",
+      "prompt": "Illustration unique PNG natif 1448 × 1086 en paysage 4:3 exact, peinture mate semi-réaliste à contours fins du style TCF. Uniquement une chaîne industrielle d’assemblage automobile, voitures partiellement assemblées sur convoyeur, bras robotisés, grands portiques et charpente métallique. La référence sert seulement au style pictural : reconstruire entièrement l’architecture industrielle, sans restaurant, table de repas, chaise de restaurant, vaisselle, mairie, enseigne, personne ou prix.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s12-co-4#2",
       "choice": 2
-    },
-    {
-      "id": "qcm-hist3-059-atelier-couturiere-adolescence-3",
-      "desc": "Elle entre dans une salle de cinéma avec rangées de fauteuils et écran, sous éclairage doux avant la séance.",
-      "type": "Scène",
-      "seed": "qcm-hist3-059-atelier-couturiere-adolescence-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Anne-Laure de fiction à l’adolescence garde ses cheveux bruns bouclés et sa silhouette grande et fine dans les trois choix. L’action est un souvenir distinct de l’interview adulte. Elle entre dans une salle de cinéma avec rangées de fauteuils et écran, sous éclairage doux avant la séance.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s12-co-4#2",
-      "choice": 3
     },
     {
       "id": "qcm-hist3-061-vetements-collecte-1",
@@ -8092,8 +7896,8 @@
       ],
       "paths": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-3.png"
+        "/lib/images/tcf/catalogue/metiers/chef-d-orchestre.webp",
+        "/lib/images/tcf/catalogue/metiers/luthier.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -8108,7 +7912,7 @@
       ],
       "paths": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-2.png",
+        "/lib/images/tcf/catalogue/metiers/critique-litteraire.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-3.png"
       ],
       "status": "proposed_not_activated"
@@ -8123,9 +7927,9 @@
         "Costumière"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-3.png"
+        "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+        "/lib/images/tcf/qcm-audit/co57-journaliste.webp",
+        "/lib/images/tcf/catalogue/metiers/costumiere.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -8203,9 +8007,9 @@
         "Professeur"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-3.png"
+        "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+        "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png",
+        "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -8236,8 +8040,8 @@
       ],
       "paths": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-3.png"
+        "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png"
       ],
       "status": "proposed_not_activated"
     },
@@ -8283,9 +8087,9 @@
         "Une salle de cinéma"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-1.png",
+        "/lib/images/tcf/catalogue/metiers/couturiere.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-3.png"
+        "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -9029,6 +8833,149 @@
       "choice": 1,
       "width": 1448,
       "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/chef-d-orchestre.webp",
+      "label": "Chef d'orchestre",
+      "sha256": "ace3b2e2026c8a494c6814aa9e359944fcb02be67d6e3afffcf7e0454e7dd8e2",
+      "status": "visually_reviewed",
+      "review_note": "Homme dirigeant des musiciens avec baguette et pupitre : profession entière et genre masculin du choix. Illustration de métier générique, sans prétendre représenter le frère réel d’Angèle.",
+      "question_index": 47,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/luthier.webp",
+      "label": "Luthier",
+      "sha256": "e81183aa8c15a2da5b530191aa80184633bcffa8ad65b65a3adc01eceba98810",
+      "status": "visually_reviewed",
+      "review_note": "Homme travaillant un violon sur un établi avec outils et instruments en cours de fabrication. Métier masculin identifiable, personnage générique.",
+      "question_index": 47,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/critique-litteraire.webp",
+      "label": "Critique littéraire",
+      "sha256": "39dd2077d2772236552f60132f5b0efb2f782abeac8878d40f2a37603b3267b4",
+      "status": "visually_reviewed",
+      "review_note": "Homme prenant des notes de lecture devant un livre ouvert. Illustration générique de critique littéraire ; aucun portrait d’acteur ou du personnage Henri Pick.",
+      "question_index": 48,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+      "label": "Chorégraphe",
+      "sha256": "bd070c02d4912f63a63652994b6c87e85e30eb9ca792eed5087ad40cfd10c131",
+      "status": "visually_reviewed",
+      "review_note": "Femme devant deux danseurs dans un studio et donnant une direction de mouvement, rôle de chorégraphe montré par le travail avec le groupe. Illustration du futur métier, sans portrait de Julia ni âge futur déduit.",
+      "question_index": 49,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co57-journaliste.webp",
+      "label": "Journaliste",
+      "sha256": "5ed38581c52342390feb77b79e03ebd062587abd6a95dabd23a11100068dca10",
+      "status": "visually_reviewed",
+      "review_note": "Femme avec micro, carnet et caméra de reportage sur trépied. Métier féminin du choix, personnage entier, style peint mat de la banque.",
+      "question_index": 49,
+      "choice": 2,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/costumiere.webp",
+      "label": "Costumière",
+      "sha256": "ab5be8a5867b7b53a6a173b9e643aa56c62e46c7c956af69df001c74ea1bb4ef",
+      "status": "visually_reviewed",
+      "review_note": "Femme cousant un tissu près d’un costume sur mannequin, patrons et éclairage de spectacle. Le métier de costumière est visible.",
+      "question_index": 49,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+      "label": "Chanteur",
+      "sha256": "4aad865f87880c83ebb8105bade549b65a8362cd6d0134d35d91a06adb02395a",
+      "status": "visually_reviewed",
+      "review_note": "Homme sur scène, chantant dans un microphone devant des sièges de public. Chanteur de variété générique, sans portrait de Nicolas Duvauchelle ou autre acteur.",
+      "question_index": 54,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png",
+      "label": "Journaliste",
+      "sha256": "7206105b7d01bc4551e50d000bd6118266a9880204c86316234b53802f61cba9",
+      "status": "visually_reviewed",
+      "review_note": "Homme en poste de reportage avec micro-casque, ordinateur et carnet devant un stade. Illustration de journaliste masculin, sans identité réelle inférée.",
+      "question_index": 54,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp",
+      "label": "Professeur",
+      "sha256": "48f7b99ce690bbbcd2b4a98b524ab2ef7deb0ea307aebe2c37407707f18bd358",
+      "status": "visually_reviewed",
+      "review_note": "Homme encadrant des élèves dans un gymnase scolaire, avec sifflet et mouvements expliqués. Illustration concrète du choix générique Professeur, via l’enseignement du sport.",
+      "question_index": 54,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
+      "label": "Dans un hôpital",
+      "sha256": "54fbc370b2e923fa99f4c65072d0db3943f3ce953076c06355a7dbedbd471054",
+      "status": "visually_reviewed",
+      "review_note": "Entrée d’un bâtiment portant HÔPITAL, avec personnel et patient. Le lieu de travail est identifiable ; personne n’est présentée comme le père réel de Sarah.",
+      "question_index": 56,
+      "choice": 2,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png",
+      "label": "Dans une boulangerie",
+      "sha256": "2a469d611af68ec1b5300639e533b862bc515f7aa6194602bc6d06fd25383ca6",
+      "status": "visually_reviewed",
+      "review_note": "Façade portant BOULANGERIE et pains dans les vitrines : le type de lieu entier est visible, sans personnage ni prix.",
+      "question_index": 56,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/couturiere.webp",
+      "label": "L'atelier d'une amie couturière de sa mère",
+      "sha256": "3ca9512ef628a84e535de20be87e3bfd0ff6b78d23406ba323d9ac337e368187",
+      "status": "visually_reviewed",
+      "review_note": "Atelier de couture avec couturière, machine, ciseaux, tissus, patrons et mannequin. Le lieu dont parle le souvenir est représenté sans prétendre montrer la mère, son amie réelle ou l’adolescente.",
+      "question_index": 59,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp",
+      "label": "Une salle de cinéma",
+      "sha256": "adc515d9fc36b54ddc69488999f2ccaf16f18ebfa441a2c1e481552e0b298303",
+      "status": "visually_reviewed",
+      "review_note": "Salle de cinéma avec écran de projection et fauteuils orientés vers celui-ci, public varié. Le lieu proposé en leurre est entier, sans atelier de couture.",
+      "question_index": 59,
+      "choice": 3,
+      "width": 1280,
+      "height": 960
     }
   ],
   "trio_review_notes": {
@@ -9038,7 +8985,9 @@
     "16": "L’audio compare les réductions sur trois familles : multimédia, musique, livres. Les trois images représentent uniquement ces catégories, et aucun montant ou pourcentage. Le taux le plus élevé est à retrouver dans l’audio, pas dans une étiquette de prix.",
     "34": "La source autorise déjeuner au restaurant Quatre étoiles et interdit les pique-niques. Une salle de restaurant, une mairie et des vestiaires illustrent trois types de lieux distincts. L’image du restaurant n’invente ni enseigne ni niveau de classement.",
     "38": "Le message invite à acheter des plantes pour l’été. Les trois choix montrent les plantes en pots d’une boutique, des vêtements d’hiver, et des billets de concert devant une scène. Les éléments réunis dans un fichier appartiennent à un seul choix ; aucun panneau commun aux trois réponses.",
-    "60": "La source corrige l’idée de travailler toujours en pleine nature : on travaille souvent dans un bureau. Les trois décors bureau, glacier et forêt sont entiers et distincts ; aucune profession ni nationalité déduite des personnages."
+    "60": "La source corrige l’idée de travailler toujours en pleine nature : on travaille souvent dans un bureau. Les trois décors bureau, glacier et forêt sont entiers et distincts ; aucune profession ni nationalité déduite des personnages.",
+    "49": "Les trois choix figurent des professions féminines : chorégraphe dirigeant des danseurs, journaliste en reportage, costumière préparant un costume. La source indique que Julia souhaite devenir chorégraphe et pas seulement danseuse. Ce sont des illustrations de métiers, pas trois portraits supposés de Julia ; leur âge et leur apparence ne sont pas attribués à l’adolescente.",
+    "54": "Les trois professions sont représentées par des personnages masculins : chanteur sur scène, journaliste en reportage, professeur encadrant des élèves. La source présente Gaspard comme chanteur de variété. Les illustrations sont des métiers génériques et n’inventent pas le visage ou la nationalité du personnage du film."
   },
   "ready_trios": [
     {
@@ -9216,6 +9165,64 @@
       }
     },
     {
+      "index": 49,
+      "key": "tcf-ss-b1-s7-co-1#10",
+      "image_paths": [
+        "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+        "/lib/images/tcf/qcm-audit/co57-journaliste.webp",
+        "/lib/images/tcf/catalogue/metiers/costumiere.webp"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "Les trois choix figurent des professions féminines : chorégraphe dirigeant des danseurs, journaliste en reportage, costumière préparant un costume. La source indique que Julia souhaite devenir chorégraphe et pas seulement danseuse. Ce sont des illustrations de métiers, pas trois portraits supposés de Julia ; leur âge et leur apparence ne sont pas attribués à l’adolescente.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co57-journaliste.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/catalogue/metiers/costumiere.webp"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "key": "tcf-ss-b1-s11-co-2#10",
+      "image_paths": [
+        "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+        "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png",
+        "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "Les trois professions sont représentées par des personnages masculins : chanteur sur scène, journaliste en reportage, professeur encadrant des élèves. La source présente Gaspard comme chanteur de variété. Les illustrations sont des métiers génériques et n’inventent pas le visage ou la nationalité du personnage du film.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp"
+          }
+        ]
+      }
+    },
+    {
       "index": 60,
       "key": "tcf-ss-b1-s14-co-3#6",
       "image_paths": [
@@ -9247,13 +9254,13 @@
   ],
   "summary": {
     "target_trios": 61,
-    "prepared_trios": 7,
+    "prepared_trios": 9,
     "activated_trios": 0,
     "planned_trios": 61,
-    "planned_new_images": 160,
+    "planned_new_images": 147,
     "published_images": 11,
-    "images_still_to_finalize": 149,
-    "existing_distinct_reuses": 22
+    "images_still_to_finalize": 136,
+    "existing_distinct_reuses": 35
   },
   "remaining_asset_ids": [
     "qcm-hist3-001-rendez-vous-concert-2",
@@ -9364,14 +9371,8 @@
     "qcm-hist3-046-dedicaces-salon-bd-2",
     "qcm-hist3-046-dedicaces-salon-bd-3",
     "qcm-hist3-047-metier-musique-frere-1",
-    "qcm-hist3-047-metier-musique-frere-2",
-    "qcm-hist3-047-metier-musique-frere-3",
     "qcm-hist3-048-metier-henri-pick-1",
-    "qcm-hist3-048-metier-henri-pick-2",
     "qcm-hist3-048-metier-henri-pick-3",
-    "qcm-hist3-049-metier-julia-1",
-    "qcm-hist3-049-metier-julia-2",
-    "qcm-hist3-049-metier-julia-3",
     "qcm-hist3-050-appareil-photos-insta-1",
     "qcm-hist3-050-appareil-photos-insta-2",
     "qcm-hist3-050-appareil-photos-insta-3",
@@ -9384,24 +9385,17 @@
     "qcm-hist3-053-horaires-resumes-films-1",
     "qcm-hist3-053-horaires-resumes-films-2",
     "qcm-hist3-053-horaires-resumes-films-3",
-    "qcm-hist3-054-metier-gaspard-film-1",
-    "qcm-hist3-054-metier-gaspard-film-2",
-    "qcm-hist3-054-metier-gaspard-film-3",
     "qcm-hist3-055-metier-pere-lucy-1",
     "qcm-hist3-055-metier-pere-lucy-2",
     "qcm-hist3-055-metier-pere-lucy-3",
     "qcm-hist3-056-lieu-travail-pere-sarah-1",
-    "qcm-hist3-056-lieu-travail-pere-sarah-2",
-    "qcm-hist3-056-lieu-travail-pere-sarah-3",
     "qcm-hist3-057-informations-numismatique-1",
     "qcm-hist3-057-informations-numismatique-2",
     "qcm-hist3-057-informations-numismatique-3",
     "qcm-hist3-058-interview-styliste-1",
     "qcm-hist3-058-interview-styliste-2",
     "qcm-hist3-058-interview-styliste-3",
-    "qcm-hist3-059-atelier-couturiere-adolescence-1",
     "qcm-hist3-059-atelier-couturiere-adolescence-2",
-    "qcm-hist3-059-atelier-couturiere-adolescence-3",
     "qcm-hist3-061-vetements-collecte-1",
     "qcm-hist3-061-vetements-collecte-2",
     "qcm-hist3-061-vetements-collecte-3"
@@ -10388,6 +10382,240 @@
         "choice": 1
       },
       "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-047-metier-musique-frere-2",
+        "desc": "Il dirige un orchestre symphonique avec baguette et pupitres, debout sur un petit podium.",
+        "type": "Scène",
+        "seed": "qcm-hist3-047-metier-musique-frere-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même musicien de fiction, peau claire et cheveux bruns bouclés à mi-longueur, grand et fin, sans ressemblance recherchée avec une personne réelle. Le rôle doit se lire dans l’action. Il dirige un orchestre symphonique avec baguette et pupitres, debout sur un petit podium.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s6-co-2#10",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-047-metier-musique-frere-3",
+        "desc": "Il est luthier dans un atelier de bois calme, debout à un établi et examinant un violon à côté de ses outils.",
+        "type": "Scène",
+        "seed": "qcm-hist3-047-metier-musique-frere-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même musicien de fiction, peau claire et cheveux bruns bouclés à mi-longueur, grand et fin, sans ressemblance recherchée avec une personne réelle. Le rôle doit se lire dans l’action. Il est luthier dans un atelier de bois calme, debout à un établi et examinant un violon à côté de ses outils.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s6-co-2#10",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-048-metier-henri-pick-2",
+        "desc": "Critique littéraire, il annote un roman dans un espace de rédaction avec carnet d’articles et piles de livres.",
+        "type": "Scène",
+        "seed": "qcm-hist3-048-metier-henri-pick-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Critique littéraire, il annote un roman dans un espace de rédaction avec carnet d’articles et piles de livres.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s6-co-4#5",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-049-metier-julia-1",
+        "desc": "Chorégraphe, elle montre un geste à trois danseurs qui reprennent son mouvement dans un studio de répétition. La position de chaque personne est lisible.",
+        "type": "Scène",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Chorégraphe, elle montre un geste à trois danseurs qui reprennent son mouvement dans un studio de répétition. La position de chaque personne est lisible.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s7-co-1#10",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-049-metier-julia-2",
+        "desc": "Journaliste, elle mène un entretien dans une petite salle, micro et carnet au premier plan.",
+        "type": "Scène",
+        "seed": "qcm-hist3-049-metier-julia-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Journaliste, elle mène un entretien dans une petite salle, micro et carnet au premier plan.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s7-co-1#10",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-049-metier-julia-3",
+        "desc": "Costumière, elle présente un costume sur mannequin d’atelier et ajuste un tissu lors d’une répétition.",
+        "type": "Scène",
+        "seed": "qcm-hist3-049-metier-julia-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Julia imaginée quelques années plus tard, grande et fine à peau mate, cheveux bouclés ramenés en chignon bas. Les personnes qui l’accompagnent ont des morphologies et silhouettes distinctes. Costumière, elle présente un costume sur mannequin d’atelier et ajuste un tissu lors d’une répétition.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s7-co-1#10",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-054-metier-gaspard-film-1",
+        "desc": "Il chante dans un micro filaire sur une petite scène intime, avec éclairage doux et accompagnement de fond discret.",
+        "type": "Scène",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il chante dans un micro filaire sur une petite scène intime, avec éclairage doux et accompagnement de fond discret.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s11-co-2#10",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-054-metier-gaspard-film-2",
+        "desc": "Il fait un reportage dans une rue calme, micro de journaliste et carnet, devant une petite caméra tenue par une autre personne.",
+        "type": "Scène",
+        "seed": "qcm-hist3-054-metier-gaspard-film-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il fait un reportage dans une rue calme, micro de journaliste et carnet, devant une petite caméra tenue par une autre personne.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s11-co-2#10",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-054-metier-gaspard-film-3",
+        "desc": "Il donne un cours en salle de classe et s’adresse à des élèves avec tableau derrière et livres posés.",
+        "type": "Scène",
+        "seed": "qcm-hist3-054-metier-gaspard-film-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Gaspard de fiction, petit, peau claire, tête rasée, moustache et veste bleu foncé. Scènes originales sans reproduction d’un plan du film ni d’un comédien. Il donne un cours en salle de classe et s’adresse à des élèves avec tableau derrière et livres posés.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s11-co-2#10",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-056-lieu-travail-pere-sarah-2",
+        "desc": "Entrée d’un hôpital, hall de soins et petit pictogramme de santé.",
+        "type": "Scène",
+        "seed": "qcm-hist3-056-lieu-travail-pere-sarah-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même père d’origine sud-asiatique d’une cinquantaine d’années, de taille moyenne, yeux sombres et cheveux grisonnants, arrivant devant son lieu de travail. Les lieux se distinguent par leur accès et non par un drapeau national inventé. Entrée d’un hôpital, hall de soins et petit pictogramme de santé.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s11-co-4#6",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-056-lieu-travail-pere-sarah-3",
+        "desc": "Entrée d’une boulangerie, pain sur étagères et vitrine de viennoiseries.",
+        "type": "Scène",
+        "seed": "qcm-hist3-056-lieu-travail-pere-sarah-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même père d’origine sud-asiatique d’une cinquantaine d’années, de taille moyenne, yeux sombres et cheveux grisonnants, arrivant devant son lieu de travail. Les lieux se distinguent par leur accès et non par un drapeau national inventé. Entrée d’une boulangerie, pain sur étagères et vitrine de viennoiseries.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s11-co-4#6",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-059-atelier-couturiere-adolescence-1",
+        "desc": "Elle visite l’atelier domestique d’une couturière plus âgée, petite, cheveux noirs et gris attachés, qui travaille avec machine, patron et tissu. L’adolescente regarde depuis une place distincte.",
+        "type": "Scène",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Anne-Laure de fiction à l’adolescence garde ses cheveux bruns bouclés et sa silhouette grande et fine dans les trois choix. L’action est un souvenir distinct de l’interview adulte. Elle visite l’atelier domestique d’une couturière plus âgée, petite, cheveux noirs et gris attachés, qui travaille avec machine, patron et tissu. L’adolescente regarde depuis une place distincte.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s12-co-4#2",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-059-atelier-couturiere-adolescence-3",
+        "desc": "Elle entre dans une salle de cinéma avec rangées de fauteuils et écran, sous éclairage doux avant la séance.",
+        "type": "Scène",
+        "seed": "qcm-hist3-059-atelier-couturiere-adolescence-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Anne-Laure de fiction à l’adolescence garde ses cheveux bruns bouclés et sa silhouette grande et fine dans les trois choix. L’action est un souvenir distinct de l’interview adulte. Elle entre dans une salle de cinéma avec rangées de fauteuils et écran, sous éclairage doux avant la séance.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s12-co-4#2",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
     }
   ],
   "reuse_review_journal": [
@@ -10650,6 +10878,175 @@
       "height": 1086,
       "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-060-metiers-environnement-lieu-1.png",
       "key": "tcf-ss-b1-s14-co-3#6"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/chef-d-orchestre.webp",
+      "label": "Chef d'orchestre",
+      "sha256": "ace3b2e2026c8a494c6814aa9e359944fcb02be67d6e3afffcf7e0454e7dd8e2",
+      "status": "visually_reviewed",
+      "review_note": "Homme dirigeant des musiciens avec baguette et pupitre : profession entière et genre masculin du choix. Illustration de métier générique, sans prétendre représenter le frère réel d’Angèle.",
+      "question_index": 47,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-2.png",
+      "key": "tcf-ss-b1-s6-co-2#10"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/luthier.webp",
+      "label": "Luthier",
+      "sha256": "e81183aa8c15a2da5b530191aa80184633bcffa8ad65b65a3adc01eceba98810",
+      "status": "visually_reviewed",
+      "review_note": "Homme travaillant un violon sur un établi avec outils et instruments en cours de fabrication. Métier masculin identifiable, personnage générique.",
+      "question_index": 47,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-3.png",
+      "key": "tcf-ss-b1-s6-co-2#10"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/critique-litteraire.webp",
+      "label": "Critique littéraire",
+      "sha256": "39dd2077d2772236552f60132f5b0efb2f782abeac8878d40f2a37603b3267b4",
+      "status": "visually_reviewed",
+      "review_note": "Homme prenant des notes de lecture devant un livre ouvert. Illustration générique de critique littéraire ; aucun portrait d’acteur ou du personnage Henri Pick.",
+      "question_index": 48,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-2.png",
+      "key": "tcf-ss-b1-s6-co-4#5"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+      "label": "Chorégraphe",
+      "sha256": "bd070c02d4912f63a63652994b6c87e85e30eb9ca792eed5087ad40cfd10c131",
+      "status": "visually_reviewed",
+      "review_note": "Femme devant deux danseurs dans un studio et donnant une direction de mouvement, rôle de chorégraphe montré par le travail avec le groupe. Illustration du futur métier, sans portrait de Julia ni âge futur déduit.",
+      "question_index": 49,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-1.png",
+      "key": "tcf-ss-b1-s7-co-1#10"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co57-journaliste.webp",
+      "label": "Journaliste",
+      "sha256": "5ed38581c52342390feb77b79e03ebd062587abd6a95dabd23a11100068dca10",
+      "status": "visually_reviewed",
+      "review_note": "Femme avec micro, carnet et caméra de reportage sur trépied. Métier féminin du choix, personnage entier, style peint mat de la banque.",
+      "question_index": 49,
+      "choice": 2,
+      "width": 1280,
+      "height": 960,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-2.png",
+      "key": "tcf-ss-b1-s7-co-1#10"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/costumiere.webp",
+      "label": "Costumière",
+      "sha256": "ab5be8a5867b7b53a6a173b9e643aa56c62e46c7c956af69df001c74ea1bb4ef",
+      "status": "visually_reviewed",
+      "review_note": "Femme cousant un tissu près d’un costume sur mannequin, patrons et éclairage de spectacle. Le métier de costumière est visible.",
+      "question_index": 49,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-049-metier-julia-3.png",
+      "key": "tcf-ss-b1-s7-co-1#10"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+      "label": "Chanteur",
+      "sha256": "4aad865f87880c83ebb8105bade549b65a8362cd6d0134d35d91a06adb02395a",
+      "status": "visually_reviewed",
+      "review_note": "Homme sur scène, chantant dans un microphone devant des sièges de public. Chanteur de variété générique, sans portrait de Nicolas Duvauchelle ou autre acteur.",
+      "question_index": 54,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-1.png",
+      "key": "tcf-ss-b1-s11-co-2#10"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png",
+      "label": "Journaliste",
+      "sha256": "7206105b7d01bc4551e50d000bd6118266a9880204c86316234b53802f61cba9",
+      "status": "visually_reviewed",
+      "review_note": "Homme en poste de reportage avec micro-casque, ordinateur et carnet devant un stade. Illustration de journaliste masculin, sans identité réelle inférée.",
+      "question_index": 54,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-2.png",
+      "key": "tcf-ss-b1-s11-co-2#10"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp",
+      "label": "Professeur",
+      "sha256": "48f7b99ce690bbbcd2b4a98b524ab2ef7deb0ea307aebe2c37407707f18bd358",
+      "status": "visually_reviewed",
+      "review_note": "Homme encadrant des élèves dans un gymnase scolaire, avec sifflet et mouvements expliqués. Illustration concrète du choix générique Professeur, via l’enseignement du sport.",
+      "question_index": 54,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-054-metier-gaspard-film-3.png",
+      "key": "tcf-ss-b1-s11-co-2#10"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
+      "label": "Dans un hôpital",
+      "sha256": "54fbc370b2e923fa99f4c65072d0db3943f3ce953076c06355a7dbedbd471054",
+      "status": "visually_reviewed",
+      "review_note": "Entrée d’un bâtiment portant HÔPITAL, avec personnel et patient. Le lieu de travail est identifiable ; personne n’est présentée comme le père réel de Sarah.",
+      "question_index": 56,
+      "choice": 2,
+      "width": 1280,
+      "height": 960,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-2.png",
+      "key": "tcf-ss-b1-s11-co-4#6"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png",
+      "label": "Dans une boulangerie",
+      "sha256": "2a469d611af68ec1b5300639e533b862bc515f7aa6194602bc6d06fd25383ca6",
+      "status": "visually_reviewed",
+      "review_note": "Façade portant BOULANGERIE et pains dans les vitrines : le type de lieu entier est visible, sans personnage ni prix.",
+      "question_index": 56,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-3.png",
+      "key": "tcf-ss-b1-s11-co-4#6"
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/couturiere.webp",
+      "label": "L'atelier d'une amie couturière de sa mère",
+      "sha256": "3ca9512ef628a84e535de20be87e3bfd0ff6b78d23406ba323d9ac337e368187",
+      "status": "visually_reviewed",
+      "review_note": "Atelier de couture avec couturière, machine, ciseaux, tissus, patrons et mannequin. Le lieu dont parle le souvenir est représenté sans prétendre montrer la mère, son amie réelle ou l’adolescente.",
+      "question_index": 59,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-1.png",
+      "key": "tcf-ss-b1-s12-co-4#2"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp",
+      "label": "Une salle de cinéma",
+      "sha256": "adc515d9fc36b54ddc69488999f2ccaf16f18ebfa441a2c1e481552e0b298303",
+      "status": "visually_reviewed",
+      "review_note": "Salle de cinéma avec écran de projection et fauteuils orientés vers celui-ci, public varié. Le lieu proposé en leurre est entier, sans atelier de couture.",
+      "question_index": 59,
+      "choice": 3,
+      "width": 1280,
+      "height": 960,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-3.png",
+      "key": "tcf-ss-b1-s12-co-4#2"
     }
   ],
   "generation_rejections": [
@@ -10658,6 +11055,23 @@
       "source_archive": "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-002-centre-evasion-gare-1-3e5fc0fe71726d7d4873783687a0a33f6076ebd6f56fa85b65a54f6c5800a350.png",
       "sha256": "3e5fc0fe71726d7d4873783687a0a33f6076ebd6f56fa85b65a54f6c5800a350",
       "reason": "Le bâtiment opposé porte MAIRIE au lieu de GARE ; le repère de la source est faux. Reprendre avec une façade de gare et train reconnaissables."
+    }
+  ],
+  "reuse_candidate_reviews": [
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/pizzaiolo.webp",
+      "not_used_for": "48#1",
+      "reason": "Le PNG montre une femme ; la source Henri Pick est masculine."
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/editeur.webp",
+      "not_used_for": "48#3",
+      "reason": "Le PNG montre une femme ; les trois métiers proposés pour Henri Pick doivent être masculins."
+    },
+    {
+      "path": "/lib/images/tcf/catalogue/metiers/professeur-de-musique.webp",
+      "not_used_for": "55#2",
+      "reason": "Le PNG montre une femme ; la question porte sur le père de Lucy."
     }
   ]
 }
