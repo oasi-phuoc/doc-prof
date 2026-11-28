@@ -2613,28 +2613,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et deux bandes violettes de 25 cm, deux roses de 15 cm et une brune de 12 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-papillon/etape-1-preparer-les-bandes.webp",
+        "alt": "Deux longues bandes violettes, deux bandes roses et une bande brune plus courte sont alignées sous la règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-papillon/etape-2-enrouler-la-bande-violette.webp",
+        "alt": "Une main tient le crayon rond. L’autre guide la bande violette autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer deux boucles violettes de 20 mm et deux roses de 13 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-papillon/etape-3-former-les-boucles.webp",
+        "alt": "Deux boucles violettes et deux boucles roses plus petites sont posées à plat. Un doigt maintient le bout d’une boucle violette."
       },
       {
-        "brief": "Deux grandes gouttes violettes, deux roses plus petites et un rouleau brun ovale."
+        "src": "/lib/images/acm/quilling-papillon/etape-4-pincer-les-ailes.webp",
+        "alt": "Deux grandes gouttes violettes et deux petites gouttes roses entourent un rouleau brun allongé. Les cinq pièces sont séparées."
       },
       {
-        "brief": "Papillon symétrique monté à sec, les quatre pointes touchent le corps."
+        "src": "/lib/images/acm/quilling-papillon/etape-5-placer-les-ailes.webp",
+        "alt": "Sur le carton, les deux ailes violettes sont en haut et les deux roses en bas. Les quatre pointes touchent le corps brun."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Papillon aux ailes roulées ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-papillon/etape-6-coller-une-aile.webp",
+        "alt": "Une main soulève l’aile rose de droite. Un filet de colle blanche apparaît sur son bord inférieur."
       },
       {
-        "brief": "Papillon terminé avec deux petites antennes brunes, ailes inchangées."
+        "src": "/lib/images/acm/quilling-papillon/etape-7-courber-les-antennes.webp",
+        "alt": "À côté du crayon, deux petites bandes brunes sont posées avec leur bout courbé vers l’extérieur."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Papillon aux ailes roulées » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-papillon/etape-8-papillon-termine.webp",
+        "alt": "Le papillon terminé a deux ailes violettes, deux ailes roses et deux antennes brunes au sommet du corps."
       }
     ]
   },
@@ -2664,28 +2672,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande orange de 32 cm, une verte de 28 cm et deux brunes de 4 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-escargot/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande orange, une bande verte un peu plus courte et deux petites bandes brunes sont alignées sous la règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-escargot/etape-2-enrouler-la-bande-orange.webp",
+        "alt": "Une main tient le crayon rond. L’autre guide la bande orange autour du crayon en gardant ses bords alignés."
       },
       {
-        "brief": "Sur la table, montrer une boucle orange de 25 mm et une verte de 22 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-escargot/etape-3-former-les-boucles.webp",
+        "alt": "Une grande boucle orange et une boucle verte plus petite sont posées à plat. Un doigt maintient le bout de la boucle verte."
       },
       {
-        "brief": "Grande spirale orange ronde et corps vert allongé posés à plat."
+        "src": "/lib/images/acm/quilling-escargot/etape-4-allonger-le-corps-vert.webp",
+        "alt": "La coquille orange reste ronde. Le corps vert forme un ovale allongé posé à côté."
       },
       {
-        "brief": "Coquille sur la partie gauche du corps vert, côté droit libre pour la tête."
+        "src": "/lib/images/acm/quilling-escargot/etape-5-placer-la-coquille.webp",
+        "alt": "La coquille orange est placée sur la partie gauche du corps vert. Le bout droit reste libre pour la tête."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Escargot à coquille spiralée ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-escargot/etape-6-coller-la-coquille.webp",
+        "alt": "Une main soulève la coquille. Un filet de colle blanche apparaît sur le bord inférieur du rouleau orange."
       },
       {
-        "brief": "Deux antennes brunes se lèvent devant la coquille."
+        "src": "/lib/images/acm/quilling-escargot/etape-7-poser-les-antennes.webp",
+        "alt": "Un doigt maintient la base d’une antenne. Les deux antennes brunes aux bouts enroulés touchent la tête verte."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Escargot à coquille spiralée » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-escargot/etape-8-escargot-termine.webp",
+        "alt": "L’escargot terminé a une coquille ronde orange, un corps vert allongé et deux antennes brunes."
       }
     ]
   },
