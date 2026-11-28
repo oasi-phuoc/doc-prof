@@ -5842,46 +5842,25 @@
       "choice": 3
     },
     {
-      "id": "qcm-hist3-025-etiquettes-bagages-1",
-      "desc": "Trois étiquettes pour bagages, avec lanière ou boucle et zone d’adresse vide.",
+      "id": "qcm-hist3-025-etiquettes-bagages-2",
+      "desc": "Un seul ticket de repas en carton avec perforation et grand pictogramme assiette, fourchette et cuillère. Aucun bagage, carte de métro, autre papier ou objet.",
       "type": "Objet",
       "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Trois petits documents du même type dans chaque choix, entiers, isolés et légèrement chevauchants. Aucun détail personnel, aucune marque ni numéro. Trois étiquettes pour bagages, avec lanière ou boucle et zone d’adresse vide.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex1-08#5",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-025-etiquettes-bagages-2",
-      "desc": "Trois tickets de repas de taille comparable, papier préperforé, pictogramme assiette et couverts, pas de lanière.",
-      "type": "Objet",
-      "seed": "qcm-hist3-025-etiquettes-bagages-1",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Trois petits documents du même type dans chaque choix, entiers, isolés et légèrement chevauchants. Aucun détail personnel, aucune marque ni numéro. Trois tickets de repas de taille comparable, papier préperforé, pictogramme assiette et couverts, pas de lanière.",
+      "refs": [],
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul ticket de repas en carton avec perforation et grand pictogramme assiette, fourchette et cuillère. Aucun bagage, carte de métro, autre papier ou objet.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex1-08#5",
       "choice": 2
     },
     {
       "id": "qcm-hist3-025-etiquettes-bagages-3",
-      "desc": "Trois plans de métro pliables, réseau stylisé de lignes colorées à intersections et stations non nommées.",
+      "desc": "Un seul plan de métro plié et entrouvert, avec trois lignes de couleurs, points de stations et correspondances, sans nom de station, date ou tarif. Aucun billet, étiquette de bagage ou autre objet.",
       "type": "Objet",
-      "seed": "qcm-hist3-025-etiquettes-bagages-1",
+      "seed": null,
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Trois petits documents du même type dans chaque choix, entiers, isolés et légèrement chevauchants. Aucun détail personnel, aucune marque ni numéro. Trois plans de métro pliables, réseau stylisé de lignes colorées à intersections et stations non nommées.",
+      "refs": [],
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul plan de métro plié et entrouvert, avec trois lignes de couleurs, points de stations et correspondances, sans nom de station, date ou tarif. Aucun billet, étiquette de bagage ou autre objet.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex1-08#5",
       "choice": 3
@@ -5937,11 +5916,8 @@
       "type": "Objet",
       "seed": null,
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-027-boitier-musique-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul produit technologique entier, de trois quarts, même langage visuel et même marge dans les trois choix. Les pictogrammes éventuels restent petits. Petit boîtier compact intelligent de diffusion musicale, forme sobre au sol et perforations d’enceinte avec discret témoin sonore. Aucun câble, disque ni écran de téléchargement.",
+      "refs": [],
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul boîtier électronique compact qui diffuse de la musique en streaming. Boîtier noir à coins arrondis, discret haut-parleur, une note de musique et petit symbole Wi-Fi non chiffré. Aucun lecteur CD, disque, instrument, appareil à café, vélo ou autre objet.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex2-10#2",
       "choice": 1
@@ -6127,51 +6103,6 @@
       "choice": 3
     },
     {
-      "id": "qcm-hist3-032-documents-vehicule-1",
-      "desc": "Deux papiers de véhicule de type certificat, avec petit pictogramme de voiture et blocs administratifs discrets.",
-      "type": "Objet",
-      "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux papiers de véhicule de type certificat, avec petit pictogramme de voiture et blocs administratifs discrets.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex4-31#14",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-032-documents-vehicule-2",
-      "desc": "Deux résultats d’analyses médicales, avec tableaux simples, lignes et repère de laboratoire stylisé.",
-      "type": "Objet",
-      "seed": "qcm-hist3-032-documents-vehicule-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux résultats d’analyses médicales, avec tableaux simples, lignes et repère de laboratoire stylisé.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex4-31#14",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-032-documents-vehicule-3",
-      "desc": "Deux billets de train, talons, pictogramme ferroviaire et zones de trajet abstraites.",
-      "type": "Objet",
-      "seed": "qcm-hist3-032-documents-vehicule-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux billets de train, talons, pictogramme ferroviaire et zones de trajet abstraites.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex4-31#14",
-      "choice": 3
-    },
-    {
       "id": "qcm-hist3-033-voiture-bleue-pompiers-1",
       "desc": "Elle occupe une place à l’extérieur de la caserne de pompiers près d’un camion d’intervention rouge et des hautes portes de service.",
       "type": "Scène",
@@ -6275,36 +6206,6 @@
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex2-37#9",
       "choice": 1
-    },
-    {
-      "id": "qcm-hist3-036-infos-festival-livre-2",
-      "desc": "Sur l’écran, site d’une gare clairement identifiable, avec photo peinte de train et zones d’information sur les départs.",
-      "type": "Scène",
-      "seed": "qcm-hist3-036-infos-festival-livre-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le document est une annonce du festival du livre ancien. Pour chaque site, une vue rapprochée d’un ordinateur dans un bureau sobre, typographie minimale et aucun domaine réel. Le cabinet est une vue physique. Sur l’écran, site d’une gare clairement identifiable, avec photo peinte de train et zones d’information sur les départs.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex2-37#9",
-      "choice": 2
-    },
-    {
-      "id": "qcm-hist3-036-infos-festival-livre-3",
-      "desc": "Cabinet médical avec table de consultation, stéthoscope et espace d’accueil, sans ordinateur au premier plan.",
-      "type": "Scène",
-      "seed": "qcm-hist3-036-infos-festival-livre-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le document est une annonce du festival du livre ancien. Pour chaque site, une vue rapprochée d’un ordinateur dans un bureau sobre, typographie minimale et aucun domaine réel. Le cabinet est une vue physique. Cabinet médical avec table de consultation, stéthoscope et espace d’accueil, sans ordinateur au premier plan.",
-      "status": "pending_generation",
-      "question_key": "delf-a2-2021-co-ex2-37#9",
-      "choice": 3
     },
     {
       "id": "qcm-hist3-037-billet-festival-peinture-1",
@@ -6759,49 +6660,16 @@
       "choice": 3
     },
     {
-      "id": "qcm-hist3-050-appareil-photos-insta-1",
-      "desc": "Smartphone fin, écran visible avec interface d’appareil photo générique et petit bloc photo latéral selon la perspective.",
+      "id": "qcm-hist3-050-appareil-photos-insta-2",
+      "desc": "Un seul appareil photo argentique jetable en plastique noir et jaune, petit objectif fixe, flash intégré et molette de rembobinage. Aucun téléphone, caméscope, microphone, grand zoom, écran déployable ou deuxième appareil.",
       "type": "Objet",
       "seed": null,
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-1.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul appareil de prise d’images par option. Cadrages et échelles comparables dans le trio, sans logo ni application reconnaissable. Smartphone fin, écran visible avec interface d’appareil photo générique et petit bloc photo latéral selon la perspective.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s7-co-3#7",
-      "choice": 1
-    },
-    {
-      "id": "qcm-hist3-050-appareil-photos-insta-2",
-      "desc": "Appareil photo jetable, coque simple habillée de carton neutre, petit flash et viseur optique, en entier.",
-      "type": "Objet",
-      "seed": "qcm-hist3-050-appareil-photos-insta-1",
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul appareil de prise d’images par option. Cadrages et échelles comparables dans le trio, sans logo ni application reconnaissable. Appareil photo jetable, coque simple habillée de carton neutre, petit flash et viseur optique, en entier.",
+      "refs": [],
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul appareil photo argentique jetable en plastique noir et jaune, petit objectif fixe, flash intégré et molette de rembobinage. Aucun téléphone, caméscope, microphone, grand zoom, écran déployable ou deuxième appareil.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s7-co-3#7",
       "choice": 2
-    },
-    {
-      "id": "qcm-hist3-050-appareil-photos-insta-3",
-      "desc": "Caméscope compact avec poignée et écran latéral ouvert, objectif dans l’axe, en entier.",
-      "type": "Objet",
-      "seed": "qcm-hist3-050-appareil-photos-insta-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-3.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul appareil de prise d’images par option. Cadrages et échelles comparables dans le trio, sans logo ni application reconnaissable. Caméscope compact avec poignée et écran latéral ouvert, objectif dans l’axe, en entier.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s7-co-3#7",
-      "choice": 3
     },
     {
       "id": "qcm-hist3-051-numeros-boites-plastique-1",
@@ -7014,31 +6882,15 @@
       "choice": 1
     },
     {
-      "id": "qcm-hist3-057-informations-numismatique-2",
-      "desc": "Livre de cuisine ouvert sur un plan de travail avec dessin d’un plat et colonnes d’ingrédients stylisées.",
-      "type": "Scène",
-      "seed": "qcm-hist3-057-informations-numismatique-1",
-      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-2.png",
-      "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
-      ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Livre de cuisine ouvert sur un plan de travail avec dessin d’un plat et colonnes d’ingrédients stylisées.",
-      "status": "pending_generation",
-      "question_key": "tcf-ss-b1-s12-co-1#8",
-      "choice": 2
-    },
-    {
       "id": "qcm-hist3-057-informations-numismatique-3",
       "desc": "Affiche dans le hall d’un cinéma, création entièrement originale montrant un visuel de film et des créneaux suggérés en bas.",
       "type": "Scène",
-      "seed": "qcm-hist3-057-informations-numismatique-1",
+      "seed": null,
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-3.png",
       "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Affiche dans le hall d’un cinéma, création entièrement originale montrant un visuel de film et des créneaux suggérés en bas.",
+      "prompt": "Une seule illustration complète en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la référence. Un seul grand cadre d’affiche de film dans le hall d’un cinéma, porte ouverte vers les rangées de fauteuils à l’arrière. L’affiche comporte une scène fictive d’aventure et un petit pictogramme de pellicule, sans titre, texte, nom, prix, montant, date, jour ou mois. Aucun ordinateur, navigateur Internet, pièce de monnaie ou livre de cuisine. La référence fournit le rendu pictural et le contexte cinéma, pas une projection à la place d’une affiche physique.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s12-co-1#8",
       "choice": 3
@@ -7543,7 +7395,7 @@
         "Des plans de métro"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-delf100-etiquette-vierge.png",
         "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-3.png"
       ],
@@ -7655,9 +7507,9 @@
         "Les billets de train"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-3.png"
+        "/lib/images/tcf/qcm-audit/extension573-permis-carte-grise.png",
+        "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp",
+        "/lib/images/tcf/qcm-audit/qcm-b1-billet-train-ivoire.png"
       ],
       "status": "proposed_not_activated"
     },
@@ -7720,8 +7572,8 @@
       ],
       "paths": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-3.png"
+        "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-1.png",
+        "/lib/images/tcf/co/bg/cabinet-medical.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -7943,9 +7795,9 @@
         "Un caméscope"
       ],
       "paths": [
-        "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-1.png",
+        "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-3.png"
+        "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp"
       ],
       "status": "proposed_not_activated"
     },
@@ -8056,7 +7908,7 @@
       ],
       "paths": [
         "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
-        "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist1-livre-cuisine-ouvert.png",
         "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-3.png"
       ],
       "status": "proposed_not_activated"
@@ -8976,6 +8828,94 @@
       "choice": 3,
       "width": 1280,
       "height": 960
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-delf100-etiquette-vierge.png",
+      "label": "Des étiquettes pour les bagages",
+      "sha256": "5bab73580dd6ff098416e989993ba08eae639a1e78830a46f8efdc63d2736c74",
+      "status": "visually_reviewed",
+      "review_note": "Étiquette à bagage entière avec attache et lignes vierges d’identité. La question porte sur la catégorie d’accessoire et aucun nombre d’étiquettes n’est demandé ; un exemplaire illustre cette catégorie, sans prix ou date.",
+      "question_index": 25,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/extension573-permis-carte-grise.png",
+      "label": "Les papiers du véhicule",
+      "sha256": "e11a1e05de9a0ce084753a60ff27c10daa5bb2a25bcfe61024bf5b766ee61dc0",
+      "status": "visually_reviewed",
+      "review_note": "Carte grise et permis de conduire illustrés par des documents fictifs à pictogrammes de voiture. Aucun nom réel, date, numéro ou montant ; deux éléments pour la famille papiers du véhicule.",
+      "question_index": 32,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp",
+      "label": "Les résultats d'analyses",
+      "sha256": "02d036b03db11a7d9d5f8bdff7f38f6d1a44d4c7372f71fd5de37261624a6d9a",
+      "status": "visually_reviewed",
+      "review_note": "Feuille portant Résultats d’analyses, pictogrammes de tubes et tableau vierge. Aucun patient réel, résultat clinique chiffré, date ou prix.",
+      "question_index": 32,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-b1-billet-train-ivoire.png",
+      "label": "Les billets de train",
+      "sha256": "f1bf7e8882c1c32e0bf75b87f740ff56b60b167fe847e443dc07a33f4dfae4ae",
+      "status": "visually_reviewed",
+      "review_note": "Billet ferroviaire avec deux gares, une flèche et un train ; pas de date, horaire, jour ou tarif.",
+      "question_index": 32,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/co/bg/cabinet-medical.webp",
+      "label": "Dans un cabinet médical",
+      "sha256": "2f8307b1e30247e12234699d43eb29fbb7225cbfb5542b1f9130961c2134d628",
+      "status": "visually_reviewed",
+      "review_note": "Cabinet médical avec table d’examen, instruments de mesure et bureau de consultation, sans personne. Le type de lieu est entier ; format réel 4:3 vérifié.",
+      "question_index": 36,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
+      "label": "Un smartphone",
+      "sha256": "0720a4239b45116cfd5bf748a207e2739a022f81bfd469b29b201e7ba465ef63",
+      "status": "visually_reviewed",
+      "review_note": "Un seul smartphone entier à écran bleu, appareil dont parle la source pour publier les photos. Aucun logo de réseau social, prix, date ou personne.",
+      "question_index": 50,
+      "choice": 1,
+      "width": 1280,
+      "height": 960
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp",
+      "label": "Un caméscope",
+      "sha256": "271f95d4bb5d5761b3c22a946ab917d5df74d9f96a65506554091374f369cd6c",
+      "status": "visually_reviewed",
+      "review_note": "Un seul caméscope portatif avec poignée, microphone et écran déployable, distinct d’un smartphone et d’un appareil jetable. Rendu mat et format 4:3 de la banque.",
+      "question_index": 50,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist1-livre-cuisine-ouvert.png",
+      "label": "Dans un livre de cuisine",
+      "sha256": "70a16c62092d861c2e79305c7a4f9a56f2c1b1d43ed9a225943274bf1ab0a5e6",
+      "status": "visually_reviewed",
+      "review_note": "Un seul livre de cuisine ouvert sur une recette illustrée avec plat, ingrédients et étapes pictographiques. Aucun montant, date ou donnée chiffrée.",
+      "question_index": 57,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086
     }
   ],
   "trio_review_notes": {
@@ -8987,7 +8927,8 @@
     "38": "Le message invite à acheter des plantes pour l’été. Les trois choix montrent les plantes en pots d’une boutique, des vêtements d’hiver, et des billets de concert devant une scène. Les éléments réunis dans un fichier appartiennent à un seul choix ; aucun panneau commun aux trois réponses.",
     "60": "La source corrige l’idée de travailler toujours en pleine nature : on travaille souvent dans un bureau. Les trois décors bureau, glacier et forêt sont entiers et distincts ; aucune profession ni nationalité déduite des personnages.",
     "49": "Les trois choix figurent des professions féminines : chorégraphe dirigeant des danseurs, journaliste en reportage, costumière préparant un costume. La source indique que Julia souhaite devenir chorégraphe et pas seulement danseuse. Ce sont des illustrations de métiers, pas trois portraits supposés de Julia ; leur âge et leur apparence ne sont pas attribués à l’adolescente.",
-    "54": "Les trois professions sont représentées par des personnages masculins : chanteur sur scène, journaliste en reportage, professeur encadrant des élèves. La source présente Gaspard comme chanteur de variété. Les illustrations sont des métiers génériques et n’inventent pas le visage ou la nationalité du personnage du film."
+    "54": "Les trois professions sont représentées par des personnages masculins : chanteur sur scène, journaliste en reportage, professeur encadrant des élèves. La source présente Gaspard comme chanteur de variété. Les illustrations sont des métiers génériques et n’inventent pas le visage ou la nationalité du personnage du film.",
+    "32": "Les trois types de documents sont entiers et distincts : papiers du véhicule avec carte grise et permis, résultats d’analyses avec tableau et tubes, billet de train avec gares. La source demande les papiers du véhicule. Les textes servent seulement à identifier le document, aucune donnée personnelle ou date inventée."
   },
   "ready_trios": [
     {
@@ -9102,6 +9043,35 @@
           {
             "id": "c",
             "image": "/lib/images/tcf/qcm-audit/qcm-delf100-parking-exterieur.png"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "key": "delf-a2-2021-co-ex4-31#14",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/extension573-permis-carte-grise.png",
+        "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp",
+        "/lib/images/tcf/qcm-audit/qcm-b1-billet-train-ivoire.png"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "Les trois types de documents sont entiers et distincts : papiers du véhicule avec carte grise et permis, résultats d’analyses avec tableau et tubes, billet de train avec gares. La source demande les papiers du véhicule. Les textes servent seulement à identifier le document, aucune donnée personnelle ou date inventée.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/extension573-permis-carte-grise.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-b1-billet-train-ivoire.png"
           }
         ]
       }
@@ -9254,13 +9224,13 @@
   ],
   "summary": {
     "target_trios": 61,
-    "prepared_trios": 9,
+    "prepared_trios": 10,
     "activated_trios": 0,
     "planned_trios": 61,
-    "planned_new_images": 147,
+    "planned_new_images": 138,
     "published_images": 11,
-    "images_still_to_finalize": 136,
-    "existing_distinct_reuses": 35
+    "images_still_to_finalize": 127,
+    "existing_distinct_reuses": 43
   },
   "remaining_asset_ids": [
     "qcm-hist3-001-rendez-vous-concert-2",
@@ -9313,7 +9283,6 @@
     "qcm-hist3-024-sortie-relative-ecran-1",
     "qcm-hist3-024-sortie-relative-ecran-2",
     "qcm-hist3-024-sortie-relative-ecran-3",
-    "qcm-hist3-025-etiquettes-bagages-1",
     "qcm-hist3-025-etiquettes-bagages-2",
     "qcm-hist3-025-etiquettes-bagages-3",
     "qcm-hist3-026-journaliste-hotel-1",
@@ -9332,9 +9301,6 @@
     "qcm-hist3-031-attendre-file-1",
     "qcm-hist3-031-attendre-file-2",
     "qcm-hist3-031-attendre-file-3",
-    "qcm-hist3-032-documents-vehicule-1",
-    "qcm-hist3-032-documents-vehicule-2",
-    "qcm-hist3-032-documents-vehicule-3",
     "qcm-hist3-033-voiture-bleue-pompiers-1",
     "qcm-hist3-033-voiture-bleue-pompiers-2",
     "qcm-hist3-033-voiture-bleue-pompiers-3",
@@ -9342,8 +9308,6 @@
     "qcm-hist3-035-degustation-supermarche-2",
     "qcm-hist3-035-degustation-supermarche-3",
     "qcm-hist3-036-infos-festival-livre-1",
-    "qcm-hist3-036-infos-festival-livre-2",
-    "qcm-hist3-036-infos-festival-livre-3",
     "qcm-hist3-037-billet-festival-peinture-1",
     "qcm-hist3-037-billet-festival-peinture-2",
     "qcm-hist3-037-billet-festival-peinture-3",
@@ -9373,9 +9337,7 @@
     "qcm-hist3-047-metier-musique-frere-1",
     "qcm-hist3-048-metier-henri-pick-1",
     "qcm-hist3-048-metier-henri-pick-3",
-    "qcm-hist3-050-appareil-photos-insta-1",
     "qcm-hist3-050-appareil-photos-insta-2",
-    "qcm-hist3-050-appareil-photos-insta-3",
     "qcm-hist3-051-numeros-boites-plastique-1",
     "qcm-hist3-051-numeros-boites-plastique-2",
     "qcm-hist3-051-numeros-boites-plastique-3",
@@ -9390,7 +9352,6 @@
     "qcm-hist3-055-metier-pere-lucy-3",
     "qcm-hist3-056-lieu-travail-pere-sarah-1",
     "qcm-hist3-057-informations-numismatique-1",
-    "qcm-hist3-057-informations-numismatique-2",
     "qcm-hist3-057-informations-numismatique-3",
     "qcm-hist3-058-interview-styliste-1",
     "qcm-hist3-058-interview-styliste-2",
@@ -10616,6 +10577,168 @@
         "choice": 3
       },
       "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-025-etiquettes-bagages-1",
+        "desc": "Trois étiquettes pour bagages, avec lanière ou boucle et zone d’adresse vide.",
+        "type": "Objet",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Trois petits documents du même type dans chaque choix, entiers, isolés et légèrement chevauchants. Aucun détail personnel, aucune marque ni numéro. Trois étiquettes pour bagages, avec lanière ou boucle et zone d’adresse vide.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex1-08#5",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-032-documents-vehicule-1",
+        "desc": "Deux papiers de véhicule de type certificat, avec petit pictogramme de voiture et blocs administratifs discrets.",
+        "type": "Objet",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux papiers de véhicule de type certificat, avec petit pictogramme de voiture et blocs administratifs discrets.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex4-31#14",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-032-documents-vehicule-2",
+        "desc": "Deux résultats d’analyses médicales, avec tableaux simples, lignes et repère de laboratoire stylisé.",
+        "type": "Objet",
+        "seed": "qcm-hist3-032-documents-vehicule-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux résultats d’analyses médicales, avec tableaux simples, lignes et repère de laboratoire stylisé.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex4-31#14",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-032-documents-vehicule-3",
+        "desc": "Deux billets de train, talons, pictogramme ferroviaire et zones de trajet abstraites.",
+        "type": "Objet",
+        "seed": "qcm-hist3-032-documents-vehicule-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Montrer un petit jeu de documents entier, sans données personnelles, lisibilité d’abord par leur format et leur pictogramme. Deux billets de train, talons, pictogramme ferroviaire et zones de trajet abstraites.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex4-31#14",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-036-infos-festival-livre-2",
+        "desc": "Sur l’écran, site d’une gare clairement identifiable, avec photo peinte de train et zones d’information sur les départs.",
+        "type": "Scène",
+        "seed": "qcm-hist3-036-infos-festival-livre-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le document est une annonce du festival du livre ancien. Pour chaque site, une vue rapprochée d’un ordinateur dans un bureau sobre, typographie minimale et aucun domaine réel. Le cabinet est une vue physique. Sur l’écran, site d’une gare clairement identifiable, avec photo peinte de train et zones d’information sur les départs.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex2-37#9",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-036-infos-festival-livre-3",
+        "desc": "Cabinet médical avec table de consultation, stéthoscope et espace d’accueil, sans ordinateur au premier plan.",
+        "type": "Scène",
+        "seed": "qcm-hist3-036-infos-festival-livre-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le document est une annonce du festival du livre ancien. Pour chaque site, une vue rapprochée d’un ordinateur dans un bureau sobre, typographie minimale et aucun domaine réel. Le cabinet est une vue physique. Cabinet médical avec table de consultation, stéthoscope et espace d’accueil, sans ordinateur au premier plan.",
+        "status": "pending_generation",
+        "question_key": "delf-a2-2021-co-ex2-37#9",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-050-appareil-photos-insta-1",
+        "desc": "Smartphone fin, écran visible avec interface d’appareil photo générique et petit bloc photo latéral selon la perspective.",
+        "type": "Objet",
+        "seed": null,
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-1.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul appareil de prise d’images par option. Cadrages et échelles comparables dans le trio, sans logo ni application reconnaissable. Smartphone fin, écran visible avec interface d’appareil photo générique et petit bloc photo latéral selon la perspective.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s7-co-3#7",
+        "choice": 1
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-050-appareil-photos-insta-3",
+        "desc": "Caméscope compact avec poignée et écran latéral ouvert, objectif dans l’axe, en entier.",
+        "type": "Objet",
+        "seed": "qcm-hist3-050-appareil-photos-insta-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-3.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Un seul appareil de prise d’images par option. Cadrages et échelles comparables dans le trio, sans logo ni application reconnaissable. Caméscope compact avec poignée et écran latéral ouvert, objectif dans l’axe, en entier.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s7-co-3#7",
+        "choice": 3
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
+    },
+    {
+      "job": {
+        "id": "qcm-hist3-057-informations-numismatique-2",
+        "desc": "Livre de cuisine ouvert sur un plan de travail avec dessin d’un plat et colonnes d’ingrédients stylisées.",
+        "type": "Scène",
+        "seed": "qcm-hist3-057-informations-numismatique-1",
+        "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-2.png",
+        "refs": [
+          "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        ],
+        "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Livre de cuisine ouvert sur un plan de travail avec dessin d’un plat et colonnes d’ingrédients stylisées.",
+        "status": "pending_generation",
+        "question_key": "tcf-ss-b1-s12-co-1#8",
+        "choice": 2
+      },
+      "reason": "Réutilisation visuelle du choix entier depuis la banque TCF validée ; voir reuse_review_journal."
     }
   ],
   "reuse_review_journal": [
@@ -11047,6 +11170,123 @@
       "height": 960,
       "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-3.png",
       "key": "tcf-ss-b1-s12-co-4#2"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-delf100-etiquette-vierge.png",
+      "label": "Des étiquettes pour les bagages",
+      "sha256": "5bab73580dd6ff098416e989993ba08eae639a1e78830a46f8efdc63d2736c74",
+      "status": "visually_reviewed",
+      "review_note": "Étiquette à bagage entière avec attache et lignes vierges d’identité. La question porte sur la catégorie d’accessoire et aucun nombre d’étiquettes n’est demandé ; un exemplaire illustre cette catégorie, sans prix ou date.",
+      "question_index": 25,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-1.png",
+      "key": "delf-a2-2021-co-ex1-08#5"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/extension573-permis-carte-grise.png",
+      "label": "Les papiers du véhicule",
+      "sha256": "e11a1e05de9a0ce084753a60ff27c10daa5bb2a25bcfe61024bf5b766ee61dc0",
+      "status": "visually_reviewed",
+      "review_note": "Carte grise et permis de conduire illustrés par des documents fictifs à pictogrammes de voiture. Aucun nom réel, date, numéro ou montant ; deux éléments pour la famille papiers du véhicule.",
+      "question_index": 32,
+      "choice": 1,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-1.png",
+      "key": "delf-a2-2021-co-ex4-31#14"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/extension573-resultats-analyses.webp",
+      "label": "Les résultats d'analyses",
+      "sha256": "02d036b03db11a7d9d5f8bdff7f38f6d1a44d4c7372f71fd5de37261624a6d9a",
+      "status": "visually_reviewed",
+      "review_note": "Feuille portant Résultats d’analyses, pictogrammes de tubes et tableau vierge. Aucun patient réel, résultat clinique chiffré, date ou prix.",
+      "question_index": 32,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-2.png",
+      "key": "delf-a2-2021-co-ex4-31#14"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-b1-billet-train-ivoire.png",
+      "label": "Les billets de train",
+      "sha256": "f1bf7e8882c1c32e0bf75b87f740ff56b60b167fe847e443dc07a33f4dfae4ae",
+      "status": "visually_reviewed",
+      "review_note": "Billet ferroviaire avec deux gares, une flèche et un train ; pas de date, horaire, jour ou tarif.",
+      "question_index": 32,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-032-documents-vehicule-3.png",
+      "key": "delf-a2-2021-co-ex4-31#14"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-1.png",
+      "label": "Sur le site de la gare",
+      "sha256": "4fdb82f7b5fb232efe9041174c691b2936105ea3655e16d34144ae10f4c81761",
+      "status": "visually_reviewed",
+      "review_note": "Page Internet ferroviaire sur un smartphone, train et colonnes d’horaires représentés sans chiffres. Média de la gare, distinct du site municipal et du cabinet médical.",
+      "question_index": 36,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-2.png",
+      "key": "delf-a2-2021-co-ex2-37#9"
+    },
+    {
+      "path": "/lib/images/tcf/co/bg/cabinet-medical.webp",
+      "label": "Dans un cabinet médical",
+      "sha256": "2f8307b1e30247e12234699d43eb29fbb7225cbfb5542b1f9130961c2134d628",
+      "status": "visually_reviewed",
+      "review_note": "Cabinet médical avec table d’examen, instruments de mesure et bureau de consultation, sans personne. Le type de lieu est entier ; format réel 4:3 vérifié.",
+      "question_index": 36,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-3.png",
+      "key": "delf-a2-2021-co-ex2-37#9"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
+      "label": "Un smartphone",
+      "sha256": "0720a4239b45116cfd5bf748a207e2739a022f81bfd469b29b201e7ba465ef63",
+      "status": "visually_reviewed",
+      "review_note": "Un seul smartphone entier à écran bleu, appareil dont parle la source pour publier les photos. Aucun logo de réseau social, prix, date ou personne.",
+      "question_index": 50,
+      "choice": 1,
+      "width": 1280,
+      "height": 960,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-1.png",
+      "key": "tcf-ss-b1-s7-co-3#7"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp",
+      "label": "Un caméscope",
+      "sha256": "271f95d4bb5d5761b3c22a946ab917d5df74d9f96a65506554091374f369cd6c",
+      "status": "visually_reviewed",
+      "review_note": "Un seul caméscope portatif avec poignée, microphone et écran déployable, distinct d’un smartphone et d’un appareil jetable. Rendu mat et format 4:3 de la banque.",
+      "question_index": 50,
+      "choice": 3,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-3.png",
+      "key": "tcf-ss-b1-s7-co-3#7"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist1-livre-cuisine-ouvert.png",
+      "label": "Dans un livre de cuisine",
+      "sha256": "70a16c62092d861c2e79305c7a4f9a56f2c1b1d43ed9a225943274bf1ab0a5e6",
+      "status": "visually_reviewed",
+      "review_note": "Un seul livre de cuisine ouvert sur une recette illustrée avec plat, ingrédients et étapes pictographiques. Aucun montant, date ou donnée chiffrée.",
+      "question_index": 57,
+      "choice": 2,
+      "width": 1448,
+      "height": 1086,
+      "previous_proposed_path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-2.png",
+      "key": "tcf-ss-b1-s12-co-1#8"
     }
   ],
   "generation_rejections": [

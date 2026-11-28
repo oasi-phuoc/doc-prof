@@ -29127,6 +29127,270 @@
       ],
       "sha256": "a75c7b51a9df969d5d3ec3928f24b5f5773bf07e198980b593fdcb441bf30010",
       "review_note": "Le paquet et les boîtes montrent des pictogrammes de chat et les deux nourritures ; quelques croquettes dans une coupelle. L’étagère appartient au placard ouvert contigu à la porte d’entrée et aux chaussures. Aucun lait ni sac de voyage."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-2.png",
+      "label": "Des visiteurs dans le jardin du château",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "2b709f770fc6b93a35a1fdd5b811e1c3d03898b087497a570b157cae6494ebbf",
+      "review_note": "Le noyau des trois visiteurs du parent est conservé, avec d’autres membres du groupe et une guide. Haies, parterres et pelouse du jardin visibles, façade du château en retrait. Les personnes se regardent, pieds en appui naturel."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-3.png",
+      "label": "Des visiteurs dans le hall d’entrée du château",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "670b35c6b034a89e9a6f6d4e2c33d7c4243940bb77138e620a059eaf71771fa5",
+      "review_note": "Même noyau de visiteurs qu’au jardin et dans la cour. Sol intérieur, colonnes, voûte et plafond ferment l’espace du hall ; grande porte derrière le groupe, pas de jardin ou cour comme lieu de rassemblement principal."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-2.png",
+      "label": "Une loterie près de l’entrée du parking",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e1b2d1246bfc1032629b07d2a3c00e967228b113d99a7352fb33c575c9ac54b8",
+      "review_note": "Même table ronde, urne transparente, billets neutres et petites boîtes. Barrière et marquages routiers identifient l’entrée du parking ; aucun rayon de supermarché ou comptoir de boulangerie dans ce choix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-3.png",
+      "label": "Une loterie au rayon boulangerie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1ad862f2572c0f8d647b8df3f94ce1171ea9ad0977f6ebacbe1dfc7e7beb671b",
+      "review_note": "Même table et urne que le parent, placées devant les étagères de pains et la vitrine de boulangerie. Aucun parking ni allée centrale de supermarché comme emplacement du stand. Pas de numéros de tickets."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-2.png",
+      "label": "Un bulletin de participation au guichet de la mairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "675973859d1d7de5b4fb58d90863eed06118ee0ae641bf04efc6299554823f4c",
+      "review_note": "Même présentoir vert que le parent, sur une tablette dans un hall municipal, avec affiche civique et guichet. Une femme remplit une feuille ; pas de librairie ou parking dans le cadre principal."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-080-pantalon-centre-commercial-corrige-1.png",
+      "label": "Un pantalon bleu dans une boutique du centre commercial",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "3bfb7ff6b781c547a2ac1137c536b521ccbeea53eb9feae7f53d9ef492abe7c2",
+      "review_note": "Le pantalon bleu à coupe droite est entièrement visible sur un mannequin dans la vitrine. Atrium, escalator et autres boutiques montrent le centre commercial. Aucun prix ou montant des soldes ajouté."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-3.png",
+      "label": "Acheter physiquement des places au bureau d’une école",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9e1aa98cff5329f1286293b497415a69001d9b62ed5b8ea9932277b0d509d4e5",
+      "review_note": "Même cliente et secrétaire qu’au guichet municipal, vente de billets de main à main et pochette de chanteuse sur le comptoir. Tableau, cartables et classe visibles. Aucun écran, ordinateur ou site Internet résiduel."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-3.png",
+      "label": "Deux personnes font une randonnée en raquettes",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a699fd63e60b195a7d30dc4f2d10839450ffe5066a148afe86043c0e2d88e1a3",
+      "review_note": "Tenues de randonnée, vestes bleu pétrole et ocre, chaussures de neige sanglées dans les raquettes et bâtons. Aucun patin, lame, casque ou équipement de hockey. Les deux personnes marchent et se regardent naturellement."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-2.png",
+      "label": "Le formulaire à l’entrée de la librairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "efcfab5f86405e32010c15be85272c547ab86c996111ea937b9dce03eaa907aa",
+      "review_note": "Un seul formulaire vert sur son présentoir près du seuil, devant les vitrines. Les caisses sont plus loin et le comptoir d’accueil au fond est vide : aucun ancien formulaire vert n’y demeure."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-3.png",
+      "label": "Le formulaire au rayon des magazines",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "c70883bb1beed253824affe8db928fcfba540d96f1db24dcb43a92d2b31cd1d6",
+      "review_note": "Le même formulaire vert est au seul présentoir des magazines, près de revues illustrées. Le comptoir d’accueil au fond est vide ; aucune deuxième copie du formulaire derrière les caisses."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png",
+      "label": "Les caisses automatiques près de l’entrée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "52283911a0fff016bab360547b5a3b78f782d05fe76460d45ac6fc0a87e9f5c5",
+      "review_note": "Deux seules bornes de paiement à écran au premier plan près des portes vitrées. Le fond ne montre que des rayonnages, sans autre caisse. Les anciennes bornes du fond ont disparu."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-3.png",
+      "label": "Les caisses automatiques au premier étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "0286b3a9ea0c063e91af19f8ac059f000df184ef7bd51501da095241eef14942",
+      "review_note": "Les deux seules bornes sont sur le palier supérieur. Escalier et entrée de plain-pied permettent de compter un étage ; le rez-de-chaussée ne contient aucun écran de paiement ni autre caisse."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-2.png",
+      "label": "Les caisses rapides au rez-de-chaussée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "10584ec84543fbeb7b1e312e9712b8f0212a1ed9775fb8329c765348e48437a2",
+      "review_note": "Trois seules caisses de même type au niveau de l’entrée sur rue. Les deux niveaux supérieurs sont sans caisse ; escalier et paliers gardent une géométrie lisible."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-3.png",
+      "label": "Les caisses rapides au deuxième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9461639ffeab203f1a80a09a59d22d79a50b76cb125cd5a663a5902cb194f857",
+      "review_note": "Trois seules caisses sur le plus haut des trois niveaux visibles, deux étages au-dessus du seuil. Aucune caisse au rez-de-chaussée ou au premier étage."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-3.png",
+      "label": "Un bulletin de participation à l’entrée du parking",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f70e0df90ba9523cdff26ee84f958021e7b397a80d4222f74f207039d11e21d6",
+      "review_note": "Même présentoir vert que les deux autres choix, sur un îlot protégé près de la barrière et des marquages d’entrée. Voitures visibles ; aucun autre bulletin ou guichet de librairie dans le cadre."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-2.png",
+      "label": "Un écrivain donne une conférence dans une cantine",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "b97fc3dfe1d9275d0ac10ee2722a99a2d2f2621a7f6a1d181a184a4c4c6c2ac2",
+      "review_note": "Même orateur fictif masculin aux cheveux gris, même livre et même auditoire que le parent. Comptoir de restauration, cuisine et plateaux repas identifient la cantine, sans scène d’auditorium."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-3.png",
+      "label": "Un écrivain donne une conférence dans un gymnase",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "63b37ac92040b8371346d3c4637271ea88a3c836ed43b65796d13c176b53e2f3",
+      "review_note": "Même homme, pupitre, livre et auditoire. Lignes sportives au sol, paniers, but et estrade temporaire identifient le gymnase. Personnage entier et gestes naturels."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-2.png",
+      "label": "Les exercices sur un livre scolaire",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "7f8b5a2c6b97daa03e2fb1e92d1bf2d6a93e59627e2f36fda9a08fc65dc07e90",
+      "review_note": "Un seul livre épais ouvert avec tranches, reliure et mise en page imprimée à bandeaux bleus. Mêmes exercices de carré et triangles ; aucun cahier ligné ni autre support de réponse."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-3.png",
+      "label": "Les exercices sur une feuille de dessin",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "73a19af291fddd7e715fbfb70e1f423e0f8aec5bcc8d8d889a6713778663dcd9",
+      "review_note": "Une seule feuille blanche non lignée avec les mêmes figures et un crayon posé dessus. Aucun cahier, livre, agrafe ou reliure. Le crayon ne constitue pas un second support de réponse."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-2.png",
+      "label": "Deux amis se retrouvent devant une salle de concert",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f84abe6c93d49260cb9eb26af054ecfcfeed876ca4d0a3f3e744f0acd62e5229",
+      "review_note": "Les deux hommes du parent gardent leurs visages, vêtements et accessoires. Façade d’entrée et affiche au microphone identifient la salle de concert ; ils se parlent et se regardent."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-3.png",
+      "label": "Deux amis se retrouvent à la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "61d76f12194211949e956b41a6c64b0f09ff9153912ed957639dee46507b8c0d",
+      "review_note": "Même duo et mêmes tenues ; façade de gare, quai, verrière et train visibles. Les deux interlocuteurs se regardent et restent sur la zone de circulation, sans intérieur domestique ou affiche de concert."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-2.png",
+      "label": "L’autocar attend devant la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "4337af313c9f0109c1146bbd503a1643c764962b34b6e1dacde7bdaaed9a2419",
+      "review_note": "Même autocar bleu et gris entier que le parent, stationné devant la façade de gare avec quais et train en arrière-plan. Aucun bâtiment scolaire dans ce choix ; roues et places de stationnement cohérentes."
     }
   ],
   "replacements": [
