@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9430,
-    "visually_reviewed": 5879,
+    "total": 9433,
+    "visually_reviewed": 5882,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 51,
+      "Vie scolaire": 54,
       "Vocabulaire": 2226
     }
   },
@@ -164193,6 +164193,72 @@
         "conversation",
         "livres",
         "bibliothèque"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/materiel/preparer-le-cartable.webp",
+      "sha256": "39fac5040ab81743b47f36cd53193cde07fe037694ab32c4838db5309d31c9bd",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une élève range un cahier dans son cartable",
+      "current_keywords": "cartable sac à dos cahier trousse table ranger jaune bordeaux",
+      "visual_label": "Une élève range un cahier dans son cartable",
+      "visual_keywords": [
+        "cartable",
+        "sac à dos",
+        "cahier",
+        "trousse",
+        "table",
+        "ranger",
+        "jaune",
+        "bordeaux"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/sport/prevenir-son-equipe.webp",
+      "sha256": "5dda1876acf77af78975823ea6bf2e3bbc90cfa1c4eea7ddd87ec544d96e2f16",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une sportive écrit un message dans les vestiaires",
+      "current_keywords": "smartphone téléphone message ballon de basket vestiaires casiers banc sac de sport",
+      "visual_label": "Une sportive écrit un message dans les vestiaires",
+      "visual_keywords": [
+        "smartphone",
+        "téléphone",
+        "message",
+        "ballon de basket",
+        "vestiaires",
+        "casiers",
+        "banc",
+        "sac de sport"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/sortie/comparer-deux-offres.webp",
+      "sha256": "819d86b184633b88f66c1316d043c1871c64c124bd994bd6816069408f5b44ea",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux personnes comparent des brochures de musée et de balade",
+      "current_keywords": "brochures musée balade lac sentier table crayon comparer",
+      "visual_label": "Deux personnes comparent des brochures de musée et de balade",
+      "visual_keywords": [
+        "brochures",
+        "musée",
+        "balade",
+        "lac",
+        "sentier",
+        "table",
+        "crayon",
+        "comparer"
       ],
       "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
     }

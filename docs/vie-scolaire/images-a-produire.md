@@ -1,6 +1,6 @@
 # Vie scolaire · inventaire des visuels
 
-Les 72 scènes ont un emplacement dans les fiches. 33 reprennent une illustration du catalogue ClairFLE et 39 illustrations originales complètent le parcours. Sur les 72 scènes, toutes sont disponibles. Les huit cadrans et les quatre modèles de consignes sont définitifs. Les chemins ci-dessous sont relatifs à `public/lib/images/vie-scolaire/`. Les scènes disponibles gardent leur cadrage 4:3 et leur définition d’origine. Le registre conserve leur texte alternatif et, pour les réemplois, leur chemin source. Le catalogue affiche chaque image à son chemin d’origine. [Registre des illustrations](../../src/vie-scolaire/illustrations.json)
+Les 72 scènes ont un emplacement dans les fiches. 30 reprennent une illustration du catalogue ClairFLE et 42 illustrations originales complètent le parcours. Sur les 72 scènes, toutes sont disponibles. Les huit cadrans et les quatre modèles de consignes sont définitifs. Les chemins ci-dessous sont relatifs à `public/lib/images/vie-scolaire/`. Les scènes disponibles gardent leur cadrage 4:3 et leur définition d’origine. Le registre conserve leur texte alternatif et, pour les réemplois, leur chemin source. Le catalogue affiche chaque image à son chemin d’origine. [Registre des illustrations](../../src/vie-scolaire/illustrations.json)
 
 Les images de lexique montrent un objet ou un geste identifiable. Une scène de théorie met l’action en évidence et garde un décor simple. Dans une activité de compréhension, les éléments utiles à la question sont lisibles dans le document ou l’audio. Les illustrations définitives respectent le style semi-réaliste de ClairFLE. [Cahier des charges](cahier-des-charges.md)
 
@@ -40,7 +40,7 @@ Vérifier visuellement le cadrage et la lisibilité avant d’affecter une image
 | `consignes/copier.webp` | Disponible | Lexique | Une personne recopie un modèle depuis le tableau sur sa feuille. |
 | `consignes/completer.webp` | Disponible | Lexique, théorie | Une personne écrit dans un blanc. La différence entre le modèle et le blanc se voit. |
 | `consignes/ranger-la-feuille.webp` | Disponible | Lexique | Une personne glisse une feuille dans un classeur ouvert. |
-| `materiel/preparer-le-cartable.webp` | Disponible | Théorie | Un sac ouvert près d’une liste de matériel, avec les objets bien séparés. |
+| `materiel/preparer-le-cartable.webp` | Disponible | Théorie | Une personne range son cahier dans un cartable ouvert. La trousse et un autre cahier sont sur la table. |
 | `materiel/preter-une-regle.webp` | Disponible | Théorie, PO | Une personne tend une règle à une autre. |
 | `materiel/rendre-le-materiel.webp` | Disponible | Théorie, PO | Les mêmes personnes se rendent la règle après l’activité. |
 

@@ -39,11 +39,11 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 | B1 | Mieux vivre ensemble en classe | Rédigé | Grammaire | 9 | 3 / 3 | 7 activités, 3 pistes |
 | B1 | Organiser une sortie | Rédigé | TCF | 14 | 4 / 4 | 7 activités, 3 pistes |
 
-Les 72 scènes prévues sont en place dans les fiches. 33 utilisent des illustrations existantes du catalogue et 39 ont été créées pour Vie scolaire. Toutes les scènes ont leur illustration définitive. Les 8 cadrans, les 4 modèles de consignes et les tableaux de classe sont disponibles. [Inventaire des visuels](images-a-produire.md) · [Banque CO A1–B1](../../src/vie-scolaire/audios.json)
+Les 72 scènes prévues sont en place dans les fiches. 30 utilisent des illustrations existantes du catalogue et 42 ont été créées pour Vie scolaire. Toutes les scènes ont leur illustration définitive. Les 8 cadrans, les 4 modèles de consignes et les tableaux de classe sont disponibles. [Inventaire des visuels](images-a-produire.md) · [Banque CO A1–B1](../../src/vie-scolaire/audios.json)
 
 Dix scènes ont été reprises après relecture des mains, des bras et de leurs appuis. Les visages des personnages de chaque série et le format 4:3 ont été contrôlés avant publication.
 
-Les 35 scènes réutilisées ont été relues. 2 ont été remplacées par des illustrations propres aux fiches pour montrer le matériel, les lieux et les gestes attendus. Les mains, les bras et les appuis ont été contrôlés en grand format.
+Les 35 scènes réutilisées ont été relues. 5 ont été remplacées par des illustrations propres aux fiches pour montrer le matériel, les lieux et les gestes attendus. Les mains, les bras et les appuis ont été contrôlés en grand format.
 
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 

@@ -69,9 +69,8 @@
     "sha256": "c111aaf154309611a9b6cd7589113dba44932c192478d20564b2e8298f730563"
   },
   "materiel/preparer-le-cartable": {
-    "source": "/lib/images/tcf/qcm-audit/co57-aide-preparer-sac.webp",
-    "alt": "Deux personnes mettent des affaires dans un sac à dos ouvert.",
-    "sha256": "489d8f7ef706efdf6a9ad1e9dca077547b81de71dc575420379b1849e0eb2188"
+    "alt": "Une élève glisse un cahier jaune dans son sac d’école. Un cahier bleu et une trousse sont sur la table.",
+    "sha256": "39fac5040ab81743b47f36cd53193cde07fe037694ab32c4838db5309d31c9bd"
   },
   "materiel/preter-une-regle": {
     "alt": "L’élève au pull vert tend une règle bleue à l’élève au gilet corail.",
@@ -175,9 +174,8 @@
     "sha256": "65c86744fee7c8a9eadaab8456930b5cbb16c79a6b0309c716a0e1d3e1211735"
   },
   "sport/prevenir-son-equipe": {
-    "source": "/lib/images/tcf/qcm-audit/audit-context-envoyer-texto.webp",
-    "alt": "Une personne écrit un message sur son téléphone.",
-    "sha256": "26293ad5a5f023f36b278a7054b787d3c2ed5859413cc03713a815b572f64705"
+    "alt": "Assise sur un banc près de son ballon de basket, une sportive écrit un message sur son téléphone.",
+    "sha256": "5dda1876acf77af78975823ea6bf2e3bbc90cfa1c4eea7ddd87ec544d96e2f16"
   },
   "week-end/faire-les-courses": {
     "alt": "Un jeune aux lunettes rondes choisit une pomme verte. Il tient une liste près d’un panier.",
@@ -228,9 +226,8 @@
     "sha256": "daebab3a44f8c5725e80761d4875a6e709981c46c378627442c6cec1bdefd28e"
   },
   "sortie/comparer-deux-offres": {
-    "source": "/lib/images/tcf/co/scenes/ecole/51-ecole-combien-coute-la-sortie-au-musee.webp",
-    "alt": "Deux personnes regardent des documents de musée à une table.",
-    "sha256": "c63a30dbec10ace2c7670fb87873576e1750ce73ef46591a8091bdcb50fec2b9"
+    "alt": "Deux personnes regardent deux brochures sur une table. La première montre un musée, l’autre une balade au bord d’un lac.",
+    "sha256": "819d86b184633b88f66c1316d043c1871c64c124bd994bd6816069408f5b44ea"
   },
   "sortie/visiter-un-musee": {
     "source": "/lib/images/tcf/qcm-audit/qcm-a1-musee-facade.png",
