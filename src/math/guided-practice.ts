@@ -3,6 +3,7 @@ import { int, type Rng } from './rng'
 import { realMapGrid, realMapPlan } from './real-map-catalog'
 import { mapPracticeItem } from './real-map-practice'
 import { isCfrGuidedType, tryGenerateCfrGuided } from './cfr-guided-practice'
+import { isSpatialFullPageType } from './spatial-reasoning'
 import type { Difficulty, MathItem, RealMapSettings } from './types'
 
 export { SION_GRID, SION_PLACES } from './real-map-catalog'
@@ -20,7 +21,7 @@ export function isGuidedColumnType(typeId: string): boolean {
 
 export function isSingleColumnPractice(typeId: string): boolean {
   return typeId === RULER_SEGMENT_TYPE || typeId === RECTANGLE_MEASURES_TYPE ||
-    typeId === TRANSLATION_PRACTICE_TYPE || typeId === REAL_MAP_TYPE || isCfrGuidedType(typeId)
+    typeId === TRANSLATION_PRACTICE_TYPE || typeId === REAL_MAP_TYPE || isCfrGuidedType(typeId) || isSpatialFullPageType(typeId)
 }
 
 function additionWithCarry(rng: Rng, difficulty: Difficulty, index: number): MathItem {

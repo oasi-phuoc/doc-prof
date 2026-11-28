@@ -82,7 +82,7 @@ function StackTable({ stacks, footprint, answers }: { stacks: number[][]; footpr
       <tbody>
         {stacks.map((row, y) => (
           <tr key={y}>{row.map((height, x) => (
-            <td key={x} className={footprint && answers && height ? 'is-occupied' : ''}>
+            <td key={x} className={footprint ? answers && height ? 'is-occupied' : '' : height ? `is-pile-${height}` : ''}>
               {footprint ? (answers && height > 0 ? '×' : '') : height || ''}
             </td>
           ))}</tr>

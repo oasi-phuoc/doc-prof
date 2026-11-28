@@ -3,6 +3,7 @@ import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRA
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
+import { CAMERA_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
   ADDITION_CARRY_TYPE,
   REAL_MAP_TYPE,
@@ -68,6 +69,7 @@ export const topics: Topic[] = [
   { id: 'equations', label: 'Équations', domain: 'algèbre' },
   { id: 'glossaire-geometrie', label: 'Glossaire', domain: 'géométrie' },
   { id: 'figures', label: 'Formes', domain: 'géométrie' },
+  { id: 'vues-solides', label: 'Vues solides', domain: 'géométrie' },
   { id: 'conversions', label: 'Conversions d’unités', domain: 'géométrie' },
   { id: 'perimetres', label: 'Périmètres', domain: 'géométrie' },
   { id: 'aires', label: 'Aires', domain: 'géométrie' },
@@ -653,10 +655,13 @@ export const exerciseTypes: ExerciseType[] = [
   t('fonctions-proportion-affine', 'fonctions', 'Reconnaître un prix proportionnel', 'Distinguer prix proportionnel et prix avec des frais fixes.', 'Écrivez le calcul du prix. Expliquez s’il est proportionnel.', 'texte', { preferredColumns: 2, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
   t('figures-patrons-cube', 'figures', 'Reconnaître un patron de cube', 'Décider si six carrés peuvent être pliés en cube sans recouvrement.', 'Indiquez si chaque figure peut être pliée pour former un cube.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-tracer-droites', 'figures', 'Tracer des droites à l’équerre', 'Construire une parallèle ou une perpendiculaire passant par un point donné.', 'Tracez chaque droite avec une règle et une équerre.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t('figures-vues-solide', 'figures', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, de côté et de dessus.', 'Regardez le solide. Associez chaque vue à une lettre.', 'geo', { preferredColumns: 2, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
-  t('figures-plan-piles', 'figures', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
-  t('figures-solide-depuis-vues', 'figures', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez les vues à chaque solide.', 'geo', { preferredColumns: 1, preferredCount: 2, maxCount: 2, supportsNumberRange: false }),
+  t('figures-vues-solide', 'vues-solides', 'Vues d’un solide en cubes', 'Associer trois dessins aux vues de face, du côté droit et du dessus.', 'Regardez le solide. Suivez les deux flèches. Écrivez une lettre pour chaque vue.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 4, supportsNumberRange: false }),
+  t('figures-plan-piles', 'vues-solides', 'Lire le plan d’un empilement', 'Compter les piles et les cubes, puis dessiner la vue de dessus.', 'Lisez le plan. Le chiffre indique le nombre de cubes dans une pile.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
+  t('figures-solide-depuis-vues', 'vues-solides', 'Retrouver le solide à partir des vues', 'Identifier un solide parmi trois modèles grâce à ses vues.', 'Comparez la place et la couleur des cubes. Cochez le solide qui correspond aux vues.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2, supportsNumberRange: false }),
   t('figures-points-de-vue', 'figures', 'Associer une image à un point de vue', 'Reconnaître ce qu’on voit en regardant un lieu depuis différents côtés.', 'Sur le plan, les flèches indiquent dans quel sens on regarde.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t('figures-angles', 'figures', 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-reproduire', 'figures', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'figures', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
@@ -812,6 +817,10 @@ export const exerciseTypes: ExerciseType[] = [
   t('transformations-quart-tour', 'transformations', 'Faire pivoter une figure d’un quart de tour', 'Tourner une silhouette de 90° sur un quadrillage.', 'Suivez le sens indiqué pour reproduire la figure après un quart de tour.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t(TRANSLATION_PRACTICE_TYPE, 'transformations', 'Translation, pas à pas', 'Déplacer les sommets d’un triangle sur un quadrillage.', 'Faites glisser le triangle.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(REAL_MAP_TYPE, 'reperage', 'Lire un plan ou une carte', 'Repérer des lieux sur une photo aérienne, une carte de capitales ou un plan imaginaire.', 'Regardez le plan, puis répondez aux questions.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('reperage-grille-carree', 'reperage', 'Se repérer sur un quadrillage carré', 'Lire des cases et dessiner des symboles sur une grille carrée.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('reperage-grille-rectangulaire', 'reperage', 'Se repérer sur un quadrillage rectangulaire', 'Lire des cases sur une grille plus large que haute.', 'Lisez la lettre de la colonne, puis le numéro de la ligne.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('reperage-grille-oblique', 'reperage', 'Se repérer sur un quadrillage en biais', 'Suivre les colonnes en biais pour retrouver les cases.', 'Suivez la colonne qui part de la lettre. Cherchez la ligne qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t('reperage-grille-circulaire', 'reperage', 'Se repérer sur des cercles', 'Lire et placer des symboles au croisement d’une ligne et d’un cercle.', 'Suivez la ligne de la lettre. Arrêtez-vous au cercle qui porte le numéro.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   ...CFR_GUIDED_TYPES,
   ...Object.entries(mathTheoryLessons).map(([topic, lesson]) =>
     t(`${MATH_THEORY_PREFIX}${topic}`, topic, 'Théorie', lesson.title, '', 'texte', {

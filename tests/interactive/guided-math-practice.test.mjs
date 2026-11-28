@@ -20,6 +20,7 @@ try {
   const shortProblems = await server.ssrLoadModule('/src/math/short-problems.ts')
   const { realMapPlans } = await server.ssrLoadModule('/src/math/real-map-catalog.ts')
   const { realMapPractice } = await server.ssrLoadModule('/src/math/real-map-practice.ts')
+  const spatial = await server.ssrLoadModule('/src/math/spatial-reasoning.ts')
   const itemsFor = (exerciseType, topic, domain, difficulty, seed) => buildPage({
     ...defaultPage(domain), exerciseType, topic, difficulty, count: 2,
   }, seed).items
@@ -72,6 +73,84 @@ try {
           const image = practice.translatePoint([x, y], vector)
           assert.deepEqual(image, [x + vector[0], y + vector[1]])
           assert(image[0] > 0 && image[0] < columns && image[1] > 0 && image[1] <= rows)
+        }
+      }
+    }
+  })
+
+  await test('colored side views follow the observer’s direction and preserve tall cubes behind short piles', () => {
+    const board = [[['red', 'red'], [], ['blue', 'blue', 'blue']], [['green'], ['yellow', 'yellow'], []]]
+    assert.deepEqual(spatial.sideView(board, 6), [[null, null, 'blue'], ['red', 'yellow', 'blue'], ['green', 'yellow', 'blue']])
+    assert.deepEqual(spatial.sideView(board, 2), [['blue', null, null], ['blue', 'yellow', 'red'], ['blue', 'yellow', 'red']])
+    assert.deepEqual(spatial.sideView(board, 4), [[null, 'blue'], ['yellow', 'blue'], ['yellow', 'blue']])
+    assert.deepEqual(spatial.sideView(board, 8), [['blue', null], ['red', 'yellow'], ['red', 'green']])
+    assert.deepEqual(spatial.topView(board), [['red', null, 'blue'], ['green', 'yellow', null]])
+    assert.deepEqual(spatial.cameraCorner(board, 3), [[['green'], ['red', 'red']], [['yellow', 'yellow'], []], [[], ['blue', 'blue', 'blue']]])
+
+    for (const difficulty of ['facile', 'moyen', 'avance']) {
+      for (let seed = 1; seed <= 40; seed++) {
+        for (const type of [spatial.SIDE_VIEW, spatial.TOP_VIEW]) {
+          const [item] = itemsFor(type, 'vues-solides', 'géométrie', difficulty, seed)
+          const { kind, board, side, choices, correct } = item.spatialReasoning
+          assert.equal(new Set(choices.map(cells => JSON.stringify(cells))).size, 4)
+          assert.deepEqual(choices[correct], kind === 'side' ? spatial.sideView(board, side) : spatial.topView(board))
+          assert.equal(item.answer, spatial.choiceLetter(correct))
+        }
+        const [item] = itemsFor(spatial.CAMERA_VIEWS, 'vues-solides', 'géométrie', difficulty, seed)
+        const { cameras } = item.spatialReasoning
+        assert.equal(new Set(cameras).size, 4)
+        assert.equal(cameras.filter(camera => camera % 2).length, difficulty === 'facile' ? 0 : 2)
+      }
+    }
+  })
+
+  await test('all four grids retain unique reading and drawing positions and the illustrated theory paginates', () => {
+    for (const [type, grid] of Object.entries(spatial.spatialGrids)) {
+      for (const difficulty of ['facile', 'avance']) {
+        const [item] = itemsFor(type, 'reperage', 'géométrie', difficulty, 29)
+        const practice = item.spatialReasoning
+        assert.equal(practice.grid, grid)
+        const marks = [...practice.read, ...practice.place]
+        assert.equal(new Set(marks.map(spatial.gridCode)).size, marks.length)
+        assert(marks.every(({ x, y }) => x >= 0 && x < practice.columns && y >= 0 && y < practice.rows))
+        assert.equal(practice.place.length, difficulty === 'avance' ? 3 : 2)
+      }
+    }
+    const theory = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: 'math-theorie-vues-solides', count: 1 }
+    assert.deepEqual(buildWorksheets([theory], 29).map(page => page.items[0].mathTheory.illustration), ['vues-solides-cote', 'vues-solides-dessus', 'vues-solides-fleches'])
+    const mixed = { ...theory, exerciseType: spatial.CAMERA_VIEWS, extraBlocks: [{ ...theory, topic: 'reperage', exerciseType: 'reperage-grille-circulaire' }] }
+    assert.deepEqual(buildWorksheets([mixed], 29).map(page => page.items[0].spatialReasoning.kind), ['cameras', 'grid'])
+  })
+
+  await test('the original solid exercises derive colored answers from their model, including saved worksheets', async () => {
+    const { solidProjections } = await server.ssrLoadModule('/src/math/geometry-measurement.ts')
+    const { default: models } = await server.ssrLoadModule('/src/math/media/solid-views/models.json')
+    const { typeChoicesForBlock } = await server.ssrLoadModule('/src/components/generator/generator-derived.ts')
+    const config = { ...defaultPage('géométrie'), topic: 'figures', exerciseType: spatial.LABEL_SOLID_VIEWS, count: 1, columns: 2 }
+    assert(typeChoicesForBlock('géométrie', config).some(type => type.id === config.exerciseType))
+    assert.equal(typeChoicesForBlock('géométrie', { ...config, topic: 'vues-solides' })[0].id, 'math-theorie-vues-solides')
+    const [face, right, top] = solidProjections(models[0])
+    const saved = { layout: 'text', answer: 'incorrect',
+      solidViews: { image: '1', views: [top, face, right].map((cells, i) => ({ cells, label: spatial.choiceLetter(i) })) } }
+    const rebuilt = buildPage({ ...config, libreItems: [saved] }, 29)
+    assert.equal(rebuilt.blocks[0].columns, 1)
+    assert.deepEqual(rebuilt.items[0].spatialReasoning.order, ['top', 'face', 'right'])
+    assert.equal(rebuilt.items[0].answer, 'Face : B · Côté droit : C · Dessus : A')
+    const recognized = { layout: 'text', answer: 'A', spatial: { models: ['2','1','3'],
+      projections: [face, right, top].map((cells, i) => ({ cells, label: ['Face', 'Côté', 'Dessus'][i] })), questions: [] } }
+    assert.equal(buildPage({ ...config, exerciseType: spatial.CHOOSE_SOLID, libreItems: [recognized] }, 29).items[0].answer, 'B')
+
+    for (const difficulty of ['facile', 'moyen', 'avance']) {
+      for (let seed = 1; seed <= 35; seed++) {
+        for (const item of itemsFor(spatial.LABEL_SOLID_VIEWS, 'vues-solides', 'géométrie', difficulty, seed)) {
+          const { board, order } = item.spatialReasoning
+          assert.equal(new Set(order.map(direction => JSON.stringify(spatial.cubeView(board, direction)))).size, 3)
+        }
+        for (const item of itemsFor(spatial.CHOOSE_SOLID, 'vues-solides', 'géométrie', difficulty, seed)) {
+          const { boards, shown, correct } = item.spatialReasoning
+          const views = boards.map(board => JSON.stringify(shown.map(direction => spatial.cubeView(board, direction))))
+          assert.equal(new Set(views).size, 3)
+          assert.equal(item.answer, spatial.choiceLetter(correct))
         }
       }
     }

@@ -74,6 +74,7 @@ import {
 import { GrammarWordVocab } from './item-view/grammar-word-vocab'
 import { GrammarCoTrueFalse } from './item-view/grammar-co-true-false'
 import { SpatialPracticeView } from './item-view/spatial-practice'
+import { SpatialReasoningView } from './item-view/spatial-reasoning'
 import { TableAndGraph } from './item-view/function-practice'
 import { AreaFigures, SolidViewChoices } from './item-view/geometry-practice'
 import { MeasurementScale } from './item-view/measurement-practice'
@@ -240,6 +241,7 @@ export function ItemView({
       : 'Passer cette question et les suivantes sur une nouvelle page'
   const hideNumber =
     hideNumberOverride ||
+    Boolean(item.spatialReasoning) ||
     Boolean(item.hideItemNumber) ||
     item.cscTask?.kind === 'large-count' ||
     item.cscTask?.kind === 'number-grid' ||
@@ -517,6 +519,7 @@ export function ItemView({
         {item.grammarWordVocab && <GrammarWordVocab card={item.grammarWordVocab} mode={mode} />}
         {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
+        {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}
@@ -525,7 +528,7 @@ export function ItemView({
         {item.numberLine && <NumberLinePractice line={item.numberLine} />}
         {item.graphPractice && <TableAndGraph graph={item.graphPractice} prompt={item.prompt ?? ''} mode={mode} />}
         {item.functionPairs && <FunctionValueTable pairs={item.functionPairs} />}
-        {isStackedText && !item.convert && !item.graphPractice && !item.spatial && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
+        {isStackedText && !item.convert && !item.graphPractice && !item.spatial && !item.spatialReasoning && !item.grammarCoTrueFalse && !item.grammarWordVocab && <StackedPrompt item={item} mode={mode} showHelp={problemHelp} />}
         {!isProblem &&
           !isStackedText &&
           item.layout === 'inline' &&

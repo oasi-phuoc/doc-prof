@@ -175,7 +175,10 @@ export function typeChoicesForBlock(
 
   const theoryId = `${MATH_THEORY_PREFIX}${block.topic}`
   const theory = choices.find((type) => type.id === theoryId)
-  return theory ? [theory, ...choices.filter((type) => type.id !== theoryId)] : choices
+  const savedType = exerciseTypeById[block.exerciseType]
+  const practice = block.topic === 'figures' && savedType?.topic === 'vues-solides'
+    ? [...choices, savedType] : choices
+  return theory ? [theory, ...practice.filter((type) => type.id !== theoryId)] : practice
 }
 
 type MaxQuestionsFlags = {

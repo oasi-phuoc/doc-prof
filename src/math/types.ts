@@ -712,6 +712,7 @@ export type MathItem = {
   grammarWordVocab?: { id: string; label: string; image?: string; imageAlt?: string; clue?: string; audioSrc?: string; recall: boolean }
   grammarCoTrueFalse?: GrammarCoStatement[]
   spatial?: SpatialPractice
+  spatialReasoning?: import('./spatial-reasoning').SpatialReasoning
   measureScale?: { kind: 'mass' | 'capacity' | 'duration'; unit: string; step: number; tick: number }
   rulerSegment?: { startMm: number; endMm: number; guided: boolean }
   additionCarryPractice?: 'guided' | 'independent'

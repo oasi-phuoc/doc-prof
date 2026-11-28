@@ -1,0 +1,40 @@
+.spatial-reasoning { display: grid; gap: 4mm; }
+.spatial-reasoning figure, .spatial-reasoning p { margin: 0; }
+.spatial-reasoning :is(svg, img) { display: block; margin-inline: auto; height: auto; }
+.spatial-cube-scene { width: min(100%, 113mm); }
+.spatial-grid-figure { width: auto; max-width: 100%; max-height: 84mm; }
+.spatial-camera-support { text-align: center; }
+.spatial-camera-plan { width: min(100%, 78mm); }
+.spatial-view-options, .spatial-camera-options, .spatial-three-options { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2.5mm; align-items: end; }
+.spatial-camera-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.spatial-view-options figure, .spatial-camera-options figure, .spatial-three-options figure { display: grid; justify-items: center; text-align: center; gap: 1mm; }
+.spatial-view-options :is(svg, img) { width: min(100%, 36mm); }
+.spatial-camera-options :is(svg, img) { width: min(100%, 49mm); max-height: 26mm; object-fit: contain; }
+.spatial-three-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.spatial-three-options :is(svg, img) { width: min(100%, 36mm); }
+.spatial-solid-options :is(svg, img) { width: min(100%, 53mm); }
+.spatial-view-answers { display: flex; justify-content: center; flex-wrap: wrap; gap: 2mm 5mm; }
+.spatial-view-answers strong { color: var(--purple); }
+.spatial-camera-options b, .spatial-grid-questions strong, .spatial-answer-note strong { color: var(--purple); }
+.spatial-short-answer { display: inline-block; min-width: 13mm; margin-left: 1mm; border-bottom: .25mm solid #6a7683; text-align: center; }
+.spatial-short-answer.is-filled { color: var(--purple); font-weight: 700; }
+.spatial-choice-box { display: inline-block; box-sizing: border-box; width: 4mm; height: 4mm; border: .25mm solid #434d5a; border-radius: .5mm; vertical-align: middle; line-height: 1; }
+[data-correct-view] .spatial-choice-box { border-color: var(--purple); color: var(--purple); font-weight: 700; }
+.spatial-grid-questions { list-style: decimal outside; margin: 0; padding-inline-start: 7mm; }
+.spatial-grid-questions li + li { margin-top: 2mm; }
+.spatial-grid-questions li::marker { color: var(--purple); font-weight: 700; }
+.a5-half .spatial-reasoning { gap: 2.6mm; }
+.a5-half .spatial-cube-scene { width: min(100%, 95mm); max-height: 58mm; object-fit: contain; }
+.a5-half .exercise-block:has(.spatial-reasoning) .exercise-heading { margin-bottom: 6px; }
+.a5-half .exercise-item:has(.spatial-reasoning) { padding-block: 0; }
+.a5-half .spatial-answer-note { font-size: 11pt; line-height: 1.25; }
+.a5-half .spatial-reasoning > .spatial-grid-figure { max-height: 62mm; }
+.a5-half .spatial-grid-questions li + li { margin-top: 1.5mm; }
+.a5-half .spatial-camera-plan { width: min(100%, 59mm); }
+.a5-half .spatial-camera-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.a5-half .spatial-camera-options :is(svg, img) { max-height: 25mm; }
+.a5-half .spatial-camera-options figcaption { font-size: 10pt; }
+.a5-half .spatial-camera-options .spatial-short-answer { min-width: 7mm; }
+.a5-half .spatial-three-options :is(svg, img) { width: min(100%, 31mm); max-height: 28mm; object-fit: contain; }
+.a5-half .spatial-solid-options :is(svg, img) { width: min(100%, 42mm); }
+.a5-half [data-exercise-type="math-theorie-vues-solides"] .math-theory-lesson figure img { max-height: 29mm; }

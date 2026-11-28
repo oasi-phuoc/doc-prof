@@ -3,6 +3,7 @@ import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
 import { REAL_MAP_TYPE } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
+import { upgradeLegacySolid } from './spatial-reasoning'
 import { splitLogistiquePages, type LogistiquePageLayout } from '@/logistique/pagination'
 import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueType } from '@/logistique/catalog'
 import { generateLogistique, logistiqueDocumentTitle } from '@/logistique/generate'
@@ -544,6 +545,8 @@ export function buildPage(
           questionCount: block.realMapQuestionCount ?? questionCount,
         }) }
       }
+      const upgradedSolid = upgradeLegacySolid(clean, block.exerciseType)
+      if (upgradedSolid) return upgradedSolid
       if (logistics?.kind === 'glossaire' && !clean.logistiqueGlossaryEntry) return completeLogistiqueGlossaryItem(clean, logistics.module)
       if (glossaryBank && clean.glossary) {
         const entry = clean.glossary
@@ -583,7 +586,7 @@ export function buildPage(
       instruction: libre?.instruction ?? result.instruction,
       // Filet anti bruit binaire (7,2700000000000005) sur toutes les fiches.
       items,
-      columns: config.domain === 'gattegno' ? 1 : block.columns,
+      columns: config.domain === 'gattegno' || items.some(item => item.spatialReasoning) ? 1 : block.columns,
       questionGapPx: block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
@@ -713,8 +716,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
 
     const hasFullPageContent = (block: WorksheetBlock) =>
       (block.exerciseType === REAL_MAP_TYPE && block.items[0]?.sionMap) ||
-      block.problemHelp || isShortProblemType(block.exerciseType) || Boolean(grammarScenarioFor(block.exerciseType)) ||
-      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc) ||
+      block.problemHelp || isShortProblemType(block.exerciseType) || block.exerciseType === 'figures-plan-piles' || Boolean(grammarScenarioFor(block.exerciseType)) ||
+      block.items.some((item) => item.mathTheory || item.grammarTheoryFalc || item.spatialReasoning) ||
       (worksheet.blocks.length > 1 && isGrammaireTheoryType(block.exerciseType))
     if (worksheet.blocks.some(hasFullPageContent)) {
       let continuation = false

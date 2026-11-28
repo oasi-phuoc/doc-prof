@@ -1,4 +1,3 @@
-import solidModels from './media/solid-views/models.json'
 import { int, shuffle, type Rng } from './rng'
 import type { MathItem } from './types'
 
@@ -34,8 +33,6 @@ function compareAreas(rng: Rng, index: number): MathItem {
   }
 }
 
-const directions = ['Face', 'Côté', 'Dessus'] as const
-
 export function solidProjections(heights: number[][]) {
   const levels = [3, 2, 1]
   const columns = [0, 1, 2]
@@ -45,21 +42,6 @@ export function solidProjections(heights: number[][]) {
   return [face, side, top]
 }
 
-function solidViews(heights: number[][], index: number, rng: Rng): MathItem {
-  const [face, side, top] = solidProjections(heights)
-  const ordered = shuffle(rng, [face!, side!, top!])
-  const labels = ['A', 'B', 'C']
-  return {
-    layout: 'text',
-    solidViews: {
-      image: String(index + 1),
-      views: ordered.map((cells, i) => ({ label: labels[i]!, cells })),
-    },
-    prompt: 'Écrivez la lettre de chaque vue du solide : de face, de côté et de dessus.',
-    answer: [face, side, top].map((cells, i) => `${directions[i]} : ${labels[ordered.indexOf(cells!)]}`).join(' · '),
-  }
-}
-
 export function tryGenerateGeometryMeasurement(typeId: string, rng: Rng, count: number): MathItem[] | undefined {
   switch (typeId) {
     case 'aires-composees-quadrillage':
@@ -67,13 +49,6 @@ export function tryGenerateGeometryMeasurement(typeId: string, rng: Rng, count: 
     case 'aires-perimetres-comparer': {
       const start = int(rng, 0, 1)
       return Array.from({ length: count }, (_, index) => compareAreas(rng, start + index))
-    }
-    case 'figures-vues-solide': {
-      const models = shuffle(rng, solidModels.slice(0, 6).map((heights, index) => ({ heights, index })))
-      return Array.from({ length: count }, (_, i) => {
-        const { heights, index } = models[i % models.length]!
-        return solidViews(heights, index, rng)
-      })
     }
     default:
       return undefined

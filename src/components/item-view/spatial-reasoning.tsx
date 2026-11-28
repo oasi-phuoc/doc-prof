@@ -1,0 +1,206 @@
+import type { ReactNode } from 'react'
+import { RasterDiagram } from '@/components/math/RasterDiagram'
+import './spatial-reasoning.css'
+import {
+  cameraCorner, choiceLetter, cubeView, gridCode, heightOf, sideView, solidViewNames, symbolNames, topView,
+  type Board, type Camera, type CubeColor, type FlatView, type GridPractice, type GridSymbol,
+  type SpatialReasoning, type ViewingSide,
+} from '@/math/spatial-reasoning'
+import type { PreviewMode } from '@/math/types'
+
+const colors: Record<CubeColor, readonly [string, string, string, string]> = {
+  red: ['#d84035', '#ee6b5b', '#aa2c27', 'rouge'], green: ['#65a549', '#86c464', '#467935', 'vert'],
+  blue: ['#1598be', '#51bad3', '#087194', 'bleu'], yellow: ['#fac632', '#ffdd65', '#c49110', 'jaune'],
+  orange: ['#e7762a', '#f2a46a', '#bd531c', 'orange'], cream: ['#f2eee3', '#fffdf3', '#c9c2b3', 'crème'],
+}
+
+type Point = readonly [number, number]
+const polygon = (points: Point[]) => points.map(point => point.join(',')).join(' ')
+
+function Arrow({ start, end }: { start: Point; end: Point }) {
+  const dx = end[0] - start[0], dy = end[1] - start[1]
+  const length = Math.hypot(dx, dy)
+  const ux = dx / length, uy = dy / length
+  const base: Point = [end[0] - ux * 8, end[1] - uy * 8]
+  return <g stroke="#222a38" fill="#222a38">
+    <line x1={start[0]} y1={start[1]} x2={base[0]} y2={base[1]} strokeWidth="2.3" />
+    <polygon points={polygon([end, [base[0] - uy * 4, base[1] + ux * 4], [base[0] + uy * 4, base[1] - ux * 4]])} stroke="none" />
+  </g>
+}
+
+function CubeScene({ board, arrow, corner = false, oriented = false, compact = false }: {
+  board: Board; arrow?: ViewingSide; corner?: boolean; oriented?: boolean; compact?: boolean
+}) {
+  const cols = board[0]!.length, rows = board.length, height = heightOf(board)
+  const p = (x: number, y: number, z = 0): Point => corner
+    ? [62 + x * 21 + (rows - y) * 15, 26 + (height - z) * 23 + x * 2.8 + y * 4.8]
+    : [62 + x * 24 + (rows - y) * 13, 54 + (height - z) * 22 + y * 10]
+  const sides = {
+    2: [p(cols / 2, -3.5), p(cols / 2, -.5)], 4: [p(cols + 2, rows / 2), p(cols + .22, rows / 2)],
+    6: [p(cols / 2, rows + 3.5), p(cols / 2, rows + .45)], 8: [p(-2, rows / 2), p(-.22, rows / 2)],
+  } as const
+  const width = 125 + cols * 24 + rows * 13
+  const heightBox = 96 + height * 22 + rows * 10
+  const box = corner ? '57 20 179 119' : compact ? `51 43 ${width - 101} ${heightBox - 77}` : `0 0 ${width} ${heightBox}`
+  const boardAlt = board.flatMap((row, y) => row.flatMap((pile, x) => pile.length
+    ? [`${gridCode({ x, y })}, ${pile.length} ${pile.length === 1 ? 'cube' : 'cubes'} ${colors[pile[0]!][3]}`] : [])).join('. ')
+  const title = corner ? 'Vue depuis un coin.' : arrow ? `Plateau de cubes. La flèche part ${({ 2: 'du fond', 4: 'de la droite', 6: 'du bas', 8: 'de la gauche' })[arrow]}. ${boardAlt}.` : `Plateau de cubes. ${boardAlt}.`
+  return <RasterDiagram className={corner ? 'spatial-corner' : 'spatial-cube-scene'}
+    viewBox={box}
+    role="img" aria-label={title}>
+    {!corner && <g stroke="#586474" strokeWidth=".9">
+      <polygon points={polygon([p(0, rows), p(cols, rows), p(cols, rows, -.25), p(0, rows, -.25)])} fill="#c6cfd9" />
+      <polygon points={polygon([p(cols, 0), p(cols, rows), p(cols, rows, -.25), p(cols, 0, -.25)])} fill="#d5dde5" />
+      {board.map((row, y) => row.map((_, x) => <polygon key={`${x}-${y}`}
+        points={polygon([p(x, y), p(x + 1, y), p(x + 1, y + 1), p(x, y + 1)])} fill={(x + y) % 2 ? '#edf0f4' : '#fafbfc'} />))}
+    </g>}
+    <g stroke="#fff" strokeWidth={corner ? '1' : '.9'} strokeLinejoin="round">
+      {board.map((row, y) => row.map((pile, x) => pile.map((color, z) => {
+        const [front, top, right] = colors[color]
+        return <g key={`${x}-${y}-${z}`}>
+          {(!board[y + 1]?.[x]?.[z]) && <polygon points={polygon([p(x, y + 1, z + 1), p(x+1, y+1, z+1), p(x+1, y+1, z), p(x, y+1, z)])} fill={front} />}
+          {(!row[x + 1]?.[z]) && <polygon points={polygon([p(x+1, y+1, z+1), p(x+1, y, z+1), p(x+1, y, z), p(x+1, y+1, z)])} fill={right} />}
+          {z === pile.length - 1 && <polygon className="spatial-cube-top" points={polygon([p(x, y, z+1), p(x+1, y, z+1), p(x+1, y+1, z+1), p(x, y+1, z+1)])} fill={top} />}
+        </g>
+      })))}
+    </g>
+    {arrow && <Arrow start={sides[arrow][0]} end={sides[arrow][1]} />}
+    {oriented && <g fill="#222a38" fontSize="11" fontWeight="700" textAnchor="middle">
+      <Arrow start={p(cols / 2, rows + 1.8)} end={p(cols / 2, rows + .22)} />
+      <text x={p(cols / 2, rows + 2.7)[0]} y={p(cols / 2, rows + 2.7)[1] + 3}>Face</text>
+      <Arrow start={p(cols + 1.2, rows / 2)} end={p(cols + .22, rows / 2)} />
+      <text x={p(cols + 1.33, rows / 2)[0]} y={p(cols + 1.33, rows / 2)[1] - 6}>Droite</text>
+    </g>}
+  </RasterDiagram>
+}
+
+function FlatDiagram({ cells, top = false, cameras = false }: { cells: FlatView; top?: boolean; cameras?: boolean }) {
+  const unit = 19, w = cells[0]!.length * unit, h = cells.length * unit
+  const pad = cameras ? 35 : 2
+  const descriptors = top ? cells.map((row, index) => row.flatMap((color, x) => color ? [`${gridCode({ x, y: index })} ${colors[color][3]}`] : []).join(', ')).filter(Boolean)
+    : cells[0]!.map((_, x) => [...cells].reverse().flatMap(row => row[x] ? [colors[row[x]!][3]] : []).join(', ') || 'vide')
+  const directions: { label: Camera; corner: Point; dx: number; dy: number }[] = [
+    { label: 1, corner: [0, 0], dx: -1, dy: -1 }, { label: 2, corner: [w / 2, 0], dx: 0, dy: -1 },
+    { label: 3, corner: [w, 0], dx: 1, dy: -1 }, { label: 4, corner: [w, h / 2], dx: 1, dy: 0 },
+    { label: 5, corner: [w, h], dx: 1, dy: 1 }, { label: 6, corner: [w / 2, h], dx: 0, dy: 1 },
+    { label: 7, corner: [0, h], dx: -1, dy: 1 }, { label: 8, corner: [0, h / 2], dx: -1, dy: 0 },
+  ]
+  return <RasterDiagram className={cameras ? 'spatial-camera-plan' : 'spatial-flat-view'} viewBox={`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad + (top ? 0 : 5)}`}
+    role="img" aria-label={`${top ? 'Vue de dessus' : 'Vue de gauche à droite, cubes du bas vers le haut'}. ${descriptors.join(' · ')}.`}>
+    {!top && <rect x="0" y={h} width={w} height="5" fill="#d5dde4" stroke="#596374" strokeWidth=".8" />}
+    {cells.map((row, y) => row.map((color, x) => <g key={`${x}-${y}`}>
+      {top && <rect x={x * unit} y={y * unit} width={unit} height={unit} fill="#fff" stroke="#5d6573" strokeWidth=".8" />}
+      {color && <rect x={x * unit + (top ? 2.9 : 0.7)} y={y * unit + (top ? 2.9 : 0.7)} width={unit - (top ? 5.8 : 1.4)} height={unit - (top ? 5.8 : 1.4)}
+        fill={colors[color][0]} stroke={colors[color][2]} strokeWidth=".65" />}
+    </g>))}
+    {cameras && directions.map(({ corner: [x, y], dx, dy, label }) => <g key={label}>
+      <text x={x + dx * 28} y={y + dy * 26 + 3} textAnchor="middle" fill="#222a38" fontSize="12" fontWeight="700">{label}</text>
+      <Arrow start={[x + dx * 18, y + dy * 18]} end={[x + dx * 3, y + dy * 3]} />
+    </g>)}
+  </RasterDiagram>
+}
+
+function GridIcon({ symbol, x, y }: { symbol: GridSymbol; x: number; y: number }) {
+  const forms: Record<GridSymbol, ReactNode> = {
+    star: <path d="M0 -7L2 -2L7 -2L3 1.5L4.5 6.5L0 3.5L-4.5 6.5L-3 1.5L-7 -2L-2 -2Z" />,
+    triangle: <path d="M0 -7L7 6H-7Z" />, cross: <path d="M-2 -7H2V-2H7V2H2V7H-2V2H-7V-2H-2Z" />,
+    diamond: <path d="M0 -7L7 0L0 7L-7 0Z" />, dot: <circle cx="0" cy="0" r="5.7" />,
+  }
+  return <g transform={`translate(${x} ${y})`} fill="#e98020" stroke="#7a3811" strokeWidth=".8">{forms[symbol]}</g>
+}
+
+function GridFigure({ practice, answers }: { practice: GridPractice; answers: boolean }) {
+  const { grid, columns, rows, read, place } = practice
+  const marks = answers ? [...read, ...place] : read
+  const seed = Array.from({ length: columns }, (_, i) => i)
+  const bands = Array.from({ length: rows }, (_, i) => i)
+  const circular = grid === 'circle'
+  const pitch = 23, shear = grid === 'oblique' ? 11 : 0
+  const maximum = rows * pitch, center = maximum + 30
+  const point = (x: number, y: number): Point => {
+    const angle = 2 * Math.PI * x / columns - Math.PI / 2
+    return circular ? [center + Math.cos(angle) * y, center + Math.sin(angle) * y]
+      : [23 + x * pitch + y * shear / pitch, 21 + y]
+  }
+  const width = circular ? 2 * center : 33 + columns * pitch + rows * shear
+  const h = circular ? width : 30 + rows * pitch
+  const line = (from: Point, to: Point, key: string) => <line key={key} x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} />
+  const tag = ([x, y]: Point, value: string | number, key: string) => <text key={key} x={x} y={y + 4} textAnchor="middle">{value}</text>
+  return <RasterDiagram className="spatial-grid-figure" viewBox={`0 0 ${width} ${h}`} role="img"
+    aria-label={`${circular ? `${columns} lignes et ${rows} cercles` : `${columns} colonnes et ${rows} lignes`}. ${marks.map(mark => `${symbolNames[mark.symbol]} est en ${gridCode(mark)}`).join('. ')}.`}>
+    <g fill="none" stroke="#454f5a" strokeWidth="1.25">
+      {circular ? <>
+        {bands.map(i => <circle key={i} cx={center} cy={center} r={(i + 1) * pitch} />)}
+        {seed.map(i => line(point(i, 11), point(i, maximum + 8), `ray-${i}`))}
+      </> : <>
+        {[...seed, columns].map(i => line(point(i, 0), point(i, rows * pitch), `col-${i}`))}
+        {[...bands, rows].map(i => line(point(0, i * pitch), point(columns, i * pitch), `row-${i}`))}
+      </>}
+    </g>
+    <g fill="#222a38" stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="12">
+      {seed.map(i => tag(circular ? point(i, maximum + 18) : [point(i + .5, 0)[0], 9], choiceLetter(i), `letter-${i}`))}
+      {bands.map(i => tag(circular ? point(-.5, (i + 1) * pitch) : [point(0, (i + .5) * pitch)[0] - 11, point(0, (i + .5) * pitch)[1]], i + 1, `number-${i}`))}
+    </g>
+    {marks.map(mark => {
+      const [x, y] = circular ? point(mark.x, (mark.y + 1) * pitch) : point(mark.x + .5, (mark.y + .5) * pitch)
+      return <GridIcon key={mark.symbol} symbol={mark.symbol} x={x} y={y} />
+    })}
+  </RasterDiagram>
+}
+
+function ShortAnswer({ children }: { children?: ReactNode }) {
+  return <span className={`spatial-short-answer${children ? ' is-filled' : ''}`}>{children || '\u00a0'}</span>
+}
+
+export function SpatialReasoningView({ practice, mode }: { practice: SpatialReasoning; mode: PreviewMode }) {
+  const answers = mode === 'answers'
+  if (practice.kind === 'grid') return <div className="spatial-reasoning">
+    <GridFigure practice={practice} answers={answers} />
+    <ol className="spatial-grid-questions">
+      {practice.read.map(mark => <li key={mark.symbol}>Où se trouve <strong>{symbolNames[mark.symbol]}</strong> ? <ShortAnswer>{answers ? gridCode(mark) : undefined}</ShortAnswer></li>)}
+      {practice.place.map(mark => <li key={mark.symbol}>Dessinez <strong>{symbolNames[mark.symbol]}</strong> en <strong>{gridCode(mark)}</strong>.</li>)}
+    </ol>
+  </div>
+  if (practice.kind === 'cameras') return <div className="spatial-reasoning">
+    <figure className="spatial-camera-support"><FlatDiagram cells={topView(practice.board)} top cameras /><figcaption>Vue de dessus</figcaption></figure>
+    <div className="spatial-camera-options">{practice.cameras.map((camera, index) => <figure key={camera}>
+      <b>{choiceLetter(index)}</b>
+      {camera % 2 === 0 ? <FlatDiagram cells={sideView(practice.board, camera as ViewingSide)} />
+        : <CubeScene board={cameraCorner(practice.board, camera as 1 | 3 | 5 | 7)} corner />}
+      <figcaption>Flèche <ShortAnswer>{answers ? camera : undefined}</ShortAnswer></figcaption>
+    </figure>)}</div>
+  </div>
+  if (practice.kind === 'label-solid') return <div className="spatial-reasoning">
+    <CubeScene board={practice.board} oriented />
+    <div className="spatial-three-options">{practice.order.map((view, index) => <figure key={view}>
+      <FlatDiagram cells={cubeView(practice.board, view)} top={view === 'top'} />
+      <figcaption>{choiceLetter(index)}</figcaption>
+    </figure>)}</div>
+    <div className="spatial-view-answers">{Object.entries(solidViewNames).map(([view, label]) => (
+      <span key={view}><strong>{label}</strong> <ShortAnswer>{answers ? choiceLetter(practice.order.indexOf(view as keyof typeof solidViewNames)) : undefined}</ShortAnswer></span>
+    ))}</div>
+  </div>
+  if (practice.kind === 'choose-solid') {
+    const model = practice.boards[practice.correct]!
+    return <div className="spatial-reasoning">
+      <div className="spatial-three-options">{practice.shown.map(view => <figure key={view}>
+        <FlatDiagram cells={cubeView(model, view)} top={view === 'top'} />
+        <figcaption>{solidViewNames[view]}</figcaption>
+      </figure>)}</div>
+      <div className="spatial-three-options spatial-solid-options">{practice.boards.map((board, index) => <figure key={index} data-correct-view={answers && index === practice.correct || undefined}>
+        <CubeScene board={board} compact />
+        <figcaption><span className="spatial-choice-box" aria-hidden="true">{answers && index === practice.correct ? '✓' : ''}</span> {choiceLetter(index)}</figcaption>
+      </figure>)}</div>
+      {answers && <p className="spatial-answer-note"><strong>Solide {choiceLetter(practice.correct)}</strong>. Comparez la place et la couleur des cubes dans chaque vue.</p>}
+    </div>
+  }
+  return <div className="spatial-reasoning">
+    <CubeScene board={practice.board} arrow={practice.kind === 'side' ? practice.side : undefined} />
+    <div className="spatial-view-options">{practice.choices.map((cells, index) => <figure key={index} data-correct-view={answers && index === practice.correct || undefined}>
+      <FlatDiagram cells={cells} top={practice.kind === 'top'} />
+      <figcaption><span className="spatial-choice-box" aria-hidden="true">{answers && index === practice.correct ? '✓' : ''}</span> {choiceLetter(index)}</figcaption>
+    </figure>)}</div>
+    {answers && <p className="spatial-answer-note"><strong>Vue {choiceLetter(practice.correct)}</strong>. {practice.kind === 'side'
+      ? 'Une pile proche cache le bas de la pile derrière elle.' : 'Une case par pile. On voit le cube du haut.'}</p>}
+  </div>
+}

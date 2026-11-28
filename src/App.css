@@ -7271,7 +7271,10 @@ svg[data-diagram-source='ready'] { display: none !important; }
 .math-spatial-view-list figure,.math-spatial-stack-list figure{text-align:center;font-size:.83em}
 .math-spatial-view-list img{width:42mm;height:auto;display:block;border:.2mm solid #53636f}
 .math-spatial-stacks{border-collapse:collapse;margin:0 auto}
-.math-spatial-stacks td{border:.2mm solid #53636f;width:6mm;height:6mm;text-align:center;padding:0}
+.math-spatial-stacks td{border:.2mm solid #53636f;width:11mm;height:11mm;text-align:center;padding:0;font-weight:700;print-color-adjust:exact}
+.math-spatial-stacks td.is-pile-1{background:#cfeaf3}
+.math-spatial-stacks td.is-pile-2{background:#dceccb}
+.math-spatial-stacks td.is-pile-3{background:#f8e3a9}
 .math-spatial-stacks td.is-occupied{background:#d4dce6;print-color-adjust:exact}
 .math-spatial-questions{display:grid;gap:1.5mm}
 .math-spatial-questions p{text-align:justify}

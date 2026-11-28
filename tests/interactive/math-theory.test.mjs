@@ -30,9 +30,9 @@ try {
     }))
 
   await test('every math theory is listed first and produces a page for each illustrated part', async () => {
-    assert.equal(configs.length, 23)
+    assert.equal(configs.length, 24)
     const sheets = buildWorksheets(configs, 41)
-    assert.equal(sheets.length, 142)
+    assert.equal(sheets.length, 147)
     for (const [index, config] of configs.entries()) {
       assert.equal(typeChoicesForBlock(config.domain, config)[0].id, config.exerciseType)
       const { continuation = [], ...lesson } = mathTheoryLessons[config.topic]

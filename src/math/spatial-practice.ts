@@ -1,6 +1,5 @@
 import maps from './media/spatial/maps.json'
 import solidModels from './media/solid-views/models.json'
-import { solidProjections } from './geometry-measurement'
 import { int, pick, shuffle, type Rng } from './rng'
 import type { Difficulty, MathItem, SpatialPoint } from './types'
 
@@ -119,37 +118,9 @@ function stackPlans(rng: Rng, count: number, difficulty: Difficulty): MathItem[]
   })
 }
 
-function recognizeSolid(rng: Rng, count: number, difficulty: Difficulty): MathItem[] {
-  const models = shuffle(rng, solidModels.map((heights, index) => ({
-    image: String(index + 1), projections: solidProjections(heights),
-  })))
-  const candidates = models.filter((model, index) => models.findIndex((other) =>
-    JSON.stringify(other.projections) === JSON.stringify(model.projections)) === index)
-  return Array.from({ length: count }, (_, index) => {
-    const target = candidates[index % candidates.length]!
-    const firstView = difficulty === 'facile' ? 1 : 0
-    const distractors = candidates.filter((candidate) =>
-      JSON.stringify(candidate.projections.slice(firstView)) !== JSON.stringify(target.projections.slice(firstView)))
-    const ordered = shuffle(rng, [target, ...distractors.slice(0, 2)])
-    const answer = String.fromCharCode(65 + ordered.indexOf(target))
-    return {
-      layout: 'text',
-      spatial: {
-        models: ordered.map((model) => model.image),
-        projections: target.projections.slice(firstView).map((cells, view) => ({
-          cells, label: ['Face', 'Côté', 'Dessus'][firstView + view]!,
-        })),
-        questions: [{ prompt: 'Quel solide correspond à ces vues ? Écrivez sa lettre.', answer }],
-      },
-      answer,
-    }
-  })
-}
-
 export function tryGenerateSpatialPractice(
   typeId: string, rng: Rng, count: number, difficulty: Difficulty,
 ): MathItem[] | undefined {
-  if (typeId === 'figures-solide-depuis-vues') return recognizeSolid(rng, count, difficulty)
   if (typeId === 'figures-plan-piles') return stackPlans(rng, count, difficulty)
   const generators = {
     'reperage-plan-cases': gridCode,
