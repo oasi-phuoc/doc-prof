@@ -2554,28 +2554,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et deux bandes rouges de 25 cm et trois vertes de 14 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-cerises/etape-1-bandes-rouges-et-vertes.webp",
+        "alt": "Deux longues bandes rouges et trois bandes vertes plus courtes sont alignées à côté d’une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-cerises/etape-2-enrouler-la-bande-rouge.webp",
+        "alt": "Une main tient le crayon. L’autre guide une bande rouge qui s’enroule autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer une boucle verte de 15 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-cerises/etape-3-fermer-la-boucle-verte.webp",
+        "alt": "Deux disques rouges serrés sont posés à côté de la spirale verte. Un doigt maintient le bout de la spirale contre le bord."
       },
       {
-        "brief": "Deux disques rouges compacts et une feuille verte pointue aux deux bouts."
+        "src": "/lib/images/acm/quilling-cerises/etape-4-former-la-feuille.webp",
+        "alt": "Deux disques rouges et une feuille verte pointue aux deux bouts sont séparés sur la table."
       },
       {
-        "brief": "Deux cerises rouges espacées et une feuille verte plus haut sur le carton."
+        "src": "/lib/images/acm/quilling-cerises/etape-5-placer-les-pieces.webp",
+        "alt": "Sur le carton, les deux disques rouges sont côte à côte. La feuille verte est placée au-dessus."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Deux cerises en quilling ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-cerises/etape-6-coller-les-disques.webp",
+        "alt": "Une main soulève un disque rouge. Un filet de colle blanche apparaît sur son bord inférieur."
       },
       {
-        "brief": "Les deux tiges courbes relient chaque cerise au même point sous la feuille."
+        "src": "/lib/images/acm/quilling-cerises/etape-7-poser-les-tiges.webp",
+        "alt": "Un doigt place une des deux tiges vertes. Elles partent des disques et se rejoignent sous la feuille."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Deux cerises en quilling » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-cerises/etape-8-cerises-terminees.webp",
+        "alt": "Deux cerises rouges en papier roulé sont reliées par leurs tiges vertes. La feuille se trouve à la jonction des tiges."
       }
     ]
   },
