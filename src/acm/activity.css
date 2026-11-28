@@ -167,3 +167,7 @@
   font-size: min(.84em, 16px);
   overflow-wrap: anywhere;
 }
+
+.a5-half .acm-materials { padding-block: 6px; }
+.a5-half .acm-steps { margin-top: 8px; }
+.a5-half .acm-step-text { padding-block: 6px 8px; }

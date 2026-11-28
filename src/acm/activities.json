@@ -2967,28 +2967,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande orange de 30 cm et huit jaunes de 12 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-soleil/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande orange et huit bandes jaunes plus courtes sont prêtes à être roulées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-soleil/etape-2-enrouler-une-bande-jaune.webp",
+        "alt": "Une main tient le crayon rond. L’autre guide la bande jaune autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer huit boucles jaunes de 10 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-soleil/etape-3-former-les-huit-boucles.webp",
+        "alt": "Huit petites boucles rondes jaunes sont posées séparément. Un doigt maintient le bout d’une boucle."
       },
       {
-        "brief": "Disque orange et huit gouttes jaunes, pointes bien définies."
+        "src": "/lib/images/acm/quilling-soleil/etape-4-pincer-les-rayons.webp",
+        "alt": "Un disque orange serré est posé à côté de huit boucles jaunes pincées en goutte."
       },
       {
-        "brief": "Soleil monté à sec avec huit rayons à intervalles réguliers."
+        "src": "/lib/images/acm/quilling-soleil/etape-5-placer-les-rayons.webp",
+        "alt": "Huit rayons jaunes entourent le disque orange. Toutes les pointes sont tournées vers l’extérieur."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Soleil à rayons pincés ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-soleil/etape-6-coller-un-rayon.webp",
+        "alt": "Une main soulève un rayon jaune pour montrer la colle sur son bord inférieur."
       },
       {
-        "brief": "Soleil de papier terminé, vu à 45 degrés pour voir la hauteur des bandes."
+        "src": "/lib/images/acm/quilling-soleil/etape-7-fixer-les-rayons.webp",
+        "alt": "Une vue oblique montre l’épaisseur des bandes. Un doigt maintient un rayon jaune contre le disque orange."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Soleil à rayons pincés » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-soleil/etape-8-soleil-termine.webp",
+        "alt": "Le soleil terminé est formé d’un disque orange serré entouré de huit rayons jaunes pointus."
       }
     ]
   },
@@ -3018,28 +3026,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et quatre bandes de 26, 23, 20 et 17 cm en rouge, orange, vert et bleu, une chute blanche, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-1-preparer-les-bandes.webp",
+        "alt": "Quatre bandes rouge, orange, verte et bleue sont rangées de la plus longue à la plus courte. Une chute blanche est à côté."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-2-enrouler-un-bout-rouge.webp",
+        "alt": "Les doigts guident l’extrémité de la bande rouge autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer une petite boucle d’essai de 10 mm dans une chute à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-3-faire-une-boucle-d-essai.webp",
+        "alt": "Un doigt maintient le bout d’une petite boucle d’essai en papier blanc."
       },
       {
-        "brief": "Quatre bandes arquées, chacune avec une petite volute aux deux extrémités."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-4-courber-les-quatre-arcs.webp",
+        "alt": "Les arcs rouge, orange, vert et bleu sont séparés. Les deux bouts de chaque arc sont roulés vers l’intérieur."
       },
       {
-        "brief": "Arcs imbriqués et espacés de quelques millimètres, extrémités au niveau."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-5-imbriquer-les-arcs.webp",
+        "alt": "Les quatre arcs s’emboîtent du rouge à l’extérieur au bleu au centre. Les huit bouts roulés sont à la même hauteur."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Arc-en-ciel de volutes ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-6-coller-un-bout-de-l-arc.webp",
+        "alt": "Une main soulève le bout de l’arc bleu pour montrer le filet de colle sous la tranche."
       },
       {
-        "brief": "Quatre arcs roulés et deux nuages de papier blanc aux extrémités."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-7-placer-les-nuages.webp",
+        "alt": "Deux nuages en papier blanc déchiré sont placés sous les deux côtés des quatre arcs."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Arc-en-ciel de volutes » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-arc-spirales/etape-8-arc-en-ciel-termine.webp",
+        "alt": "L’arc-en-ciel terminé a quatre arcs aux extrémités roulées et deux nuages blancs."
       }
     ]
   },
@@ -3069,28 +3085,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et six bandes turquoise de 18 cm, quatre bleues de 12 cm et une fine bande sombre de 14 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-plume/etape-1-preparer-les-bandes.webp",
+        "alt": "Six bandes turquoise, quatre bandes bleues plus courtes et une bande sombre sont alignées sous une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-plume/etape-2-enrouler-une-bande-turquoise.webp",
+        "alt": "Les doigts guident une bande turquoise autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer six boucles turquoise de 15 mm et quatre bleues de 10 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-plume/etape-3-former-les-dix-boucles.webp",
+        "alt": "Six boucles rondes turquoise et quatre boucles bleues plus petites sont séparées. Un doigt maintient le bout d’une boucle."
       },
       {
-        "brief": "Dix amandes en deux tailles et une tige sombre doucement courbe."
+        "src": "/lib/images/acm/quilling-plume/etape-4-former-les-amandes.webp",
+        "alt": "Les dix boucles pincées en amande sont séparées à côté de la tige sombre courbée."
       },
       {
-        "brief": "Plume avec cinq paires de brins inclinés vers la pointe, sèche avant collage."
+        "src": "/lib/images/acm/quilling-plume/etape-5-disposer-les-cinq-paires.webp",
+        "alt": "Trois paires turquoise et deux paires bleues sont disposées le long de la tige sombre en diagonale."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Plume de papier roulé ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-plume/etape-6-coller-un-brin.webp",
+        "alt": "Une main soulève un brin turquoise du bas et montre la colle sous son bord."
       },
       {
-        "brief": "Plume collée en diagonale, vue rasante montrant les tranches des bandes."
+        "src": "/lib/images/acm/quilling-plume/etape-7-fixer-les-paires.webp",
+        "alt": "Les trois paires turquoise sont posées le long de la tige. Les quatre brins bleus sont à côté, prêts à être collés vers la pointe."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Plume de papier roulé » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-plume/etape-8-plume-terminee.webp",
+        "alt": "La plume terminée est inclinée. Trois paires turquoise sont en bas et deux paires bleues sont près de la pointe."
       }
     ]
   },
@@ -3120,28 +3144,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et trois bandes orange de 20 cm, deux blanches de 12 cm et une noire de 8 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-renard/etape-1-preparer-les-bandes.webp",
+        "alt": "Trois bandes orange, deux bandes blanches plus courtes et une bande noire sont prêtes à être roulées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-renard/etape-2-enrouler-une-bande-orange.webp",
+        "alt": "Une main tient le crayon. L’autre enroule une bande orange en gardant ses bords alignés."
       },
       {
-        "brief": "Sur la table, montrer trois boucles orange de 17 mm et deux blanches de 11 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-renard/etape-3-former-les-cinq-boucles.webp",
+        "alt": "Trois grandes boucles rondes orange et deux petites boucles blanches sont disposées sur la table."
       },
       {
-        "brief": "Deux oreilles orange triangulaires, un cercle orange, deux amandes blanches et un rouleau noir."
+        "src": "/lib/images/acm/quilling-renard/etape-4-pincer-les-oreilles-et-les-joues.webp",
+        "alt": "Deux triangles orange, un rond orange, deux amandes blanches et un petit disque noir sont séparés."
       },
       {
-        "brief": "Tête orange montée, deux oreilles en haut et joues blanches en V."
+        "src": "/lib/images/acm/quilling-renard/etape-5-placer-les-oreilles-et-les-joues.webp",
+        "alt": "Les deux oreilles triangulaires sont en haut du cercle orange. Les deux joues blanches forment un V dessous."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Museau de renard en quilling ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-renard/etape-6-coller-une-joue.webp",
+        "alt": "Une main soulève légèrement une joue blanche et montre la colle sur le bord qui touche le carton."
       },
       {
-        "brief": "Tête de renard avec la truffe noire centrée au bas du V blanc."
+        "src": "/lib/images/acm/quilling-renard/etape-7-poser-la-truffe.webp",
+        "alt": "Un doigt place le petit disque noir à la jonction des deux joues blanches."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Museau de renard en quilling » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-renard/etape-8-renard-termine.webp",
+        "alt": "La tête de renard terminée a deux oreilles orange, deux joues blanches en V et une truffe noire."
       }
     ]
   },
@@ -3171,28 +3203,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et cinq bandes fuchsia de 20 cm, une bande jaune de 14 cm et une verte de 13 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-1-preparer-les-bandes.webp",
+        "alt": "Cinq bandes fuchsia, une bande jaune et une bande verte sont alignées sous la règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-2-enrouler-une-bande-fuchsia.webp",
+        "alt": "Les doigts guident une bande fuchsia autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer cinq boucles fuchsia d’environ 17 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-3-former-les-cinq-boucles.webp",
+        "alt": "Cinq petites boucles rondes fuchsia sont séparées. Un doigt maintient le bout de l’une d’elles."
       },
       {
-        "brief": "Cinq petites formes triangulaires et un disque jaune."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-4-former-les-triangles.webp",
+        "alt": "Cinq boucles fuchsia pincées en triangle et un petit disque jaune serré sont posés séparément."
       },
       {
-        "brief": "Fleur à cinq pointes, toutes dirigées vers l’extérieur."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-5-placer-les-petales.webp",
+        "alt": "Les cinq triangles fuchsia entourent le disque jaune. Leurs pointes sont orientées vers l’extérieur."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Fleur étoilée en quilling ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-6-coller-un-petale.webp",
+        "alt": "Une main soulève un triangle fuchsia et montre la colle sous son bord."
       },
       {
-        "brief": "Fleur rose étoilée collée avec une amande verte sous le pétale inférieur."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-7-poser-la-feuille.webp",
+        "alt": "Un doigt place l’amande verte sous le pétale en bas à droite de la fleur."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Fleur étoilée en quilling » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-fleur-cinq-pointes/etape-8-fleur-terminee.webp",
+        "alt": "La fleur terminée forme une étoile à cinq pointes fuchsia, avec un cœur jaune et une feuille verte."
       }
     ]
   },
@@ -3223,31 +3263,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et cinq bandes vertes de 15 cm, cinq bleues de 10 cm et une brune de 18 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-paon/etape-1-preparer-les-bandes.webp",
+        "alt": "Cinq bandes vertes, cinq bandes bleues plus courtes et une bande brune sont préparées."
       },
       {
-        "brief": "Gros plan sur le raccord d’une bande verte et d’une bande bleue. Quatre autres bandes déjà reliées sont à plat."
+        "src": "/lib/images/acm/quilling-paon/etape-2-assembler-deux-bandes.webp",
+        "alt": "Un doigt maintient le raccord entre une bande bleue et une bande verte. Quatre bandes déjà assemblées sont à côté."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-paon/etape-3-enrouler-la-bande-bicolore.webp",
+        "alt": "Les doigts tournent la bande autour du crayon par le bout bleu. Le raccord avec le vert reste visible."
       },
       {
-        "brief": "Sur la table, montrer cinq boucles bicolores de 18 mm en commençant par l’extrémité bleue de chaque bande assemblée à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-paon/etape-4-former-les-cinq-boucles.webp",
+        "alt": "Les cinq boucles rondes ont des tours bleus au centre et des tours verts à l’extérieur."
       },
       {
-        "brief": "Cinq gouttes vertes à cœur bleu et corps brun plus long."
+        "src": "/lib/images/acm/quilling-paon/etape-5-pincer-les-plumes.webp",
+        "alt": "Cinq gouttes vertes à cœur bleu sont séparées d’une grande goutte brune."
       },
       {
-        "brief": "Cinq plumes étalées en éventail derrière le corps brun."
+        "src": "/lib/images/acm/quilling-paon/etape-6-disposer-l-eventail.webp",
+        "alt": "Les cinq plumes vertes et bleues sont réparties en éventail derrière le corps brun, pointe en haut."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Paon aux yeux en spirale ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-paon/etape-7-coller-une-plume.webp",
+        "alt": "Une main soulève une plume verte et bleue. Un filet de colle apparaît sur son bord inférieur."
       },
       {
-        "brief": "Paon en relief avec cinq plumes bicolores, petit bec en papier."
+        "src": "/lib/images/acm/quilling-paon/etape-8-poser-le-bec.webp",
+        "alt": "Un petit triangle orange est placé à la pointe du corps brun pour former le bec."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Paon aux yeux en spirale » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-paon/etape-9-paon-termine.webp",
+        "alt": "Le paon terminé a un corps brun, un bec triangulaire et cinq plumes vertes avec une spirale bleue."
       }
     ]
   },
