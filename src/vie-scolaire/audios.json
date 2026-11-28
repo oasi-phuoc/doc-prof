@@ -471,7 +471,7 @@
       "label": "Entendre une nouvelle heure",
       "bankId": "tcf-ss-a1-s9-co-2",
       "src": "/lib/audio/tcf/co/loisirs/01-loisirs-leçon-de-piano.mp3",
-      "transcript": "Bonjour, c'est madame Tourette, la professeur de piano. Je vais arriver un peu en retard pour le cours, à 18h15. Je suis désolé, il y a une panne dans le métro. Tu peux commencer à travailler sans moi, à tout à l'heure.",
+      "transcript": "Bonjour, c'est madame Tourette, la professeure de piano. Je vais arriver un peu en retard pour le cours, à 18h15. Je suis désolée, il y a une panne dans le métro. Tu peux commencer à travailler sans moi, à tout à l'heure.",
       "questions": [
         {
           "prompt": "À quelle heure arrive la professeure ?",
@@ -671,7 +671,7 @@
           "id": "lieux-1-2",
           "text": "La personne cherche la salle de sport.",
           "correct": false,
-          "evidence": "« Où est le bureau du directeur ? »"
+          "evidence": "« Il est où le bureau du directeur, s’il vous plaît ? »"
         }
       ]
     },
@@ -814,7 +814,7 @@
       "label": "S’organiser le lundi matin",
       "bankId": "gram-co-quotidien-piste090",
       "src": "/lib/audio/grammaire/co/quotidien/piste090.mp3",
-      "transcript": "Page 57. Exercice 2. Le lundi n'est pas une journée facile. On se réveille fatigué. On a besoin de temps pour s'habiller, se coiffer, prendre le petit déjeuner. Voilà comment on peut s'organiser…",
+      "transcript": "Le lundi n'est pas une journée facile. On se réveille fatigué. On a besoin de temps pour s'habiller, se coiffer, prendre le petit déjeuner. Voilà comment on peut s'organiser…",
       "questions": [
         {
           "prompt": "De quel jour parle l’enregistrement ?",
@@ -1088,7 +1088,7 @@
       "label": "Demander une carte et trouver l’amphithéâtre",
       "bankId": "gram-co-universite-ecole-piste072",
       "src": "/lib/audio/grammaire/co/universite-ecole/piste072.mp3",
-      "transcript": "Leçon 7, page 47 A l'université Document A. Bonjour monsieur, je suis une nouvelle étudiante. Bonjour. Vous vous appelez comment ? Je m'appelle Yoko Sumida. Vous avez votre carte d'étudiant ? Non. C'est quoi ? C'est la carte pour entrer à la faculté. Vous inscrire à la bibliothèque. Ah oui ! J'ai le formulaire de demande. Très bien. Et excusez-moi. Je cherche le cours d'économie. Où est la salle, s'il vous plaît ? Aujourd'hui, le cours a lieu dans l'Amphi A12. Venez chercher votre carte demain à 10h. Merci. Euh. Je peux venir plus tard ? Vous pouvez venir quand ? Demain, je commence à 9h et je finis à 11h. Venez à 11h alors.",
+      "transcript": "Bonjour monsieur, je suis une nouvelle étudiante. Bonjour. Vous vous appelez comment ? Je m'appelle Yoko Sumida. Vous avez votre carte d'étudiant ? Non. C'est quoi ? C'est la carte pour entrer à la faculté. Vous inscrire à la bibliothèque. Ah oui ! J'ai le formulaire de demande. Très bien. Et excusez-moi. Je cherche le cours d'économie. Où est la salle, s'il vous plaît ? Aujourd'hui, le cours a lieu dans l'Amphi A12. Venez chercher votre carte demain à 10h. Merci. Euh. Je peux venir plus tard ? Vous pouvez venir quand ? Demain, je commence à 9h et je finis à 11h. Venez à 11h alors.",
       "questions": [
         {
           "prompt": "Où a lieu le cours d’économie aujourd’hui ?",
@@ -1377,7 +1377,7 @@
       "label": "Répartir les courses, le repas et le dessert",
       "bankId": "gram-co-loisirs-a2-piste_103",
       "src": "/lib/audio/grammaire/co/loisirs/a2/piste_103.mp3",
-      "transcript": "Page 87. Exercice 2. C'est bon Clément, j'ai fait les courses pour samedi, mais tu pourrais apporter un dessert parce que je suis nul en pâtisserie. Bien sûr, et merci beaucoup de préparer le repas Benjamin. Avec plaisir, j'adore cuisiner, ça me détend.",
+      "transcript": "C'est bon Clément, j'ai fait les courses pour samedi, mais tu pourrais apporter un dessert parce que je suis nul en pâtisserie. Bien sûr, et merci beaucoup de préparer le repas Benjamin. Avec plaisir, j'adore cuisiner, ça me détend.",
       "questions": [
         {
           "prompt": "Que demande Benjamin à Clément ?",
@@ -1470,7 +1470,7 @@
       "label": "Signaler des vélos et des bouteilles dans les espaces communs",
       "bankId": "gram-co-reglement-immeuble-piste071",
       "src": "/lib/audio/grammaire/co/reglement-immeuble/piste071.mp3",
-      "transcript": "Page 45. Exercice 5. Bonjour Monsieur Garant. Vous allez bien ? Ça va, merci. Et vous ? Ça va, mais il y a des vélos dans le hall. Et on ne peut plus passer. Ah bon ? Mais nous avons un local à vélo. Oui. Et puis il y a aussi des bouteilles dans les escaliers. Mais nous avons un local à poubelle. Et une poubelle pour le verre. Et il y a le chien de Madame Martin. Il n'est pas en laisse. Il est gros, mais il n'est pas méchant. Et puis... Elle fume dans les couloirs. Ouh là là. Et le règlement, alors ?",
+      "transcript": "Bonjour Monsieur Garant. Vous allez bien ? Ça va, merci. Et vous ? Ça va, mais il y a des vélos dans le hall. Et on ne peut plus passer. Ah bon ? Mais nous avons un local à vélo. Oui. Et puis il y a aussi des bouteilles dans les escaliers. Mais nous avons un local à poubelle. Et une poubelle pour le verre. Et il y a le chien de Madame Martin. Il n'est pas en laisse. Il est gros, mais il n'est pas méchant. Et puis... Elle fume dans les couloirs. Ouh là là. Et le règlement, alors ?",
       "questions": [
         {
           "prompt": "Pourquoi les vélos posent-ils problème ?",
@@ -1526,7 +1526,7 @@
       "label": "Identifier le local à vélos et l’affichage du règlement",
       "bankId": "gram-co-reglement-immeuble-piste061",
       "src": "/lib/audio/grammaire/co/reglement-immeuble/piste061.mp3",
-      "transcript": "Leçon 6, page 41. Le règlement de l'immeuble. Document A. Bonjour, monsieur. Bonjour, madame. Vous êtes nouvelle dans l'immeuble, non ? Oui. Je suis votre nouvelle voisine. Est-ce que votre nom est déjà sur la boîte aux lettres ? Oui, regardez. Catherine Sol. — Bienvenue. C'est un immeuble calme. Oui, j'ai un chien, mais il ne fait pas de bruit. Très bien. Mais vous le tenez en laisse ? — Bien sûr. Et j'ai une question. On peut ranger les vélos où ? — Il y a un local à vélos à côté du garage. Merci. Et il y a un règlement pour l'immeuble ? Oui, regardez, dans le hall d'entrée. Et il y a un mot dans l'ascenseur. Merci. À bientôt.",
+      "transcript": "Bonjour, monsieur. Bonjour, madame. Vous êtes nouvelle dans l'immeuble, non ? Oui. Je suis votre nouvelle voisine. Est-ce que votre nom est déjà sur la boîte aux lettres ? Oui, regardez. Catherine Sol. — Bienvenue. C'est un immeuble calme. Oui, j'ai un chien, mais il ne fait pas de bruit. Très bien. Mais vous le tenez en laisse ? — Bien sûr. Et j'ai une question. On peut ranger les vélos où ? — Il y a un local à vélos à côté du garage. Merci. Et il y a un règlement pour l'immeuble ? Oui, regardez, dans le hall d'entrée. Et il y a un mot dans l'ascenseur. Merci. À bientôt.",
       "questions": [
         {
           "prompt": "Où se trouve le local à vélos ?",
@@ -1582,7 +1582,7 @@
       "label": "Reconnaître une plainte liée au bruit",
       "bankId": "gram-co-reglement-immeuble-piste069",
       "src": "/lib/audio/grammaire/co/reglement-immeuble/piste069.mp3",
-      "transcript": "Page 45. Exercice 3. Allô, Manon, c'est Flo. Ça va ? Non. Mon voisin n'est pas content. J'écoute la musique trop fort et je fais du bruit. Et alors ? Alors je ne respecte pas le règlement et le calme.",
+      "transcript": "Allô, Manon, c'est Flo. Ça va ? Non. Mon voisin n'est pas content. J'écoute la musique trop fort et je fais du bruit. Et alors ? Alors je ne respecte pas le règlement et le calme.",
       "questions": [
         {
           "prompt": "Quel bruit gêne le voisin ?",
@@ -1625,7 +1625,7 @@
       "label": "Se renseigner par téléphone sur un essai",
       "bankId": "gram-co-sport-a2-piste_130",
       "src": "/lib/audio/grammaire/co/sport/a2/piste_130.mp3",
-      "transcript": "Page 105. Exercice 4. Zen et Fit, bonjour. Bonjour, je voudrais me renseigner sur votre club de fitness. Vous avez des cours de yoga ? Bien sûr. Des cours collectifs, particuliers. Quel type de cours vous intéresse ? Je ne sais pas. Venez essayer. Le premier cours est gratuit. Peut-être. Et pour faire de la musculation ? Nous avons beaucoup de machines dans la salle. Vous vous entraînez quand vous voulez. Nous sommes ouverts de 8h à 22h tous les jours. Bien, je pense prendre un abonnement mensuel. C'est possible ? Bien sûr, mais l'abonnement annuel est plus intéressant.",
+      "transcript": "Zen et Fit, bonjour. Bonjour, je voudrais me renseigner sur votre club de fitness. Vous avez des cours de yoga ? Bien sûr. Des cours collectifs, particuliers. Quel type de cours vous intéresse ? Je ne sais pas. Venez essayer. Le premier cours est gratuit. Peut-être. Et pour faire de la musculation ? Nous avons beaucoup de machines dans la salle. Vous vous entraînez quand vous voulez. Nous sommes ouverts de 8h à 22h tous les jours. Bien, je pense prendre un abonnement mensuel. C'est possible ? Bien sûr, mais l'abonnement annuel est plus intéressant.",
       "questions": [
         {
           "prompt": "Quel cours peut-on essayer gratuitement ?",
@@ -1681,7 +1681,7 @@
       "label": "Organiser des cours de guitare selon son niveau",
       "bankId": "gram-co-loisirs-a2-piste_102",
       "src": "/lib/audio/grammaire/co/loisirs/a2/piste_102.mp3",
-      "transcript": "Page 87. Exercice 1. Salut Isa, c'est Marine. J'ai téléphoné à ton prof de guitare, et je lui ai expliqué mon niveau. Il va me donner des cours à partir de la semaine prochaine. Et me prêter un instrument. J'ai hâte de recommencer à jouer de la guitare.",
+      "transcript": "Salut Isa, c'est Marine. J'ai téléphoné à ton prof de guitare, et je lui ai expliqué mon niveau. Il va me donner des cours à partir de la semaine prochaine. Et me prêter un instrument. J'ai hâte de recommencer à jouer de la guitare.",
       "questions": [
         {
           "prompt": "De quel instrument Marine va-t-elle jouer ?",
@@ -1938,7 +1938,7 @@
       "label": "Raconter une promenade du dimanche",
       "bankId": "gram-co-vie-associative-a2-piste_081",
       "src": "/lib/audio/grammaire/co/vie-associative/a2/piste_081.mp3",
-      "transcript": "Page 69. exercice 4. Dimanche, je me suis promené en montagne avec le club Alpin. Tu es sportif, je vois. Non, pas vraiment. Je me suis investi dans ce club parce que j'aime la nature et la vie associative. Mais alors, tu fais quoi ? Avec d'autres bénévoles, on organise les randonnées, on informe les membres du club, on prend les inscriptions. Mais ce n'est pas amusant ! Si ! Je rencontre de nouvelles personnes toutes les semaines. On partage nos idées, on fait des projets. J'adore !",
+      "transcript": "Dimanche, je me suis promené en montagne avec le club Alpin. Tu es sportif, je vois. Non, pas vraiment. Je me suis investi dans ce club parce que j'aime la nature et la vie associative. Mais alors, tu fais quoi ? Avec d'autres bénévoles, on organise les randonnées, on informe les membres du club, on prend les inscriptions. Mais ce n'est pas amusant ! Si ! Je rencontre de nouvelles personnes toutes les semaines. On partage nos idées, on fait des projets. J'adore !",
       "questions": [
         {
           "prompt": "Qu’a fait la personne dimanche ?",
@@ -1988,7 +1988,7 @@
       "label": "Distinguer le film vu hier et la proposition pour demain",
       "bankId": "gram-co-loisirs-a2-piste_095",
       "src": "/lib/audio/grammaire/co/loisirs/a2/piste_095.mp3",
-      "transcript": "Page 81. Exercice 2. Salut Thomas ! Ça te dit de voir un film en plein air ? Hier, j'ai vu « Intouchables » au Jardin public et j'ai adoré. Demain, le film, c'est \"Hors normes\" et j'aimerais bien le voir. C'est gratuit et on peut réserver les places en ligne. Je peux les prendre si tu veux. Rappelle-moi pour me dire.",
+      "transcript": "Salut Thomas ! Ça te dit de voir un film en plein air ? Hier, j'ai vu « Intouchables » au Jardin public et j'ai adoré. Demain, le film, c'est \"Hors normes\" et j'aimerais bien le voir. C'est gratuit et on peut réserver les places en ligne. Je peux les prendre si tu veux. Rappelle-moi pour me dire.",
       "questions": [
         {
           "prompt": "Quel film la personne a-t-elle vu hier ?",
@@ -2038,7 +2038,7 @@
       "label": "Reconstituer les activités d’une sortie passée",
       "bankId": "gram-co-sport-a2-piste_122",
       "src": "/lib/audio/grammaire/co/sport/a2/piste_122.mp3",
-      "transcript": "Leçon 16 page 101. Faire du sport. Document A. Ah, te voilà Christophe. Alors, le parcours de santé, c'était comment ? Génial ! C'était formidable, même s'il faisait un peu froid. C'est vrai ? Oui. J'ai passé une journée dans une salle de gym parfaite. La nature. Et qu'est-ce que tu as fait, alors ? J'ai fait du sport en plein air, j'ai couru, j'ai sauté, j'ai marché. Sympa ! C'était excellent. Je me sens en pleine forme aujourd'hui. Et toi, Sylvie ? Ben, tu sais, j'adore danser. Alors, je me suis inscrite à un stage d'initiation à la Zumba. Et c'était nul. En plus, maintenant j'ai des courbatures. Dommage. Tu veux découvrir le parcours de santé avec moi ? Les deux monitrices sont vraiment sympas. Oui, peut-être. Je ne suis pas très sportive, tu sais. Mais tu fais bien du tennis. Oui, je joue au tennis avec mes enfants. Tu skis en hiver, tu fais de la natation. Allez, t'es une vraie championne ! Je n'ai pas gagné de médaille aux Jeux Olympiques quand même !",
+      "transcript": "Ah, te voilà Christophe. Alors, le parcours de santé, c'était comment ? Génial ! C'était formidable, même s'il faisait un peu froid. C'est vrai ? Oui. J'ai passé une journée dans une salle de gym parfaite. La nature. Et qu'est-ce que tu as fait, alors ? J'ai fait du sport en plein air, j'ai couru, j'ai sauté, j'ai marché. Sympa ! C'était excellent. Je me sens en pleine forme aujourd'hui. Et toi, Sylvie ? Ben, tu sais, j'adore danser. Alors, je me suis inscrite à un stage d'initiation à la Zumba. Et c'était nul. En plus, maintenant j'ai des courbatures. Dommage. Tu veux découvrir le parcours de santé avec moi ? Les deux monitrices sont vraiment sympas. Oui, peut-être. Je ne suis pas très sportive, tu sais. Mais tu fais bien du tennis. Oui, je joue au tennis avec mes enfants. Tu skis en hiver, tu fais de la natation. Allez, t'es une vraie championne ! Je n'ai pas gagné de médaille aux Jeux Olympiques quand même !",
       "questions": [
         {
           "prompt": "Qu’a fait Christophe pendant sa sortie ?",
@@ -2096,7 +2096,7 @@
       "label": "Préparer une balade pendant les vacances",
       "bankId": "gram-co-vacances-a2-piste_110",
       "src": "/lib/audio/grammaire/co/vacances/a2/piste_110.mp3",
-      "transcript": "Page 93. exercice 1. Les enfants, on va au phare de Grave à vélo. C'est une balade de 45 minutes dans la forêt. Si vous voulez, on peut visiter le phare. Il y a une plage à côté. Donc, prenez vos maillots et serviettes pour vous baigner.",
+      "transcript": "Les enfants, on va au phare de Grave à vélo. C'est une balade de 45 minutes dans la forêt. Si vous voulez, on peut visiter le phare. Il y a une plage à côté. Donc, prenez vos maillots et serviettes pour vous baigner.",
       "questions": [
         {
           "prompt": "Comment le groupe va-t-il au phare ?",
@@ -2146,7 +2146,7 @@
       "label": "Comparer les activités et repérer celle qui demande une réservation",
       "bankId": "gram-co-vacances-a2-piste_106",
       "src": "/lib/audio/grammaire/co/vacances/a2/piste_106.mp3",
-      "transcript": "Leçon 14, page 89. Passer des vacances à la mer. Document A. Bonjour madame, bonjour monsieur, je peux vous renseigner? Bonjour monsieur, on est ici pour une semaine de vacances et on voudrait savoir ce qu'il y a à faire dans la région. Alors, si vous aimez l'histoire, je vous recommande de visiter l'Église. Nous proposons aussi une visite guidée du village tous les jours. Si vous souhaitez y participer, il faudra réserver. Qu'est-ce qu'on peut faire à vélo ? À vélo, vous pouvez aller au phare de Grave. Il y a deux magasins de location de vélo dans la rue de la plage, si vous voulez. Qu'est-ce que vous nous conseillez pour les enfants ? Ils ont 9 et 12 ans. La plage, bien sûr. Et si vos enfants aiment le sport, CAP33 organise beaucoup d'activités. Char à voile, surf, équitation... Ah ! Ça pourrait les intéresser. Vous avez une brochure ? Oui, monsieur. Tenez.",
+      "transcript": "Bonjour madame, bonjour monsieur, je peux vous renseigner? Bonjour monsieur, on est ici pour une semaine de vacances et on voudrait savoir ce qu'il y a à faire dans la région. Alors, si vous aimez l'histoire, je vous recommande de visiter l'Église. Nous proposons aussi une visite guidée du village tous les jours. Si vous souhaitez y participer, il faudra réserver. Qu'est-ce qu'on peut faire à vélo ? À vélo, vous pouvez aller au phare de Grave. Il y a deux magasins de location de vélo dans la rue de la plage, si vous voulez. Qu'est-ce que vous nous conseillez pour les enfants ? Ils ont 9 et 12 ans. La plage, bien sûr. Et si vos enfants aiment le sport, CAP33 organise beaucoup d'activités. Char à voile, surf, équitation... Ah ! Ça pourrait les intéresser. Vous avez une brochure ? Oui, monsieur. Tenez.",
       "questions": [
         {
           "prompt": "Pour quelle activité faut-il réserver ?",
@@ -2202,7 +2202,7 @@
       "label": "Comprendre les conditions d’un cours de surf pour débutants",
       "bankId": "gram-co-vacances-a2-piste_112",
       "src": "/lib/audio/grammaire/co/vacances/a2/piste_112.mp3",
-      "transcript": "Page 93. Exercice 3. Bonjour, je suis ici pour une semaine et je voudrais prendre des cours de surf, mais je suis débutante. Aucun problème. Vous savez nager ? Oui, mais s'il y a des grosses vagues, j'ai peur. Ne vous inquiétez pas, c'est calme en ce moment. Alors, on a un groupe débutant le matin de 9h à 10h. C'est 100€ pour la semaine et on vous prête la combinaison et la planche de surf.",
+      "transcript": "Bonjour, je suis ici pour une semaine et je voudrais prendre des cours de surf, mais je suis débutante. Aucun problème. Vous savez nager ? Oui, mais s'il y a des grosses vagues, j'ai peur. Ne vous inquiétez pas, c'est calme en ce moment. Alors, on a un groupe débutant le matin de 9h à 10h. C'est 100€ pour la semaine et on vous prête la combinaison et la planche de surf.",
       "questions": [
         {
           "prompt": "À quelle heure a lieu le groupe débutant ?",
@@ -2313,11 +2313,11 @@
       "transcript": "Les fraudes au bac ? Mais oui, ça existe... depuis 1808, date de la création de cet examen ! Dans quelques jours, les établissements scolaires deviendront des centres pour accueillir à la passation de l’épreuve tous les candidats de terminale. Alors, pour surveiller ces examens le ministère a élaboré une stratégie quasi-militaire qui sera appliquée dans tous les centres. Des professeurs, venant des établissements publics et privés, surveilleront les salles d’examen, les couloirs et accompagneront les élèves aux toilettes. Dans ces cas-là, la consigne pour les professeurs est claire, surveiller, surveiller, surveiller ! Désormais, l’Éducation Nationale impose des règles très strictes aux candidats. Les portables éteints doivent être mis dans le sac ou cartable et le tout doit être déposé dans un coin de la salle d’examen. Celui ou celle qui aurait conservé, dans la poche de son pantalon, son téléphone même éteint est suspecté de fraude, avec rapport disciplinaire ! Le rectorat recommande aussi aux centres d’examen, de couper leur réseau WI-FI et bien évidemment tout accès à Internet, pendant les épreuves du bac. Cela parce que, si par hasard, un candidat avait la tentation de profiter d’une pause pour pianoter sur son portable soit pour appeler un ami à la rescousse, soit pour surfer sur le web, alors un appareil électronique informerait des ondes émises par le téléphone et donc de la fraude ! L’an dernier, trois élèves participants au Bac ont été surpris en train de tricher. Deux avaient sur eux un téléphone portable, le troisième avait des antisèches contenant des informations ! Dans ces cas les sanctions peuvent aller jusqu’à cinq ans d’interdiction d’examen ! Quant aux feuilles de brouillon, distribuées aux candidats en même temps que les sujets, elles changent de couleur chaque année. Cela pour dissuader les élèves malins de sortir, sur la table, des fiches de cours ou antisèches, qui pourraient se faire remarquer tout de suite. Le candidat fraudeur épinglé aura l’assurance d’avoir un zéro et de sérieux ennuis...",
       "questions": [
         {
-          "prompt": "Que doivent faire les candidats avec leur téléphone ?",
-          "answer": "L’éteindre et laisser le sac dans un coin de la salle",
+          "prompt": "Selon le reportage, que doivent faire les candidats avec leur téléphone ?",
+          "answer": "Le ranger éteint dans son sac, puis déposer le sac dans un coin.",
           "options": [
             "Le laisser éteint dans leur poche",
-            "L’éteindre et laisser le sac dans un coin de la salle",
+            "Le ranger éteint dans son sac, puis déposer le sac dans un coin.",
             "Le mettre en silencieux sur leur table"
           ]
         },
@@ -2345,7 +2345,7 @@
           "id": "examens-2-1",
           "text": "Un téléphone éteint gardé dans la poche peut entraîner un signalement.",
           "correct": true,
-          "evidence": "« Son téléphone même éteint est suspecté de fraude, avec rapport disciplinaire. »"
+          "evidence": "« Celui ou celle qui aurait conservé […] son téléphone même éteint est suspecté de fraude. »"
         },
         {
           "id": "examens-2-2",
@@ -2418,7 +2418,7 @@
       "label": "Identifier les rôles au conseil de classe",
       "bankId": "gram-co-universite-ecole-a2-piste_073",
       "src": "/lib/audio/grammaire/co/universite-ecole/a2/piste_073.mp3",
-      "transcript": "Page 63. Exercice 4. On écoute Mme Duc qui va nous expliquer comment se passent les conseils de classe chaque trimestre. Ils se déroulent en quatre étapes. D'abord, le professeur principal parle des résultats de la classe. Ensuite, les délégués des élèves donnent leur avis et posent des questions. Puis, ce sont les délégués des parents qui font un bilan et demandent quelques informations. Pour finir, on regarde le bulletin que chaque élève recevra après le Conseil de classe.",
+      "transcript": "On écoute Mme Duc qui va nous expliquer comment se passent les conseils de classe chaque trimestre. Ils se déroulent en quatre étapes. D'abord, le professeur principal parle des résultats de la classe. Ensuite, les délégués des élèves donnent leur avis et posent des questions. Puis, ce sont les délégués des parents qui font un bilan et demandent quelques informations. Pour finir, on regarde le bulletin que chaque élève recevra après le Conseil de classe.",
       "questions": [
         {
           "prompt": "Qui parle juste après le professeur principal ?",

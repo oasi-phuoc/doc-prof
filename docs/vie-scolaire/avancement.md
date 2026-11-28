@@ -43,6 +43,8 @@ Les 72 scènes prévues sont en place dans les fiches. 35 utilisent des illustra
 
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, leurs transcriptions, leurs chemins média, les corrigés et la relecture d’une recette enregistrée. Les 57 fichiers MP3 ont été décodés et rapprochés de leurs transcriptions sources. L’écoute intégrale reste à faire. [Inventaire des visuels](images-a-produire.md)
 
+Les transcriptions des fiches écartent les indications de page, de leçon et d’exercice de quinze extraits. Le QCM sur les consignes du baccalauréat détaille où ranger le téléphone et où déposer le sac.
+
 Les PDF de fiches A1 à B1 ont été contrôlés en A4 et en double A5 avec les réglages standard. Le contrôle de débordement en double A5 couvre les 19 thèmes et les 57 pistes dans les deux formats. Les fiches plus longues répartissent la théorie, les questions ou les cartes de vocabulaire sur plusieurs feuillets. Les annexes de correction conservent le format A4 portrait utilisé par le générateur.
 
 Un essai de génération a couvert la théorie, le vocabulaire et les quatre compétences, en fiche élève et en corrigé. Les 12 QR codes de deux enregistrements ont été lus à 150 et 300 ppp sur les PDF convertis en niveaux de gris puis en noir et blanc. Les liens décodés correspondent aux pistes de l’activité, y compris pour le fichier dont le nom contient un accent.
