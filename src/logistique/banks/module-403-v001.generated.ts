@@ -56,7 +56,7 @@ export const module403 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/403/commun/log-403-notions-1-v001.svg",
+        "src": "/assets/logistique/400/403/commun/log-403-notions-1-v001-archive.webp",
         "alt": "Bloc au sol. Unités regroupées. Rayonnage. Positions séparées.",
         "caption": "Une capacité élevée ne garantit pas l’accès individuel."
       },
@@ -211,7 +211,7 @@ export const module403 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/403/commun/log-403-notions-2-v001.svg",
+        "src": "/assets/logistique/400/403/commun/log-403-notions-2-v001-archive.webp",
         "alt": "Petits articles. Cases et bacs adaptés. Unités sur palette. Alvéoles compatibles. Articles longs. Supports conçus pour eux.",
         "caption": "Utiliser une installation validée pour les caractéristiques de la charge."
       },

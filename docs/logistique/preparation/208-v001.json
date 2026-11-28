@@ -273,26 +273,26 @@
   "visuals": [
     {
       "anchor": "8.3 L'entretien de vente",
-      "file": "log-208-entretien-vente-schema-v001.svg",
+      "file": "log-208-entretien-vente-schema-v001-archive.webp",
       "alt": "1. Écouter — Quel usage et quelle date ?. 2. Vérifier — Article, stock et prix. 3. Confirmer — Commande et retrait.",
       "caption": "La confirmation transmet au dépôt les conditions déjà vérifiées.",
-      "sha256": "cb5b4380d1011ec24bea3e57f21984beacae375ba1adbdfcdd6bfcca7f255af0",
+      "sha256": "bba7b7504c968ad6d087c7ab116cd73a39587f63e09cf12ec2fd1030a48fd347",
       "origin": "Schéma original Doc-Prof pour le module 208."
     },
     {
       "anchor": "8.7 Le contrat de vente : droits et obligations",
-      "file": "log-208-accord-vente-schema-v001.svg",
+      "file": "log-208-accord-vente-schema-v001-archive.webp",
       "alt": "Vendeur — Remet et transfère le bien. Acheteur — Paie le prix convenu.",
       "caption": "Vérifier les conditions particulières de l’accord et la trace de la commande.",
-      "sha256": "f5e1c4b7343076c25583426b628bee07721cbefd4ca6680bae9b8f3c9cc07b1c",
+      "sha256": "516bfd028628ca0b26a7237438895c433cc5e5df0ce09c9a12ec289e5f8cb12b",
       "origin": "Schéma original Doc-Prof pour le module 208."
     },
     {
       "anchor": "8.6 La promotion des ventes",
-      "file": "log-208-promotion-schema-v001.svg",
+      "file": "log-208-promotion-schema-v001-archive.webp",
       "alt": "Article — Référence et quantité. Durée — Dates et stock disponible. Prix — Règles et cumul.",
       "caption": "Vérifier les trois éléments avant l’enregistrement de la vente.",
-      "sha256": "d27f22caa02b68aea307ccd08623f212f9f2c4b2227c3010e9dd899b03c07c3d",
+      "sha256": "9677b2c118093ebd2cc99f878e63fd67d3f12bdedb351aff1e8ec52df1d4a3f7",
       "origin": "Schéma original Doc-Prof pour le module 208."
     }
   ]

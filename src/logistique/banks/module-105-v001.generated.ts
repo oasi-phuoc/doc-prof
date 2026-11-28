@@ -151,7 +151,7 @@ export const module105 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001-archive.webp",
         "alt": "Trois stades pour la fabrication de jus, deux étapes pour la vente de la pomme entière.",
         "caption": "Une pomme brute peut être une matière première ou un produit fini selon l’usage."
       },

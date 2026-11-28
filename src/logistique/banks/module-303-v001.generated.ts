@@ -56,7 +56,7 @@ export const module303 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/303/commun/log-303-notions-1-v001.svg",
+        "src": "/assets/logistique/300/303/commun/log-303-notions-1-v001-archive.webp",
         "alt": "Arrivée. Véhicule et documents. Contrôle. Articles, état et quantité. Statut. Disponible ou bloqué.",
         "caption": "La réception physique précède la libération prévue par le site."
       },
@@ -168,7 +168,7 @@ export const module303 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/303/commun/log-303-notions-2-v001.svg",
+        "src": "/assets/logistique/300/303/commun/log-303-notions-2-v001-archive.webp",
         "alt": "Planifiée. Créneau et zone réservés. Imprévue. Identifier et coordonner.",
         "caption": "La décision respecte les capacités et les consignes du site."
       },

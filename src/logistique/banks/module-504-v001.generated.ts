@@ -104,7 +104,7 @@ export const module504 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/504/cfc/log-504-notions-1-v001.svg",
+        "src": "/assets/logistique/500/504/cfc/log-504-notions-1-v001-archive.webp",
         "alt": "Premier bac. Prélever jusqu’au signal. Réserve. Couvrir la consommation. Retour. Réapprovisionnement suivi.",
         "caption": "Le bac de réserve couvre l’attente jusqu’au réassort."
       },
@@ -158,7 +158,7 @@ export const module504 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/504/cfc/log-504-notions-2-v001.svg",
+        "src": "/assets/logistique/500/504/cfc/log-504-notions-2-v001-archive.webp",
         "alt": "JIT. Au moment prévu. JIS. Au moment et dans l’ordre.",
         "caption": "Dans les deux cas, vérifier la quantité attendue."
       },

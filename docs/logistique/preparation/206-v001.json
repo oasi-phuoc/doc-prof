@@ -258,26 +258,26 @@
   "visuals": [
     {
       "anchor": "6.2.1 Un modèle de communication — émetteur-récepteur",
-      "file": "log-206-emetteur-recepteur-schema-v001.svg",
+      "file": "log-206-emetteur-recepteur-schema-v001-archive.webp",
       "alt": "L’accueil transmet le quai 13 par radio. Le chauffeur répète le quai et la référence dans l’autre sens.",
       "caption": "La confirmation porte sur les données reprises par le chauffeur, par exemple le quai et la référence du dossier.",
-      "sha256": "edc3046a5d205577e63ba3b2a74e15bf62b6eeb32a586f77798079bc25ce3771",
+      "sha256": "9dfffb33853e0149f8fe40b795c0265e91f0c554bf6c5f73177c88ba53f1de19",
       "origin": "Schéma original Doc-Prof pour le module 206."
     },
     {
       "anchor": "6.2.3 L'écoute active",
-      "file": "log-206-ecoute-active-schema-v001.svg",
+      "file": "log-206-ecoute-active-schema-v001-archive.webp",
       "alt": "1. Encourager — Laisser exposer la demande. 2. Clarifier — Reformuler les points utiles. 3. Confirmer — Résumer et fixer la suite.",
       "caption": "La reformulation porte sur la référence, la demande ou le délai avant une action.",
-      "sha256": "033f970b991b5dda69f72216373cdb0fc512bb5718185abe91bad7af67368eaf",
+      "sha256": "6f160566485074b33ce67e0bddd3e46d50dee5777ee75534e3d201d91a337e8d",
       "origin": "Schéma original Doc-Prof pour le module 206."
     },
     {
       "anchor": "6.4 Questions dans la communication",
-      "file": "log-206-questions-adaptees-schema-v001.svg",
+      "file": "log-206-questions-adaptees-schema-v001-archive.webp",
       "alt": "Question ouverte — Quel incident a retardé la tournée ?. Question fermée — Le départ est-il confirmé pour 14 h ?.",
       "caption": "Une question ouverte explore un fait. Une question fermée confirme une information.",
-      "sha256": "37b4d7efef71745c2256b54b2fd0b7bff5176e5c3e2877a5d67b3b2de5bda3ed",
+      "sha256": "aa93af2a044a347aa466ad1b4494b914e8527a1ddadb96c79088198200fba6f2",
       "origin": "Schéma original Doc-Prof pour le module 206."
     }
   ]

@@ -73,7 +73,7 @@ export const module701 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/701/commun/log-701-notions-1-v001.svg",
+        "src": "/assets/logistique/700/701/commun/log-701-notions-1-v001-archive.webp",
         "alt": "À date fixe. Tous les articles du périmètre. Tournant. Lots répartis sur l'année. Par sondage. Échantillon représentatif.",
         "caption": "La méthode détermine les articles et le calendrier à couvrir."
       },
@@ -132,7 +132,7 @@ export const module701 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/701/commun/log-701-notions-2-v001.svg",
+        "src": "/assets/logistique/700/701/commun/log-701-notions-2-v001-archive.webp",
         "alt": "Comparer. Théorique 96 et physique 89. Contrôler. Recomptage et mouvements. Tracer. Écart de −7 à justifier.",
         "caption": "Exemple de comparaison à date et unité identiques."
       },

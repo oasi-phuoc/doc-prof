@@ -262,7 +262,7 @@ export const module613 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/613/commun/log-613-trois-flux-distribution-schema-v001.svg",
+        "src": "/assets/logistique/600/613/commun/log-613-trois-flux-distribution-schema-v001-archive.webp",
         "alt": "Le colis va au client, les informations circulent dans les deux sens et l’argent du paiement va au vendeur.",
         "caption": "Exemple d’une commande livrée et payée, sans retour ni remboursement."
       },

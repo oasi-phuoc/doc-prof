@@ -60,7 +60,7 @@ export const module601 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/601/commun/log-601-notions-1-v001.svg",
+        "src": "/assets/logistique/600/601/commun/log-601-notions-1-v001-archive.webp",
         "alt": "Demande. Lire référence et unité. Prélèvement. Vérifier la position. Contrôle. Comparer au dossier.",
         "caption": "La trace relie les unités au dossier de la commande."
       },
@@ -248,7 +248,7 @@ export const module601 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/601/commun/log-601-notions-2-v001.svg",
+        "src": "/assets/logistique/600/601/commun/log-601-notions-2-v001-archive.webp",
         "alt": "Préparer. Articles du dossier. Emballer. Protection adaptée. Remettre. Commande identifiée.",
         "caption": "Le dossier reste identifiable lors du passage entre opérations."
       },

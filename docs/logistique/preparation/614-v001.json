@@ -176,18 +176,18 @@
   "visuals": [
     {
       "anchor": "14.3 Possibilités",
-      "file": "log-614-notions-1-v001.svg",
+      "file": "log-614-notions-1-v001-archive.webp",
       "alt": "Collecte. Enlèvement à l’adresse. Point desservi. Prise en charge au guichet. Libre-service. Disponibilité selon le point.",
       "caption": "Le canal est choisi selon l’envoi, le service et ses conditions.",
-      "sha256": "90f3de6a7da5077bfb654db9efcd0bd4cb104f13f8c115d772dcd019d4d613f8",
+      "sha256": "b8d67a864b5867ac7ec36600fe0358ca120b7f102681f8a199b8dd789a751944",
       "origin": "Illustration originale Doc-Prof du module 614."
     },
     {
       "anchor": "14.5 Levée des points non desservis",
-      "file": "log-614-notions-2-v001.svg",
+      "file": "log-614-notions-2-v001-archive.webp",
       "alt": "Créneau. Horaire prévu. Collecte. Constat et quantité. Transmission. Enregistrement et suite.",
       "caption": "Le service peut expliquer le suivi à partir des traces autorisées.",
-      "sha256": "f06e020da31bad26a11651390c30b62c4597c3f7a37c9b0d8b87da729bd01a9d",
+      "sha256": "be6111d36b3990ef8326b34232fdd5b236a00af01015b32199a74e79995c9694",
       "origin": "Illustration originale Doc-Prof du module 614."
     }
   ]

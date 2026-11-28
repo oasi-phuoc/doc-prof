@@ -196,18 +196,18 @@
   "visuals": [
     {
       "anchor": "15.7–15.11 Préparation aux points de dépôt",
-      "file": "log-615-notions-1-v001.svg",
+      "file": "log-615-notions-1-v001-archive.webp",
       "alt": "Identifier. Dossier et destination. Séparer. Service et format. Remettre. Support étiqueté.",
       "caption": "Vérifier la catégorie et le service avant le transfert.",
-      "sha256": "792cde8d39217ea5dba720dee527ac7afd09b92bcc25d895cd46a875eba621de",
+      "sha256": "8c33d2aa4f1b3e408afe3aa483dab69054c1275181f660713c4e2fdcb4098fe7",
       "origin": "Illustration originale Doc-Prof du module 615."
     },
     {
       "anchor": "15.12–15.14 Supports de charges & étiquetage",
-      "file": "log-615-notions-2-v001.svg",
+      "file": "log-615-notions-2-v001-archive.webp",
       "alt": "Contenu. Unités et service. Destination. Centre ou départ. Contrôle. Identité et statut.",
       "caption": "Le support doit correspondre au flux et à ses conditions.",
-      "sha256": "5ad06ed4519b5e1fd824aee9158dac4a71254a9d272e2921269108b1169e5c52",
+      "sha256": "77e2f8c6c23aee4c23278c230679a1e741984714bc61d4b293429c1ece04896b",
       "origin": "Illustration originale Doc-Prof du module 615."
     }
   ]

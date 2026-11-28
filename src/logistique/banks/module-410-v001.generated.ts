@@ -60,7 +60,7 @@ export const module410 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/410/commun/log-410-notions-2-v001.svg",
+        "src": "/assets/logistique/400/410/commun/log-410-notions-2-v001-archive.webp",
         "alt": "Niveau départ. Zone de remise. Mouvement. Transfert prévu. Niveau arrivée. Zone de reprise.",
         "caption": "Le convoyeur transporte les seules unités prévues par la conception."
       },
@@ -198,7 +198,7 @@ export const module410 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/410/commun/log-410-notions-1-v001.svg",
+        "src": "/assets/logistique/400/410/commun/log-410-notions-1-v001-archive.webp",
         "alt": "Entrée. Identification du bac. Transfert. Choix de la branche. Sortie. Contrôle de destination.",
         "caption": "Les zones et leur capacité permettent de comprendre le déplacement."
       },

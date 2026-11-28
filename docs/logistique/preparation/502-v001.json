@@ -151,18 +151,18 @@
   "visuals": [
     {
       "anchor": "2.2 Objectifs et tâches",
-      "file": "log-502-notions-1-v001.svg",
+      "file": "log-502-notions-1-v001-archive.webp",
       "alt": "Approvisionner. Matières et composants. Desservir. Postes et encours. Remettre. Sorties conformes.",
       "caption": "Les mouvements physiques et leur enregistrement se suivent.",
-      "sha256": "1767cb358824ca4cf8066d1bf743fc65a30efa8a6ef9004f4ec469b81f2e6f4e",
+      "sha256": "a94782a9dc6ad1e99150431b82a598110dfd98e2d76ae52b4158198ea38e44e4",
       "origin": "Illustration originale Doc-Prof du module 502."
     },
     {
       "anchor": "2.4 Logistique opérationnelle d'élimination",
-      "file": "log-502-notions-2-v001.svg",
+      "file": "log-502-notions-2-v001-archive.webp",
       "alt": "Conforme. Transfert vers l’aval. Écart. Contrôle ou filière désignée.",
       "caption": "Chaque sortie suit son statut et sa destination prévue.",
-      "sha256": "dd2e3b5619f34c2c028f4e6858decdfcd2616d1de1fccd769150a59f478736fe",
+      "sha256": "4e2adb0411000fa6d983586d87647350ac1a4d079d8f3a6d7fa7a8e8334b5d3d",
       "origin": "Illustration originale Doc-Prof du module 502."
     }
   ]

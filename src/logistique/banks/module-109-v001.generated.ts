@@ -180,7 +180,7 @@ export const module109 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/109/commun/log-109-acces-donnees-schema-v001.svg",
+        "src": "/assets/logistique/100/109/commun/log-109-acces-donnees-schema-v001-archive.webp",
         "alt": "Vérifier le besoin — Choisir le canal — Signaler un écart",
         "caption": "Vérifier le destinataire et limiter les données transmises."
       },

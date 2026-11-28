@@ -101,7 +101,7 @@ export const module107 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/107/commun/log-107-reduction-reemploi-recyclage-schema-v001.svg",
+        "src": "/assets/logistique/100/107/commun/log-107-reduction-reemploi-recyclage-schema-v001-archive.webp",
         "alt": "Réduire à la source — Préférer le réemploi — Trier pour recycler",
         "caption": "Le traitement du résidu dépend du classement et des consignes."
       },

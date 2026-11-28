@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "11.5 Optimiser (5 temps partiels)",
-      "file": "log-611-notions-1-v001.svg",
+      "file": "log-611-notions-1-v001-archive.webp",
       "alt": "Déplacement. Trajet entre positions. Prélèvement. Recherche et prise. Traitement. Saisie et contrôles.",
       "caption": "Mesurer les étapes sur le même périmètre avant d’interpréter un gain.",
-      "sha256": "cbfd2bde9a38fa5ce731b65cb3838bfc25ace27b3fdc4916ed93e25e8c3da292",
+      "sha256": "90cf58ee03b2e1ad860b05aaeca043b2f6e0106a1c9da3930871f549c8c5f2c5",
       "origin": "Illustration originale Doc-Prof du module 611."
     },
     {
       "anchor": "11.6 Critères & ratios",
-      "file": "log-611-notions-2-v001.svg",
+      "file": "log-611-notions-2-v001-archive.webp",
       "alt": "Cadence. Lignes par durée. Qualité. Erreurs par volume.",
       "caption": "Un gain de vitesse ne suffit pas sans contrôle des erreurs.",
-      "sha256": "d65bc4b2bf5c47ff90d6214c96c3888daedac1c2aea9db0c80a9485e97a36ce3",
+      "sha256": "faeca4217ae926e3f1657763117e3dbcd8c954b2f0e555252dc2786981f5f1fc",
       "origin": "Illustration originale Doc-Prof du module 611."
     }
   ]

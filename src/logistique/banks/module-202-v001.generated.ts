@@ -84,7 +84,7 @@ export const module202 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/202/commun/log-202-attitude-au-poste-schema-v001.svg",
+        "src": "/assets/logistique/200/202/commun/log-202-attitude-au-poste-schema-v001-archive.webp",
         "alt": "Préparer sa tenue — Écouter et reformuler — Confirmer la suite",
         "caption": "La tenue et les gestes doivent rester adaptés au poste."
       },

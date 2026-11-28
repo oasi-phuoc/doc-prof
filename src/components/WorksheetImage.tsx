@@ -2,6 +2,7 @@ import { createContext, useContext, useRef, useState, type Dispatch, type ImgHTM
 import { VocabImagePicker } from '@/tcf/VocabImagePicker'
 import { LIBRE_IMAGE_ACCEPT, readLibreImage } from '@/fiches/libre-media'
 import { WorksheetSettings } from '@/components/generator/WorksheetSettings'
+import { logistiqueArchiveImageAlias, logistiqueRasterImagePath } from '@/logistique/archive-images'
 
 type ImageEditor = {
   enabled: boolean
@@ -80,23 +81,27 @@ export function WorksheetImage({ editable = true, applyOverrides = true, src, al
   ImgHTMLAttributes<HTMLImageElement> & { editable?: boolean; applyOverrides?: boolean }) {
   const editor = useContext(ImageContext)
   const canEdit = editor.enabled && editable && Boolean(src) && !/^Audio\b/i.test(alt ?? '') && !/qr|game-card-border/.test(className ?? '')
-  return <><img {...props} src={src && applyOverrides ? editor.replacements[src] ?? src : src} alt={alt}
+  const alias = src && logistiqueArchiveImageAlias(src)
+  const overrideKey = src && applyOverrides && !Object.hasOwn(editor.replacements, src) &&
+    alias && Object.hasOwn(editor.replacements, alias) ? alias : src
+  const imageSource = overrideKey && applyOverrides ? editor.replacements[overrideKey] ?? overrideKey : src
+  return <><img {...props} src={imageSource && logistiqueRasterImagePath(imageSource)} alt={alt}
     className={`${className ?? ''}${canEdit ? ' is-editable-word-image' : ''}`.trim() || undefined}
     tabIndex={canEdit ? 0 : props.tabIndex} role={canEdit ? 'button' : props.role}
     aria-label={canEdit ? `Modifier l’image${alt ? ` : ${alt}` : ''}` : props['aria-label']}
     title={canEdit ? 'Changer l’image : banque ou fichier de l’ordinateur' : props.title}
     onClick={(event) => {
-      if (!canEdit || !src) { onClick?.(event); return }
-      event.preventDefault(); event.stopPropagation(); editor.edit(src, alt ?? '')
+      if (!canEdit || !overrideKey) { onClick?.(event); return }
+      event.preventDefault(); event.stopPropagation(); editor.edit(overrideKey, alt ?? '')
     }}
     onKeyDown={(event) => {
-      if (canEdit && src && (event.key === 'Enter' || event.key === ' ')) {
-        event.preventDefault(); event.stopPropagation(); editor.edit(src, alt ?? '')
+      if (canEdit && overrideKey && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault(); event.stopPropagation(); editor.edit(overrideKey, alt ?? '')
       } else onKeyDown?.(event)
     }} />
-    {canEdit && src && (
+    {canEdit && overrideKey && (
       <WorksheetSettings onlyInPanel label={alt ? `Image · ${alt}` : 'Image'}>
-        <button type="button" className="button small secondary" onClick={() => editor.edit(src, alt ?? '')}>
+        <button type="button" className="button small secondary" onClick={() => editor.edit(overrideKey, alt ?? '')}>
           Remplacer l’image
         </button>
       </WorksheetSettings>

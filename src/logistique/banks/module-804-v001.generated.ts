@@ -69,7 +69,7 @@ export const module804 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/804/commun/log-804-notions-1-v001.svg",
+        "src": "/assets/logistique/800/804/commun/log-804-notions-1-v001-archive.webp",
         "alt": "Consulter. Classe, consigne et échéance. Joindre. Ouvrir et vérifier le fichier. Remettre. Contrôler la confirmation.",
         "caption": "Le fichier joint et la confirmation de remise sont deux vérifications distinctes."
       },
@@ -115,7 +115,7 @@ export const module804 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/804/commun/log-804-notions-2-v001.svg",
+        "src": "/assets/logistique/800/804/commun/log-804-notions-2-v001-archive.webp",
         "alt": "Travail privé. Conserver sans partage. Document à lire. Accorder la lecture. Travail en équipe. Limiter la modification.",
         "caption": "Vérifier les personnes et droits après le partage."
       },

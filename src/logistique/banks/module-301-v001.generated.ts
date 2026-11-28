@@ -77,7 +77,7 @@ export const module301 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/301/commun/log-301-notions-1-v001.svg",
+        "src": "/assets/logistique/300/301/commun/log-301-notions-1-v001-archive.webp",
         "alt": "Besoin. Échéance et quantité. Commande. Conditions validées. Disponibilité. Réception et contrôle.",
         "caption": "Le contrôle d’entrée termine le flux d’approvisionnement."
       },
@@ -145,7 +145,7 @@ export const module301 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/301/commun/log-301-notions-2-v001.svg",
+        "src": "/assets/logistique/300/301/commun/log-301-notions-2-v001-archive.webp",
         "alt": "Faire. Matière, travail et capacité. Acheter. Prix, transport et contrôle.",
         "caption": "Comparer la même quantité, la même qualité et la même échéance."
       },

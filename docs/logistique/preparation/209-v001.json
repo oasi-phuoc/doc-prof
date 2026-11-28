@@ -273,26 +273,26 @@
   "visuals": [
     {
       "anchor": "9.1 Réclamations",
-      "file": "log-209-dossier-reclamation-schema-v001.svg",
+      "file": "log-209-dossier-reclamation-schema-v001-archive.webp",
       "alt": "1. Enregistrer — Référence et écart. 2. Vérifier — Faits, dates et conditions. 3. Répondre — Décision et prochain délai.",
       "caption": "La trace indique qui traite le dossier et quand le client recevra une réponse.",
-      "sha256": "2b0ba6d710d6a7acf440eafe36fc77a5c2b7510ecbc7ae549e18e098001d831f",
+      "sha256": "d99f278c16f36554d825d7b5314658968dc207171a9781f72d076a9f05c85aa7",
       "origin": "Schéma original Doc-Prof pour le module 209."
     },
     {
       "anchor": "9.4 Garantie",
-      "file": "log-209-droits-et-engagements-schema-v001.svg",
+      "file": "log-209-droits-et-engagements-schema-v001-archive.webp",
       "alt": "Droits liés au défaut — Vente et règles légales. Garantie commerciale — Engagement et conditions. Geste commercial — Décision autorisée.",
       "caption": "Le service vérifie chaque base applicable au dossier avant de confirmer une solution.",
-      "sha256": "05a7b5de3306a26c620a07083ec0bfc2052a38e61dc1376d148d74b63fc4acac",
+      "sha256": "56e4d75c7ac72dfff796906947a46832145a5dbad6fd10a3dfdb4dec59f060f0",
       "origin": "Schéma original Doc-Prof pour le module 209."
     },
     {
       "anchor": "9.2.2 Enquêtes auprès des clients",
-      "file": "log-209-suivi-enquete-schema-v001.svg",
+      "file": "log-209-suivi-enquete-schema-v001-archive.webp",
       "alt": "1. Relever — Motif et fréquence. 2. Agir — Choisir une action. 3. Mesurer — Vérifier l’évolution.",
       "caption": "Conserver le même périmètre pour comparer les résultats.",
-      "sha256": "fed25f8d96aab9bb8766822596bfc17b67d5749f4014bc7e280278b7ab55fdf6",
+      "sha256": "0d08ba67d26ee2728462915d555e878b68f51d1b1e9b45e0c09cc3fa025f64a7",
       "origin": "Schéma original Doc-Prof pour le module 209."
     }
   ]

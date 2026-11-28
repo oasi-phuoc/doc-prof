@@ -56,7 +56,7 @@ export const module606 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/606/commun/log-606-notions-1-v001.svg",
+        "src": "/assets/logistique/600/606/commun/log-606-notions-1-v001-archive.webp",
         "alt": "Départ. Véhicule et envois. Trajet. Arrêts et contraintes. Destination. Heure et remise.",
         "caption": "Valider les données du trajet et les transmettre aux personnes concernées."
       },
@@ -122,7 +122,7 @@ export const module606 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/606/commun/log-606-notions-2-v001.svg",
+        "src": "/assets/logistique/600/606/commun/log-606-notions-2-v001-archive.webp",
         "alt": "Total. Masse de l’ensemble. Répartition. Charges et limites locales.",
         "caption": "Seuls les documents applicables valident la configuration réelle."
       },

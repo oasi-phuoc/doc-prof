@@ -56,7 +56,7 @@ export const module605 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/605/commun/log-605-notions-1-v001.svg",
+        "src": "/assets/logistique/600/605/commun/log-605-notions-1-v001-archive.webp",
         "alt": "Destinataire. Nom ou organisation. Voie. Rue et numéro. Destination. NPA et localité.",
         "caption": "Vérifier les règles d’adressage en vigueur du prestataire."
       },
@@ -193,7 +193,7 @@ export const module605 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/605/commun/log-605-notions-2-v001.svg",
+        "src": "/assets/logistique/600/605/commun/log-605-notions-2-v001-archive.webp",
         "alt": "Dépôt. Envoi identifié. Tri. Destination et traitement. Remise. Distribution ou retrait.",
         "caption": "Chaque événement utile peut être relié à l’identifiant."
       },

@@ -59,7 +59,7 @@ Les articles de dimensions standard, empilables et compatibles avec la palette E
 | 5.6 | Procédés de traitement et de conservation | Comparaison descriptive des modes d’emballage |
 | 5.7 | Neuf dangers, contrôles et trois familles de manutention | Planche de reconnaissance soumise à vérification métier |
 
-Le [schéma original du degré de transformation](../../../public/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001.svg) et son [registre de relecture](visuels/registre.json) sont prêts pour l’examen CFC et AFP.
+Le [schéma original du degré de transformation](../../../public/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001-archive.webp) et son [registre de relecture](visuels/registre.json) sont prêts pour l’examen CFC et AFP.
 
 ## Glossaire proposé
 

@@ -158,7 +158,7 @@ export const module110 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/110/commun/log-110-gestion-entrepot-schema-v001.svg",
+        "src": "/assets/logistique/100/110/commun/log-110-gestion-entrepot-schema-v001-archive.webp",
         "alt": "Contrôler la réception — Tracer le mouvement — Préparer la sortie",
         "caption": "La fiche article relie chaque mouvement à une quantité et à un emplacement."
       },

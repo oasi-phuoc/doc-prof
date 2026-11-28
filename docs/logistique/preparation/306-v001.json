@@ -198,18 +198,18 @@
   "visuals": [
     {
       "anchor": "6.2 Le support de charge",
-      "file": "log-306-notions-1-v001.svg",
+      "file": "log-306-notions-1-v001-archive.webp",
       "alt": "Marchandise. Caractéristiques et masse. Support. Type, état et limites. Unité. Contrôlée et tracée.",
       "caption": "Vérifier le support, la marchandise et leur compatibilité.",
-      "sha256": "eddecdae3078e95cfa427911b4131e9c85c37a70f19e51d489a3bdc8e40127c0",
+      "sha256": "cfd3ca3cad8dc959022372fcb4b3449e8f02d7f42ceb82cc5937ec5b6b3718fd",
       "origin": "Illustration originale Doc-Prof du module 306."
     },
     {
       "anchor": "6.4 Procédure d'échange de palettes EURO",
-      "file": "log-306-notions-2-v001.svg",
+      "file": "log-306-notions-2-v001-archive.webp",
       "alt": "Identifier. Marquage et circuit. Contrôler. État et conformité. Inscrire. Quantité et solde.",
       "caption": "Un dossier d’échange distingue quantité et état des supports.",
-      "sha256": "49401cd32605a3e3e89a79abcc10f0efdc5ef8bd2aac3a0f949dfee7714227eb",
+      "sha256": "4b482d2896e7d7e3496d69e732d1f48721872dae13b53c5d14581b8e8e7df65b",
       "origin": "Illustration originale Doc-Prof du module 306."
     }
   ]

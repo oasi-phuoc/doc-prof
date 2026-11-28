@@ -166,18 +166,18 @@
   "visuals": [
     {
       "anchor": "8.2 Planification d'un entrepôt",
-      "file": "log-408-notions-1-v001.svg",
+      "file": "log-408-notions-1-v001-archive.webp",
       "alt": "Réception. Contrôle d’entrée. Stock. Adresses et circulation. Expédition. Préparation et départ.",
       "caption": "Le plan prend aussi en compte les accès et la circulation.",
-      "sha256": "6aa1be5f9f12f1d1a35bed0232c18090b3b7c222177d97b6e5d1d956ea27919f",
+      "sha256": "ee423848309fb9966904a61fec91eb21227e02b1330d5cce841d9b3c8031a9ba",
       "origin": "Illustration originale Doc-Prof du module 408."
     },
     {
       "anchor": "8.7 Utilisation des surfaces",
-      "file": "log-408-notions-2-v001.svg",
+      "file": "log-408-notions-2-v001-archive.webp",
       "alt": "Brute. Ensemble du périmètre. Nette. Après exclusions.",
       "caption": "Préciser ce que le dénominateur inclut.",
-      "sha256": "8873635398cff33420a84d87d221b9d656cb9551c916443b4a3ea0a4bcc80a92",
+      "sha256": "8c5cd531e06f8e75e8a5d435b40cf649b6313b594c97796b5baa65fec8c23737",
       "origin": "Illustration originale Doc-Prof du module 408."
     }
   ]

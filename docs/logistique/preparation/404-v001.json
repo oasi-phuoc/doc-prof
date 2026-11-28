@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "4.1 Entrepôts ouverts, couverts, fermés",
-      "file": "log-404-notions-1-v001.svg",
+      "file": "log-404-notions-1-v001-archive.webp",
       "alt": "Ouvert. Exposition extérieure. Couvert. Protection partielle. Fermé. Conditions mieux maîtrisées.",
       "caption": "Les exigences du produit orientent le choix de la zone.",
-      "sha256": "d04e18091af995b0043bed2d772b85bc50c4e92950f23c256d8a633c230dd2ef",
+      "sha256": "89865bffd9f347f1b3b4d2ae38712b0b51f1dd3b3cf546fcb972d421e13b7e77",
       "origin": "Illustration originale Doc-Prof du module 404."
     },
     {
       "anchor": "4.4 Conditions pour un stockage optimal",
-      "file": "log-404-notions-2-v001.svg",
+      "file": "log-404-notions-2-v001-archive.webp",
       "alt": "Conditions. Produit et environnement. Accès. Repères et circulation. Suivi. Contrôles et état de stock.",
       "caption": "L’emplacement doit être compatible et correctement enregistré.",
-      "sha256": "b1236574400cafab683e3753aa0fb054cba05414334bb299d248b02b811e1336",
+      "sha256": "9af981165801a50ce7b3cde35bacd9e6cb7fd9e1c16ecc6956406145a6319234",
       "origin": "Illustration originale Doc-Prof du module 404."
     }
   ]

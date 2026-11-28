@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "9.2 Types d'engins au sol",
-      "file": "log-409-notions-1-v001.svg",
+      "file": "log-409-notions-1-v001-archive.webp",
       "alt": "Transpalette. Déplacement du support. Gerbeur. Transport et stockage. Transstockeur. Desserte du rayonnage.",
       "caption": "Les fonctions indiquent une famille. La documentation fixe les conditions d’usage.",
-      "sha256": "2651a8e43c2ccf109327cda866a1d924107a44ecaf286b68e38f4249b20f687f",
+      "sha256": "81a5fb6b0f33766f541547117c8aa0f703da04aa5b70981083fcb112558959cb",
       "origin": "Illustration originale Doc-Prof du module 409."
     },
     {
       "anchor": "9.6 FTS / AGV",
-      "file": "log-409-notions-2-v001.svg",
+      "file": "log-409-notions-2-v001-archive.webp",
       "alt": "Parcours. Trajet défini. Surveillance. État du flux. Écart. Signalement prévu.",
       "caption": "Une panne est traitée par la procédure et le personnel autorisé.",
-      "sha256": "07994959894f87ed18729c7a7656d6969ec5edabaaa30c206ab893c523644789",
+      "sha256": "9acbcc7918cb56b053deafefd1d8c9e9d41ececd6a974a95aabb4a54f998f1a7",
       "origin": "Illustration originale Doc-Prof du module 409."
     }
   ]

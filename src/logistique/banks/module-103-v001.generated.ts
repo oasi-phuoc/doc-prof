@@ -135,7 +135,7 @@ export const module103 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/103/commun/log-103-six-b-schema-v001.svg",
+        "src": "/assets/logistique/100/103/commun/log-103-six-b-schema-v001-archive.webp",
         "alt": "La marchandise, la quantité, la qualité, le moment, l’endroit et le prix forment les six B.",
         "caption": "Les six conditions s’apprécient ensemble pour une même livraison."
       },

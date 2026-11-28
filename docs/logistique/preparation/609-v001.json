@@ -166,18 +166,18 @@
   "visuals": [
     {
       "anchor": "9.3 Transbordement",
-      "file": "log-609-notions-1-v001.svg",
+      "file": "log-609-notions-1-v001-archive.webp",
       "alt": "Collecte. Pré-acheminement. Navigation. Liaison principale. Remise. Post-acheminement.",
       "caption": "Les événements de transfert sont rattachés à la même unité.",
-      "sha256": "0ce5a281cbde49e1b81db5447d2e53db21e8367d3da24ad7c0e9f54753e988c4",
+      "sha256": "1982034c55cce6110fb89bad6190eba7158f3f51d75f24ba234d30ea6c41ad53",
       "origin": "Illustration originale Doc-Prof du module 609."
     },
     {
       "anchor": "9.4 Forces dynamiques",
-      "file": "log-609-notions-2-v001.svg",
+      "file": "log-609-notions-2-v001-archive.webp",
       "alt": "Roulis. Inclinaison latérale. Tangage. Inclinaison longitudinale.",
       "caption": "Le plan de chargement tient compte des conditions définies par le service compétent.",
-      "sha256": "435b0dbf96e8f071ca9bf8ca6f6d0ccc67a2c481863d0e52a99bd64c3b337c4c",
+      "sha256": "e1f45c0c57452b56383424db23e4065bcd550c2ffb490dcdf286959ecc1cc3df",
       "origin": "Illustration originale Doc-Prof du module 609."
     }
   ]

@@ -115,7 +115,7 @@ export const module616 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/616/commun/log-616-notions-1-v001.svg",
+        "src": "/assets/logistique/600/616/commun/log-616-notions-1-v001-archive.webp",
         "alt": "Entrée. Réception et préparation. Premier tri. Région ou autre centre. Second tri. Base et tournée.",
         "caption": "La destination et le statut déterminent le prochain départ."
       },
@@ -147,7 +147,7 @@ export const module616 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/616/commun/log-616-notions-2-v001.svg",
+        "src": "/assets/logistique/600/616/commun/log-616-notions-2-v001-archive.webp",
         "alt": "Identifier. Données et aptitudes. Orienter. Branche déterminée. Confirmer. Sortie et destination.",
         "caption": "Le routage doit rester lié à l’identifiant de l’envoi."
       },

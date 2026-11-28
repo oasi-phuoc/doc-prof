@@ -230,8 +230,8 @@
   ],
   "visual": {
     "anchor": "1. Une méthode en quatre étapes",
-    "file": "log-902-methode-etude-cas-schema-v001.svg",
-    "sha256": "fc2ff1fce077779eaf075ac5a01413243bf47d5304b238147d22c37fe159551f",
+    "file": "log-902-methode-etude-cas-schema-v001-archive.webp",
+    "sha256": "682fe6416394a29431a70a1c0e9c6e180415b0b9250390484eec20cb98ea094e",
     "alt": "Lire les données, calculer les écarts, prendre une décision puis laisser une trace.",
     "caption": "Une démarche de résolution qui mène de l’énoncé au contrôle de la décision.",
     "origin": "Schéma original Doc-Prof pour les études de cas du module 902."

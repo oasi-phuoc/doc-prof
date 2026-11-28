@@ -191,18 +191,18 @@
   "visuals": [
     {
       "anchor": "6.3.4 Référence absolue",
-      "file": "log-806-notions-1-v001.svg",
+      "file": "log-806-notions-1-v001-archive.webp",
       "alt": "Taux source. E1 contient 3 %. Résultat en C2. =B2*$E$1. Résultat en C3. =B3*$E$1.",
       "caption": "Le taux reste dans E1; le montant à la ligne suivante passe de B2 à B3.",
-      "sha256": "1e04cf1ae2cfdf01caf62dcba5041f3abaf3ace4c0f1a5686faf9e67c60d2750",
+      "sha256": "c41afdac67f2e3d18dcf85ff1be9db5e5d3d55a3fc20edc9b0495e4a4c90835c",
       "origin": "Illustration originale Doc-Prof du module 806."
     },
     {
       "anchor": "6.6 Créer un graphique",
-      "file": "log-806-notions-2-v001.svg",
+      "file": "log-806-notions-2-v001-archive.webp",
       "alt": "Graphique en colonnes. Janvier : 50 palettes, février : 30 palettes, mars : 60 palettes. L'axe vertical part de zéro.",
       "caption": "Les colonnes comparent les quantités. Le mois est sur l’axe horizontal, l’unité figure sur l’axe vertical.",
-      "sha256": "d3c855744457145876c6b19a67d4918b531a73ede6adf38a09dc68457ad35017",
+      "sha256": "4a3a57e3cb2785679b1e32754821a3bb969a5149541a4637eff38ae2e3bdde31",
       "origin": "Illustration originale Doc-Prof du module 806."
     }
   ]

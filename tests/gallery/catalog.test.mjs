@@ -7,11 +7,17 @@ import { execFileSync } from 'node:child_process'
 import { buildGalleryCatalog, repositoryImages } from '../../scripts/image-gallery-catalog.mjs'
 import { gallerySubjectTypes } from '../../scripts/gallery-subject-types.mjs'
 
-test('all repository images appear once, including documents, logos and source assets', () => {
+test('gallery images are indexed once and logistics archives stay outside the catalogue', () => {
   const files = repositoryImages(process.cwd()).filter(file => !/^(docs|scripts|tmp)\//.test(file)), catalog = buildGalleryCatalog(process.cwd(), files)
   assert(catalog.length > 5700)
-  assert.equal(catalog.length, files.length)
-  assert.equal(new Set(catalog.map(i => i.id)).size, files.length)
+  const ids = new Set(catalog.map(i => i.id))
+  assert.equal(ids.size, catalog.length)
+  const logistics = files.filter(file => file.startsWith('public/assets/logistique/'))
+  assert(logistics.some(file => file.endsWith('-archive.webp')))
+  for (const file of logistics) {
+    assert(!file.endsWith('.svg'), file)
+    assert.equal(ids.has(file), !file.endsWith('-archive.webp'), file)
+  }
   for (const image of catalog) {
     assert(image.label && image.themes.length && image.types.length && image.collection)
     assert.equal(image.bytes, statSync(image.id).size)

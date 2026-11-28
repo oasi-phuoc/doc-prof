@@ -55,7 +55,7 @@ export const module604 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/604/cfc/log-604-notions-2-v001.svg",
+        "src": "/assets/logistique/600/604/cfc/log-604-notions-2-v001-archive.webp",
         "alt": "Direct. Fournisseur et client. Indirect. Intermédiaire dans le canal.",
         "caption": "Le canal choisi ne décrit pas à lui seul tous les trajets."
       },
@@ -84,7 +84,7 @@ export const module604 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/604/cfc/log-604-notions-1-v001.svg",
+        "src": "/assets/logistique/600/604/cfc/log-604-notions-1-v001-archive.webp",
         "alt": "Fournisseur. Envois identifiés. Plateforme. Groupage et répartition. Clients. Desserte organisée.",
         "caption": "Les données de destination suivent le flux physique."
       },

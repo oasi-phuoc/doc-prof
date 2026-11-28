@@ -151,18 +151,18 @@
   "visuals": [
     {
       "anchor": "4.3 Système Two-Bin",
-      "file": "log-504-notions-1-v001.svg",
+      "file": "log-504-notions-1-v001-archive.webp",
       "alt": "Premier bac. Prélever jusqu’au signal. Réserve. Couvrir la consommation. Retour. Réapprovisionnement suivi.",
       "caption": "Le bac de réserve couvre l’attente jusqu’au réassort.",
-      "sha256": "afbe6c050089ff9b1c5be6e2fa96f87557bed87cad2306e2c8026f56a41428ea",
+      "sha256": "85723bb5f347e59e631b8ea140a1cbb3311af63683bec1776e43a00781a46e57",
       "origin": "Illustration originale Doc-Prof du module 504."
     },
     {
       "anchor": "4.6 Just in Sequence (JIS)",
-      "file": "log-504-notions-2-v001.svg",
+      "file": "log-504-notions-2-v001-archive.webp",
       "alt": "JIT. Au moment prévu. JIS. Au moment et dans l’ordre.",
       "caption": "Dans les deux cas, vérifier la quantité attendue.",
-      "sha256": "014f35ed46d9ea5dc5ba620a0a88c7200319125b111c3e39f66d0344075ce4ed",
+      "sha256": "d5cc50b069a277a2a672692d4795dfe4b755467fe157c25c7af4c6babec998de",
       "origin": "Illustration originale Doc-Prof du module 504."
     }
   ]

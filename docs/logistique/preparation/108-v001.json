@@ -228,10 +228,10 @@
   ],
   "visual": {
     "anchor": "8.1.1 Contenu d'un SME",
-    "file": "log-108-cycle-environnement-schema-v001.svg",
+    "file": "log-108-cycle-environnement-schema-v001-archive.webp",
     "alt": "Définir un indicateur — Relever les résultats — Ajuster les actions",
     "caption": "Gardez le même périmètre pour comparer deux relevés.",
-    "sha256": "b4d72e973fdde9bf0520e832b387a45c9829f041efc824bbd0e7f7cc7849aada",
+    "sha256": "e0a939629658c721abf0b5335423910e80d3f099384a5c892d2ed6c7dc84a2a6",
     "origin": "Schéma original Doc-Prof pour le module 108."
   }
 }

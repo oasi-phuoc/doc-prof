@@ -57,7 +57,7 @@ export const module309 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/309/commun/log-309-notions-1-v001.svg",
+        "src": "/assets/logistique/300/309/commun/log-309-notions-1-v001-archive.webp",
         "alt": "Exigence. Critère et tolérance. Contrôle. Méthode et résultat. Statut. Libération ou suivi.",
         "caption": "La décision s’appuie sur un résultat et son mode de mesure."
       },
@@ -148,7 +148,7 @@ export const module309 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/309/commun/log-309-notions-2-v001.svg",
+        "src": "/assets/logistique/300/309/commun/log-309-notions-2-v001-archive.webp",
         "alt": "Complet. Toutes les unités sont vérifiées. Échantillon. Une partie définie est vérifiée.",
         "caption": "Le plan applicable indique la sélection et la règle d’acceptation."
       },

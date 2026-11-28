@@ -81,7 +81,7 @@ export const module205 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/205/commun/log-205-equilibre-offre-demande-schema-v001.svg",
+        "src": "/assets/logistique/200/205/commun/log-205-equilibre-offre-demande-schema-v001-archive.webp",
         "alt": "Le prix est sur l’axe vertical. La quantité est sur l’axe horizontal. La courbe d’offre monte et la courbe de demande descend. Leur intersection indique l’équilibre.",
         "caption": "Schéma de principe. Les lignes illustrent une tendance à conditions comparables."
       },
@@ -130,7 +130,7 @@ export const module205 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/205/commun/log-205-marketing-mix-schema-v001.svg",
+        "src": "/assets/logistique/200/205/commun/log-205-marketing-mix-schema-v001-archive.webp",
         "alt": "Produit — Caisse réutilisable. Prix — Montant et consigne. Distribution — Retrait au dépôt. Communication — Fiche de l’offre.",
         "caption": "L’exemple affecte une décision concrète à chaque P."
       },
@@ -210,7 +210,7 @@ export const module205 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/205/commun/log-205-parcours-aida-schema-v001.svg",
+        "src": "/assets/logistique/200/205/commun/log-205-parcours-aida-schema-v001-archive.webp",
         "alt": "1. Attention — Titre de l’annonce. 2. Intérêt — Usage de la caisse. 3. Désir — Avantage expliqué. 4. Action — Demander une offre.",
         "caption": "L’action proposée correspond à un objectif mesurable et à des conditions affichées."
       },

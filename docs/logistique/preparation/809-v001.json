@@ -176,18 +176,18 @@
   "visuals": [
     {
       "anchor": "9.1 Intralogistique",
-      "file": "log-809-notions-1-v001.svg",
+      "file": "log-809-notions-1-v001-archive.webp",
       "alt": "Réception. Livraisons et contrôles. Stockage. Mouvements et positions. Expédition. Préparation et départs.",
       "caption": "Les événements du WMS suivent les mouvements entre zones.",
-      "sha256": "8fce97a4e508f4c40b4a51ac4a0b96bfb160e9622313ecbe9f35338ce819a365",
+      "sha256": "894e9bfcead1bbf0980cc92fdbde07dfb18f98291e45d5185e462fc50fe5cb31",
       "origin": "Illustration originale Doc-Prof du module 809."
     },
     {
       "anchor": "9.2.2 Rôle",
-      "file": "log-809-notions-2-v001.svg",
+      "file": "log-809-notions-2-v001-archive.webp",
       "alt": "Qualifier. Source, heure et impact. Coordonner. Informer et agir selon le rôle. Clôturer. Vérifier et consigner.",
       "caption": "L’équipe vérifie la réalité de l’écart et la reprise du flux.",
-      "sha256": "6dec8d12174eb00e3abc356d1854cacc2b10d6a88d9e73a9be39a6834c677703",
+      "sha256": "119113921bbbd8b5255aa6a4ddaedbda821841cfb626c232ec77fc668f8ddcfb",
       "origin": "Illustration originale Doc-Prof du module 809."
     }
   ]

@@ -322,8 +322,8 @@
   ],
   "visual": {
     "anchor": "2.3 Chaîne de processus logistique",
-    "file": "log-102-chaine-logistique-schema-v001.svg",
-    "sha256": "14ecaff2a75c1fd40eac75df6a64f0f1b32d1e808e0ccee38ecf2eaebc3299c2",
+    "file": "log-102-chaine-logistique-schema-v001-archive.webp",
+    "sha256": "00268553c32d5bba1e6bed31b978a6e0fb537e1d56394df858d4f791f488ba5b",
     "alt": "Approvisionnement, production, distribution et élimination forment une chaîne. Les informations circulent dans les deux sens.",
     "caption": "Les opérations de transport, transbordement et stockage peuvent relier les domaines de la chaîne.",
     "origin": "Schéma original de la reprise Doc-Prof, d’après les sections 2.3 et 2.4 de l’archive EPCAS."

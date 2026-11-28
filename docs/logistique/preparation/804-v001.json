@@ -202,18 +202,18 @@
   "visuals": [
     {
       "anchor": "0.2 Utilisation — Teams",
-      "file": "log-804-notions-1-v001.svg",
+      "file": "log-804-notions-1-v001-archive.webp",
       "alt": "Consulter. Classe, consigne et échéance. Joindre. Ouvrir et vérifier le fichier. Remettre. Contrôler la confirmation.",
       "caption": "Le fichier joint et la confirmation de remise sont deux vérifications distinctes.",
-      "sha256": "068b1543b2f656a92ab057ea6303f356b7e920a4032f7e725dfef026e4bed8b3",
+      "sha256": "66c54dfd0eb368df8278c4d5d488825cf01c90dfa7f867502a1622321c400404",
       "origin": "Illustration originale Doc-Prof du module 804."
     },
     {
       "anchor": "0.4 Utilisation — OneDrive",
-      "file": "log-804-notions-2-v001.svg",
+      "file": "log-804-notions-2-v001-archive.webp",
       "alt": "Travail privé. Conserver sans partage. Document à lire. Accorder la lecture. Travail en équipe. Limiter la modification.",
       "caption": "Vérifier les personnes et droits après le partage.",
-      "sha256": "cc7f107b23480138dc0900c067f6e8f557f06537399ddff18740bee97ec3b6b7",
+      "sha256": "e3e131056934251597fb18e450eba3e794c5ae67d302e1a0792ce48dc64b97f7",
       "origin": "Illustration originale Doc-Prof du module 804."
     }
   ]

@@ -93,7 +93,7 @@ export const module207 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/207/commun/log-207-du-besoin-a-offre-schema-v001.svg",
+        "src": "/assets/logistique/200/207/commun/log-207-du-besoin-a-offre-schema-v001-archive.webp",
         "alt": "1. Clarifier — Quantité, usage et date. 2. Vérifier — Stock et conditions. 3. Présenter — Prix, délai et suite.",
         "caption": "La disponibilité et le délai se vérifient avant d’annoncer la suite."
       },
@@ -132,7 +132,7 @@ export const module207 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/207/commun/log-207-comparer-fournisseurs-schema-v001.svg",
+        "src": "/assets/logistique/200/207/commun/log-207-comparer-fournisseurs-schema-v001-archive.webp",
         "alt": "1. Filtrer — Contrôler les exigences. 2. Comparer — Appliquer les critères. 3. Consigner — Noter la décision.",
         "caption": "Une note globale ne compense pas une exigence impérative non respectée."
       },

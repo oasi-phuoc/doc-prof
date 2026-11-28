@@ -75,7 +75,7 @@ export const module201 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/201/commun/log-201-demande-client-schema-v001.svg",
+        "src": "/assets/logistique/200/201/commun/log-201-demande-client-schema-v001-archive.webp",
         "alt": "Clarifier la demande — Vérifier le dossier — Confirmer la suite",
         "caption": "Donner un délai que l’équipe est en mesure de tenir."
       },

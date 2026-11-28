@@ -96,7 +96,7 @@ export const module610 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/610/commun/log-610-notions-1-v001.svg",
+        "src": "/assets/logistique/600/610/commun/log-610-notions-1-v001-archive.webp",
         "alt": "Collecte. Trajet routier local. Liaison. Rail ou voie navigable. Desserte. Fin du trajet.",
         "caption": "L’identité de l’unité suit les étapes, sous réserve de compatibilité."
       },
@@ -149,7 +149,7 @@ export const module610 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/610/commun/log-610-notions-2-v001.svg",
+        "src": "/assets/logistique/600/610/commun/log-610-notions-2-v001-archive.webp",
         "alt": "Unité. Type et identification. Terminal. Équipement et créneau. Suite. Mode et destination.",
         "caption": "Chaque mode doit accepter la même unité selon son dossier."
       },

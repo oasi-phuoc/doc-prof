@@ -63,7 +63,7 @@ export const module901 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/901/cfc/log-901-notions-1-v001.svg",
+        "src": "/assets/logistique/900/901/cfc/log-901-notions-1-v001-archive.webp",
         "alt": "Options. Comparer deux implantations. Critères. Capacité, sécurité et coûts. Décision. Documenter le choix.",
         "caption": "Le choix s’appuie sur des critères observables et un mandat validé."
       },
@@ -144,7 +144,7 @@ export const module901 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/901/cfc/log-901-notions-2-v001.svg",
+        "src": "/assets/logistique/900/901/cfc/log-901-notions-2-v001-archive.webp",
         "alt": "Diagnostic jours 1 et 2. Installation jours 3 à 8 et formation jours 3 à 6. Le contrôle attend les deux activités et occupe les jours 9 et 10.",
         "caption": "L’installation fixe la date du contrôle. Les tâches s’étendent sur dix jours hors réserve."
       },

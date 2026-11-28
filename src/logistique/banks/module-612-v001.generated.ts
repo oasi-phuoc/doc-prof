@@ -64,7 +64,7 @@ export const module612 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/612/cfc/log-612-notions-1-v001.svg",
+        "src": "/assets/logistique/600/612/cfc/log-612-notions-1-v001-archive.webp",
         "alt": "Départ. Envois et heure. Arrêts. Créneaux et service. Retour. Clôture des dossiers.",
         "caption": "Chaque arrêt tient compte du trajet précédent et du temps de service."
       },
@@ -258,7 +258,7 @@ export const module612 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/612/cfc/log-612-notions-2-v001.svg",
+        "src": "/assets/logistique/600/612/cfc/log-612-notions-2-v001-archive.webp",
         "alt": "Entrée. Envoi confirmé. Regroupage. Destination et créneau. Sortie. Départ enregistré.",
         "caption": "L’identifiant et la destination restent visibles entre les quais."
       },

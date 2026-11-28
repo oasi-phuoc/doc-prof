@@ -176,18 +176,18 @@
   "visuals": [
     {
       "anchor": "2.2 Coûts fixes vs variables",
-      "file": "log-702-notions-1-v001.svg",
+      "file": "log-702-notions-1-v001-archive.webp",
       "alt": "Fixes. CHF 4 200 par mois. Variables. 640 × CHF 1,75. Total. CHF 5 320.",
       "caption": "Les frais d’emballage augmentent avec le nombre de commandes.",
-      "sha256": "93064a336292a8cabc3bee10e01aebb3c970fbb69dfd6254967c9c6fda59a5e3",
+      "sha256": "43fade92773051a0dec9c040933f3607cfa42bf962af48a634ce7e2d1e940a1d",
       "origin": "Illustration originale Doc-Prof du module 702."
     },
     {
       "anchor": "2.5 Amortissement linéaire",
-      "file": "log-702-notions-2-v001.svg",
+      "file": "log-702-notions-2-v001-archive.webp",
       "alt": "Prix d'achat. CHF 24 000. Valeur amortissable. 24 000 − 4 000. Amortissement annuel. CHF 4 000.",
       "caption": "Exemple sur cinq ans avec une valeur résiduelle prévue.",
-      "sha256": "09c0d9e846a9f2b18d6a500215657fbf2f8469d871a445123a5cab8ce4b96dc0",
+      "sha256": "00b8d82591968d155f2daa8488cfb781bd12cc5035494b17ee81d88f313fafc2",
       "origin": "Illustration originale Doc-Prof du module 702."
     }
   ]

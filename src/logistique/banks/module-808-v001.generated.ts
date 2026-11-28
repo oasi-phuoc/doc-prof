@@ -90,7 +90,7 @@ export const module808 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/808/commun/log-808-notions-1-v001.svg",
+        "src": "/assets/logistique/800/808/commun/log-808-notions-1-v001-archive.webp",
         "alt": "Bloc-notes. Stage logistique. Section. Réception. Page. 12 mai — Contrôle de lots.",
         "caption": "La date du relevé figure dans le titre de la page."
       },
@@ -140,7 +140,7 @@ export const module808 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/808/commun/log-808-notions-2-v001.svg",
+        "src": "/assets/logistique/800/808/commun/log-808-notions-2-v001-archive.webp",
         "alt": "Périmètre. Choisir le bloc-notes. Personnes. Lecture ou modification. Vérification. Contrôler les droits actifs.",
         "caption": "Le droit choisi dépend de la tâche à effectuer."
       },

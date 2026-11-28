@@ -112,7 +112,7 @@ export const module312 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/312/commun/log-312-notions-1-v001.svg",
+        "src": "/assets/logistique/300/312/commun/log-312-notions-1-v001-archive.webp",
         "alt": "Consommation. Pièces par jour. Délai. Jours jusqu’au stock. Réserve. Aléas pris en compte.",
         "caption": "Le seuil correspond au besoin pendant le délai plus la réserve du modèle."
       },
@@ -171,7 +171,7 @@ export const module312 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/312/commun/log-312-notions-2-v001.svg",
+        "src": "/assets/logistique/300/312/commun/log-312-notions-2-v001-archive.webp",
         "alt": "Disponible. Affectable à un besoin. Réservé. Affecté à un dossier. Bloqué. En attente de décision.",
         "caption": "Le stock utilisable dépend du dossier, de la réservation et du contrôle."
       },

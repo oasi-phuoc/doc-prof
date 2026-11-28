@@ -186,18 +186,18 @@
   "visuals": [
     {
       "anchor": "2.2 Track and Trace",
-      "file": "log-802-notions-1-v001.svg",
+      "file": "log-802-notions-1-v001-archive.webp",
       "alt": "07 h 40. Dépôt enregistré. 11 h 10. Tri au centre. 15 h 25. Remise confirmée.",
       "caption": "Le numéro d’envoi relie les horodatages et les statuts.",
-      "sha256": "a94d81cba7a1b8ac95ba33fa76aa97288ad7af1b6b2bb255b65be7bf9945a2e7",
+      "sha256": "68b3af7628b46ef1f9866eb8136d7f7b5b234ca322bc09492527c7d95a888066",
       "origin": "Illustration originale Doc-Prof du module 802."
     },
     {
       "anchor": "2.3.1 Principe des tournées",
-      "file": "log-802-notions-2-v001.svg",
+      "file": "log-802-notions-2-v001-archive.webp",
       "alt": "En vue de dessus, le compartiment contient de gauche à droite les lots C, B et A, avec la porte arrière à droite. L'ordre de déchargement est A, B puis C.",
       "caption": "Le premier lot est accessible depuis la porte. L’ordre suppose une répartition des masses et un arrimage compatibles.",
-      "sha256": "9443e7c4008e2b5d42f2a4349a389c6dca44e005ac7c9418f79ee1c8ce2da476",
+      "sha256": "3130ffdfc4b9a39a1598601228dabc8c7beeb6568510c1ffce98017368584072",
       "origin": "Illustration originale Doc-Prof du module 802."
     }
   ]

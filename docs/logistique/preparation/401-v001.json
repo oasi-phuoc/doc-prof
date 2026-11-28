@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "1.1 La fonction de réserve",
-      "file": "log-401-notions-1-v001.svg",
+      "file": "log-401-notions-1-v001-archive.webp",
       "alt": "Arrivée. Articles utilisables. Réserve. Stock mesuré. Besoin. Moment du prélèvement.",
       "caption": "Le délai et la demande fixent la couverture nécessaire.",
-      "sha256": "6746b93e30d45d917412e50825acc51ffde1458740fcbc4f8c86459e390bf1d1",
+      "sha256": "8c5a45549be237eb31545dee6bfaab71c67cbf7f24796de33407e7e529a27240",
       "origin": "Illustration originale Doc-Prof du module 401."
     },
     {
       "anchor": "1.2 Aperçu des fonctions de stockage",
-      "file": "log-401-notions-2-v001.svg",
+      "file": "log-401-notions-2-v001-archive.webp",
       "alt": "Réserve. Couvrir un besoin futur. Sécurité. Absorber un aléa. Transformation. Modifier la présentation.",
       "caption": "La même zone peut remplir plusieurs fonctions selon le flux.",
-      "sha256": "c6449917d274ddac093590834000038d79b111a559844bf62fa644fcbbd985f6",
+      "sha256": "e1af98995d98c1105805bd387171b2a6f3b9325e404aa031074b27b1f27595f6",
       "origin": "Illustration originale Doc-Prof du module 401."
     }
   ]

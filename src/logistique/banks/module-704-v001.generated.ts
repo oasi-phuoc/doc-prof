@@ -171,7 +171,7 @@ export const module704 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/704/cfc/log-704-notions-1-v001.svg",
+        "src": "/assets/logistique/700/704/cfc/log-704-notions-1-v001-archive.webp",
         "alt": "Stock moyen. 300 unités. Rotation. 2 400 ÷ 300 = 8. Durée. 360 ÷ 8 = 45 jours.",
         "caption": "Exemple annuel sur une base conventionnelle de 360 jours."
       },
@@ -252,7 +252,7 @@ export const module704 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/704/cfc/log-704-notions-2-v001.svg",
+        "src": "/assets/logistique/700/704/cfc/log-704-notions-2-v001-archive.webp",
         "alt": "Taux de service. Demandes satisfaites sur demandes totales. Taux d'erreur. Livraisons défectueuses sur livraisons totales.",
         "caption": "Les numérateurs et dénominateurs adoptent la même unité."
       },

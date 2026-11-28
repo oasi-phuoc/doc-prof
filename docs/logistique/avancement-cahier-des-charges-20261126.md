@@ -163,6 +163,12 @@ La révision `logistique-theorie-103-v004` insère le schéma en couleur des tro
 
 Les huit sorties du 103 ont été vérifiées dans Chromium et en PDF, en CFC et AFP, en Complet et Résumé, en A4 et double A5. Le schéma est centré dans les deux formats. En double A5, le texte qui le suit reprend sur la demi-feuille suivante. La réserve minimale mesurée était de 98,66 px en A4 et de 34,55 px en double A5.
 
+### Retrait du SVG du catalogue logistique
+
+Les 178 SVG logistiques des anciennes révisions ont été convertis en WebP sans perte à deux fois leur résolution de référence. Les préparations et les banques historiques référencent les archives WebP avec leurs empreintes actualisées. Les anciennes URL enregistrées dans les fiches et dans les choix d’illustration se résolvent vers ces archives. La galerie sélectionne les visuels pédagogiques publiés et écarte les archives. Les 178 fichiers SVG ont été retirés du dossier public logistique.
+
+Chromium a ouvert les fiches historiques des modules 101, 105, 306, 409, 604 et 901, ainsi qu’une fiche Libre contenant une ancienne URL. Les 14 PDF ont chargé les WebP dans les deux formats. Le contrôle de compatibilité a aussi vérifié les remplacements d’images enregistrés avec l’ancienne et la nouvelle clé. [Résolution des archives](../../src/logistique/archive-images.ts).
+
 ## Glossaires illustrés
 
 La révision `logistique-glossaires-tableaux-v006` couvre les 1 170 entrées des 80 modules CFC et des 63 modules AFP qui en partagent le contenu. La fiche présente les colonnes Image, Notion et Explication / définition. Chaque notion dispose d’un fichier d’image distinct dans son glossaire, avec un texte alternatif. Le lot publie 967 schémas en couleur et neuf reconstitutions photographiques individuelles, dont cinq pour les supports du 306. Les définitions et leur ordre proviennent de la révision enregistrée. Les en-têtes sont répétés après chaque saut en A4 et en double A5. [Registre des visuels](../../src/logistique/banks/glossaires-visuels-v006.json).

@@ -162,18 +162,18 @@
   "visuals": [
     {
       "anchor": "6.4 Traçabilité",
-      "file": "log-506-notions-1-v001.svg",
+      "file": "log-506-notions-1-v001-archive.webp",
       "alt": "Composants. Références et lots. Opérations. Dates et contrôles. Sorties. Dossiers de destination.",
       "caption": "Les liens entre étapes aident à délimiter un écart.",
-      "sha256": "7d64466929030d335baca7f8c13a1b486f28d3841dcb325a1b4bafd2f6d66552",
+      "sha256": "28d165db62ca2595189463003074a13a5af88014eebcbd93c4098ca6f32d0344",
       "origin": "Illustration originale Doc-Prof du module 506."
     },
     {
       "anchor": "6.2 Méthodes MQ / AQ",
-      "file": "log-506-notions-2-v001.svg",
+      "file": "log-506-notions-2-v001-archive.webp",
       "alt": "Constater. Exigence et résultat. Agir. Cause et action. Vérifier. Effet dans le temps.",
       "caption": "Le suivi porte sur le critère mesuré et sa méthode.",
-      "sha256": "218f68415d566f9a7ef1d1ca6eb6690be419a131bb2c064428c170497f4b4551",
+      "sha256": "1cff89348f0f6e5b9f0054404d982ede5fc01c239856517afd76f8fd964390ef",
       "origin": "Illustration originale Doc-Prof du module 506."
     }
   ]

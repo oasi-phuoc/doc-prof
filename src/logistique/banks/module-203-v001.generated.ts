@@ -59,7 +59,7 @@ export const module203 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/203/commun/log-203-fenetre-johari-schema-v001.svg",
+        "src": "/assets/logistique/200/203/commun/log-203-fenetre-johari-schema-v001-archive.webp",
         "alt": "Connu des autres, Connu de soi — Zone ouverte. Travail observé et reconnu. Connu des autres, Inconnu de soi — Zone aveugle. Habitude remarquée par l’équipe. Inconnu des autres, Connu de soi — Zone privée. Information gardée pour soi. Inconnu des autres, Inconnu de soi — Zone inconnue. Aspect encore inaperçu.",
         "caption": "Les deux axes indiquent qui perçoit un aspect du comportement."
       },
@@ -152,7 +152,7 @@ export const module203 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/203/commun/log-203-accord-equipe-schema-v001.svg",
+        "src": "/assets/logistique/200/203/commun/log-203-accord-equipe-schema-v001-archive.webp",
         "alt": "1. Décrire — Faits et objectifs des deux parties. 2. Chercher — Points communs et solutions possibles. 3. Convenir — Action, responsable et échéance.",
         "caption": "Au quai comme au dépôt, noter qui fait quoi et quand l’équipe vérifiera le résultat."
       },

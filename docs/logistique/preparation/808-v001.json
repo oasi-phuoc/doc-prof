@@ -196,18 +196,18 @@
   "visuals": [
     {
       "anchor": "8.2 Structure",
-      "file": "log-808-notions-1-v001.svg",
+      "file": "log-808-notions-1-v001-archive.webp",
       "alt": "Bloc-notes. Stage logistique. Section. Réception. Page. 12 mai — Contrôle de lots.",
       "caption": "La date du relevé figure dans le titre de la page.",
-      "sha256": "5eec04fd071e29d69b2e79882a60f2726349a4c9edefabb2a4ebee93b15b342b",
+      "sha256": "f51ac14f2de718d6384f568a0b11afdfa29125a6f18e7b0aefc29ebcc6433100",
       "origin": "Illustration originale Doc-Prof du module 808."
     },
     {
       "anchor": "8.6 Collaboration et partage",
-      "file": "log-808-notions-2-v001.svg",
+      "file": "log-808-notions-2-v001-archive.webp",
       "alt": "Périmètre. Choisir le bloc-notes. Personnes. Lecture ou modification. Vérification. Contrôler les droits actifs.",
       "caption": "Le droit choisi dépend de la tâche à effectuer.",
-      "sha256": "8cefbe4b3e8371d34bf7b54f4bf33048377fd6b66f90aedf43ff2e29c6e5ef48",
+      "sha256": "d075700917167f1d1f9f698fe5af402c06a81d041cfcf53a9dc38c4c926e8615",
       "origin": "Illustration originale Doc-Prof du module 808."
     }
   ]

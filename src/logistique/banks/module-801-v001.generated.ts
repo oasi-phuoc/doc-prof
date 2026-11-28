@@ -64,7 +64,7 @@ export const module801 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/801/commun/log-801-notions-1-v001.svg",
+        "src": "/assets/logistique/800/801/commun/log-801-notions-1-v001-archive.webp",
         "alt": "GTIN. Référence de produit. SSCC. Unité logistique précise. Lot. Série à tracer.",
         "caption": "Deux palettes du même produit gardent des SSCC différents."
       },
@@ -247,7 +247,7 @@ export const module801 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/801/commun/log-801-notions-2-v001.svg",
+        "src": "/assets/logistique/800/801/commun/log-801-notions-2-v001-archive.webp",
         "alt": "Sur le côté de la palette, une étiquette apparaît dans la zone de 400 à 800 mm depuis la base. Une marge d'au moins 50 mm la sépare du bord vertical.",
         "caption": "Schéma de principe hors échelle. Les dimensions concernent le symbole de l’étiquette logistique GS1 sur une unité de hauteur suffisante."
       },

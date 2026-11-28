@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "2.3 Choix du site géographique",
-      "file": "log-402-notions-1-v001.svg",
+      "file": "log-402-notions-1-v001-archive.webp",
       "alt": "Origines. Fournisseurs et production. Site. Capacité et accès. Destinations. Clients et délais.",
       "caption": "Les volumes, délais et coûts se comparent sur le même périmètre.",
-      "sha256": "944b52da1f1539601a7baf62f510fb32dfae95aec9f9a6e6da3ed5fd214a7090",
+      "sha256": "7f2cb7d41c9330abc8f773aef48cb25c5a6ded242a095b7febecda5c201ecef7",
       "origin": "Illustration originale Doc-Prof du module 402."
     },
     {
       "anchor": "2.4 Entrepôt temporaire",
-      "file": "log-402-notions-2-v001.svg",
+      "file": "log-402-notions-2-v001-archive.webp",
       "alt": "Transbordement. Transférer vers le départ. Réserve. Conserver jusqu’au besoin.",
       "caption": "La durée du séjour dépend de la fonction du site.",
-      "sha256": "eb40040901fa82450f8546e851dfbd77e2cae119610b105c4850a8b34e9c1547",
+      "sha256": "47a393a7d7334e0cde5648a86c2feac581c7ba2d74d5681ba002c73742559388",
       "origin": "Illustration originale Doc-Prof du module 402."
     }
   ]

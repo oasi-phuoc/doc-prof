@@ -50,7 +50,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/100/commun/log-100-parcours-colis-schema-v001.svg",
+        "src": "/assets/logistique/100/100/commun/log-100-parcours-colis-schema-v001-archive.webp",
         "alt": "Recevoir, identifier, stocker puis expédier un colis, en enregistrant les informations utiles.",
         "caption": "Le mouvement du colis est suivi par des informations à chaque étape."
       },
@@ -152,7 +152,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/100/commun/log-100-parcours-revision-schema-v002.svg",
+        "src": "/assets/logistique/100/100/commun/log-100-parcours-revision-schema-v002-archive.webp",
         "alt": "Organiser une courte révision — Lire. Repérer la notion ; S’exercer. Appliquer à un colis ; Corriger. Relever un écart",
         "caption": "Ajoutez les durées pour vérifier que toutes les étapes tiennent dans votre créneau."
       },
@@ -273,7 +273,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/101/commun/log-101-activites-logistiques-schema-v001.svg",
+        "src": "/assets/logistique/100/101/commun/log-101-activites-logistiques-schema-v001-archive.webp",
         "alt": "Chasser, transformer et consommer sont rapprochés de l’approvisionnement, de la production et de la distribution.",
         "caption": "Deux chaînes simplifiées pour comparer les activités anciennes et modernes."
       },
@@ -351,7 +351,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/101/commun/log-101-relais-dechange-schema-v002.svg",
+        "src": "/assets/logistique/100/101/commun/log-101-relais-dechange-schema-v002-archive.webp",
         "alt": "Un échange organisé par relais — Producteur. Préparer les marchandises ; Relais. Transférer et regrouper ; Marché. Distribuer à l’arrivée",
         "caption": "Le schéma illustre le principe des relais. Les routes historiques formaient un réseau."
       },
@@ -387,7 +387,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/101/commun/log-101-organisation-transport-schema-v002.svg",
+        "src": "/assets/logistique/100/101/commun/log-101-organisation-transport-schema-v002-archive.webp",
         "alt": "Des moyens qui changent la portée des flux — Transport local. Portage et voies locales ; Transport mécanisé. Charges et distances accrues ; Coordination. Suivi des mouvements",
         "caption": "La distance, la charge et les délais influencent le choix d’un moyen de transport."
       },
@@ -734,13 +734,13 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/102/commun/log-102-chaine-processus-schema-v002.svg",
+        "src": "/assets/logistique/100/102/commun/log-102-chaine-processus-schema-v002-archive.webp",
         "alt": "Trois maillons de la chaîne logistique — Approvisionner. Recevoir la matière ; Transformer. Organiser les postes ; Distribuer. Préparer puis expédier",
         "caption": "Une commande déclenche des échanges d’information entre les maillons."
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/102/commun/log-102-chaine-logistique-schema-v001.svg",
+        "src": "/assets/logistique/100/102/commun/log-102-chaine-logistique-schema-v001-archive.webp",
         "alt": "Approvisionnement, production, distribution et élimination forment une chaîne. Les informations circulent dans les deux sens.",
         "caption": "Les opérations de transport, transbordement et stockage peuvent relier les domaines de la chaîne."
       },
@@ -767,7 +767,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/102/commun/log-102-coordination-scm-schema-v002.svg",
+        "src": "/assets/logistique/100/102/commun/log-102-coordination-scm-schema-v002-archive.webp",
         "alt": "Deux flux et une décision commune — Flux physique. Marchandise en mouvement ; Flux d’information. État du stock et engagements",
         "caption": "Un délai fournisseur modifié doit être communiqué avant de promettre une date au client."
       },
@@ -927,13 +927,13 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/103/commun/log-103-tache-objectif-schema-v002.svg",
+        "src": "/assets/logistique/100/103/commun/log-103-tache-objectif-schema-v002-archive.webp",
         "alt": "De l’objectif à la vérification — Objectif. Expédier à 16 h ; Tâche. Préparer la commande ; Contrôle. Article et délai",
         "caption": "L’objectif décrit le résultat attendu. Le contrôle vérifie la réalisation."
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/103/commun/log-103-six-b-schema-v001.svg",
+        "src": "/assets/logistique/100/103/commun/log-103-six-b-schema-v001-archive.webp",
         "alt": "La marchandise, la quantité, la qualité, le moment, l’endroit et le prix forment les six B.",
         "caption": "Les six conditions s’apprécient ensemble pour une même livraison."
       },
@@ -1074,7 +1074,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/104/commun/log-104-controle-entree-schema-v002.svg",
+        "src": "/assets/logistique/100/104/commun/log-104-controle-entree-schema-v002-archive.webp",
         "alt": "Relier la commande à la réception — Besoin. Référence et quantité ; Livraison. Articles reçus ; Contrôle. État et quantité",
         "caption": "Comparer la marchandise livrée à la commande avant d’enregistrer sa disponibilité."
       },
@@ -1132,7 +1132,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/104/commun/log-104-fonctions-tts-schema-v002.svg",
+        "src": "/assets/logistique/100/104/commun/log-104-fonctions-tts-schema-v002-archive.webp",
         "alt": "Transport, transbordement et stockage — Transport. Changer de lieu ; Transbordement. Changer de support ; Stockage. Attendre en emplacement",
         "caption": "Ces fonctions répondent à des besoins différents au cours du trajet de la marchandise."
       },
@@ -1174,7 +1174,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/104/commun/log-104-flux-negociant-producteur-schema-v001.svg",
+        "src": "/assets/logistique/100/104/commun/log-104-flux-negociant-producteur-schema-v001-archive.webp",
         "alt": "Le négociant expédie le produit reçu après stockage. Le producteur assemble d’abord les composants reçus.",
         "caption": "La transformation du produit distingue ici les deux chaînes."
       },
@@ -1304,7 +1304,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-manutention-schema-v002.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-manutention-schema-v002-archive.webp",
         "alt": "Les propriétés guident la manutention — Caisse stable. Caler et respecter la charge ; Objet fragile. Protéger les points sensibles",
         "caption": "Une forme ou une fragilité différente peut exiger une autre protection et un autre support."
       },
@@ -1387,7 +1387,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001-archive.webp",
         "alt": "Trois stades pour la fabrication de jus, deux étapes pour la vente de la pomme entière.",
         "caption": "Une pomme brute peut être une matière première ou un produit fini selon l’usage."
       },
@@ -1442,7 +1442,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-dommages-schema-v002.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-dommages-schema-v002-archive.webp",
         "alt": "Trois forces exercées sur un colis. Une flèche latérale représente le choc. Une flèche vers le sol représente la chute. Deux flèches provenant d’un colis supérieur représentent la pression à l’empilage.",
         "caption": "Le signalement précise le dommage observé et la marchandise concernée."
       },
@@ -1561,7 +1561,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-hygrometrie-schema-v002.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-hygrometrie-schema-v002-archive.webp",
         "alt": "Le produit réagit aux conditions de l’air — Air humide. Certains emballages ramollissent ; Air trop sec. Certains produits se dessèchent",
         "caption": "Comparer les conditions relevées aux limites applicables à chaque produit."
       },
@@ -1749,7 +1749,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/105/commun/log-105-choisir-support-schema-v002.svg",
+        "src": "/assets/logistique/100/105/commun/log-105-choisir-support-schema-v002-archive.webp",
         "alt": "Choisir le support de manutention — Observer. Dimensions et stabilité ; Vérifier. Masse de la charge ; Choisir. Équipement adapté",
         "caption": "Avant de déplacer une charge, appliquer les limites et les consignes du matériel prévu."
       },
@@ -1954,7 +1954,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/106/commun/log-106-bilan-matieres-schema-v002.svg",
+        "src": "/assets/logistique/100/106/commun/log-106-bilan-matieres-schema-v002-archive.webp",
         "alt": "Un apport, plusieurs destinations — Apports. Toutes les matières triées ; Flux valorisés. Matières ou énergie ; Résidus. Traitement adapté",
         "caption": "Suivre séparément les masses orientées vers les filières, dans la même unité."
       },
@@ -2112,7 +2112,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/106/commun/log-106-priorites-schema-v002.svg",
+        "src": "/assets/logistique/100/106/commun/log-106-priorites-schema-v002-archive.webp",
         "alt": "Les premières décisions réduisent les déchets — Prévenir. Éviter le déchet ; Réemployer. Prolonger l’usage ; Trier. Orienter le résidu",
         "caption": "Examiner d’abord les actions qui évitent la production d’un déchet."
       },
@@ -2135,7 +2135,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/106/commun/log-106-tri-et-filiere-schema-v001.svg",
+        "src": "/assets/logistique/100/106/commun/log-106-tri-et-filiere-schema-v001-archive.webp",
         "alt": "Identifier le déchet — Vérifier la consigne — Orienter vers la filière",
         "caption": "En cas de doute, demandez l’avis du responsable du tri."
       },
@@ -2274,7 +2274,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/107/commun/log-107-reduction-reemploi-recyclage-schema-v001.svg",
+        "src": "/assets/logistique/100/107/commun/log-107-reduction-reemploi-recyclage-schema-v001-archive.webp",
         "alt": "Réduire à la source — Préférer le réemploi — Trier pour recycler",
         "caption": "Le traitement du résidu dépend du classement et des consignes."
       },
@@ -2443,7 +2443,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/107/commun/log-107-suivi-filieres-schema-v002.svg",
+        "src": "/assets/logistique/100/107/commun/log-107-suivi-filieres-schema-v002-archive.webp",
         "alt": "Suivre une orientation de déchets — Identifier. Référence disponible ; Vérifier. Consignes de la filière ; Tracer. Remise et destination",
         "caption": "Pour un déchet douteux, conserver l’identification et consulter le responsable."
       },
@@ -2562,7 +2562,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/108/commun/log-108-cycle-environnement-schema-v001.svg",
+        "src": "/assets/logistique/100/108/commun/log-108-cycle-environnement-schema-v001-archive.webp",
         "alt": "Définir un indicateur — Relever les résultats — Ajuster les actions",
         "caption": "Gardez le même périmètre pour comparer deux relevés."
       },
@@ -2680,7 +2680,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/108/commun/log-108-indicateur-perimetre-schema-v002.svg",
+        "src": "/assets/logistique/100/108/commun/log-108-indicateur-perimetre-schema-v002-archive.webp",
         "alt": "Mesurer avec un périmètre explicite — Mesure totale. Quantité du site ; Mesure rapportée. Quantité par personne",
         "caption": "Un total et un résultat par personne répondent à des questions différentes."
       },
@@ -2713,7 +2713,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/108/commun/log-108-pertes-plastiques-schema-v002.svg",
+        "src": "/assets/logistique/100/108/commun/log-108-pertes-plastiques-schema-v002-archive.webp",
         "alt": "Maîtriser les pertes au poste — Réceptionner. Retenir les emballages ; Collecter. Utiliser la filière prévue ; Contrôler. Repérer les écarts",
         "caption": "Le schéma montre comment éviter qu’un emballage devienne un déchet dispersé."
       },
@@ -2806,7 +2806,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/109/commun/log-109-droits-par-zone-schema-v002.svg",
+        "src": "/assets/logistique/100/109/commun/log-109-droits-par-zone-schema-v002-archive.webp",
         "alt": "Une autorisation correspond à un périmètre — Accueil. Visiteurs autorisés ; Dépôt. Personnel habilité ; Zone réservée. Accès spécifique",
         "caption": "Affecter les droits selon la tâche et les zones nécessaires au poste."
       },
@@ -2837,7 +2837,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/109/commun/log-109-courrier-nominatif-schema-v002.svg",
+        "src": "/assets/logistique/100/109/commun/log-109-courrier-nominatif-schema-v002-archive.webp",
         "alt": "Orienter un courrier fermé — Lire l’adresse. Destinataire et mention ; Vérifier le mandat. Appliquer la procédure ; Remettre. Personne autorisée",
         "caption": "En cas de doute, vérifier le mandat ou remettre l’envoi fermé."
       },
@@ -2931,7 +2931,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/109/commun/log-109-acces-donnees-schema-v001.svg",
+        "src": "/assets/logistique/100/109/commun/log-109-acces-donnees-schema-v001-archive.webp",
         "alt": "Vérifier le besoin — Choisir le canal — Signaler un écart",
         "caption": "Vérifier le destinataire et limiter les données transmises."
       },
@@ -3119,7 +3119,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/110/commun/log-110-gestion-entrepot-schema-v001.svg",
+        "src": "/assets/logistique/100/110/commun/log-110-gestion-entrepot-schema-v001-archive.webp",
         "alt": "Contrôler la réception — Tracer le mouvement — Préparer la sortie",
         "caption": "La fiche article relie chaque mouvement à une quantité et à un emplacement."
       },
@@ -3139,7 +3139,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/110/commun/log-110-reference-transaction-schema-v002.svg",
+        "src": "/assets/logistique/100/110/commun/log-110-reference-transaction-schema-v002-archive.webp",
         "alt": "Référence article, mouvement, stock — Donnée de base. Article A14, unité pièce ; Mouvement. Sortie de 8 pièces ; Stock. 30 − 8 = 22 pièces",
         "caption": "Le stock se calcule à partir des mouvements enregistrés pour la même référence."
       },
@@ -3163,7 +3163,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/110/commun/log-110-besoin-net-schema-v002.svg",
+        "src": "/assets/logistique/100/110/commun/log-110-besoin-net-schema-v002-archive.webp",
         "alt": "Comparer les quantités avant le départ — Besoin total. 60 pièces à préparer ; Stock disponible. 40 pièces au bon moment ; Besoin net. 20 pièces à couvrir",
         "caption": "Si la réception est prévue après le départ, elle ne couvre pas le besoin de cette commande."
       },
@@ -3343,7 +3343,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/201/commun/log-201-demande-client-schema-v001.svg",
+        "src": "/assets/logistique/200/201/commun/log-201-demande-client-schema-v001-archive.webp",
         "alt": "Clarifier la demande — Vérifier le dossier — Confirmer la suite",
         "caption": "Donner un délai que l’équipe est en mesure de tenir."
       },
@@ -3366,7 +3366,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/201/commun/log-201-roles-commande-schema-v002.svg",
+        "src": "/assets/logistique/200/201/commun/log-201-roles-commande-schema-v002-archive.webp",
         "alt": "Distinguer les rôles d’une commande — Acheteur. Passe la commande ; Débiteur. Doit le paiement ; Destinataire. Reçoit la livraison",
         "caption": "Les données de livraison et de facturation peuvent désigner des personnes différentes."
       },
@@ -3495,7 +3495,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/202/commun/log-202-attitude-au-poste-schema-v001.svg",
+        "src": "/assets/logistique/200/202/commun/log-202-attitude-au-poste-schema-v001-archive.webp",
         "alt": "Préparer sa tenue — Écouter et reformuler — Confirmer la suite",
         "caption": "La tenue et les gestes doivent rester adaptés au poste."
       },
@@ -3514,7 +3514,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/202/commun/log-202-tenue-tache-schema-v002.svg",
+        "src": "/assets/logistique/200/202/commun/log-202-tenue-tache-schema-v002-archive.webp",
         "alt": "Adapter sa tenue à la tâche — À l’accueil. Tenue prévue sur le site ; Sur le quai. Protections du poste",
         "caption": "Les consignes de la zone précisent les vêtements et protections requis."
       },
@@ -3792,7 +3792,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/308/commun/log-308-lecture-longueur-schema-v002.svg",
+        "src": "/assets/logistique/300/308/commun/log-308-lecture-longueur-schema-v002-archive.webp",
         "alt": "Lire la même unité aux deux extrémités — Début. Repère à 2 cm ; Fin. Repère à 17 cm ; Longueur. 17 − 2 = 15 cm",
         "caption": "La longueur correspond à la différence entre les deux positions lues."
       },
@@ -3815,7 +3815,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/308/commun/log-308-volume-colis-schema-v002.svg",
+        "src": "/assets/logistique/300/308/commun/log-308-volume-colis-schema-v002-archive.webp",
         "alt": "Un colis rectangulaire avec sa longueur de 60 cm, sa largeur de 40 cm et sa hauteur de 30 cm. Le volume est de 72 000 cm³.",
         "caption": "Schéma non à l’échelle. Convertir les dimensions dans la même unité avant de les multiplier."
       },
@@ -3935,7 +3935,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/308/commun/log-308-brut-tare-net-schema-v001.svg",
+        "src": "/assets/logistique/300/308/commun/log-308-brut-tare-net-schema-v001-archive.webp",
         "alt": "La masse brute de 6,5 kg moins la tare de 0,7 kg donne une masse nette de 5,8 kg.",
         "caption": "La tare correspond ici à la masse de l’emballage vide."
       },
@@ -4156,7 +4156,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/613/commun/log-613-cout-marge-schema-v002.svg",
+        "src": "/assets/logistique/600/613/commun/log-613-cout-marge-schema-v002-archive.webp",
         "alt": "Relier la recette aux coûts retenus — Recette. 120 CHF ; Coûts. 95 CHF ; Marge. 120 − 95 = 25 CHF",
         "caption": "Préciser le périmètre des coûts avant de comparer des marges."
       },
@@ -4238,7 +4238,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/613/commun/log-613-trois-flux-distribution-schema-v001.svg",
+        "src": "/assets/logistique/600/613/commun/log-613-trois-flux-distribution-schema-v001-archive.webp",
         "alt": "Le colis va au client, les informations circulent dans les deux sens et l’argent du paiement va au vendeur.",
         "caption": "Exemple d’une commande livrée et payée, sans retour ni remboursement."
       },
@@ -4451,7 +4451,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/805/cfc/log-805-illustration-document-schema-v002.svg",
+        "src": "/assets/logistique/800/805/cfc/log-805-illustration-document-schema-v002-archive.webp",
         "alt": "Image, légende et mise en page — Choisir. Image utile et lisible ; Placer. Position dans le texte ; Vérifier. Légende et impression",
         "caption": "Après insertion, vérifier la page en aperçu et la lisibilité de la légende."
       },
@@ -4674,7 +4674,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/805/cfc/log-805-structure-rapport-schema-v001.svg",
+        "src": "/assets/logistique/800/805/cfc/log-805-structure-rapport-schema-v001-archive.webp",
         "alt": "Les styles Titre 1 et Titre 2 d’un rapport alimentent les deux niveaux du sommaire.",
         "caption": "Une table des matières automatique reprend les titres et leurs niveaux."
       },
@@ -4825,7 +4825,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/805/cfc/log-805-structure-tableau-schema-v002.svg",
+        "src": "/assets/logistique/800/805/cfc/log-805-structure-tableau-schema-v002-archive.webp",
         "alt": "Deux tableaux comportant la même ligne de données. Dans le second, la cellule du titre occupe toute la largeur de la première ligne.",
         "caption": "Une ligne d’en-tête claire facilite la comparaison. Limiter les fusions superflues."
       },
@@ -5142,7 +5142,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/805/cfc/log-805-table-des-figures-schema-v002.svg",
+        "src": "/assets/logistique/800/805/cfc/log-805-table-des-figures-schema-v002-archive.webp",
         "alt": "Construire la liste des illustrations — Figure. Image dans le document ; Légende. Nom et numéro ; Liste. Table des illustrations",
         "caption": "Utiliser des légendes régulières puis actualiser les numéros avant l’impression."
       },
@@ -5248,7 +5248,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/902/cfc/log-902-methode-etude-cas-schema-v001.svg",
+        "src": "/assets/logistique/900/902/cfc/log-902-methode-etude-cas-schema-v001-archive.webp",
         "alt": "Lire les données, calculer les écarts, prendre une décision puis laisser une trace.",
         "caption": "Une démarche de résolution qui mène de l’énoncé au contrôle de la décision."
       },
@@ -5351,7 +5351,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/902/cfc/log-902-ecarts-reception-schema-v002.svg",
+        "src": "/assets/logistique/900/902/cfc/log-902-ecarts-reception-schema-v002-archive.webp",
         "alt": "Un écart de quantité, un écart d’état — Quantité. Attendu 36, reçu 35 ; État. Un des 35 colis est abîmé",
         "caption": "Enregistrer les deux contrôles séparément pour éviter une mise en stock incorrecte."
       },
@@ -5406,7 +5406,7 @@ export const illustratedReferences = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/902/cfc/log-902-choix-transport-schema-v002.svg",
+        "src": "/assets/logistique/900/902/cfc/log-902-choix-transport-schema-v002-archive.webp",
         "alt": "Comparer seulement les options admissibles — Contrainte. Arriver avant 16 h ; Filtre. Écarter un trajet tardif ; Comparaison. Comparer le prix restant",
         "caption": "Le prix départage les options qui respectent déjà les contraintes impératives."
       },

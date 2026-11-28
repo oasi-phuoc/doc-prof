@@ -56,7 +56,7 @@ export const module809 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/809/commun/log-809-notions-1-v001.svg",
+        "src": "/assets/logistique/800/809/commun/log-809-notions-1-v001-archive.webp",
         "alt": "Réception. Livraisons et contrôles. Stockage. Mouvements et positions. Expédition. Préparation et départs.",
         "caption": "Les événements du WMS suivent les mouvements entre zones."
       },
@@ -124,7 +124,7 @@ export const module809 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/809/commun/log-809-notions-2-v001.svg",
+        "src": "/assets/logistique/800/809/commun/log-809-notions-2-v001-archive.webp",
         "alt": "Qualifier. Source, heure et impact. Coordonner. Informer et agir selon le rôle. Clôturer. Vérifier et consigner.",
         "caption": "L’équipe vérifie la réalité de l’écart et la reprise du flux."
       },

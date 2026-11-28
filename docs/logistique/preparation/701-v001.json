@@ -180,18 +180,18 @@
   "visuals": [
     {
       "anchor": "1.2 Types d'inventaire",
-      "file": "log-701-notions-1-v001.svg",
+      "file": "log-701-notions-1-v001-archive.webp",
       "alt": "À date fixe. Tous les articles du périmètre. Tournant. Lots répartis sur l'année. Par sondage. Échantillon représentatif.",
       "caption": "La méthode détermine les articles et le calendrier à couvrir.",
-      "sha256": "afa7a887aefa4cfd33aaae822c81b8032aa70919449b34acc0ce5fa801d36968",
+      "sha256": "e18548fa9db7a18c5b6277f3ac7a5f503fdc23fd7974a00ef8aeb28108beade2",
       "origin": "Illustration originale Doc-Prof du module 701."
     },
     {
       "anchor": "1.4 Évaluation",
-      "file": "log-701-notions-2-v001.svg",
+      "file": "log-701-notions-2-v001-archive.webp",
       "alt": "Comparer. Théorique 96 et physique 89. Contrôler. Recomptage et mouvements. Tracer. Écart de −7 à justifier.",
       "caption": "Exemple de comparaison à date et unité identiques.",
-      "sha256": "0081d2088e2c2613eae6fa940e15886cea4fd18fa9350d086d6da3639d566d2e",
+      "sha256": "5f8fe2888a6a18cd14e27ec0ab5b1732675d9d423f00b880aecf2e3ab7c8fe91",
       "origin": "Illustration originale Doc-Prof du module 701."
     }
   ]

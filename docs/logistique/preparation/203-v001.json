@@ -304,18 +304,18 @@
   "visuals": [
     {
       "anchor": "3.1 Se connaître — la fenêtre de Johari",
-      "file": "log-203-fenetre-johari-schema-v001.svg",
+      "file": "log-203-fenetre-johari-schema-v001-archive.webp",
       "alt": "Connu des autres, Connu de soi — Zone ouverte. Travail observé et reconnu. Connu des autres, Inconnu de soi — Zone aveugle. Habitude remarquée par l’équipe. Inconnu des autres, Connu de soi — Zone privée. Information gardée pour soi. Inconnu des autres, Inconnu de soi — Zone inconnue. Aspect encore inaperçu.",
       "caption": "Les deux axes indiquent qui perçoit un aspect du comportement.",
-      "sha256": "7bba08e5018d4814c494a6ba98093ce0bf9b9443c1914761e0e4ef75d8fb01e6",
+      "sha256": "1a3b3495c3c3e3e2d16d4d9dc821f686b5ed87364575a3fccb1c2e64617fe7e2",
       "origin": "Schéma original Doc-Prof pour le module 203."
     },
     {
       "anchor": "3.4 Six étapes de gestion des conflits",
-      "file": "log-203-accord-equipe-schema-v001.svg",
+      "file": "log-203-accord-equipe-schema-v001-archive.webp",
       "alt": "1. Décrire — Faits et objectifs des deux parties. 2. Chercher — Points communs et solutions possibles. 3. Convenir — Action, responsable et échéance.",
       "caption": "Au quai comme au dépôt, noter qui fait quoi et quand l’équipe vérifiera le résultat.",
-      "sha256": "852272d5e88b47037f202e3978ae84955357dceb9175512f4232b047159fed51",
+      "sha256": "930c3226572baf604fd423ff31d84ebf8b0608906d41f1375a4e6d296c9fb26b",
       "origin": "Schéma original Doc-Prof pour le module 203."
     }
   ]

@@ -186,18 +186,18 @@
   "visuals": [
     {
       "anchor": "7.1 Erreur dans la livraison",
-      "file": "log-307-notions-1-v001.svg",
+      "file": "log-307-notions-1-v001-archive.webp",
       "alt": "Quantité. Manquant ou surplus. Référence. Article ou destination. État. Dommage observable.",
       "caption": "Une description précise aide à choisir le bon contrôle.",
-      "sha256": "fba1f16f340090ed2c3eee78efe6681a317f2368be599e3ee12b776701542c74",
+      "sha256": "96267c8d587bda94504c54f5bb201dcd79fe353668f6a11a246d6a369848c8fa",
       "origin": "Illustration originale Doc-Prof du module 307."
     },
     {
       "anchor": "7.3 En cas de dommage",
-      "file": "log-307-notions-2-v001.svg",
+      "file": "log-307-notions-2-v001-archive.webp",
       "alt": "Identifier. Envoi et unité. Constater. État et moment. Suivre. Signalement et décision.",
       "caption": "Les preuves accompagnent le dossier de traitement.",
-      "sha256": "dd578a0dd371e535c98d2efc3330eaebaefd44057f45a34a636db2d544a40356",
+      "sha256": "d7aedf43cfadf494c8eb6b4d4a1ab7e13803712abeb704c2e1a2a21f947f853e",
       "origin": "Illustration originale Doc-Prof du module 307."
     }
   ]

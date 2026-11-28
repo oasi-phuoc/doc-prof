@@ -191,18 +191,18 @@
   "visuals": [
     {
       "anchor": "11.5 Procédures de commande (variation liée à la consommation)",
-      "file": "log-311-notions-1-v001.svg",
+      "file": "log-311-notions-1-v001-archive.webp",
       "alt": "Point de commande. Stock au seuil défini. Rythme de commande. Date de revue convenue.",
       "caption": "Le choix du déclencheur ne fixe pas à lui seul la quantité.",
-      "sha256": "2b5c7f7efeb7d7dcf8761998cf692a8c6a20b7374480441c5d0e1ac4bd5498d8",
+      "sha256": "db3bd37ee850b384c6b609bab5a134a2e2b58a0392a154e955123b923e442f1a",
       "origin": "Illustration originale Doc-Prof du module 311."
     },
     {
       "anchor": "11.7 Analyse ABC / XYZ",
-      "file": "log-311-notions-2-v001.svg",
+      "file": "log-311-notions-2-v001-archive.webp",
       "alt": "ABC. Importance selon un critère. XYZ. Variabilité de la demande.",
       "caption": "Un article fortement consommé en valeur peut aussi être irrégulier.",
-      "sha256": "9090ba15506b72d0eaa4a7c455728b658da2a00791d36dc911045def90c55123",
+      "sha256": "c39ea6ffb5964922d3a7b6d274926b88ac3cb0604340344b5af4269df2d4b32f",
       "origin": "Illustration originale Doc-Prof du module 311."
     }
   ]

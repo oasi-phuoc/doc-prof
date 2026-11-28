@@ -326,8 +326,8 @@
   ],
   "visual": {
     "anchor": "5.8 Table des matières",
-    "file": "log-805-structure-rapport-schema-v001.svg",
-    "sha256": "f59b8a05c51eef15246b2b942cd1b1f829239757e48e342cf7d8c4b6f912feb7",
+    "file": "log-805-structure-rapport-schema-v001-archive.webp",
+    "sha256": "8b10ca3c69601085888e2b1131555e3762b7045719930e0500b90207599e7595",
     "alt": "Les styles Titre 1 et Titre 2 d’un rapport alimentent les deux niveaux du sommaire.",
     "caption": "Une table des matières automatique reprend les titres et leurs niveaux.",
     "origin": "Schéma original Doc-Prof réalisé d’après le principe décrit dans le cours."

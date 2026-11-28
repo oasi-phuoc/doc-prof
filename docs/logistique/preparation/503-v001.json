@@ -151,18 +151,18 @@
   "visuals": [
     {
       "anchor": "3.2 Types de fabrication",
-      "file": "log-503-notions-1-v001.svg",
+      "file": "log-503-notions-1-v001-archive.webp",
       "alt": "Unitaire. Faible volume et besoin précis. Par lots. Séries alternées. Masse. Volume élevé et répétable.",
       "caption": "Le type de fabrication se choisit avec les contraintes du produit.",
-      "sha256": "42568a44b089adc4d8be4e1fb521206397a51e86509f6a0c8927975316616b98",
+      "sha256": "7cb0fa8989e9fb7ac722d18b9abf8dd580cbd05f3a001e108edecd47d8ed22f1",
       "origin": "Illustration originale Doc-Prof du module 503."
     },
     {
       "anchor": "3.5 Lean Production",
-      "file": "log-503-notions-2-v001.svg",
+      "file": "log-503-notions-2-v001-archive.webp",
       "alt": "Observer. Attente et déplacements. Adapter. Essai sur une étape. Contrôler. Mêmes indicateurs.",
       "caption": "Suivre aussi la qualité et les écarts.",
-      "sha256": "79b7cd233394596cef42eab06ff682f8a2156a8bd15b261b7b7b41c70262f585",
+      "sha256": "73a21f09b199e13bbb9df9d244b84aa5066c08e6570455f6dd08bcccbf4f08d2",
       "origin": "Illustration originale Doc-Prof du module 503."
     }
   ]

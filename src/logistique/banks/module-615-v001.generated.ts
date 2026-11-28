@@ -86,7 +86,7 @@ export const module615 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/615/commun/log-615-notions-1-v001.svg",
+        "src": "/assets/logistique/600/615/commun/log-615-notions-1-v001-archive.webp",
         "alt": "Identifier. Dossier et destination. Séparer. Service et format. Remettre. Support étiqueté.",
         "caption": "Vérifier la catégorie et le service avant le transfert."
       },
@@ -113,7 +113,7 @@ export const module615 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/615/commun/log-615-notions-2-v001.svg",
+        "src": "/assets/logistique/600/615/commun/log-615-notions-2-v001-archive.webp",
         "alt": "Contenu. Unités et service. Destination. Centre ou départ. Contrôle. Identité et statut.",
         "caption": "Le support doit correspondre au flux et à ses conditions."
       },

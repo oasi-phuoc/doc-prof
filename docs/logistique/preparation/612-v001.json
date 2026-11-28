@@ -157,18 +157,18 @@
   "visuals": [
     {
       "anchor": "12.2 Principe d'une tournée",
-      "file": "log-612-notions-1-v001.svg",
+      "file": "log-612-notions-1-v001-archive.webp",
       "alt": "Départ. Envois et heure. Arrêts. Créneaux et service. Retour. Clôture des dossiers.",
       "caption": "Chaque arrêt tient compte du trajet précédent et du temps de service.",
-      "sha256": "af2a09f981db0f2e15977a1b3fd8faefbd56aae8bc8221221ed21e589779e2e6",
+      "sha256": "3f280fe86d68934a39e82cb5d7cdf79bcf1d9dc1d600b7691830fb1976b3a9c5",
       "origin": "Illustration originale Doc-Prof du module 612."
     },
     {
       "anchor": "12.6 Regroupage & Cross-Docking",
-      "file": "log-612-notions-2-v001.svg",
+      "file": "log-612-notions-2-v001-archive.webp",
       "alt": "Entrée. Envoi confirmé. Regroupage. Destination et créneau. Sortie. Départ enregistré.",
       "caption": "L’identifiant et la destination restent visibles entre les quais.",
-      "sha256": "4a071649bf9132e127a3791e3b9a21b2c5babde718801981dd5893f20d5ff795",
+      "sha256": "9343fb82eb6a3ade8f05edc1936ca0b73035abdd42168eaf8b2889e536d9d80e",
       "origin": "Illustration originale Doc-Prof du module 612."
     }
   ]

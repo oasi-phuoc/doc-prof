@@ -266,18 +266,18 @@
   "visuals": [
     {
       "anchor": "4.1.2 Quels résultats ?",
-      "file": "log-204-perimetre-marche-schema-v001.svg",
+      "file": "log-204-perimetre-marche-schema-v001-archive.webp",
       "alt": "Produit — Bacs de transport réutilisables. Territoire — Clients d’une même région. Période — Commandes du prochain trimestre.",
       "caption": "Exemple fictif d’un retrait de bacs. Les trois précisions rendent les réponses comparables.",
-      "sha256": "639cb6e04e400ab667fb97099866a2ccdb2737eb71a628a3370d7376101aec78",
+      "sha256": "db653359ff896279f88573a15910453da19c07d255ff8e01cd37ddbe28d93ed3",
       "origin": "Schéma original Doc-Prof pour le module 204."
     },
     {
       "anchor": "4.2.2 Formes de marché (offre / demande)",
-      "file": "log-204-formes-de-marche-schema-v001.svg",
+      "file": "log-204-formes-de-marche-schema-v001-archive.webp",
       "alt": "Un acheteur, Un vendeur — Monopole bilatéral. Un vendeur et un acheteur. Un acheteur, Beaucoup de vendeurs — Monopsone. Un demandeur face aux vendeurs. Beaucoup d’acheteurs, Un vendeur — Monopole. Un vendeur face aux acheteurs. Beaucoup d’acheteurs, Beaucoup de vendeurs — Polypole. Beaucoup d’acteurs des deux côtés.",
       "caption": "La matrice présente quatre cas simplifiés. Un petit nombre de vendeurs forme un oligopole.",
-      "sha256": "83f7ae0049b566dee6f59a9c86a3f166a491727f7874cbc96e27880e0d77d575",
+      "sha256": "5bed767e05255b36ec1af81b3790fe5e1e29d5d299f1034a5b25baf90d469dab",
       "origin": "Schéma original Doc-Prof pour le module 204."
     }
   ]

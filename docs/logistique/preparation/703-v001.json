@@ -214,18 +214,18 @@
   "visuals": [
     {
       "anchor": "3.2 Point de vue collaborateur",
-      "file": "log-703-notions-1-v001.svg",
+      "file": "log-703-notions-1-v001-archive.webp",
       "alt": "Brut. CHF 4 800. Retenues. CHF 510. Net. CHF 4 290.",
       "caption": "Le coût employeur ajoute ses propres charges au brut.",
-      "sha256": "f62feb21eab3e95dc4319e20de5935bfbcddc3542b8ff0707271b2858fe4c1a8",
+      "sha256": "ae5a1ac929cb6d2e98988d604dc92026dd1b2271af640ce5a8936e2fe9bc1d01",
       "origin": "Illustration originale Doc-Prof du module 703."
     },
     {
       "anchor": "3.2.1 Trois piliers",
-      "file": "log-703-notions-2-v001.svg",
+      "file": "log-703-notions-2-v001-archive.webp",
       "alt": "1er pilier. AVS et AI, avec les PC. 2e pilier. Prévoyance professionnelle. 3e pilier. Prévoyance individuelle.",
       "caption": "Les trois piliers couvrent des besoins complémentaires.",
-      "sha256": "1e411cced3ebf20f4fb9e5ae0aec2747628aa85fbcc4e5454576ad5e528575c0",
+      "sha256": "7b2bbb19f95ba9820c042e0321210f9100ec17a452bf322f9c358c53108be2e9",
       "origin": "Illustration originale Doc-Prof du module 703."
     }
   ]

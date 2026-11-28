@@ -99,7 +99,7 @@ export const module204 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/204/commun/log-204-perimetre-marche-schema-v001.svg",
+        "src": "/assets/logistique/200/204/commun/log-204-perimetre-marche-schema-v001-archive.webp",
         "alt": "Produit — Bacs de transport réutilisables. Territoire — Clients d’une même région. Période — Commandes du prochain trimestre.",
         "caption": "Exemple fictif d’un retrait de bacs. Les trois précisions rendent les réponses comparables."
       },
@@ -157,7 +157,7 @@ export const module204 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/204/commun/log-204-formes-de-marche-schema-v001.svg",
+        "src": "/assets/logistique/200/204/commun/log-204-formes-de-marche-schema-v001-archive.webp",
         "alt": "Un acheteur, Un vendeur — Monopole bilatéral. Un vendeur et un acheteur. Un acheteur, Beaucoup de vendeurs — Monopsone. Un demandeur face aux vendeurs. Beaucoup d’acheteurs, Un vendeur — Monopole. Un vendeur face aux acheteurs. Beaucoup d’acheteurs, Beaucoup de vendeurs — Polypole. Beaucoup d’acteurs des deux côtés.",
         "caption": "La matrice présente quatre cas simplifiés. Un petit nombre de vendeurs forme un oligopole."
       },

@@ -270,10 +270,10 @@
   ],
   "visual": {
     "anchor": "6.6 L'élimination dans les entreprises de logistique",
-    "file": "log-106-tri-et-filiere-schema-v001.svg",
+    "file": "log-106-tri-et-filiere-schema-v001-archive.webp",
     "alt": "Identifier le déchet — Vérifier la consigne — Orienter vers la filière",
     "caption": "En cas de doute, demandez l’avis du responsable du tri.",
-    "sha256": "ef1aa393c093e85e236c7f2d744d8b6cb1ed30f223b0578cdcdaea03b672a29d",
+    "sha256": "76d43311edfcd30589561abe614738291cafe1e062be03eec99efb128eb88bec",
     "origin": "Schéma original Doc-Prof pour le module 106."
   }
 }

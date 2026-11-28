@@ -196,18 +196,18 @@
   "visuals": [
     {
       "anchor": "4.1 Identification globale",
-      "file": "log-304-notions-1-v001.svg",
+      "file": "log-304-notions-1-v001-archive.webp",
       "alt": "Global. Destinataire et site. Détaillé. Articles, lots et quantités.",
       "caption": "Le second contrôle concerne le contenu du bon dossier.",
-      "sha256": "6842cbe7eba8eb89a911514c78dd2835e251ff92f0371114f23cb8b6047f2b9a",
+      "sha256": "e16474ea4cdf02f772a3550d5695415e23bc7554cb246a25802130504d4f5c52",
       "origin": "Illustration originale Doc-Prof du module 304."
     },
     {
       "anchor": "4.4 La réception sous réserve",
-      "file": "log-304-notions-2-v001.svg",
+      "file": "log-304-notions-2-v001-archive.webp",
       "alt": "Décrire. Dossier et constat factuel. Préciser. Contrôle encore nécessaire. Transmettre. Date et trace du signalement.",
       "caption": "Suivre les conditions et délais applicables à la réception.",
-      "sha256": "d23781b34102f1858c973d6a2fb8f2e20613af256e53661e975fa9458f9ce3bc",
+      "sha256": "c6773c51807fd490399dd2958252aeb34e8743f6645a6ae3bdd92752308b5543",
       "origin": "Illustration originale Doc-Prof du module 304."
     }
   ]

@@ -103,7 +103,7 @@ export const module614 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/614/commun/log-614-notions-1-v001.svg",
+        "src": "/assets/logistique/600/614/commun/log-614-notions-1-v001-archive.webp",
         "alt": "Collecte. Enlèvement à l’adresse. Point desservi. Prise en charge au guichet. Libre-service. Disponibilité selon le point.",
         "caption": "Le canal est choisi selon l’envoi, le service et ses conditions."
       },
@@ -187,7 +187,7 @@ export const module614 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/614/commun/log-614-notions-2-v001.svg",
+        "src": "/assets/logistique/600/614/commun/log-614-notions-2-v001-archive.webp",
         "alt": "Créneau. Horaire prévu. Collecte. Constat et quantité. Transmission. Enregistrement et suite.",
         "caption": "Le service peut expliquer le suivi à partir des traces autorisées."
       },

@@ -65,7 +65,7 @@ export const module304 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/304/commun/log-304-notions-1-v001.svg",
+        "src": "/assets/logistique/300/304/commun/log-304-notions-1-v001-archive.webp",
         "alt": "Global. Destinataire et site. Détaillé. Articles, lots et quantités.",
         "caption": "Le second contrôle concerne le contenu du bon dossier."
       },
@@ -209,7 +209,7 @@ export const module304 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/304/commun/log-304-notions-2-v001.svg",
+        "src": "/assets/logistique/300/304/commun/log-304-notions-2-v001-archive.webp",
         "alt": "Décrire. Dossier et constat factuel. Préciser. Contrôle encore nécessaire. Transmettre. Date et trace du signalement.",
         "caption": "Suivre les conditions et délais applicables à la réception."
       },

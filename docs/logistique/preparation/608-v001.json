@@ -166,18 +166,18 @@
   "visuals": [
     {
       "anchor": "8.2 Domaines d'application",
-      "file": "log-608-notions-1-v001.svg",
+      "file": "log-608-notions-1-v001-archive.webp",
       "alt": "Besoin. Délai et destination. Terminal. Acceptation et transfert. Arrivée. Formalités et remise.",
       "caption": "La rapidité du vol ne couvre pas les délais de collecte et de remise.",
-      "sha256": "ec3a777549a5cd7c3afc29dd82aaa4e50214f859bf7fdae19024697ca5c404ef",
+      "sha256": "5aeff3853989d807db27503e9d09b6cfda82ec5c2d6cbe988b35521d4de8c22c",
       "origin": "Illustration originale Doc-Prof du module 608."
     },
     {
       "anchor": "8.8 Expédition",
-      "file": "log-608-notions-2-v001.svg",
+      "file": "log-608-notions-2-v001-archive.webp",
       "alt": "Envoi. Identité et masse. Liaison. Itinéraire et horaire. Validation. Contrôles requis.",
       "caption": "Vérifier la documentation à la date du départ.",
-      "sha256": "de8bb6dbfaf7fbff51b3b443ee8b459add0aa9f9925f19ab6ab96552e9239670",
+      "sha256": "310c1a86f01846170b10dca810a71dd169172eedc345ca1378a097ce65d13a78",
       "origin": "Illustration originale Doc-Prof du module 608."
     }
   ]

@@ -216,18 +216,18 @@
   "visuals": [
     {
       "anchor": "5.1 Dangers liés à l'infrastructure",
-      "file": "log-305-notions-1-v001.svg",
+      "file": "log-305-notions-1-v001-archive.webp",
       "alt": "Circulation. Repérer les trajectoires. Interface. Vérifier quai et véhicule. Accès. Appliquer la consigne.",
       "caption": "Les passages autorisés et la zone de travail restent distincts.",
-      "sha256": "629813aa5dbc35a00bb607016bd77f922f3be086d7fe21005f29c60ecaae1a1b",
+      "sha256": "9efb4018594a046cf1dedf7147e004bb77812c8f4e589ffefe265ebabed224e0",
       "origin": "Illustration originale Doc-Prof du module 305."
     },
     {
       "anchor": "5.2.3 Moyens auxiliaires de liaison",
-      "file": "log-305-notions-2-v001.svg",
+      "file": "log-305-notions-2-v001-archive.webp",
       "alt": "Identification. Plaque et usage prévu. Contrôle. État avant opération. Décision. Validation par le site.",
       "caption": "En cas d’incertitude, arrêter et demander la vérification du poste compétent.",
-      "sha256": "679a29c9cf4d2d74d2636641133bb3d179e05c96b58547cad9489863be4c2c05",
+      "sha256": "ce0221a642a499200397f9da9437c892a59c8e422cf20aee05c52706ee2f979d",
       "origin": "Illustration originale Doc-Prof du module 305."
     }
   ]

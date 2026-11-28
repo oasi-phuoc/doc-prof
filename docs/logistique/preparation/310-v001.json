@@ -177,18 +177,18 @@
   "visuals": [
     {
       "anchor": "10.1 Objectifs d'un nouvel emballage",
-      "file": "log-310-notions-1-v001.svg",
+      "file": "log-310-notions-1-v001-archive.webp",
       "alt": "Vérifier. Article, lot et état. Regrouper. Conditionnement adapté. Identifier. Nouvelle étiquette.",
       "caption": "La nouvelle unité garde une identification qui permet le suivi du lot.",
-      "sha256": "69307d3b45bfeeae0cc1dc0828c48a67fa43c2649480127bbe4d6ab064d1c4e6",
+      "sha256": "be10f6f4e850c80deb1771a7cb0abe98c3f81c1bfb92a99fbf9d38728cf937c3",
       "origin": "Illustration originale Doc-Prof du module 310."
     },
     {
       "anchor": "10.2 Enregistrement de la marchandise",
-      "file": "log-310-notions-2-v001.svg",
+      "file": "log-310-notions-2-v001-archive.webp",
       "alt": "Marchandise. Référence et lot. Quantité. Unité de base. Stock. Position et statut.",
       "caption": "L’emplacement réel et le statut restent consultables.",
-      "sha256": "6600f66a9c6b81f821c6c6973e2f7ecb7b5e167df2ccabf928469854e06d4ff4",
+      "sha256": "cce31a0496db229b3571372b9835d09481ebe84e246fbbaf51eea00087b263cf",
       "origin": "Illustration originale Doc-Prof du module 310."
     }
   ]

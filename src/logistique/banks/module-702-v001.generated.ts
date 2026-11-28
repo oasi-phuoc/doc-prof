@@ -93,7 +93,7 @@ export const module702 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/702/cfc/log-702-notions-1-v001.svg",
+        "src": "/assets/logistique/700/702/cfc/log-702-notions-1-v001-archive.webp",
         "alt": "Fixes. CHF 4 200 par mois. Variables. 640 × CHF 1,75. Total. CHF 5 320.",
         "caption": "Les frais d’emballage augmentent avec le nombre de commandes."
       },
@@ -162,7 +162,7 @@ export const module702 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/702/cfc/log-702-notions-2-v001.svg",
+        "src": "/assets/logistique/700/702/cfc/log-702-notions-2-v001-archive.webp",
         "alt": "Prix d'achat. CHF 24 000. Valeur amortissable. 24 000 − 4 000. Amortissement annuel. CHF 4 000.",
         "caption": "Exemple sur cinq ans avec une valeur résiduelle prévue."
       },

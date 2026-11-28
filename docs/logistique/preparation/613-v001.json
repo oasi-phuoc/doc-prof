@@ -328,8 +328,8 @@
   ],
   "visual": {
     "anchor": "13.20 Trois flux",
-    "file": "log-613-trois-flux-distribution-schema-v001.svg",
-    "sha256": "bdf18da9d8de0fb60bb5ca9c40c235de280fd0f7cb7461ba04ed25f4f6a03fb8",
+    "file": "log-613-trois-flux-distribution-schema-v001-archive.webp",
+    "sha256": "e2a42cc11cd9375726421d680ed2fbca0acc615309b17e33f44dc3f01a89e06b",
     "alt": "Le colis va au client, les informations circulent dans les deux sens et l’argent du paiement va au vendeur.",
     "caption": "Exemple d’une commande livrée et payée, sans retour ni remboursement.",
     "origin": "Schéma original Doc-Prof, adapté de la section 13.20."

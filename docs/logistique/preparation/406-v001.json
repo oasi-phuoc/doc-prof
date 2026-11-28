@@ -166,18 +166,18 @@
   "visuals": [
     {
       "anchor": "6.1 Lotissement par case (emplacement fixe)",
-      "file": "log-406-notions-1-v001.svg",
+      "file": "log-406-notions-1-v001-archive.webp",
       "alt": "Fixe. Une place réservée à l’article. Dynamique. Une place libre et compatible.",
       "caption": "Chaque mouvement est rattaché à la position réellement utilisée.",
-      "sha256": "5ee6ec736d79e7b73ff420a162ced5f6d1829edc21c025dd7115c9c23288f9fd",
+      "sha256": "c21f0935545ce49b1938c56f7519d4428345df022849240fd320e3a3cf2a93b7",
       "origin": "Illustration originale Doc-Prof du module 406."
     },
     {
       "anchor": "6.3 FIFO — First In, First Out",
-      "file": "log-406-notions-2-v001.svg",
+      "file": "log-406-notions-2-v001-archive.webp",
       "alt": "FIFO. Priorité à l’entrée la plus ancienne. FEFO. Priorité à l’échéance la plus proche.",
       "caption": "Lire la consigne de l’article avant le prélèvement.",
-      "sha256": "e77c420f2427dd75539e72b718fc0d2d730ccc2a8bfc2dce9d3875fed1ce775c",
+      "sha256": "a749a8b04740334a72bc2f449c7c0ef59d884891f30c5cd27834774fd5b57e0b",
       "origin": "Illustration originale Doc-Prof du module 406."
     }
   ]

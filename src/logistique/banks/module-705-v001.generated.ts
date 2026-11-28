@@ -81,7 +81,7 @@ export const module705 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/705/cfc/log-705-notions-1-v001.svg",
+        "src": "/assets/logistique/700/705/cfc/log-705-notions-1-v001-archive.webp",
         "alt": "Sous 100 %. Le revenu couvre les coûts. À 100 %. Le résultat est nul. Au-dessus de 100 %. Les coûts dépassent le revenu.",
         "caption": "Le calcul de ce module exprime les coûts en part des ventes."
       },
@@ -395,7 +395,7 @@ export const module705 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/705/cfc/log-705-notions-2-v001.svg",
+        "src": "/assets/logistique/700/705/cfc/log-705-notions-2-v001-archive.webp",
         "alt": "Commander. 100 pièces en stock. Pendant le délai. 70 pièces consommées. Réceptionner. 30 + 105 = 135 pièces.",
         "caption": "Exemple à 14 pièces par jour et 5 jours de délai."
       },

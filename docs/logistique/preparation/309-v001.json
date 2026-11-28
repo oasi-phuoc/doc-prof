@@ -186,18 +186,18 @@
   "visuals": [
     {
       "anchor": "9.1 Importance de l'assurance qualité",
-      "file": "log-309-notions-1-v001.svg",
+      "file": "log-309-notions-1-v001-archive.webp",
       "alt": "Exigence. Critère et tolérance. Contrôle. Méthode et résultat. Statut. Libération ou suivi.",
       "caption": "La décision s’appuie sur un résultat et son mode de mesure.",
-      "sha256": "1820b7f7029a793f23f8ec0a8566feb5cc2a2943a8384709830c0fe1e755774f",
+      "sha256": "7228e48f9d2d9c7794e913839fa9678a4b2d8ed6ab549c7344f32e8076560c12",
       "origin": "Illustration originale Doc-Prof du module 309."
     },
     {
       "anchor": "9.5 Contrôles de qualité dans les entreprises",
-      "file": "log-309-notions-2-v001.svg",
+      "file": "log-309-notions-2-v001-archive.webp",
       "alt": "Complet. Toutes les unités sont vérifiées. Échantillon. Une partie définie est vérifiée.",
       "caption": "Le plan applicable indique la sélection et la règle d’acceptation.",
-      "sha256": "1f123b9cf2074fafb7ec7d096c27959f4278a33b2cde7e596ec1b46c571c2900",
+      "sha256": "ce5ef677ebec55ff525d3861faabf50f2fc1be06082a1bb69254ba7501a2c06f",
       "origin": "Illustration originale Doc-Prof du module 309."
     }
   ]

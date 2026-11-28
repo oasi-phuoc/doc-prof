@@ -56,7 +56,7 @@ export const module406 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/406/commun/log-406-notions-1-v001.svg",
+        "src": "/assets/logistique/400/406/commun/log-406-notions-1-v001-archive.webp",
         "alt": "Fixe. Une place réservée à l’article. Dynamique. Une place libre et compatible.",
         "caption": "Chaque mouvement est rattaché à la position réellement utilisée."
       },
@@ -101,7 +101,7 @@ export const module406 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/406/commun/log-406-notions-2-v001.svg",
+        "src": "/assets/logistique/400/406/commun/log-406-notions-2-v001-archive.webp",
         "alt": "FIFO. Priorité à l’entrée la plus ancienne. FEFO. Priorité à l’échéance la plus proche.",
         "caption": "Lire la consigne de l’article avant le prélèvement."
       },

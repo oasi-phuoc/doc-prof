@@ -166,18 +166,18 @@
   "visuals": [
     {
       "anchor": "6.1 Trafic routier",
-      "file": "log-606-notions-1-v001.svg",
+      "file": "log-606-notions-1-v001-archive.webp",
       "alt": "Départ. Véhicule et envois. Trajet. Arrêts et contraintes. Destination. Heure et remise.",
       "caption": "Valider les données du trajet et les transmettre aux personnes concernées.",
-      "sha256": "27f7e71e3822a207b1b8d52e3ea88d6f65ff01513934f95362e3a18a843dfe9f",
+      "sha256": "49a9118017c656a642d8f2925f9179ecc0ea1965d26986974ebff500b660c58b",
       "origin": "Illustration originale Doc-Prof du module 606."
     },
     {
       "anchor": "6.2 Répartition de la charge",
-      "file": "log-606-notions-2-v001.svg",
+      "file": "log-606-notions-2-v001-archive.webp",
       "alt": "Total. Masse de l’ensemble. Répartition. Charges et limites locales.",
       "caption": "Seuls les documents applicables valident la configuration réelle.",
-      "sha256": "20fd3e9c4d3cd6dff26910b80842eecc07473fccc49b97644c37ded0b947fb25",
+      "sha256": "9d385b3759742317f0774469014c157706d653909686331b4dcb7ef8122b17c6",
       "origin": "Illustration originale Doc-Prof du module 606."
     }
   ]

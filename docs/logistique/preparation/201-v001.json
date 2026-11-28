@@ -230,10 +230,10 @@
   ],
   "visual": {
     "anchor": "1.1 L'importance du client",
-    "file": "log-201-demande-client-schema-v001.svg",
+    "file": "log-201-demande-client-schema-v001-archive.webp",
     "alt": "Clarifier la demande — Vérifier le dossier — Confirmer la suite",
     "caption": "Donner un délai que l’équipe est en mesure de tenir.",
-    "sha256": "5c27192b7bb7047d5a094123472c9c1b0571abf8cd4a84991a9c1d8c18c90525",
+    "sha256": "b9036b7138a2d5a5ca40216e9dd1f821e400953bcbb2ce93e5b5964e40a5d349",
     "origin": "Schéma original Doc-Prof pour le module 201."
   }
 }

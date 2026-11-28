@@ -56,7 +56,7 @@ export const module803 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/803/commun/log-803-notions-1-v001.svg",
+        "src": "/assets/logistique/800/803/commun/log-803-notions-1-v001-archive.webp",
         "alt": "Achats. Commande de 50 pièces. Gestion de matériel. Réception de 20 pièces. Comptabilité. Facture à rapprocher.",
         "caption": "La même référence lie les écritures opérationnelles."
       },
@@ -123,7 +123,7 @@ export const module803 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/803/commun/log-803-notions-2-v001.svg",
+        "src": "/assets/logistique/800/803/commun/log-803-notions-2-v001-archive.webp",
         "alt": "Besoin. Quantité et date cible. Capacité. Matières, machines et temps. Suivi. Avancement et écarts.",
         "caption": "Le contrôle actualise les données après le lancement."
       },

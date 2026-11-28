@@ -69,7 +69,7 @@ export const module408 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/408/commun/log-408-notions-1-v001.svg",
+        "src": "/assets/logistique/400/408/commun/log-408-notions-1-v001-archive.webp",
         "alt": "Réception. Contrôle d’entrée. Stock. Adresses et circulation. Expédition. Préparation et départ.",
         "caption": "Le plan prend aussi en compte les accès et la circulation."
       },
@@ -232,7 +232,7 @@ export const module408 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/408/commun/log-408-notions-2-v001.svg",
+        "src": "/assets/logistique/400/408/commun/log-408-notions-2-v001-archive.webp",
         "alt": "Brute. Ensemble du périmètre. Nette. Après exclusions.",
         "caption": "Préciser ce que le dénominateur inclut."
       },

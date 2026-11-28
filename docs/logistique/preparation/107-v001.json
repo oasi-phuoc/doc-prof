@@ -254,10 +254,10 @@
   ],
   "visual": {
     "anchor": "7.1 L'inventaire des déchets (sélection)",
-    "file": "log-107-reduction-reemploi-recyclage-schema-v001.svg",
+    "file": "log-107-reduction-reemploi-recyclage-schema-v001-archive.webp",
     "alt": "Réduire à la source — Préférer le réemploi — Trier pour recycler",
     "caption": "Le traitement du résidu dépend du classement et des consignes.",
-    "sha256": "634f8fc8b2c3694c2c3075be5b001606f0ed9c429f380fda355aab365a420161",
+    "sha256": "9ce0277a423161ebef26699d49f4cd4c55c709d5328f03c5de7f47e8ec0af512",
     "origin": "Schéma original Doc-Prof pour le module 107."
   }
 }

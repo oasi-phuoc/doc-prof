@@ -31,7 +31,7 @@ export const module902 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/900/902/cfc/log-902-methode-etude-cas-schema-v001.svg",
+        "src": "/assets/logistique/900/902/cfc/log-902-methode-etude-cas-schema-v001-archive.webp",
         "alt": "Lire les données, calculer les écarts, prendre une décision puis laisser une trace.",
         "caption": "Une démarche de résolution qui mène de l’énoncé au contrôle de la décision."
       },

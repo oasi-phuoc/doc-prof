@@ -95,7 +95,7 @@ export const module802 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/802/commun/log-802-notions-1-v001.svg",
+        "src": "/assets/logistique/800/802/commun/log-802-notions-1-v001-archive.webp",
         "alt": "07 h 40. Dépôt enregistré. 11 h 10. Tri au centre. 15 h 25. Remise confirmée.",
         "caption": "Le numéro d’envoi relie les horodatages et les statuts."
       },
@@ -220,7 +220,7 @@ export const module802 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/802/commun/log-802-notions-2-v001.svg",
+        "src": "/assets/logistique/800/802/commun/log-802-notions-2-v001-archive.webp",
         "alt": "En vue de dessus, le compartiment contient de gauche à droite les lots C, B et A, avec la porte arrière à droite. L'ordre de déchargement est A, B puis C.",
         "caption": "Le premier lot est accessible depuis la porte. L’ordre suppose une répartition des masses et un arrimage compatibles."
       },

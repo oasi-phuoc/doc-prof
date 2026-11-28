@@ -22,7 +22,7 @@ export function moduleIntroduction(objectifs, apercu) {
 
 function figureImage({ file, sha256, alt, caption, description, path }, publicDirectory, directory) {
   const asset = path ?? directory + '/' + file
-  const validPath = /^assets\/logistique\/\d{3}\/\d{3}\/(?:commun|afp|cfc)\/[a-z0-9-]+\.(?:svg|webp|jpe?g|png)$/.test(asset)
+  const validPath = /^assets\/logistique\/\d{3}\/\d{3}\/(?:commun|afp|cfc)\/[a-z0-9-]+\.(?:webp|jpe?g|png)$/.test(asset)
   if (!validPath || !asset.endsWith('/' + file) || !alt?.trim() || !caption?.trim()) {
     throw new Error('Figure sans fichier valide, texte alternatif ou légende : ' + file)
   }

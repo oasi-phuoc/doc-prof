@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "7.2 Moyens de transport dans la logistique",
-      "file": "log-407-notions-1-v001.svg",
+      "file": "log-407-notions-1-v001-archive.webp",
       "alt": "Moyen mobile. Parcours variables autorisés. Moyen fixe. Trajet défini par l’installation.",
       "caption": "Le choix dépend du flux et de la compatibilité avec le site.",
-      "sha256": "ad05108af44593680ebf6e78d4a6038112e7ae1e1b7084fbf505820a149aec53",
+      "sha256": "8d0bdeb914f4d3a62872e8352337a42abae514e13a5188d2b7a944111078c642",
       "origin": "Illustration originale Doc-Prof du module 407."
     },
     {
       "anchor": "7.4 Diagrammes de capacité de charge",
-      "file": "log-407-notions-2-v001.svg",
+      "file": "log-407-notions-2-v001-archive.webp",
       "alt": "Identifier. Engin et configuration. Vérifier. Données de la charge. Décider. Selon documentation.",
       "caption": "Un diagramme de cours ne valide pas une opération réelle.",
-      "sha256": "f49b7705e6827ef3c228d83bc9e6b48877277d0a3ad397b2425c252c28f20986",
+      "sha256": "7979b32b01ee17ae136fa66c80e438f5d3fadd5d22e22337f156c879e3469117",
       "origin": "Illustration originale Doc-Prof du module 407."
     }
   ]

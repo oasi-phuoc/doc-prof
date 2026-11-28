@@ -76,7 +76,7 @@ export const module209 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/209/commun/log-209-dossier-reclamation-schema-v001.svg",
+        "src": "/assets/logistique/200/209/commun/log-209-dossier-reclamation-schema-v001-archive.webp",
         "alt": "1. Enregistrer — Référence et écart. 2. Vérifier — Faits, dates et conditions. 3. Répondre — Décision et prochain délai.",
         "caption": "La trace indique qui traite le dossier et quand le client recevra une réponse."
       },
@@ -164,7 +164,7 @@ export const module209 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/209/commun/log-209-suivi-enquete-schema-v001.svg",
+        "src": "/assets/logistique/200/209/commun/log-209-suivi-enquete-schema-v001-archive.webp",
         "alt": "1. Relever — Motif et fréquence. 2. Agir — Choisir une action. 3. Mesurer — Vérifier l’évolution.",
         "caption": "Conserver le même périmètre pour comparer les résultats."
       },
@@ -217,7 +217,7 @@ export const module209 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/209/commun/log-209-droits-et-engagements-schema-v001.svg",
+        "src": "/assets/logistique/200/209/commun/log-209-droits-et-engagements-schema-v001-archive.webp",
         "alt": "Droits liés au défaut — Vente et règles légales. Garantie commerciale — Engagement et conditions. Geste commercial — Décision autorisée.",
         "caption": "Le service vérifie chaque base applicable au dossier avant de confirmer une solution."
       },

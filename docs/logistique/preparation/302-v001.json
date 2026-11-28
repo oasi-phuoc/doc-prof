@@ -201,18 +201,18 @@
   "visuals": [
     {
       "anchor": "2.1.1 Déroulement schématique d'une commande",
-      "file": "log-302-notions-1-v001.svg",
+      "file": "log-302-notions-1-v001-archive.webp",
       "alt": "Demande. Article, quantité, date. Vérification. Offre et confirmation. Exécution. Livraison et facture.",
       "caption": "Relier chaque document au même dossier.",
-      "sha256": "5938b5206912758a84f8894ecd25fb768cd0922181a771214e87e77e956f97f7",
+      "sha256": "0f4f316b0d565a4926b0e6215b2a6a4111ae56c874638ffc3b9e0eb0ed86f38e",
       "origin": "Illustration originale Doc-Prof du module 302."
     },
     {
       "anchor": "2.3.1 L'offre",
-      "file": "log-302-notions-2-v001.svg",
+      "file": "log-302-notions-2-v001-archive.webp",
       "alt": "Prix affiché. Prix de la marchandise. Coût livré. Prix plus frais convenus.",
       "caption": "Le coût livré intègre les frais retenus dans la comparaison.",
-      "sha256": "cbd71f81e47e75f202d80b15b84d3d6b4e11d01d9d8366dc7e3d4448dbe9274e",
+      "sha256": "e3ed2275f288ad80f709f57167e03edaa094bcb82ffe81545c892be0c0e3a7e5",
       "origin": "Illustration originale Doc-Prof du module 302."
     }
   ]

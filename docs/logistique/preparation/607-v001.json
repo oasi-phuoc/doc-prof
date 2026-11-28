@@ -161,18 +161,18 @@
   "visuals": [
     {
       "anchor": "7.1 Principaux itinéraires",
-      "file": "log-607-notions-1-v001.svg",
+      "file": "log-607-notions-1-v001-archive.webp",
       "alt": "Enlèvement. Site de départ. Rail. Liaison et terminal. Livraison. Desserte finale.",
       "caption": "Les dossiers de remise précisent qui prend en charge chaque étape.",
-      "sha256": "28cbfe422c6c6b009967629878c9df81f84b3b2cb038c93a711c42752dbcb02f",
+      "sha256": "ca39a5c82ee50ecc93da4619d56d248ddd2f9497b9cb4cf85c18aabc046f7591",
       "origin": "Illustration originale Doc-Prof du module 607."
     },
     {
       "anchor": "7.2 Forces dynamiques (rail)",
-      "file": "log-607-notions-2-v001.svg",
+      "file": "log-607-notions-2-v001-archive.webp",
       "alt": "Unité. Identité et masse. Service. Trajet et contraintes.",
       "caption": "Les conditions techniques sont vérifiées sur le dossier applicable.",
-      "sha256": "61e4093fdf29081fc09843cd833bddc134b231ece1db31580735482c2fc68354",
+      "sha256": "4a04313ecc15b6a42f72795a10badb4f001172296a12df4020996301fb1196bc",
       "origin": "Illustration originale Doc-Prof du module 607."
     }
   ]

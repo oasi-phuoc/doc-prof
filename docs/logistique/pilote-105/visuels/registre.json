@@ -1,14 +1,14 @@
 {
   "id": "log-105-degre-transformation-schema",
   "revision": "v001",
-  "file": "log-105-degre-transformation-schema-v001.svg",
-  "sha256": "1ee93874886173e58a0d86a15d15215ae3daaaa638cb2a7ba24931f558084e97",
-  "format": "svg",
+  "file": "log-105-degre-transformation-schema-v001-archive.webp",
+  "sha256": "ee5fa2a36258eddf1ab0e2c938d352572642669607500c63a9d1e775f76d55d5",
+  "format": "webp",
   "dimensions": [
-    840,
-    360
+    1680,
+    720
   ],
-  "bytes": 2216,
+  "bytes": 32076,
   "theme": "100",
   "module": "105",
   "approvals": [
@@ -27,9 +27,9 @@
     "théorie",
     "résumé"
   ],
-  "status": "actif",
+  "status": "archive",
   "caption": "Une pomme brute peut être une matière première ou un produit fini selon l’usage.",
   "alt": "Trois stades pour la fabrication de jus, deux étapes pour la vente de la pomme entière.",
   "provenance": "Schéma original dessiné pour Doc-Prof, à partir du texte du module 105 §5.2.4.",
-  "publicPath": "assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001.svg"
+  "publicPath": "assets/logistique/100/105/commun/log-105-degre-transformation-schema-v001-archive.webp"
 }

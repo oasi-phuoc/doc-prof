@@ -160,7 +160,7 @@ export const module609 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/609/commun/log-609-notions-1-v001.svg",
+        "src": "/assets/logistique/600/609/commun/log-609-notions-1-v001-archive.webp",
         "alt": "Collecte. Pré-acheminement. Navigation. Liaison principale. Remise. Post-acheminement.",
         "caption": "Les événements de transfert sont rattachés à la même unité."
       },
@@ -198,7 +198,7 @@ export const module609 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/609/commun/log-609-notions-2-v001.svg",
+        "src": "/assets/logistique/600/609/commun/log-609-notions-2-v001-archive.webp",
         "alt": "Roulis. Inclinaison latérale. Tangage. Inclinaison longitudinale.",
         "caption": "Le plan de chargement tient compte des conditions définies par le service compétent."
       },

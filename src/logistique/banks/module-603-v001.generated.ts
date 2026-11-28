@@ -90,7 +90,7 @@ export const module603 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/603/commun/log-603-notions-1-v001.svg",
+        "src": "/assets/logistique/600/603/commun/log-603-notions-1-v001-archive.webp",
         "alt": "Unité. Maintien des éléments. Véhicule. Arrimage de l’ensemble.",
         "caption": "La validation de l’unité ne remplace pas celle du transport."
       },
@@ -151,7 +151,7 @@ export const module603 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/603/commun/log-603-notions-2-v001.svg",
+        "src": "/assets/logistique/600/603/commun/log-603-notions-2-v001-archive.webp",
         "alt": "Éprouvette. Section et mesure d’essai. Résultat. Force de rupture. Usage. Limite documentée.",
         "caption": "Seule la documentation applicable fixe la limite d’usage."
       },

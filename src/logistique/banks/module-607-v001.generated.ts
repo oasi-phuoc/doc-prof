@@ -76,7 +76,7 @@ export const module607 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/607/commun/log-607-notions-1-v001.svg",
+        "src": "/assets/logistique/600/607/commun/log-607-notions-1-v001-archive.webp",
         "alt": "Enlèvement. Site de départ. Rail. Liaison et terminal. Livraison. Desserte finale.",
         "caption": "Les dossiers de remise précisent qui prend en charge chaque étape."
       },
@@ -131,7 +131,7 @@ export const module607 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/607/commun/log-607-notions-2-v001.svg",
+        "src": "/assets/logistique/600/607/commun/log-607-notions-2-v001-archive.webp",
         "alt": "Unité. Identité et masse. Service. Trajet et contraintes.",
         "caption": "Les conditions techniques sont vérifiées sur le dossier applicable."
       },

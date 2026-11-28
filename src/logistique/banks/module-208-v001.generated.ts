@@ -140,7 +140,7 @@ export const module208 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/208/commun/log-208-entretien-vente-schema-v001.svg",
+        "src": "/assets/logistique/200/208/commun/log-208-entretien-vente-schema-v001-archive.webp",
         "alt": "1. Écouter — Quel usage et quelle date ?. 2. Vérifier — Article, stock et prix. 3. Confirmer — Commande et retrait.",
         "caption": "La confirmation transmet au dépôt les conditions déjà vérifiées."
       },
@@ -232,7 +232,7 @@ export const module208 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/208/commun/log-208-promotion-schema-v001.svg",
+        "src": "/assets/logistique/200/208/commun/log-208-promotion-schema-v001-archive.webp",
         "alt": "Article — Référence et quantité. Durée — Dates et stock disponible. Prix — Règles et cumul.",
         "caption": "Vérifier les trois éléments avant l’enregistrement de la vente."
       },
@@ -268,7 +268,7 @@ export const module208 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/208/commun/log-208-accord-vente-schema-v001.svg",
+        "src": "/assets/logistique/200/208/commun/log-208-accord-vente-schema-v001-archive.webp",
         "alt": "Vendeur — Remet et transfère le bien. Acheteur — Paie le prix convenu.",
         "caption": "Vérifier les conditions particulières de l’accord et la trace de la commande."
       },

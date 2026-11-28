@@ -59,7 +59,7 @@ export const module505 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/505/cfc/log-505-notions-1-v001.svg",
+        "src": "/assets/logistique/500/505/cfc/log-505-notions-1-v001-archive.webp",
         "alt": "Prévoir. Quantités et dates. Attribuer. Charge et ressources. Contrôler. Avancement et écarts.",
         "caption": "Le contrôle compare la réalisation au programme validé."
       },
@@ -146,7 +146,7 @@ export const module505 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/505/cfc/log-505-notions-2-v001.svg",
+        "src": "/assets/logistique/500/505/cfc/log-505-notions-2-v001-archive.webp",
         "alt": "Produit. Référence de l’ordre. Sous-ensemble. Nombre par produit. Composant. Quantité de la pièce.",
         "caption": "La quantité de chaque pièce se calcule à partir de la version et de l’ordre."
       },

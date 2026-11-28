@@ -224,7 +224,7 @@ export const module611 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/611/commun/log-611-notions-1-v001.svg",
+        "src": "/assets/logistique/600/611/commun/log-611-notions-1-v001-archive.webp",
         "alt": "Déplacement. Trajet entre positions. Prélèvement. Recherche et prise. Traitement. Saisie et contrôles.",
         "caption": "Mesurer les étapes sur le même périmètre avant d’interpréter un gain."
       },
@@ -274,7 +274,7 @@ export const module611 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/611/commun/log-611-notions-2-v001.svg",
+        "src": "/assets/logistique/600/611/commun/log-611-notions-2-v001-archive.webp",
         "alt": "Cadence. Lignes par durée. Qualité. Erreurs par volume.",
         "caption": "Un gain de vitesse ne suffit pas sans contrôle des erreurs."
       },

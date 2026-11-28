@@ -206,18 +206,18 @@
   "visuals": [
     {
       "anchor": "5.1.2 Taux de couverture des coûts",
-      "file": "log-705-notions-1-v001.svg",
+      "file": "log-705-notions-1-v001-archive.webp",
       "alt": "Sous 100 %. Le revenu couvre les coûts. À 100 %. Le résultat est nul. Au-dessus de 100 %. Les coûts dépassent le revenu.",
       "caption": "Le calcul de ce module exprime les coûts en part des ventes.",
-      "sha256": "d657aaa058917fab92304a046cf524ccaae5a5928f855db2a88451522c6cba01",
+      "sha256": "c29af2c5a4258b660e304d279ee8cd856a5008587a3a756e6fc9c271214a41ea",
       "origin": "Illustration originale Doc-Prof du module 705."
     },
     {
       "anchor": "5.3.4 Point de commande (cote d'alerte)",
-      "file": "log-705-notions-2-v001.svg",
+      "file": "log-705-notions-2-v001-archive.webp",
       "alt": "Commander. 100 pièces en stock. Pendant le délai. 70 pièces consommées. Réceptionner. 30 + 105 = 135 pièces.",
       "caption": "Exemple à 14 pièces par jour et 5 jours de délai.",
-      "sha256": "ab886e6566145a02d6106e3e0b6756f060e24d610e8fd3fd2294bec29c6c33a2",
+      "sha256": "6118272ed7f5681783ad41dcd811ac878b574574aa1989f60129de92784077e5",
       "origin": "Illustration originale Doc-Prof du module 705."
     }
   ]

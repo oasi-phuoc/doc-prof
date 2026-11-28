@@ -65,7 +65,7 @@ export const module310 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/310/commun/log-310-notions-1-v001.svg",
+        "src": "/assets/logistique/300/310/commun/log-310-notions-1-v001-archive.webp",
         "alt": "Vérifier. Article, lot et état. Regrouper. Conditionnement adapté. Identifier. Nouvelle étiquette.",
         "caption": "La nouvelle unité garde une identification qui permet le suivi du lot."
       },
@@ -112,7 +112,7 @@ export const module310 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/310/commun/log-310-notions-2-v001.svg",
+        "src": "/assets/logistique/300/310/commun/log-310-notions-2-v001-archive.webp",
         "alt": "Marchandise. Référence et lot. Quantité. Unité de base. Stock. Position et statut.",
         "caption": "L’emplacement réel et le statut restent consultables."
       },

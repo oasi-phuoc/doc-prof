@@ -94,7 +94,7 @@ export const module506 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/506/cfc/log-506-notions-2-v001.svg",
+        "src": "/assets/logistique/500/506/cfc/log-506-notions-2-v001-archive.webp",
         "alt": "Constater. Exigence et résultat. Agir. Cause et action. Vérifier. Effet dans le temps.",
         "caption": "Le suivi porte sur le critère mesuré et sa méthode."
       },
@@ -225,7 +225,7 @@ export const module506 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/506/cfc/log-506-notions-1-v001.svg",
+        "src": "/assets/logistique/500/506/cfc/log-506-notions-1-v001-archive.webp",
         "alt": "Composants. Références et lots. Opérations. Dates et contrôles. Sorties. Dossiers de destination.",
         "caption": "Les liens entre étapes aident à délimiter un écart."
       },

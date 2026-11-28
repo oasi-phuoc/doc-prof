@@ -180,18 +180,18 @@
   "visuals": [
     {
       "anchor": "1.1 La procédure d'approvisionnement",
-      "file": "log-301-notions-1-v001.svg",
+      "file": "log-301-notions-1-v001-archive.webp",
       "alt": "Besoin. Échéance et quantité. Commande. Conditions validées. Disponibilité. Réception et contrôle.",
       "caption": "Le contrôle d’entrée termine le flux d’approvisionnement.",
-      "sha256": "9a17aa10f6abad32064a0ed16e9eb7cdfa303bbec9e40a3a9893f85424f29c7d",
+      "sha256": "2d8c2ac864ca14888b3edba0fde3ff68796b7b560ed4096d9a764b3395a1b073",
       "origin": "Illustration originale Doc-Prof du module 301."
     },
     {
       "anchor": "1.2 Make or Buy (faire ou acheter)",
-      "file": "log-301-notions-2-v001.svg",
+      "file": "log-301-notions-2-v001-archive.webp",
       "alt": "Faire. Matière, travail et capacité. Acheter. Prix, transport et contrôle.",
       "caption": "Comparer la même quantité, la même qualité et la même échéance.",
-      "sha256": "56a5c2639d7bd98975c8a9aa7bea5ab6fe25c2e873aae6c724a74153707c4973",
+      "sha256": "07cee91ef24a8ebd3d59b5939ab4a9d64afd9450ed072407d236c8064bab6690",
       "origin": "Illustration originale Doc-Prof du module 301."
     }
   ]

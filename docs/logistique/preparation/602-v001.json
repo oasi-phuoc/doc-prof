@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "2.2 Termes DIN 55405",
-      "file": "log-602-notions-1-v001.svg",
+      "file": "log-602-notions-1-v001-archive.webp",
       "alt": "Produit. Article à protéger. Vente. Présentation et remise. Transport. Protection et groupage.",
       "caption": "Chaque niveau remplit une fonction à vérifier sur le parcours.",
-      "sha256": "dc0cb7da2e94ed7f6ce5700c6fcbb9a5e510f9a6ef5abfe20da72ef42466afa9",
+      "sha256": "dcd1b6970f3598af8b94f84afbfdc4ecdad162215be52f0a6d8673669e338f9c",
       "origin": "Illustration originale Doc-Prof du module 602."
     },
     {
       "anchor": "2.3 Quel est le bon emballage ?",
-      "file": "log-602-notions-2-v001.svg",
+      "file": "log-602-notions-2-v001-archive.webp",
       "alt": "Produit. Masse, taille et fragilité. Parcours. Manutention et séjour. Emballage. Protection et marquage.",
       "caption": "Vérifier l’ensemble avant d’autoriser l’expédition.",
-      "sha256": "58948f5a8d596b1ed49aca2de760d813d132e6898f255f85783be784dffe8f27",
+      "sha256": "4e725279c5c26e7f3e73cd131acd286c60bac8cc28e145a21095dc72fc36e925",
       "origin": "Illustration originale Doc-Prof du module 602."
     }
   ]

@@ -142,7 +142,7 @@ export const module302 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/302/commun/log-302-notions-1-v001.svg",
+        "src": "/assets/logistique/300/302/commun/log-302-notions-1-v001-archive.webp",
         "alt": "Demande. Article, quantité, date. Vérification. Offre et confirmation. Exécution. Livraison et facture.",
         "caption": "Relier chaque document au même dossier."
       },
@@ -226,7 +226,7 @@ export const module302 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/302/commun/log-302-notions-2-v001.svg",
+        "src": "/assets/logistique/300/302/commun/log-302-notions-2-v001-archive.webp",
         "alt": "Prix affiché. Prix de la marchandise. Coût livré. Prix plus frais convenus.",
         "caption": "Le coût livré intègre les frais retenus dans la comparaison."
       },

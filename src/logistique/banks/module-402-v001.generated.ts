@@ -164,7 +164,7 @@ export const module402 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/402/commun/log-402-notions-1-v001.svg",
+        "src": "/assets/logistique/400/402/commun/log-402-notions-1-v001-archive.webp",
         "alt": "Origines. Fournisseurs et production. Site. Capacité et accès. Destinations. Clients et délais.",
         "caption": "Les volumes, délais et coûts se comparent sur le même périmètre."
       },
@@ -200,7 +200,7 @@ export const module402 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/402/commun/log-402-notions-2-v001.svg",
+        "src": "/assets/logistique/400/402/commun/log-402-notions-2-v001-archive.webp",
         "alt": "Transbordement. Transférer vers le départ. Réserve. Conserver jusqu’au besoin.",
         "caption": "La durée du séjour dépend de la fonction du site."
       },

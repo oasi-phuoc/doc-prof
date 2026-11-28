@@ -184,7 +184,7 @@ export const module311 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/311/commun/log-311-notions-1-v001.svg",
+        "src": "/assets/logistique/300/311/commun/log-311-notions-1-v001-archive.webp",
         "alt": "Point de commande. Stock au seuil défini. Rythme de commande. Date de revue convenue.",
         "caption": "Le choix du déclencheur ne fixe pas à lui seul la quantité."
       },
@@ -318,7 +318,7 @@ export const module311 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/311/commun/log-311-notions-2-v001.svg",
+        "src": "/assets/logistique/300/311/commun/log-311-notions-2-v001-archive.webp",
         "alt": "ABC. Importance selon un critère. XYZ. Variabilité de la demande.",
         "caption": "Un article fortement consommé en valeur peut aussi être irrégulier."
       },

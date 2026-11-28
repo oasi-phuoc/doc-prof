@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "10.2 Conteneurs ISO",
-      "file": "log-610-notions-1-v001.svg",
+      "file": "log-610-notions-1-v001-archive.webp",
       "alt": "Collecte. Trajet routier local. Liaison. Rail ou voie navigable. Desserte. Fin du trajet.",
       "caption": "L’identité de l’unité suit les étapes, sous réserve de compatibilité.",
-      "sha256": "33312261b5e4c496ed184fc14ea553fca3e30191c1d16c6f7395aef566d5bea4",
+      "sha256": "1a3ce79abd2c29f94a45d420b7e2ca8fb8b7dd761a6ce89e0632b6acefabda99",
       "origin": "Illustration originale Doc-Prof du module 610."
     },
     {
       "anchor": "10.3 Autres systèmes d'échange",
-      "file": "log-610-notions-2-v001.svg",
+      "file": "log-610-notions-2-v001-archive.webp",
       "alt": "Unité. Type et identification. Terminal. Équipement et créneau. Suite. Mode et destination.",
       "caption": "Chaque mode doit accepter la même unité selon son dossier.",
-      "sha256": "44bd9cedeafbb8bde9e8d19e443d4ad5abc1dabf904ab70d43f69e0e03c026c7",
+      "sha256": "ed9ceceff64322a8ffdb322a9c946e205646e0d612a8b944bdcb905466174531",
       "origin": "Illustration originale Doc-Prof du module 610."
     }
   ]

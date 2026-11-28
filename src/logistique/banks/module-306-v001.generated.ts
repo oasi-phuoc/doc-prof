@@ -117,7 +117,7 @@ export const module306 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/306/commun/log-306-notions-1-v001.svg",
+        "src": "/assets/logistique/300/306/commun/log-306-notions-1-v001-archive.webp",
         "alt": "Marchandise. Caractéristiques et masse. Support. Type, état et limites. Unité. Contrôlée et tracée.",
         "caption": "Vérifier le support, la marchandise et leur compatibilité."
       },
@@ -253,7 +253,7 @@ export const module306 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/306/commun/log-306-notions-2-v001.svg",
+        "src": "/assets/logistique/300/306/commun/log-306-notions-2-v001-archive.webp",
         "alt": "Identifier. Marquage et circuit. Contrôler. État et conformité. Inscrire. Quantité et solde.",
         "caption": "Un dossier d’échange distingue quantité et état des supports."
       },

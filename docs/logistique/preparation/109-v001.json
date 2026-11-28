@@ -250,10 +250,10 @@
   ],
   "visual": {
     "anchor": "9.5 Sécurité des données",
-    "file": "log-109-acces-donnees-schema-v001.svg",
+    "file": "log-109-acces-donnees-schema-v001-archive.webp",
     "alt": "Vérifier le besoin — Choisir le canal — Signaler un écart",
     "caption": "Vérifier le destinataire et limiter les données transmises.",
-    "sha256": "be92ef01e08a2bc177db0e6f9a5c2543295bb0a0244fe1c913552e2820f904eb",
+    "sha256": "57dd2fc963289c07fd72fff93f682ff153c251cd5646543129757f7840010683",
     "origin": "Schéma original Doc-Prof pour le module 109."
   }
 }

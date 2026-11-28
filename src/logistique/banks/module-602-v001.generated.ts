@@ -90,7 +90,7 @@ export const module602 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/602/commun/log-602-notions-1-v001.svg",
+        "src": "/assets/logistique/600/602/commun/log-602-notions-1-v001-archive.webp",
         "alt": "Produit. Article à protéger. Vente. Présentation et remise. Transport. Protection et groupage.",
         "caption": "Chaque niveau remplit une fonction à vérifier sur le parcours."
       },
@@ -160,7 +160,7 @@ export const module602 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/602/commun/log-602-notions-2-v001.svg",
+        "src": "/assets/logistique/600/602/commun/log-602-notions-2-v001-archive.webp",
         "alt": "Produit. Masse, taille et fragilité. Parcours. Manutention et séjour. Emballage. Protection et marquage.",
         "caption": "Vérifier l’ensemble avant d’autoriser l’expédition."
       },

@@ -176,18 +176,18 @@
   "visuals": [
     {
       "anchor": "3.1 ERP (Enterprise Resource Planning)",
-      "file": "log-803-notions-1-v001.svg",
+      "file": "log-803-notions-1-v001-archive.webp",
       "alt": "Achats. Commande de 50 pièces. Gestion de matériel. Réception de 20 pièces. Comptabilité. Facture à rapprocher.",
       "caption": "La même référence lie les écritures opérationnelles.",
-      "sha256": "3714f93d6e425aebfd2103c97bcc6defef04e9c461f6627f94c45cbbb53a56ce",
+      "sha256": "281a8e65f54fd76a976ae846d6481e43a17d3f526c828de698b3ec0019794702",
       "origin": "Illustration originale Doc-Prof du module 803."
     },
     {
       "anchor": "3.5 Planification et contrôle de la production (PCP)",
-      "file": "log-803-notions-2-v001.svg",
+      "file": "log-803-notions-2-v001-archive.webp",
       "alt": "Besoin. Quantité et date cible. Capacité. Matières, machines et temps. Suivi. Avancement et écarts.",
       "caption": "Le contrôle actualise les données après le lancement.",
-      "sha256": "e53a7d719a8d46e7de8676880af5f5eafbc6d708636f2eed86350eda872720a7",
+      "sha256": "46c308a4af2645923e34b6f658f3907de14cabd398e4f15e7ba1f26ffd932f01",
       "origin": "Illustration originale Doc-Prof du module 803."
     }
   ]

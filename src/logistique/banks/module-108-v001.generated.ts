@@ -79,7 +79,7 @@ export const module108 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/108/commun/log-108-cycle-environnement-schema-v001.svg",
+        "src": "/assets/logistique/100/108/commun/log-108-cycle-environnement-schema-v001-archive.webp",
         "alt": "Définir un indicateur — Relever les résultats — Ajuster les actions",
         "caption": "Gardez le même périmètre pour comparer deux relevés."
       },

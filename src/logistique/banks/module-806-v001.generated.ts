@@ -176,7 +176,7 @@ export const module806 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/806/cfc/log-806-notions-1-v001.svg",
+        "src": "/assets/logistique/800/806/cfc/log-806-notions-1-v001-archive.webp",
         "alt": "Taux source. E1 contient 3 %. Résultat en C2. =B2*$E$1. Résultat en C3. =B3*$E$1.",
         "caption": "Le taux reste dans E1; le montant à la ligne suivante passe de B2 à B3."
       },
@@ -279,7 +279,7 @@ export const module806 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/806/cfc/log-806-notions-2-v001.svg",
+        "src": "/assets/logistique/800/806/cfc/log-806-notions-2-v001-archive.webp",
         "alt": "Graphique en colonnes. Janvier : 50 palettes, février : 30 palettes, mars : 60 palettes. L'axe vertical part de zéro.",
         "caption": "Les colonnes comparent les quantités. Le mois est sur l’axe horizontal, l’unité figure sur l’axe vertical."
       },

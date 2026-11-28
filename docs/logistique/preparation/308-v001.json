@@ -345,8 +345,8 @@
   ],
   "visual": {
     "anchor": "8.3.1 Tarer et calibrer",
-    "file": "log-308-brut-tare-net-schema-v001.svg",
-    "sha256": "059bd8438f2e3541e472863a459611b79346617047a804f037026eeebd72a811",
+    "file": "log-308-brut-tare-net-schema-v001-archive.webp",
+    "sha256": "d8880e172b00bf7cc48982ab851611b9377c74915bb86f193e31cf04447a9bee",
     "alt": "La masse brute de 6,5 kg moins la tare de 0,7 kg donne une masse nette de 5,8 kg.",
     "caption": "La tare correspond ici à la masse de l’emballage vide.",
     "origin": "Schéma original Doc-Prof sur le principe brut, tare et net."

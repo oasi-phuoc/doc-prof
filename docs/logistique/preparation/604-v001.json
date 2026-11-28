@@ -157,18 +157,18 @@
   "visuals": [
     {
       "anchor": "4.2 Distribution (répartition)",
-      "file": "log-604-notions-1-v001.svg",
+      "file": "log-604-notions-1-v001-archive.webp",
       "alt": "Fournisseur. Envois identifiés. Plateforme. Groupage et répartition. Clients. Desserte organisée.",
       "caption": "Les données de destination suivent le flux physique.",
-      "sha256": "90fba1c8c7351c2f1d8b6c4084778a06f2c8b562e4c6b71e8f7c745d6f3ec541",
+      "sha256": "161a2689929c21535fc702b1cdf35ca3b9c9dd5bb809910c0e1b2acb3f878e96",
       "origin": "Illustration originale Doc-Prof du module 604."
     },
     {
       "anchor": "4.1 Canaux de vente",
-      "file": "log-604-notions-2-v001.svg",
+      "file": "log-604-notions-2-v001-archive.webp",
       "alt": "Direct. Fournisseur et client. Indirect. Intermédiaire dans le canal.",
       "caption": "Le canal choisi ne décrit pas à lui seul tous les trajets.",
-      "sha256": "3cf2e786ceb03c224032a18217c291a86f69fb392a579fd98e221ad85cdb2efd",
+      "sha256": "1e2c9269f85e68838c1cd7f134f17962672cffd2023e452a9714f0d4377edbdc",
       "origin": "Illustration originale Doc-Prof du module 604."
     }
   ]

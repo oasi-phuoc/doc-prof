@@ -286,26 +286,26 @@
   "visuals": [
     {
       "anchor": "5.3 La loi de l'offre et de la demande",
-      "file": "log-205-equilibre-offre-demande-schema-v001.svg",
+      "file": "log-205-equilibre-offre-demande-schema-v001-archive.webp",
       "alt": "Le prix est sur l’axe vertical. La quantité est sur l’axe horizontal. La courbe d’offre monte et la courbe de demande descend. Leur intersection indique l’équilibre.",
       "caption": "Schéma de principe. Les lignes illustrent une tendance à conditions comparables.",
-      "sha256": "c238af259bf27818bb2665e904f1fe849518ca9358c6b78dfd1ffea325e60e1e",
+      "sha256": "c2e23559bb4bb67d9401417ef0220c984ce28f960eaf34e7168ab6e27eb8e0b7",
       "origin": "Schéma original Doc-Prof pour le module 205."
     },
     {
       "anchor": "5.4 Les instruments du marketing",
-      "file": "log-205-marketing-mix-schema-v001.svg",
+      "file": "log-205-marketing-mix-schema-v001-archive.webp",
       "alt": "Produit — Caisse réutilisable. Prix — Montant et consigne. Distribution — Retrait au dépôt. Communication — Fiche de l’offre.",
       "caption": "L’exemple affecte une décision concrète à chaque P.",
-      "sha256": "772467d579c2f589c2ebffd6f41074c550333da6f21d364d13baea4575dd8ad2",
+      "sha256": "cedfd43f8c1b2bbe8b0085ded824224ee1b4ed7966818662333ffbd5946f7986",
       "origin": "Schéma original Doc-Prof pour le module 205."
     },
     {
       "anchor": "5.5.2 Le concept AIDA",
-      "file": "log-205-parcours-aida-schema-v001.svg",
+      "file": "log-205-parcours-aida-schema-v001-archive.webp",
       "alt": "1. Attention — Titre de l’annonce. 2. Intérêt — Usage de la caisse. 3. Désir — Avantage expliqué. 4. Action — Demander une offre.",
       "caption": "L’action proposée correspond à un objectif mesurable et à des conditions affichées.",
-      "sha256": "5dc4f75207cd495c533a062a73e24414e62ca5a89f5d37b3d03827246f20f8ba",
+      "sha256": "ebf6874b6d90a372bd369b172c6565944afce78c9b366e486d4f34946a210451",
       "origin": "Schéma original Doc-Prof pour le module 205."
     }
   ]

@@ -125,7 +125,7 @@ export const module807 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/807/cfc/log-807-notions-1-v001.svg",
+        "src": "/assets/logistique/800/807/cfc/log-807-notions-1-v001-archive.webp",
         "alt": "Masque. Polices et éléments communs. Disposition. Zones titre et contenu. Diapositive. Données et message du jour.",
         "caption": "Une disposition lie les règles communes aux contenus du jour."
       },
@@ -274,7 +274,7 @@ export const module807 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/807/cfc/log-807-notions-2-v001.svg",
+        "src": "/assets/logistique/800/807/cfc/log-807-notions-2-v001-archive.webp",
         "alt": "Le passage de la diapositive 1 à la diapositive 2 est une transition. Dans la deuxième diapositive, une flèche montre l'apparition d'un graphique, qui est une animation.",
         "caption": "Le passage entre écrans et l’apparition d’un objet sont deux réglages distincts."
       },

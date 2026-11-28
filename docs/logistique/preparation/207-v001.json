@@ -237,18 +237,18 @@
   "visuals": [
     {
       "anchor": "7.2 Vente",
-      "file": "log-207-du-besoin-a-offre-schema-v001.svg",
+      "file": "log-207-du-besoin-a-offre-schema-v001-archive.webp",
       "alt": "1. Clarifier — Quantité, usage et date. 2. Vérifier — Stock et conditions. 3. Présenter — Prix, délai et suite.",
       "caption": "La disponibilité et le délai se vérifient avant d’annoncer la suite.",
-      "sha256": "90168823784f7f2e87bb5e9a7b1dae3a5c5cea7e53ae42c35b4fe947b16418b8",
+      "sha256": "68cedde45e240f91f3a4d72b73c305d01f8c8b07dd722931eed25d7b7b9f2701",
       "origin": "Schéma original Doc-Prof pour le module 207."
     },
     {
       "anchor": "7.4 Les évaluations des fournisseurs",
-      "file": "log-207-comparer-fournisseurs-schema-v001.svg",
+      "file": "log-207-comparer-fournisseurs-schema-v001-archive.webp",
       "alt": "1. Filtrer — Contrôler les exigences. 2. Comparer — Appliquer les critères. 3. Consigner — Noter la décision.",
       "caption": "Une note globale ne compense pas une exigence impérative non respectée.",
-      "sha256": "abe822357c5ec348f3bb0b11172bf9748036d6bd6b7b7235284751c42a007abf",
+      "sha256": "958651fdc39384471dd7fce4927f7688048adb214544a07b70c57e09fdc115e6",
       "origin": "Schéma original Doc-Prof pour le module 207."
     }
   ]

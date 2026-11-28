@@ -304,7 +304,7 @@ export const module102 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/102/commun/log-102-chaine-logistique-schema-v001.svg",
+        "src": "/assets/logistique/100/102/commun/log-102-chaine-logistique-schema-v001-archive.webp",
         "alt": "Approvisionnement, production, distribution et élimination forment une chaîne. Les informations circulent dans les deux sens.",
         "caption": "Les opérations de transport, transbordement et stockage peuvent relier les domaines de la chaîne."
       },

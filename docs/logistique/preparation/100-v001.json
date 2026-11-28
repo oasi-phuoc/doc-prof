@@ -171,10 +171,10 @@
   ],
   "visual": {
     "anchor": "1. Du quai au destinataire",
-    "file": "log-100-parcours-colis-schema-v001.svg",
+    "file": "log-100-parcours-colis-schema-v001-archive.webp",
     "alt": "Recevoir, identifier, stocker puis expédier un colis, en enregistrant les informations utiles.",
     "caption": "Le mouvement du colis est suivi par des informations à chaque étape.",
-    "sha256": "8f1e717341ca4323b1bdf1d2d89957b5ac8c9dfb1423e33e1e181c280a08b643",
+    "sha256": "809029dd4f6b0192a26394490f03198b8d896c3c5b06c41638f1edc674eb69e7",
     "origin": "Schéma original Doc-Prof pour le module 100."
   }
 }

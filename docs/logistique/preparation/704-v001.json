@@ -176,18 +176,18 @@
   "visuals": [
     {
       "anchor": "4.2 La rotation des stocks",
-      "file": "log-704-notions-1-v001.svg",
+      "file": "log-704-notions-1-v001-archive.webp",
       "alt": "Stock moyen. 300 unités. Rotation. 2 400 ÷ 300 = 8. Durée. 360 ÷ 8 = 45 jours.",
       "caption": "Exemple annuel sur une base conventionnelle de 360 jours.",
-      "sha256": "5b7b7f2f86993cd9a49b7c34b60a6068efb5bfe2c2b40e1b097a9088e84722da",
+      "sha256": "386b63f5601f6b8fce095e8eda332efa2d48ac0a839469ffecead476a9ee881c",
       "origin": "Illustration originale Doc-Prof du module 704."
     },
     {
       "anchor": "4.4 La capacité de livraison (taux de service)",
-      "file": "log-704-notions-2-v001.svg",
+      "file": "log-704-notions-2-v001-archive.webp",
       "alt": "Taux de service. Demandes satisfaites sur demandes totales. Taux d'erreur. Livraisons défectueuses sur livraisons totales.",
       "caption": "Les numérateurs et dénominateurs adoptent la même unité.",
-      "sha256": "b951c88e7b835376453e4d49b3ad3d3eeffd2822d1e831e7264f4ee236a1211a",
+      "sha256": "0c5d7339fd8bf29638fe9b135f6b16ca9cae72c0f46ba0cd70fe70ce179c58c8",
       "origin": "Illustration originale Doc-Prof du module 704."
     }
   ]

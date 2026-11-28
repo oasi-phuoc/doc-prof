@@ -56,7 +56,7 @@ export const module404 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/404/commun/log-404-notions-1-v001.svg",
+        "src": "/assets/logistique/400/404/commun/log-404-notions-1-v001-archive.webp",
         "alt": "Ouvert. Exposition extérieure. Couvert. Protection partielle. Fermé. Conditions mieux maîtrisées.",
         "caption": "Les exigences du produit orientent le choix de la zone."
       },
@@ -170,7 +170,7 @@ export const module404 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/404/commun/log-404-notions-2-v001.svg",
+        "src": "/assets/logistique/400/404/commun/log-404-notions-2-v001-archive.webp",
         "alt": "Conditions. Produit et environnement. Accès. Repères et circulation. Suivi. Contrôles et état de stock.",
         "caption": "L’emplacement doit être compatible et correctement enregistré."
       },

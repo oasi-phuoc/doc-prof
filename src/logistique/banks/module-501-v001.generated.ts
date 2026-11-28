@@ -55,7 +55,7 @@ export const module501 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/501/cfc/log-501-notions-1-v001.svg",
+        "src": "/assets/logistique/500/501/cfc/log-501-notions-1-v001-archive.webp",
         "alt": "Entrées. Matières et ressources. Opérations. Transformation et montage. Sorties. Produits et écarts.",
         "caption": "Toutes les sorties sont relevées selon le processus, y compris les écarts."
       },
@@ -179,7 +179,7 @@ export const module501 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/501/cfc/log-501-notions-2-v001.svg",
+        "src": "/assets/logistique/500/501/cfc/log-501-notions-2-v001-archive.webp",
         "alt": "Produit final. Un ensemble à assembler. Sous-ensembles. Quantités à préparer. Composants. Références et unités.",
         "caption": "La structure doit correspondre à la version de l’ordre."
       },

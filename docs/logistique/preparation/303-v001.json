@@ -198,18 +198,18 @@
   "visuals": [
     {
       "anchor": "3.1 Réception des marchandises",
-      "file": "log-303-notions-1-v001.svg",
+      "file": "log-303-notions-1-v001-archive.webp",
       "alt": "Arrivée. Véhicule et documents. Contrôle. Articles, état et quantité. Statut. Disponible ou bloqué.",
       "caption": "La réception physique précède la libération prévue par le site.",
-      "sha256": "18ab92df77766bd686e8651831d237cc7b26c662afb5895e246ead40a5b0c15a",
+      "sha256": "3b076dff6048eff8b1597ffc109a33fc056e8741395f3f508d4fed93a7121b30",
       "origin": "Illustration originale Doc-Prof du module 303."
     },
     {
       "anchor": "3.3 Réception planifiée et non planifiée",
-      "file": "log-303-notions-2-v001.svg",
+      "file": "log-303-notions-2-v001-archive.webp",
       "alt": "Planifiée. Créneau et zone réservés. Imprévue. Identifier et coordonner.",
       "caption": "La décision respecte les capacités et les consignes du site.",
-      "sha256": "ac0d69989411e04554a70e3ecea9e9fe58b0651a36e666e737d1030cf0412b0e",
+      "sha256": "f6e6e5981564f0e897d31a83dfc73cf8539b2e1d6cce59257fe9ed57c9ace913",
       "origin": "Illustration originale Doc-Prof du module 303."
     }
   ]

@@ -69,7 +69,7 @@ export const module608 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/608/commun/log-608-notions-1-v001.svg",
+        "src": "/assets/logistique/600/608/commun/log-608-notions-1-v001-archive.webp",
         "alt": "Besoin. Délai et destination. Terminal. Acceptation et transfert. Arrivée. Formalités et remise.",
         "caption": "La rapidité du vol ne couvre pas les délais de collecte et de remise."
       },
@@ -179,7 +179,7 @@ export const module608 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/600/608/commun/log-608-notions-2-v001.svg",
+        "src": "/assets/logistique/600/608/commun/log-608-notions-2-v001-archive.webp",
         "alt": "Envoi. Identité et masse. Liaison. Itinéraire et horaire. Validation. Contrôles requis.",
         "caption": "Vérifier la documentation à la date du départ."
       },

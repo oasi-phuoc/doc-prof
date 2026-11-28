@@ -177,7 +177,7 @@ export const module104 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/104/commun/log-104-flux-negociant-producteur-schema-v001.svg",
+        "src": "/assets/logistique/100/104/commun/log-104-flux-negociant-producteur-schema-v001-archive.webp",
         "alt": "Le négociant expédie le produit reçu après stockage. Le producteur assemble d’abord les composants reçus.",
         "caption": "La transformation du produit distingue ici les deux chaînes."
       },

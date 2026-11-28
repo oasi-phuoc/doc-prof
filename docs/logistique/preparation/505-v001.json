@@ -151,18 +151,18 @@
   "visuals": [
     {
       "anchor": "Tâches de la PCP",
-      "file": "log-505-notions-1-v001.svg",
+      "file": "log-505-notions-1-v001-archive.webp",
       "alt": "Prévoir. Quantités et dates. Attribuer. Charge et ressources. Contrôler. Avancement et écarts.",
       "caption": "Le contrôle compare la réalisation au programme validé.",
-      "sha256": "6c47fb2309e0640a848f46d7e87a1fd15807902797a338a6030e6bafecaede13",
+      "sha256": "7bbdaf30ccc0a99d936e8acd80628620c1e45ee4f5f2d181d43e3ba181e33be8",
       "origin": "Illustration originale Doc-Prof du module 505."
     },
     {
       "anchor": "5.3 Liste des pièces / nomenclature",
-      "file": "log-505-notions-2-v001.svg",
+      "file": "log-505-notions-2-v001-archive.webp",
       "alt": "Produit. Référence de l’ordre. Sous-ensemble. Nombre par produit. Composant. Quantité de la pièce.",
       "caption": "La quantité de chaque pièce se calcule à partir de la version et de l’ordre.",
-      "sha256": "ccbc0e0accac57d50ca93e0a1693737d119687c9400d7e2dcf127202d0b0d49f",
+      "sha256": "e947f019c025754cb1356f45e93d3686f912052717d771def1708043882d97a3",
       "origin": "Illustration originale Doc-Prof du module 505."
     }
   ]

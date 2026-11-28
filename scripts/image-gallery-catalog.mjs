@@ -149,6 +149,7 @@ export function buildGalleryCatalog(root, files = repositoryImages(root)) {
   const indexedFiles = new Set(files)
   return files.filter(file => {
     if (familyImageCopies.has(file) || ['docs/', 'scripts/', 'tmp/'].some(prefix => file.startsWith(prefix))) return false
+    if (file.startsWith('public/assets/logistique/') && file.endsWith('-archive.webp')) return false
     if (!file.startsWith(schoolFolder)) return true
     const visual = schoolVisuals[file.slice(schoolFolder.length, -'.webp'.length)]
     const hasOriginal = visual?.source && indexedFiles.has('public' + visual.source)

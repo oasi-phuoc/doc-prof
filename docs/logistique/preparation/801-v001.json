@@ -222,18 +222,18 @@
   "visuals": [
     {
       "anchor": "1.1 SSCC (Serial Shipping Container Code)",
-      "file": "log-801-notions-1-v001.svg",
+      "file": "log-801-notions-1-v001-archive.webp",
       "alt": "GTIN. Référence de produit. SSCC. Unité logistique précise. Lot. Série à tracer.",
       "caption": "Deux palettes du même produit gardent des SSCC différents.",
-      "sha256": "1bd74b1e3a255cf40197ba7152c7f6be43d2c12d372a6fb2366781e7e735c651",
+      "sha256": "f3cba069abdc80dfd5e7f297fb3e6a7ad6de119cfe5b7da49809fdbeaaa157dc",
       "origin": "Illustration originale Doc-Prof du module 801."
     },
     {
       "anchor": "1.7 Placement des codes",
-      "file": "log-801-notions-2-v001.svg",
+      "file": "log-801-notions-2-v001-archive.webp",
       "alt": "Sur le côté de la palette, une étiquette apparaît dans la zone de 400 à 800 mm depuis la base. Une marge d'au moins 50 mm la sépare du bord vertical.",
       "caption": "Schéma de principe hors échelle. Les dimensions concernent le symbole de l’étiquette logistique GS1 sur une unité de hauteur suffisante.",
-      "sha256": "ad75b49797de790ae0722828fa85ec5190b8af0ef0db297393e8e7793bf1128c",
+      "sha256": "dd5aad94ff116595bcff261dc793efb4adf8fe007fc69487a4e4d6c11e73408d",
       "origin": "Illustration originale Doc-Prof du module 801."
     }
   ]

@@ -31,7 +31,7 @@ export const module100 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/100/commun/log-100-parcours-colis-schema-v001.svg",
+        "src": "/assets/logistique/100/100/commun/log-100-parcours-colis-schema-v001-archive.webp",
         "alt": "Recevoir, identifier, stocker puis expédier un colis, en enregistrant les informations utiles.",
         "caption": "Le mouvement du colis est suivi par des informations à chaque étape."
       },

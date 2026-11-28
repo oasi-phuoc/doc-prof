@@ -161,18 +161,18 @@
   "visuals": [
     {
       "anchor": "10.3 Convoyeurs continus",
-      "file": "log-410-notions-1-v001.svg",
+      "file": "log-410-notions-1-v001-archive.webp",
       "alt": "Entrée. Identification du bac. Transfert. Choix de la branche. Sortie. Contrôle de destination.",
       "caption": "Les zones et leur capacité permettent de comprendre le déplacement.",
-      "sha256": "afa9790a668b727f0ec1e7556ef84326ea8de435870d004868dfeaa79b0b6642",
+      "sha256": "f8364e70b7effedde820fbc58384ce6f9ef55bc106ed29a23d3ceaf347502b67",
       "origin": "Illustration originale Doc-Prof du module 410."
     },
     {
       "anchor": "10.1 Convoyeur vertical",
-      "file": "log-410-notions-2-v001.svg",
+      "file": "log-410-notions-2-v001-archive.webp",
       "alt": "Niveau départ. Zone de remise. Mouvement. Transfert prévu. Niveau arrivée. Zone de reprise.",
       "caption": "Le convoyeur transporte les seules unités prévues par la conception.",
-      "sha256": "2d67c22d9d736b1025a1e11c06e4d121a7be82ae40422ff19ef3244b63bc0b8f",
+      "sha256": "f246dac5fee725e1280a097a7e8ed437b1fbe4c131db2b9644634f9c33c427e7",
       "origin": "Illustration originale Doc-Prof du module 410."
     }
   ]

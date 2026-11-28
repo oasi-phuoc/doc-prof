@@ -37,6 +37,7 @@ const { splitLogistiquePages } = load(root + '/src/logistique/pagination.ts')
 const { blockItemsForConfig } = load(root + '/src/components/generator/sheet-items.ts')
 const { pageForA5Half } = load(root + '/src/components/generator/sheet-format.ts')
 const { applyLogistiqueWording } = load(root + '/src/logistique/wording.ts')
+const { logistiqueArchiveImageAlias, logistiqueRasterImagePath } = load(root + '/src/logistique/archive-images.ts')
 
 function config(diploma, module, kind) {
   const tag = diploma.toLowerCase()
@@ -178,11 +179,36 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
       }
       const historical = { ...full, logistiqueBankRevision: 'logistique-901-v001' }
       assert(!logistiqueHasSummary(full.exerciseType, historical.logistiqueBankRevision))
-      assert(generateLogistique(historical, 7).items.some((item) => item.theoryBlock?.src?.endsWith('.svg')))
+      assert(generateLogistique(historical, 7).items.some(({ theoryBlock }) =>
+        theoryBlock?.src?.endsWith('-archive.webp') && existsSync(`${root}/public${theoryBlock.src}`)))
       assert(!validLogistiquePages([{ ...historical, logistiqueTheoryView: 'resume' }]))
     }
   }
   assert(!validLogistiquePages([{ ...config('AFP', '101', 'maths'), logistiqueTheoryView: 'resume' }]))
+})
+
+test('les images des anciennes fiches résolvent leurs archives WebP', () => {
+  const archived = new Set()
+  for (const { units } of logistiquePublications) {
+    for (const unit of units) {
+      for (const block of [...(unit.blocks ?? []), ...(unit.summaryBlocks ?? [])]) {
+        const figures = block.kind === 'image-row' ? block.cells : block.kind === 'image' ? [block] : []
+        for (const { src } of figures) {
+          assert(!src.endsWith('.svg'), src)
+          if (src.endsWith('-archive.webp')) archived.add(src)
+        }
+      }
+    }
+  }
+  assert(archived.size > 0)
+  for (const src of archived) {
+    assert(existsSync(`${root}/public${src}`), src)
+    const old = logistiqueArchiveImageAlias(src)
+    assert(old.endsWith('.svg') && !existsSync(`${root}/public${old}`), old)
+    assert.equal(logistiqueRasterImagePath(old), src)
+    assert.equal(logistiqueRasterImagePath('/doc-prof' + old), '/doc-prof' + src)
+  }
+  assert.equal(logistiqueRasterImagePath('/logos/epca.svg'), '/logos/epca.svg')
 })
 
 test('le 306 compare les palettes de formats différents et les supports spéciaux sur des photos individuelles', () => {

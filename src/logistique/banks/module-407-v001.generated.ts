@@ -69,7 +69,7 @@ export const module407 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/407/commun/log-407-notions-1-v001.svg",
+        "src": "/assets/logistique/400/407/commun/log-407-notions-1-v001-archive.webp",
         "alt": "Moyen mobile. Parcours variables autorisés. Moyen fixe. Trajet défini par l’installation.",
         "caption": "Le choix dépend du flux et de la compatibilité avec le site."
       },
@@ -247,7 +247,7 @@ export const module407 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/407/commun/log-407-notions-2-v001.svg",
+        "src": "/assets/logistique/400/407/commun/log-407-notions-2-v001-archive.webp",
         "alt": "Identifier. Engin et configuration. Vérifier. Données de la charge. Décider. Selon documentation.",
         "caption": "Un diagramme de cours ne valide pas une opération réelle."
       },

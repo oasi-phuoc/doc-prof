@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "3.1 Stockage au sol",
-      "file": "log-403-notions-1-v001.svg",
+      "file": "log-403-notions-1-v001-archive.webp",
       "alt": "Bloc au sol. Unités regroupées. Rayonnage. Positions séparées.",
       "caption": "Une capacité élevée ne garantit pas l’accès individuel.",
-      "sha256": "b6e5547fd30113c226783e127f01ec0be0a2ce09955b4ef077e01340c0ac85a1",
+      "sha256": "0e89ef48087073b6891f1908477a48d7bff4628d16d7ac71d8e31c52aea46511",
       "origin": "Illustration originale Doc-Prof du module 403."
     },
     {
       "anchor": "3.7 Rayonnage cantilever (porte-à-faux)",
-      "file": "log-403-notions-2-v001.svg",
+      "file": "log-403-notions-2-v001-archive.webp",
       "alt": "Petits articles. Cases et bacs adaptés. Unités sur palette. Alvéoles compatibles. Articles longs. Supports conçus pour eux.",
       "caption": "Utiliser une installation validée pour les caractéristiques de la charge.",
-      "sha256": "7207b938753ed1fa72611c61b0b652e65336520949c10dce4c19067b0ad6479c",
+      "sha256": "a7256423d13aa2d01e367373e15af37d44adcd14a91ec4600a648bc4b95a5689",
       "origin": "Illustration originale Doc-Prof du module 403."
     }
   ]

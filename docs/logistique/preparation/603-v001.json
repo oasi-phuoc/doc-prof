@@ -206,18 +206,18 @@
   "visuals": [
     {
       "anchor": "Cerclage",
-      "file": "log-603-notions-1-v001.svg",
+      "file": "log-603-notions-1-v001-archive.webp",
       "alt": "Unité. Maintien des éléments. Véhicule. Arrimage de l’ensemble.",
       "caption": "La validation de l’unité ne remplace pas celle du transport.",
-      "sha256": "cb9202139cf82fdda53e924a335f9a933a852dd9610a7c954e87a38d51375fe7",
+      "sha256": "fd1f2b4e59c9f43587e6648fa8617523fda7343115f22aea7431e9fc809b0fef",
       "origin": "Illustration originale Doc-Prof du module 603."
     },
     {
       "anchor": "3.1.1 Résistance à la traction",
-      "file": "log-603-notions-2-v001.svg",
+      "file": "log-603-notions-2-v001-archive.webp",
       "alt": "Éprouvette. Section et mesure d’essai. Résultat. Force de rupture. Usage. Limite documentée.",
       "caption": "Seule la documentation applicable fixe la limite d’usage.",
-      "sha256": "cdfde4020a252ad256b09c78e5719fdafb2e06b1094780accf5105e00016740a",
+      "sha256": "5a82d9c2cf3d4700d9495c888c365d86b25f38e5e396fd82459487a70be50508",
       "origin": "Illustration originale Doc-Prof du module 603."
     }
   ]

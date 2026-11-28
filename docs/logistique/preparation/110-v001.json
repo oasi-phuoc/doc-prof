@@ -272,10 +272,10 @@
   ],
   "visual": {
     "anchor": "10.4 Données statiques et dynamiques (ERP)",
-    "file": "log-110-gestion-entrepot-schema-v001.svg",
+    "file": "log-110-gestion-entrepot-schema-v001-archive.webp",
     "alt": "Contrôler la réception — Tracer le mouvement — Préparer la sortie",
     "caption": "La fiche article relie chaque mouvement à une quantité et à un emplacement.",
-    "sha256": "51648f01aad0aaf218ea0d5ee00c7d876431617b3a291e7d6de9d1601e14eb8a",
+    "sha256": "531fe90fa82b48a16976943fa8cc1a951fa3a357926a80e182f2da41def7b69b",
     "origin": "Schéma original Doc-Prof pour le module 110."
   }
 }

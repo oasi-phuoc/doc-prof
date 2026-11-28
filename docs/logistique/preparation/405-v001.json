@@ -171,18 +171,18 @@
   "visuals": [
     {
       "anchor": "5.1 Risque d'accident",
-      "file": "log-405-notions-1-v001.svg",
+      "file": "log-405-notions-1-v001-archive.webp",
       "alt": "Danger. Constat et lieu. Protection. Éviter l’exposition. Alerte. Poste compétent.",
       "caption": "Les mesures sont définies par le site et les personnes habilitées.",
-      "sha256": "76e4d2aa00e763b67260139e1e044437531ad50e8326e10aebbb7d4b5827de0d",
+      "sha256": "b37c0a669fbcda287dfd25141e0fccff2cb3e19909e92346979e819f19ff6eb5",
       "origin": "Illustration originale Doc-Prof du module 405."
     },
     {
       "anchor": "5.4 Matières dangereuses",
-      "file": "log-405-notions-2-v001.svg",
+      "file": "log-405-notions-2-v001-archive.webp",
       "alt": "Identité. Référence et étiquette. Danger. Pictogramme et FDS. Suivi. Zone et consignes.",
       "caption": "Consulter les données du produit et respecter le plan de stockage.",
-      "sha256": "f3af24188bba1347bfd20a697de8986062877411d00933941ac43cfed342a3e2",
+      "sha256": "1b6e874a9fed490bf51bd6e9e3f3d5dc3b502eae7607ecb80fa67f2a1a44069f",
       "origin": "Illustration originale Doc-Prof du module 405."
     }
   ]

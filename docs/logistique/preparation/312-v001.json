@@ -188,18 +188,18 @@
   "visuals": [
     {
       "anchor": "12.3 Types de stocks",
-      "file": "log-312-notions-1-v001.svg",
+      "file": "log-312-notions-1-v001-archive.webp",
       "alt": "Consommation. Pièces par jour. Délai. Jours jusqu’au stock. Réserve. Aléas pris en compte.",
       "caption": "Le seuil correspond au besoin pendant le délai plus la réserve du modèle.",
-      "sha256": "3ba9cedfce8d93592d9cdfd4ac7a0ca7395f36fa3a8b0da41e1fd3bd416a329c",
+      "sha256": "57386e718b478be564ea2c8075afb366df5a9f68e57fc249f15bfbb641605985",
       "origin": "Illustration originale Doc-Prof du module 312."
     },
     {
       "anchor": "12.4 Aspect opérationnel",
-      "file": "log-312-notions-2-v001.svg",
+      "file": "log-312-notions-2-v001-archive.webp",
       "alt": "Disponible. Affectable à un besoin. Réservé. Affecté à un dossier. Bloqué. En attente de décision.",
       "caption": "Le stock utilisable dépend du dossier, de la réservation et du contrôle.",
-      "sha256": "2a5a27063fc4da5180fb7d3566b791f50b91d2b467fb263db509d3064049a399",
+      "sha256": "46f70c1c1bfa1075f9e80bbf7ea98f14d02b418412569be52b55b39fde7063f2",
       "origin": "Illustration originale Doc-Prof du module 312."
     }
   ]

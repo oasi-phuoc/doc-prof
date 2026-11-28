@@ -171,18 +171,18 @@
   "visuals": [
     {
       "anchor": "16.2–16.4 Flux global",
-      "file": "log-616-notions-1-v001.svg",
+      "file": "log-616-notions-1-v001-archive.webp",
       "alt": "Entrée. Réception et préparation. Premier tri. Région ou autre centre. Second tri. Base et tournée.",
       "caption": "La destination et le statut déterminent le prochain départ.",
-      "sha256": "2be2ee5839fcc20005373c0447e9450d5c0d477629a83f76d287411e88349e16",
+      "sha256": "cdf8d34a58e6f265084ecf0e28f59c984836c393d50196d93775531331043282",
       "origin": "Illustration originale Doc-Prof du module 616."
     },
     {
       "anchor": "16.8–16.9 Tri colis (Poste)",
-      "file": "log-616-notions-2-v001.svg",
+      "file": "log-616-notions-2-v001-archive.webp",
       "alt": "Identifier. Données et aptitudes. Orienter. Branche déterminée. Confirmer. Sortie et destination.",
       "caption": "Le routage doit rester lié à l’identifiant de l’envoi.",
-      "sha256": "3b5f404a338954becf4b984a6bfb6145eba0894abd23b3a610b5bd54c928d0b0",
+      "sha256": "cba95dab3652704f49406411df7b5b0c48b8b185b0d0541b48b9b786787b46c7",
       "origin": "Illustration originale Doc-Prof du module 616."
     }
   ]

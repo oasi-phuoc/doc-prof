@@ -55,7 +55,7 @@ export const module401 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/401/commun/log-401-notions-1-v001.svg",
+        "src": "/assets/logistique/400/401/commun/log-401-notions-1-v001-archive.webp",
         "alt": "Arrivée. Articles utilisables. Réserve. Stock mesuré. Besoin. Moment du prélèvement.",
         "caption": "Le délai et la demande fixent la couverture nécessaire."
       },
@@ -78,7 +78,7 @@ export const module401 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/401/commun/log-401-notions-2-v001.svg",
+        "src": "/assets/logistique/400/401/commun/log-401-notions-2-v001-archive.webp",
         "alt": "Réserve. Couvrir un besoin futur. Sécurité. Absorber un aléa. Transformation. Modifier la présentation.",
         "caption": "La même zone peut remplir plusieurs fonctions selon le flux."
       },

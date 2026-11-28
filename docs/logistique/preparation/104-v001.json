@@ -250,8 +250,8 @@
   ],
   "visual": {
     "anchor": "4.6 Le flux de marchandises : prestataire de services vs producteur",
-    "file": "log-104-flux-negociant-producteur-schema-v001.svg",
-    "sha256": "83e6d8d4efce08afd707a91b6c3120ba4c60549789de3132c57919d533f3c4fd",
+    "file": "log-104-flux-negociant-producteur-schema-v001-archive.webp",
+    "sha256": "d690bd2f010712e61db32a1e54e23cdb62128d081d170818badbdf15ca380126",
     "alt": "Le négociant expédie le produit reçu après stockage. Le producteur assemble d’abord les composants reçus.",
     "caption": "La transformation du produit distingue ici les deux chaînes.",
     "origin": "Schéma original Doc-Prof conçu pour ce module."

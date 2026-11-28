@@ -155,18 +155,18 @@
   "visuals": [
     {
       "anchor": "1.1 Stratégies et notions",
-      "file": "log-601-notions-1-v001.svg",
+      "file": "log-601-notions-1-v001-archive.webp",
       "alt": "Demande. Lire référence et unité. Prélèvement. Vérifier la position. Contrôle. Comparer au dossier.",
       "caption": "La trace relie les unités au dossier de la commande.",
-      "sha256": "1eef9a6fdff3dbb74b2e5dfd7ab9038fd89fb49e76a2b93399a49d1c7cae9d68",
+      "sha256": "48094c171df188eae159a6755d9ecaf026f455f64647a496f63af6771ab64e28",
       "origin": "Illustration originale Doc-Prof du module 601."
     },
     {
       "anchor": "1.3 Pick-and-Pack",
-      "file": "log-601-notions-2-v001.svg",
+      "file": "log-601-notions-2-v001-archive.webp",
       "alt": "Préparer. Articles du dossier. Emballer. Protection adaptée. Remettre. Commande identifiée.",
       "caption": "Le dossier reste identifiable lors du passage entre opérations.",
-      "sha256": "669982c77f7cfe0725029ae4ca0568b3313bd5b3ea81e060567916e843555a2b",
+      "sha256": "fb6ac4bc7a14c9a224fe9dc97ca0cdf151f3f2c0f66c9d84328c6592b67c1929",
       "origin": "Illustration originale Doc-Prof du module 601."
     }
   ]

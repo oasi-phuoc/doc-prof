@@ -65,7 +65,7 @@ export const module305 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/305/commun/log-305-notions-1-v001.svg",
+        "src": "/assets/logistique/300/305/commun/log-305-notions-1-v001-archive.webp",
         "alt": "Circulation. Repérer les trajectoires. Interface. Vérifier quai et véhicule. Accès. Appliquer la consigne.",
         "caption": "Les passages autorisés et la zone de travail restent distincts."
       },
@@ -307,7 +307,7 @@ export const module305 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/305/commun/log-305-notions-2-v001.svg",
+        "src": "/assets/logistique/300/305/commun/log-305-notions-2-v001-archive.webp",
         "alt": "Identification. Plaque et usage prévu. Contrôle. État avant opération. Décision. Validation par le site.",
         "caption": "En cas d’incertitude, arrêter et demander la vérification du poste compétent."
       },

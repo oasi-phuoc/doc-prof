@@ -73,7 +73,7 @@ export const module409 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/409/commun/log-409-notions-1-v001.svg",
+        "src": "/assets/logistique/400/409/commun/log-409-notions-1-v001-archive.webp",
         "alt": "Transpalette. Déplacement du support. Gerbeur. Transport et stockage. Transstockeur. Desserte du rayonnage.",
         "caption": "Les fonctions indiquent une famille. La documentation fixe les conditions d’usage."
       },
@@ -534,7 +534,7 @@ export const module409 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/409/commun/log-409-notions-2-v001.svg",
+        "src": "/assets/logistique/400/409/commun/log-409-notions-2-v001-archive.webp",
         "alt": "Parcours. Trajet défini. Surveillance. État du flux. Écart. Signalement prévu.",
         "caption": "Une panne est traitée par la procédure et le personnel autorisé."
       },

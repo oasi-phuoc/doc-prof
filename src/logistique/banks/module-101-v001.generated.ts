@@ -69,7 +69,7 @@ export const module101 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/101/commun/log-101-activites-logistiques-schema-v001.svg",
+        "src": "/assets/logistique/100/101/commun/log-101-activites-logistiques-schema-v001-archive.webp",
         "alt": "Chasser, transformer et consommer sont rapprochés de l’approvisionnement, de la production et de la distribution.",
         "caption": "Deux chaînes simplifiées pour comparer les activités anciennes et modernes."
       },

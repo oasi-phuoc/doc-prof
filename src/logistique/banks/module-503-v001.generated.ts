@@ -72,7 +72,7 @@ export const module503 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/503/cfc/log-503-notions-1-v001.svg",
+        "src": "/assets/logistique/500/503/cfc/log-503-notions-1-v001-archive.webp",
         "alt": "Unitaire. Faible volume et besoin précis. Par lots. Séries alternées. Masse. Volume élevé et répétable.",
         "caption": "Le type de fabrication se choisit avec les contraintes du produit."
       },
@@ -256,7 +256,7 @@ export const module503 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/503/cfc/log-503-notions-2-v001.svg",
+        "src": "/assets/logistique/500/503/cfc/log-503-notions-2-v001-archive.webp",
         "alt": "Observer. Attente et déplacements. Adapter. Essai sur une étape. Contrôler. Mêmes indicateurs.",
         "caption": "Suivre aussi la qualité et les écarts."
       },

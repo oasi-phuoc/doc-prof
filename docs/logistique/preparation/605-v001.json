@@ -171,18 +171,18 @@
   "visuals": [
     {
       "anchor": "5.1 Adressage",
-      "file": "log-605-notions-1-v001.svg",
+      "file": "log-605-notions-1-v001-archive.webp",
       "alt": "Destinataire. Nom ou organisation. Voie. Rue et numéro. Destination. NPA et localité.",
       "caption": "Vérifier les règles d’adressage en vigueur du prestataire.",
-      "sha256": "cc0783b9bbd47c1abd9e087053dee35c209bbf8425c304d784d7fe70f4b42348",
+      "sha256": "adc051a9db14e84532a6ac68389026da212d723297915bca43226b8b070bb0b7",
       "origin": "Illustration originale Doc-Prof du module 605."
     },
     {
       "anchor": "5.4 Centres de tri",
-      "file": "log-605-notions-2-v001.svg",
+      "file": "log-605-notions-2-v001-archive.webp",
       "alt": "Dépôt. Envoi identifié. Tri. Destination et traitement. Remise. Distribution ou retrait.",
       "caption": "Chaque événement utile peut être relié à l’identifiant.",
-      "sha256": "26eb2a34693e805d3380eb9f83a262f2623daa7fb7b9b8501b231b1720abf479",
+      "sha256": "73beed600f992af2251a3f1f98fb4eb7a3ff7249726111eb178d74476d3bb1e6",
       "origin": "Illustration originale Doc-Prof du module 605."
     }
   ]

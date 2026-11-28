@@ -270,7 +270,7 @@ export const module308 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/308/commun/log-308-brut-tare-net-schema-v001.svg",
+        "src": "/assets/logistique/300/308/commun/log-308-brut-tare-net-schema-v001-archive.webp",
         "alt": "La masse brute de 6,5 kg moins la tare de 0,7 kg donne une masse nette de 5,8 kg.",
         "caption": "La tare correspond ici à la masse de l’emballage vide."
       },

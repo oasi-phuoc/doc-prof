@@ -151,18 +151,18 @@
   "visuals": [
     {
       "anchor": "1.1 Définition",
-      "file": "log-501-notions-1-v001.svg",
+      "file": "log-501-notions-1-v001-archive.webp",
       "alt": "Entrées. Matières et ressources. Opérations. Transformation et montage. Sorties. Produits et écarts.",
       "caption": "Toutes les sorties sont relevées selon le processus, y compris les écarts.",
-      "sha256": "165e38bde7f1281b66cc83c0074b66eed6d6f97ca1607d6f85caa1707cf720f6",
+      "sha256": "f4e48f164d4f60b9411e43bedcfd15b051007707373b03e5949322169a316134",
       "origin": "Illustration originale Doc-Prof du module 501."
     },
     {
       "anchor": "1.4 Structure des produits",
-      "file": "log-501-notions-2-v001.svg",
+      "file": "log-501-notions-2-v001-archive.webp",
       "alt": "Produit final. Un ensemble à assembler. Sous-ensembles. Quantités à préparer. Composants. Références et unités.",
       "caption": "La structure doit correspondre à la version de l’ordre.",
-      "sha256": "e090bfa15e130fc050d9d00fe8e486c961c43a9afb418ece8c7aa3d999f9452c",
+      "sha256": "e5595893ede6b5034cea2544dd14e718cd5f5746b49ff291e2829f45d834f58d",
       "origin": "Illustration originale Doc-Prof du module 501."
     }
   ]

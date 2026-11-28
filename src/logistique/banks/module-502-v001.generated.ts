@@ -68,7 +68,7 @@ export const module502 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/502/cfc/log-502-notions-1-v001.svg",
+        "src": "/assets/logistique/500/502/cfc/log-502-notions-1-v001-archive.webp",
         "alt": "Approvisionner. Matières et composants. Desservir. Postes et encours. Remettre. Sorties conformes.",
         "caption": "Les mouvements physiques et leur enregistrement se suivent."
       },
@@ -167,7 +167,7 @@ export const module502 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/500/502/cfc/log-502-notions-2-v001.svg",
+        "src": "/assets/logistique/500/502/cfc/log-502-notions-2-v001-archive.webp",
         "alt": "Conforme. Transfert vers l’aval. Écart. Contrôle ou filière désignée.",
         "caption": "Chaque sortie suit son statut et sa destination prévue."
       },

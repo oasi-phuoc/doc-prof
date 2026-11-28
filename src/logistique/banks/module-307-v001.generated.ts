@@ -60,7 +60,7 @@ export const module307 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/307/commun/log-307-notions-1-v001.svg",
+        "src": "/assets/logistique/300/307/commun/log-307-notions-1-v001-archive.webp",
         "alt": "Quantité. Manquant ou surplus. Référence. Article ou destination. État. Dommage observable.",
         "caption": "Une description précise aide à choisir le bon contrôle."
       },
@@ -217,7 +217,7 @@ export const module307 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/300/307/commun/log-307-notions-2-v001.svg",
+        "src": "/assets/logistique/300/307/commun/log-307-notions-2-v001-archive.webp",
         "alt": "Identifier. Envoi et unité. Constater. État et moment. Suivre. Signalement et décision.",
         "caption": "Les preuves accompagnent le dossier de traitement."
       },

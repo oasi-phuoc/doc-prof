@@ -353,7 +353,7 @@ export const module106 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/100/106/commun/log-106-tri-et-filiere-schema-v001.svg",
+        "src": "/assets/logistique/100/106/commun/log-106-tri-et-filiere-schema-v001-archive.webp",
         "alt": "Identifier le déchet — Vérifier la consigne — Orienter vers la filière",
         "caption": "En cas de doute, demandez l’avis du responsable du tri."
       },

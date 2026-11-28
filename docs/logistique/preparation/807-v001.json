@@ -179,18 +179,18 @@
   "visuals": [
     {
       "anchor": "7.6 Construire les diapositives",
-      "file": "log-807-notions-1-v001.svg",
+      "file": "log-807-notions-1-v001-archive.webp",
       "alt": "Masque. Polices et éléments communs. Disposition. Zones titre et contenu. Diapositive. Données et message du jour.",
       "caption": "Une disposition lie les règles communes aux contenus du jour.",
-      "sha256": "ad56f73f2debb36e7751122e6eaf17d45de77eefdb44aa12dca248740abd47ba",
+      "sha256": "3c01ac428e03d931bde89476dba56bd7dde4e29824b42be89f4b92328529caed",
       "origin": "Illustration originale Doc-Prof du module 807."
     },
     {
       "anchor": "7.16 Animation",
-      "file": "log-807-notions-2-v001.svg",
+      "file": "log-807-notions-2-v001-archive.webp",
       "alt": "Le passage de la diapositive 1 à la diapositive 2 est une transition. Dans la deuxième diapositive, une flèche montre l'apparition d'un graphique, qui est une animation.",
       "caption": "Le passage entre écrans et l’apparition d’un objet sont deux réglages distincts.",
-      "sha256": "30bc4a53f3c1657f61b749dbbf2435a490cf87e0ca87f51a2f66bacb88b5e159",
+      "sha256": "a71f4e965f0b2f2f0792e9e11d45cd720faf662ec4c3116281e9396f884defb4",
       "origin": "Illustration originale Doc-Prof du module 807."
     }
   ]

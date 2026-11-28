@@ -132,7 +132,7 @@ export const module703 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/703/cfc/log-703-notions-1-v001.svg",
+        "src": "/assets/logistique/700/703/cfc/log-703-notions-1-v001-archive.webp",
         "alt": "Brut. CHF 4 800. Retenues. CHF 510. Net. CHF 4 290.",
         "caption": "Le coût employeur ajoute ses propres charges au brut."
       },
@@ -147,7 +147,7 @@ export const module703 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/700/703/cfc/log-703-notions-2-v001.svg",
+        "src": "/assets/logistique/700/703/cfc/log-703-notions-2-v001-archive.webp",
         "alt": "1er pilier. AVS et AI, avec les PC. 2e pilier. Prévoyance professionnelle. 3e pilier. Prévoyance individuelle.",
         "caption": "Les trois piliers couvrent des besoins complémentaires."
       },

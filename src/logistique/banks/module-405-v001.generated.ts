@@ -64,7 +64,7 @@ export const module405 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/405/commun/log-405-notions-1-v001.svg",
+        "src": "/assets/logistique/400/405/commun/log-405-notions-1-v001-archive.webp",
         "alt": "Danger. Constat et lieu. Protection. Éviter l’exposition. Alerte. Poste compétent.",
         "caption": "Les mesures sont définies par le site et les personnes habilitées."
       },
@@ -211,7 +211,7 @@ export const module405 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/400/405/commun/log-405-notions-2-v001.svg",
+        "src": "/assets/logistique/400/405/commun/log-405-notions-2-v001-archive.webp",
         "alt": "Identité. Référence et étiquette. Danger. Pictogramme et FDS. Suivi. Zone et consignes.",
         "caption": "Consulter les données du produit et respecter le plan de stockage."
       },

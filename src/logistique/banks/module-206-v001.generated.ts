@@ -99,7 +99,7 @@ export const module206 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/206/commun/log-206-emetteur-recepteur-schema-v001.svg",
+        "src": "/assets/logistique/200/206/commun/log-206-emetteur-recepteur-schema-v001-archive.webp",
         "alt": "L’accueil transmet le quai 13 par radio. Le chauffeur répète le quai et la référence dans l’autre sens.",
         "caption": "La confirmation porte sur les données reprises par le chauffeur, par exemple le quai et la référence du dossier."
       },
@@ -149,7 +149,7 @@ export const module206 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/206/commun/log-206-ecoute-active-schema-v001.svg",
+        "src": "/assets/logistique/200/206/commun/log-206-ecoute-active-schema-v001-archive.webp",
         "alt": "1. Encourager — Laisser exposer la demande. 2. Clarifier — Reformuler les points utiles. 3. Confirmer — Résumer et fixer la suite.",
         "caption": "La reformulation porte sur la référence, la demande ou le délai avant une action."
       },
@@ -269,7 +269,7 @@ export const module206 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/200/206/commun/log-206-questions-adaptees-schema-v001.svg",
+        "src": "/assets/logistique/200/206/commun/log-206-questions-adaptees-schema-v001-archive.webp",
         "alt": "Question ouverte — Quel incident a retardé la tournée ?. Question fermée — Le départ est-il confirmé pour 14 h ?.",
         "caption": "Une question ouverte explore un fait. Une question fermée confirme une information."
       },

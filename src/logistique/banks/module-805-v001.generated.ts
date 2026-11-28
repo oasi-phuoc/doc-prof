@@ -422,7 +422,7 @@ export const module805 = [
       },
       {
         "kind": "image",
-        "src": "/assets/logistique/800/805/cfc/log-805-structure-rapport-schema-v001.svg",
+        "src": "/assets/logistique/800/805/cfc/log-805-structure-rapport-schema-v001-archive.webp",
         "alt": "Les styles Titre 1 et Titre 2 d’un rapport alimentent les deux niveaux du sommaire.",
         "caption": "Une table des matières automatique reprend les titres et leurs niveaux."
       },
