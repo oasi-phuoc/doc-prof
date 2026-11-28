@@ -285,6 +285,7 @@ import { module504 as photoProduction504 } from './banks/module-504-v004.generat
 import { module601 as photoDistribution601 } from './banks/module-601-v004.generated.ts'
 import { module602 as photoDistribution602 } from './banks/module-602-v004.generated.ts'
 import { module603 as photoDistribution603 } from './banks/module-603-v004.generated.ts'
+import { module604 as photoDistribution604 } from './banks/module-604-v004.generated.ts'
 import { logistiquePhotoExercises } from './banks/questions-photo-v023'
 import { module306 as independentPalletPhotos306 } from './banks/module-306-v006.generated.ts'
 import { module403 as independentStoragePhotos403 } from './banks/module-403-v007.generated.ts'
@@ -753,6 +754,8 @@ const clearCapacityWordingPublication: LogistiquePublication = {
   revision: 'logistique-capacites-formulations-v029',
   units: reviewLogistiqueMathsWording(clearFoundationWordingPublication.units, logistiqueCapacityWordingRules),
 }
+const distributionChannelsPublication = reviewedIllustrationPublication(clearCapacityWordingPublication,
+  'logistique-canaux-illustres-v030', photoDistribution604)
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -864,6 +867,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearVerificationWordingPublication,
   clearFoundationWordingPublication,
   clearCapacityWordingPublication,
+  distributionChannelsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

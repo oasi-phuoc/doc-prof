@@ -1,0 +1,107 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-604-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "4.1 Canaux de vente",
+      "file": "log-604-canal-de-vente-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-canal-de-vente-photo-v010.webp",
+      "alt": "À la torréfaction, l’équipe prépare le paquet demandé par une commande passée en ligne.",
+      "caption": "Cette torréfaction utilise sa boutique en ligne pour recevoir des commandes.",
+      "sha256": "b578d429bf2a7e09b1c3b5d333b8063acaf05df14149bc21979598db4cb02776",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "replaces": "log-201-client-photo-v002.webp"
+    },
+    {
+      "anchor": "4.1.1 Vente directe",
+      "file": "log-604-canal-direct-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-canal-direct-photo-v010.webp",
+      "alt": "Le torréfacteur remet son propre café à un client au comptoir de l’atelier.",
+      "caption": "Le producteur vend son café à la personne qui va le consommer.",
+      "sha256": "9f0c4d83e7eedead0cd9b581ea9c14b95bbfb686c9c189632695deb028238e4a",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Dans un {g}canal direct{/g}, la torréfaction prend elle-même la commande et remet le produit au client. Ce circuit peut passer par le comptoir de l’atelier ou par la boutique en ligne du producteur."
+    },
+    {
+      "anchor": "4.1.2 Vente indirecte",
+      "file": "log-604-canal-indirect-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-canal-indirect-photo-v010.webp",
+      "alt": "Une employée du magasin met en rayon du café reçu du producteur et une cliente prend un paquet.",
+      "caption": "Le magasin reçoit le café et le revend ensuite à sa cliente.",
+      "sha256": "a98234e7bcfcd48f6cf5e1576aecc5a33139ff6db8a6f584bcd8c1fed617788f",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Dans un {g}canal indirect{/g}, le café passe par un {g}intermédiaire{/g}. Le torréfacteur vend au commerce, puis le commerce vend au client. Un grossiste peut ajouter une étape entre le torréfacteur et le magasin."
+    },
+    {
+      "anchor": "4.2.2 À plusieurs niveaux",
+      "file": "log-604-reseau-de-distribution-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-reseau-de-distribution-photo-v010.webp",
+      "alt": "Des camionnettes relient le dépôt régional aux commerces des environs.",
+      "caption": "Les tournées relient le dépôt régional aux points de vente des environs.",
+      "sha256": "879f205cc0ecd4f62ea49564d78aac1be29c55e9af90b51b531d85db8e4dfb56",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}réseau de distribution{/g} relie les sites de production, les lieux de stockage et les clients. Un dépôt régional rapproche le stock des magasins et permet de regrouper des livraisons sur une tournée."
+    },
+    {
+      "anchor": "Incoterms 2020",
+      "file": "log-604-incoterms-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-incoterms-photo-v010.webp",
+      "alt": "Deux partenaires examinent les conditions de livraison d’un envoi avant son transport.",
+      "caption": "Les partenaires précisent les coûts et le moment où le risque change de responsable.",
+      "sha256": "4ee0a2564b348fdcee5648ca878237aa795086f2aed742f7bbec060a8882df9c",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Les {g}Incoterms 2020{/g} précisent qui organise et paie certaines étapes et à quel moment le risque passe du vendeur à l’acheteur. Le contrat indique la règle Incoterms et le lieu convenu."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "4.1 Canaux de vente",
+      "file": "log-604-canal-direct-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-canal-direct-photo-v010.webp",
+      "alt": "Le torréfacteur remet son propre café à un client au comptoir de l’atelier.",
+      "caption": "Le producteur vend son café à la personne qui va le consommer.",
+      "sha256": "9f0c4d83e7eedead0cd9b581ea9c14b95bbfb686c9c189632695deb028238e4a",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Dans un {g}canal direct{/g}, la torréfaction prend elle-même la commande et remet le produit au client. Ce circuit peut passer par le comptoir de l’atelier ou par la boutique en ligne du producteur.",
+      "replaces": "log-201-client-photo-v002.webp"
+    },
+    {
+      "anchor": "4.1 Canaux de vente",
+      "file": "log-604-canal-indirect-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-canal-indirect-photo-v010.webp",
+      "alt": "Une employée du magasin met en rayon du café reçu du producteur et une cliente prend un paquet.",
+      "caption": "Le magasin reçoit le café et le revend ensuite à sa cliente.",
+      "sha256": "a98234e7bcfcd48f6cf5e1576aecc5a33139ff6db8a6f584bcd8c1fed617788f",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le même café peut aussi passer par un {g}intermédiaire{/g}. Le client achète alors au magasin, qui avait commandé le café au producteur ou à un grossiste.",
+      "endOfSection": true
+    },
+    {
+      "anchor": "4.2 Distribution (répartition)",
+      "file": "log-604-reseau-de-distribution-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-reseau-de-distribution-photo-v010.webp",
+      "alt": "Des camionnettes relient le dépôt régional aux commerces des environs.",
+      "caption": "Les tournées relient le dépôt régional aux points de vente des environs.",
+      "sha256": "879f205cc0ecd4f62ea49564d78aac1be29c55e9af90b51b531d85db8e4dfb56",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}réseau de distribution{/g} relie les sites de production, les lieux de stockage et les clients. Un dépôt régional rapproche le stock des magasins et permet de regrouper des livraisons sur une tournée.",
+      "replaces": "log-612-cross-dock-photo-v002.webp"
+    },
+    {
+      "anchor": "4.5 Exemple",
+      "file": "log-604-incoterms-photo-v010.webp",
+      "path": "assets/logistique/600/604/cfc/log-604-incoterms-photo-v010.webp",
+      "alt": "Deux partenaires examinent les conditions de livraison d’un envoi avant son transport.",
+      "caption": "Les partenaires précisent les coûts et le moment où le risque change de responsable.",
+      "sha256": "4ee0a2564b348fdcee5648ca878237aa795086f2aed742f7bbec060a8882df9c",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Pour un envoi à l’étranger, les {g}Incoterms 2020{/g} définissent les coûts de livraison et le transfert des risques. Avec {g}EXW{/g}, le vendeur met la marchandise à disposition au lieu convenu. Avec {g}DDP{/g}, il l’achemine au lieu convenu et prend en charge le dédouanement à l’importation.",
+      "endOfSection": true
+    }
+  ]
+}
