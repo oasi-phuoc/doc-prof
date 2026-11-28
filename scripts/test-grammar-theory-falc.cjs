@@ -13,6 +13,8 @@ const { theorySpacerDivisor } = load(root + '/src/francais/grammar-theory.ts')
 const { buildWorksheets } = load(root + '/src/math/generate.ts')
 const { defaultPage } = load(root + '/src/math/catalog.ts')
 const { pageForA5Half } = load(root + '/src/components/generator/sheet-format.ts')
+const { typeChoicesForBlock } = load(root + '/src/components/generator/generator-derived.ts')
+const { subthemesForTopicAll } = load(root + '/src/grammaire/exercises/catalog-exercises.ts')
 const { grammarScenarios } = load(root + '/src/grammaire/exercises/parcours.ts')
 const { validateTcfExercise } = load(root + '/src/tcf/validate.ts')
 const { collectWorksheetTranscriptions } = load(root + '/src/tcf/transcriptions.ts')
@@ -139,7 +141,11 @@ assert.deepEqual(mixedTheory.flatMap(sheet => sheet.items), buildWorksheets([etr
 assert.equal(mixed[0].blocks[0].sourceBlockIndex, 0)
 assert.equal(mixed.at(-1).blocks[0].sourceBlockIndex, 2)
 
-for (const { type, stages } of grammarScenarios) {
+for (const { type, subthemeId, stages } of grammarScenarios) {
+  const subtheme = subthemesForTopicAll(type.topic).find(subtheme => subtheme.id === subthemeId)
+  assert(subtheme, `${type.id} — sous-thème introuvable`)
+  const choices = typeChoicesForBlock('grammaire', { topic: type.topic, exerciseType: subtheme.theoryTypeIds[0] })
+  assert(choices.some(choice => choice.id === type.id), `${type.id} — absent du menu`)
   assert.deepEqual(stages.map(({ exercise }) => exercise.competence), ['CE', 'CO', 'PE', 'PO'])
   for (const { exercise } of stages) assert.deepEqual(validateTcfExercise(exercise).errors, [])
   const config = { ...defaultPage('grammaire'), topic: type.topic, exerciseType: type.id, count: 1 }

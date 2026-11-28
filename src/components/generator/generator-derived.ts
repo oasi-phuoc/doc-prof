@@ -152,11 +152,13 @@ export function typeChoicesForBlock(
       return exerciseTypeById[id]
     }).filter((t): t is NonNullable<typeof t> => Boolean(t))
     const graded=GRAMMAR_NEW_PILOT_TYPES.filter(type=>grammarBanksForType(type.id).some(bank=>bank.subthemeId===sub.id))
+    const scenarios = grammarScenarios
+      .filter(scenario => scenario.type.topic === sub.topic && scenario.subthemeId === sub.id)
+      .map(scenario => scenario.type)
     if(['c1','c2','c3'].includes(sub.id)){
       const ids=[...new Set(GRAMMAR_PILOT_BANKS.filter(b=>b.subthemeId===sub.id).map(b=>b.activityId))]
-      return [...theory,...ids.map(id=>exerciseTypeById[id]).filter((t):t is NonNullable<typeof t>=>Boolean(t))]
+      return [...theory, ...scenarios, ...ids.map(id=>exerciseTypeById[id]).filter((t):t is NonNullable<typeof t>=>Boolean(t))]
     }
-    const scenarios = grammarScenarios.filter(scenario => scenario.subthemeId === sub.id).map(scenario => scenario.type)
     const choices=[...theory, ...scenarios, ...practice, ...graded]
     if(sub.id==='famille'){
       // Family readings use Photo de famille; writing remains last.

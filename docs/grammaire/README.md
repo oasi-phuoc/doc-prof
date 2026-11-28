@@ -39,7 +39,7 @@ Les sept banques ordinaires des thèmes d’introduction ont été complétées 
 
 ## Communication
 
-Les parcours en situation relient les quatre compétences autour d’une même démarche. Cinq parcours sont disponibles en A1 ou A2. Ils couvrent le cabinet dentaire, le règlement d’un immeuble, un changement de trajet, un retour au service après-vente et un projet de formation. [Méthode et accès aux parcours](implementation/parcours-situations.md)
+Onze parcours en situation relient les quatre compétences autour d’une démarche du quotidien. Quatre sont proposés au niveau A1 et sept au niveau A2. On peut notamment réserver à l’hôtel, organiser un dépannage, retirer une carte à l’université, visiter un logement, déposer des dons et envoyer un recommandé. [Méthode et accès aux parcours](implementation/parcours-situations.md)
 
 Dans **Grammaire → Conjuguer au présent → Verbes modaux**, le menu **Type** propose **Production orale · Image unique** et **Production orale · 4 images en séquence**. Les deux formats proposent de changer un billet de train ou de s’inscrire à un cours de français. L’image unique revient en deuxième position dans chaque séquence, avec les mêmes personnages et le même décor. Les images numérotées reprennent le rendu TCF CSC et le récit modèle apparaît au corrigé. [Situations et modèles](../../src/grammaire/exercises/communication.ts)
 

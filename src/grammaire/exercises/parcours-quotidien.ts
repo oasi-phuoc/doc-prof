@@ -264,4 +264,268 @@ const formation = dailyScenario({
   },
 })
 
-export const dailyGrammarScenarios: readonly GrammarScenario[] = [metro, immeuble, retour, formation]
+const hotel = dailyScenario({
+  id: 'gram-parcours-reserver-hotel-a1',
+  level: 'A1',
+  topic: 'gram-temps',
+  subthemeId: 'e3',
+  title: 'Réserver une nuit à l’hôtel',
+  read: {
+    title: 'Message de votre ami',
+    text: 'Nous sommes deux. Nous arrivons le 12 juin.\nNous repartons le 13 juin. Nous voulons une chambre pour deux.\nTu peux contacter l’hôtel de la Plage ?',
+    questions: [
+      choice('Combien de personnes vont à l’hôtel ?', 'Deux.', ['Une.', 'Trois.']),
+      choice('Les deux personnes arrivent quel jour ?', 'Le 12 juin.', ['Le 13 juin.', 'Le 14 juin.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-hotel-piste201',
+    label: 'Appel à l’hôtel',
+    questions: [
+      choice('La personne demande quel type de chambre ?', 'Une chambre double.', ['Une chambre simple.', 'Une chambre familiale.']),
+      choice('Quelles chambres sont disponibles ?', 'Des chambres simples.', ['Des chambres doubles.', 'Des chambres familiales.']),
+    ],
+  },
+  write: {
+    type_exercice: 'email_reponse',
+    consigne: 'Écrivez à la réception pour demander deux chambres.',
+    support: {
+      email_recu: { de: 'Hôtel de la Plage', objet: 'Votre séjour', texte: 'Bonjour. Vous pouvez faire votre demande par courriel. Indiquez les dates, le nombre et le type de chambres.' },
+      consigne: 'Saluez. Demandez une chambre pour chaque personne. Utilisez le type de chambre entendu. Indiquez les dates et écrivez « pour une nuit ». Remerciez.',
+      nb_mots: { min: 18, max: 40 },
+      reponse_modele: 'Bonjour, je voudrais réserver deux chambres simples pour une nuit, du 12 au 13 juin. Est-ce possible ? Merci pour votre réponse.',
+    },
+  },
+  speak: {
+    situation: 'Vous appelez l’hôtel. Demandez une chambre pour chaque personne. Donnez les dates de votre séjour.\nRéception. Demandez la durée et proposez de confirmer la réservation.',
+    repliques: [
+      { locuteur: 'eleve', texte: 'Bonjour. Je voudrais deux chambres simples du 12 au 13 juin.' },
+      { locuteur: 'examinateur', texte: 'C’est pour une nuit ?' },
+      { locuteur: 'eleve', texte: 'Oui, pour une nuit. Est-ce que les deux chambres sont libres ?' },
+      { locuteur: 'examinateur', texte: 'Oui. Je peux confirmer votre réservation.' },
+    ],
+  },
+})
+
+const serrure = dailyScenario({
+  id: 'gram-parcours-serrure-en-panne-a1',
+  level: 'A1',
+  topic: 'gram-present',
+  subthemeId: 'a8',
+  title: 'Demander de l’aide pour une porte bloquée',
+  read: {
+    title: 'Note dans le hall de l’immeuble',
+    text: 'Pour un problème de serrure, appelez Répare Serrure.\nPréparez votre adresse et votre numéro de téléphone.\nVous pouvez attendre dans la loge du gardien.',
+    questions: [
+      choice('Vous appelez quel service ?', 'Répare Serrure.', ['L’agence de location.', 'Le service des eaux.']),
+      choice('Vous pouvez attendre où ?', 'Dans la loge du gardien.', ['Dans le local à vélos.', 'Devant le garage.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-problemes-domestiques-piste060',
+    label: 'Appel au service de dépannage',
+    questions: [
+      choice('Le serrurier peut venir à quelle heure ?', 'À 14 heures.', ['À 9 heures.', 'À 10 heures.']),
+      choice('Qu’est-ce que le serrurier fait avant de venir ?', 'Il téléphone à la cliente.', ['Il appelle le gardien.', 'Il envoie un courriel.']),
+    ],
+  },
+  write: {
+    type_exercice: 'sms_reponse',
+    consigne: 'Prévenez le gardien par SMS.',
+    support: {
+      expediteur: 'Le gardien',
+      sms_recu: 'Bonjour, quel est le problème ? Le serrurier peut venir quand ?',
+      consigne: 'Expliquez le problème de serrure avec « ne … pas ». Donnez l’heure du dépannage. Demandez si vous pouvez attendre dans la loge.',
+      nb_mots: { min: 18, max: 40 },
+      reponse_modele: 'Bonjour, ma serrure ne marche pas. Le serrurier peut venir à 14 heures. Est-ce que je peux attendre dans votre loge ? Merci.',
+    },
+  },
+  speak: {
+    situation: 'Le serrurier vous téléphone. Expliquez le problème et confirmez l’heure. Dites où vous attendez.\nSerrurier. Demandez ce qui ne marche pas et où retrouver la personne.',
+    repliques: [
+      { locuteur: 'examinateur', texte: 'Bonjour. Qu’est-ce qui ne marche pas ?' },
+      { locuteur: 'eleve', texte: 'Ma serrure ne marche pas. Vous venez à 14 heures ?' },
+      { locuteur: 'examinateur', texte: 'Oui. Où est-ce que je peux vous retrouver ?' },
+      { locuteur: 'eleve', texte: 'Je vous attends dans la loge du gardien. Merci.' },
+    ],
+  },
+})
+
+const carteEtudiant = dailyScenario({
+  id: 'gram-parcours-carte-etudiant-a1',
+  level: 'A1',
+  topic: 'gram-questions',
+  subthemeId: 'c1',
+  title: 'Retirer sa carte à l’université',
+  read: {
+    title: 'Votre carte d’étudiant',
+    text: 'Prenez le formulaire à l’accueil.\nRemplissez le formulaire et apportez-le au secrétariat.\nLa carte est gratuite. Elle permet d’entrer à l’université. Elle permet aussi de s’inscrire à la bibliothèque.\nUn amphi est une grande salle de cours.',
+    questions: [
+      choice('Le formulaire est où ?', 'À l’accueil.', ['À la bibliothèque.', 'Dans la salle de cours.']),
+      choice('La carte coûte combien ?', 'Elle est gratuite.', ['Elle coûte 5 euros.', 'Elle coûte 10 euros.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-universite-ecole-piste072',
+    label: 'Échange au secrétariat',
+    questions: [
+      choice('Le cours d’économie a lieu où ?', 'Dans l’amphi A12.', ['Dans l’amphi A21.', 'Dans l’amphi B12.']),
+      choice('À la fin, Yoko vient chercher sa carte à quelle heure ?', 'À 11 heures.', ['À 9 heures.', 'À 10 heures.']),
+    ],
+  },
+  write: {
+    type_exercice: 'email_reponse',
+    consigne: 'Répondez au secrétariat pour confirmer votre passage.',
+    support: {
+      email_recu: { de: 'Secrétariat de l’université', objet: 'Retrait de votre carte', texte: 'Bonjour Yoko. Merci de nous confirmer votre heure de passage demain.' },
+      consigne: 'Vous écrivez à la place de Yoko. Confirmez l’heure entendue. Demandez si le secrétariat a votre formulaire. Commencez la question par « Est-ce que ». Remerciez.',
+      nb_mots: { min: 18, max: 40 },
+      reponse_modele: 'Bonjour, je suis Yoko Sumida. Je viens demain à 11 heures pour ma carte. Est-ce que vous avez mon formulaire ? Merci. Bonne journée.',
+    },
+  },
+  speak: {
+    situation: 'Au secrétariat, présentez-vous et demandez votre carte. Vérifiez aussi la salle de votre cours.\nSecrétariat. Demandez le nom et confirmez la salle du cours d’économie.',
+    repliques: [
+      { locuteur: 'eleve', texte: 'Bonjour. Est-ce que je peux retirer ma carte ?' },
+      { locuteur: 'examinateur', texte: 'Oui. Vous vous appelez comment ?' },
+      { locuteur: 'eleve', texte: 'Yoko Sumida. Est-ce que le cours d’économie est dans l’amphi A12 ?' },
+      { locuteur: 'examinateur', texte: 'Oui, le cours est dans l’amphi A12. Voici votre carte.' },
+    ],
+  },
+})
+
+const studio = dailyScenario({
+  id: 'gram-parcours-visiter-studio-a2',
+  level: 'A2',
+  topic: 'gram-temps',
+  subthemeId: 'e2',
+  title: 'Préparer la visite d’un logement',
+  read: {
+    title: 'Annonce de location',
+    text: 'Studio à louer au rez-de-chaussée.\nPour visiter, appelez Mme Norin, la gardienne.\nAttendez devant l’entrée de l’immeuble.',
+    questions: [
+      choice('À quel étage se trouve le studio ?', 'Au rez-de-chaussée.', ['Au premier étage.', 'Au deuxième étage.']),
+      choice('Qui faut-il appeler pour visiter le studio ?', 'La gardienne.', ['L’agence.', 'Un voisin.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-logement-a2-piste_022',
+    label: 'Appel à la gardienne',
+    questions: [
+      choice('Quand aura lieu la visite ?', 'Demain à 16 heures.', ['Demain à 14 heures.', 'Aujourd’hui à 16 heures.']),
+      choice('Que faut-il apporter pour la visite ?', 'Le dossier complet.', ['Le contrat de location signé.', 'Un reçu de paiement.']),
+    ],
+  },
+  write: {
+    type_exercice: 'email_reponse',
+    consigne: 'Répondez à l’agence après votre appel à la gardienne.',
+    support: {
+      email_recu: { de: 'Agence de location', objet: 'Votre visite du studio', texte: 'Bonjour. Avez-vous pu parler à la gardienne ? Dites-nous quand vous venez visiter le studio.' },
+      consigne: 'Confirmez la visite avec le jour et l’heure entendus. Dites où vous attendez. Demandez quels documents préparer.',
+      nb_mots: { min: 30, max: 60 },
+      reponse_modele: 'Bonjour, j’ai parlé à Mme Norin. Je confirme ma présence demain à 16 heures pour la visite du studio. Je vais attendre devant l’entrée de l’immeuble. Pouvez-vous me dire quels documents mettre dans mon dossier ? Merci pour votre aide.',
+    },
+  },
+  speak: {
+    situation: 'Vous retrouvez la gardienne devant l’immeuble. Présentez-vous, rappelez l’heure de la visite et demandez quand montrer votre dossier.\nGardienne. Confirmez l’heure et dites quand vous pourrez regarder le dossier.',
+    repliques: [
+      { locuteur: 'eleve', texte: 'Bonjour, je suis Alex. Je viens pour la visite de 16 heures.' },
+      { locuteur: 'examinateur', texte: 'Bonjour Alex, oui, la visite va commencer.' },
+      { locuteur: 'eleve', texte: 'J’ai mon dossier. Est-ce que je peux vous le montrer maintenant ?' },
+      { locuteur: 'examinateur', texte: 'Gardez-le pour le moment. Je le regarderai après la visite.' },
+    ],
+  },
+})
+
+const don = dailyScenario({
+  id: 'gram-parcours-donner-objets-a2',
+  level: 'A2',
+  topic: 'gram-avenir',
+  subthemeId: 'futur-proche',
+  title: 'Donner des objets à une association',
+  read: {
+    title: 'Préparer la collecte de samedi',
+    text: 'La collecte a lieu samedi, de 10 heures à midi, à l’atelier.\nVous donnez un vélo, deux chaises et des livres.\nLe vélo a un pneu à changer.',
+    questions: [
+      choice('Quelle pièce du vélo faut-il changer ?', 'Un pneu.', ['La chaîne.', 'La selle.']),
+      choice('À quel moment pouvez-vous déposer les objets ?', 'Samedi matin.', ['Samedi après-midi.', 'Dimanche matin.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-vie-associative-a2-piste_079',
+    label: 'Discussion à propos des dons',
+    questions: [
+      choice('Quels objets l’association accepte-t-elle aussi ?', 'Un vélo et des chaises.', ['Un lit et des armoires.', 'Des appareils ménagers et des tables.']),
+      choice('Que fait l’association avant de vendre les objets ?', 'Elle répare les objets.', ['Elle les rapporte chez les gens.', 'Elle les expose dans la rue.']),
+    ],
+  },
+  write: {
+    type_exercice: 'email_reponse',
+    consigne: 'Écrivez à l’association pour préparer le dépôt.',
+    support: {
+      email_recu: { de: 'Équipe de la collecte', objet: 'Votre dépôt de samedi', texte: 'Bonjour. Dites-nous à quelle heure vous comptez passer. Précisez quels objets vous allez apporter.' },
+      consigne: 'Proposez une heure. Nommez les objets acceptés et précisez l’état du vélo. Demandez où le déposer. Utilisez « Je vais apporter ».',
+      nb_mots: { min: 30, max: 60 },
+      reponse_modele: 'Bonjour, je vais passer samedi à 11 heures. Je vais apporter un vélo, deux chaises et des livres. Le vélo a un pneu à changer. Pouvez-vous me dire où je peux le déposer dans l’atelier ? Merci.',
+    },
+  },
+  speak: {
+    situation: 'Vous arrivez à l’atelier. Expliquez ce que vous allez donner. Signalez le pneu à changer et demandez où déposer le vélo.\nBénévole. Demandez ce que la personne apporte et indiquez où poser les objets.',
+    repliques: [
+      { locuteur: 'examinateur', texte: 'Bonjour, qu’est-ce que vous allez nous donner ?' },
+      { locuteur: 'eleve', texte: 'Deux chaises, des livres et un vélo. Il a un pneu à changer.' },
+      { locuteur: 'examinateur', texte: 'Merci. Nous allons réparer le vélo avant de le vendre.' },
+      { locuteur: 'eleve', texte: 'D’accord. Où est-ce que je peux le déposer ?' },
+      { locuteur: 'examinateur', texte: 'Posez-le près de la porte, s’il vous plaît.' },
+    ],
+  },
+})
+
+const poste = dailyScenario({
+  id: 'gram-parcours-lettre-recommandee-a2',
+  level: 'A2',
+  topic: 'gram-questions',
+  subthemeId: 'c3',
+  title: 'Envoyer une lettre recommandée',
+  read: {
+    title: 'Message du centre de formation',
+    text: 'Envoyez votre dossier. Il doit arriver cette semaine.\nFaites une copie du dossier.\nGardez la preuve que le centre a reçu votre lettre.',
+    questions: [
+      choice('Quand le centre doit-il recevoir le dossier ?', 'Cette semaine.', ['À la fin du mois.', 'La semaine prochaine.']),
+      choice('Que faut-il garder après l’envoi ?', 'Un document qui prouve la réception.', ['Le formulaire vide.', 'Une enveloppe neuve.']),
+    ],
+  },
+  listen: {
+    track: 'gram-co-demarches-administratives-a2-piste_030',
+    label: 'Échange au guichet de la poste',
+    questions: [
+      choice('Quel document la personne va-t-elle recevoir ?', 'Un accusé de réception.', ['Une nouvelle enveloppe.', 'Un formulaire d’adresse.']),
+      choice('Que montre ce document ?', 'Que le destinataire a reçu la lettre.', ['Que la lettre attend au guichet.', 'Que la lettre est retournée à l’expéditeur.']),
+    ],
+  },
+  write: {
+    type_exercice: 'email_reponse',
+    consigne: 'Écrivez au centre avant votre passage à la poste.',
+    support: {
+      email_recu: { de: 'Centre de formation', objet: 'Envoi de votre dossier', texte: 'Bonjour. Comment allez-vous envoyer votre dossier ? Pouvez-vous nous transmettre la preuve après la réception ?' },
+      consigne: 'Précisez le type d’envoi entendu. Nommez le document que vous allez recevoir. Demandez à quelle adresse électronique envoyer la photo.',
+      nb_mots: { min: 30, max: 60 },
+      reponse_modele: 'Bonjour, je vais envoyer mon dossier par lettre recommandée. Je recevrai un accusé de réception qui montre que vous avez reçu le dossier. À quelle adresse électronique puis-je envoyer la photo de ce document ? Merci pour votre réponse.',
+    },
+  },
+  speak: {
+    situation: 'Au guichet de la poste, demandez une lettre recommandée. Demandez quel document vous allez recevoir et ce qu’il prouve.\nPoste. Expliquez où arrive le document et à quoi il sert.',
+    repliques: [
+      { locuteur: 'eleve', texte: 'Bonjour, je voudrais envoyer ce dossier par lettre recommandée.' },
+      { locuteur: 'examinateur', texte: 'D’accord.' },
+      { locuteur: 'eleve', texte: 'Quel document vais-je recevoir ?' },
+      { locuteur: 'examinateur', texte: 'Vous recevrez un accusé de réception chez vous.' },
+      { locuteur: 'eleve', texte: 'Qu’est-ce que ce document prouve ?' },
+      { locuteur: 'examinateur', texte: 'Il prouve que le destinataire a reçu votre lettre.' },
+    ],
+  },
+})
+
+export const dailyGrammarScenarios: readonly GrammarScenario[] = [
+  metro, immeuble, retour, formation, hotel, serrure, carteEtudiant, studio, don, poste,
+]
