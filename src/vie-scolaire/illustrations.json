@@ -107,9 +107,8 @@
     "caption": "Au secrétariat, une personne répond au téléphone."
   },
   "papeterie/chercher-un-cahier": {
-    "source": "/lib/images/tcf/qcm-audit/qcm-a2-rayon-papeterie.png",
-    "alt": "Des cahiers de plusieurs formats sont rangés sur un rayon de papeterie.",
-    "sha256": "73a8188e560032ba1b54d2913c33be990163322a21a1236ed0dd14fe0e6f5500"
+    "alt": "Dans une papeterie, une personne compare un grand cahier vert et un petit cahier rouge.",
+    "sha256": "3f519a2d252609c31b72bc753980075083a2ff4fe39987da98d1c10e71f28f55"
   },
   "papeterie/demander-au-vendeur": {
     "alt": "La cliente touche le grand cahier. Le vendeur lui présente deux formats sur le comptoir.",
@@ -120,9 +119,8 @@
     "sha256": "2082c7285c2ba1db048aa8f579696ba581b54f1d843eecf6a48c58fab80c130e"
   },
   "immeuble/lire-lavis": {
-    "source": "/lib/images/tcf/qcm-audit/qcm-hist1-reglement-hall.png",
-    "alt": "Un avis avec des pictogrammes est affiché près des boîtes aux lettres.",
-    "sha256": "bccb5b6536e8b3b192027ad3023aebf9cfc89fd3e4c1d461e3a5292f4d567596",
+    "alt": "Une habitante lit un avis affiché près des boîtes aux lettres dans le hall de l’immeuble.",
+    "sha256": "7b98cddee529693a033a362798dcb1b4b59c75c49fa330c9a93624d8acfa9100",
     "caption": "L’avis est affiché dans le hall."
   },
   "immeuble/garder-le-passage-libre": {
@@ -130,9 +128,8 @@
     "sha256": "77eebc6ff449dd0d2788ee8b622ab8bcc9c63783b5eccd9dc481cbee29b5ae50"
   },
   "immeuble/ranger-le-velo": {
-    "source": "/lib/images/tcf/qcm-audit/co306-local-velos-dessine.webp",
-    "alt": "Des vélos sont rangés dans un local.",
-    "sha256": "518b7c34a997a219bbd05274c3105446473a3fc614cdb16c2a2047b48319996c",
+    "alt": "Une personne pousse un vélo bleu vers les places libres du local à vélos.",
+    "sha256": "a9d34442d2d82e46a4c373f39faaff08134f34e32dd73fcca6d08cd5fd0dd480",
     "caption": "Les vélos sont rangés dans le local."
   },
   "immeuble/parler-avec-un-voisin": {
@@ -250,9 +247,8 @@
     "sha256": "b1a742ae6795f7a80b62010065bff59eea6a165964e86887507f9c939f273cb3"
   },
   "lieux/entrer-a-la-bibliotheque": {
-    "source": "/lib/images/grammaire/communication/f10-02-un-lecteur-et-une-bibliothecaire-regardent-un-livre-illustre.webp",
-    "alt": "Deux personnes regardent un livre ouvert près des rayons de la bibliothèque.",
-    "sha256": "bfaecc5624d61fd0d2ca21349afbd4a257ac857242e64f6ea53d7e4ddcca3614"
+    "alt": "Une personne présente un livre bleu à la bibliothécaire. Une carte est posée sur le comptoir.",
+    "sha256": "16560202e830d87e50aae6b453783bb9cf93dc78bfccae9f6ed2e95f0f99cdba"
   },
   "quotidien/se-lever": {
     "alt": "En pyjama bleu, un jeune pose les pieds par terre et appuie sur son réveil.",
@@ -267,9 +263,8 @@
     "sha256": "c0173d2a44433f7f496cc3cd17c6a473720a0e601765ce1dd30265913a548b58"
   },
   "devoirs/noter-un-devoir": {
-    "source": "/lib/images/tcf/qcm-audit/grammaire-etudiant-a-la-bibliotheque.webp",
-    "alt": "Une personne écrit dans son cahier ouvert à la bibliothèque.",
-    "sha256": "24df81b15414ac9a7a5b58eb65812d49a70154bda7fa14f45664a8101a861346"
+    "alt": "Une élève écrit dans une case de son agenda ouvert.",
+    "sha256": "e96ea7c7d2af250dfa7f053450fa48a8b4525cac2fc80e26cf93330f8779717c"
   },
   "devoirs/demander-une-explication": {
     "source": "/lib/images/tcf/co/scenes/ecole/28-ecole-demander-explication-devoir.webp",

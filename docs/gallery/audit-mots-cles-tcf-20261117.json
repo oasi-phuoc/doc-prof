@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9438,
-    "visually_reviewed": 5887,
+    "total": 9443,
+    "visually_reviewed": 5892,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 59,
+      "Vie scolaire": 64,
       "Vocabulaire": 2226
     }
   },
@@ -164374,6 +164374,117 @@
         "cahier",
         "table",
         "lunettes"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/papeterie/chercher-un-cahier.webp",
+      "sha256": "3f519a2d252609c31b72bc753980075083a2ff4fe39987da98d1c10e71f28f55",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un client compare deux tailles de cahier en papeterie",
+      "current_keywords": "papeterie rayon cahier spirale grand petit vert rouge crayons de couleur",
+      "visual_label": "Un client compare deux tailles de cahier en papeterie",
+      "visual_keywords": [
+        "papeterie",
+        "rayon",
+        "cahier",
+        "spirale",
+        "grand",
+        "petit",
+        "vert",
+        "rouge",
+        "crayons de couleur"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/immeuble/lire-lavis.webp",
+      "sha256": "7b98cddee529693a033a362798dcb1b4b59c75c49fa330c9a93624d8acfa9100",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une habitante lit un avis près des boîtes aux lettres",
+      "current_keywords": "avis affiche boîtes aux lettres hall immeuble lire pictogrammes",
+      "visual_label": "Une habitante lit un avis près des boîtes aux lettres",
+      "visual_keywords": [
+        "avis",
+        "affiche",
+        "boîtes aux lettres",
+        "hall",
+        "immeuble",
+        "lire",
+        "pictogrammes"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/immeuble/ranger-le-velo.webp",
+      "sha256": "a9d34442d2d82e46a4c373f39faaff08134f34e32dd73fcca6d08cd5fd0dd480",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne pousse son vélo vers un râtelier",
+      "current_keywords": "vélo bicyclette local à vélos parking à vélos râtelier guidon panier roues bleu",
+      "visual_label": "Une personne pousse son vélo vers un râtelier",
+      "visual_keywords": [
+        "vélo",
+        "bicyclette",
+        "local à vélos",
+        "parking à vélos",
+        "râtelier",
+        "guidon",
+        "panier",
+        "roues",
+        "bleu"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lieux/entrer-a-la-bibliotheque.webp",
+      "sha256": "16560202e830d87e50aae6b453783bb9cf93dc78bfccae9f6ed2e95f0f99cdba",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne présente un livre au comptoir de prêt",
+      "current_keywords": "bibliothèque bibliothécaire prêt comptoir livre carte rayonnages sac à dos",
+      "visual_label": "Une personne présente un livre au comptoir de prêt",
+      "visual_keywords": [
+        "bibliothèque",
+        "bibliothécaire",
+        "prêt",
+        "comptoir",
+        "livre",
+        "carte",
+        "rayonnages",
+        "sac à dos"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/devoirs/noter-un-devoir.webp",
+      "sha256": "e96ea7c7d2af250dfa7f053450fa48a8b4525cac2fc80e26cf93330f8779717c",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une élève écrit dans son agenda à sa table",
+      "current_keywords": "agenda élève écrire stylo pupitre livre trousse classe",
+      "visual_label": "Une élève écrit dans son agenda à sa table",
+      "visual_keywords": [
+        "agenda",
+        "élève",
+        "écrire",
+        "stylo",
+        "pupitre",
+        "livre",
+        "trousse",
+        "classe"
       ],
       "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
     }
