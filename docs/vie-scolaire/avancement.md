@@ -41,7 +41,9 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 
 Les 72 scènes prévues sont en place dans les fiches. 35 utilisent des illustrations existantes du catalogue et 37 ont été créées pour Vie scolaire. Toutes les scènes ont leur illustration définitive. Les 8 cadrans, les 4 modèles de consignes et les tableaux de classe sont disponibles. [Inventaire des visuels](images-a-produire.md) · [Banque CO A1–B1](../../src/vie-scolaire/audios.json)
 
-Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, leurs transcriptions, leurs chemins média, les corrigés et la relecture d’une recette enregistrée. Les 57 fichiers MP3 ont été décodés et rapprochés de leurs transcriptions sources. L’écoute intégrale reste à faire. [Inventaire des visuels](images-a-produire.md)
+Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
+
+Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)
 
 Les transcriptions des fiches écartent les indications de page, de leçon et d’exercice de quinze extraits. Le QCM sur les consignes du baccalauréat détaille où ranger le téléphone et où déposer le sac.
 
@@ -54,9 +56,9 @@ Un essai de génération a couvert la théorie, le vocabulaire et les quatre com
 | Vérification | Suivi attendu |
 |---|---|
 | Banque | Compter 19 thèmes et 133 combinaisons thème et présentation. Confirmer l’ordre et la théorie ouverte par défaut. |
-| Oral | Écouter chaque piste avec la transcription. Ouvrir les deux formats et vérifier les réponses, le lecteur et le QR imprimé. |
+| Oral | Comparaison des enregistrements, contrôle des corrigés et vérification des liens effectués. Écoute en classe à faire. |
 | Fiches | Ouvrir les modes élève et corrigé. Réouvrir une fiche sauvegardée et une fiche avec plusieurs activités. |
 | Visuels | Confirmer les chemins des illustrations et des objets réutilisés. Vérifier les gestes et les positions des aiguilles. |
-| Réception | Vérifier la lisibilité sur écran, en A4, en double A5 et en noir et blanc. Noter les retours des apprenants. |
+| Réception | PDF A4 et double A5 relus en niveaux de gris. Essai sur papier et retours des apprenants à consigner. |
 
 [Cahier des charges](cahier-des-charges.md) · [Programme détaillé](programme.md) · [Audios pilotes](audios.md) · [Inventaire complet](inventaire-audios.md) · [Lexique audio](lexique-audio.md)
