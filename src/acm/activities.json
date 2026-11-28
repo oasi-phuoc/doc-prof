@@ -2731,28 +2731,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande bleue de 32 cm, deux orange de 12 cm et une noire de 8 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-poisson/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande bleue, deux petites bandes orange et une bande noire sont alignées sous une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-poisson/etape-2-enrouler-la-bande-bleue.webp",
+        "alt": "Les doigts guident une bande bleue autour du crayon, en gardant ses bords alignés."
       },
       {
-        "brief": "Sur la table, montrer une boucle bleue de 25 mm et deux orange de 12 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-poisson/etape-3-former-les-trois-boucles.webp",
+        "alt": "Une grande boucle ronde bleue et deux petites boucles orange sont posées à plat. Un doigt tient le bout de la boucle bleue."
       },
       {
-        "brief": "Corps bleu en amande, deux gouttes orange, petit disque noir."
+        "src": "/lib/images/acm/quilling-poisson/etape-4-pincer-le-corps-et-la-queue.webp",
+        "alt": "Le corps bleu en amande, les deux gouttes orange et le petit disque noir sont séparés sur la table."
       },
       {
-        "brief": "Poisson bleu monté à sec avec les deux gouttes orange à droite."
+        "src": "/lib/images/acm/quilling-poisson/etape-5-placer-la-queue.webp",
+        "alt": "Les pointes des deux gouttes orange se rejoignent à droite du corps bleu pour former la queue."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Poisson à nageoires en papier roulé ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-poisson/etape-6-coller-une-nageoire.webp",
+        "alt": "Une main soulève une partie de la queue. Un filet de colle blanche apparaît sous le bord de la goutte orange."
       },
       {
-        "brief": "Poisson de profil, œil noir près de la tête à gauche."
+        "src": "/lib/images/acm/quilling-poisson/etape-7-placer-l-oeil.webp",
+        "alt": "Un doigt place l’œil noir près de la pointe gauche du corps bleu. Les deux parties de la queue sont à droite."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Poisson à nageoires en papier roulé » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-poisson/etape-8-poisson-termine.webp",
+        "alt": "Le poisson terminé a un corps bleu en amande, une queue orange à deux lobes et un œil noir à gauche."
       }
     ]
   },
@@ -2782,28 +2790,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et six bandes mauves de 14 cm et trois vertes de 12 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-grappe/etape-1-preparer-les-bandes.webp",
+        "alt": "Six bandes mauves et trois bandes vertes plus courtes sont alignées sous une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-grappe/etape-2-enrouler-une-bande-mauve.webp",
+        "alt": "Les doigts guident une bande mauve autour du crayon en gardant ses bords alignés."
       },
       {
-        "brief": "Sur la table, montrer deux boucles vertes de 15 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-grappe/etape-3-former-les-boucles-vertes.webp",
+        "alt": "Deux boucles rondes vertes sont posées à plat. Un doigt maintient le bout de l’une des boucles."
       },
       {
-        "brief": "Six disques mauves serrés et deux feuilles vertes en amande."
+        "src": "/lib/images/acm/quilling-grappe/etape-4-former-les-grains-et-les-feuilles.webp",
+        "alt": "Six disques mauves serrés et deux feuilles vertes en amande sont séparés sur la table."
       },
       {
-        "brief": "Grappe triangulaire à six grains et deux feuilles vertes."
+        "src": "/lib/images/acm/quilling-grappe/etape-5-assembler-les-grains.webp",
+        "alt": "Les six grains mauves forment trois rangées de trois, deux et un. Les deux feuilles sont au-dessus."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Grappe de raisin en rouleaux serrés ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-grappe/etape-6-coller-un-grain.webp",
+        "alt": "Une main soulève le grain du bas pour montrer le filet de colle sous son bord."
       },
       {
-        "brief": "Une vrille ouverte remonte depuis la grappe collée."
+        "src": "/lib/images/acm/quilling-grappe/etape-7-placer-la-vrille.webp",
+        "alt": "La tige de la vrille verte remonte entre les deux feuilles. Son bout forme une spirale ouverte."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Grappe de raisin en rouleaux serrés » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-grappe/etape-8-grappe-terminee.webp",
+        "alt": "La grappe terminée a six grains mauves disposés en triangle, deux feuilles vertes et une vrille au-dessus."
       }
     ]
   },
