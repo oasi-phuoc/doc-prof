@@ -1,6 +1,6 @@
 # Vie scolaire · inventaire des visuels
 
-Les 72 scènes ont un emplacement dans les fiches. 30 reprennent une illustration du catalogue ClairFLE et 42 illustrations originales complètent le parcours. Sur les 72 scènes, toutes sont disponibles. Les huit cadrans et les quatre modèles de consignes sont définitifs. Les chemins ci-dessous sont relatifs à `public/lib/images/vie-scolaire/`. Les scènes disponibles gardent leur cadrage 4:3 et leur définition d’origine. Le registre conserve leur texte alternatif et, pour les réemplois, leur chemin source. Le catalogue affiche chaque image à son chemin d’origine. [Registre des illustrations](../../src/vie-scolaire/illustrations.json)
+Les 72 scènes ont un emplacement dans les fiches. 25 reprennent une illustration du catalogue ClairFLE et 47 illustrations originales complètent le parcours. Sur les 72 scènes, toutes sont disponibles. Les huit cadrans et les quatre modèles de consignes sont définitifs. Les chemins ci-dessous sont relatifs à `public/lib/images/vie-scolaire/`. Les scènes disponibles gardent leur cadrage 4:3 et leur définition d’origine. Le registre conserve leur texte alternatif et, pour les réemplois, leur chemin source. Le catalogue affiche chaque image à son chemin d’origine. [Registre des illustrations](../../src/vie-scolaire/illustrations.json)
 
 Les images de lexique montrent un objet ou un geste identifiable. Une scène de théorie met l’action en évidence et garde un décor simple. Dans une activité de compréhension, les éléments utiles à la question sont lisibles dans le document ou l’audio. Les illustrations définitives respectent le style semi-réaliste de ClairFLE. [Cahier des charges](cahier-des-charges.md)
 
@@ -29,7 +29,7 @@ Vérifier visuellement le cadrage et la lisibilité avant d’affecter une image
 | `reglement/manger-pendant-la-pause.webp` | Disponible | Théorie, CE | Deux élèves mangent leur collation dans l’espace de pause. |
 | `reglement/ranger-le-telephone.webp` | Disponible | Lexique, théorie | Une personne range son téléphone dans son sac avant le cours. |
 | `reglement/demander-de-repeter.webp` | Disponible | Théorie, PO | Une personne s’adresse à l’enseignante après avoir levé la main, avec un livre ouvert. |
-| `reglement/conversation-en-francais.webp` | Disponible | Théorie | Deux personnes font une activité de dialogue en français, avec une fiche structurée entre elles. |
+| `reglement/conversation-en-francais.webp` | Disponible | Théorie | Deux élèves discutent en classe. Leur support de dialogue est ouvert entre eux. |
 | `reglement/ranger-sa-place.webp` | Disponible | Théorie | Une personne ramasse ses feuilles et rend le matériel partagé. |
 | `reglement/marcher-dans-le-couloir.webp` | Disponible | Théorie, CE | Des élèves marchent dans le couloir en laissant le passage libre. |
 | `consignes/ecouter.webp` | Disponible | Lexique | Une personne regarde celle qui parle et laisse ses affaires posées. |
@@ -53,7 +53,7 @@ Vérifier visuellement le cadrage et la lisibilité avant d’affecter une image
 | `horaires/lire-lemploi-du-temps.webp` | Disponible | Théorie | Un élève repère une ligne d’un emploi du temps affiché. Le tableau lisible est fourni séparément. |
 | `horaires/arriver-en-classe.webp` | Disponible | Théorie | L’arrivée dans la salle et les affaires prêtes au début du cours sont visibles. |
 | `horaires/pause-et-reprise.webp` | Disponible | Théorie | Des élèves terminent leur pause et reviennent vers l’entrée de la salle. |
-| `horaires/prevenir-le-secretariat.webp` | Disponible | PO, PE | Une personne téléphone. Le secrétariat prend note de la demande. |
+| `horaires/prevenir-le-secretariat.webp` | Disponible | PO, PE | Au secrétariat de l’école, une personne répond au téléphone. Elle a un cahier et un stylo à portée de main. |
 
 ### A2 · Achats, immeuble, clubs et sport
 
@@ -69,7 +69,7 @@ Vérifier visuellement le cadrage et la lisibilité avant d’affecter une image
 | `clubs/atelier-dessin.webp` | Disponible | Théorie, CE | Des élèves dessinent autour d’une table dans un atelier après les cours. |
 | `clubs/atelier-theatre.webp` | Disponible | Théorie, CE | Une petite troupe répète. Une personne tient son texte et une autre joue son rôle. |
 | `clubs/demander-une-seance-dessai.webp` | Disponible | PO, PE | Une personne demande des renseignements à l’accueil d’un club. |
-| `sport/preparer-la-tenue.webp` | Disponible | Théorie, lexique | Chaussures propres, gourde et tenue près d’un sac de sport. |
+| `sport/preparer-la-tenue.webp` | Disponible | Théorie, lexique | Un tee-shirt, un short, des chaussures de sport et une gourde sont présentés côte à côte. |
 | `sport/echauffement.webp` | Disponible | Théorie | Un entraîneur guide un échauffement avec des participants différents. |
 | `sport/attendre-son-tour.webp` | Disponible | Théorie, PO | Des jeunes attendent leur tour devant le panier. Une personne joue. |
 | `sport/prevenir-son-equipe.webp` | Disponible | PO, PE | Une personne prépare un message au club depuis son téléphone. |

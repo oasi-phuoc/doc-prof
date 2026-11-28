@@ -20,9 +20,8 @@
     "sha256": "3e8b8e6dfd7827bf9cc48eda8233d267593e5db4a6d25f6d091ee3bcf8f5bec6"
   },
   "reglement/conversation-en-francais": {
-    "source": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a2-claudine-et-camarade.png",
-    "alt": "Deux élèves se parlent en tenant leurs cahiers.",
-    "sha256": "ca1025046c4f273700de859d9a9334e1329ed4e696a48e98b0362716ee4eaeda"
+    "alt": "Deux élèves se parlent en classe, avec un cahier ouvert entre eux.",
+    "sha256": "a679c5f825d380c1644d8c5929451853796b14fd372097f5e103d426e17ea518"
   },
   "reglement/ranger-sa-place": {
     "alt": "Une élève rassemble une feuille et son cahier. Une trousse et un bac de matériel sont sur la table.",
@@ -103,9 +102,8 @@
     "sha256": "0558ce16ae6a1da2b898b46c835108048663064620606c72effeb52731c35a7e"
   },
   "horaires/prevenir-le-secretariat": {
-    "source": "/lib/images/tcf/qcm-audit/qcm-hist1-telephone-bureau.png",
-    "alt": "Une personne répond au téléphone depuis son bureau.",
-    "sha256": "5f8f495fb5ef7cc4181862dddd06f291a3a7339293635368019a901508e1316b",
+    "alt": "La secrétaire répond au téléphone. Un cahier ouvert et un stylo sont devant elle.",
+    "sha256": "61005977ba87a8aae4acdb4455b87e25c8166d01e4018f02d70a256f83266c81",
     "caption": "Au secrétariat, une personne répond au téléphone."
   },
   "papeterie/chercher-un-cahier": {
@@ -154,14 +152,12 @@
     "caption": "Deux personnes jouent une scène."
   },
   "clubs/demander-une-seance-dessai": {
-    "source": "/lib/images/tcf/co/scenes/sante/demander-a-l-accueil.webp",
-    "alt": "Une personne pose une question à l’accueil, devant un comptoir.",
-    "sha256": "78f31af347a5cfe534770c9075a5a1ea431a341ff17733edcc024579b6313edd"
+    "alt": "Une personne avec un sac de sport parle à l’accueil du club. Un tableau d’horaires est ouvert sur le comptoir.",
+    "sha256": "5d1a3fc6b69d8b64d24f3a4982b1a671f23c4b506997e024d01c9df255d0252a"
   },
   "sport/preparer-la-tenue": {
-    "source": "/lib/images/tcf/qcm-audit/audit-context-tenue-tennis.webp",
-    "alt": "Un haut, un short et des chaussures de sport sont posés ensemble.",
-    "sha256": "16a7c9a2f5f430acd7afbdc52f612bfbdc3341718158fda19eb0590d380f9ff9",
+    "alt": "Un tee-shirt, un short, une paire de baskets et une gourde sont prêts pour le sport.",
+    "sha256": "471a08afbc86135ad152cfe02b88ed338e9a4940a25bbddc1cd0e83dd8ceaaff",
     "caption": "Je prépare mes vêtements et mes chaussures de sport."
   },
   "sport/echauffement": {
@@ -281,9 +277,8 @@
     "sha256": "dd26214b611880a6ac42de1dace87961e2a5dd62922a6cf451f1a40e4ffe8a06"
   },
   "devoirs/reviser-a-deux": {
-    "source": "/lib/images/tcf/qcm-audit/vocab-etudiants.webp",
-    "alt": "Un petit groupe révise avec ses notes et ses livres dans une bibliothèque.",
-    "sha256": "7f1b381c9a514110ccce4b4502c578be4a530dc73e59a02c56553b97df8cd4a0"
+    "alt": "Deux élèves relisent leurs cahiers à la bibliothèque. L’un montre une ligne à l’autre.",
+    "sha256": "14eab750d08e53349155d7c508c43e2ae42bb72a60a32917f4a2d0f28cb6046c"
   },
   "inscription/preparer-son-dossier": {
     "alt": "Une personne tient un formulaire et rassemble ses papiers dans une chemise.",

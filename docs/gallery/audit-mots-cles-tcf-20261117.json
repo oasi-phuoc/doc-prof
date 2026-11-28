@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9433,
-    "visually_reviewed": 5882,
+    "total": 9438,
+    "visually_reviewed": 5887,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 54,
+      "Vie scolaire": 59,
       "Vocabulaire": 2226
     }
   },
@@ -164259,6 +164259,121 @@
         "table",
         "crayon",
         "comparer"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/horaires/prevenir-le-secretariat.webp",
+      "sha256": "61005977ba87a8aae4acdb4455b87e25c8166d01e4018f02d70a256f83266c81",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une secrétaire répond au téléphone près du couloir de l’école",
+      "current_keywords": "secrétaire secrétariat téléphone fixe combiné cahier stylo bureau couloir école",
+      "visual_label": "Une secrétaire répond au téléphone près du couloir de l’école",
+      "visual_keywords": [
+        "secrétaire",
+        "secrétariat",
+        "téléphone fixe",
+        "combiné",
+        "cahier",
+        "stylo",
+        "bureau",
+        "couloir",
+        "école"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/clubs/demander-une-seance-dessai.webp",
+      "sha256": "5d1a3fc6b69d8b64d24f3a4982b1a671f23c4b506997e024d01c9df255d0252a",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne demande un renseignement à l’accueil du club de sport",
+      "current_keywords": "club de sport accueil comptoir gymnase basket ballons horaires sac de sport gourde",
+      "visual_label": "Une personne demande un renseignement à l’accueil du club de sport",
+      "visual_keywords": [
+        "club de sport",
+        "accueil",
+        "comptoir",
+        "gymnase",
+        "basket",
+        "ballons",
+        "horaires",
+        "sac de sport",
+        "gourde"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/sport/preparer-la-tenue.webp",
+      "sha256": "471a08afbc86135ad152cfe02b88ed338e9a4940a25bbddc1cd0e83dd8ceaaff",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une tenue de sport et une gourde sur fond ivoire",
+      "current_keywords": "sport tenue tee-shirt short baskets chaussures de sport gourde bouteille bleu turquoise",
+      "visual_label": "Une tenue de sport et une gourde sur fond ivoire",
+      "visual_keywords": [
+        "sport",
+        "tenue",
+        "tee-shirt",
+        "short",
+        "baskets",
+        "chaussures de sport",
+        "gourde",
+        "bouteille",
+        "bleu",
+        "turquoise"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/devoirs/reviser-a-deux.webp",
+      "sha256": "14eab750d08e53349155d7c508c43e2ae42bb72a60a32917f4a2d0f28cb6046c",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux élèves relisent ensemble leurs cahiers à la bibliothèque",
+      "current_keywords": "bibliothèque élèves cahiers notes relire crayon lunettes appareil auditif table",
+      "visual_label": "Deux élèves relisent ensemble leurs cahiers à la bibliothèque",
+      "visual_keywords": [
+        "bibliothèque",
+        "élèves",
+        "cahiers",
+        "notes",
+        "relire",
+        "crayon",
+        "lunettes",
+        "appareil auditif",
+        "table"
+      ],
+      "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/reglement/conversation-en-francais.webp",
+      "sha256": "a679c5f825d380c1644d8c5929451853796b14fd372097f5e103d426e17ea518",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux élèves dialoguent avec un cahier ouvert entre eux",
+      "current_keywords": "dialogue parler écouter classe élèves cahier table lunettes",
+      "visual_label": "Deux élèves dialoguent avec un cahier ouvert entre eux",
+      "visual_keywords": [
+        "dialogue",
+        "parler",
+        "écouter",
+        "classe",
+        "élèves",
+        "cahier",
+        "table",
+        "lunettes"
       ],
       "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
     }
