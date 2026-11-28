@@ -17,6 +17,7 @@ const illustratedRevisions = new Map([
   ['602', require('../../docs/logistique/preparation/602-v004.json')],
   ['603', require('../../docs/logistique/preparation/603-v004.json')],
   ['604', require('../../docs/logistique/preparation/604-v004.json')],
+  ['605', require('../../docs/logistique/preparation/605-v004.json')],
 ])
 const { load, root } = require('../../scripts/gattegno-loader.cjs')
 const catalog = load(root + '/src/logistique/catalog.ts')

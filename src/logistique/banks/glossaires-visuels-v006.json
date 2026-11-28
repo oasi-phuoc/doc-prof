@@ -980,18 +980,18 @@
     "Traçabilité": {"src": "/assets/logistique/500/506/cfc/log-506-trace-photo-v002.webp", "alt": "L’identification du lot permet de retrouver les opérations enregistrées."}
   },
   "605": {
-    "Adresse d’expédition": {"src": "/assets/logistique/600/605/glossaire/log-605-01-adresse-d-expedition-schema-v006.webp", "alt": "Adresse d’expédition — NPA et localité · Destination · Adresse."},
-    "Adresse de remise": {"src": "/assets/logistique/600/605/glossaire/log-605-02-adresse-de-remise-schema-v006.webp", "alt": "Adresse de remise — NPA et localité · Destination · Adresse."},
-    "Affranchissement": {"src": "/assets/logistique/600/605/glossaire/log-605-03-affranchissement-schema-v006.webp", "alt": "Affranchissement — Envoi · Port payé."},
+    "Adresse d’expédition": {"src": "/assets/logistique/600/605/glossaire/log-605-adresse-expedition-photo-v010.webp", "alt": "L’apprentie place l’étiquette de l’expéditeur dans une zone distincte du carton."},
+    "Adresse de remise": {"src": "/assets/logistique/600/605/commun/log-605-adresse-remise-photo-v010.webp", "alt": "Une préparatrice appose au milieu du carton la grande étiquette qui indique le point de remise."},
+    "Affranchissement": {"src": "/assets/logistique/600/605/commun/log-605-affranchissement-photo-v010.webp", "alt": "La personne au guichet appose une étiquette portant la mention « Port payé »."},
     "Centre de tri": {"src": "/assets/logistique/600/605/commun/log-605-tri-colis-photo-v002.webp", "alt": "Des colis passent sur une installation de tri."},
-    "Code-barres": {"src": "/assets/logistique/600/605/glossaire/log-605-05-code-barres-schema-v006.webp", "alt": "Code-barres — Code imprimé · Lecture."},
-    "Dédouanement": {"src": "/assets/logistique/600/605/glossaire/log-605-06-dedouanement-schema-v006.webp", "alt": "Dédouanement — Marchandise · Déclaration · Contrôle douanier."},
-    "Identifiant d’envoi": {"src": "/assets/logistique/600/605/glossaire/log-605-07-identifiant-d-envoi-schema-v006.webp", "alt": "Identifiant d’envoi — Identifiant · Suivi du trajet."},
-    "NPA": {"src": "/assets/logistique/600/605/glossaire/log-605-08-npa-schema-v006.webp", "alt": "NPA — NPA et localité · Destination · Adresse."},
+    "Code-barres": {"src": "/assets/logistique/600/605/glossaire/log-605-code-barres-photo-v010.webp", "alt": "Un lecteur se rapproche des barres noires imprimées sur le carton."},
+    "Dédouanement": {"src": "/assets/logistique/600/605/commun/log-605-dedouanement-photo-v010.webp", "alt": "L’agente examine la déclaration douanière à côté du colis avant son acheminement."},
+    "Identifiant d’envoi": {"src": "/assets/logistique/600/605/glossaire/log-605-identifiant-envoi-photo-v010.webp", "alt": "L’employée rapproche le numéro imprimé sous le code-barres de la référence sur son reçu."},
+    "NPA": {"src": "/assets/logistique/600/605/commun/log-605-npa-photo-v010.webp", "alt": "L’apprentie montre les quatre chiffres de 1950, juste avant la localité de Sion."},
     "Point de retrait": {"src": "/assets/logistique/200/201/commun/log-201-client-photo-v002.webp", "alt": "Un employé remet un colis à un client qui présente un justificatif."},
-    "Prestation": {"src": "/assets/logistique/600/605/glossaire/log-605-10-prestation-schema-v006.webp", "alt": "Prestation — Service demandé · Service fourni."},
-    "Suivi": {"src": "/assets/logistique/600/605/glossaire/log-605-11-suivi-schema-v006.webp", "alt": "Suivi — N° de lot · Mouvements · Adresse actuelle."},
-    "Tri": {"src": "/assets/logistique/600/605/glossaire/log-605-12-tri-schema-v006.webp", "alt": "Tri — Envois mélangés · Lire la destination · Diriger par secteur."}
+    "Prestation": {"src": "/assets/logistique/600/605/glossaire/log-605-prestation-photo-v010.webp", "alt": "L’employée du guichet compare deux services selon les besoins de la personne qui envoie l’enveloppe."},
+    "Suivi": {"src": "/assets/logistique/600/605/commun/log-605-suivi-photo-v010.webp", "alt": "L’apprentie consulte sur sa tablette les événements déjà enregistrés pour le colis."},
+    "Tri": {"src": "/assets/logistique/600/605/commun/log-605-tri-photo-v010.webp", "alt": "La trieuse place le colis dans le bac du secteur correspondant à sa destination."}
   },
   "606": {
     "Accélération": {"src": "/assets/logistique/600/606/glossaire/log-606-01-acceleration-schema-v006.webp", "alt": "Accélération — Variation de vitesse · Variation par seconde."},

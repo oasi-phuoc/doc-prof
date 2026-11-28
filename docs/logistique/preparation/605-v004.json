@@ -1,0 +1,122 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-605-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "5.1 Adressage",
+      "file": "log-605-adresse-remise-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-adresse-remise-photo-v010.webp",
+      "alt": "Une préparatrice appose au milieu du carton la grande étiquette qui indique le point de remise.",
+      "caption": "L’adresse de remise indique la destination. L’adresse d’expédition identifie l’expéditeur.",
+      "sha256": "e766c679ab154211389d85087aa8ad4b5331e2a7658c23abe9783659782ba7cf",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "replaces": "log-100-reception-photo-v002.webp",
+      "prose": "L’employée vérifie l’{g}adresse de remise{/g} avant de coller l’étiquette. Elle repère le destinataire, le {g}NPA{/g} et la localité. Les coordonnées de l’expéditeur figurent dans une zone séparée."
+    },
+    {
+      "anchor": "5.1 Adressage",
+      "file": "log-605-npa-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-npa-photo-v010.webp",
+      "alt": "L’apprentie montre les quatre chiffres de 1950, juste avant la localité de Sion.",
+      "caption": "Sur cette adresse, 1950 est le NPA de Sion.",
+      "sha256": "d03ab7136594209f15a2583fa31f21abf40615fa0eba986877da9871621e933e",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "endOfSection": true,
+      "prose": "Le {g}NPA{/g}, ou numéro postal d’acheminement, aide au tri des envois. Comparez les chiffres du NPA à la localité écrite à côté avant de remettre le colis."
+    },
+    {
+      "anchor": "5.2.1 Lettres",
+      "file": "log-605-affranchissement-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-affranchissement-photo-v010.webp",
+      "alt": "La personne au guichet appose une étiquette portant la mention « Port payé ».",
+      "caption": "La mention « Port payé » matérialise l’affranchissement.",
+      "sha256": "78403a0c20e65bbe574c6498c98a303098e8c2effd88eddf884626ca6ef95ca8",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "L’{g}affranchissement{/g} indique que les frais d’envoi ont été réglés ou précise la convention de paiement. Le poids, le format et le délai attendu aident à choisir le service adapté."
+    },
+    {
+      "anchor": "5.3 Envoi à l'étranger",
+      "file": "log-605-dedouanement-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-dedouanement-photo-v010.webp",
+      "alt": "L’agente examine la déclaration douanière à côté du colis avant son acheminement.",
+      "caption": "La déclaration permet à l’agente de vérifier les renseignements nécessaires au passage de la frontière.",
+      "sha256": "2848c77e70e932f7fc6f8bb01f76e7637820c19dc06b099114aa9ec1a1cc41ad",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}dédouanement{/g} suppose des informations sur le contenu et les documents requis pour le trajet. Avant l’expédition, vérifiez les règles applicables au pays de destination et à la marchandise."
+    },
+    {
+      "anchor": "5.4.2 Colis",
+      "file": "log-605-tri-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-tri-photo-v010.webp",
+      "alt": "La trieuse place le colis dans le bac du secteur correspondant à sa destination.",
+      "caption": "L’opératrice dirige le colis vers le bac de son secteur.",
+      "sha256": "b13b2327a20133ed3695055a8543f5e0ee90d8c04746a8d03405693474b0f03c",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Au {g}tri{/g}, les colis sont séparés selon leur destination ou leur traitement. Une étiquette lisible permet à la machine ou à l’opératrice de diriger le colis vers le parcours correct."
+    },
+    {
+      "anchor": "5.5 Distribution",
+      "file": "log-605-suivi-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-suivi-photo-v010.webp",
+      "alt": "L’apprentie consulte sur sa tablette les événements déjà enregistrés pour le colis.",
+      "caption": "L’identifiant d’envoi permet de consulter les étapes enregistrées, du dépôt jusqu’à la remise.",
+      "sha256": "ffa6dc601d57f6fff6611e1af6926adc7d79dad02a929474103749ae95047dc2",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}suivi{/g} affiche les événements déjà enregistrés. Gardez l’{g}identifiant d’envoi{/g} pour vérifier le dernier événement si la personne qui attend le colis demande une information.",
+      "endOfSection": true
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "5.1 Adressage",
+      "file": "log-605-npa-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-npa-photo-v010.webp",
+      "alt": "L’apprentie montre les quatre chiffres de 1950, juste avant la localité de Sion.",
+      "caption": "Sur cette adresse, 1950 est le NPA de Sion.",
+      "sha256": "d03ab7136594209f15a2583fa31f21abf40615fa0eba986877da9871621e933e",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "endOfSection": false,
+      "prose": "Le {g}NPA{/g}, ou numéro postal d’acheminement, aide au tri des envois. Comparez les chiffres du NPA à la localité écrite à côté avant de remettre le colis.",
+      "replaces": "log-100-reception-photo-v002.webp"
+    },
+    {
+      "anchor": "5.2 et 5.3 Modes d’envoi et international",
+      "file": "log-605-dedouanement-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-dedouanement-photo-v010.webp",
+      "alt": "L’agente examine la déclaration douanière à côté du colis avant son acheminement.",
+      "caption": "La déclaration permet à l’agente de vérifier les renseignements nécessaires au passage de la frontière.",
+      "sha256": "2848c77e70e932f7fc6f8bb01f76e7637820c19dc06b099114aa9ec1a1cc41ad",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}dédouanement{/g} suppose des informations sur le contenu et les documents requis pour le trajet. Avant l’expédition, vérifiez les règles applicables au pays de destination et à la marchandise."
+    },
+    {
+      "anchor": "5.4 Centres de tri",
+      "file": "log-605-tri-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-tri-photo-v010.webp",
+      "alt": "La trieuse place le colis dans le bac du secteur correspondant à sa destination.",
+      "caption": "L’opératrice dirige le colis vers le bac de son secteur.",
+      "sha256": "b13b2327a20133ed3695055a8543f5e0ee90d8c04746a8d03405693474b0f03c",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Au {g}tri{/g}, les colis sont séparés selon leur destination ou leur traitement. Une étiquette lisible permet à la machine ou à l’opératrice de diriger le colis vers le parcours correct.",
+      "replaces": "log-605-tri-colis-photo-v002.webp"
+    },
+    {
+      "anchor": "5.5 Distribution",
+      "file": "log-605-suivi-photo-v010.webp",
+      "path": "assets/logistique/600/605/commun/log-605-suivi-photo-v010.webp",
+      "alt": "L’apprentie consulte sur sa tablette les événements déjà enregistrés pour le colis.",
+      "caption": "L’identifiant d’envoi permet de consulter les étapes enregistrées, du dépôt jusqu’à la remise.",
+      "sha256": "ffa6dc601d57f6fff6611e1af6926adc7d79dad02a929474103749ae95047dc2",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "prose": "Le {g}suivi{/g} affiche les événements déjà enregistrés. Gardez l’{g}identifiant d’envoi{/g} pour vérifier le dernier événement si la personne qui attend le colis demande une information.",
+      "endOfSection": false,
+      "replaces": "log-201-client-photo-v002.webp"
+    }
+  ]
+}
