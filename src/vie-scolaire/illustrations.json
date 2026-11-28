@@ -6,7 +6,7 @@
   },
   "reglement/ecouter-un-camarade": {
     "alt": "L’élève au pull mauve parle. Ses deux camarades la regardent.",
-    "sha256": "b4e6d3c2f2d15b6e30264d23b0e055d76d1c413c44d6282d8d2a6c66c77dd5de"
+    "sha256": "3dff67d718310b4e3da3651d8d77703b85e06b8b9da2c2ca61fb82652554e3a9"
   },
   "reglement/manger-pendant-la-pause": {
     "alt": "Assis sur un banc dehors, un élève mange une pomme et l’autre tient un sandwich.",
@@ -18,7 +18,7 @@
   },
   "reglement/demander-de-repeter": {
     "alt": "Un élève lève la main et parle à l’enseignante. Son livre est ouvert sur la table.",
-    "sha256": "8379f5990d237008eb02ce76c243cccebf98d5412fcb2958d7ebb07bf939cc08"
+    "sha256": "3e8b8e6dfd7827bf9cc48eda8233d267593e5db4a6d25f6d091ee3bcf8f5bec6"
   },
   "reglement/conversation-en-francais": {
     "source": "/lib/images/tcf/co/scenes/delf-actif/dialogue-a2-claudine-et-camarade.png",
@@ -117,8 +117,8 @@
     "sha256": "73a8188e560032ba1b54d2913c33be990163322a21a1236ed0dd14fe0e6f5500"
   },
   "papeterie/demander-au-vendeur": {
-    "alt": "La cliente montre le grand cahier. Le vendeur lui présente deux tailles.",
-    "sha256": "910100a23d3336a6c8895345d888a0ce40637860907610548f74adaa6b83c407"
+    "alt": "La cliente touche le grand cahier. Le vendeur lui présente deux formats sur le comptoir.",
+    "sha256": "f0d1be326fff6361339bfcf43410dd6dfa003ac2db83955fb62b328873b80225"
   },
   "papeterie/verifier-le-ticket": {
     "alt": "Un client tient sa liste et montre une ligne du ticket posé sur le comptoir.",
@@ -173,8 +173,8 @@
     "sha256": "1dcfa221a99ebccd9cfb60113a80decd6f9d51bcf85b112c225dd4351901bec4"
   },
   "sport/attendre-son-tour": {
-    "alt": "Une joueuse vise le panier de basket. Deux jeunes attendent à côté du terrain.",
-    "sha256": "ff008e968d2600d4b05f80ba8d001f02693c53202007f445b0bdc6a32358c605"
+    "alt": "Une joueuse tient le ballon face au panier. Deux jeunes attendent au bord du terrain.",
+    "sha256": "65c86744fee7c8a9eadaab8456930b5cbb16c79a6b0309c716a0e1d3e1211735"
   },
   "sport/prevenir-son-equipe": {
     "source": "/lib/images/tcf/qcm-audit/audit-context-envoyer-texto.webp",
@@ -186,8 +186,8 @@
     "sha256": "073c5f5935592f8b29b5f6fddb9a46815cf9275247998ba5e9657ed7015f5b16"
   },
   "week-end/jouer-en-salle": {
-    "alt": "Le jeune aux lunettes passe le ballon de basket à une partenaire dans une salle de sport.",
-    "sha256": "22b0dbdff647c829cc1f708c07bf8ade3d12e1261b25f2d2d526d2f45f832c88"
+    "alt": "Le jeune aux lunettes tient un ballon de basket à deux mains. Sa partenaire est en face de lui.",
+    "sha256": "fe1fc8f779ba1e9f7ec879ba413308324aac1c11138242153d3d0f8b1539186f"
   },
   "week-end/se-promener-au-parc": {
     "alt": "Le jeune aux lunettes et une jeune femme marchent côte à côte sur un chemin bordé d’arbres.",
@@ -223,11 +223,11 @@
   },
   "vie-de-classe/pratiquer-a-loral": {
     "alt": "Une personne parle et montre la fiche de dialogue. L’autre l’écoute.",
-    "sha256": "b75c325f5e9b715503322e3daf2c304f7627164e7cd267b5d4d1a4842a8002bf"
+    "sha256": "e328b813ba74d4812e54fa70beef8b0c6ab9d5ca1322c17663c7b120be24828e"
   },
   "vie-de-classe/discuter-dune-regle": {
     "alt": "Une personne parle. Une autre l’écoute et la troisième prend des notes.",
-    "sha256": "5089b1b9058a8c6e34a267a8df150c26572582c538b8f02b5f4865d03c4232d5"
+    "sha256": "daebab3a44f8c5725e80761d4875a6e709981c46c378627442c6cec1bdefd28e"
   },
   "sortie/comparer-deux-offres": {
     "source": "/lib/images/tcf/co/scenes/ecole/51-ecole-combien-coute-la-sortie-au-musee.webp",
@@ -246,8 +246,8 @@
     "sha256": "0528ad5bbf1bdc3851a2d9035f9a41941ec92c5ae97634431786d480dc02af5a"
   },
   "sortie/accueillir-le-groupe": {
-    "alt": "Deux jeunes avec des sacs arrivent. Une personne consulte sa liste devant l’entrée du musée.",
-    "sha256": "79ad365087a86ce18340a5a3c5212eb695abf6c75d18ab4678514eb961767c8e"
+    "alt": "Deux jeunes avec des sacs arrivent. Une personne écrit sur sa liste devant l’entrée du musée.",
+    "sha256": "f038724113241ccc25dee121c8cb48c84c0018723b710ea7e209c1982e6e56c6"
   },
   "lieux/chercher-une-salle": {
     "alt": "Dans le couloir, un élève lit sa note devant la porte qui porte le numéro 12.",
@@ -269,7 +269,7 @@
   },
   "quotidien/prendre-le-petit-dejeuner": {
     "alt": "Le même jeune est à table avec un bol, du pain et un verre de jus.",
-    "sha256": "a6c9c10c726453e33b5361118dc00aedc9873d74d1fdaafb1a250e6859b06cfc"
+    "sha256": "47331c73e6dcf25824058a8a02d90fdfe03a7f12a272cc1a143ba8adff9d8001"
   },
   "quotidien/preparer-les-affaires-du-lendemain": {
     "alt": "Le même jeune glisse un cahier bleu dans son sac ouvert. La lampe est allumée.",
@@ -329,6 +329,6 @@
   },
   "examens/poser-une-question-sur-le-resultat": {
     "alt": "La même candidate parle avec la personne de l’accueil. Un document est posé sur le bureau.",
-    "sha256": "00f766e8f5a905926df48fbc78ed08ca6e8cbf3d77d4fa6c0b96832966137d70"
+    "sha256": "ecae90d7f784773a9b0257459dd3ebd22488bc4e41bf17abe289d7200f56b57e"
   }
 }

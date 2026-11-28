@@ -41,6 +41,8 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 
 Les 72 scènes prévues sont en place dans les fiches. 35 utilisent des illustrations existantes du catalogue et 37 ont été créées pour Vie scolaire. Toutes les scènes ont leur illustration définitive. Les 8 cadrans, les 4 modèles de consignes et les tableaux de classe sont disponibles. [Inventaire des visuels](images-a-produire.md) · [Banque CO A1–B1](../../src/vie-scolaire/audios.json)
 
+Dix scènes ont été reprises après relecture des mains, des bras et de leurs appuis. Les visages des personnages de chaque série et le format 4:3 ont été contrôlés avant publication.
+
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 
 Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)
