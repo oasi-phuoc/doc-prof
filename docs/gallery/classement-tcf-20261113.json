@@ -30423,6 +30423,198 @@
       ],
       "sha256": "fcf3acdd34529bea45b67bb178b5bc07b01811c8545f159b845b383f6bc72a2d",
       "review_note": "Musicien masculin fictif brun au micro, gestes de rap et petite régie avec ordinateur sur une scène. Illustration du métier, sans recherche de ressemblance avec le frère réel d’Angèle."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-2.png",
+      "label": "Journaliste au milieu d’une place",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "38d86096c3f8fd82f3b52ceda89b62994fb8d5ea9a72474310f77a42cdd2cd77",
+      "review_note": "Même homme à la peau brune en blazer bleu et chemise claire, même micro, dans une place avec fontaine et façades ; l’avenue en pente a disparu. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-3.png",
+      "label": "Journaliste au bord d’un quai",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "cfb72ed5828315b0f97a8434fd966309450adb76dacddded0b5df7c246ff8194",
+      "review_note": "Même journaliste, même tenue et même micro sur un quai bordant une rivière, avec garde-corps et pont. Aucun haut d’avenue concurrent. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-2.png",
+      "label": "Se présenter à l’accueil",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "83b436260d48109c7172f64f4ce031762e03bcc7a7e365b988d44ed22e9841b9",
+      "review_note": "Même visiteur aux cheveux gris, veste beige et pantalon brun, face au comptoir identifié Accueil. Aucune porte Direction. Deux interlocuteurs se regardent. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-2.png",
+      "label": "Attendre dans un train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "16eca05773f1ca5777882d0f65acc244fd26811848ea8617865e4665b4eeabc8",
+      "review_note": "Les quatre mêmes adultes, mêmes coiffures et vêtements, assis en vis-à-vis dans un wagon ; les deux personnes du centre échangent. Aucune file devant un guichet. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-3.png",
+      "label": "Attendre dans une salle de classe",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "46db6e7df4a2eaf81a3ee222a900159ef2ffd7a0ddf8565c589e3abebdf055d1",
+      "review_note": "Les quatre mêmes adultes installés aux tables d’une salle de classe, tableau visible ; deux se regardent et parlent. Aucune file ni guichet. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-2.png",
+      "label": "Voiture bleue devant une école",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "0d646f8dfd3b6c830b554f60b9475b95043115a0a860a83a80f5f344ee9574b2",
+      "review_note": "Même citadine bleue devant la grille d’une école repérée par un livre, sans camion ni portes de pompiers. Voiture entière, plaque sans inscription. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png",
+      "label": "Voiture bleue dans un garage privé",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9999d5ce0afe2e1c55598965b5800e54bbe50dac7af73376338a7b0b8bf61d73",
+      "review_note": "Même voiture dans un garage individuel avec porte relevée, outils et étagères domestiques. Pas de caserne ni autre véhicule de secours. Image individuelle 4:3, style peint TCF et géométrie vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-022-numero-reservation-ecran-2.png",
+      "label": "Numéro sur un ticket de papier",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "d6c6a8ceec028bf5e0c05155c5327d94dea3068c14cc670ec219ae1e4a8fe955",
+      "review_note": "Unique ticket plat allongé à talon perforé, avec titre Ticket, pictogramme de téléphone et tirets, posé sur la table. Plus de chevalet plié, écran ou vraie coordonnée. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-023-caisses-premier-etage-2.png",
+      "label": "Caisses au troisième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "75504ed68dfa32129174c1a2724d5be1e0e92ba8282be3be4307aebde176c06e",
+      "review_note": "Unique zone de trois caisses au niveau 3, repères -1/0/1/2/3 cohérents. L’ancien niveau 1 n’a plus de terminal ni tapis. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-023-caisses-premier-etage-3.png",
+      "label": "Caisses au sous-sol",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a033999eb4a19d3994f4c383d2db05b7dc116d23ba79f8a841e1d58a5f6bfab2",
+      "review_note": "Unique zone de trois caisses au niveau -1 sous la rue, niveaux supérieurs sans autre caisse. Même architecture et mêmes repères que la référence. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-2.png",
+      "label": "Journaliste à la sortie du théâtre",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "3195c0d6de1d63dd144dcdc51c7a058994dc255e02aff8c7221f8c66703f4af3",
+      "review_note": "Même journaliste aux cheveux gris, manteau bordeaux et micro, avec mêmes caméra et public devant la porte du bâtiment THÉÂTRE. Aucun auvent Hôtel conservé. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-3.png",
+      "label": "Journaliste devant la mairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "65a93ef3a003e403f1c81e70a8035ecc76d3a2c7e4c70b5929d8e2b12d0324d5",
+      "review_note": "Même journaliste, même manteau, caméra et public devant le bâtiment MAIRIE, sans hôtel ni théâtre concurrent. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-2.png",
+      "label": "Ballon dans le but",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "854b628426a2803755b26c56d74e15e83170211ac8579d35e0a8bb51ec76bef6",
+      "review_note": "Même stade et joueurs ; unique ballon placé entre les poteaux dans la cage derrière le gardien, distinct du ballon extérieur à droite de la réponse correcte. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-3.png",
+      "label": "Ballon au-dessus du stade",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "19c3df1c6124b7d9e50809ebe7367d27f4074ca0479217a8adb0f6bfb6fc5d5a",
+      "review_note": "Unique ballon dans le ciel nettement au-dessus de la ligne de toiture des tribunes, au-delà de la seule hauteur de la barre du but. Même stade et tenues ; aucun second ballon. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-039-cles-badge-machine-cafe-2.png",
+      "label": "Clés et badge sur le parking",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "3a288bdb3fb10f006c95bc1a310067ccad6858e7f1d79cba611f04446c859c67",
+      "review_note": "Même trousseau doré et même badge bleu foncé posés ensemble sur une bordure dans un parking avec places et voiture. Pas de machine à café ni donnée lisible. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-039-cles-badge-machine-cafe-3.png",
+      "label": "Clés et badge dans la salle de réunion",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1d8802435c09b5bddb3297bab12de56a0adb018cdb5bed435bc784ea49662055",
+      "review_note": "Mêmes clés et badge sur la table de réunion entourée de sièges de bureau, sans machine à café ni autre exemplaire des objets. Format individuel 4:3 et style peint TCF contrôlés."
     }
   ],
   "replacements": [

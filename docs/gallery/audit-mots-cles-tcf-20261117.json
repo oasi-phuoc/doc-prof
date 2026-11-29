@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9573,
-    "visually_reviewed": 6022,
+    "total": 9589,
+    "visually_reviewed": 6038,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5768,
+      "TCF": 5784,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -166977,6 +166977,295 @@
         "scène"
       ],
       "review_note": "Musicien masculin fictif brun au micro, gestes de rap et petite régie avec ordinateur sur une scène. Illustration du métier, sans recherche de ressemblance avec le frère réel d’Angèle.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-2.png",
+      "sha256": "38d86096c3f8fd82f3b52ceda89b62994fb8d5ea9a72474310f77a42cdd2cd77",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Journaliste au milieu d’une place",
+      "previous_keywords": "journaliste, place, reportage",
+      "current_label": "Journaliste au milieu d’une place",
+      "current_keywords": "journaliste, place, reportage",
+      "visual_label": "Journaliste au milieu d’une place",
+      "visual_keywords": [
+        "journaliste",
+        "place",
+        "reportage"
+      ],
+      "review_note": "Même homme à la peau brune en blazer bleu et chemise claire, même micro, dans une place avec fontaine et façades ; l’avenue en pente a disparu. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-3.png",
+      "sha256": "cfb72ed5828315b0f97a8434fd966309450adb76dacddded0b5df7c246ff8194",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Journaliste au bord d’un quai",
+      "previous_keywords": "journaliste, quai, reportage",
+      "current_label": "Journaliste au bord d’un quai",
+      "current_keywords": "journaliste, quai, reportage",
+      "visual_label": "Journaliste au bord d’un quai",
+      "visual_keywords": [
+        "journaliste",
+        "quai",
+        "reportage"
+      ],
+      "review_note": "Même journaliste, même tenue et même micro sur un quai bordant une rivière, avec garde-corps et pont. Aucun haut d’avenue concurrent. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-2.png",
+      "sha256": "83b436260d48109c7172f64f4ce031762e03bcc7a7e365b988d44ed22e9841b9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Se présenter à l’accueil",
+      "previous_keywords": "homme, accueil, rendez-vous",
+      "current_label": "Se présenter à l’accueil",
+      "current_keywords": "homme, accueil, rendez-vous",
+      "visual_label": "Se présenter à l’accueil",
+      "visual_keywords": [
+        "homme",
+        "accueil",
+        "rendez-vous"
+      ],
+      "review_note": "Même visiteur aux cheveux gris, veste beige et pantalon brun, face au comptoir identifié Accueil. Aucune porte Direction. Deux interlocuteurs se regardent. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-2.png",
+      "sha256": "16eca05773f1ca5777882d0f65acc244fd26811848ea8617865e4665b4eeabc8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Attendre dans un train",
+      "previous_keywords": "personnes, train, attente",
+      "current_label": "Attendre dans un train",
+      "current_keywords": "personnes, train, attente",
+      "visual_label": "Attendre dans un train",
+      "visual_keywords": [
+        "personnes",
+        "train",
+        "attente"
+      ],
+      "review_note": "Les quatre mêmes adultes, mêmes coiffures et vêtements, assis en vis-à-vis dans un wagon ; les deux personnes du centre échangent. Aucune file devant un guichet. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-3.png",
+      "sha256": "46db6e7df4a2eaf81a3ee222a900159ef2ffd7a0ddf8565c589e3abebdf055d1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Attendre dans une salle de classe",
+      "previous_keywords": "personnes, classe, attente",
+      "current_label": "Attendre dans une salle de classe",
+      "current_keywords": "personnes, classe, attente",
+      "visual_label": "Attendre dans une salle de classe",
+      "visual_keywords": [
+        "personnes",
+        "classe",
+        "attente"
+      ],
+      "review_note": "Les quatre mêmes adultes installés aux tables d’une salle de classe, tableau visible ; deux se regardent et parlent. Aucune file ni guichet. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-2.png",
+      "sha256": "0d646f8dfd3b6c830b554f60b9475b95043115a0a860a83a80f5f344ee9574b2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Voiture bleue devant une école",
+      "previous_keywords": "voiture bleue, école, stationnement",
+      "current_label": "Voiture bleue devant une école",
+      "current_keywords": "voiture bleue, école, stationnement",
+      "visual_label": "Voiture bleue devant une école",
+      "visual_keywords": [
+        "voiture bleue",
+        "école",
+        "stationnement"
+      ],
+      "review_note": "Même citadine bleue devant la grille d’une école repérée par un livre, sans camion ni portes de pompiers. Voiture entière, plaque sans inscription. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png",
+      "sha256": "9999d5ce0afe2e1c55598965b5800e54bbe50dac7af73376338a7b0b8bf61d73",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Voiture bleue dans un garage privé",
+      "previous_keywords": "voiture bleue, garage, stationnement",
+      "current_label": "Voiture bleue dans un garage privé",
+      "current_keywords": "voiture bleue, garage, stationnement",
+      "visual_label": "Voiture bleue dans un garage privé",
+      "visual_keywords": [
+        "voiture bleue",
+        "garage",
+        "stationnement"
+      ],
+      "review_note": "Même voiture dans un garage individuel avec porte relevée, outils et étagères domestiques. Pas de caserne ni autre véhicule de secours. Image individuelle 4:3, style peint TCF et géométrie vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-022-numero-reservation-ecran-2.png",
+      "sha256": "d6c6a8ceec028bf5e0c05155c5327d94dea3068c14cc670ec219ae1e4a8fe955",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Numéro sur un ticket de papier",
+      "previous_keywords": "ticket, téléphone, numéro",
+      "current_label": "Numéro sur un ticket de papier",
+      "current_keywords": "ticket, téléphone, numéro",
+      "visual_label": "Numéro sur un ticket de papier",
+      "visual_keywords": [
+        "ticket",
+        "téléphone",
+        "numéro"
+      ],
+      "review_note": "Unique ticket plat allongé à talon perforé, avec titre Ticket, pictogramme de téléphone et tirets, posé sur la table. Plus de chevalet plié, écran ou vraie coordonnée. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-023-caisses-premier-etage-2.png",
+      "sha256": "75504ed68dfa32129174c1a2724d5be1e0e92ba8282be3be4307aebde176c06e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Caisses au troisième étage",
+      "previous_keywords": "caisses, troisième étage, magasin",
+      "current_label": "Caisses au troisième étage",
+      "current_keywords": "caisses, troisième étage, magasin",
+      "visual_label": "Caisses au troisième étage",
+      "visual_keywords": [
+        "caisses",
+        "troisième étage",
+        "magasin"
+      ],
+      "review_note": "Unique zone de trois caisses au niveau 3, repères -1/0/1/2/3 cohérents. L’ancien niveau 1 n’a plus de terminal ni tapis. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-023-caisses-premier-etage-3.png",
+      "sha256": "a033999eb4a19d3994f4c383d2db05b7dc116d23ba79f8a841e1d58a5f6bfab2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Caisses au sous-sol",
+      "previous_keywords": "caisses, sous-sol, magasin",
+      "current_label": "Caisses au sous-sol",
+      "current_keywords": "caisses, sous-sol, magasin",
+      "visual_label": "Caisses au sous-sol",
+      "visual_keywords": [
+        "caisses",
+        "sous-sol",
+        "magasin"
+      ],
+      "review_note": "Unique zone de trois caisses au niveau -1 sous la rue, niveaux supérieurs sans autre caisse. Même architecture et mêmes repères que la référence. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-2.png",
+      "sha256": "3195c0d6de1d63dd144dcdc51c7a058994dc255e02aff8c7221f8c66703f4af3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Journaliste à la sortie du théâtre",
+      "previous_keywords": "journaliste, théâtre, sortie",
+      "current_label": "Journaliste à la sortie du théâtre",
+      "current_keywords": "journaliste, théâtre, sortie",
+      "visual_label": "Journaliste à la sortie du théâtre",
+      "visual_keywords": [
+        "journaliste",
+        "théâtre",
+        "sortie"
+      ],
+      "review_note": "Même journaliste aux cheveux gris, manteau bordeaux et micro, avec mêmes caméra et public devant la porte du bâtiment THÉÂTRE. Aucun auvent Hôtel conservé. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-3.png",
+      "sha256": "65a93ef3a003e403f1c81e70a8035ecc76d3a2c7e4c70b5929d8e2b12d0324d5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Journaliste devant la mairie",
+      "previous_keywords": "journaliste, mairie, reportage",
+      "current_label": "Journaliste devant la mairie",
+      "current_keywords": "journaliste, mairie, reportage",
+      "visual_label": "Journaliste devant la mairie",
+      "visual_keywords": [
+        "journaliste",
+        "mairie",
+        "reportage"
+      ],
+      "review_note": "Même journaliste, même manteau, caméra et public devant le bâtiment MAIRIE, sans hôtel ni théâtre concurrent. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-2.png",
+      "sha256": "854b628426a2803755b26c56d74e15e83170211ac8579d35e0a8bb51ec76bef6",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ballon dans le but",
+      "previous_keywords": "football, ballon, but",
+      "current_label": "Ballon dans le but",
+      "current_keywords": "football, ballon, but",
+      "visual_label": "Ballon dans le but",
+      "visual_keywords": [
+        "football",
+        "ballon",
+        "but"
+      ],
+      "review_note": "Même stade et joueurs ; unique ballon placé entre les poteaux dans la cage derrière le gardien, distinct du ballon extérieur à droite de la réponse correcte. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-3.png",
+      "sha256": "19c3df1c6124b7d9e50809ebe7367d27f4074ca0479217a8adb0f6bfb6fc5d5a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Ballon au-dessus du stade",
+      "previous_keywords": "football, ballon, stade, hauteur",
+      "current_label": "Ballon au-dessus du stade",
+      "current_keywords": "football, ballon, stade, hauteur",
+      "visual_label": "Ballon au-dessus du stade",
+      "visual_keywords": [
+        "football",
+        "ballon",
+        "stade",
+        "hauteur"
+      ],
+      "review_note": "Unique ballon dans le ciel nettement au-dessus de la ligne de toiture des tribunes, au-delà de la seule hauteur de la barre du but. Même stade et tenues ; aucun second ballon. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-039-cles-badge-machine-cafe-2.png",
+      "sha256": "3a288bdb3fb10f006c95bc1a310067ccad6858e7f1d79cba611f04446c859c67",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Clés et badge sur le parking",
+      "previous_keywords": "clés, badge, parking",
+      "current_label": "Clés et badge sur le parking",
+      "current_keywords": "clés, badge, parking",
+      "visual_label": "Clés et badge sur le parking",
+      "visual_keywords": [
+        "clés",
+        "badge",
+        "parking"
+      ],
+      "review_note": "Même trousseau doré et même badge bleu foncé posés ensemble sur une bordure dans un parking avec places et voiture. Pas de machine à café ni donnée lisible. Format individuel 4:3 et style peint TCF contrôlés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-039-cles-badge-machine-cafe-3.png",
+      "sha256": "1d8802435c09b5bddb3297bab12de56a0adb018cdb5bed435bc784ea49662055",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Clés et badge dans la salle de réunion",
+      "previous_keywords": "clés, badge, salle de réunion",
+      "current_label": "Clés et badge dans la salle de réunion",
+      "current_keywords": "clés, badge, salle de réunion",
+      "visual_label": "Clés et badge dans la salle de réunion",
+      "visual_keywords": [
+        "clés",
+        "badge",
+        "salle de réunion"
+      ],
+      "review_note": "Mêmes clés et badge sur la table de réunion entourée de sièges de bureau, sans machine à café ni autre exemplaire des objets. Format individuel 4:3 et style peint TCF contrôlés.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     }
   ]
