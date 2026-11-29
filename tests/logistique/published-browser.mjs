@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 import { readLogistiqueGeneratedBank } from '../../scripts/logistique-reference-blocks.mjs'
@@ -21,6 +22,12 @@ const theories = new Map(photoFiles.map((file) => {
   const modules = readLogistiqueGeneratedBank(bank)
   return [file.slice(0, 3), modules.find(({ kind }) => kind === 'theorie')]
 }))
+if (theories.has('105')) {
+  const require = createRequire(import.meta.url)
+  const { load, root } = require('../../scripts/gattegno-loader.cjs')
+  const { currentLogistiquePublication } = load(root + '/src/logistique/approved-banks.ts')
+  theories.set('105', currentLogistiquePublication.units.find(({ kind, module }) => kind === 'theorie' && module === '105'))
+}
 assert(requestedModules.every((module) => photoPlans.has(module)), 'Module illustré inconnu')
 const externalUrl = process.env.LOGISTIQUE_TEST_URL
 const base = externalUrl ?? 'http://127.0.0.1:5190'

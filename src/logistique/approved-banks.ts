@@ -290,6 +290,7 @@ import { module605 as photoDistribution605 } from './banks/module-605-v004.gener
 import { module606 as photoDistribution606 } from './banks/module-606-v004.generated.ts'
 import { module607 as photoDistribution607 } from './banks/module-607-v004.generated.ts'
 import { module105 as hazardPictograms105 } from './banks/module-105-v004.generated.ts'
+import { illustratedGoods } from './banks/module-105-theorie-illustree-v042'
 import { module405 as hazardPictograms405 } from './banks/module-405-v005.generated.ts'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -808,6 +809,9 @@ const clearObjectivesWordingPublication: LogistiquePublication = {
   units: reviewLogistiqueObjectivesWording(clearSupplyChainWordingPublication.units),
 }
 
+const illustratedGoodsPublication = reviewedIllustrationPublication(clearObjectivesWordingPublication,
+  'logistique-marchandises-illustrees-v042', illustratedGoods)
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -929,6 +933,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   hazardPictogramExercisesPublication,
   clearSupplyChainWordingPublication,
   clearObjectivesWordingPublication,
+  illustratedGoodsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

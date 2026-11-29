@@ -557,7 +557,9 @@ La grille est vérifiée pour chacun des 143 sous-thèmes de catalogue (80 CFC +
 
 ### 4.8 Inventaire, couverture visuelle et validation
 
-**THV-08 — Plan d'illustration par sous-module et diplôme.** Établir le plan après lecture de la théorie complète et en parallèle de la matrice des notions essentielles (§4.4). Chaque notion ou section est classée `required`, `helpful` ou `not-needed` selon son besoin visuel, avec justification. Pour les figures nécessaires, une référence validée est obligatoire. Les figures utiles sont sélectionnées selon leur apport et les possibilités du gabarit. L'absence de visuel peut être justifiée lorsque le texte ou le tableau suffit ; ne pas imposer un quota de visuels.
+**THV-08 — Plan d'illustration par sous-module et diplôme.** Établir le plan après lecture de la théorie complète et en parallèle de la matrice des notions essentielles (§4.4). Chaque notion ou section est classée `required`, `helpful` ou `not-needed` selon son besoin visuel, avec justification. Pour les figures nécessaires, une référence validée est obligatoire. Les figures utiles sont sélectionnées selon leur apport et les possibilités du gabarit. L'absence de visuel peut être justifiée lorsque le texte ou le tableau suffit.
+
+Relire les chapitres dans l’ordre du cours. Pour chaque liste qui se prête à une illustration, placer les photos dans un tableau auprès du passage concerné. Chaque case associe une notion, une scène ou un objet et une légende brève. Garder les valeurs et les consignes en texte. Utiliser trois colonnes lorsque les notions forment un ensemble de trois critères comparables. Reprendre les repères essentiels dans le Résumé et vérifier la lisibilité dans les deux formats imprimés. [Exemple du module 105](avancement-cahier-des-charges-20261126.md#théorie-illustrée-du-105--marchandises)
 
 | Thème | Exemples de pistes visuelles à examiner (non exhaustifs) |
 |---|---|

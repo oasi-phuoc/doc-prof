@@ -179,19 +179,23 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
           const plan = illustratedRevisions.get(code)
           const additions = code === '306' ? [palletPhoto] :
             (view.logistiqueTheoryView === 'resume' ? plan?.summaryVisuals : undefined) ?? plan?.visuals ?? []
+          const retained = code === '105'
+            ? generateLogistique({ ...view, logistiqueBankRevision: 'logistique-pictogrammes-sgh-v033' }, 7).items
+              .map(({ theoryBlock }) => theoryBlock)
+            : version
           for (const addition of code === '306' ? [] : additions) {
-            const position = version.findIndex((block) => addition.cells
+            const position = retained.findIndex((block) => addition.cells
               ? block.kind === 'image-row' && block.label === addition.label
               : block.kind === 'image' && block.src.endsWith(addition.file))
             assert(position > 0, `${diploma} ${code} ${addition.file ?? addition.label}`)
             if (addition.prose) {
               const paragraphs = addition.prose.split(/\n\s*\n/)
-              assert.deepEqual(version.slice(position + 1, position + 1 + paragraphs.length).map(({ text }) => text), paragraphs)
+              assert.deepEqual(retained.slice(position + 1, position + 1 + paragraphs.length).map(({ text }) => text), paragraphs)
             }
-            if (addition.logistiquePlacement) assert.equal(version[position].logistiquePlacement, addition.logistiquePlacement)
+            if (addition.logistiquePlacement) assert.equal(retained[position].logistiquePlacement, addition.logistiquePlacement)
           }
           const insertedText = new Set(additions.flatMap(({ prose }) => prose?.split(/\n\s*\n/) ?? []))
-          const originalText = textBlocks(version).filter((block) => !insertedText.has(block.text))
+          const originalText = textBlocks(retained).filter((block) => !insertedText.has(block.text))
           assert.deepEqual(originalText, textBlocks(previous), `${diploma} ${code}`)
         }
       }
@@ -203,6 +207,29 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
     }
   }
   assert(!validLogistiquePages([{ ...config('AFP', '101', 'maths'), logistiqueTheoryView: 'resume' }]))
+})
+
+test('le module 105 associe les critères et les températures à des photos dans les deux versions', () => {
+  for (const diploma of ['CFC', 'AFP']) {
+    for (const logistiqueTheoryView of ['complet', 'resume']) {
+      const page = { ...config(diploma, '105', 'theorie'), logistiqueTheoryView }
+      const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
+      const rows = blocks.filter(({ kind }) => kind === 'image-row')
+      const criteria = rows.find(({ label }) => label === 'Trois critères pour choisir un lieu de stockage')
+      assert.deepEqual(criteria.cells.map(({ caption }) => caption), ['Dangerosité', 'Manutention', 'Périssabilité'])
+      assert.equal(new Set(criteria.cells.map(({ src }) => src)).size, 3)
+      const temperatures = rows.filter(({ label }) =>
+        label === 'Températures indicatives du cours' || label === 'Antichambres et surgelés')
+      const temperatureCells = temperatures.flatMap(({ cells }) => cells)
+      assert.deepEqual(temperatureCells.map(({ description }) => description),
+        ['0 à +2 °C', '+2 à +4 °C', '+4 à +6 °C', '+4 à +6 °C', 'En dessous de −18 °C'])
+      assert.equal(new Set(temperatureCells.map(({ src }) => src)).size, 5)
+      const figures = rows.flatMap(({ cells }) => cells)
+      assert(figures.every(({ src, alt }) => alt && existsSync(root + '/public' + src)))
+      const legacy = { ...page, logistiqueBankRevision: 'logistique-pictogrammes-sgh-v033' }
+      assert.equal(generateLogistique(legacy, 7).items.filter(({ theoryBlock }) => theoryBlock.kind === 'image-row').length, 3)
+    }
+  }
 })
 
 test('les images des anciennes fiches résolvent leurs archives WebP', () => {
