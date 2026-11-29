@@ -1,0 +1,99 @@
+{
+  "id": "qcm-corr19-019-preference-prendre-taxi",
+  "desc": "Même homme de la première référence de marche : peau brune, cheveux noirs courts bouclés, moustache et barbe courte, chemise jaune moutarde à manches retroussées, jean bleu, sac à dos olive et chaussures grises. Le montrer prenant un taxi jaune dans la même rue calme bordée de verdure. Il ouvre la portière arrière et échange un regard avec le conducteur au volant, corps et chaussures plausibles avec les deux pieds au sol avant l’entrée. Sac, visage et tenue gardés. Voiture entière avec lumineux muet, aucune inscription ni montant. Même rendu de scène peinte que la marche, pas de taxi isolé sur ivoire.",
+  "type": "Scène",
+  "seed": null,
+  "path": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-prendre-taxi.png",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/catalogue/actions/marcher.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+  ],
+  "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Même homme de la première référence de marche : peau brune, cheveux noirs courts bouclés, moustache et barbe courte, chemise jaune moutarde à manches retroussées, jean bleu, sac à dos olive et chaussures grises. Le montrer prenant un taxi jaune dans la même rue calme bordée de verdure. Il ouvre la portière arrière et échange un regard avec le conducteur au volant, corps et chaussures plausibles avec les deux pieds au sol avant l’entrée. Sac, visage et tenue gardés. Voiture entière avec lumineux muet, aucune inscription ni montant. Même rendu de scène peinte que la marche, pas de taxi isolé sur ivoire.",
+  "status": "pending_generation",
+  "question_key": "tcf-delf-actif-a2-035-04#4",
+  "choice": 2,
+  "source_context": {
+    "index": 19,
+    "key": "tcf-delf-actif-a2-035-04#4",
+    "bank": "src/tcf/content/a1-a2/co.json",
+    "exercise": "tcf-delf-actif-a2-035-04",
+    "question": 4,
+    "level": "A1-A2",
+    "exercise_type": "complet",
+    "question_snapshot": {
+      "enonce": "Quelle est sa préférence personnelle ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Marcher",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Prendre un taxi"
+        },
+        {
+          "id": "c",
+          "texte": "Faire du vélo"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Marcher"
+        },
+        "qcm_image": {
+          "melanger": true,
+          "choix": [
+            {
+              "id": "a",
+              "image": "/lib/images/tcf/catalogue/actions/marcher.webp",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+            },
+            {
+              "id": "c",
+              "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
+            }
+          ]
+        }
+      }
+    },
+    "source": "Pour aller au musée, il est préférable d’y aller à pied ou de prendre le bus ? Prenez le bus. Il vous laisse devant. De la gare, c’est loin. Merci, mais j’aime marcher. Ah, alors vous avez le choix !",
+    "source_sha256": "65a9cafe29cf01f13d88c3a8c87c7a89bca36ae25ba87372b59984e87d53e649",
+    "semantic_sha256": "be912279b9a643e145ebe2a9720c0bcd7899ea1ca17ba43c38de2a49865914f9",
+    "audio": "/lib/audio/tcf/co/delf-actif-a2/a2-035-04.mp3",
+    "audio_sha256": null,
+    "image_paths": [
+      "/lib/images/tcf/catalogue/actions/marcher.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
+    ],
+    "previous_audit_paths": [
+      "/lib/images/tcf/catalogue/actions/marcher.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
+    ],
+    "labels": [
+      "Marcher",
+      "Prendre un taxi",
+      "Faire du vélo"
+    ],
+    "reason": "La marche et le vélo montrent deux personnes différentes en action. Le taxi est isolé et signale le distracteur par son traitement. Harmoniser les trois choix en gardant l’activité et le même personnage entre variantes équivalentes."
+  },
+  "source_sha256": "37f4d42c1a86a470512d933b4c0f0440173bbe1ad81ee8bd79a58b19a6f91174",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "unreviewed",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Même défaut mécanique de portière arrière : reprendre les charnières et le sens d’ouverture avant validation.",
+  "rejected_at": "2026-11-29T12:21:01.313071+00:00"
+}

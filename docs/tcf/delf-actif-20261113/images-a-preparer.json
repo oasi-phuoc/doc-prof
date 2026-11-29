@@ -7787,6 +7787,20 @@
       "visual_review": {
         "register": "docs/tcf/revue-trios-sports-metaux-trains-20261120.json",
         "note": "Matériel de ski, natation et tennis complet ; même pendentif en argent, or ou cuivre ; TGV, train régional et marchandises distincts. Aucun montant, date ou numéro ajouté aux images."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-corr19-004-tgv-ivoire.png",
+          "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-004-fret-ivoire.png"
+        ],
+        "image_sha256": [
+          "b80a7f6e9bde74ef68e95272196d3b3842aab6d12f8eda890e667099cd0a6e46",
+          "44323d3166128992463163ac95ee8ccd11f4edf5ce85c1a7e30b47a7add4ddd1",
+          "cba6cb39aec19854afd1b5a6426fca1e82bb2756c534d1f25a701da8132b6d5d"
+        ],
+        "note": "La source annonce l’arrivée d’un TGV. Le TGV profilé orange et gris, le train régional bleu et blanc déjà validé et le convoi de marchandises à wagons distincts sont tous représentés entiers sur le même fond ivoire mesuré. Les paysages et voies sont retirés des trois choix ; aucun logo, horaire ou numéro ne donne la réponse."
       }
     },
     {
@@ -9768,6 +9782,20 @@
       "visual_review": {
         "register": "docs/tcf/lot20-a1-20261121.json",
         "note": "Remise d’un plateau dans une voiture-restaurant de train ; coiffeur au travail et employé d’un service de vélos face à ses clients. Les leurres sont montrés dans leurs propres lieux, pas artificiellement installés dans le TGV. L’horaire de l’image de vélos n’est pas un prix ou une date et ne sert pas de réponse."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-a1-lot20-restauration.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-005-location-velos-sans-horaires.png"
+        ],
+        "image_sha256": [
+          "198e5fe93aebc793b54cbafc170b18752846888d300f112c884933b5f98ae439",
+          "bba6851977932060883d69fce394295b6b75eccf36d3c2b9a2f59da8ca6e6008",
+          "707408a4866911613bc99346d8b870bf05361708f82a9ecfbedf639108562498"
+        ],
+        "note": "Restauration à bord, coiffure et location de vélos : trois scènes de services de même style. Le distracteur vélo ne présente plus de plage horaire. Le repas servi dans le train reste la réponse correcte à la question sur le service à bord."
       }
     },
     {
@@ -28347,6 +28375,20 @@
         "register": "docs/tcf/revue-trios-voyages-loisirs-couleurs-20261113.json",
         "reason": "Le jeune homme explique Je fais du vélo et voilà ! avant d’évoquer sa jambe blessée. Il ne pratiquait ni football ni ski dans ce dialogue.",
         "note": "Scènes génériques des trois activités : cycliste sur un vélo entier, tir au football et skieuse sur deux skis. Les personnages ne sont pas présentés comme des portraits du client ; seules les activités des libellés sont illustrées. L’alternative rugby/football/handball reste à préparer : le pied coupé de l’image de handball n’est pas repris dans un nouveau trio."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-velo.png",
+          "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png"
+        ],
+        "image_sha256": [
+          "1203feb0eaa9adca47ae2e36fd81844b77ebb82cc5311999ef8e035e928f93f2",
+          "d952554cab4531f173addde56923d82b0c5158616a2a0eee8e87217380502593",
+          "1b15ce8dcfe6121d3f5d1b72d6e8acc946c5fc99165467073df16ec509ca174b"
+        ],
+        "note": "La pharmacie s’adresse explicitement à un jeune homme, qui indique faire du vélo. Le joueur de football déjà validé fournit l’apparence masculine de référence ; les nouvelles variantes vélo et ski reprennent ce jeune homme, sa peau, sa coiffure et les couleurs rouge et anthracite, avec l’équipement adapté à chaque sport. Corps et matériel sont entiers ; la version de ski recadrée a été reprise à la génération. Aucune blessure ou prise de médicament ne transforme la question sur l’activité."
       }
     },
     {
@@ -50435,6 +50477,20 @@
       "visual_review": {
         "register": "docs/tcf/lot20-a2-meteo-couleurs-20261121.json",
         "note": "Site de billetterie du salon du livre avec livres et bouton d’achat, guichet postal et intérieur d’un train. La vue web illustre un achat effectif, les autres images des lieux proposés. Ni château, concert, tarif ou date ajoutés au site du salon. Les choix demeurent des modes ou lieux d’achat comparables."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-lot20e-billets-salon-livre.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-poste.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-dans-train.png"
+        ],
+        "image_sha256": [
+          "bb972d5528e8656601ab43997c6bcb17c53cb33ad8801d0db9d818e8882f136c",
+          "7c915a13f65d62e4c4355ccd72f72287109dde34f591e4538e4c22cfc6ca9684",
+          "ad04c52657ce53d6a2dc4d5b45fd6aad7776ed02eebc434f406cf1e64000e0d5"
+        ],
+        "note": "Achat sur le site du salon, guichet postal et achat à bord du train montrent la même cliente en train d’acheter un billet. La tenue et l’action sont constantes ; seuls le canal et le lieu changent. Le site internet reste la seule modalité annoncée."
       }
     },
     {
@@ -58131,6 +58187,20 @@
         "register": "docs/tcf/reprise-personnages-20261127.json",
         "note": "Le même homme aux cheveux courts et à la veste rouille marche devant la gare ou pédale avec un casque, selon le choix. Le même homme aux cheveux courts et à la veste rouille marche devant la gare ou pédale avec un casque, selon le choix.",
         "date": "2026-11-27"
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-018-eleve-prend-taxi.png",
+          "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+        ],
+        "image_sha256": [
+          "eb4121d507d67b58786481933220267e99e20ac32d4e8185473b93a6e54119a0",
+          "b1878f7a632302b516f7c134c30556c49361906e627c53b2080ae8d2a77280e5",
+          "2afabbad80065c3c60e541478e7342b70b19c4f4877f84cb5522ee36ab36abae"
+        ],
+        "note": "Marche rapide et vélo réutilisés, taxi repris : le même homme à lunettes, chemise à carreaux, pantalon bleu et sac noir figure dans les trois déplacements. Le taxi est montré entier en contexte gare/lycée ; portière avant articulée à l’avant, porte arrière fermée, passage et pieds au sol plausibles. La marche rapide reste la réponse de la transcription."
       }
     },
     {
@@ -63680,6 +63750,20 @@
       "visual_review": {
         "register": "docs/tcf/lot20-a2-meteo-couleurs-20261121.json",
         "note": "Marche à pied, taxi et cyclisme sont trois moyens de déplacement. Images existantes réemployées après examen des gestes et véhicules. La personne de la source préfère marcher ; les personnages des images sont des exemples génériques et ne sont pas présentés comme les locuteurs réels."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/catalogue/actions/marcher.webp",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-prendre-taxi.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-faire-velo.png"
+        ],
+        "image_sha256": [
+          "2438361464b2ccc25fed1f2df021613a9106d3e36543fc91dcf94850394e6002",
+          "30242425fe295830cf79c5cfb4d198772b51186487727bfc7d9ca790f965aa09",
+          "dd8e4758b35e07cc73138b8f1d005f09b6e0f83d6cf679c5cfe2317595cb38e4"
+        ],
+        "note": "Le même homme à peau brune, chemise moutarde, jean et sac olive est montré marchant, prenant le taxi et faisant du vélo. Le taxi est entier avec une portière avant mécaniquement plausible, la variante vélo garde deux pieds sur les pédales et un cadre complet. Les trois formats sont des scènes peintes ; la marche reste sa préférence explicitement entendue."
       }
     },
     {

@@ -138,11 +138,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Dans un sous-marin" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/vocab-sous-marin.webp" },
-              { "id": "b", "image": "/lib/images/tcf/co/scenes/voyages/passagers-d-avion.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-fusee.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-sous-marin.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-avion.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-fusee.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -5870,11 +5883,26 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Le ski" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/revue-20261107-ea2a2daf84.webp", "correct": false },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-velo-dessine.webp", "correct": false }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-ski-grande-roue.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-patin-grande-roue.png",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-velo-grande-roue.png",
+                "correct": false
+              }
+            ]
+          }
         }
       },
       {
@@ -15682,11 +15710,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "À un concert" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-concert.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-ecole.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-train.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -21334,11 +21375,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Sur le site Internet du festival" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-a1-site-festivals.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-site-festivals.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-mairie.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-dans-train.png"
+              }
+            ]
+          }
         }
       }
     ],
@@ -26579,11 +26633,26 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Un petit train" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/revue-20261107-36fb5f5b7e.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-bateau-dessine.webp", "correct": false },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-avion.webp", "correct": false }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-bateau-ivoire.png",
+                "correct": false
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png",
+                "correct": false
+              }
+            ]
+          }
         }
       },
       {

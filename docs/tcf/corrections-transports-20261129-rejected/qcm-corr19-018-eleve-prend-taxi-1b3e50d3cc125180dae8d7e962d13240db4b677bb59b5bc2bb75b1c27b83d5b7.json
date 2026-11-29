@@ -1,0 +1,100 @@
+{
+  "id": "qcm-corr19-018-eleve-prend-taxi",
+  "desc": "Même homme de la première référence de marche : peau claire, silhouette mince, cheveux bruns très courts, lunettes rectangulaires, chemise à carreaux brun-rouge, pantalon bleu foncé, chaussures brunes et sac à dos noir. À partir du même environnement urbain entre gare vitrée et établissement scolaire, montrer cet homme prenant un taxi jaune : il ouvre la portière arrière et se tourne vers le conducteur installé au volant, les deux se regardent, les pieds du passager restent naturellement au sol à côté de la voiture avant de monter. Sac et tenue identiques, taxi complet avec lumineux muet sur le toit, portière attachée au bon côté et espace de passage plausible. Aucun vélo, aucune inscription ou date, pas de véhicule isolé sur fond clair.",
+  "type": "Scène",
+  "seed": null,
+  "path": "/lib/images/tcf/qcm-audit/qcm-corr19-018-eleve-prend-taxi.png",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+  ],
+  "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Même homme de la première référence de marche : peau claire, silhouette mince, cheveux bruns très courts, lunettes rectangulaires, chemise à carreaux brun-rouge, pantalon bleu foncé, chaussures brunes et sac à dos noir. À partir du même environnement urbain entre gare vitrée et établissement scolaire, montrer cet homme prenant un taxi jaune : il ouvre la portière arrière et se tourne vers le conducteur installé au volant, les deux se regardent, les pieds du passager restent naturellement au sol à côté de la voiture avant de monter. Sac et tenue identiques, taxi complet avec lumineux muet sur le toit, portière attachée au bon côté et espace de passage plausible. Aucun vélo, aucune inscription ou date, pas de véhicule isolé sur fond clair.",
+  "status": "pending_generation",
+  "question_key": "tcf-delf-actif-a2-030-04#3",
+  "choice": 2,
+  "source_context": {
+    "index": 18,
+    "key": "tcf-delf-actif-a2-030-04#3",
+    "bank": "src/tcf/content/a1-a2/co.json",
+    "exercise": "tcf-delf-actif-a2-030-04",
+    "question": 3,
+    "level": "A1-A2",
+    "exercise_type": "complet",
+    "question_snapshot": {
+      "enonce": "Comment l’élève va-t-il de la gare au lycée ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Il marche vite",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Il prend un taxi"
+        },
+        {
+          "id": "c",
+          "texte": "Il emprunte un vélo"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Il marche vite"
+        },
+        "qcm_image": {
+          "melanger": true,
+          "choix": [
+            {
+              "id": "a",
+              "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+            },
+            {
+              "id": "c",
+              "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+            }
+          ]
+        }
+      }
+    },
+    "source": "Pour aller au lycée, tu utilises le train ou le bus ? Je prends toujours le train. Mais la gare est loin du lycée ! Oui c’est vrai ! Mais je marche vite et j’arrive à l’heure.",
+    "source_sha256": "86dac8e2a2abe79db9eefeef776fe521bbcc8dfee3b6ff884e400a5d4b38fc79",
+    "semantic_sha256": "0efb199c8f7480e6e8b22e0c433d8a44ff3bc86a7f73a65c801c87dd65290536",
+    "audio": "/lib/audio/tcf/co/delf-actif-a2/a2-030-04.mp3",
+    "audio_sha256": null,
+    "image_paths": [
+      "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
+      "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+    ],
+    "previous_audit_paths": [
+      "/lib/images/tcf/qcm-audit/qcm-lot20e-marcher-vite.png",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
+      "/lib/images/tcf/qcm-audit/qcm-lot20e-velo-lycee.png"
+    ],
+    "labels": [
+      "Il marche vite",
+      "Il prend un taxi",
+      "Il emprunte un vélo"
+    ],
+    "reason": "La marche rapide et le trajet à vélo montrent le même élève en action, mais le choix taxi montre uniquement un véhicule. Préparer la scène où l’élève prend le taxi avec un cadrage et un décor cohérents."
+  },
+  "source_sha256": "1b3e50d3cc125180dae8d7e962d13240db4b677bb59b5bc2bb75b1c27b83d5b7",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "unreviewed",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Même défaut mécanique de portière que dans la scène signalée : reprendre l’ouverture et le passage du passager.",
+  "rejected_at": "2026-11-29T12:21:01.247137+00:00"
+}

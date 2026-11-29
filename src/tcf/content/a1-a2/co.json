@@ -3456,11 +3456,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le bus" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co834-bus-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-metro-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-bus.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-train.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-metro.png"
+              }
+            ]
+          }
         },
         "audio": 4
       },
@@ -19883,11 +19896,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une laverie" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-013-laverie-sans-titre.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -21083,11 +21109,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Le vélo et la natation" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-velo-natation-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-football-tennis-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-course-ski-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-20261120-duo-natation-velo.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/audit-context-raquette-ballon.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-014-course-ski-materiel.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -22117,11 +22156,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le métro" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/vocab-metro-isole.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-autoroutes-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co57-aeroport.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-metro.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-autoroutes-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-aeroport.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -23678,11 +23730,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "La fête de la ville" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-fete-ville.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co57-course-pied.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-016-fete-ville-sans-titre.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co57-course-pied.webp"
+              }
+            ]
+          }
         }
       },
       {
@@ -38119,11 +38184,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le site Internet" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-lot20e-billets-salon-livre.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/vocab-trains.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-lot20e-billets-salon-livre.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-poste.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-dans-train.png"
+              }
+            ]
+          }
         }
       }
     ]
@@ -40356,11 +40434,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Il marche vite" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-018-eleve-prend-taxi.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+              }
+            ]
+          }
         }
       }
     ]
@@ -42027,11 +42118,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Marcher" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/catalogue/actions/marcher.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/catalogue/actions/marcher.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-prendre-taxi.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-faire-velo.png"
+              }
+            ]
+          }
         }
       }
     ]

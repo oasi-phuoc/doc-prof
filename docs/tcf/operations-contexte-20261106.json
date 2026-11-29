@@ -47031,6 +47031,964 @@
       "source_sha256": "736c95fdb1e213eb380781c18fce67fa5b29edf74b9920aa9f0f4045fa4530ff",
       "reason": "Le passage indique déposer les vêtements trop usés dans un sac puis dans une borne de collecte pour recyclage. La même femme fictive âgée, en cardigan rose et jupe brune, apporte le même sac beige et le même vêtement bleu usé dans chaque choix. La borne de collecte n’apparaît que dans le bon choix ; les leurres montrent une remise au comptoir d’une boulangerie ou d’un bureau de poste avec courrier et colis, sans remplacer les vêtements par du pain ou un colis. Les personnes au comptoir se regardent.",
       "review_ledger": "docs/tcf/lots-images-20261124/historique-lot03-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "tcf-ss-a1-s45-co-1",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co306-metro-bus-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-metro-bus.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-train-tramway.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-taxi-bateau.png"
+          }
+        ]
+      },
+      "source_sha256": "03adcfb9e6b37a33b0b05e8fe4c404e0b092ef57c54f8ad4b11042d3e77d4cb3",
+      "reason": "Comparaison des trois réponses après lecture de la source : métro + bus, train + tramway, taxi + bateau sont des duos de véhicules isolés sur le même ivoire, sans changement de format révélant la bonne réponse. Le métro conserve une morphologie urbaine distincte du train régional.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "tcf-ss-a1-s55-co-2",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co57-fenetre.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co57-radio.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-002-fenetre-train.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-002-autoradio-voiture.png"
+          }
+        ]
+      },
+      "source_sha256": "cfefee90740bf88b2eae0b129442eac8d6b85c5ff74694367e72873c189beb58",
+      "reason": "Voiture-bar, fenêtre du train et autoradio intégré à la voiture sont tous trois représentés en contexte. Le mot « autoradio » ne désigne plus un poste portable ; les trois objets restent distincts et la réponse voiture-bar est inchangée.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "delf-a1-2022-co-ex3-66",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/co/bg/hotel.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/co/bg/hotel.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png"
+          }
+        ]
+      },
+      "source_sha256": "057f5a6302ef1f9fde19a49b5f70662dffabe21fc11a5b0809c2299fc16d2f3d",
+      "reason": "Restaurant et hôtel peints réutilisés, taxi avec cliente et conducteur en scène : trois services en contexte. Le taxi isolé a été remplacé et sa portière avant réexaminée ; le restaurant reste la seule réponse à réserver explicitement demandée par la source.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "tcf-delf-actif-a1-011-01",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-20261120-train-tgv.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-20261120-train-marchandises.png"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-004-tgv-ivoire.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-004-fret-ivoire.png"
+          }
+        ]
+      },
+      "source_sha256": "93cf2546cea90c6e25574c282b4c3a70514e4e47c590063f94b10f12cdf2577c",
+      "reason": "La source annonce l’arrivée d’un TGV. Le TGV profilé orange et gris, le train régional bleu et blanc déjà validé et le convoi de marchandises à wagons distincts sont tous représentés entiers sur le même fond ivoire mesuré. Les paysages et voies sont retirés des trois choix ; aucun logo, horaire ou numéro ne donne la réponse.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "tcf-delf-actif-a1-014-01",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-restauration.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co57-salon-coiffure.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/co/scenes/scenes-courtes/23-loisirs-location-de-velos.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-restauration.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-005-location-velos-sans-horaires.png"
+          }
+        ]
+      },
+      "source_sha256": "0f49aa742436dc116151a6ee435583620a00188ec2df5e40f7b552d4b2a233a0",
+      "reason": "Restauration à bord, coiffure et location de vélos : trois scènes de services de même style. Le distracteur vélo ne présente plus de plage horaire. Le repas servi dans le train reste la réponse correcte à la question sur le service à bord.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise": "tcf-delf-actif-a1-048-01",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-velo.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png"
+          }
+        ]
+      },
+      "source_sha256": "d37ea3f1997ab4712b96ed0bc9cd8ab797cfb3b28afb435004ec0aa78e6a6618",
+      "reason": "La pharmacie s’adresse explicitement à un jeune homme, qui indique faire du vélo. Le joueur de football déjà validé fournit l’apparence masculine de référence ; les nouvelles variantes vélo et ski reprennent ce jeune homme, sa peau, sa coiffure et les couleurs rouge et anthracite, avec l’équipement adapté à chaque sport. Corps et matériel sont entiers ; la version de ski recadrée a été reprise à la génération. Aucune blessure ou prise de médicament ne transforme la question sur l’activité.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s1-ce-1",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/vocab-sous-marin.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/co/scenes/voyages/passagers-d-avion.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/vocab-fusee.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-sous-marin.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-avion.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-fusee.png"
+          }
+        ]
+      },
+      "source_sha256": "ed8f773b18dd8d0339e7620690046a8596895de87fa52398ffd381e7dab40d82",
+      "reason": "Dans le contexte du jeu, les trois mêmes participants sont montrés dans le sous-marin, l’avion et la fusée ; vêtements, groupe et style cohérents, seul le lieu change. Le sous-marin demeure la réponse du texte.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sc-ce-4",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/revue-20261107-ea2a2daf84.webp",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-velo-dessine.webp",
+            "correct": false
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-ski-grande-roue.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-patin-grande-roue.png",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-008-velo-grande-roue.png",
+            "correct": false
+          }
+        ]
+      },
+      "source_sha256": "c76153c626491e88706e71304f7fb00516920f4642f1296ef8ee995761e38716",
+      "reason": "Les deux mêmes adolescents devant la même grande roue pratiquent alternativement ski, patinage et vélo. Matériel entier, appuis crédibles, lieu constant ; neige aménagée pour le ski, glace pour les patins, pavage dégagé pour le vélo. Le ski reste la réponse du texte.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-064",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co834-concert-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-concert.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-ecole.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-train.png"
+          }
+        ]
+      },
+      "source_sha256": "69f8ccdae16bafd7301bb019d9edc29d28b79aa67dca948bd14bfdaa1501be93",
+      "reason": "Le texte situe la rencontre de Gaël et Jasmine lors d’un concert. Les trois propositions montrent désormais le même duo fictif d’adolescents, avec mêmes visages, vêtements et sacs : au concert, dans une école secondaire et à l’intérieur d’un train. Les interlocuteurs se parlent et se regardent ; aucun parent ne remplace le duo et le train est représenté à bord. L’apparence n’est pas présentée comme un portrait des personnages.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-031",
+      "question": 9,
+      "node": [
+        "questions",
+        8,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-site-festivals.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-site-festivals.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-mairie.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-dans-train.png"
+          }
+        ]
+      },
+      "source_sha256": "224ded834c8a1059e9f29647dd573fc67d0c1231ea690de853d9169d5f10454a",
+      "reason": "Le courriel invite à consulter la programmation sur le site Internet du festival. Le bon choix garde le site musical sur ordinateur. Les leurres montrent maintenant une consultation effective d’un programme physique dans une mairie et dans un wagon, avec guitare, scène et lignes muettes. Les deux lieux sont identifiables ; le mot MAIRIE est un repère, aucune date, heure ou somme ne figure sur le programme. Les images illustrent les supports et lieux proposés, sans affirmer leur exclusivité dans le monde réel.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-062",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/revue-20261107-36fb5f5b7e.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-bateau-dessine.webp",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/vocab-avion.webp",
+            "correct": false
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-bateau-ivoire.png",
+            "correct": false
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-avion-ivoire.png",
+            "correct": false
+          }
+        ]
+      },
+      "source_sha256": "a98ffd5bd210417065370d742b96bcf36cff38734adcabaaba8a99c3f861f0b9",
+      "reason": "La source indique prendre un petit train de Täsch à Zermatt. Les trois moyens de transport sont maintenant des véhicules entiers peints sur fond ivoire uniforme : courte rame de voyageurs, bateau de passagers et avion de ligne. Les trois images existantes sont réutilisées après comparaison et mesure de leurs fonds, sans paysage ou titre favorisant un choix.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2-sa-co-4",
+      "question": 13,
+      "node": [
+        "questions",
+        12,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co834-bus-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-metro-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-bus.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-train.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-metro.png"
+          }
+        ]
+      },
+      "source_sha256": "0224cfb73fb213514fc951949f2d2fe3f6d839accb59b16eb6e6644de21e7dca",
+      "reason": "La rencontre racontée est représentée par le même duo dans trois intérieurs : autobus, train voyageurs et métro. Pas de véhicule isolé ; les indices de chaque intérieur sont visibles. Le bus reste la réponse entendue dans la transcription.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ssx-a2-annonce-6-5-co-2",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-013-laverie-sans-titre.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png"
+          }
+        ]
+      },
+      "source_sha256": "a5b23be796883d3e5f71583949ee9a4c3af715d97e22f1557d7fc185ec2ea46b",
+      "reason": "Laverie avec lavage et repassage, boulanger au travail réutilisé et taxi en service réutilisé : trois services illustrés en situation. La laverie n’a pas de titre donnant la réponse ; aucune paire de formats objet/scène ne signale le taxi comme leurre.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ssx-a2-radio-17-1-co-3",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co306-velo-natation-dessine.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-football-tennis-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-course-ski-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-20261120-duo-natation-velo.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/audit-context-raquette-ballon.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-014-course-ski-materiel.png"
+          }
+        ]
+      },
+      "source_sha256": "0824677c7866e18508abe6e69900959451228ef07d4fee3799e0efd3bdbb958f",
+      "reason": "L’annonce conseille le vélo et la natation aux plus sportifs. Chaque réponse représente ses deux sports par un ensemble de matériel sur le même fond ivoire : vélo et matériel de natation, ballon de football et raquette de tennis, chaussures de course et skis avec bâtons. Deux images existantes sont réutilisées ; un nouvel ensemble remplace le montage course/ski. Les deux concepts de chaque choix sont visibles dans un fichier unique, sans panneaux de scènes séparées.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ssx-a2-radio-14-3-co-3",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/vocab-metro-isole.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-autoroutes-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co57-aeroport.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-metro.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-autoroutes-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-aeroport.png"
+          }
+        ]
+      },
+      "source_sha256": "157f644ae7d61a6d6848024ded3c803af563623496e98c640bb5d7c7a2f5f84f",
+      "reason": "Métro, autoroute et aéroport présentent chacun un contexte de circulation, non un mélange de scène et d’objet isolé. L’aéroport montre aussi des avions au sol ; le métro reste l’endroit explicitement indiqué par la source.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ssx-a2-radio-fete-de-la-ville-co-3",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/co57-fete-ville.webp"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co57-course-pied.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "correct": true,
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-016-fete-ville-sans-titre.png"
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co57-marche-noel.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co57-course-pied.webp"
+          }
+        ]
+      },
+      "source_sha256": "86dd85be40820791f67b6dee7b973f122fb0e0b18f6293295c31bfc70251eaf9",
+      "reason": "Fête de la ville, marché de Noël et course à pied sont trois scènes d’événements. Concert, fanions et jeux distinguent la fête sans inscription répétant la réponse ; les deux autres images peintes de la banque sont conservées.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-delf-actif-a2-011-03",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-lot20e-billets-salon-livre.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/vocab-trains.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-lot20e-billets-salon-livre.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-poste.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-dans-train.png"
+          }
+        ]
+      },
+      "source_sha256": "05765f46d68183293d9d2a4915061f3d8c9997f9788d53b163b6d30d6637b5db",
+      "reason": "Achat sur le site du salon, guichet postal et achat à bord du train montrent la même cliente en train d’acheter un billet. La tenue et l’action sont constantes ; seuls le canal et le lieu changent. Le site internet reste la seule modalité annoncée.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-delf-actif-a2-030-04",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-1-qcm-lot20e-marcher-vite.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-018-eleve-prend-taxi.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-cast-meteo-09-3-qcm-lot20e-velo-lycee.png"
+          }
+        ]
+      },
+      "source_sha256": "86dac8e2a2abe79db9eefeef776fe521bbcc8dfee3b6ff884e400a5d4b38fc79",
+      "reason": "Marche rapide et vélo réutilisés, taxi repris : le même homme à lunettes, chemise à carreaux, pantalon bleu et sac noir figure dans les trois déplacements. Le taxi est montré entier en contexte gare/lycée ; portière avant articulée à l’avant, porte arrière fermée, passage et pieds au sol plausibles. La marche rapide reste la réponse de la transcription.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-delf-actif-a2-035-04",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/catalogue/actions/marcher.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
+          }
+        ]
+      },
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/catalogue/actions/marcher.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-prendre-taxi.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-faire-velo.png"
+          }
+        ]
+      },
+      "source_sha256": "65a9cafe29cf01f13d88c3a8c87c7a89bca36ae25ba87372b59984e87d53e649",
+      "reason": "Le même homme à peau brune, chemise moutarde, jean et sac olive est montré marchant, prenant le taxi et faisant du vélo. Le taxi est entier avec une portière avant mécaniquement plausible, la variante vélo garde deux pieds sur les pédales et un cadre complet. Les trois formats sont des scènes peintes ; la marche reste sa préférence explicitement entendue.",
+      "review_register": "docs/tcf/corrections-transports-20261129.json"
     }
   ]
 }
