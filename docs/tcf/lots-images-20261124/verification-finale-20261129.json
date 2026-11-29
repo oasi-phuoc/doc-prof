@@ -1,0 +1,63 @@
+{
+  "verified_at_europe_zurich": "2026-11-29T08:34:46.550181+01:00",
+  "scope": "Finalisation des deux derniers lots historiques CE/CO, 100 et 61 questions, après les images déjà préparées.",
+  "activation_registers": [
+    "docs/tcf/lots-images-20261124/historique-lot02-activation.json",
+    "docs/tcf/lots-images-20261124/historique-lot03-activation.json"
+  ],
+  "results": {
+    "preparation_lot3": {
+      "source_bound_questions": 61,
+      "prepared_trios": 61,
+      "published_new_images": 131,
+      "published_images_rejected_by_user": 0,
+      "pending_images": 0
+    },
+    "completed_batches": {
+      "checked_trios": 161,
+      "checked_new_images": 396,
+      "raw_editorial_fragments_preserved": true,
+      "source_audio_and_answers_unchanged": true
+    },
+    "tcf_bank": {
+      "exercises_loaded": 1407,
+      "audios_indexed": 1415,
+      "pools_classified": 1415
+    },
+    "qcm_rendering": {
+      "shuffle_regressions": 12,
+      "bank_variants": 3151
+    },
+    "gallery_changed_scope": {
+      "catalog_images": 12382,
+      "verified_packet_images": 396,
+      "duplicate_paths": 0,
+      "duplicate_ids": 0,
+      "earlier_images_preserved": true,
+      "unrelated_catalog_entries_unchanged": true
+    },
+    "historical_casting_followup": {
+      "activated_trios_with_replacement_paths_verified": 37
+    }
+  },
+  "checks_run": [
+    "python scripts/check-tcf-image-preparation-20261124.py docs/tcf/lots-images-20261124/historique-lot03-preparation.json (avant activation)",
+    "python scripts/check-tcf-image-batch-20261124.py docs/tcf/lots-images-20261124/historique-lot02-activation.json docs/tcf/lots-images-20261124/historique-lot03-activation.json",
+    "node scripts/check-tcf-bank.mjs",
+    "node scripts/check-tcf-qcm-images.mjs",
+    "Galerie : reconstruction ciblée des 396 entrées publiées et comparaison au catalogue ; unicité des chemins et identifiants, conservation des entrées antérieures."
+  ],
+  "native_png_dimensions": [
+    1448,
+    1086
+  ],
+  "one_individual_image_file_per_choice": true,
+  "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+  "human_audio_listening_performed": false,
+  "review_basis": "Relecture des sources transcrites actives et des trois choix, revue des images individuelles et notes comparatives ; empreintes audio conservées.",
+  "remaining_in_these_batches": {
+    "trios": 0,
+    "images": 0
+  },
+  "other_cahier_des_charges_work": "Voir docs/tcf/avancement-cahier-des-charges-20261122.md ; la clôture concerne les trios de ces lots."
+}

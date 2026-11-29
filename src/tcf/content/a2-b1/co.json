@@ -1070,7 +1070,25 @@
           { "id": "c", "texte": "D'un pays lointain" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "De son jardin" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "De son jardin" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -1422,7 +1440,25 @@
           { "id": "c", "texte": "Le tennis" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "La gymnastique" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "La gymnastique" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -2025,7 +2061,25 @@
           { "id": "c", "texte": "Dans un train pour Lille" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Un peu plus loin dans la montagne" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Un peu plus loin dans la montagne" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -3671,7 +3725,25 @@
           { "id": "c", "texte": "Au cinéma" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans le salon Obélix" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans le salon Obélix" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -4204,7 +4276,25 @@
           { "id": "c", "texte": "Luthier" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Rappeur" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Rappeur" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/metiers/chef-d-orchestre.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/metiers/luthier.webp"
+              }
+            ]
+          }
         }
       }
     ],
@@ -4531,7 +4621,25 @@
           { "id": "c", "texte": "Éditeur" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Pizzaiolo" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Pizzaiolo" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/catalogue/metiers/critique-litteraire.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -4787,7 +4895,25 @@
           { "id": "c", "texte": "Costumière" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Chorégraphe" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Chorégraphe" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/catalogue/metiers/choregraphe.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co57-journaliste.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/metiers/costumiere.webp"
+              }
+            ]
+          }
         }
       }
     ],
@@ -5129,7 +5255,25 @@
           { "id": "c", "texte": "Un caméscope" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Un smartphone" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Un smartphone" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp"
+              }
+            ]
+          }
         }
       },
       {
@@ -6641,7 +6785,25 @@
           { "id": "c", "texte": "Dans la notice" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Sous les récipients" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Sous les récipients" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -7401,7 +7563,25 @@
           { "id": "c", "texte": "Ils sont tous produits en laboratoire" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Ils sont prélevés à l'état sauvage" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Ils sont prélevés à l'état sauvage" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -8014,7 +8194,25 @@
           { "id": "c", "texte": "Sur le menu d'un restaurant" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Sur le site Internet du cinéma" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Sur le site Internet du cinéma" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -8042,7 +8240,25 @@
           { "id": "c", "texte": "Professeur" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Chanteur" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Chanteur" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/catalogue/metiers/chanteur.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-lot20c-journaliste-sportif.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp"
+              }
+            ]
+          }
         }
       }
     ],
@@ -8172,7 +8388,25 @@
           { "id": "c", "texte": "Directeur de lycée" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Rappeur célèbre" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Rappeur célèbre" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-055-metier-pere-lucy-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-055-metier-pere-lucy-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -8356,7 +8590,25 @@
           { "id": "c", "texte": "Dans une boulangerie" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans une ambassade" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans une ambassade" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -8570,7 +8822,25 @@
           { "id": "c", "texte": "Sur une affiche au cinéma" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Sur un portail de numismatique" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Sur un portail de numismatique" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist1-livre-cuisine-ouvert.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9049,7 +9319,25 @@
           { "id": "c", "texte": "Dans une gare" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans son atelier" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans son atelier" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9063,7 +9351,25 @@
           { "id": "c", "texte": "Une salle de cinéma" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "L'atelier d'une amie couturière de sa mère" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "L'atelier d'une amie couturière de sa mère" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/catalogue/metiers/couturiere.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
+              }
+            ]
+          }
         }
       },
       {
@@ -10451,7 +10757,25 @@
           { "id": "c", "texte": "En forêt" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans un bureau" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans un bureau" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-au-travail.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-glaciers-sommets-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-foret-dessine.webp"
+              }
+            ]
+          }
         }
       },
       {
@@ -10594,7 +10918,25 @@
           { "id": "c", "texte": "À la poste" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans une borne de collecte" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Dans une borne de collecte" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-3.png"
+              }
+            ]
+          }
         }
       },
       {

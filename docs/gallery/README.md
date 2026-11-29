@@ -1,6 +1,6 @@
 # Galerie d’images
 
-État du 28 novembre : **11 434 images indexées**, dont **5 617 TCF avec titres et mots-clés revus sur les pixels**, aucun fichier TCF en attente de cette revue. Le reliquat DELF ajoute 50 images et la préparation historique en ajoute 345. Les originaux et les illustrations de grammaire reçues depuis restent conservés. [Suivi TCF](../tcf/lots-images-20261124/README.md).
+État du 29 novembre : **12 382 images indexées**, dont **5 829 TCF avec titres et mots-clés revus sur les pixels**, aucun fichier TCF en attente de cette revue. Le reliquat DELF ajoute 50 images et les trois lots historiques en ajoutent 741, y compris les versions conservées après reprise. Les originaux et les illustrations de grammaire reçues depuis restent conservés. [Suivi TCF](../tcf/lots-images-20261124/README.md).
 
 La rubrique `/images` est accessible par l’icône image du menu supérieur. Elle partage l’accès du créateur de fiches, mais reste une page indépendante : elle ne génère aucune fiche.
 

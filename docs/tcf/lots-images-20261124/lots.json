@@ -45,17 +45,18 @@
       "number": 3,
       "count": 61,
       "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
-      "status": "preparing",
-      "activated_trios": 0,
-      "prepared_trios": 46,
-      "published_images": 103,
+      "status": "completed",
+      "activated_trios": 61,
+      "prepared_trios": 61,
+      "published_images": 131,
       "planned_trios": 61,
-      "images_still_to_finalize": 28,
-      "published_images_requested_for_redraw": 0
+      "images_still_to_finalize": 0,
+      "published_images_requested_for_redraw": 0,
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot03-activation.json"
     }
   ],
   "historical_remaining_initial": 261,
-  "historical_remaining": 61,
+  "historical_remaining": 0,
   "delf_remaining": 0,
   "generation_blocker": {
     "status": "resumed_verified",
