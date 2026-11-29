@@ -6090,9 +6090,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de petite taille aux cheveux gris et à peau mate, veste à poches et mains libres. On le voit arriver devant le lieu indiqué. Il entre dans un restaurant où l’on aperçoit tables dressées et salle à manger. Même homme aux cheveux gris, veste beige à poches et pantalon brun, vu en entier arrivant au nouveau lieu. Aucune porte Direction ni bureau de directeur dans ces leurres.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex3-17#5",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png",
+      "sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba"
     },
     {
       "id": "qcm-hist3-031-attendre-file-1",
@@ -6224,9 +6226,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est à l’entrée extérieure du parking, sur un côté sécurisé du passage piéton. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex1-35#21",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png",
+      "sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c"
     },
     {
       "id": "qcm-hist3-035-degustation-supermarche-3",
@@ -6239,9 +6243,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est devant les caisses, visible depuis l’allée avec tapis de caisse à l’arrière. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex1-35#21",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png",
+      "sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7"
     },
     {
       "id": "qcm-hist3-036-infos-festival-livre-1",
@@ -6288,9 +6294,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même billet simple et événement de peinture. Si une personne est utile, garder le même visiteur d’origine sud-asiatique, petit, aux cheveux gris ondulés et à lunettes rectangulaires. Écran en premier plan sur la page web d’une mairie avec un bouton générique de billetterie, sans URL réelle. La personne visiteuse de référence est une FEMME ÂGÉE fictive : chignon gris, lunettes, sari crème à motifs floraux, haut orange et sac brun. Conserver cette femme et ses vêtements plutôt que le personnage masculin approximatif du brief.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex2-38#4",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png",
+      "sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9"
     },
     {
       "id": "qcm-hist3-039-cles-badge-machine-cafe-1",
@@ -6371,21 +6379,22 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même paire de lunettes de vue à monture bleu foncé. Montrer l’endroit où l’on conseille de chercher en plaçant la paire à un endroit plausible, sans second exemplaire. La paire est dans un vide-poche de la console d’une voiture à l’arrêt. Une seule paire de lunettes de vue bleu foncé dans le lieu du choix, visualisation hypothétique de l’endroit où chercher. Supprimer complètement le sac à dos et le restaurant du parent dans ces leurres.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex4-44#5",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-2.png",
+      "sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb"
     },
     {
       "id": "qcm-hist3-040-chercher-lunettes-3",
       "desc": "La paire se trouve sur le plan de travail de la cuisine, à côté d’un torchon.",
       "type": "Scène",
-      "seed": "qcm-hist3-040-chercher-lunettes-1",
+      "seed": null,
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-3.png",
       "refs": [
-        "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
-        "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+        "/lib/images/tcf/qcm-audit/qcm-hist3-018-telephone-sur-bureau-2.png"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même paire de lunettes de vue à monture bleu foncé. Montrer l’endroit où l’on conseille de chercher en plaçant la paire à un endroit plausible, sans second exemplaire. La paire se trouve sur le plan de travail de la cuisine, à côté d’un torchon. Une seule paire de lunettes de vue bleu foncé dans le lieu du choix, visualisation hypothétique de l’endroit où chercher. Supprimer complètement le sac à dos et le restaurant du parent dans ces leurres.",
+      "prompt": "Une seule illustration individuelle complète PNG natif 1448×1086, paysage 4:3 exact. Reprendre la CUISINE DOMESTIQUE de la référence dans le même style peint mat TCF, placards verts et plan de travail en bois. Ajouter UNE SEULE paire de lunettes de vue RECTANGULAIRES BLEU FONCÉ, branches dépliées, posée sur le plan de travail entre l’évier et une cuisinière domestique. Cuisine entière reconnaissable par évier, robinet, meubles de cuisine et plaque de cuisson. Cadrage rapproché du plan de travail. AUCUNE salle de restaurant, table dressée, nappe, chaise de restaurant, comptoir de bar ni porte de cuisine dans un restaurant. Aucun sac, aucun téléphone. Représentation hypothétique du lieu où chercher les lunettes, aucune personne nécessaire. Pas de prix, date ou texte.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex4-44#5",
       "choice": 3
@@ -6418,9 +6427,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au premier étage, un niveau au-dessus de l’entrée. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex4-44#10",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png",
+      "sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8"
     },
     {
       "id": "qcm-hist3-041-bureau-deuxieme-etage-3",
@@ -6433,9 +6444,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au rez-de-chaussée, aligné sur l’entrée de plain-pied. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "delf-a2-2021-co-ex4-44#10",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png",
+      "sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913"
     },
     {
       "id": "qcm-hist3-042-reparation-telephones-1",
@@ -6464,7 +6477,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même technicienne brune, peau olive, silhouette trapue, cheveux courts avec mèche grise. Elle travaille à hauteur d’une table sur un smartphone, boîtier fermé et petit outillage posé. Pieds et sièges plausibles. Elle intervient dans une école, avec tableau, table de classe et rangements scolaires.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même technicienne brune, peau olive, silhouette trapue, cheveux courts avec mèche grise. Elle travaille à hauteur d’une table sur un smartphone, boîtier fermé et petit outillage posé. Pieds et sièges plausibles. Elle intervient dans une école, avec tableau, table de classe et rangements scolaires. Même technicienne brune à mèche grise, tenue bleu foncé et même téléphone, même petit outillage. Lieu complet du choix reconnaissable : classe avec tableau dans l’école, environnement hospitalier avec lits médicaux dans l’hôpital. Pas de bureaux d’entreprise concurrents.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex4-45#14",
       "choice": 2
@@ -6479,7 +6492,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même technicienne brune, peau olive, silhouette trapue, cheveux courts avec mèche grise. Elle travaille à hauteur d’une table sur un smartphone, boîtier fermé et petit outillage posé. Pieds et sièges plausibles. Elle intervient dans une salle non clinique d’un hôpital. Le hall, une indication simple et les tenues du personnel permettent de reconnaître le lieu.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même technicienne brune, peau olive, silhouette trapue, cheveux courts avec mèche grise. Elle travaille à hauteur d’une table sur un smartphone, boîtier fermé et petit outillage posé. Pieds et sièges plausibles. Elle intervient dans une salle non clinique d’un hôpital. Le hall, une indication simple et les tenues du personnel permettent de reconnaître le lieu. Même technicienne brune à mèche grise, tenue bleu foncé et même téléphone, même petit outillage. Lieu complet du choix reconnaissable : classe avec tableau dans l’école, environnement hospitalier avec lits médicaux dans l’hôpital. Pas de bureaux d’entreprise concurrents.",
       "status": "pending_generation",
       "question_key": "delf-a2-2021-co-ex4-45#14",
       "choice": 3
@@ -6511,7 +6524,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Mêmes tomates de saison très reconnaissables, sans étiquette commerciale. Le cadre indique leur provenance et les personnes utiles ont des visages propres à cette question. Les mêmes tomates proviennent d’un étal de supermarché, avec cagettes surélevées, allée et éclairage du commerce.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Mêmes tomates de saison très reconnaissables, sans étiquette commerciale. Le cadre indique leur provenance et les personnes utiles ont des visages propres à cette question. Les mêmes tomates proviennent d’un étal de supermarché, avec cagettes surélevées, allée et éclairage du commerce. Même vendeur masculin âgé à la peau foncée, chapeau de paille et tablier vert, mêmes tomates. Rayon d’un supermarché avec étals et chariots ; supprimer plants de potager, maison et clôture.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s2-co-2#5",
       "choice": 2
@@ -6526,7 +6539,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Mêmes tomates de saison très reconnaissables, sans étiquette commerciale. Le cadre indique leur provenance et les personnes utiles ont des visages propres à cette question. Tomates emballées dans des caisses de fret à un port commercial avec navire et grandes infrastructures, sans drapeau ni stéréotype national.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Mêmes tomates de saison très reconnaissables, sans étiquette commerciale. Le cadre indique leur provenance et les personnes utiles ont des visages propres à cette question. Tomates emballées dans des caisses de fret à un port commercial avec navire et grandes infrastructures, sans drapeau ni stéréotype national. Tomates dans une caisse de fret dans un port avec cargo et conteneurs, petit globe ou carte sans nom de pays sur l’étiquette de caisse pour évoquer une provenance lointaine. Une seule scène cohérente, pas de collage. Aucun pays précis, drapeau, prix ou date, aucun potager ni magasin.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s2-co-2#5",
       "choice": 3
@@ -6542,9 +6555,11 @@
         "/lib/images/tcf/co/bg/gymnase.webp"
       ],
       "prompt": "Une seule image individuelle PNG natif 1448×1086 paysage 4:3 exact, style peint mat semi-réaliste TCF. REPRENDRE EXACTEMENT les quatre adolescentes, leurs vêtements, leur tapis et leur pose anatomiquement correcte de la PREMIÈRE référence : Myriam en appui renversé, deux mains sur le tapis et jambes alignées ; sa copine la stabilise au bassin ; deux autres attendent. CHANGER COMPLÈTEMENT LE DÉCOR : vrai GYMNASE SCOLAIRE spacieux de la deuxième référence, sol sportif avec quelques lignes, grandes fenêtres hautes, espaliers et matériel de gymnastique discret. Supprimer totalement cuisine, casseroles, comptoir, tables, chaises de restaurant, nappes et fleurs. Aucun restaurant ni porte de cuisine dans le nouvel arrière-plan. Corps complets, pas de membre supplémentaire ou pied occulté. Aucun prix, date, chiffre de score ni marque.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s2-co-4#3",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58"
     },
     {
       "id": "qcm-hist3-044-myriam-sport-2",
@@ -6603,7 +6618,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même mère de fiction, grande, silhouette ronde, cheveux châtain foncé coupe mi-longue et visage anguleux. Les décors traduisent trois lieux distincts en lumière diffuse. Elle est dans son magasin urbain à Paris, derrière le comptoir, avec une rue haussmannienne aperçue par la vitrine.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même mère de fiction, grande, silhouette ronde, cheveux châtain foncé coupe mi-longue et visage anguleux. Les décors traduisent trois lieux distincts en lumière diffuse. Elle est dans son magasin urbain à Paris, derrière le comptoir, avec une rue haussmannienne aperçue par la vitrine. Même mère fictive aux cheveux châtains et veste verte, même apparence que la femme plus loin sur le sentier du parent. Retirer complètement montagne, orage et sentier de ces deux leurres. Librairie à Paris : livres nombreux et petite vue de la tour Eiffel par une fenêtre, sans nom commercial inventé.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s3-co-3#4",
       "choice": 2
@@ -6618,7 +6633,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même mère de fiction, grande, silhouette ronde, cheveux châtain foncé coupe mi-longue et visage anguleux. Les décors traduisent trois lieux distincts en lumière diffuse. Elle est assise dans un train à destination de Lille, à côté d’une petite indication « Lille » dans la voiture.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même mère de fiction, grande, silhouette ronde, cheveux châtain foncé coupe mi-longue et visage anguleux. Les décors traduisent trois lieux distincts en lumière diffuse. Elle est assise dans un train à destination de Lille, à côté d’une petite indication « Lille » dans la voiture. Même mère fictive aux cheveux châtains et veste verte, même apparence que la femme plus loin sur le sentier du parent. Retirer complètement montagne, orage et sentier de ces deux leurres. Voiture de train, panneau LILLE visible sur le quai par la fenêtre, aucun numéro ou horaire chiffré.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s3-co-3#4",
       "choice": 3
@@ -6650,7 +6665,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Lieux vus à hauteur d’adulte. Scène originale, couvertures de bandes dessinées aux motifs inventés et aucune reproduction de personnage de bande dessinée connu. Public dans un hall de mairie, avec escalier, guichet et une petite bannière municipale.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Lieux vus à hauteur d’adulte. Scène originale, couvertures de bandes dessinées aux motifs inventés et aucune reproduction de personnage de bande dessinée connu. Public dans un hall de mairie, avec escalier, guichet et une petite bannière municipale. Conserver l’auteur en gilet brun et l’autrice aux cheveux roux attachés en veste verte, avec mêmes albums et tables de dédicace. Supprimer complètement la pancarte Salon Obélix ; le nouveau lieu doit être identifié par MAIRIE ou CINÉMA selon le choix.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s5-co-4#1",
       "choice": 2
@@ -6665,7 +6680,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Lieux vus à hauteur d’adulte. Scène originale, couvertures de bandes dessinées aux motifs inventés et aucune reproduction de personnage de bande dessinée connu. Entrée d’un cinéma dont on voit caisse et affiches de films aux visuels inventés.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Lieux vus à hauteur d’adulte. Scène originale, couvertures de bandes dessinées aux motifs inventés et aucune reproduction de personnage de bande dessinée connu. Entrée d’un cinéma dont on voit caisse et affiches de films aux visuels inventés. Conserver l’auteur en gilet brun et l’autrice aux cheveux roux attachés en veste verte, avec mêmes albums et tables de dédicace. Supprimer complètement la pancarte Salon Obélix ; le nouveau lieu doit être identifié par MAIRIE ou CINÉMA selon le choix.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s5-co-4#1",
       "choice": 3
@@ -6698,9 +6713,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Pizzaiolo vêtu d’un tablier, il prépare une pizza sur un plan de travail fariné, avec pelle et four de pizzeria derrière.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s6-co-4#5",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
+      "sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1"
     },
     {
       "id": "qcm-hist3-048-metier-henri-pick-3",
@@ -6725,9 +6742,11 @@
       "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
       "refs": [],
       "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul appareil photo argentique jetable en plastique noir et jaune, petit objectif fixe, flash intégré et molette de rembobinage. Aucun téléphone, caméscope, microphone, grand zoom, écran déployable ou deuxième appareil.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s7-co-3#7",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
+      "sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e"
     },
     {
       "id": "qcm-hist3-051-numeros-boites-plastique-1",
@@ -6740,9 +6759,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Même boîte alimentaire en plastique mat, couvercle simple et petite notice en papier. Vue qui donne à voir l’endroit portant le discret marquage de matière. Un seul marquage bref, taille et contraste réalistes. Récipient incliné à côté de son couvercle, dessous visible vers le spectateur. Créneau pour un petit marquage moulé discret sous le fond. Utiliser UN SEUL petit code matière : triangle de recyclage avec le chiffre 5. Le code n’est ni une somme ni une date. Dans ce choix il est uniquement sur la face indiquée, aucun marquage concurrent sur l’autre face ou la notice.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s9-co-3#6",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-1.png",
+      "sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c"
     },
     {
       "id": "qcm-hist3-051-numeros-boites-plastique-2",
@@ -6785,9 +6806,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les scènes décrivent un lieu d’origine à échelle comparable. Maintenir un rendu peint doux, aucun gros plan répulsif ni dessin de procédé. Deux petits grillons stylisés se trouvent à l’état sauvage dans un champ bordé d’arbres, près des herbes et de la terre.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s10-co-3#6",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-1.png",
+      "sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90"
     },
     {
       "id": "qcm-hist3-052-origine-insectes-consommes-2",
@@ -6830,9 +6853,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Une vue rapprochée du support de consultation, contenu graphique en français suggéré par de courts termes et des traits. Aucune adresse web réelle, aucune image de film existant. Sur un portable, page d’un cinéma avec cartes de films aux illustrations inventées, rubrique « Horaires » et courts blocs de synopsis. En-tête simple CINÉMA, images de films fictifs, pictogrammes de film et blocs schématiques de résumés. Aucun calendrier, date, prix ni nom réel d’acteur ; aucune recette de cuisine conservée dans la page.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s11-co-2#8",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-1.png",
+      "sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513"
     },
     {
       "id": "qcm-hist3-053-horaires-resumes-films-2",
@@ -6904,9 +6929,11 @@
         "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
       ],
       "prompt": "Une seule illustration individuelle complète, PNG natif 1448×1086 paysage 4:3 exact. Style TCF peint mat semi-réaliste de la référence, contours fins, couleurs naturelles. Façade d’une AMBASSADE, plaque très lisible AMBASSADE près d’une entrée institutionnelle sobre, vitres et petit espace d’accueil administratif à l’intérieur. Recomposer un bâtiment distinct, pas la mairie de référence ; aucune inscription MAIRIE, HÔTEL, HÔPITAL ou boulangerie. Aucune attribution à un pays, aucun drapeau national ni personne prétendument réelle. Le père travaille dans une ambassade, sans affirmer qu’il est lui-même ambassadeur. Pas de date, montant, numéro de rue ni prix.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s11-co-4#6",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+      "sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631"
     },
     {
       "id": "qcm-hist3-057-informations-numismatique-1",
@@ -6919,9 +6946,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Écran affichant un portail de numismatique. Grille de pièces de collection photographiées en capsules, avec fiches schématiques. Toutes les pièces montrées sont fictives SANS CHIFFRE, valeur faciale, date ou année, avec seulement des motifs géométriques gravés. En-tête NUMISMATIQUE et capsules de collection ; pas de graphique boursier ni crypto-monnaie.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s12-co-1#8",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
+      "sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2"
     },
     {
       "id": "qcm-hist3-057-informations-numismatique-3",
@@ -6948,9 +6977,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Styliste adulte de fiction, grande, peau claire et cheveux bruns courts bouclés. Journaliste plus petit, d’origine cap-verdienne, lunettes fines et veste aubergine, tenant un micro. Leurs silhouettes, tenues et gestes d’entretien restent constants dans le trio. L’interview se déroule dans l’atelier parmi les tissus, esquisses, machines à coudre, vêtements et mannequins inanimés. Les deux personnes sont sur deux sièges cohérents si elles sont assises. L’interviewée est une femme, conformément aux formulations de la source ; le journaliste est un personnage fictif. EXACTEMENT deux interlocuteurs principaux visibles se regardant et échangeant, micro orienté vers la styliste. Mannequins de couture clairement inanimés. Aucun prix, date ni attribut national inventé.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s12-co-4#1",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+      "sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c"
     },
     {
       "id": "qcm-hist3-058-interview-styliste-2",
@@ -6992,9 +7023,11 @@
         "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
       ],
       "prompt": "Une seule illustration individuelle complète PNG natif 1448×1086 paysage 4:3 exact, style TCF peint mat semi-réaliste de la référence. Vaste USINE AUTOMOBILE : immense hall industriel à structure métallique et haut plafond, longue chaîne de montage avec plusieurs carrosseries de voitures inachevées, bras robotisés et convoyeur. Vue générale lisible du lieu, sans personnages nécessaires. Recomposer entièrement l’architecture, pas le petit garage privé de la référence. Aucun avion, table de restaurant, cuisine, placard domestique, fleurs, maison ou mairie. Pas d’inscription de marque, prix, date ou numéro réel.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-b1-s12-co-4#2",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
+      "sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09"
     },
     {
       "id": "qcm-hist3-061-vetements-collecte-1",
@@ -7006,7 +7039,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle dépose le sac dans la trappe d’une borne de collecte de textiles, visible en entier, repère simple en forme de vêtement.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle dépose le sac dans la trappe d’une borne de collecte de textiles, visible en entier, repère simple en forme de vêtement. Le vêtement qui dépasse du sac montre une manche effilochée et un petit accroc ou des zones usées pour distinguer ces textiles d’un achat neuf. Même sac et même vêtement visibles dans chaque lieu ; aucune somme ni date.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s14-co-4#3",
       "choice": 1
@@ -7021,7 +7054,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle présente le sac au comptoir d’une boulangerie, où l’on voit du pain derrière la vitrine.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle présente le sac au comptoir d’une boulangerie, où l’on voit du pain derrière la vitrine. Le vêtement qui dépasse du sac montre une manche effilochée et un petit accroc ou des zones usées pour distinguer ces textiles d’un achat neuf. Même sac et même vêtement visibles dans chaque lieu ; aucune somme ni date.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s14-co-4#3",
       "choice": 2
@@ -7036,7 +7069,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle présente le sac à un guichet postal, avec enveloppes et colis sur les étagères.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme âgée de petite taille à peau brune et cheveux blancs bouclés. Un ancien vêtement dépasse du haut d’un sac en tissu porté près du corps. Elle présente le sac à un guichet postal, avec enveloppes et colis sur les étagères. Le vêtement qui dépasse du sac montre une manche effilochée et un petit accroc ou des zones usées pour distinguer ces textiles d’un achat neuf. Même sac et même vêtement visibles dans chaque lieu ; aucune somme ni date.",
       "status": "pending_generation",
       "question_key": "tcf-ss-b1-s14-co-4#3",
       "choice": 3
@@ -11408,6 +11441,731 @@
       "gallery_themes": [
         "Style TCF validé"
       ]
+    },
+    {
+      "id": "qcm-hist3-044-myriam-sport-1",
+      "label": "Gymnastique acrobatique dans un gymnase",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+      "prompt": "Une seule image individuelle PNG natif 1448×1086 paysage 4:3 exact, style peint mat semi-réaliste TCF. REPRENDRE EXACTEMENT les quatre adolescentes, leurs vêtements, leur tapis et leur pose anatomiquement correcte de la PREMIÈRE référence : Myriam en appui renversé, deux mains sur le tapis et jambes alignées ; sa copine la stabilise au bassin ; deux autres attendent. CHANGER COMPLÈTEMENT LE DÉCOR : vrai GYMNASE SCOLAIRE spacieux de la deuxième référence, sol sportif avec quelques lignes, grandes fenêtres hautes, espaliers et matériel de gymnastique discret. Supprimer totalement cuisine, casseroles, comptoir, tables, chaises de restaurant, nappes et fleurs. Aucun restaurant ni porte de cuisine dans le nouvel arrière-plan. Corps complets, pas de membre supplémentaire ou pied occulté. Aucun prix, date, chiffre de score ni marque. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-044-myriam-sport-1-20261128.png",
+      "source_sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "bytes": 2380222,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/co/bg/gymnase.webp"
+      ],
+      "reference_images": [
+        "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-044-myriam-sport-1-d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1.png",
+        "/lib/images/tcf/co/bg/gymnase.webp"
+      ],
+      "review_note": "Les quatre mêmes adolescentes, mêmes vêtements et pose au sol anatomiquement stable, sont désormais dans un vrai gymnase avec tapis, espaliers et fenêtres hautes. La cuisine et les tables de restaurant sont retirées. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/co/bg/gymnase.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-048-metier-henri-pick-1",
+      "label": "Un pizzaiolo prépare une pizza",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Pizzaiolo vêtu d’un tablier, il prépare une pizza sur un plan de travail fariné, avec pelle et four de pizzeria derrière. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-048-metier-henri-pick-1-20261128.png",
+      "source_sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1",
+      "sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1",
+      "bytes": 2513722,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Homme fictif aux cheveux gris et lunettes préparant une pizza, tablier et four de pizzeria visibles. Aucune ressemblance recherchée avec un acteur ou scène du film ; le métier est illustré. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-050-appareil-photos-insta-2",
+      "label": "Appareil photo jetable",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul appareil photo argentique jetable en plastique noir et jaune, petit objectif fixe, flash intégré et molette de rembobinage. Aucun téléphone, caméscope, microphone, grand zoom, écran déployable ou deuxième appareil. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. Fond VIDE PARFAITEMENT UNI ivoire très clair #FDF2E1 RGB253,242,225 dans les quatre coins. Pas de grain, texture, dégradé, filtre chaud, vignette ou ombre périphérique. Objet entièrement visible avec marges.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-050-appareil-photos-insta-2-20261128.png",
+      "source_sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e",
+      "sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e",
+      "bytes": 1494136,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "review_note": "Un seul appareil photo jetable plastique noir et jaune, objectif fixe, viseur et flash, entier, sans marque ni nombre. Fonds des quatre coins dans la tolérance ivoire, écart maximal de trois canaux. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            239.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 3.0
+      }
+    },
+    {
+      "id": "qcm-hist3-051-numeros-boites-plastique-1",
+      "label": "Code matière sous une boîte alimentaire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Même boîte alimentaire en plastique mat, couvercle simple et petite notice en papier. Vue qui donne à voir l’endroit portant le discret marquage de matière. Un seul marquage bref, taille et contraste réalistes. Récipient incliné à côté de son couvercle, dessous visible vers le spectateur. Créneau pour un petit marquage moulé discret sous le fond. Utiliser UN SEUL petit code matière : triangle de recyclage avec le chiffre 5. Le code n’est ni une somme ni une date. Dans ce choix il est uniquement sur la face indiquée, aucun marquage concurrent sur l’autre face ou la notice. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. Fond VIDE PARFAITEMENT UNI ivoire très clair #FDF2E1 RGB253,242,225 dans les quatre coins. Pas de grain, texture, dégradé, filtre chaud, vignette ou ombre périphérique. Objet entièrement visible avec marges.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-051-numeros-boites-plastique-1-20261128.png",
+      "source_sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c",
+      "sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c",
+      "bytes": 1460719,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "review_note": "Une seule boîte inclinée montrant son fond avec triangle et chiffre 5 sous le récipient ; couvercle et notice à côté sans marquage. Fond ivoire contrôlé dans les quatre coins. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            224.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 2.0
+      }
+    },
+    {
+      "id": "qcm-hist3-052-origine-insectes-consommes-1",
+      "label": "Grillons à l’état sauvage",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les scènes décrivent un lieu d’origine à échelle comparable. Maintenir un rendu peint doux, aucun gros plan répulsif ni dessin de procédé. Deux petits grillons stylisés se trouvent à l’état sauvage dans un champ bordé d’arbres, près des herbes et de la terre. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-052-origine-insectes-consommes-1-20261128.png",
+      "source_sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90",
+      "sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90",
+      "bytes": 2903765,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux grillons dans l’herbe et la terre d’un champ bordé d’arbres, sans boîte d’élevage ni laboratoire. Habitats et silhouettes des insectes lisibles, style doux. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-053-horaires-resumes-films-1",
+      "label": "Horaires et résumés sur le site du cinéma",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Une vue rapprochée du support de consultation, contenu graphique en français suggéré par de courts termes et des traits. Aucune adresse web réelle, aucune image de film existant. Sur un portable, page d’un cinéma avec cartes de films aux illustrations inventées, rubrique « Horaires » et courts blocs de synopsis. En-tête simple CINÉMA, images de films fictifs, pictogrammes de film et blocs schématiques de résumés. Aucun calendrier, date, prix ni nom réel d’acteur ; aucune recette de cuisine conservée dans la page. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-053-horaires-resumes-films-1-20261128.png",
+      "source_sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513",
+      "sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513",
+      "bytes": 2249465,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Page CINÉMA sur un téléphone, affiches fictives, petits résumés et boutons Horaires. Aucune date, somme, marque ou calendrier, pas de menu de cuisine dans la page. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-056-lieu-travail-pere-sarah-1",
+      "label": "Façade d’une ambassade",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+      "prompt": "Une seule illustration individuelle complète, PNG natif 1448×1086 paysage 4:3 exact. Style TCF peint mat semi-réaliste de la référence, contours fins, couleurs naturelles. Façade d’une AMBASSADE, plaque très lisible AMBASSADE près d’une entrée institutionnelle sobre, vitres et petit espace d’accueil administratif à l’intérieur. Recomposer un bâtiment distinct, pas la mairie de référence ; aucune inscription MAIRIE, HÔTEL, HÔPITAL ou boulangerie. Aucune attribution à un pays, aucun drapeau national ni personne prétendument réelle. Le père travaille dans une ambassade, sans affirmer qu’il est lui-même ambassadeur. Pas de date, montant, numéro de rue ni prix. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-056-lieu-travail-pere-sarah-1-20261128.png",
+      "source_sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631",
+      "sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631",
+      "bytes": 2859712,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Bâtiment explicitement identifié AMBASSADE, entrée et accueil visibles, sans pays, drapeau, fonction précise du père ou portrait inventés. Le mot Mairie de la référence est retiré. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-057-informations-numismatique-1",
+      "label": "Portail de numismatique",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Écran affichant un portail de numismatique. Grille de pièces de collection photographiées en capsules, avec fiches schématiques. Toutes les pièces montrées sont fictives SANS CHIFFRE, valeur faciale, date ou année, avec seulement des motifs géométriques gravés. En-tête NUMISMATIQUE et capsules de collection ; pas de graphique boursier ni crypto-monnaie. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-057-informations-numismatique-1-20261128.png",
+      "source_sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2",
+      "sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2",
+      "bytes": 2421474,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Écran NUMISMATIQUE présentant une grille de pièces fictives de collection, uniquement à motifs géométriques. Aucune valeur faciale, date, année ou prix sur les pièces. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-058-interview-styliste-1",
+      "label": "Interview d’une styliste dans son atelier",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Styliste adulte de fiction, grande, peau claire et cheveux bruns courts bouclés. Journaliste plus petit, d’origine cap-verdienne, lunettes fines et veste aubergine, tenant un micro. Leurs silhouettes, tenues et gestes d’entretien restent constants dans le trio. L’interview se déroule dans l’atelier parmi les tissus, esquisses, machines à coudre, vêtements et mannequins inanimés. Les deux personnes sont sur deux sièges cohérents si elles sont assises. L’interviewée est une femme, conformément aux formulations de la source ; le journaliste est un personnage fictif. EXACTEMENT deux interlocuteurs principaux visibles se regardant et échangeant, micro orienté vers la styliste. Mannequins de couture clairement inanimés. Aucun prix, date ni attribut national inventé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-058-interview-styliste-1-20261128.png",
+      "source_sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c",
+      "sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c",
+      "bytes": 2660070,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Styliste fictive féminine avec mètre de couturière et journaliste fictif masculin au micro, se regardant et échangeant. Tissus, esquisses, machine à coudre et mannequins inanimés définissent l’atelier. Sièges et appuis cohérents. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-030-rendez-vous-directeur-3",
+      "label": "Se rendre au restaurant",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de petite taille aux cheveux gris et à peau mate, veste à poches et mains libres. On le voit arriver devant le lieu indiqué. Il entre dans un restaurant où l’on aperçoit tables dressées et salle à manger. Même homme aux cheveux gris, veste beige à poches et pantalon brun, vu en entier arrivant au nouveau lieu. Aucune porte Direction ni bureau de directeur dans ces leurres. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-030-rendez-vous-directeur-3-20261128.png",
+      "source_sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba",
+      "sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba",
+      "bytes": 2499612,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+      ],
+      "review_note": "Même visiteur aux cheveux gris, veste beige et pantalon brun, au seuil d’un restaurant avec tables dressées. Aucune porte Direction ni comptoir Accueil. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-035-degustation-supermarche-2",
+      "label": "Dégustation à l’entrée du parking",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est à l’entrée extérieure du parking, sur un côté sécurisé du passage piéton. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-035-degustation-supermarche-2-20261128.png",
+      "source_sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c",
+      "sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c",
+      "bytes": 2794658,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "review_note": "Même pâtissier et mêmes gâteaux sur le présentoir, près de l’entrée piétonne d’un parking avec places, voitures et passage marqué. Aucun étal de fruits et légumes. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-035-degustation-supermarche-3",
+      "label": "Dégustation devant les caisses",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est devant les caisses, visible depuis l’allée avec tapis de caisse à l’arrière. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-035-degustation-supermarche-3-20261128.png",
+      "source_sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7",
+      "sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7",
+      "bytes": 2509471,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "review_note": "Même pâtissier en blanc et tablier brun, mêmes gâteaux et portions, avec la rangée de caisses derrière lui. Le rayon fruits/légumes est retiré. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-037-billet-festival-peinture-2",
+      "label": "Billet sur le site de la mairie",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même billet simple et événement de peinture. Si une personne est utile, garder le même visiteur d’origine sud-asiatique, petit, aux cheveux gris ondulés et à lunettes rectangulaires. Écran en premier plan sur la page web d’une mairie avec un bouton générique de billetterie, sans URL réelle. La personne visiteuse de référence est une FEMME ÂGÉE fictive : chignon gris, lunettes, sari crème à motifs floraux, haut orange et sac brun. Conserver cette femme et ses vêtements plutôt que le personnage masculin approximatif du brief. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-037-billet-festival-peinture-2-20261128.png",
+      "source_sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9",
+      "sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9",
+      "bytes": 2749492,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+      ],
+      "review_note": "Même visiteuse âgée en sari consultant une page municipale, pictogramme de bâtiment public, peinture et bouton de ticket. Pas de prix ni date ni nom de domaine. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-040-chercher-lunettes-2",
+      "label": "Chercher les lunettes dans la voiture",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même paire de lunettes de vue à monture bleu foncé. Montrer l’endroit où l’on conseille de chercher en plaçant la paire à un endroit plausible, sans second exemplaire. La paire est dans un vide-poche de la console d’une voiture à l’arrêt. Une seule paire de lunettes de vue bleu foncé dans le lieu du choix, visualisation hypothétique de l’endroit où chercher. Supprimer complètement le sac à dos et le restaurant du parent dans ces leurres. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-040-chercher-lunettes-2-20261128.png",
+      "source_sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb",
+      "sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb",
+      "bytes": 2593411,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+      ],
+      "review_note": "Une seule paire de lunettes de vue bleues dans le rangement près du levier d’une automobile. Ni sac ni restaurant ; hypothèse de lieu où chercher, pas récit d’une découverte confirmée. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-041-bureau-deuxieme-etage-2",
+      "label": "Bureau au premier étage",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au premier étage, un niveau au-dessus de l’entrée. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-041-bureau-deuxieme-etage-2-20261128.png",
+      "source_sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8",
+      "sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8",
+      "bytes": 2515701,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "review_note": "Même bâtiment RDC/1/2 ; seul bureau et sa plaque au niveau 1. Ancien bureau du niveau 2 remplacé par salle de danse sans autre bureau. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-041-bureau-deuxieme-etage-3",
+      "label": "Bureau au rez-de-chaussée",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au rez-de-chaussée, aligné sur l’entrée de plain-pied. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-041-bureau-deuxieme-etage-3-20261128.png",
+      "source_sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913",
+      "sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913",
+      "bytes": 2520924,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "review_note": "Même bâtiment et repères ; bureau unique au RDC aligné sur l’entrée depuis la rue. Aucun bureau dans les étages supérieurs. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-059-atelier-couturiere-adolescence-2",
+      "label": "Usine de fabrication automobile",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
+      "prompt": "Une seule illustration individuelle complète PNG natif 1448×1086 paysage 4:3 exact, style TCF peint mat semi-réaliste de la référence. Vaste USINE AUTOMOBILE : immense hall industriel à structure métallique et haut plafond, longue chaîne de montage avec plusieurs carrosseries de voitures inachevées, bras robotisés et convoyeur. Vue générale lisible du lieu, sans personnages nécessaires. Recomposer entièrement l’architecture, pas le petit garage privé de la référence. Aucun avion, table de restaurant, cuisine, placard domestique, fleurs, maison ou mairie. Pas d’inscription de marque, prix, date ou numéro réel. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-059-atelier-couturiere-adolescence-2-20261128.png",
+      "source_sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09",
+      "sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09",
+      "bytes": 3019242,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+      ],
+      "review_note": "Vaste hall industriel avec chaîne de montage, carrosseries inachevées, bras robotisés et convoyeur. Aucune cuisine, petit garage domestique, mairie, personnage ou donnée personnelle inventés. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
     }
   ],
   "existing_reuses": [
@@ -11992,7 +12750,14 @@
     "23": "La source indique de régler ses achats au premier étage. Même coupe de magasin sur cinq niveaux -1/0/1/2/3 : une seule zone de trois caisses au premier, au troisième ou au sous-sol. Les terminaux de l’emplacement initial sont retirés dans les leurres ; la rue correspond au niveau 0.",
     "26": "Source relue : le journaliste est à l’entrée de l’hôtel où des personnes attendent la star. Même journaliste masculin fictif, manteau bordeaux et micro, avec caméra et public, devant l’hôtel identifié, à la sortie du théâtre identifié puis devant la mairie. L’auvent Hôtel est absent des deux leurres.",
     "28": "La source dit que le ballon passe à côté du but. Même stade, mêmes joueurs fictifs et tenues rouge/blanc et gardien jaune : un seul ballon hors du poteau, à l’intérieur de la cage, ou haut dans le ciel au-dessus de la toiture des tribunes. Le dernier choix dépasse nettement la hauteur du but et des tribunes ; aucun décor de mairie.",
-    "39": "La source place les clés et le badge à côté de la machine à café. Même trousseau doré et badge bleu foncé ensemble dans trois lieux : près de la machine, dans le parking reconnaissable à ses places et voitures, puis sur la table d’une salle de réunion. La machine est retirée des deux leurres."
+    "39": "La source place les clés et le badge à côté de la machine à café. Même trousseau doré et badge bleu foncé ensemble dans trois lieux : près de la machine, dans le parking reconnaissable à ses places et voitures, puis sur la table d’une salle de réunion. La machine est retirée des deux leurres.",
+    "50": "Le document cite des photos prises avec un smartphone. Trois types d’appareils entiers, un seul par fichier : smartphone et caméscope validés réemployés, appareil photo jetable noir/jaune natif sans marque. Fonds ivoire des nouveaux objets contrôlés, aucune somme ni date.",
+    "56": "La source dit que le père de Sarah travaille dans une ambassade, sans préciser pays ou fonction. Trois façades institutionnelles ou commerciales illustrent uniquement les lieux : Ambassade explicitement indiquée, hôpital et boulangerie validés réutilisés. Aucun portrait supposé, drapeau ou pays inventé dans l’ambassade.",
+    "30": "La source demande à M. Férand de se rendre chez le directeur. Même visiteur fictif aux cheveux gris, veste beige et pantalon brun, au bureau Direction, au comptoir Accueil puis au restaurant. Seuls les deux premiers comportent un interlocuteur utile ; les lieux sont complets et les enseignes concurrentes retirées.",
+    "35": "La source parle de dégustation de gâteaux près des fruits et légumes. Même pâtissier, même présentoir et mêmes gâteaux dans les trois fichiers : voisinage des étals, entrée piétonne du parking et devant les caisses. Aucun rayon fruits/légumes conservé dans les leurres ; ce sont des gâteaux qui sont proposés, pas des morceaux de fruits.",
+    "37": "La transcription demande d’acheter le billet à l’entrée du festival de peinture et renvoie au site municipal pour les informations. Le bon choix montre la tente et l’échange du billet ; le leurre numérique montre une page municipale de peinture avec bouton ticket. Le bureau de poste générique validé est réutilisé pour le troisième lieu, sans prétendre qu’un billet y est réellement vendu.",
+    "41": "La source situe le bureau de Mme Blanchard au deuxième étage. Même établissement de danse RDC/1/2 : un seul bureau marqué Bureau successivement au deuxième, au premier puis au rez-de-chaussée. L’emplacement initial est vidé dans les leurres.",
+    "59": "La source raconte l’atelier de couture d’une amie de sa mère visité à l’adolescence. L’atelier et la salle de cinéma validés sont réutilisés comme illustrations génériques de lieux ; le nouveau leurre montre une vraie usine automobile avec chaîne de montage, carrosseries inachevées et robots, sans atelier de couture ni restaurant. Pas de portrait supposé des personnes du souvenir."
   },
   "ready_trios": [
     {
@@ -12808,6 +13573,35 @@
       }
     },
     {
+      "index": 30,
+      "key": "delf-a2-2021-co-ex3-17#5",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La source demande à M. Férand de se rendre chez le directeur. Même visiteur fictif aux cheveux gris, veste beige et pantalon brun, au bureau Direction, au comptoir Accueil puis au restaurant. Seuls les deux premiers comportent un interlocuteur utile ; les lieux sont complets et les enseignes concurrentes retirées.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 31,
       "key": "delf-a2-2021-co-ex3-24#1",
       "image_paths": [
@@ -12924,6 +13718,35 @@
       }
     },
     {
+      "index": 35,
+      "key": "delf-a2-2021-co-ex1-35#21",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La source parle de dégustation de gâteaux près des fruits et légumes. Même pâtissier, même présentoir et mêmes gâteaux dans les trois fichiers : voisinage des étals, entrée piétonne du parking et devant les caisses. Aucun rayon fruits/légumes conservé dans les leurres ; ce sont des gâteaux qui sont proposés, pas des morceaux de fruits.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 36,
       "key": "delf-a2-2021-co-ex2-37#9",
       "image_paths": [
@@ -12948,6 +13771,35 @@
           {
             "id": "c",
             "image": "/lib/images/tcf/co/bg/cabinet-medical.webp"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "key": "delf-a2-2021-co-ex2-38#4",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png",
+        "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La transcription demande d’acheter le billet à l’entrée du festival de peinture et renvoie au site municipal pour les informations. Le bon choix montre la tente et l’échange du billet ; le leurre numérique montre une page municipale de peinture avec bouton ticket. Le bureau de poste générique validé est réutilisé pour le troisième lieu, sans prétendre qu’un billet y est réellement vendu.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
           }
         ]
       }
@@ -13011,6 +13863,35 @@
       }
     },
     {
+      "index": 41,
+      "key": "delf-a2-2021-co-ex4-44#10",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La source situe le bureau de Mme Blanchard au deuxième étage. Même établissement de danse RDC/1/2 : un seul bureau marqué Bureau successivement au deuxième, au premier puis au rez-de-chaussée. L’emplacement initial est vidé dans les leurres.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 47,
       "key": "tcf-ss-b1-s6-co-2#10",
       "image_paths": [
@@ -13069,6 +13950,35 @@
       }
     },
     {
+      "index": 50,
+      "key": "tcf-ss-b1-s7-co-3#7",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
+        "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "Le document cite des photos prises avec un smartphone. Trois types d’appareils entiers, un seul par fichier : smartphone et caméscope validés réemployés, appareil photo jetable noir/jaune natif sans marque. Fonds ivoire des nouveaux objets contrôlés, aucune somme ni date.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/co834-telephone-dessine.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/revue-20261107-cb154ae236.webp"
+          }
+        ]
+      }
+    },
+    {
       "index": 54,
       "key": "tcf-ss-b1-s11-co-2#10",
       "image_paths": [
@@ -13093,6 +14003,64 @@
           {
             "id": "c",
             "image": "/lib/images/tcf/catalogue/metiers/professeur-de-sport.webp"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "key": "tcf-ss-b1-s11-co-4#6",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+        "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La source dit que le père de Sarah travaille dans une ambassade, sans préciser pays ou fonction. Trois façades institutionnelles ou commerciales illustrent uniquement les lieux : Ambassade explicitement indiquée, hôpital et boulangerie validés réutilisés. Aucun portrait supposé, drapeau ou pays inventé dans l’ambassade.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-hopital-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-boulangerie-facade.png"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "key": "tcf-ss-b1-s12-co-4#2",
+      "image_paths": [
+        "/lib/images/tcf/catalogue/metiers/couturiere.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
+        "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
+      ],
+      "status": "prepared_not_activated",
+      "visual_review": "La source raconte l’atelier de couture d’une amie de sa mère visité à l’adolescence. L’atelier et la salle de cinéma validés sont réutilisés comme illustrations génériques de lieux ; le nouveau leurre montre une vraie usine automobile avec chaîne de montage, carrosseries inachevées et robots, sans atelier de couture ni restaurant. Pas de portrait supposé des personnes du souvenir.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/catalogue/metiers/couturiere.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp"
           }
         ]
       }
@@ -13129,62 +14097,45 @@
   ],
   "summary": {
     "target_trios": 61,
-    "prepared_trios": 39,
+    "prepared_trios": 46,
     "activated_trios": 0,
     "planned_trios": 61,
     "planned_new_images": 131,
-    "published_images": 86,
-    "images_still_to_finalize": 45,
+    "published_images": 103,
+    "images_still_to_finalize": 28,
     "existing_distinct_reuses": 47
   },
   "remaining_asset_ids": [
     "qcm-hist3-025-etiquettes-bagages-2",
     "qcm-hist3-025-etiquettes-bagages-3",
-    "qcm-hist3-030-rendez-vous-directeur-3",
-    "qcm-hist3-035-degustation-supermarche-2",
-    "qcm-hist3-035-degustation-supermarche-3",
-    "qcm-hist3-037-billet-festival-peinture-2",
-    "qcm-hist3-040-chercher-lunettes-2",
     "qcm-hist3-040-chercher-lunettes-3",
-    "qcm-hist3-041-bureau-deuxieme-etage-2",
-    "qcm-hist3-041-bureau-deuxieme-etage-3",
     "qcm-hist3-042-reparation-telephones-2",
     "qcm-hist3-042-reparation-telephones-3",
     "qcm-hist3-043-provenance-tomates-2",
     "qcm-hist3-043-provenance-tomates-3",
-    "qcm-hist3-044-myriam-sport-1",
     "qcm-hist3-044-myriam-sport-2",
     "qcm-hist3-044-myriam-sport-3",
     "qcm-hist3-045-mere-recherche-montagne-2",
     "qcm-hist3-045-mere-recherche-montagne-3",
     "qcm-hist3-046-dedicaces-salon-bd-2",
     "qcm-hist3-046-dedicaces-salon-bd-3",
-    "qcm-hist3-048-metier-henri-pick-1",
     "qcm-hist3-048-metier-henri-pick-3",
-    "qcm-hist3-050-appareil-photos-insta-2",
-    "qcm-hist3-051-numeros-boites-plastique-1",
     "qcm-hist3-051-numeros-boites-plastique-2",
     "qcm-hist3-051-numeros-boites-plastique-3",
-    "qcm-hist3-052-origine-insectes-consommes-1",
     "qcm-hist3-052-origine-insectes-consommes-2",
     "qcm-hist3-052-origine-insectes-consommes-3",
-    "qcm-hist3-053-horaires-resumes-films-1",
     "qcm-hist3-053-horaires-resumes-films-2",
     "qcm-hist3-053-horaires-resumes-films-3",
     "qcm-hist3-055-metier-pere-lucy-2",
     "qcm-hist3-055-metier-pere-lucy-3",
-    "qcm-hist3-056-lieu-travail-pere-sarah-1",
-    "qcm-hist3-057-informations-numismatique-1",
     "qcm-hist3-057-informations-numismatique-3",
-    "qcm-hist3-058-interview-styliste-1",
     "qcm-hist3-058-interview-styliste-2",
     "qcm-hist3-058-interview-styliste-3",
-    "qcm-hist3-059-atelier-couturiere-adolescence-2",
     "qcm-hist3-061-vetements-collecte-1",
     "qcm-hist3-061-vetements-collecte-2",
     "qcm-hist3-061-vetements-collecte-3"
   ],
-  "last_updated": "2026-11-29T06:57:12.791174+00:00",
+  "last_updated": "2026-11-29T07:05:36.618745+00:00",
   "source_context_review": {
     "method": "Préparation des trois réponses par question à partir de la source et du contrôle contextuel existant.",
     "scope": "61 questions du troisième lot historique. Les contraintes de dialogue et de placement déterminent les briefs. Les mots-clés, les coordonnées, les noms ou les sommes de la source ne deviennent pas des inscriptions décoratives.",
@@ -17249,6 +18200,859 @@
       ],
       "reviewed_at": "2026-11-29T06:57:12.791174+00:00",
       "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-044-myriam-sport-1",
+      "label": "Gymnastique acrobatique dans un gymnase",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+      "prompt": "Une seule image individuelle PNG natif 1448×1086 paysage 4:3 exact, style peint mat semi-réaliste TCF. REPRENDRE EXACTEMENT les quatre adolescentes, leurs vêtements, leur tapis et leur pose anatomiquement correcte de la PREMIÈRE référence : Myriam en appui renversé, deux mains sur le tapis et jambes alignées ; sa copine la stabilise au bassin ; deux autres attendent. CHANGER COMPLÈTEMENT LE DÉCOR : vrai GYMNASE SCOLAIRE spacieux de la deuxième référence, sol sportif avec quelques lignes, grandes fenêtres hautes, espaliers et matériel de gymnastique discret. Supprimer totalement cuisine, casseroles, comptoir, tables, chaises de restaurant, nappes et fleurs. Aucun restaurant ni porte de cuisine dans le nouvel arrière-plan. Corps complets, pas de membre supplémentaire ou pied occulté. Aucun prix, date, chiffre de score ni marque. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-044-myriam-sport-1-20261128.png",
+      "source_sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "bytes": 2380222,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/co/bg/gymnase.webp"
+      ],
+      "reference_images": [
+        "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-044-myriam-sport-1-d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1.png",
+        "/lib/images/tcf/co/bg/gymnase.webp"
+      ],
+      "review_note": "Les quatre mêmes adolescentes, mêmes vêtements et pose au sol anatomiquement stable, sont désormais dans un vrai gymnase avec tapis, espaliers et fenêtres hautes. La cuisine et les tables de restaurant sont retirées. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/co/bg/gymnase.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gymnastique",
+        "acrobatie",
+        "gymnase",
+        "adolescentes"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-048-metier-henri-pick-1",
+      "label": "Un pizzaiolo prépare une pizza",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de fiction, environ 55 ans, solide, cheveux gris coupés court et petites lunettes rondes, sans reproduction d’un acteur ou d’une scène du film. Pizzaiolo vêtu d’un tablier, il prépare une pizza sur un plan de travail fariné, avec pelle et four de pizzeria derrière. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-048-metier-henri-pick-1-20261128.png",
+      "source_sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1",
+      "sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1",
+      "bytes": 2513722,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Homme fictif aux cheveux gris et lunettes préparant une pizza, tablier et four de pizzeria visibles. Aucune ressemblance recherchée avec un acteur ou scène du film ; le métier est illustré. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "pizzaiolo",
+        "pizza",
+        "four",
+        "métier"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-050-appareil-photos-insta-2",
+      "label": "Appareil photo jetable",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact. Style TCF peint mat semi-réaliste, contours fins et volumes doux. Fond entièrement uni #FDF2E1 RGB253,242,225 dans les quatre coins, pas de grain ou de dégradé. Un seul exemplaire du type de document ou d’objet demandé, entier et centré avec marges. Aucun prix, montant, date, jour, mois, nom réel ou marque. Un seul appareil photo argentique jetable en plastique noir et jaune, petit objectif fixe, flash intégré et molette de rembobinage. Aucun téléphone, caméscope, microphone, grand zoom, écran déployable ou deuxième appareil. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. Fond VIDE PARFAITEMENT UNI ivoire très clair #FDF2E1 RGB253,242,225 dans les quatre coins. Pas de grain, texture, dégradé, filtre chaud, vignette ou ombre périphérique. Objet entièrement visible avec marges.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-050-appareil-photos-insta-2-20261128.png",
+      "source_sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e",
+      "sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e",
+      "bytes": 1494136,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "review_note": "Un seul appareil photo jetable plastique noir et jaune, objectif fixe, viseur et flash, entier, sans marque ni nombre. Fonds des quatre coins dans la tolérance ivoire, écart maximal de trois canaux. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            239.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 3.0
+      },
+      "visual_keywords": [
+        "appareil photo",
+        "jetable",
+        "photo"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-051-numeros-boites-plastique-1",
+      "label": "Code matière sous une boîte alimentaire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Isoler tous les éléments sur le fond ivoire lisse des boissons de référence, RGB 253, 242, 225. Laisser libres les quatre coins. Ombres de contact douces, aucun décor ajouté. Même boîte alimentaire en plastique mat, couvercle simple et petite notice en papier. Vue qui donne à voir l’endroit portant le discret marquage de matière. Un seul marquage bref, taille et contraste réalistes. Récipient incliné à côté de son couvercle, dessous visible vers le spectateur. Créneau pour un petit marquage moulé discret sous le fond. Utiliser UN SEUL petit code matière : triangle de recyclage avec le chiffre 5. Le code n’est ni une somme ni une date. Dans ce choix il est uniquement sur la face indiquée, aucun marquage concurrent sur l’autre face ou la notice. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. Fond VIDE PARFAITEMENT UNI ivoire très clair #FDF2E1 RGB253,242,225 dans les quatre coins. Pas de grain, texture, dégradé, filtre chaud, vignette ou ombre périphérique. Objet entièrement visible avec marges.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-051-numeros-boites-plastique-1-20261128.png",
+      "source_sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c",
+      "sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c",
+      "bytes": 1460719,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+        "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+      ],
+      "review_note": "Une seule boîte inclinée montrant son fond avec triangle et chiffre 5 sous le récipient ; couvercle et notice à côté sans marquage. Fond ivoire contrôlé dans les quatre coins. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp",
+          "/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            224.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ],
+          [
+            252.0,
+            240.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 2.0
+      },
+      "visual_keywords": [
+        "boîte",
+        "plastique",
+        "dessous",
+        "code matière"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-052-origine-insectes-consommes-1",
+      "label": "Grillons à l’état sauvage",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les scènes décrivent un lieu d’origine à échelle comparable. Maintenir un rendu peint doux, aucun gros plan répulsif ni dessin de procédé. Deux petits grillons stylisés se trouvent à l’état sauvage dans un champ bordé d’arbres, près des herbes et de la terre. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-052-origine-insectes-consommes-1-20261128.png",
+      "source_sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90",
+      "sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90",
+      "bytes": 2903765,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux grillons dans l’herbe et la terre d’un champ bordé d’arbres, sans boîte d’élevage ni laboratoire. Habitats et silhouettes des insectes lisibles, style doux. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "grillons",
+        "insectes",
+        "champ",
+        "sauvage"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-053-horaires-resumes-films-1",
+      "label": "Horaires et résumés sur le site du cinéma",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Une vue rapprochée du support de consultation, contenu graphique en français suggéré par de courts termes et des traits. Aucune adresse web réelle, aucune image de film existant. Sur un portable, page d’un cinéma avec cartes de films aux illustrations inventées, rubrique « Horaires » et courts blocs de synopsis. En-tête simple CINÉMA, images de films fictifs, pictogrammes de film et blocs schématiques de résumés. Aucun calendrier, date, prix ni nom réel d’acteur ; aucune recette de cuisine conservée dans la page. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-053-horaires-resumes-films-1-20261128.png",
+      "source_sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513",
+      "sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513",
+      "bytes": 2249465,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Page CINÉMA sur un téléphone, affiches fictives, petits résumés et boutons Horaires. Aucune date, somme, marque ou calendrier, pas de menu de cuisine dans la page. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "cinéma",
+        "site Internet",
+        "horaires",
+        "résumés"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-056-lieu-travail-pere-sarah-1",
+      "label": "Façade d’une ambassade",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+      "prompt": "Une seule illustration individuelle complète, PNG natif 1448×1086 paysage 4:3 exact. Style TCF peint mat semi-réaliste de la référence, contours fins, couleurs naturelles. Façade d’une AMBASSADE, plaque très lisible AMBASSADE près d’une entrée institutionnelle sobre, vitres et petit espace d’accueil administratif à l’intérieur. Recomposer un bâtiment distinct, pas la mairie de référence ; aucune inscription MAIRIE, HÔTEL, HÔPITAL ou boulangerie. Aucune attribution à un pays, aucun drapeau national ni personne prétendument réelle. Le père travaille dans une ambassade, sans affirmer qu’il est lui-même ambassadeur. Pas de date, montant, numéro de rue ni prix. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-056-lieu-travail-pere-sarah-1-20261128.png",
+      "source_sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631",
+      "sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631",
+      "bytes": 2859712,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Bâtiment explicitement identifié AMBASSADE, entrée et accueil visibles, sans pays, drapeau, fonction précise du père ou portrait inventés. Le mot Mairie de la référence est retiré. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "ambassade",
+        "bâtiment",
+        "entrée"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-057-informations-numismatique-1",
+      "label": "Portail de numismatique",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le support doit être au premier plan. Aucune monnaie réelle reproduite dans ses détails et aucun prix décoratif. Écran affichant un portail de numismatique. Grille de pièces de collection photographiées en capsules, avec fiches schématiques. Toutes les pièces montrées sont fictives SANS CHIFFRE, valeur faciale, date ou année, avec seulement des motifs géométriques gravés. En-tête NUMISMATIQUE et capsules de collection ; pas de graphique boursier ni crypto-monnaie. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-057-informations-numismatique-1-20261128.png",
+      "source_sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2",
+      "sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2",
+      "bytes": 2421474,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Écran NUMISMATIQUE présentant une grille de pièces fictives de collection, uniquement à motifs géométriques. Aucune valeur faciale, date, année ou prix sur les pièces. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "numismatique",
+        "collection",
+        "pièces",
+        "site Internet"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-058-interview-styliste-1",
+      "label": "Interview d’une styliste dans son atelier",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Styliste adulte de fiction, grande, peau claire et cheveux bruns courts bouclés. Journaliste plus petit, d’origine cap-verdienne, lunettes fines et veste aubergine, tenant un micro. Leurs silhouettes, tenues et gestes d’entretien restent constants dans le trio. L’interview se déroule dans l’atelier parmi les tissus, esquisses, machines à coudre, vêtements et mannequins inanimés. Les deux personnes sont sur deux sièges cohérents si elles sont assises. L’interviewée est une femme, conformément aux formulations de la source ; le journaliste est un personnage fictif. EXACTEMENT deux interlocuteurs principaux visibles se regardant et échangeant, micro orienté vers la styliste. Mannequins de couture clairement inanimés. Aucun prix, date ni attribut national inventé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-058-interview-styliste-1-20261128.png",
+      "source_sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c",
+      "sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c",
+      "bytes": 2660070,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Styliste fictive féminine avec mètre de couturière et journaliste fictif masculin au micro, se regardant et échangeant. Tissus, esquisses, machine à coudre et mannequins inanimés définissent l’atelier. Sièges et appuis cohérents. Image individuelle 4:3 ; style peint TCF vérifié.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "styliste",
+        "interview",
+        "atelier",
+        "couture"
+      ],
+      "reviewed_at": "2026-11-29T07:02:04.079613+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-030-rendez-vous-directeur-3",
+      "label": "Se rendre au restaurant",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de petite taille aux cheveux gris et à peau mate, veste à poches et mains libres. On le voit arriver devant le lieu indiqué. Il entre dans un restaurant où l’on aperçoit tables dressées et salle à manger. Même homme aux cheveux gris, veste beige à poches et pantalon brun, vu en entier arrivant au nouveau lieu. Aucune porte Direction ni bureau de directeur dans ces leurres. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-030-rendez-vous-directeur-3-20261128.png",
+      "source_sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba",
+      "sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba",
+      "bytes": 2499612,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+      ],
+      "review_note": "Même visiteur aux cheveux gris, veste beige et pantalon brun, au seuil d’un restaurant avec tables dressées. Aucune porte Direction ni comptoir Accueil. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "homme",
+        "restaurant",
+        "rendez-vous"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-035-degustation-supermarche-2",
+      "label": "Dégustation à l’entrée du parking",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est à l’entrée extérieure du parking, sur un côté sécurisé du passage piéton. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-035-degustation-supermarche-2-20261128.png",
+      "source_sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c",
+      "sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c",
+      "bytes": 2794658,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "review_note": "Même pâtissier et mêmes gâteaux sur le présentoir, près de l’entrée piétonne d’un parking avec places, voitures et passage marqué. Aucun étal de fruits et légumes. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gâteaux",
+        "dégustation",
+        "parking"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-035-degustation-supermarche-3",
+      "label": "Dégustation devant les caisses",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est devant les caisses, visible depuis l’allée avec tapis de caisse à l’arrière. Même pâtissier masculin à peau foncée, cheveux poivre et sel, veste blanche et tablier brun, mêmes gâteaux et portions. Supprimer entièrement les étals de fruits et légumes ; la dégustation ne se trouve que dans le nouveau lieu. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-035-degustation-supermarche-3-20261128.png",
+      "source_sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7",
+      "sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7",
+      "bytes": 2509471,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+      ],
+      "review_note": "Même pâtissier en blanc et tablier brun, mêmes gâteaux et portions, avec la rangée de caisses derrière lui. Le rayon fruits/légumes est retiré. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gâteaux",
+        "dégustation",
+        "caisses"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-037-billet-festival-peinture-2",
+      "label": "Billet sur le site de la mairie",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même billet simple et événement de peinture. Si une personne est utile, garder le même visiteur d’origine sud-asiatique, petit, aux cheveux gris ondulés et à lunettes rectangulaires. Écran en premier plan sur la page web d’une mairie avec un bouton générique de billetterie, sans URL réelle. La personne visiteuse de référence est une FEMME ÂGÉE fictive : chignon gris, lunettes, sari crème à motifs floraux, haut orange et sac brun. Conserver cette femme et ses vêtements plutôt que le personnage masculin approximatif du brief. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-037-billet-festival-peinture-2-20261128.png",
+      "source_sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9",
+      "sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9",
+      "bytes": 2749492,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+      ],
+      "review_note": "Même visiteuse âgée en sari consultant une page municipale, pictogramme de bâtiment public, peinture et bouton de ticket. Pas de prix ni date ni nom de domaine. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "mairie",
+        "site Internet",
+        "peinture",
+        "billet"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-040-chercher-lunettes-2",
+      "label": "Chercher les lunettes dans la voiture",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même paire de lunettes de vue à monture bleu foncé. Montrer l’endroit où l’on conseille de chercher en plaçant la paire à un endroit plausible, sans second exemplaire. La paire est dans un vide-poche de la console d’une voiture à l’arrêt. Une seule paire de lunettes de vue bleu foncé dans le lieu du choix, visualisation hypothétique de l’endroit où chercher. Supprimer complètement le sac à dos et le restaurant du parent dans ces leurres. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-040-chercher-lunettes-2-20261128.png",
+      "source_sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb",
+      "sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb",
+      "bytes": 2593411,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+      ],
+      "review_note": "Une seule paire de lunettes de vue bleues dans le rangement près du levier d’une automobile. Ni sac ni restaurant ; hypothèse de lieu où chercher, pas récit d’une découverte confirmée. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "lunettes",
+        "voiture",
+        "recherche"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-041-bureau-deuxieme-etage-2",
+      "label": "Bureau au premier étage",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au premier étage, un niveau au-dessus de l’entrée. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-041-bureau-deuxieme-etage-2-20261128.png",
+      "source_sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8",
+      "sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8",
+      "bytes": 2515701,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "review_note": "Même bâtiment RDC/1/2 ; seul bureau et sa plaque au niveau 1. Ancien bureau du niveau 2 remplacé par salle de danse sans autre bureau. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "bureau",
+        "premier étage",
+        "danse"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-041-bureau-deuxieme-etage-3",
+      "label": "Bureau au rez-de-chaussée",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue en coupe du même établissement de cours de danse avec rue et entrée au niveau du rez-de-chaussée. Trois niveaux complets reliés par un escalier. Un seul bureau lit « Bureau », autres salles sobrement aménagées. Repères RDC, 1 et 2 liés à leur palier. Le bureau est au rez-de-chaussée, aligné sur l’entrée de plain-pied. Un seul bureau administratif à cet étage, les autres niveaux montrent des salles de danse avec barres, pas d’autres bureaux. Aucune enseigne MAIRIE. Même architecture et repères RDC, 1, 2 que la scène de référence. Un seul local Bureau, entièrement au niveau cible. Le bureau et son inscription disparaissent du deuxième étage d’origine si ce n’est pas la cible. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-041-bureau-deuxieme-etage-3-20261128.png",
+      "source_sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913",
+      "sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913",
+      "bytes": 2520924,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+      ],
+      "review_note": "Même bâtiment et repères ; bureau unique au RDC aligné sur l’entrée depuis la rue. Aucun bureau dans les étages supérieurs. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "bureau",
+        "rez-de-chaussée",
+        "danse"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-059-atelier-couturiere-adolescence-2",
+      "label": "Usine de fabrication automobile",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
+      "prompt": "Une seule illustration individuelle complète PNG natif 1448×1086 paysage 4:3 exact, style TCF peint mat semi-réaliste de la référence. Vaste USINE AUTOMOBILE : immense hall industriel à structure métallique et haut plafond, longue chaîne de montage avec plusieurs carrosseries de voitures inachevées, bras robotisés et convoyeur. Vue générale lisible du lieu, sans personnages nécessaires. Recomposer entièrement l’architecture, pas le petit garage privé de la référence. Aucun avion, table de restaurant, cuisine, placard domestique, fleurs, maison ou mairie. Pas d’inscription de marque, prix, date ou numéro réel. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-059-atelier-couturiere-adolescence-2-20261128.png",
+      "source_sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09",
+      "sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09",
+      "bytes": 3019242,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+      ],
+      "review_note": "Vaste hall industriel avec chaîne de montage, carrosseries inachevées, bras robotisés et convoyeur. Aucune cuisine, petit garage domestique, mairie, personnage ou donnée personnelle inventés. Revue du fichier individuel 4:3 et du rendu peint.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-3.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "usine",
+        "automobile",
+        "chaîne de montage",
+        "robots"
+      ],
+      "reviewed_at": "2026-11-29T07:05:36.618745+00:00",
+      "rejected_generations": []
     }
   ],
   "jobs_replaced_by_existing": [
@@ -18873,6 +20677,12 @@
       "source_archive": "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-044-myriam-sport-1-d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1.png",
       "sha256": "d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1",
       "reason": "Les quatre adolescentes et les appuis sont corrects, mais la salle recopie une cuisine de restaurant. Conserver leur pose dans un vrai gymnase scolaire sans mobilier de restauration."
+    },
+    {
+      "id": "qcm-hist3-040-chercher-lunettes-3",
+      "source_archive": "docs/tcf/lots-images-20261124/rejected-sources-20261128/qcm-hist3-040-chercher-lunettes-3-e09577914e88e12f2343e1e9011c2a09b309377157ac2eb9af35e6f79ce8f09c.png",
+      "sha256": "e09577914e88e12f2343e1e9011c2a09b309377157ac2eb9af35e6f79ce8f09c",
+      "reason": "Les lunettes sont encore dans la salle de restaurant, sur un comptoir devant la cuisine. Refaire un vrai plan de travail de cuisine domestique sans salle de restaurant."
     }
   ],
   "reuse_candidate_reviews": [
