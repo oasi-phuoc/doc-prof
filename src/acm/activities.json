@@ -7004,28 +7004,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Disque plat, contour arrondi et bord sans bavure."
+        "src": "/lib/images/acm/pate-a-sel-medaille-soleil/etape-4-modeler-la-forme.webp",
+        "alt": "Le disque est découpé. Son bord est lissé avant de dessiner le soleil."
       },
       {
-        "brief": "Soleil gravé, espace libre en haut du disque."
+        "src": "/lib/images/acm/pate-a-sel-medaille-soleil/etape-5-marquer-la-pate.webp",
+        "alt": "Un petit cercle est tracé au milieu. Des rayons partent de ce cercle vers le bord."
       },
       {
-        "brief": "Médaille entièrement gravée, trou bien circulaire."
+        "src": "/lib/images/acm/pate-a-sel-medaille-soleil/etape-6-finir-le-modelage.webp",
+        "alt": "La paille perce un seul trou près du bord, à l’écart des rayons."
       },
       {
-        "brief": "La pièce « Médaille à rayon gravé » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-medaille-soleil/etape-7-faire-secher.webp",
+        "alt": "La médaille sèche à plat. Le soleil gravé et le trou restent visibles."
       },
       {
-        "brief": "Photo finale de « Médaille à rayon gravé » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-medaille-soleil/etape-8-realisation-terminee.webp",
+        "alt": "Le médaillon bleu porte un soleil jaune gravé et un trou près du bord."
       }
     ]
   },
