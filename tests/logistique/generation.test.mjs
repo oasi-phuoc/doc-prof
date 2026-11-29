@@ -459,6 +459,8 @@ test('les nouvelles photos de distribution figurent dans le glossaire et les deu
     ['612', 7, ['CFC'], 'logistique-preparation-tournees-illustrees-v052'],
     ['613', 17, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
     ['614', 10, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
+    ['615', 7, ['AFP', 'CFC'], 'logistique-tri-distribution-illustres-v054'],
+    ['616', 9, ['AFP', 'CFC'], 'logistique-tri-distribution-illustres-v054'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
     const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
