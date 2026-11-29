@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react'
 import type { MathItem } from '@/math/types'
-import { assignLogistiqueReplacement, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
+import { assignLogistiqueReplacement, logistiqueQuestionModule, newLogistiqueQuestion, reviewableLogistiqueAnswer, type LogistiqueQuestionFormat } from '@/logistique/libre'
 import { logistiqueBloomLevels, logistiqueDifficultyLabels, logistiqueQuestionMinutes, type LogistiqueAssessment } from '@/logistique/evaluation'
 import { logistiqueCasePoints } from '@/logistique/tables'
 import { logistiqueVisualAnswers } from '@/logistique/visual-exercises'
@@ -37,6 +37,7 @@ export function GenericLibreEditor({
     kind: LogistiqueType['kind']
     diploma: LogistiqueType['diploma']
     evaluation: boolean
+    remainingSlots?: Readonly<Record<string, number>>
     defaultModule: string
     modules: readonly { code: string; label: string }[]
     original: (item: MathItem) => MathItem | undefined
@@ -55,8 +56,10 @@ export function GenericLibreEditor({
   const [replacement, setReplacement] = useState<{ slot: string; choice?: string }>()
   const questionFormat = logistique?.kind === 'verification' || localFormat === 'qcm' && logistique?.kind === 'situation'
     ? localFormat : 'open'
-  const module = logistique?.modules.some(({ code }) => code === localModule)
-    ? localModule : logistique?.modules[0]?.code
+  const canAddToModule = (code: string) => !logistique?.remainingSlots || (logistique.remainingSlots[code] ?? 0) > 0
+  const addableModules = logistique?.modules.filter(({ code }) => canAddToModule(code))
+  const module = addableModules?.some(({ code }) => code === localModule)
+    ? localModule : addableModules?.[0]?.code
   const TextField = logistique ? 'textarea' : 'input'
 
   const patchItem = (index: number, patch: Partial<MathItem>) => {
@@ -297,6 +300,7 @@ export function GenericLibreEditor({
                 <button type="button" className="button small secondary" disabled={index === items.length - 1}
                   aria-label={`Descendre la question ${index + 1}`} onClick={() => moveItem(index, 1)}>Descendre</button>
                 <button type="button" className="button small secondary" aria-label={`Dupliquer la question ${index + 1}`}
+                  disabled={!addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule))}
                   onClick={() => {
                     const copy = { ...item, libreId: `log-question-${crypto.randomUUID()}`, libreLocked: undefined, logistiqueRetained: true }
                     onChangeItems(items.toSpliced(index + 1, 0, copy))
@@ -424,9 +428,10 @@ export function GenericLibreEditor({
       </ul>
       {logistique ? <details>
         <summary>Ajouter une question libre</summary>
-        <SelectBox label="Module de la nouvelle question" value={module ?? ''} onChange={setLocalModule}>
-          {logistique.modules.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
-        </SelectBox>
+        {module ? <SelectBox label="Module de la nouvelle question" value={module} onChange={setLocalModule}>
+          {addableModules?.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
+        </SelectBox> : <p className="muted">{logistique.modules.length
+          ? 'Les quotas des modules sont atteints.' : 'Sélectionnez au moins un sous-thème.'}</p>}
         {logistique.kind !== 'maths' && <SelectBox label="Format de la nouvelle question" value={questionFormat}
           onChange={(value) => setLocalFormat(value as LogistiqueQuestionFormat)}>
           <option value="open">Réponse ouverte</option>

@@ -32,7 +32,8 @@ const { load, root } = require('../../scripts/gattegno-loader.cjs')
 const catalog = load(root + '/src/logistique/catalog.ts')
 const { generateLogistique, logistiqueDocumentTitle, logistiqueHasSummary, logistiqueQuestionItems, logistiqueQuestionPhotos } = load(root + '/src/logistique/generate.ts')
 const { assignLogistiqueReplacement, availableLogistiqueQuestions, logistiqueReplacementChoices,
-  retainLogistiqueQuestions, newLogistiqueQuestion, reviewableLogistiqueAnswer } = load(root + '/src/logistique/libre.ts')
+  retainLogistiqueQuestions, newLogistiqueQuestion, reviewableLogistiqueAnswer,
+  redrawLogistiqueEvaluation, logistiqueRemainingSlots } = load(root + '/src/logistique/libre.ts')
 const { buildPage } = load(root + '/src/math/generate.ts')
 const { initialLogistiqueStory, allocateLogistiquePoints, applyLogistiqueStoryChange, logistiqueDuration,
   logistiqueStoryVariant, validLogistiqueStory } = load(root + '/src/logistique/evaluation.ts')
@@ -586,12 +587,49 @@ test('le choix en Libre écarte les doublons et conserve les questions retouché
   const retained = { ...newQuestion, calcAnswer: 'Calcul relu par le formateur', logistiqueRetained: true }
   const editable = { ...page, libreItems: [...original, retained], libreInstruction: 'Présentez le calcul.' }
   for (const evalMode of [true, false]) {
-    const draw = retainLogistiqueQuestions(editable, 41, evalMode)
+    const draw = retainLogistiqueQuestions(evalMode ? { ...editable, count: 5 } : editable, 41, evalMode)
     assert.equal(draw.libreItems.length, 5)
     assert.equal(draw.libreItems.at(-1), retained)
     assert.equal(draw.libreInstruction, editable.libreInstruction)
     assert.equal(new Set(draw.libreItems.map((item) => item.logistiqueSource.id)).size, 5)
     if (!evalMode) assert(draw.libreItems.slice(0, -1).every((item) => item.logistiqueSource.module === '105'))
+  }
+})
+
+test('un tirage mixte conserve les places protégées, les quotas et les autres activités', () => {
+  for (const diploma of ['AFP', 'CFC']) {
+    const quantities = { '105': 2, '308': 2 }
+    const page = { ...config(diploma, '105', 'maths'), domain: 'logistique-eva', count: 4,
+      logistiqueSelection: { modules: ['105', '308'], quantities } }
+    const type = catalog.logistiqueType(page.exerciseType)
+    const items = generateLogistique(page, 42).items.map((item, index) => ({ ...item, libreId: `q-${index}` }))
+    items[0] = { ...items[0], libreLocked: true, points: 3.5 }
+    items[3] = { ...items[3], logistiqueRetained: true, answer: 'Réponse revue' }
+    const bank = logistiqueQuestionItems(type, ['105', '308'])
+    const [elsewhere] = availableLogistiqueQuestions(bank, items)
+    const result = redrawLogistiqueEvaluation(page, items, 12345, [elsewhere])
+    assert(result)
+    assert.equal(result[0], items[0])
+    assert.equal(result[3], items[3])
+    assert.equal(result.length, 4)
+    assert.deepEqual(logistiqueRemainingSlots(result, '105', quantities), { '105': 0, '308': 0 })
+    assert.equal(new Set(result.map(({ logistiqueSource }) => logistiqueSource.id)).size, 4)
+    assert(result.every(({ logistiqueSource }) => logistiqueSource.id !== elsewhere.logistiqueSource.id))
+    assert.deepEqual(result.map(({ libreId }) => libreId), items.map(({ libreId }) => libreId))
+    const targeted = redrawLogistiqueEvaluation(page, items, 12345, [elsewhere], 'q-1')
+    assert(targeted)
+    assert.deepEqual([targeted[0], targeted[2], targeted[3]], [items[0], items[2], items[3]])
+    assert.notEqual(targeted[1].logistiqueSource.id, items[1].logistiqueSource.id)
+    assert.equal(targeted[1].logistiqueSource.module, items[1].logistiqueSource.module)
+    assert.equal(redrawLogistiqueEvaluation(page, items, 12345, [], 'q-0'), null)
+    assert.equal(redrawLogistiqueEvaluation(page, items, 12345, bank), null)
+    const [frozen] = freezeLogistiquePages([{ ...page, libreItems: result }], true)
+    assert(validLogistiquePages([frozen]))
+    const rebuilt = buildPage(frozen, 24).items
+    assert.deepEqual(rebuilt, buildPage({ ...page, libreItems: result }, 24).items)
+    assert.equal(rebuilt[0].points, 3.5)
+    assert.equal(rebuilt[0].libreLocked, true)
+    assert.equal(rebuilt[3].answer, 'Réponse revue')
   }
 })
 

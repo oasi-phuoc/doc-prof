@@ -4,7 +4,7 @@ import { logistiqueModuleCapacities } from '@/logistique/generate'
 import { allocateLogistiquePoints, applyLogistiqueStoryChange, initialLogistiqueStory, logistiqueBloomLevels, logistiqueDifficultyLabels, logistiqueDuration,
   logistiqueStoryQuestions, logistiqueStoryTemplates, logistiqueStoryVariant,
   logistiqueStorySelectionCompatible, type LogistiqueEvaluation, type LogistiqueStory } from '@/logistique/evaluation'
-import { logistiqueItemPresentation } from '@/logistique/libre'
+import { logistiqueItemPresentation, logistiqueRemainingSlots } from '@/logistique/libre'
 import type { ExerciseBlock, MathItem, Topic } from '@/math/types'
 import { randomSeed } from '@/math/rng'
 import { blockPointsTotal, formatPointsLabel } from '@/tpm/test'
@@ -33,7 +33,7 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
   const quantities = activeBlock.logistiqueSelection?.quantities
   const selected = modules.filter(({ code }) => selection.includes(code))
   const cap = selection.reduce((sum, code) => sum + (capacities.get(code) ?? 0), 0)
-  const exactCount = quantities && selection.reduce((sum, code) => sum + Math.min(quantities[code]!, capacities.get(code) ?? 0), 0)
+  const remainingSlots = quantities && logistiqueRemainingSlots(items, type.module, quantities)
   const availableInTheme = visible.filter(({ code }) => (capacities.get(code) ?? 0) > 0).map(({ code }) => code)
   const pointsPerQuestion = activeBlock.pointsPerQuestion ?? defaultPoints
   const points = blockPointsTotal(items, pointsPerQuestion)
@@ -217,12 +217,14 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
                       aria-label={`Retirer le module ${code}`} onClick={() => toggle(code)}>×</button>
                     {quantities && quantities[code]! > available &&
                       <small className="muted">{available} questions disponibles dans le module.</small>}
+                    {remainingSlots && remainingSlots[code]! > 0 &&
+                      <small className="muted">Questions encore à placer · {remainingSlots[code]}</small>}
                   </li>
                 )
               })}
             </ul>
             <small className="muted" role="status">
-              {cap} questions disponibles{exactCount === undefined ? '' : ` · ${exactCount} retenues`}
+              {cap} questions disponibles{quantities === undefined ? '' : ` · ${items.length} retenues`}
             </small>
           </>
         ) : <small className="muted" role="status">Sélectionnez au moins un sous-thème.</small>}

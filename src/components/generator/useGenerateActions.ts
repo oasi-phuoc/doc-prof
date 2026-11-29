@@ -1,4 +1,4 @@
-import type { Dispatch, SetStateAction } from 'react'
+import { useState, type Dispatch, type SetStateAction } from 'react'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { buildAlphaSeriesPages } from '@/alphabetisation/series'
 import { alphaFicheTitle, resolveAlphaSelection } from '@/alphabetisation/themes'
@@ -23,6 +23,7 @@ import type {
   ExerciseBlock,
   PageConfig,
   PreviewMode,
+  WorksheetPage,
 } from '@/math/types'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from '@/components/generator/libre/profiles'
@@ -31,12 +32,14 @@ import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { blockItemsForConfig } from '@/components/generator/sheet-items'
 import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
-import { retainLogistiqueQuestions } from '@/logistique/libre'
+import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logistique/libre'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { generateGrammarSelection, grammarCutIds, rerollGrammarSelection } from '@/grammaire/curriculum/generate'
 import { GrammarCurriculumError, isProtectedGrammarCo } from '@/grammaire/curriculum/types'
 
 export type UseGenerateActionsParams = {
   pages: PageConfig[]
+  worksheets: WorksheetPage[]
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   setSeed: Dispatch<SetStateAction<number>>
   setMode: Dispatch<SetStateAction<PreviewMode>>
@@ -62,6 +65,7 @@ export type UseGenerateActionsParams = {
 
 export function useGenerateActions({
   pages,
+  worksheets,
   setPages,
   setSeed,
   setMode,
@@ -84,6 +88,7 @@ export function useGenerateActions({
   isGrammaireExercise,
   updatePage,
 }: UseGenerateActionsParams) {
+  const [logistiqueDrawWarning, setLogistiqueDrawWarning] = useState<{ page: number; block: number; type: string }>()
   /** Applique les changements manuels (mode libre / réglages) à la fiche. */
   function validateManual() {
     const phraseEditable = isPhraseDomain && isPhraseLibreEditable(activeBlock.exerciseType)
@@ -237,6 +242,30 @@ export function useGenerateActions({
     setPages(buildAlphaSeriesPages(sel.sound.bankId, sel.theme.id))
   }
 
+  function redrawEvaluationBlock(blockIndex: number, nextSeed: number): boolean {
+    const page = pages[pageIndex]
+    if (!evalMode || page?.domain !== LOGISTIQUE_EVALUATION_DOMAIN) return false
+    const block = pageBlocks(page)[blockIndex]
+    if (!block || block.logistiqueEvaluation?.mode === 'histoire') return false
+    const data = blockItemsForConfig(worksheets, pageIndex, blockIndex)
+    if (!data) return false
+    const otherItems = pages.flatMap((entry, index) => pageBlocks(entry).flatMap((_, position) =>
+      index === pageIndex && position === blockIndex ? [] : blockItemsForConfig(worksheets, index, position)?.items ?? []))
+    const next = redrawLogistiqueEvaluation(pageAsConfig(page, block), data.items,
+      seed + nextSeed + pageIndex * 7919 + blockIndex * 10007, otherItems)
+    if (!next) {
+      setLogistiqueDrawWarning({ page: pageIndex, block: blockIndex, type: block.exerciseType })
+      return true
+    }
+    setLogistiqueDrawWarning(undefined)
+    setMode('student')
+    setBlockIndex(blockIndex)
+    setPages((current) => current.map((entry, index) => index === pageIndex
+      ? setPageBlock(entry, blockIndex, { libreItems: next, libreInstruction: data.instruction })
+      : entry))
+    return true
+  }
+
   function generate() {
     if (hasTcfLockedQuestions(activeBlock.tcfExercise)) return
     if (pages[pageIndex]?.domain === 'grammaire' && activeBlock.grammarPresentation && !isProtectedGrammarCo(activeBlock.exerciseType)) {
@@ -249,6 +278,7 @@ export function useGenerateActions({
       return
     }
     const nextSeed = randomSeed()
+    if (redrawEvaluationBlock(safeBlockIndex, nextSeed)) return
     setSeed(nextSeed)
     setMode('student')
     const release = clearLibreContentFreeze()
@@ -309,6 +339,7 @@ export function useGenerateActions({
   /** Régénère uniquement l’exercice ciblé (les autres blocs / pages restent inchangés). */
   function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[]) {
     const nextSeed = randomSeed()
+    if (!half && target === undefined && redrawEvaluationBlock(targetBlock, nextSeed)) return
     setMode('student')
     setBlockIndex(targetBlock)
     setPages((current) =>
@@ -445,5 +476,7 @@ export function useGenerateActions({
     drawAlphaSeries,
     generate,
     regenerateBlock,
+    logistiqueDrawUnavailable: logistiqueDrawWarning?.page === pageIndex && logistiqueDrawWarning.block === safeBlockIndex &&
+      logistiqueDrawWarning.type === activeBlock.exerciseType,
   }
 }

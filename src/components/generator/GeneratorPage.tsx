@@ -534,8 +534,10 @@ export function GeneratorPage({
     drawAlphaSeries,
     generate,
     regenerateBlock,
+    logistiqueDrawUnavailable,
   } = useGenerateActions({
     pages,
+    worksheets,
     setPages,
     setSeed,
     setMode,
@@ -1031,6 +1033,8 @@ export function GeneratorPage({
           <p className="hero-text">Chaque génération crée une nouvelle série d’exercices aléatoires.</p>
         </div>
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
+        {isLogistiqueDomain(activePage.domain) && logistiqueDrawUnavailable &&
+          <p role="status" className="no-print">Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.</p>}
         <WorksheetImageProvider enabled={libreMode} overrides={imageOverrides} onChange={setImageOverrides}>
         <div
           className={`workspace${libreMode ? ' has-libre-panel' : ''}${!libreMode && footerPanelOpen ? ' has-footer-panel' : ''}`}

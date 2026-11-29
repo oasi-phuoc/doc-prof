@@ -1,6 +1,6 @@
-import { createRng, shuffle } from '@/math/rng'
+import { createRng, pick, shuffle } from '@/math/rng'
 import type { ExerciseBlock, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
-import { isLogistiqueDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
+import { isLogistiqueDomain, logistiqueTypeForDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
@@ -109,11 +109,82 @@ export function selectLogistiqueLot(candidates: MathItem[], count: number, seed:
   return shuffle(createRng(seed), candidates).slice(0, count)
 }
 
+export function logistiqueQuestionModule(item: MathItem, fallback: string): string {
+  return item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? fallback
+}
+
+export function logistiqueRemainingSlots(items: readonly MathItem[], defaultModule: string, quantities: Record<string, number>) {
+  const remaining = { ...quantities }
+  for (const item of items) {
+    const code = logistiqueQuestionModule(item, defaultModule)
+    const available = remaining[code]
+    if (available !== undefined) remaining[code] = available - 1
+  }
+  return remaining
+}
+
+/** Reprend uniquement les places à renouveler. Un tirage incomplet laisse l’activité en l’état. */
+export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly MathItem[], seed: number,
+  otherItems: readonly MathItem[] = [], target?: string): MathItem[] | null {
+  const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
+  if (!type || config.logistiqueEvaluation?.mode === 'histoire') return null
+  const selection = config.logistiqueSelection ?? { modules: [type.module] }
+  const { modules, quantities } = selection
+  const questionModule = (item: MathItem) => logistiqueQuestionModule(item, type.module)
+  if (!modules.length) return null
+
+  if (target !== undefined) {
+    const index = items.findIndex(({ libreId }) => libreId === target)
+    const old = items[index]
+    if (!old || !modules.includes(questionModule(old))) return null
+    const choices = logistiqueReplacementChoices(type, old, [...items, ...otherItems],
+      config.logistiqueBankRevision, config.logistiqueWordingMode)
+    if (!choices.length) return null
+    const replacement = assignLogistiqueReplacement(old, pick(createRng(seed), choices), false)
+    return items.with(index, { ...replacement, logistiqueRetained: undefined })
+  }
+
+  const protectedItem = (item: MathItem) => item.libreLocked || item.logistiqueRetained
+  const kept = items.filter(protectedItem)
+  if (kept.some((item) => !modules.includes(questionModule(item)))) return null
+  const remaining = quantities && logistiqueRemainingSlots(kept, type.module, quantities)
+  if (remaining && Object.values(remaining).some((count) => count < 0)) return null
+  const count = remaining ? Object.values(remaining).reduce((sum, amount) => sum + amount, 0)
+    : config.count - kept.length
+  if (count <= 0) return null
+  const drawModules = remaining ? modules.filter((code) => remaining[code]! > 0) : modules
+  const draw = {
+    ...config, count,
+    logistiqueSelection: { modules: drawModules, quantities: remaining
+      ? Object.fromEntries(drawModules.map((code) => [code, remaining[code]!])) : undefined },
+  }
+  const ids = (entries: readonly MathItem[]) => entries.flatMap(({ logistiqueSource }) => logistiqueSource ? [logistiqueSource.id] : [])
+  const excluded = ids([...kept, ...otherItems])
+  let fresh = generateLogistique(draw, seed, undefined, new Set([...excluded, ...ids(items)])).items
+  if (fresh.length !== count) fresh = generateLogistique(draw, seed, undefined, new Set(excluded)).items
+  if (fresh.length !== count) return null
+  const result = items.flatMap((old) => {
+    if (protectedItem(old)) return [old]
+    const sameModule = remaining ? fresh.findIndex((item) => questionModule(item) === questionModule(old)) : 0
+    const [replacement] = fresh.splice(Math.max(0, sameModule), 1)
+    return replacement ? [{ ...replacement, libreId: old.libreId }] : []
+  })
+  const next = [...result, ...fresh]
+  return next.length === items.length && next.every((item, index) =>
+    item === items[index] || item.logistiqueSource?.id === items[index]?.logistiqueSource?.id) ? null : next
+}
+
 export function retainLogistiqueQuestions(config: PageConfig, seed: number, evaluation: boolean): Partial<ExerciseBlock> {
   if (!isLogistiqueDomain(config.domain)) return {}
   const retained = config.libreItems?.filter((item) => item.logistiqueRetained || item.libreLocked)
   if (!retained?.length) return {}
+  if (evaluation) {
+    return {
+      libreItems: redrawLogistiqueEvaluation(config, config.libreItems!, seed) ?? config.libreItems,
+      libreInstruction: config.libreInstruction,
+    }
+  }
   const excluded = new Set(retained.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
-  const draw = generateLogistique(evaluation ? config : { ...config, logistiqueSelection: undefined, logistiqueEvaluation: undefined }, seed, undefined, excluded)
+  const draw = generateLogistique({ ...config, logistiqueSelection: undefined, logistiqueEvaluation: undefined }, seed, undefined, excluded)
   return { libreItems: [...draw.items, ...retained], libreInstruction: config.libreInstruction }
 }

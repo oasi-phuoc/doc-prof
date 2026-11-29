@@ -14,12 +14,14 @@ function searchText(value: string) {
   return value.normalize('NFD').replace(/\p{Mark}/gu, '').toLowerCase().trim()
 }
 
-export function LogistiqueLibreBank({ type, revision, presentation, wording, items, onAdd, onReroll }: {
+export function LogistiqueLibreBank({ type, revision, presentation, wording, items, allowedModules, remainingSlots, onAdd, onReroll }: {
   type: LogistiqueType
   revision?: string
   presentation?: LogistiquePresentation
   wording?: LogistiqueWordingMode
   items: readonly MathItem[]
+  allowedModules?: readonly string[]
+  remainingSlots?: Readonly<Record<string, number>>
   onAdd: (items: MathItem[]) => void
   onReroll?: () => void
 }) {
@@ -29,20 +31,26 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
   const [limit, setLimit] = useState(PAGE_SIZE)
   const [quantity, setQuantity] = useState(1)
   const [notice, setNotice] = useState('')
-  const modules = useMemo(() => logistiqueModules(type.domain), [type.domain])
-  const bank = useMemo(() => logistiqueQuestionItems(type, [module], revision, presentation, wording), [type, module, revision, presentation, wording])
+  const modules = useMemo(() => logistiqueModules(type.domain).filter(({ code }) =>
+    !allowedModules || allowedModules.includes(code)), [type.domain, allowedModules])
+  const activeModule = modules.find(({ code }) => code === module) ?? modules[0]
+  const code = activeModule?.code
+  const bank = useMemo(() => code ? logistiqueQuestionItems(type, [code], revision, presentation, wording) : [],
+    [type, code, revision, presentation, wording])
   const available = useMemo(() => availableLogistiqueQuestions(bank, items), [bank, items])
   const selected = available.filter((item) => checked.includes(item.logistiqueSource!.id))
-  const label = modules.find(({ code }) => code === module)?.label ?? module
+  const label = activeModule?.label ?? ''
   const words = searchText(query).split(/\s+/).filter(Boolean)
   const matches = available.filter((item) => {
     const searchable = searchText(`${label} ${item.prompt ?? ''}`)
     return words.every((word) => searchable.includes(word))
   })
-  const lotSize = Math.max(1, Math.min(quantity, available.length))
+  const slots = remainingSlots && code ? Math.max(0, remainingSlots[code] ?? 0) : undefined
+  const maxAdd = Math.min(available.length, slots ?? available.length)
+  const lotSize = Math.max(1, Math.min(quantity, maxAdd))
 
   function add(added: MathItem[]) {
-    if (!added.length) return
+    if (!added.length || added.length > maxAdd) return
     onAdd(added.map((item) => ({ ...item, logistiqueRetained: true })))
     setChecked([])
     setNotice(added.length === 1 ? '1 question ajoutée.' : `${added.length} questions ajoutées.`)
@@ -51,8 +59,9 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
   return (
     <details className="quad-libre-block logistique-bank">
       <summary>Banque de questions</summary>
-      <SelectBox label="Module de la banque" value={module} onChange={(code) => {
-        setModule(code)
+      {!code ? <p className="muted">Sélectionnez un sous-thème pour accéder à sa banque.</p> : <>
+      <SelectBox label="Module de la banque" value={code} onChange={(next) => {
+        setModule(next)
         setLimit(PAGE_SIZE)
         setChecked([])
         setNotice('')
@@ -67,6 +76,8 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
         }} />
       </label>
       <small className="muted">{matches.length} résultat{matches.length === 1 ? '' : 's'} · {available.length} disponibles dans le module</small>
+      {slots === 0 && <p className="muted">Le quota de ce module est atteint. Utilisez « Choisir dans la banque » pour remplacer une question.</p>}
+      {slots !== undefined && slots > 0 && <p className="muted">Places disponibles dans le quota · {slots}</p>}
       {matches.length > 0 && (
         <ul className="libre-item-list" aria-label="Résultats de la banque">
           {matches.slice(0, limit).map((item) => {
@@ -74,7 +85,7 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
             return (
               <li key={id} className="libre-item-card">
                 <label className="logistique-bank-question">
-                  <input type="checkbox" checked={checked.includes(id)} onChange={(event) => {
+                  <input type="checkbox" checked={checked.includes(id)} disabled={!checked.includes(id) && selected.length >= maxAdd} onChange={(event) => {
                     const active = event.target.checked
                     setChecked((current) => active ? [...current, id] : current.filter((value) => value !== id))
                   }} />
@@ -93,17 +104,18 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
       )}
       {limit < matches.length && <button type="button" className="button small secondary"
         onClick={() => setLimit(limit + PAGE_SIZE)}>Voir plus de questions</button>}
-      <button type="button" className="button small secondary" disabled={!selected.length}
+      <button type="button" className="button small secondary" disabled={!selected.length || selected.length > maxAdd}
         onClick={() => add(selected)}>Ajouter la sélection ({selected.length})</button>
       <div className="logistique-bank-lot">
         <label className="libre-field is-line">
           <span>Quantité du lot</span>
-          <input type="number" className="pill-input" min={1} max={Math.max(1, available.length)}
+          <input type="number" className="pill-input" min={1} max={Math.max(1, maxAdd)} disabled={!maxAdd}
             value={lotSize} onChange={(event) => setQuantity(Math.max(1, Math.floor(Number(event.target.value) || 1)))} />
         </label>
-        <button type="button" className="button small secondary" disabled={!available.length}
+        <button type="button" className="button small secondary" disabled={!maxAdd}
           onClick={() => add(selectLogistiqueLot(available, lotSize, randomSeed()))}>Ajouter un lot</button>
       </div>
+      </>}
       {onReroll && <button type="button" className="button small secondary" onClick={onReroll}>
         Régénérer les questions tirées
       </button>}

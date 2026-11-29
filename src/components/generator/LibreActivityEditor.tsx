@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import type { ExerciseBlock, MathItem, WorksheetPage } from '@/math/types'
 import type { GameTemplate } from '@/jeux/templates'
 import { PhraseLibreEditor, isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
@@ -17,8 +18,9 @@ import { TcfExerciseEditor } from '@/tcf/TcfExerciseEditor'
 import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { isLogistiqueReferenceType, logistiqueModules, logistiquePresentationFor, logistiqueType } from '@/logistique/catalog'
 import { logistiqueQuestionItems, logistiqueQuestionPhotos } from '@/logistique/generate'
-import { logistiqueItemPresentation, logistiqueReplacementChoices } from '@/logistique/libre'
+import { logistiqueItemPresentation, logistiqueRemainingSlots, logistiqueReplacementChoices, redrawLogistiqueEvaluation } from '@/logistique/libre'
 import { logistiqueWordingMode } from '@/logistique/wording'
+import { randomSeed } from '@/math/rng'
 import { isLogistiqueStoryQuestion, logistiqueStoryQuestions } from '@/logistique/evaluation'
 import { LogistiqueLibreBank } from './LogistiqueLibreBank'
 
@@ -207,6 +209,7 @@ export function LibreActivityEditor({
   updatePage,
   onRegenerateBlock,
 }: LibreActivityEditorProps) {
+  const [questionNotice, setQuestionNotice] = useState<{ activity: string; message: string }>()
   const logistics = logistiqueType(activeBlock.exerciseType)
   const storyEvaluation = evalMode && activeBlock.logistiqueEvaluation?.mode === 'histoire'
   const logistiqueQuestionType = logistics && !isLogistiqueReferenceType(logistics.id) ? logistics : undefined
@@ -218,14 +221,21 @@ export function LibreActivityEditor({
       [...new Set(genericItems.map((item) => item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiqueQuestionType.module))],
       activeBlock.logistiqueBankRevision),
   } : undefined
-  const allowedModules = evalMode ? activeBlock.logistiqueSelection?.modules : undefined
+  const independentEvaluation = evalMode && !storyEvaluation && Boolean(logistiqueQuestionType)
+  const allowedModules = independentEvaluation && logistiqueQuestionType
+    ? activeBlock.logistiqueSelection?.modules ?? [logistiqueQuestionType.module]
+    : evalMode ? activeBlock.logistiqueSelection?.modules : undefined
+  const quantities = independentEvaluation ? activeBlock.logistiqueSelection?.quantities : undefined
+  const remainingSlots = quantities && logistiqueQuestionType
+    ? logistiqueRemainingSlots(genericItems, logistiqueQuestionType.module, quantities) : undefined
   const logistiqueEditor = logistiqueQuestionType ? {
     kind: logistiqueQuestionType.kind,
     diploma: logistiqueQuestionType.diploma,
     evaluation: evalMode,
+    remainingSlots,
     defaultModule: logistiqueQuestionType.module,
     modules: logistiqueModules(logistiqueQuestionType.domain).filter(({ code }) =>
-      !allowedModules?.length || allowedModules.includes(code)),
+      !allowedModules || allowedModules.includes(code)),
     original(item: MathItem) {
       const source = item.logistiqueSource
       if (!source) return undefined
@@ -287,6 +297,26 @@ export function LibreActivityEditor({
       ...(!halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
         !keepCount && count !== activeBlock.count ? { count } : {}),
     })
+  }
+  function redrawQuestions(target?: string) {
+    if (!independentEvaluation || !logistiqueQuestionType || !questions) {
+      onRegenerateBlock?.(safeBlockIndex, target ? halfEditor?.value : undefined, target)
+      return
+    }
+    const items = identifyItems(questions.items, editedActivityId)
+    const elsewhere = logistiqueItemsOnSheet?.filter((item) => !logistiqueActiveItems?.includes(item))
+    const next = redrawLogistiqueEvaluation({ ...activeBlock, domain: activeSheet?.domain ?? logistiqueQuestionType.domain },
+      items, randomSeed(), elsewhere, target)
+    if (!next) {
+      setQuestionNotice({
+        activity: editedActivityId,
+        message: target ? 'Aucune autre question compatible dans le module et le format retenus.'
+          : 'Le tirage ne peut pas être renouvelé avec les places et les questions disponibles.',
+      })
+      return
+    }
+    setQuestionNotice(undefined)
+    editActivityItems(next, questionInstruction, true)
   }
   const renderedWords = liveWords ? activeItems.find((item) => item.layout === 'vocab-table')?.vocabEntries
     ?.map(({ id, label, imageSrc }) => ({ id, label, imageSrc })) : undefined
@@ -405,12 +435,16 @@ export function LibreActivityEditor({
           presentation={logistiquePresentationFor(activeBlock)}
           wording={wording}
           items={logistiqueItemsOnSheet ?? genericItems}
-          onReroll={onRegenerateBlock ? () => onRegenerateBlock(safeBlockIndex) : undefined}
+          allowedModules={allowedModules}
+          remainingSlots={remainingSlots}
+          onReroll={onRegenerateBlock ? () => redrawQuestions() : undefined}
           onAdd={(added) => {
             if (questions) editActivityItems(identifyItems([...questions.items, ...added], editedActivityId), questionInstruction)
             else updatePage({ libreItems: [...genericItems, ...added] })
           }} />
       )}
+      {independentEvaluation && questionNotice?.activity === editedActivityId &&
+        <p className="muted" role="status">{questionNotice.message}</p>}
       {questions && (questions.items.length > 0 || logistiqueEditor) ? (
         <GenericLibreEditor
           key={editedActivityId}
@@ -426,7 +460,7 @@ export function LibreActivityEditor({
           writeField={onTransientField}
           onChangeInstruction={(instruction) => editActivityItems(identifyItems(questions.items, editedActivityId), instruction)}
           onChangeItems={(items) => editActivityItems(items, questionInstruction)}
-          onRegenerate={storyEvaluation ? undefined : (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id)}
+          onRegenerate={storyEvaluation ? undefined : redrawQuestions}
         />
       ) : null}
       {isPhraseDomain &&
