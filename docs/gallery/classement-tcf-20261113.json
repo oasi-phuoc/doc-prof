@@ -30111,6 +30111,234 @@
       ],
       "sha256": "f9adcaa649911dc6cd8b087831b89d2b2c62ebe2d5386e1ae14c49186f44e526",
       "review_note": "Même portefeuille brun posé au comptoir du wagon-restaurant. Fenêtres, mobilier et vue en longueur matérialisent le train ; une seule position de l’objet. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-031-attendre-file-1.png",
+      "label": "Attendre dans une file au guichet",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "cc074e50b4a11c5be5f74f6ab8a4c2b40427b5d929aeeb32b0f70f1b3e70ed61",
+      "review_note": "Quatre personnes distinctes disposées en file devant le guichet ; deux se regardent et échangent. Corps séparés et pieds sur le sol, pas de classe ni de wagon. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-033-voiture-bleue-pompiers-1.png",
+      "label": "Voiture bleue sur le parking des pompiers",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "b9fb256677383f751723ecb1cf784a133896ea0df4018c854f28d11f71a19689",
+      "review_note": "Une seule citadine bleue devant une caserne avec portes rouges, emblème de casque et camion de pompiers visible. Voiture entière et stationnement lisible ; plaque sans numéro joignable. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-009-bibliotheque-personnelle-3.png",
+      "label": "Nombreux livres dans le bureau",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "628e6918478fa4f33019e42db894b78e162f9f94d2cf9a439dfa0297f82e5b43",
+      "review_note": "Même femme rousse et mêmes vêtements que dans le salon ; beaucoup de livres sur les étagères derrière une table de travail et un siège de bureau. La pièce ne reprend pas le canapé domestique. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-005-amis-station-jean-jaures-2.png",
+      "label": "Deux amis devant le cinéma",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "09d5ea6dab676d216dad7e78e4d8326bc9d0a0da79f9dab54ca6761e739e6712",
+      "review_note": "Exactement les deux amis de référence : homme grand en veste orange, tresses et sac noir ; amie rousse en veste grise, haut rayé, foulard crème et sac beige. Ils se regardent devant CINÉMA. Aucun troisième ami. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-005-amis-station-jean-jaures-3.png",
+      "label": "Deux amis à la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f13145210756091de68adf4991745880753abeeac5189125477a6b6694456f50",
+      "review_note": "Même duo, mêmes visages, coiffures et vêtements, se regardant dans le hall avec train et panneau. Ni métro Jean-Jaurès ni troisième ami. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-008-multimedia-etages-2.png",
+      "label": "Multimédia au premier étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "0cc4ef653ae543238c1ddc578328c1f5898e93aac721a22b0c0e8084842a908d",
+      "review_note": "Écrans et ordinateurs uniquement au niveau 1 du même bâtiment à quatre niveaux. Le niveau 3 du parent ne conserve aucun multimédia. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-008-multimedia-etages-3.png",
+      "label": "Multimédia au rez-de-chaussée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "39d859a2a3f42edfb18b87080a067656360b77b91598c756b887857a41461170",
+      "review_note": "Écrans et ordinateurs uniquement sur le plancher RDC aligné sur l’entrée depuis la rue. Pas de multimédia dans les étages supérieurs. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-018-telephone-sur-bureau-2.png",
+      "label": "Chercher dans la cuisine",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "2b69f36de8ba9a4c62efd5be8f2b6365863ef952bdc86982b34b936252c1b339",
+      "review_note": "Vue du plan de travail et de l’évier d’une cuisine, sans téléphone visible. Représente le lieu proposé, sans annoncer d’objet retrouvé. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-018-telephone-sur-bureau-3.png",
+      "label": "Chercher dans la voiture",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "4ec730d5edc17113f6cab642bce7e0ab631898114432afb9b7288fab9636931e",
+      "review_note": "Habitacle d’une automobile avec sièges et tableau de bord, sans téléphone visible. Les lieux domestiques ne sont pas repris. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-019-julien-entree-parc-2.png",
+      "label": "Julien devant l’école",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f467dd8a5342b89b7a66395f6a5f5a41a716233315db61ba11d1089ec334013b",
+      "review_note": "Même garçon à lunettes, mêmes habits et sac vert, devant l’entrée d’un établissement scolaire ; grille de parc supprimée. Corps entier et appuis cohérents. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-019-julien-entree-parc-3.png",
+      "label": "Julien à l’arrêt de bus",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "565b512ec0dd071a1b5a61b0be1f362284684f5b8157865215a03fcbf8a30cec",
+      "review_note": "Même garçon, mêmes lunettes, tenue et sac, à côté d’un abribus et d’un pictogramme de bus, pieds sur le trottoir. Pas de grille de parc. Revue du format individuel 4:3 et du style peint TCF."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-021-voyageurs-point-information-2.png",
+      "label": "Voyageurs au restaurant de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e8c0603cb45f4ebf58655e2d9a7ff29085223d0950e2bb411e3571c7677f98fe",
+      "review_note": "Même femme plus âgée, même homme, mêmes vêtements et valises bleu et vert, arrivant au restaurant ; tables et comptoir de restauration, sans point i. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-021-voyageurs-point-information-3.png",
+      "label": "Voyageurs au parking de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "ee777bf8567a4098df158792d492a118cbf92ec2f187ff3477c8091c8389a12a",
+      "review_note": "Même duo et mêmes valises près des places de stationnement extérieures ; aucun comptoir i. Appuis et bagages posés sur le sol. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-022-numero-reservation-ecran-3.png",
+      "label": "Numéro de téléphone sur une porte",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9987bce28f7ea6afb363ed4efe47c0866b0501e8cf1601f1b263c2201bdf74d9",
+      "review_note": "Pictogramme téléphone et tirets masquant le numéro uniquement sur une feuille fixée à la porte. Aucun écran et aucune coordonnée réelle. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-023-caisses-premier-etage-1.png",
+      "label": "Caisses au premier étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "2e5241ec033b93397c1d1e9898e8cd81316ce235e80fa590fa13ae4e4aa4b79d",
+      "review_note": "Bâtiment en coupe sur cinq niveaux -1/0/1/2/3 avec la rue au niveau 0. Unique zone de trois caisses au niveau 1, terminaux absents des autres niveaux. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-024-sortie-relative-ecran-2.png",
+      "label": "Sortie à droite de l’écran",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "cbe1441b9b97ca874a781fda908b2b4234e175b09be5bd9a15153d5c5109c9fb",
+      "review_note": "Même salle et même point de vue des spectateurs, une seule porte de sortie entièrement à droite de l’écran ; ancien emplacement de gauche muré. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-024-sortie-relative-ecran-3.png",
+      "label": "Sortie derrière l’écran",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "cbf68280ed6854329a0c235a5c1d6419238488413704282d4216a0362ce23414",
+      "review_note": "Écran indépendant avancé sur pieds, occultant une partie de la porte située dans le mur derrière lui. Une seule porte, profondeur lisible par l’occlusion et les pieds du cadre. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-1.png",
+      "label": "Journaliste à l’entrée de l’hôtel",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "7731d70fc8f233fab6dd17938356d2dfee29d9ae27e754a34760ca2bc834efce",
+      "review_note": "Le nouvel hôtel possède un auvent HÔTEL, des fenêtres de chambres, une réception et des bagages visibles derrière la porte. Un journaliste masculin fictif en manteau bordeaux et des personnes attendant la star sont au seuil. La façade civique ambiguë est remplacée. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-1.png",
+      "label": "Ballon à côté du but dans le stade",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "397e88333e9f62a0d6e299309a2d8c5e54d301cc6bb2fcb3e27bf26c21d90ac8",
+      "review_note": "Vrai stade avec terrain, but complet, filet et tribunes ; un seul ballon au sol juste à l’extérieur du poteau droit, pas dans le but. Le décor de mairie est retiré. Joueur en rouge et short blanc, gardien en jaune, mouvements cohérents. Fichier individuel 4:3, rendu peint et géométrie relus."
     }
   ],
   "replacements": [
