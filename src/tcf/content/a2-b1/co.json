@@ -22159,5 +22159,602 @@
         }
       }
     ]
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-co-01",
+    "niveau": "A2-B1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "DELF B1 junior / scolaire · Épreuve blanche web",
+    "scenario": "vacances",
+    "scene": "Des vacances à La Rochelle",
+    "consigne": "Vous écoutez une conversation. Lisez les questions, puis écoutez le document.",
+    "tags": [
+      "long"
+    ],
+    "support": {
+      "audio": "/lib/audio/tcf/co/delf-b1-scolaire-web/vacances-a-la-rochelle.mp3",
+      "transcription": "Manon : Salut papa, j’ai une super nouvelle à t’annoncer !\nPère : Bonjour Manon, tu as eu une bonne note à ton devoir d’histoire ?\nManon : Non. Enfin, je ne sais pas car la prof ne l’a pas encore corrigé. Non, la bonne nouvelle, c’est que Daphné m’a invitée à partir une semaine en vacances avec elle et ses parents ! Tu es d’accord ?\nPère : Attends, j’aimerais en savoir plus d’abord. Ce serait quand ?\nManon : Ils voudraient que je les rejoigne la dernière semaine d’août, juste avant la rentrée.\nPère : Ah non, c’est impossible car nous avons le mariage de ta cousine le samedi.\nManon : Oh non, papa ! S’il te plaît ! Laisse-moi y aller. Je peux rentrer le vendredi soir au lieu du dimanche, comme ça je ne raterai pas le mariage. Il y a des trains tous les jours. C’est à La Rochelle. En plus, on fera plein d’activités super intéressantes : surf, tennis, volley-ball, Daphné a tout prévu.\nPère : Et tu es sûre que les parents de Daphné sont d’accord ?\nManon : Oui, sa maman me l’a dit elle-même en sortant du collège aujourd’hui. Elle m’a laissé son numéro pour que tu parles avec elle.\nPère : Mais ils ont réservé un logement exprès pour que tu viennes ?\nManon : Non, c’est une maison qui appartient à la tante de Daphné. Comme la maison est libre actuellement, elle leur a suggéré de passer leurs vacances à La Rochelle.\nPère : D’accord, mais je ne voudrais pas que ta présence soit une dépense financière supplémentaire pour eux, tu comprends.\nManon : J’ai une idée. On pourrait proposer, pour les remercier, d’inviter Daphné à venir avec nous en juillet à la campagne ! Comme ça, c’est équilibré !\nPère : Décidément, tu as toujours le dernier mot pour me convaincre ! C’est une excellente proposition !"
+    },
+    "questions": [
+      {
+        "enonce": "Pourquoi Manon est-elle contente ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une amie l’a invitée à passer une semaine de vacances avec elle.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle a reçu une bonne note en histoire."
+          },
+          {
+            "id": "3",
+            "texte": "Elle a choisi une destination avec ses parents."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une amie l’a invitée à passer une semaine de vacances avec elle."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce qui complique le départ de Manon ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Ses parents prévoient un autre séjour au même moment."
+          },
+          {
+            "id": "2",
+            "texte": "Un mariage est prévu dans sa famille le samedi.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "Les vacances de Daphné tombent après la rentrée."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Un mariage est prévu dans sa famille le samedi."
+          }
+        }
+      },
+      {
+        "enonce": "Comment Manon propose-t-elle de régler le problème ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle propose de repartir de La Rochelle le dimanche."
+          },
+          {
+            "id": "2",
+            "texte": "Elle propose de déplacer les vacances au mois de juillet."
+          },
+          {
+            "id": "3",
+            "texte": "Elle propose de rentrer le vendredi soir.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle propose de rentrer le vendredi soir."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’a prévu Daphné pendant le séjour ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Des activités sportives.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Des cours de dessin et de musique."
+          },
+          {
+            "id": "3",
+            "texte": "Des visites de musées."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Des activités sportives."
+          }
+        }
+      },
+      {
+        "enonce": "À qui appartient la maison de vacances ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Aux parents de Daphné."
+          },
+          {
+            "id": "2",
+            "texte": "À la tante de Daphné.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "À un ami du père de Manon."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "À la tante de Daphné."
+          }
+        }
+      },
+      {
+        "enonce": "Comment le père réagit-il à la dernière idée de Manon ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il veut y réfléchir avant de répondre."
+          },
+          {
+            "id": "2",
+            "texte": "Il refuse d’inviter Daphné."
+          },
+          {
+            "id": "3",
+            "texte": "Il trouve l’idée excellente.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il trouve l’idée excellente."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-co-02",
+    "niveau": "A2-B1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "DELF B1 junior / scolaire · Épreuve blanche web",
+    "scenario": "ecole",
+    "scene": "Une option de sciences spatiales",
+    "consigne": "Vous écoutez un reportage à la radio. Lisez les questions, puis écoutez le document.",
+    "tags": [
+      "long"
+    ],
+    "support": {
+      "audio": "/lib/audio/tcf/co/delf-b1-scolaire-web/une-option-de-sciences-spatiales.mp3",
+      "transcription": "Journaliste : Un vieux collège de la fin du 19e siècle, pourtant bien tourné vers l’avenir. Entre le latin et l’économie, une nouvelle option est désormais proposée aux élèves, les sciences spatiales. Pour les dix-sept jeunes qui l’ont choisie aujourd’hui, c’est cours de robotique. Une option qui n’a rien d’inutile d’après les enseignants.\nEnseignante : Notre objectif, c’est de préparer et d’orienter les élèves vers des métiers qui recrutent dans la région. Il y a énormément d’entreprises en Belgique qui travaillent dans le secteur spatial et elles recherchent du personnel qualifié et passionné.\nJournaliste : Les élèves ayant choisi cette option ont 7 heures de cours par semaine d’astronomie, de codage informatique ou de mathématiques appliquées à l’aérospatiale. L’option est ouverte aux filles et aux garçons, sur la base d’une lettre de motivation. Il n’est pas nécessaire d’avoir d’excellentes notes en mathématiques pour s’inscrire. Les élèves sont très satisfaits comme en témoigne Paul et Louane.\nPaul : Je pense que c’est mieux de commencer plus tôt ce type d’études. Je veux être ingénieur en informatique, donc cette option me prépare à mes études et me rapproche un peu de mon futur métier.\nLouane : J’ai toujours rêvé de devenir astrophysicienne et de donner mes cours dans une université. Ce que j’aime avec cette option, c’est que ça me permet de faire des expériences concrètes.\nJournaliste : En effet, pour passer de la théorie à la pratique, une semaine d’immersion est proposée à l’Euro Space Center, un parc dédié aux sciences spatiales. Avec une équipe d’experts, ces jeunes vont pouvoir simuler une mission spatiale, construire des robots, découvrir les principes de base de fonctionnement d’une fusée et comprendre les lois de la gravité. Les élèves vont même faire leurs premiers pas sur la Lune, aidés d’un équipement et d’un casque de réalité virtuelle. De quoi confirmer les vocations, comme c’est le cas pour Eva.\nEva : C’est mon rêve depuis toute petite et après cette semaine, je suis plus déterminée. L’objectif, c’est de devenir astronaute. Et pourquoi pas la première femme sur la Lune ?\nJournaliste : Et oui, pourquoi pas. C’est ce qu’on lui souhaite."
+    },
+    "questions": [
+      {
+        "enonce": "Quelle nouveauté le collège présente-t-il ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Une option de sciences spatiales.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Un second bâtiment réservé aux sciences."
+          },
+          {
+            "id": "3",
+            "texte": "Une nouvelle équipe pour les cours de latin."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Une option de sciences spatiales."
+          }
+        }
+      },
+      {
+        "enonce": "Quel est l’objectif de cette option selon l’enseignante ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Faire remonter les notes en mathématiques."
+          },
+          {
+            "id": "2",
+            "texte": "Préparer les élèves à des métiers pour lesquels des entreprises recrutent.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "Organiser des visites dans toutes les entreprises de la région."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Préparer les élèves à des métiers pour lesquels des entreprises recrutent."
+          }
+        }
+      },
+      {
+        "enonce": "Comment un élève peut-il présenter sa candidature ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "En fournissant une recommandation écrite de son professeur."
+          },
+          {
+            "id": "2",
+            "texte": "En présentant d’excellents résultats en mathématiques."
+          },
+          {
+            "id": "3",
+            "texte": "En expliquant sa motivation dans une lettre.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "En expliquant sa motivation dans une lettre."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce que cette option apporte à Paul ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle le prépare aux études qui le rapprochent du métier qu’il vise.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle lui fait découvrir un métier qu’il ne connaissait pas."
+          },
+          {
+            "id": "3",
+            "texte": "Elle lui permet de commencer à travailler dans une entreprise."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle le prépare aux études qui le rapprochent du métier qu’il vise."
+          }
+        }
+      },
+      {
+        "enonce": "Qu’est-ce que Louane apprécie surtout dans cette option ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle apprend principalement avec des livres."
+          },
+          {
+            "id": "2",
+            "texte": "Elle peut faire des expériences concrètes.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "Elle rencontre des élèves dans une université."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle peut faire des expériences concrètes."
+          }
+        }
+      },
+      {
+        "enonce": "Que pourront faire les élèves à l’Euro Space Center ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Participer à une mission dans l’espace."
+          },
+          {
+            "id": "2",
+            "texte": "Observer des astronautes lors d’une vraie mission."
+          },
+          {
+            "id": "3",
+            "texte": "Simuler une mission et réaliser des expériences.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Simuler une mission et réaliser des expériences."
+          }
+        }
+      },
+      {
+        "enonce": "Quel effet la semaine d’immersion a-t-elle sur Eva ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle renforce son envie de devenir astronaute.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Elle la fait changer de projet professionnel."
+          },
+          {
+            "id": "3",
+            "texte": "Elle lui donne envie de choisir une option moins scientifique."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle renforce son envie de devenir astronaute."
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "tcf-delf-b1-scolaire-web-co-03",
+    "niveau": "A2-B1",
+    "competence": "CO",
+    "type_exercice": "complet",
+    "theme": "DELF B1 junior / scolaire · Épreuve blanche web",
+    "scenario": "transports",
+    "scene": "Les voiturettes sans permis",
+    "consigne": "Vous écoutez un reportage à la radio. Lisez les questions, puis écoutez le document.",
+    "tags": [
+      "long"
+    ],
+    "support": {
+      "audio": "/lib/audio/tcf/co/delf-b1-scolaire-web/les-voiturettes-sans-permis.mp3",
+      "transcription": "Journaliste : Clarisse n’a que 17 ans et pourtant elle conduit sa propre voiture. C’est devenu son principal moyen de déplacement. Une voiture sans permis limitée à 45 km à l’heure et accessible dès l’âge de 14 ans, après une courte formation.\nClarisse : C’est super, je me déplace tous les jours avec, le matin, le midi et le soir. Cette voiture est très solide. Ce n’est pas tout à fait une vraie voiture, on ne va pas à la même vitesse et on n’a pas les mêmes réglementations que les autres voitures.\nJournaliste : Elles ne peuvent pas rouler sur les voies rapides, les routes périphériques et les autoroutes. Longtemps réservées aux personnes âgées à la campagne, les voitures sans permis ou voiturettes partent désormais à la conquête des villes et surtout des jeunes. Théo, 15 ans, est impatient. Ses parents viennent de lui acheter cette voiture d’occasion. Il lui reste encore quelques heures de cours avant de pouvoir prendre la route.\nThéo : Avec les transports en commun, c’est un peu compliqué en fonction des horaires des bus et de l’heure à laquelle je termine les cours. Avec cette voiture, je serai plus autonome, j’éviterai de demander à mes parents de venir me chercher.\nMère de Théo : À 15 ans, il n’y a pas beaucoup de solutions, c’est soit le scooter, soit la voiture sans permis et c’est quand même beaucoup plus sécurisant en tant que parent qu’un enfant soit dans une voiture avec des portes et un toit.\nJournaliste : Un marché en plein développement avec une hausse de plus de 80 % depuis le début de l’année. Ce vendeur à Lyon a du mal à faire face à la demande.\nVendeur : Il y a trois ou quatre ans, on vendait à peu près cinq voitures par mois et on était content de ce résultat. Aujourd’hui, on vend environ vingt voitures par mois. Et si on avait plus de produits, je pense qu’on en vendrait plus.\nJournaliste : L’inconvénient de cette solution, c’est le coût. Ces voiturettes ont un prix très élevé et donc difficilement accessibles à toutes les familles. L’avantage, c’est qu’elles consomment peu en énergie. Mais remplacer des transports collectifs par des voitures individuelles, est-ce vraiment écologique ?"
+    },
+    "questions": [
+      {
+        "enonce": "D’après le reportage, que faut-il faire pour conduire une voiturette de ce type ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Suivre une courte formation.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Attendre d’avoir dix-huit ans."
+          },
+          {
+            "id": "3",
+            "texte": "Passer le permis automobile classique."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Suivre une courte formation."
+          }
+        }
+      },
+      {
+        "enonce": "Quel avis Clarisse donne-t-elle sur sa voiturette ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Elle la trouve peu pratique pour aller en cours."
+          },
+          {
+            "id": "2",
+            "texte": "Elle la trouve solide.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "Elle la trouve trop coûteuse au quotidien."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Elle la trouve solide."
+          }
+        }
+      },
+      {
+        "enonce": "Quel problème Théo rencontre-t-il avec le bus ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "L’arrêt le plus proche est loin de chez lui."
+          },
+          {
+            "id": "2",
+            "texte": "Le trajet compte trop de correspondances."
+          },
+          {
+            "id": "3",
+            "texte": "Les horaires du bus s’accordent mal avec la fin de ses cours.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les horaires du bus s’accordent mal avec la fin de ses cours."
+          }
+        }
+      },
+      {
+        "enonce": "Quel changement Théo attend-il grâce à sa voiturette ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il pense pouvoir se déplacer sans dépendre de ses parents.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il veut surtout transporter plus facilement ses amis."
+          },
+          {
+            "id": "3",
+            "texte": "Il espère pouvoir emprunter des routes plus rapides."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il pense pouvoir se déplacer sans dépendre de ses parents."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle évolution le journaliste signale-t-il sur ce marché ?",
+        "points": 1.5,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Les ventes sont en baisse depuis le début de l’année."
+          },
+          {
+            "id": "2",
+            "texte": "Les ventes augmentent fortement.",
+            "correct": true
+          },
+          {
+            "id": "3",
+            "texte": "Les ventes restent stables."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Les ventes augmentent fortement."
+          }
+        }
+      },
+      {
+        "enonce": "Dans quel cas le vendeur pense-t-il vendre davantage ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "S’il dépensait plus pour la publicité."
+          },
+          {
+            "id": "2",
+            "texte": "S’il baissait le prix de chaque véhicule."
+          },
+          {
+            "id": "3",
+            "texte": "S’il disposait de plus de voiturettes à vendre.",
+            "correct": true
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "S’il disposait de plus de voiturettes à vendre."
+          }
+        }
+      },
+      {
+        "enonce": "Quelle position le journaliste adopte-t-il à la fin ?",
+        "points": 1,
+        "type_reponse": "qcm_texte",
+        "melanger": true,
+        "choix": [
+          {
+            "id": "1",
+            "texte": "Il présente un avantage et s’interroge sur le bilan écologique.",
+            "correct": true
+          },
+          {
+            "id": "2",
+            "texte": "Il affirme que ces voitures sont préférables aux transports en commun."
+          },
+          {
+            "id": "3",
+            "texte": "Il demande d’interdire ce type de voiture."
+          }
+        ],
+        "formes": {
+          "lignes": {
+            "nb_lignes": 1,
+            "reponse_modele": "Il présente un avantage et s’interroge sur le bilan écologique."
+          }
+        }
+      }
+    ]
   }
 ]
