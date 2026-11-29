@@ -189,6 +189,11 @@ export function logistiquePhotoPath(src: unknown, diploma?: LogistiqueDiploma): 
   return Boolean(path && (!diploma || path[1] === 'commun' || path[1] === diploma.toLowerCase()))
 }
 
+export function logistiqueVisualPath(src: unknown, diploma?: LogistiqueDiploma): src is string {
+  return logistiquePhotoPath(src, diploma) ||
+    (typeof src === 'string' && /^\/assets\/logistique\/100\/105\/commun\/log-105-ghs-0[1-9]-pictogramme-v001\.webp$/.test(src))
+}
+
 function validLogistiqueQuestionImage(image: unknown, diploma: LogistiqueDiploma): image is LogistiqueQuestionImage {
   if (!image || typeof image !== 'object' || Array.isArray(image)) return false
   const { src, alt, caption, placement, visibility, width } = image as Partial<LogistiqueQuestionImage>
@@ -255,7 +260,7 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
           item.logistiqueImage?.visibility === 'both' && Boolean(item.logistiqueImage.alt.trim()))) &&
         (item?.logistiqueVisualExercise === undefined || (type.kind === 'verification' && item.layout === 'text' &&
           !item.logistiqueImage && !item.logistiqueGaps && !item.logistiqueTable && !item.logistiqueResponseLines && !item.options &&
-          validLogistiqueVisualExercise(item.logistiqueVisualExercise, (src) => logistiquePhotoPath(src, type.diploma)) &&
+          validLogistiqueVisualExercise(item.logistiqueVisualExercise, (src) => logistiqueVisualPath(src, type.diploma)) &&
           item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise))) &&
         (item?.logistiqueChoice === undefined || (type.kind === 'verification' && validLogistiqueChoice(item))) &&
         (item?.logistiqueMatching === undefined || (type.kind === 'verification' && validLogistiqueMatching(item))) &&

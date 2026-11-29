@@ -1,6 +1,6 @@
 import { createRng, shuffle } from '@/math/rng'
 import type { ExerciseBlock, LogistiquePresentation, MathItem, PageConfig } from '@/math/types'
-import { isLogistiqueDomain, logistiquePhotoPath, type LogistiqueType } from './catalog'
+import { isLogistiqueDomain, logistiqueVisualPath, type LogistiqueType } from './catalog'
 import { logistiqueVerdicts, validLogistiqueChoice } from './choices'
 import { generateLogistique, logistiqueQuestionItems } from './generate'
 import { validLogistiqueMatching } from './matching'
@@ -31,7 +31,7 @@ export function newLogistiqueQuestion(module: string, kind: LogistiqueType['kind
 
 export function completeLogistiquePrompt(item: MathItem): boolean {
   if (!item.prompt?.trim()) return false
-  if (item.logistiqueVisualExercise) return validLogistiqueVisualExercise(item.logistiqueVisualExercise, logistiquePhotoPath)
+  if (item.logistiqueVisualExercise) return validLogistiqueVisualExercise(item.logistiqueVisualExercise, logistiqueVisualPath)
   if (item.logistiquePhotoPresentation && (!item.logistiqueImage?.alt.trim() || item.logistiqueImage.visibility !== 'both')) return false
   if (item.logistiqueMatching) return Boolean(item.vocabPairs?.length) && validLogistiqueMatching(item)
   if (item.layout !== 'select') return true

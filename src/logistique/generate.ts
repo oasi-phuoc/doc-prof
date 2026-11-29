@@ -12,7 +12,7 @@ import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, shuffleLogisti
 import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelectionCompatible, validLogistiqueEvaluation,
   type LogistiqueEvaluation } from './evaluation'
 import {
-  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiqueType,
+  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiqueType, logistiqueVisualPath,
   validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
 
@@ -134,7 +134,7 @@ function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], m
     codes.has(unit.module) && unit.kind === type.kind && unit.approvedFor.includes(type.diploma) &&
     (unit.kind !== 'verification' || (
       (!unit.photoTask || logistiquePhotoPath(unit.photoTask.image.src, type.diploma)) &&
-      (!unit.visualExercise || validLogistiqueVisualExercise(unit.visualExercise, (src) => logistiquePhotoPath(src, type.diploma)))
+      (!unit.visualExercise || validLogistiqueVisualExercise(unit.visualExercise, (src) => logistiqueVisualPath(src, type.diploma)))
     )) &&
     hasPresentation(unit, presentation),
   )

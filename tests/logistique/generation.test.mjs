@@ -991,6 +991,28 @@ test('les associations et classements gardent les paires en changeant de tirage 
   }
 })
 
+test('les trois activités du 105 reprennent une fois chacun des neuf pictogrammes SGH de la théorie', () => {
+  for (const diploma of ['CFC', 'AFP']) {
+    const theory = generateLogistique(config(diploma, '105', 'theorie'), 7)
+    const symbols = theory.items.flatMap(({ theoryBlock }) => theoryBlock?.kind === 'image-row'
+      ? theoryBlock.cells.map(({ src }) => src).filter((src) => src.includes('pictogramme'))
+      : [])
+    const uses = []
+    for (const logistiquePresentation of ['associer-photos-termes', 'associer-photos-definitions', 'classer-photos']) {
+      const cfg = { ...config(diploma, '105', 'verification'), logistiquePresentation }
+      const [item] = generateLogistique(cfg, 25).items
+      assert(item.logistiqueWording?.falc && item.logistiqueWording?.normal)
+      assert(item.logistiqueVisualExercise.photos.every(({ src }) => existsSync(root + '/public' + src)))
+      uses.push(...item.logistiqueVisualExercise.photos.map(({ src }) => src))
+      const [saved] = freezeLogistiquePages([{ ...cfg, libreItems: [item] }], true)
+      assert(validLogistiquePages([saved]))
+      assert.deepEqual(buildPage(saved, 45).items, [item])
+    }
+    assert.equal(uses.length, 9)
+    assert.deepEqual(uses.sort(), symbols.sort())
+  }
+})
+
 test('les formulations relues gardent les données, le corrigé et les droits des mêmes exercices', () => {
   const previous = new Map(logistiquePublications.find(({ revision }) => revision === 'logistique-supports-4-3-v024').units
     .map((unit) => [unit.id, unit]))
