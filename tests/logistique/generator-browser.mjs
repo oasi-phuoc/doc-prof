@@ -53,6 +53,10 @@ try {
   page.setDefaultTimeout(90000)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
+  page.on('dialog', async (dialog) => {
+    assert.equal(dialog.type(), 'confirm')
+    await dialog.accept()
+  })
 
   async function select(label, choice) {
     await page.getByRole('button', { name: label, exact: true }).click()
@@ -109,7 +113,8 @@ try {
     await sheet.getByText('Tare. Masse de l’emballage vide.', { exact: true }).waitFor()
 
     await select('Type d’exercice', 'Mathématiques')
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
+    await select('Domaine', 'Logistique Évaluation')
+    assert.equal(await page.getByRole('group', { name: 'Mode de la fiche', exact: true }).count(), 0)
     await select('Thème', '300 — Procurement Management')
     await select('Sous-thème', '308 — Les contrôles de quantités')
     await page.keyboard.press('Escape')
@@ -117,17 +122,9 @@ try {
     assert.match(await modules.innerText(), /105.*Marchandises[\s\S]*308.*contrôles de quantités/)
     await page.getByRole('button', { name: 'Par module', exact: true }).click()
     assert.equal(await page.getByRole('spinbutton', { name: 'Nombre de questions du module 308' }).inputValue(), '1')
-    await sheet.getByText('Mathématiques : modules 105 et 308', { exact: true }).waitFor()
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
-    await sheet.getByText('Mathématiques : module 105', { exact: true }).waitFor()
-    assert.equal(await page.getByRole('list', { name: 'Modules retenus', exact: true }).count(), 0)
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
-    await sheet.getByText('Mathématiques : modules 105 et 308', { exact: true }).waitFor()
+    await sheet.getByText('Évaluation : modules 105 et 308', { exact: true }).waitFor()
     assert.equal(await page.getByRole('spinbutton', { name: 'Nombre de questions du module 105' }).inputValue(), '1')
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
   }
-
-  await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
   const saveResponse = page.waitForResponse((response) =>
     new URL(response.url()).pathname === '/__logistique_test/fiches' && response.request().method() === 'POST',
   )
@@ -138,6 +135,8 @@ try {
   await dialog.getByRole('button', { name: 'Enregistrer', exact: true }).click()
   await saveResponse
   await dialog.waitFor({ state: 'hidden' })
+  assert.equal(saved.recipe.pages[0].domain, 'logistique-eva')
+  assert.equal(saved.recipe.evalMode, true)
   assert.equal(saved.recipe.pages[0].logistiqueBankRevision, fixture.revision)
   assert.deepEqual(saved.recipe.pages[0].logistiqueSelection, {
     modules: ['105', '308'], quantities: { '105': 1, '308': 1 },
@@ -145,7 +144,7 @@ try {
   await page.goto(base + '/fiches')
   await page.getByRole('button', { name: 'Ouvrir', exact: true }).click()
   await page.waitForURL('**/generateur')
-  await sheet.getByText('Mathématiques : modules 105 et 308', { exact: true }).waitFor()
+  await sheet.getByText('Évaluation : modules 105 et 308', { exact: true }).waitFor()
   await sheet.getByText(/^Vous réceptionnez 7 cartons/).waitFor()
   await page.emulateMedia({ media: 'print' })
   await page.locator('.print-only-sheets .worksheet-sheet').first().waitFor()
@@ -154,7 +153,9 @@ try {
   assert((await page.pdf()).subarray(0, 4).equals(Buffer.from('%PDF')))
 
   await page.emulateMedia({ media: 'screen' })
-  await page.getByRole('button', { name: 'Exercice', exact: true }).click()
+  await select('Domaine', 'Logistique AFP')
+  await select('Sous-thème', '105 — Marchandises')
+  await select('Type d’exercice', 'Mathématiques')
   await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
   const editor = page.getByRole('complementary', { name: 'Mode libre' })
   await editor.getByText('Banque de questions', { exact: true }).click()
@@ -234,7 +235,6 @@ try {
   await settings.click()
   await page.getByRole('radio', { name: /Portrait A4/ }).click()
   await settings.click()
-  page.on('dialog', (confirmation) => confirmation.accept())
   await select('Thème', '300 — Procurement Management')
   await select('Sous-thème', '306 — Contrôle des supports de charge')
   await select('Type d’exercice', 'Vérification des connaissances')
@@ -350,7 +350,8 @@ try {
     await select('Thème', '300 — Procurement Management')
     await select('Sous-thème', '303 — La réception des marchandises')
     await select('Type d’exercice', 'Mathématiques (à compléter)')
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
+    await select('Domaine', 'Logistique Évaluation')
+    await select('Format de l’évaluation', 'Histoire suivie')
     const format = page.getByRole('button', { name: 'Format de l’évaluation', exact: true })
     assert.match(await format.innerText(), /Histoire suivie/)
     await select('Sous-thème', '312 — Données de stockage')
@@ -407,7 +408,6 @@ try {
     await select('Format de l’évaluation', 'Questions indépendantes')
     assert.equal(await sheet.locator('.logistique-narrative-passage').count(), 0)
     assert(await sheet.getByText(/Vous en comptez 48/).isVisible())
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
   }
   for (const diploma of ['CFC', 'AFP']) {
     await select('Domaine', 'Logistique ' + diploma)
@@ -498,8 +498,9 @@ try {
       ['Le lot B.', 'Il contient les quatre palettes nécessaires.', 'Une palette.'])
     await page.emulateMedia({ media: 'screen' })
     await select('Type d’exercice', 'Mises en situation (à compléter)')
+    await select('Domaine', 'Logistique Évaluation')
     await select('Présentation des questions', 'Cas mixte')
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
+    await page.getByRole('button', { name: 'Par module', exact: true }).click()
     await sheet.getByText('Retour du transporteur', { exact: true }).waitFor()
     await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
     await editor.getByText('Modifier le tableau', { exact: true }).click()
@@ -513,7 +514,10 @@ try {
     assert.deepEqual(await mixed.locator('.draft-pad-answer').allTextContents(), ['12 − 5 = 7'])
     await page.emulateMedia({ media: 'screen' })
     await page.getByRole('button', { name: 'Fermer le mode libre', exact: true }).click()
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
+    await select('Domaine', 'Logistique ' + diploma)
+    await select('Thème', '300 — Procurement Management')
+    await select('Sous-thème', '306 — Contrôle des supports de charge')
+    await select('Type d’exercice', 'Mises en situation (à compléter)')
     await select('Présentation des questions', 'Processus à compléter')
     const flow = sheet.locator('.logistique-process-flow')
     await flow.locator('.logistique-table-blank').waitFor()
@@ -568,13 +572,13 @@ try {
   assert.notDeepEqual(newStory, oldStory)
   assert.deepEqual(newBlock.libreItems.map(({ points }) => points), [3, 2.5, 4.5])
   assert.equal(newBlock.libreItems[0].logistiqueAssessment.pointsLocked, true)
-  await page.getByRole('button', { name: 'Exercice', exact: true }).click()
   for (const diploma of ['CFC', 'AFP']) {
     await select('Domaine', 'Logistique ' + diploma)
     await select('Thème', '700 — FICO')
     if (await page.getByRole('button', { name: 'Sous-thème', exact: true }).count()) await select('Sous-thème', "701 — L'inventaire")
     await select('Type d’exercice', 'Mathématiques (à compléter)')
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
+    await select('Domaine', 'Logistique Évaluation')
+    await select('Format de l’évaluation', 'Histoire suivie')
     await page.getByText('Données et passages de l’histoire', { exact: true }).click()
     await page.getByLabel('Stock réel compté', { exact: true }).fill('80')
     await sheet.getByText(/Vous en comptez 80/).waitFor()
@@ -602,14 +606,13 @@ try {
     assert.match(await evaluation.innerText(), /CHF 56.*0 pièce à expédier/)
     assert((await page.pdf({ preferCSSPageSize: true })).subarray(0, 4).equals(Buffer.from('%PDF')))
     await page.emulateMedia({ media: 'screen' })
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
   }
   for (const diploma of ['CFC', 'AFP']) {
     await select('Domaine', 'Logistique ' + diploma)
     await select('Thème', '300 — Procurement Management')
     await select('Sous-thème', '306 — Contrôle des supports de charge')
     await select('Type d’exercice', 'Vérification des connaissances')
-    await page.getByRole('button', { name: 'Évaluation', exact: true }).click()
+    await select('Domaine', 'Logistique Évaluation')
     await page.getByRole('button', { name: 'Par module', exact: true }).click()
     await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
     const slot = editor.getByRole('list', { name: 'Questions', exact: true }).getByRole('listitem')
@@ -643,7 +646,6 @@ try {
     await page.getByRole('list', { name: 'Difficulté', exact: true }).getByText('Moyenne · 1 question(s) · 3,5 points').waitFor()
     await page.getByRole('list', { name: 'Niveau de Bloom', exact: true }).getByText('Comprendre · 1 question(s) · 3,5 points').waitFor()
     await page.getByRole('list', { name: 'Objectifs couverts', exact: true }).getByText('Contrôler les supports à l’échange').waitFor()
-    await page.getByRole('button', { name: 'Exercice', exact: true }).click()
   }
   assert.deepEqual(errors, [])
   console.log('Pilotes CFC et AFP : évaluations, édition Libre des questions et des tableaux, enregistrement et PDF.')

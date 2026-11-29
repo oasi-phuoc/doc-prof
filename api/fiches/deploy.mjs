@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const directory = fileURLToPath(new URL('.', import.meta.url))
 const wrangler = fileURLToPath(new URL('./node_modules/wrangler/bin/wrangler.js', import.meta.url))
-const accessSecrets = ['ACCESS_ADMIN', 'ACCESS_FULL', 'ACCESS_PARTIAL']
+const accessSecrets = ['ACCESS_ADMIN', 'ACCESS_FULL', 'ACCESS_PARTIAL', 'ACCESS_LOG']
 
 function runWrangler(args, input) {
   return new Promise((resolve, reject) => {

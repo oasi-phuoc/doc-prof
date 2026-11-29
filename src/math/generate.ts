@@ -1,3 +1,4 @@
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { mathTheoryLessons, mathTheoryTopic } from './theory-lessons'
 import { isMathProblemHelpType } from './problem-help'
 import { isShortProblemType } from './short-problems'
@@ -5,7 +6,7 @@ import { REAL_MAP_TYPE } from './guided-practice'
 import { mapPracticeItem } from './real-map-practice'
 import { upgradeLegacySolid } from './spatial-reasoning'
 import { splitLogistiquePages, type LogistiquePageLayout } from '@/logistique/pagination'
-import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueType } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { generateLogistique, logistiqueDocumentTitle } from '@/logistique/generate'
 import { isLogistiqueStoryQuestion } from '@/logistique/evaluation'
 import { completeLogistiqueGlossaryItem } from '@/logistique/glossary'
@@ -470,14 +471,14 @@ export function buildPage(
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = blocksIn.map((block, index) => {
     const single = pageAsConfig(page, block)
-    if (!logistiqueEvaluation && isLogistiqueDomain(page.domain)) {
+    if (!logistiqueEvaluation && isLogistiqueDomain(page.domain) && page.domain !== LOGISTIQUE_EVALUATION_DOMAIN) {
       single.logistiqueSelection = undefined
       single.logistiqueEvaluation = undefined
     }
     const local = block.contentSeed ?? 0
     const result = buildSingleBlock(single, seed + index * 10007 + local, worksheetSeed)
-    const logistics = logistiqueType(block.exerciseType)
-    const logisticsQuestions = logistics?.domain === page.domain && !isLogistiqueReferenceType(block.exerciseType)
+    const logistics = logistiqueTypeForDomain(block.exerciseType, page.domain)
+    const logisticsQuestions = Boolean(logistics) && !isLogistiqueReferenceType(block.exerciseType)
     const isMathTheory = Boolean(mathTheoryTopic(block.exerciseType))
     const isTheory = isMathTheory || isLogistiqueReferenceType(block.exerciseType) || isGrammarTheoryType(block.exerciseType) || isGrammaireTheoryType(block.exerciseType) || isSocieteTheoryType(block.exerciseType) || isVieScolaireTheoryType(block.exerciseType)
     const isJeux = block.exerciseType.startsWith('jeux-')

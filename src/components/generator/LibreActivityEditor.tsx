@@ -564,7 +564,7 @@ export function LibreActivityEditor({
       !isTcf &&
       !isGrammaireExercise &&
       !theory &&
-      !textExercise &&
+      !questions &&
       !letterGrid &&
       !logic &&
       !phraseOrder &&

@@ -64,7 +64,8 @@ import {
   subthemesForTopicAll,
 } from '@/grammaire/exercises'
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
-import { isLogistiqueDomain, logistiqueSubthemes, logistiqueTypeForSubtheme } from '@/logistique/catalog'
+import { isLogistiqueDomain, logistiqueEvaluationType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { addPageBlock, pageBlocks, stampExerciseNumbers } from '@/math/page-model'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import type {
@@ -297,9 +298,10 @@ export function usePageNavigation({
     setBlockIndex(pageExerciseBlocks.length)
   }
 
-  function changeDomain(next: Domain) {
+  function changeDomain(next: Domain, diploma?: LogistiqueDiploma) {
     if (!accountCanAccessDomain(accessAccount, next)) return
-    if (isLogistiqueDomain(next) && next === activePage.domain) return
+    const currentDiploma = logistiqueType(activeBlock.exerciseType)?.diploma
+    if (isLogistiqueDomain(next) && next === activePage.domain && (!diploma || diploma === currentDiploma)) return
     const switchesLogistics = isLogistiqueDomain(next) || isLogistiqueDomain(activePage.domain)
     const replacesDocument = switchesLogistics || isTpmDomain(next) || isTcmCscDomain(next) ||
       isTcmCfrDomain(next) || isTpfFamilyDomain(next)
@@ -309,6 +311,7 @@ export function usePageNavigation({
       if ((worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length) &&
         !window.confirm('Changer de domaine remplacera les activités de la fiche en cours. Continuer ?')) return
       setMode('student')
+      setEvalMode(next === LOGISTIQUE_EVALUATION_DOMAIN)
     }
     setBlockIndex(0)
     if (isTpmDomain(next)) {
@@ -350,7 +353,9 @@ export function usePageNavigation({
       loadTpfFamilySeries(next)
       return
     }
-    const type = firstTypeFor(next)
+    const type = next === LOGISTIQUE_EVALUATION_DOMAIN
+      ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', activeBlock.exerciseType)
+      : firstTypeFor(next)
     const leavingTpm =
       isTpmDomain(activePage.domain) ||
       isTcmCscDomain(activePage.domain) ||
@@ -458,7 +463,8 @@ export function usePageNavigation({
     if (topic !== activeBlock.topic && (editedReference || editedFigure) &&
         !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return
     if (isLogistiqueDomain(activePage.domain)) {
-      const subtheme = logistiqueSubthemes(topic).find((entry) => entry.domain === activePage.domain)
+      const source = logistiqueTypeForDomain(activeBlock.exerciseType, activePage.domain)
+      const subtheme = logistiqueSubthemes(topic).find((entry) => entry.domain === source?.domain)
       const type = subtheme && logistiqueTypeForSubtheme(subtheme.id, activeBlock.exerciseType)
       if (!type) return
       if (activeBlock.libreItems?.length && !window.confirm('Changer de thème remplacera les modifications de cette activité. Continuer ?')) return

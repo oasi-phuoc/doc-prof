@@ -19,6 +19,8 @@ const UNPREFIXED_ACCESS_KEYS = [
   'ACCESS_DOMAINS_ADMIN',
   'ACCESS_DOMAINS_FULL',
   'ACCESS_DOMAINS_PARTIAL',
+  'ACCESS_LOG',
+  'ACCESS_DOMAINS_LOG',
   'FICHES_API_URL',
 ] as const
 
@@ -26,6 +28,7 @@ for (const name of UNPREFIXED_ACCESS_KEYS) {
   const viteKey = `VITE_${name}`
   const prefixed = process.env[viteKey]?.trim()
   const plain = process.env[name]?.trim()
+    || (name.endsWith('_LOG') ? process.env[viteKey.toLowerCase()]?.trim() : undefined)
   if (!prefixed && plain) process.env[viteKey] = plain
 }
 

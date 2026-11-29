@@ -19,6 +19,7 @@ export type Domain =
   | 'logique'
   | 'logistique-afp'
   | 'logistique-cfc'
+  | 'logistique-eva'
   | 'tpm'
   | 'tcm-csc'
   | 'tcm-cfr'

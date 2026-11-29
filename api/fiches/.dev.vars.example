@@ -1,3 +1,5 @@
 ACCESS_ADMIN=jesuisleboss
 ACCESS_FULL=jebosseplus
 ACCESS_PARTIAL=synecom
+ACCESS_LOG=
+ACCESS_DOMAINS_LOG=logistique-afp,logistique-cfc,logistique-eva

@@ -12,9 +12,11 @@ import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, shuffleLogisti
 import { logistiqueStoryModules, logistiqueStoryQuestions, logistiqueStorySelectionCompatible, validLogistiqueEvaluation,
   type LogistiqueEvaluation } from './evaluation'
 import {
-  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiqueType, logistiqueVisualPath,
+  isLogistiqueReferenceType, logistiquePhotoPath, logistiquePresentationFor, logistiqueType, logistiqueTypeForDomain, logistiqueVisualPath,
   validLogistiquePresentation, validLogistiqueSelection, type LogistiqueType,
 } from './catalog'
+
+import { LOGISTIQUE_EVALUATION_DOMAIN } from './domains'
 
 function withAssetBase<T extends { src: string }>(figure: T): T {
   return { ...figure, src: import.meta.env.BASE_URL + figure.src.replace(/^\//, '') }
@@ -197,8 +199,8 @@ export function logistiqueHasSummary(typeId: string, revision?: string): boolean
 
 export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode = false, includeSelection = true): string {
   const activities = pages.flatMap((page) => pageBlocks(page).flatMap((block) => {
-    const type = logistiqueType(block.exerciseType)
-    if (type?.domain !== page.domain || type.topic !== block.topic) return []
+    const type = logistiqueTypeForDomain(block.exerciseType, page.domain)
+    if (!type || type.topic !== block.topic) return []
     const selected = (includeSelection && block.logistiqueSelection?.modules) || [type.module]
     const retained = block.libreItems?.flatMap(({ logistiqueSource, logistiqueRetained, logistiqueLocalModule }) => {
       const code = logistiqueLocalModule ?? (logistiqueRetained ? logistiqueSource?.module : undefined)
@@ -209,8 +211,9 @@ export function logistiqueDocumentTitle(pages: readonly PageConfig[], evalMode =
   const first = activities[0]?.type
   const codes = [...new Set(activities.flatMap(({ modules }) => modules))].sort()
   if (!first || !codes.length) return 'Logistique'
-  let label = evalMode ? 'Évaluation' : 'Exercices'
-  if (activities.every(({ type }) => type.kind === first.kind)) {
+  const dedicated = pages[0]?.domain === LOGISTIQUE_EVALUATION_DOMAIN
+  let label = evalMode || dedicated ? 'Évaluation' : 'Exercices'
+  if (!dedicated && activities.every(({ type }) => type.kind === first.kind)) {
     label = first.label
     if (first.kind === 'glossaire') label = 'Glossaire'
     if (first.kind === 'theorie' && activities.every(({ summary }) => summary)) label = 'Théorie résumée'
@@ -225,9 +228,9 @@ export function generateLogistique(
   units: readonly LogistiqueUnit[] = logistiquePublication(config.logistiqueBankRevision)?.units ?? [],
   excludedIds?: ReadonlySet<string>,
 ) {
-  const type = logistiqueType(config.exerciseType)
+  const type = logistiqueTypeForDomain(config.exerciseType, config.domain)
   const presentation = logistiquePresentationFor(config)
-  if (!type || type.domain !== config.domain || type.topic !== config.topic ||
+  if (!type || type.topic !== config.topic ||
       !validLogistiqueSelection(type, config.logistiqueSelection) ||
       !validLogistiquePresentation(type, presentation)) {
     return { title: 'Logistique', instruction: 'Sélection indisponible.', items: [], bankQuestionCap: 0 }

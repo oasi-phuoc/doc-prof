@@ -80,6 +80,25 @@ test('le catalogue propose les six types dans les 143 sous-thèmes autorisés', 
   }
 })
 
+test('le domaine Évaluation réutilise les banques des deux diplômes et garde un seul diplôme par fiche', () => {
+  const { logistiqueAccessDomains } = load(root + '/src/logistique/domains.ts')
+  assert.deepEqual(logistiqueAccessDomains('logisitique-afp, logisitique-cfc, logisitique-Eva, algèbre'),
+    ['logistique-afp', 'logistique-cfc', 'logistique-eva'])
+  assert.deepEqual(logistiqueAccessDomains('algèbre'), [])
+  assert.equal(catalog.logistiqueEvaluationType('CFC', 'log-afp-405-theorie').id, 'log-cfc-405-maths')
+  const forEvaluation = (diploma, kind) => ({ ...config(diploma, '308', kind), domain: 'logistique-eva' })
+  const afp = forEvaluation('AFP', 'maths')
+  const cfc = forEvaluation('CFC', 'maths')
+  assert(!validLogistiquePages([afp, cfc]))
+  assert(!validLogistiquePages([{ ...afp, extraBlocks: [cfc] }]))
+  assert(!validLogistiquePages([forEvaluation('AFP', 'theorie')]))
+  for (const page of [afp, cfc]) {
+    assert(validLogistiquePages([page]))
+    assert(generateLogistique(page, 7).items.length > 0)
+    assert.equal(logistiqueDocumentTitle([page]), 'Évaluation : module 308')
+  }
+})
+
 test('les références actives séparent objectifs, aperçu et théorie illustrée sans modifier les anciennes recettes', () => {
   for (const type of catalog.logistiqueTypes.filter(({ kind }) => kind === 'theorie')) {
     const theoryPage = config(type.diploma, type.module, type.kind)

@@ -25,9 +25,9 @@ import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { applyType, clearLibreContentFreeze } from '@/components/generator/page-helpers'
 import { DIFFICULTY_OPTIONS } from '@/math/difficulty'
-import { isLogistiqueDomain, isLogistiqueReferenceType, logistiquePresentationFor, logistiqueSubthemes, logistiqueType, logistiqueTypeForSubtheme } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueSubthemes, logistiqueType, logistiqueTypeForDomain, logistiqueTypeForSubtheme, type LogistiqueDiploma } from '@/logistique/catalog'
+import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { logistiqueStorySelectionCompatible, logistiqueStoryTemplates } from '@/logistique/evaluation'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
 import { santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
@@ -77,7 +77,7 @@ export type DomainThemeTypeFieldsProps = {
   pageIndex: number
   isTpmLike: boolean
   activePage: PageConfig
-  changeDomain: (next: Domain) => void
+  changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
   accessAccount: string | null
   isTcf: boolean
@@ -170,6 +170,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? typeChoices.filter((type) => santeActivityLevel(type.id) === santeLevel)
     : typeChoices
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
+  const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
   const logisticsType = logistiqueType(activeBlock.exerciseType)
   const logisticsModule = logisticsType?.module
@@ -184,7 +185,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
       return
     }
     const type = logistiqueTypeForSubtheme(id, activeBlock.exerciseType)
-    if (type?.domain !== activePage.domain || type.topic !== activeBlock.topic) return
+    if (!type || !logistiqueTypeForDomain(type.id, activePage.domain) || type.topic !== activeBlock.topic) return
     if ((activeBlock.libreItems?.length || activeBlock.logistiqueEvaluation?.story) &&
       !window.confirm('Changer de sous-thème remplacera les modifications de cette activité. Continuer ?')) return
     updatePage(applyType(type, activeBlock))
@@ -211,10 +212,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const selectedGrammarCoAudio = grammarCoAudios.find(entry => entry.exercise.id === activeBlock.grammarCoAudioId) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
+  const showModeSwitch = !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
   return (
     <>
-              {activePage.domain === 'acm' || activePage.domain === 'société' || isJeuxDomain || isCalliDomain ? null : (
+              {(showModeSwitch || (logisticsDomain && showDocumentPoints)) && (
               <div className="mode-toggle-block activity-document-mode">
+                {showModeSwitch && <>
                 <b>Mode de la fiche</b>
                 <div className="mode-toggle" role="group" aria-label="Mode de la fiche">
                   <button
@@ -230,20 +233,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     className={evalMode ? 'active' : ''}
                     aria-pressed={evalMode}
                     onClick={() => {
-                      const modules = activeBlock.logistiqueSelection?.modules ?? (logisticsType ? [logisticsType.module] : [])
-                      const story = Object.values(logistiqueStoryTemplates).find(({ initial }) =>
-                        logistiqueStorySelectionCompatible(modules, activeBlock.logistiqueSelection?.quantities, initial))?.initial
-                      if (!evalMode && logisticsType?.kind === 'maths' && !activeBlock.logistiqueEvaluation &&
-                        !activeBlock.libreItems?.length && !logistiquePresentationFor(activeBlock) &&
-                        story) {
-                        updatePage({
-                          logistiqueEvaluation: { mode: 'histoire', story },
-                          logistiqueSelection: { modules, quantities: Object.fromEntries(modules.map((code) => [code, 1])) },
-                          count: modules.length,
-                        })
-                      }
                       setEvalMode(true)
-                      if (!logisticsDomain && !institutional.documentTitle.trim()) {
+                      if (!institutional.documentTitle.trim()) {
                         setInstitutional((current) => ({ ...current, documentTitle: 'Évaluation' }))
                       }
                     }}
@@ -251,6 +242,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     Évaluation
                   </button>
                 </div>
+                </>}
                 {showDocumentPoints && (
                   <label>
                     Points par question
@@ -280,6 +272,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     </option>
                   ),
                 )}
+              </SelectBox>}
+              {dedicatedEvaluation && <SelectBox label="Diplôme" value={logisticsType?.diploma ?? 'AFP'}
+                onChange={(value) => changeDomain(LOGISTIQUE_EVALUATION_DOMAIN, value as LogistiqueDiploma)}>
+                {LOGISTIQUE_BANKS.map(({ diploma }) => <option key={diploma} value={diploma}>{diploma}</option>)}
               </SelectBox>}
               {mixedActivity ? (
                 <LogistiqueEvaluationFields key={logisticsType.id} type={logisticsType}

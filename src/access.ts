@@ -1,6 +1,6 @@
 import { readSessionUser } from '@/fiches/session'
 import { readAccessPassword } from '@/fiches/password'
-import { LOGISTIQUE_DOMAINS } from '@/logistique/catalog'
+import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
 
 /**
@@ -9,7 +9,7 @@ import type { Domain } from '@/math/types'
  * - full   ← VITE_ACCESS_FULL   (ex. jebosseplus)
  * - partial← VITE_ACCESS_PARTIAL (ex. synecom)
  */
-export type AccessAccount = 'admin' | 'full' | 'partial'
+export type AccessAccount = 'admin' | 'full' | 'partial' | 'log'
 
 /**
  * Domaines « réguliers » — ordre alphabétique par libellé.
@@ -25,7 +25,7 @@ export const REGULAR_DOMAIN_OPTIONS: readonly { id: Domain; label: string }[] = 
   { id: 'grammaire', label: 'Grammaire' },
   { id: 'jeux', label: 'Grilles de cartes' },
   { id: 'logique', label: 'Logique' },
-  ...LOGISTIQUE_DOMAINS,
+  ...LOGISTIQUE_DOMAIN_OPTIONS,
   { id: 'santé', label: 'Sciences et santé' },
   { id: 'société', label: 'Société suisse' },
   { id: 'soutien-fr', label: 'Soutien FR' },
@@ -121,7 +121,7 @@ function resolveDomainToken(raw: string): Domain | null {
   if (ALL_DOMAIN_IDS.includes(trimmed as Domain)) return trimmed as Domain
   const lower = trimmed.toLowerCase()
   if (ALL_DOMAIN_IDS.includes(lower as Domain)) return lower as Domain
-  const aliased = DOMAIN_ALIASES[lower]
+  const aliased = canonicalLogistiqueDomain(lower) ?? DOMAIN_ALIASES[lower]
   return aliased ?? null
 }
 
@@ -178,9 +178,18 @@ function orderDomains(domains: Domain[]): Domain[] {
   return ACCESS_DOMAIN_OPTIONS.map((d) => d.id).filter((id) => allowed.has(id))
 }
 
+function configuredLogistiqueDomains(): Domain[] {
+  return import.meta.env.VITE_ACCESS_LOG?.trim()
+    ? logistiqueAccessDomains(import.meta.env.VITE_ACCESS_DOMAINS_LOG)
+    : []
+}
+
 export function resolveAccountFromPassword(password: string): AccessAccount | null {
   const key = password.trim()
-  return passwordMap()[key] ?? null
+  const known = passwordMap()
+  if (Object.hasOwn(known, key)) return known[key] ?? null
+  const logistics = import.meta.env.VITE_ACCESS_LOG?.trim()
+  return logistics && logistics === key && configuredLogistiqueDomains().length ? 'log' : null
 }
 
 export function readAccessAccount(): AccessAccount | null {
@@ -195,6 +204,7 @@ export function readAccessAccount(): AccessAccount | null {
     if (value === '1' || value === 'jebosseplus' || value === 'full') return 'full'
     if (value === 'synecom' || value === 'partial') return 'partial'
     if (value === 'admin') return 'admin'
+    if (value === 'log' && configuredLogistiqueDomains().length) return 'log'
   }
   return null
 }
@@ -217,6 +227,7 @@ export function domainsForAccount(account: AccessAccount | null): Domain[] {
   const user = readSessionUser()
   if (user?.account === account && Array.isArray(user.domains)) return orderDomains(user.domains as Domain[])
   if (account === 'admin') return orderDomains(adminDomainsFromEnv())
+  if (account === 'log') return orderDomains(configuredLogistiqueDomains())
   return orderDomains(domainsFromEnv(account))
 }
 

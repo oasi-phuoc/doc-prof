@@ -1,4 +1,5 @@
-import { isLogistiqueDomain, LOGISTIQUE_DOMAINS } from '@/logistique/catalog'
+import { isLogistiqueDomain, logistiqueType } from '@/logistique/catalog'
+import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { sliceLogistiqueMatch } from '@/logistique/matching'
 import { isLogistiqueChartPresentation } from '@/logistique/tables'
 import { isWrittenProblem } from '@/math/problem-help'
@@ -309,7 +310,9 @@ export function WorksheetSheet({
           config={isLogistiqueDomain(page.domain) ? {
             ...institutional,
             logoSrc: epcaLogo,
-            schoolName: LOGISTIQUE_DOMAINS.find(({ id }) => id === page.domain)!.label,
+            schoolName: page.domain === LOGISTIQUE_EVALUATION_DOMAIN
+              ? `Logistique ${logistiqueType(page.exerciseType)?.diploma ?? ''}`.trim()
+              : LOGISTIQUE_BANKS.find(({ id }) => id === page.domain)!.label,
           } : institutional}
           evalMode={evalMode}
           totalPoints={evalMode ? documentTotalPoints : undefined}

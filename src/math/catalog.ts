@@ -1,3 +1,4 @@
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { MATH_THEORY_PREFIX, mathTheoryLessons } from './theory-lessons'
 import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRACTICE } from './fundamental-practice'
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
@@ -30,7 +31,7 @@ import { JEUX_LIBRE_TOPIC, isJeuxTopicId, jeuxTopicsFromFr } from '@/jeux/topics
 import { ACM_DEFAULT_TOPIC, ACM_EXERCISE_TYPES, ACM_TOPICS } from '@/acm/catalog'
 import { TPF_PLACEMENT_TYPES, tpfPlacementTask } from '@/tcf/tpf-placement'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { isLogistiqueDomain, logistiqueTopics, logistiqueType, logistiqueTypes } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueType, logistiqueTypes } from '@/logistique/catalog'
 import { LOGIQUE_EXERCISE_TYPES, LOGIQUE_TOPICS } from '@/logique/catalog'
 import { SANTE_DEFAULT_TOPIC, SANTE_EXERCISE_TYPES, SANTE_TOPICS } from '@/sante/catalog'
 import { SCHOOL_EXERCISE_TYPES, SCHOOL_TOPICS } from '@/vie-scolaire/catalog'
@@ -1084,6 +1085,10 @@ export function isDraftPadExercise(typeId: string): boolean {
 }
 
 export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack): ExerciseType {
+  if (domain === LOGISTIQUE_EVALUATION_DOMAIN) {
+    return logistiqueTypes.find((type) => type.topic === topic && !isLogistiqueReferenceType(type.id) && logistiqueEligibleCount(type.id) > 0)
+      ?? logistiqueTypes.find((type) => type.diploma === 'AFP' && type.kind === 'maths')!
+  }
   if (isLogistiqueDomain(domain)) {
     const types = logistiqueTypes.filter((type) => type.domain === domain && (topic === undefined || type.topic === topic))
     return types.find((type) => logistiqueEligibleCount(type.id) > 0)

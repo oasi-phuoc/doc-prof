@@ -4,6 +4,8 @@ interface ImportMetaEnv {
   readonly VITE_ACCESS_ADMIN?: string
   readonly VITE_ACCESS_FULL?: string
   readonly VITE_ACCESS_PARTIAL?: string
+  readonly VITE_ACCESS_LOG?: string
+  readonly VITE_ACCESS_DOMAINS_LOG?: string
   /** Domaines du compte admin (peut inclure tpm). */
   readonly VITE_ACCESS_DOMAINS_ADMIN?: string
   /** Liste de domaines FULL (virgules). Source de vérité : variable Vercel, telle quelle. */

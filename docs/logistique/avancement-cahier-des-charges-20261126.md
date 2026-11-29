@@ -18,6 +18,14 @@ Repartir de `origin/main`. La publication active est `logistique-dangers-entrepo
 
 Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs --audit` et `node scripts/report-logistique-exercise-coverage.mjs --wording`. Ajouter un thème ou des codes de module à la deuxième commande pour cibler un lot, par exemple `--wording 102 103`. Exécuter `npm run test:logistique` et contrôler dans Chromium les fiches concernées en A4 et en double A5. Reporter le résultat, la prochaine reprise et la révision dans ce suivi lors de chaque publication sur `origin/main`.
 
+## Domaine Logistique Évaluation
+
+Le domaine **Logistique Évaluation** reprend les banques AFP et CFC. Le sélecteur Diplôme détermine les modules et les questions disponibles pour toute la fiche. On y prépare des évaluations avec des questions indépendantes ou des histoires suivies, un barème et un corrigé. Les domaines Logistique AFP et Logistique CFC proposent les cours et les exercices. Les évaluations enregistrées avant ce changement conservent leur recette, leur tirage et leurs points.
+
+Vercel utilise `VITE_ACCESS_LOG` pour le code partagé et `VITE_ACCESS_DOMAINS_LOG` pour le périmètre. La liste canonique est `logistique-afp,logistique-cfc,logistique-eva`. Les noms de variables en minuscules et les anciennes graphies `logisitique-*` sont aussi interprétés. Le compte Logistique ne reçoit que des domaines Logistique.
+
+La synchronisation des fiches utilise l’API Cloudflare. Activer le même code avec le secret `ACCESS_LOG` du Worker, puis déployer l’API. Le cas échéant, configurer `ACCESS_DOMAINS_LOG` sur le Worker pour restreindre ce même périmètre. Vercel et le Worker lisent chacun leur propre configuration.
+
 ## Décisions du responsable
 
 - Conserver la structure des fiches, le gabarit A4 et le générateur existants.

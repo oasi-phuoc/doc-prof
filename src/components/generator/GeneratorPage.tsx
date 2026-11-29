@@ -1,3 +1,4 @@
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { isLogistiqueDomain } from '@/logistique/catalog'
 import { logistiqueDocumentTitle } from '@/logistique/generate'
 import { completeLogistiquePrompt } from '@/logistique/libre'
@@ -131,7 +132,7 @@ export function GeneratorPage({
       ? { ...DEFAULT_INSTITUTIONAL, ...openedFiche.recipe.institutional }
       : DEFAULT_INSTITUTIONAL,
   )
-  const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? false)
+  const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
   const [pointsPerQuestion, setPointsPerQuestion] = useState(
     () => openedFiche?.recipe.pointsPerQuestion ?? 1,
   )
@@ -369,7 +370,7 @@ export function GeneratorPage({
     content: blockItemsForConfig(halfSheets, pageIndex, safeBlockIndex),
     id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, editableHalf),
   } : undefined
-  const available = topicsForDomain(activePage.domain)
+  const available = topicsForDomain(activePage.domain, activeBlock.exerciseType)
   const typeChoices = typeChoicesForBlock(activePage.domain, activeBlock)
   const firstExerciseNo = exerciseStartIndex(pages, pageIndex)
   const sheetTotalPoints = useMemo(

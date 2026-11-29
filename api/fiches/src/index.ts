@@ -1,5 +1,6 @@
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
+import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN } from '../../../src/logistique/domains'
 import { createPersonalAccount, handleAccounts, personalUser, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
@@ -20,12 +21,14 @@ interface Env extends CompetitionEnv, AccountsEnv {
   ACCESS_ADMIN?: string
   ACCESS_FULL?: string
   ACCESS_PARTIAL?: string
+  ACCESS_LOG?: string
+  ACCESS_DOMAINS_LOG?: string
   ACCESS_DOMAINS_ADMIN?: string
   ACCESS_DOMAINS_FULL?: string
   ACCESS_DOMAINS_PARTIAL?: string
 }
 
-type Account = 'admin' | 'full' | 'partial'
+type Account = 'admin' | 'full' | 'partial' | 'log'
 
 const FULL_TEST_DOMAINS = ['tcf-csc', 'tcf-cfr', 'tcf-b1', 'tcm-csc', 'tcm-cfr'] as const
 
@@ -76,8 +79,7 @@ const ALL_DOMAINS = [
   'jeux',
   'calligraphie',
   'grammaire',
-  'logistique-cfc',
-  'logistique-afp',
+  ...LOGISTIQUE_DOMAIN_OPTIONS.map(({ id }) => id),
   'vocabulaire',
   'société',
   'vie-scolaire',
@@ -154,6 +156,7 @@ function accountFromPassword(password: string, env: Env): Account | null {
     [env.ACCESS_ADMIN, 'admin'],
     [env.ACCESS_FULL, 'full'],
     [env.ACCESS_PARTIAL, 'partial'],
+    [env.ACCESS_LOG?.trim(), 'log'],
   ]
   for (const [secret, account] of pairs) {
     if (!secret || !password) continue
@@ -174,7 +177,7 @@ function parseDomainCsv(raw: string | undefined): string[] {
   const seen = new Set<string>()
   for (const part of raw.split(/[,;|]/)) {
     const token = migrateTpmToken(part.trim())
-    const domain = token === 'tcf' ? 'tpf' : token
+    const domain = canonicalLogistiqueDomain(token) ?? (token === 'tcf' ? 'tpf' : token)
     if (!domain || seen.has(domain)) continue
     seen.add(domain)
     out.push(domain)
@@ -200,6 +203,7 @@ function allowedDomains(account: Account, env: Env): Set<string> {
     const fromEnv = parseDomainCsv(env.ACCESS_DOMAINS_FULL)
     return new Set([...(fromEnv.length > 0 ? fromEnv : regularDomains()), ...FULL_TEST_DOMAINS])
   }
+  if (account === 'log') return new Set(logistiqueAccessDomains(env.ACCESS_DOMAINS_LOG))
   return partialDomains(env)
 }
 
@@ -229,6 +233,8 @@ function parseRecipe(value: unknown): Record<string, unknown> | null {
   if (typeof value.seed !== 'number' || !Number.isFinite(value.seed)) return null
   if (!isRecord(value.institutional)) return null
   if (typeof value.evalMode !== 'boolean') return null
+  if (!value.evalMode && (value.pages.some(({ domain }) => domain === LOGISTIQUE_EVALUATION_DOMAIN) ||
+      (Array.isArray(value.libreSnapshot) && value.libreSnapshot.some((page) => isPage(page) && page.domain === LOGISTIQUE_EVALUATION_DOMAIN)))) return null
   if (typeof value.pointsPerQuestion !== 'number' || !Number.isFinite(value.pointsPerQuestion)) return null
   if (value.pointsPerQuestion < 0 || value.pointsPerQuestion > 1000) return null
   if (typeof value.libreMode !== 'boolean') return null

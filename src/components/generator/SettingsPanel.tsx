@@ -1,3 +1,4 @@
+import type { LogistiqueDiploma } from '@/logistique/catalog'
 import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { PageStructureTabs } from '@/components/generator/PageStructureTabs'
 import {
@@ -58,7 +59,7 @@ export type SettingsPanelProps = {
   setPointsPerQuestion: Dispatch<SetStateAction<number>>
   sheetTotalPoints: number
   activePage: PageConfig
-  changeDomain: (next: Domain) => void
+  changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
   accessAccount: string | null
   isTcf: boolean

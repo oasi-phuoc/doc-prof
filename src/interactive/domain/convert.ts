@@ -1,3 +1,4 @@
+import { isLogistiqueDomain } from '@/logistique/catalog'
 import {phraseSentence,syntaxModel,interrogativePrefix} from '@/francais/phrase-forms'
 import { buildPage } from '@/math/generate'
 import { createRng, shuffle } from '@/math/rng'
@@ -471,7 +472,7 @@ export function convertRecipe(
             add(q, item.answer, `c${matches[0]}`)
             return
           }
-          const logistics = config.domain === 'logistique-afp' || config.domain === 'logistique-cfc' ? adaptLogistics(item) : undefined
+          const logistics = isLogistiqueDomain(config.domain) ? adaptLogistics(item) : undefined
           if (logistics) {
             if ('reason' in logistics) {
               reject(logistics.reason)

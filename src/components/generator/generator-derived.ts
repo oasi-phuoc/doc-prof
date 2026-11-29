@@ -1,3 +1,4 @@
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { SCHOOL_TOPICS } from '@/vie-scolaire/catalog'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
 import {
@@ -52,13 +53,18 @@ import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_PILOT_BANKS, grammarBanksForType } fro
 import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
-import { isLogistiqueDomain, logistiqueTopics, logistiqueTypeChoices } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueTypeChoices, logistiqueTypeForDomain } from '@/logistique/catalog'
 import type { Domain, ExerciseBlock, WorksheetPage } from '@/math/types'
 
 /** Thèmes du sélecteur selon le domaine actif. */
-export function topicsForDomain(domain: Domain) {
+export function topicsForDomain(domain: Domain, currentType?: string) {
   if (domain === 'vie-scolaire') return SCHOOL_TOPICS
-  if (isLogistiqueDomain(domain)) return logistiqueTopics.filter((topic) => topic.domain === domain)
+  if (isLogistiqueDomain(domain)) {
+    const source = domain === LOGISTIQUE_EVALUATION_DOMAIN
+      ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
+      : domain
+    return logistiqueTopics.filter((topic) => topic.domain === source)
+  }
   return domain === 'algèbre'
     ? algebraTopics
     : domain === 'géométrie'
@@ -101,7 +107,10 @@ export function typeChoicesForBlock(
   domain: Domain,
   block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>,
 ) {
-  if (isLogistiqueDomain(domain)) return logistiqueTypeChoices(block.topic, block.exerciseType)
+  if (isLogistiqueDomain(domain)) {
+    const choices = logistiqueTypeChoices(block.topic, block.exerciseType)
+    return domain === LOGISTIQUE_EVALUATION_DOMAIN ? choices.filter((type) => !isLogistiqueReferenceType(type.id)) : choices
+  }
   if (isTpfFamilyDomain(domain)) {
     const types = typesForTopic(block.topic)
     const placement = domain === 'tpf' && Boolean(tpfPlacementTask(block.exerciseType))

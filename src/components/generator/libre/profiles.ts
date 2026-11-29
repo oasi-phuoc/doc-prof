@@ -9,7 +9,7 @@ import { parseSoutienType } from '@/francais/soutien/kinds'
 import { audioOrderKind } from '@/francais/soutien/audio-order'
 import { isGrammaireExerciseType, isGrammaireTheoryType } from '@/grammaire/types'
 import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curriculum/types'
-import { logistiqueType, isLogistiqueReferenceType } from '@/logistique/catalog'
+import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
 import { isSocieteTheoryType, isSocieteType } from '@/societe/types'
 import { isSanteTheoryType } from '@/sante/catalog'
@@ -60,14 +60,14 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if ((domain === 'algèbre' || domain === 'tpm') && exerciseType === 'nombres-suite' ||
     domain === 'tpm' && ['tpm-suite', 'tpm-grandes-suites', 'tpm-suites-6'].includes(exerciseType) ||
     domain === 'tcm-csc' && ['tcm-csc-ex04', 'tcm-csc-ex05'].includes(exerciseType)) return 'suite-numerique'
-  const logistics = logistiqueType(exerciseType)
+  const logistics = logistiqueTypeForDomain(exerciseType, domain)
   if (domain === 'grammaire' && isGrammaireTheoryType(exerciseType) ||
     domain === 'français' && isGrammarTheoryType(exerciseType) ||
     domain === 'santé' && isSanteTheoryType(exerciseType) ||
     (domain === 'algèbre' || geometry) && isMathReferenceType(exerciseType) ||
     domain === 'société' && isSocieteTheoryType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireTheoryType(exerciseType) ||
-    logistics?.domain === domain && isLogistiqueReferenceType(exerciseType)) return 'theorie'
+    logistics && isLogistiqueReferenceType(exerciseType)) return 'theorie'
   if (domain === 'logique' && isLogiqueType(exerciseType)) return 'logique-visuelle'
   const wordKind = domain === 'alphabetisation' ? parseAlphaType(exerciseType)?.kind
     : domain === 'soutien-fr' ? parseSoutienType(exerciseType)?.kind : undefined
@@ -88,7 +88,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   if (audioOrderKind(wordKind)) return 'association-audio'
   if (wordKind === 'syllabe-son' || wordKind === 'syllabe-son-qr' || wordKind === 'syllabes-prononcer') return 'syllabes-audio'
   if (wordKind === 'ecouter' || wordKind === 'ecouter-image') return 'ecoute-de-mots'
-  if (logistics?.domain === domain || domain === 'société' && isSocieteType(exerciseType) ||
+  if (logistics || domain === 'société' && isSocieteType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireType(exerciseType)) return 'question-simple'
   if (domain === 'grammaire' && isGrammaireExerciseType(exerciseType)) {
     if (isProtectedGrammarCo(exerciseType)) return 'audio-grammaire'

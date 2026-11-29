@@ -1,3 +1,4 @@
+import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
 import { normalizeLegacyAcmBlock } from '@/acm/catalog'
 import { normalizeLegacySanteBlock } from '@/sante/catalog'
 import { freezeLogistiquePages, validLogistiquePages } from '@/logistique/recipe'
@@ -149,8 +150,10 @@ export function parseFicheRecipe(value: unknown): FicheRecipe | null {
   }
   const pages = (value.pages as PageConfig[]).map(migratePage)
   if (!validGrammarRecipePages(pages,value.seed) || !validLogistiquePages(pages)) return null
+  if (!value.evalMode && pages.some(({ domain }) => domain === LOGISTIQUE_EVALUATION_DOMAIN)) return null
   const snapshot = (value.libreSnapshot as PageConfig[] | null) ?? null
-  if (snapshot && (!validGrammarRecipePages(snapshot,value.seed) || !validLogistiquePages(snapshot))) return null
+  if (snapshot && (!validGrammarRecipePages(snapshot,value.seed) || !validLogistiquePages(snapshot) ||
+      (!value.evalMode && snapshot.some(({ domain }) => domain === LOGISTIQUE_EVALUATION_DOMAIN)))) return null
   const sheetFormat =
     value.sheetFormat === 'a5-double-landscape' || value.sheetFormat === 'a4-portrait'
       ? value.sheetFormat

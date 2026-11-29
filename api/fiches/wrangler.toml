@@ -9,6 +9,7 @@
 #   npx wrangler secret put ACCESS_ADMIN
 #   npx wrangler secret put ACCESS_FULL
 #   npx wrangler secret put ACCESS_PARTIAL
+#   npx wrangler secret put ACCESS_LOG  (accès Logistique, si activé)
 #   npm run db:apply
 #   npm run deploy
 # Puis VITE_FICHES_API_URL=https://clairfle-fiches.<compte>.workers.dev
