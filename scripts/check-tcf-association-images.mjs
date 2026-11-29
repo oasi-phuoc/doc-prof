@@ -7,6 +7,7 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
 const sha = (value) => createHash('sha256').update(value).digest('hex')
 const words = (s) => ` ${s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim()} `
 const catalog = read('src/tcf/association-image-themes.json')
+const supplementalSources = (catalog.supplementalRegisters ?? []).flatMap(register => read(register).sources)
 const approved = new Map(read('docs/tcf/images-generees.json').images.map((r) => [r.path, r]))
 for (const row of [...catalog.sources, ...catalog.decoys]) {
   const hash = row.imageSha256 ?? row.sha256
@@ -206,7 +207,7 @@ try {
   const readyAudios = new Set(expansions.flatMap(batch => [...batch.images, ...batch.reuses])
     .filter(asset => readyStatuses.includes(asset.gender_review.status))
     .flatMap(asset => asset.bindings.map(binding => review.supports.find(r => r.exercise === binding.exercise).audio)))
-  assert.equal(new Set([...genderAudit.sources.map(s => s.audio), ...readyAudios, ...directReview.sources.map(s => s.audio)]).size, catalog.sources.length)
+  assert.equal(new Set([...genderAudit.sources.map(s => s.audio), ...readyAudios, ...directReview.sources.map(s => s.audio), ...supplementalSources.map(s => s.audio)]).size, catalog.sources.length)
   const consolidation = read('docs/tcf/consolidation-scenes-20261114.json')
   assert.equal(consolidation.summary.active_scenario_sources, catalog.sources.length)
   assert.equal(consolidation.summary.remaining_scenes, review.summary.scenario_pending)

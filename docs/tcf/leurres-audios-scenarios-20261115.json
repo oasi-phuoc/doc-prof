@@ -5,7 +5,7 @@
   "framing_register": "docs/tcf/cadrages-finaux-20261115.json",
   "human_audio_listening_performed": false,
   "summary": {
-    "audio_scene_sources": 117,
+    "audio_scene_sources": 128,
     "distinct_scene_key_candidates": 80,
     "retired_independent_decoys": 10,
     "fixed_association_decoys_replaced": 9,

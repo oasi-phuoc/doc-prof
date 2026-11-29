@@ -20,7 +20,7 @@
     "docs/tcf/corrections-regards-porte-20261120.json"
   ],
   "summary": {
-    "active_scenario_sources": 117,
+    "active_scenario_sources": 128,
     "delf_scenario_sources": 96,
     "remaining_scenes": 0,
     "pending_with_prepared_image": 0,
@@ -34,7 +34,8 @@
     "complete_dialogue_corrections_20261115": 17,
     "final_framing_corrections_20261115": 21,
     "requested_detail_replacements_20261120": 2,
-    "additional_variants_20261120": 10
+    "additional_variants_20261120": 10,
+    "reussir_delf_a1_sources": 11
   },
   "bindings": [
     {
@@ -1323,6 +1324,127 @@
       "image_sha256": "fbc285ec162e751b1ebf2f7f74eaa78b4374e0c8cb3d60f5d987fd3fceef5a81",
       "selected_register": "docs/tcf/validation-directe-scenes-20261115.json",
       "reason": "Validation directe autorisée par l’utilisateur ; réserves éditoriales conservées sans attente bloquante."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-07-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/lheure-du-prochain-train-pour-rennes.mp3",
+      "audio_sha256": "eaeab383a9d61932d50f932676b62873afe4b9d2bb63b9b323061f6c8aacd873",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "image_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "source_sha256": "6b1b2035c243118f2558beff8104554255d92e26ef2cbedee1cec69615f42436",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-08-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/un-paiement-en-especes-et-la-monnaie-rendue.mp3",
+      "audio_sha256": "be9e7d7e36f9cc6b336036e70db0759ae33adc3f3c93992c5f6bf443d3db6363",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "image_sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "source_sha256": "713133f5ac3f55d4282f256981f8c12ac6608c5c94e0778be99e9ce6f81f4a64",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "La caissière âgée rend de petites pièces sans valeur lisible à un client masculin ; madame et monsieur du dialogue sont respectés. Les deux se regardent. Le client est entier ; les jambes de la caissière sont naturellement masquées par le comptoir plein, sans anatomie inventée en transparence. Aucun prix ni montant."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-09-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/comparer-le-prix-des-fraises-et-des-pommes.mp3",
+      "audio_sha256": "6c4b72dcd779aa7154dda3ed4a96b72ed231a62a72df0d30547a2432eb00eb92",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "image_sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "source_sha256": "0e88cd2fba768bcadf07ed0775080fb3604fe3dcfcfda5f5afbf50fabd9d3e96",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux adultes du même côté de l’étal discutent en regardant les fruits et en échangeant un regard. Fraises et pommes sont séparées, aucun vendeur supposé entre eux, aucun prix ou écriteau. Corps, pieds et mains cohérents."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-10-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/reserver-un-billet-de-train-pour-bordeaux.mp3",
+      "audio_sha256": "56cb70b6f0f0faeb3ebc4a9f19c25fc1bbe4908398cb820fc4ae57c19dc3f481",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "image_sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "source_sha256": "a51c50abc6e65d865c6314606c734064b02451037f9782143c387abe63e3f7cf",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "La voyageuse et l’agent se parlent et se regardent au guichet signalé par un pictogramme ferroviaire. Aucun billet déjà remis, prix, date ou horaire lisible. La voyageuse est entière, le bas du corps de l’agent est naturellement masqué par le guichet."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-11-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/des-pommes-de-terre-vendues-au-kilo.mp3",
+      "audio_sha256": "0ba3b103380a2a9f3fc0d3c1c8585acc1d5c6d93d85919d6ddc51cc1cc98de23",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "image_sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "source_sha256": "398634d105142b52ce633f1ebeafedf479bc532788d9a828dd66cdd0f76d91df",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Un client masculin commande à une vendeuse qui remplit un sac de pommes de terre près d’une balance muette. Les genres explicites madame et monsieur sont respectés. Les deux personnes se regardent, leurs pieds et mains sont visibles et plausibles ; aucun prix ou poids écrit."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-12-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/un-choix-au-rayon-des-chaussettes.mp3",
+      "audio_sha256": "67af867f30a305aeb6d1845a17c7a31561d54b419b12146f87ec751b019f394d",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "image_sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "source_sha256": "12feff6ff2616b95e2a69a117f027e266f9ca7cf0e5f61fcb847fdb80f22e0ed",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux adultes aux silhouettes et coiffures distinctes échangent devant un présentoir de nombreuses paires colorées ; l’un en tient une et l’autre les désigne. Corps entiers, pas de passage en caisse, aucun prix. Le rayonnage n’indique pas le nombre de paires achetées dans le dialogue."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-13-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/une-addition-corrigee-au-restaurant.mp3",
+      "audio_sha256": "2faa4596a7638ada5cc46fe74cf485d67125a5ef3d1a463f2902038efc302afc",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "image_sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "source_sha256": "746bece8fc5f6eb50ac68d54cee5d3cc89b4b122db6c6831102791ce1ea33e97",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux clients et un serveur sont visibles en entier, en discussion calme autour d’une addition tenue par le serveur. La cliente la désigne, les mains et appuis sont plausibles ; aucun paiement engagé, aucun montant ou chiffre lisible."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-15-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/retrouver-le-bon-rendez-vous-chez-le-dentiste.mp3",
+      "audio_sha256": "ad3819bdbc972b0b1c92197706aa1b8ac3978aa3d7c9c6c4fdc8ce2e7f921110",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "image_sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "source_sha256": "1cbb87712ddcdd2d2ca886eaa1cecf33d70845ceaa3bec1e803ed62a68fdbe88",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux adultes entiers consultent une note papier muette en se parlant et se regardant. L’homme plus âgé la désigne. Aucun dentiste présent, aucune consultation en cours ni calendrier ou date affichée : le rendez-vous reste un sujet évoqué."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-19-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/lage-minimum-pour-voir-le-film.mp3",
+      "audio_sha256": "ec2b243aa73ab8ceecd4b20ba8e084898c557df1d1e03d0f984e1d9bc569d921",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "image_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "source_sha256": "4277197f52c21d57a67eb89d6b8d1c6d5ca0d39bfef619df0dd7977dc98f2604",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Le jeune spectateur adulte montre une carte de dos au contrôleur masculin à cheveux gris, conformément à je suis désolé. Les deux se regardent calmement, les corps et chaussures sont entiers, le comptoir et l’entrée de salle sont plausibles. Aucun âge, date, montant ou film réel écrit."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-23-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/le-bus-a-prendre-pour-aller-aux-halles.mp3",
+      "audio_sha256": "b619fc49461858fa496fe0d86ed96655ae64fceafe6b9d161cd1c7afba092acd",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "image_sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "source_sha256": "4a297052b2839869c9edb3b4911c458071af723e2ea1b865c4a4e08658b9c4b3",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux femmes debout en entier échangent à un arrêt identifiable par le poteau, l’abri et le bus en arrière-plan. La femme âgée, appelée madame dans le dialogue, indique l’affichage muet et regarde son interlocutrice. Le décor est urbain, distinct de la place de la mairie ; aucun numéro, horaire ni destination lisible."
+    },
+    {
+      "exercise": "tcf-reussir-delf-a1-51-02",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/le-bus-10-depuis-la-place-de-la-mairie.mp3",
+      "audio_sha256": "1cafe63f1599f2fd6eda2f90f3c5bf80789d13b36b757b3d8b3eb0f50ed18e68",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "image_sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "source_sha256": "27c0cd32b7ef72f2eac121509b22fe8b9b40b62bd83c49cbb76f900f389d1e38",
+      "selected_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+      "reason": "Deux adultes entiers échangent à un poteau d’arrêt devant une mairie ; le bâtiment municipal et le repère bus distinguent le lieu. La femme désigne l’arrêt, son interlocuteur tient un plan sans texte lisible. Aucun numéro de bus ni université à cet endroit ; seul le mot MAIRIE est affiché."
     }
   ],
   "renamed_local_images": {
@@ -1332,5 +1454,8 @@
     "scenario-preparer-visite-tour-eiffel": "scenario-preparer-visite-tour-eiffel-roles-documentes",
     "scenario-sac-sous-blouson-bleu": "scenario-sac-sous-blouson-bleu-roles-documentes"
   },
-  "human_audio_listening_performed": false
+  "human_audio_listening_performed": false,
+  "supplemental_registers": [
+    "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
+  ]
 }

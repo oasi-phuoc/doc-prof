@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9634,
-    "visually_reviewed": 6083,
+    "total": 9645,
+    "visually_reviewed": 6094,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5829,
+      "TCF": 5840,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -168106,6 +168106,224 @@
       ],
       "review_note": "La même femme âgée en cardigan rose remet son sac beige et son vêtement bleu usé à une employée au comptoir d’un bureau avec courrier et colis. Les deux femmes se regardent ; aucune borne de collecte, les vêtements restent visibles.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Demander un horaire dans une gare",
+      "previous_keywords": "gare, horaire, train, renseignement, fauteuil roulant",
+      "current_label": "Demander un horaire dans une gare",
+      "current_keywords": "gare, horaire, train, renseignement, fauteuil roulant",
+      "visual_label": "Demander un horaire dans une gare",
+      "visual_keywords": [
+        "gare",
+        "horaire",
+        "train",
+        "renseignement",
+        "fauteuil roulant"
+      ],
+      "review_note": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une caissière rend la monnaie à un client",
+      "previous_keywords": "boutique, caissière, client, monnaie, paiement",
+      "current_label": "Une caissière rend la monnaie à un client",
+      "current_keywords": "boutique, caissière, client, monnaie, paiement",
+      "visual_label": "Une caissière rend la monnaie à un client",
+      "visual_keywords": [
+        "boutique",
+        "caissière",
+        "client",
+        "monnaie",
+        "paiement"
+      ],
+      "review_note": "La caissière âgée rend de petites pièces sans valeur lisible à un client masculin ; madame et monsieur du dialogue sont respectés. Les deux se regardent. Le client est entier ; les jambes de la caissière sont naturellement masquées par le comptoir plein, sans anatomie inventée en transparence. Aucun prix ni montant.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Comparer des fraises et des pommes au marché",
+      "previous_keywords": "marché, fraises, pommes, clients, discussion",
+      "current_label": "Comparer des fraises et des pommes au marché",
+      "current_keywords": "marché, fraises, pommes, clients, discussion",
+      "visual_label": "Comparer des fraises et des pommes au marché",
+      "visual_keywords": [
+        "marché",
+        "fraises",
+        "pommes",
+        "clients",
+        "discussion"
+      ],
+      "review_note": "Deux adultes du même côté de l’étal discutent en regardant les fruits et en échangeant un regard. Fraises et pommes sont séparées, aucun vendeur supposé entre eux, aucun prix ou écriteau. Corps, pieds et mains cohérents.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Demander un billet au guichet ferroviaire",
+      "previous_keywords": "gare, guichet, billet de train, voyageuse, agent",
+      "current_label": "Demander un billet au guichet ferroviaire",
+      "current_keywords": "gare, guichet, billet de train, voyageuse, agent",
+      "visual_label": "Demander un billet au guichet ferroviaire",
+      "visual_keywords": [
+        "gare",
+        "guichet",
+        "billet de train",
+        "voyageuse",
+        "agent"
+      ],
+      "review_note": "La voyageuse et l’agent se parlent et se regardent au guichet signalé par un pictogramme ferroviaire. Aucun billet déjà remis, prix, date ou horaire lisible. La voyageuse est entière, le bas du corps de l’agent est naturellement masqué par le guichet.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Commander des pommes de terre au marché",
+      "previous_keywords": "marché, pommes de terre, client, vendeuse, balance",
+      "current_label": "Commander des pommes de terre au marché",
+      "current_keywords": "marché, pommes de terre, client, vendeuse, balance",
+      "visual_label": "Commander des pommes de terre au marché",
+      "visual_keywords": [
+        "marché",
+        "pommes de terre",
+        "client",
+        "vendeuse",
+        "balance"
+      ],
+      "review_note": "Un client masculin commande à une vendeuse qui remplit un sac de pommes de terre près d’une balance muette. Les genres explicites madame et monsieur sont respectés. Les deux personnes se regardent, leurs pieds et mains sont visibles et plausibles ; aucun prix ou poids écrit.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Choisir des chaussettes de couleurs",
+      "previous_keywords": "magasin, chaussettes, couleurs, clients, choix",
+      "current_label": "Choisir des chaussettes de couleurs",
+      "current_keywords": "magasin, chaussettes, couleurs, clients, choix",
+      "visual_label": "Choisir des chaussettes de couleurs",
+      "visual_keywords": [
+        "magasin",
+        "chaussettes",
+        "couleurs",
+        "clients",
+        "choix"
+      ],
+      "review_note": "Deux adultes aux silhouettes et coiffures distinctes échangent devant un présentoir de nombreuses paires colorées ; l’un en tient une et l’autre les désigne. Corps entiers, pas de passage en caisse, aucun prix. Le rayonnage n’indique pas le nombre de paires achetées dans le dialogue.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Vérifier une addition au restaurant",
+      "previous_keywords": "restaurant, addition, serveur, clients, vérification",
+      "current_label": "Vérifier une addition au restaurant",
+      "current_keywords": "restaurant, addition, serveur, clients, vérification",
+      "visual_label": "Vérifier une addition au restaurant",
+      "visual_keywords": [
+        "restaurant",
+        "addition",
+        "serveur",
+        "clients",
+        "vérification"
+      ],
+      "review_note": "Deux clients et un serveur sont visibles en entier, en discussion calme autour d’une addition tenue par le serveur. La cliente la désigne, les mains et appuis sont plausibles ; aucun paiement engagé, aucun montant ou chiffre lisible.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Consulter une note de rendez-vous ensemble",
+      "previous_keywords": "rendez-vous, note, discussion, deux adultes",
+      "current_label": "Consulter une note de rendez-vous ensemble",
+      "current_keywords": "rendez-vous, note, discussion, deux adultes",
+      "visual_label": "Consulter une note de rendez-vous ensemble",
+      "visual_keywords": [
+        "rendez-vous",
+        "note",
+        "discussion",
+        "deux adultes"
+      ],
+      "review_note": "Deux adultes entiers consultent une note papier muette en se parlant et se regardant. L’homme plus âgé la désigne. Aucun dentiste présent, aucune consultation en cours ni calendrier ou date affichée : le rendez-vous reste un sujet évoqué.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Présenter sa carte d’identité au cinéma",
+      "previous_keywords": "cinéma, carte d’identité, spectateur, contrôle",
+      "current_label": "Présenter sa carte d’identité au cinéma",
+      "current_keywords": "cinéma, carte d’identité, spectateur, contrôle",
+      "visual_label": "Présenter sa carte d’identité au cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "carte d’identité",
+        "spectateur",
+        "contrôle"
+      ],
+      "review_note": "Le jeune spectateur adulte montre une carte de dos au contrôleur masculin à cheveux gris, conformément à je suis désolé. Les deux se regardent calmement, les corps et chaussures sont entiers, le comptoir et l’entrée de salle sont plausibles. Aucun âge, date, montant ou film réel écrit.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Demander le bus sur la place de la mairie",
+      "previous_keywords": "bus, arrêt, mairie, place, renseignement",
+      "current_label": "Demander le bus sur la place de la mairie",
+      "current_keywords": "bus, arrêt, mairie, place, renseignement",
+      "visual_label": "Demander le bus sur la place de la mairie",
+      "visual_keywords": [
+        "bus",
+        "arrêt",
+        "mairie",
+        "place",
+        "renseignement"
+      ],
+      "review_note": "Deux adultes entiers échangent à un poteau d’arrêt devant une mairie ; le bâtiment municipal et le repère bus distinguent le lieu. La femme désigne l’arrêt, son interlocuteur tient un plan sans texte lisible. Aucun numéro de bus ni université à cet endroit ; seul le mot MAIRIE est affiché.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Demander quel bus prendre à un arrêt",
+      "previous_keywords": "bus, arrêt, renseignement, voyageuse, femme âgée",
+      "current_label": "Demander quel bus prendre à un arrêt",
+      "current_keywords": "bus, arrêt, renseignement, voyageuse, femme âgée",
+      "visual_label": "Demander quel bus prendre à un arrêt",
+      "visual_keywords": [
+        "bus",
+        "arrêt",
+        "renseignement",
+        "voyageuse",
+        "femme âgée"
+      ],
+      "review_note": "Deux femmes debout en entier échangent à un arrêt identifiable par le poteau, l’abri et le bus en arrière-plan. La femme âgée, appelée madame dans le dialogue, indique l’affichage muet et regarde son interlocutrice. Le décor est urbain, distinct de la place de la mairie ; aucun numéro, horaire ni destination lisible.",
+      "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
     }
   ]
 }

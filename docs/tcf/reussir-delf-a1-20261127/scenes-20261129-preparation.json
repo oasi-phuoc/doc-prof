@@ -1,0 +1,1395 @@
+{
+  "date": "2026-11-29",
+  "baseline_commit": "bef8605d2b7a6ed0cd68670e3f4bda221dbb55fb",
+  "status": "completed",
+  "scope": "Onze nouveaux scénarios Réussir DELF A1 liés à leurs transcriptions actives, sans changement des MP3 ou des questions.",
+  "human_audio_listening_performed": false,
+  "selected_questions": [],
+  "jobs": [
+    {
+      "id": "scene-reussir-a1-07-01-horaire-train-rennes",
+      "desc": "Dans le hall d’une gare, deux personnes adultes près du tableau des trains. La personne qui demande un horaire tient son sac et se tourne vers l’autre, qui lui montre le tableau. Visage long, peau brune, cheveux poivre et sel pour la première personne ; silhouette large, cheveux courts et fauteuil roulant manuel pour l’autre. Aucun horaire ni nom de ville lisible. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une femme adulte à la peau brune, au visage long et aux cheveux poivre et sel courts porte un manteau bordeaux et tient son petit sac de voyage. Elle demande un horaire à un homme adulte de forte corpulence, aux cheveux très courts, dans un fauteuil roulant manuel entièrement visible. Il lui désigne un tableau ferroviaire muet. Ils se regardent en parlant. Hall de gare réel avec départ de quai et train visible derrière des vitrages ; pas de guichet de vente au premier plan.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b"
+    },
+    {
+      "id": "scene-reussir-a1-08-01-paiement-monnaie-boutique",
+      "desc": "Au comptoir d’une petite boutique, une caissière âgée à la peau claire, cheveux gris courts et lunettes rectangulaires, rend des pièces à un client grand et mince, à la peau sombre et aux cheveux tressés. Montrer l’échange, les mains dégagées et l’échelle réaliste des pièces. Aucun montant ni prix lisible. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une caissière âgée à la peau claire, cheveux gris courts, lunettes rectangulaires et gilet violet rend de petites pièces anonymes à un client masculin grand et mince à la peau sombre, cheveux tressés attachés, veste bleu marine. Ils se regardent pendant que les pièces passent d’une main à l’autre. Petite boutique ordinaire avec comptoir court, vue de trois quarts pour montrer les deux corps et les pieds ou leurs occultations naturelles derrière le comptoir. Aucune nourriture de marché ni carte bancaire.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db"
+    },
+    {
+      "id": "scene-reussir-a1-09-01-fraises-pommes-prix",
+      "desc": "Deux personnes adultes discutent devant des cageots séparés de fraises et de pommes. Une personne petite, aux cheveux noirs raides et à la silhouette ronde, montre les pommes. L’autre, aux cheveux roux bouclés et au visage anguleux, regarde les fruits. Les deux personnes sont du côté client. Aucun prix ni nom de magasin lisible. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Devant deux cageots séparés de fraises et de pommes sur un étal, deux clients adultes discutent. Un homme petit et rond, cheveux noirs raides et peau brune dorée, montre les pommes ; une femme aux cheveux roux bouclés, peau claire, visage anguleux et manteau turquoise regarde les fruits puis son ami. Les deux sont du même côté client, aucun vendeur derrière l’étal. Corps entiers, mouvement de discussion, fruits distincts et sans étiquette.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be"
+    },
+    {
+      "id": "scene-reussir-a1-10-01-billet-train-bordeaux",
+      "desc": "Un voyageur adulte demande un billet de train à un agent derrière un guichet. Le voyageur a le visage rond, la peau mate et des cheveux bruns ondulés ; l’agent porte des lunettes fines et a les cheveux noirs courts. Le guichet a une tablette à hauteur réaliste et une signalétique ferroviaire sans texte lisible. Le billet n’est pas encore remis. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une voyageuse adulte au visage rond, à la peau mate et aux cheveux bruns ondulés, en veste vert sauge et sac à dos ocre, demande un billet à un agent masculin de gare à la peau claire, cheveux noirs courts, lunettes fines et gilet gris. Guichet ferroviaire avec pictogramme de train sans texte ni écran de prix. L’agent écoute et pose sa question, aucun billet n’est déjà tendu. Guichet court de trois quarts avec côté dégagé, appuis et bas des jambes plausibles ; deux personnes se regardant. Pas de fauteuil roulant ni grand tableau d’horaires au premier plan.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e"
+    },
+    {
+      "id": "scene-reussir-a1-11-01-pommes-de-terre-marche",
+      "desc": "Stand de fruits et légumes. Un client de corpulence moyenne à la peau claire et aux cheveux blonds courts commande des pommes de terre à une vendeuse à la peau foncée, cheveux naturels courts et tablier vert. La vendeuse met les pommes de terre dans un sac près d’une balance. Prix et poids illisibles, aucun téléphone dans les mains. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Un client masculin adulte de corpulence moyenne, peau claire et cheveux blonds très courts, en pull corail et pantalon gris, commande à une vendeuse adulte à la peau foncée, cheveux naturels courts et tablier vert. Elle remplit un sac en papier de pommes de terre près d’une balance de marché, en regardant le client. Seulement des pommes de terre bien identifiables à l’avant ; autres légumes discrets à l’arrière. Aucun téléphone, aucune fraise, aucun chiffre sur la balance. Corps entiers et positions naturelles de part et d’autre d’un étal court.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350"
+    },
+    {
+      "id": "scene-reussir-a1-12-01-choisir-chaussettes",
+      "desc": "Deux personnes au rayon des chaussettes, aux silhouettes différentes. La première a la peau brune, un carré noir et des lunettes ovales ; l’autre est élancée, aux cheveux châtains bouclés et porte une veste jaune. L’une désigne les paires de couleurs que l’autre envisage d’acheter. Les paires du rayon ne forment pas un nombre à compter. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes discutent au rayon des chaussettes. Une femme à la peau brune, coupe au carré noir et lunettes ovales, veste prune et pantalon beige, désigne des chaussettes de couleurs. Un homme élancé aux cheveux châtains bouclés, peau claire, veste jaune et pantalon bleu tient une paire et regarde sa compagne. Plusieurs paires pendues naturellement à un présentoir, sans rangement en groupe à compter, sans prix ni texte. Montrer les gestes de choix et leurs corps entiers. Aucun paiement ni comptoir de caisse.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c"
+    },
+    {
+      "id": "scene-reussir-a1-13-01-verifier-addition-restaurant",
+      "desc": "Près de la caisse d’un restaurant, un membre du personnel en tablier, chauve et de forte corpulence, vérifie une addition avec une personne adulte à la peau foncée, au visage ovale et aux cheveux attachés. Un second client à la peau claire et aux cheveux châtains reste à côté. L’addition n’affiche aucun chiffre lisible et le paiement n’a pas commencé. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À la caisse d’un restaurant, un serveur masculin chauve et corpulent, peau mate et tablier bleu, vérifie une addition papier sans aucune inscription lisible. Une cliente adulte à la peau noire, visage ovale, cheveux attachés en chignon et veste terracotta lui montre le papier du doigt ; son compagnon adulte à la peau claire, cheveux châtains et pull gris attend à ses côtés. Les trois se regardent dans un échange calme. Papier en cours de vérification, aucun argent ni carte tendu. Vue assez large pour voir les trois corps et pieds autour d’un petit pupitre de caisse ; tables de restaurant au fond.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5"
+    },
+    {
+      "id": "scene-reussir-a1-15-01-noter-rendez-vous-dentiste",
+      "desc": "Deux adultes consultent une note de rendez-vous ensemble dans un espace intérieur neutre. Une personne adulte porte des lunettes rondes et a les cheveux noirs ondulés ; l’autre est plus âgée, porte une veste ocre et a les cheveux gris longs. L’une montre la note du doigt. Aucun dentiste présent, note sans date ni heure lisible. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes debout dans un intérieur neutre discutent en consultant une petite note. Une femme adulte aux cheveux noirs ondulés et lunettes rondes, peau claire avec taches de rousseur, pull mauve et pantalon brun, tient une note papier entièrement muette. Un homme plus âgé aux cheveux gris longs attachés, peau brune et veste ocre, montre la note d’un doigt. Ils échangent un regard pendant la discussion, corps entiers et mains distinctes. Aucun dentiste ni fauteuil dentaire, aucun calendrier, date, heure, horloge ou pictogramme de dent : le rendez-vous est évoqué, pas en cours.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1"
+    },
+    {
+      "id": "scene-reussir-a1-19-01-carte-identite-cinema",
+      "desc": "Un spectateur adulte présente sa carte d’identité à une personne au guichet d’un cinéma. Le spectateur a la peau mate, le visage étroit et des cheveux courts très bouclés ; au guichet, la personne a des cheveux gris et porte un appareil auditif discret. La carte est visible de dos, sans date ni profil lisible. Cadrer les deux personnes sans posture d’affrontement. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9"
+    },
+    {
+      "id": "scene-reussir-a1-23-01-bus-halles",
+      "desc": "À un poteau d’arrêt de bus, une personne adulte à la peau sombre, au visage rond et aux cheveux rasés demande un renseignement à une femme âgée mince, aux cheveux blancs ondulés. La femme indique l’affichage des lignes. L’arrêt se distingue d’une gare ferroviaire. Aucun numéro ni destination lisible. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À un poteau d’arrêt de bus en bord de rue, une femme adulte à la peau sombre, visage rond et cheveux rasés, manteau bleu cobalt et pantalon beige, demande un renseignement à une femme âgée mince à la peau claire, cheveux blancs ondulés, manteau rose pâle et pantalon anthracite. La dame montre l’affichage muet des lignes et regarde la voyageuse qui l’écoute. Corps entiers et pieds sur le trottoir ; bus urbain en arrière-plan, pas de voie ferrée ni gare ni mairie. Aucun numéro de ligne, destination, plan chiffré, horaire ou nom de ville.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3"
+    },
+    {
+      "id": "scene-reussir-a1-51-02-bus-place-mairie",
+      "desc": "Deux personnes devant un arrêt de bus sur une place dominée par la façade d’une mairie. Une personne adulte de petite taille à la peau claire, aux cheveux noirs sous un bonnet, demande son chemin. L’autre, plus grande, cheveux bruns tressés et peau mate, montre le poteau d’arrêt. Aucune université placée sur la place ni numéro lisible. Faire de la place et du bâtiment municipal les indices qui distinguent cet échange des autres arrêts. Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "type": "Scène",
+      "seed": null,
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "refs": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes devant le poteau d’un arrêt de bus sur une place municipale. Un homme adulte de petite taille à la peau claire, cheveux noirs sous un bonnet rouille, manteau bleu pétrole et pantalon brun, demande son chemin. Une femme plus grande à la peau mate, longs cheveux bruns tressés et veste crème, lui montre le poteau en échangeant un regard. Derrière eux la façade d’une mairie avec le seul mot MAIRIE ; pas de drapeau national ni université visible. Corps entiers, espace de circulation réel, aucun numéro ni horaire sur le poteau, pas de gare ferroviaire.",
+      "status": "visually_reviewed",
+      "source": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802"
+    }
+  ],
+  "planned_choices": [],
+  "published_images": [
+    {
+      "id": "scene-reussir-a1-07-01-horaire-train-rennes",
+      "label": "Demander un horaire dans une gare",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une femme adulte à la peau brune, au visage long et aux cheveux poivre et sel courts porte un manteau bordeaux et tient son petit sac de voyage. Elle demande un horaire à un homme adulte de forte corpulence, aux cheveux très courts, dans un fauteuil roulant manuel entièrement visible. Il lui désigne un tableau ferroviaire muet. Ils se regardent en parlant. Hall de gare réel avec départ de quai et train visible derrière des vitrages ; pas de guichet de vente au premier plan.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-07-01-horaire-train-rennes-20261129.png",
+      "source_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "bytes": 2871846,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-08-01-paiement-monnaie-boutique",
+      "label": "Une caissière rend la monnaie à un client",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une caissière âgée à la peau claire, cheveux gris courts, lunettes rectangulaires et gilet violet rend de petites pièces anonymes à un client masculin grand et mince à la peau sombre, cheveux tressés attachés, veste bleu marine. Ils se regardent pendant que les pièces passent d’une main à l’autre. Petite boutique ordinaire avec comptoir court, vue de trois quarts pour montrer les deux corps et les pieds ou leurs occultations naturelles derrière le comptoir. Aucune nourriture de marché ni carte bancaire.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-08-01-paiement-monnaie-boutique-20261129.png",
+      "source_sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "bytes": 2630517,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "La caissière âgée rend de petites pièces sans valeur lisible à un client masculin ; madame et monsieur du dialogue sont respectés. Les deux se regardent. Le client est entier ; les jambes de la caissière sont naturellement masquées par le comptoir plein, sans anatomie inventée en transparence. Aucun prix ni montant.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-09-01-fraises-pommes-prix",
+      "label": "Comparer des fraises et des pommes au marché",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Devant deux cageots séparés de fraises et de pommes sur un étal, deux clients adultes discutent. Un homme petit et rond, cheveux noirs raides et peau brune dorée, montre les pommes ; une femme aux cheveux roux bouclés, peau claire, visage anguleux et manteau turquoise regarde les fruits puis son ami. Les deux sont du même côté client, aucun vendeur derrière l’étal. Corps entiers, mouvement de discussion, fruits distincts et sans étiquette.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-09-01-fraises-pommes-prix-20261129.png",
+      "source_sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "bytes": 2985428,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes du même côté de l’étal discutent en regardant les fruits et en échangeant un regard. Fraises et pommes sont séparées, aucun vendeur supposé entre eux, aucun prix ou écriteau. Corps, pieds et mains cohérents.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-10-01-billet-train-bordeaux",
+      "label": "Demander un billet au guichet ferroviaire",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une voyageuse adulte au visage rond, à la peau mate et aux cheveux bruns ondulés, en veste vert sauge et sac à dos ocre, demande un billet à un agent masculin de gare à la peau claire, cheveux noirs courts, lunettes fines et gilet gris. Guichet ferroviaire avec pictogramme de train sans texte ni écran de prix. L’agent écoute et pose sa question, aucun billet n’est déjà tendu. Guichet court de trois quarts avec côté dégagé, appuis et bas des jambes plausibles ; deux personnes se regardant. Pas de fauteuil roulant ni grand tableau d’horaires au premier plan.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-10-01-billet-train-bordeaux-20261129.png",
+      "source_sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "bytes": 2680126,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "La voyageuse et l’agent se parlent et se regardent au guichet signalé par un pictogramme ferroviaire. Aucun billet déjà remis, prix, date ou horaire lisible. La voyageuse est entière, le bas du corps de l’agent est naturellement masqué par le guichet.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-11-01-pommes-de-terre-marche",
+      "label": "Commander des pommes de terre au marché",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Un client masculin adulte de corpulence moyenne, peau claire et cheveux blonds très courts, en pull corail et pantalon gris, commande à une vendeuse adulte à la peau foncée, cheveux naturels courts et tablier vert. Elle remplit un sac en papier de pommes de terre près d’une balance de marché, en regardant le client. Seulement des pommes de terre bien identifiables à l’avant ; autres légumes discrets à l’arrière. Aucun téléphone, aucune fraise, aucun chiffre sur la balance. Corps entiers et positions naturelles de part et d’autre d’un étal court.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-11-01-pommes-de-terre-marche-20261129.png",
+      "source_sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "bytes": 2973659,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Un client masculin commande à une vendeuse qui remplit un sac de pommes de terre près d’une balance muette. Les genres explicites madame et monsieur sont respectés. Les deux personnes se regardent, leurs pieds et mains sont visibles et plausibles ; aucun prix ou poids écrit.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-12-01-choisir-chaussettes",
+      "label": "Choisir des chaussettes de couleurs",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes discutent au rayon des chaussettes. Une femme à la peau brune, coupe au carré noir et lunettes ovales, veste prune et pantalon beige, désigne des chaussettes de couleurs. Un homme élancé aux cheveux châtains bouclés, peau claire, veste jaune et pantalon bleu tient une paire et regarde sa compagne. Plusieurs paires pendues naturellement à un présentoir, sans rangement en groupe à compter, sans prix ni texte. Montrer les gestes de choix et leurs corps entiers. Aucun paiement ni comptoir de caisse.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-12-01-choisir-chaussettes-20261129.png",
+      "source_sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "bytes": 2672899,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes aux silhouettes et coiffures distinctes échangent devant un présentoir de nombreuses paires colorées ; l’un en tient une et l’autre les désigne. Corps entiers, pas de passage en caisse, aucun prix. Le rayonnage n’indique pas le nombre de paires achetées dans le dialogue.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-13-01-verifier-addition-restaurant",
+      "label": "Vérifier une addition au restaurant",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À la caisse d’un restaurant, un serveur masculin chauve et corpulent, peau mate et tablier bleu, vérifie une addition papier sans aucune inscription lisible. Une cliente adulte à la peau noire, visage ovale, cheveux attachés en chignon et veste terracotta lui montre le papier du doigt ; son compagnon adulte à la peau claire, cheveux châtains et pull gris attend à ses côtés. Les trois se regardent dans un échange calme. Papier en cours de vérification, aucun argent ni carte tendu. Vue assez large pour voir les trois corps et pieds autour d’un petit pupitre de caisse ; tables de restaurant au fond.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-13-01-verifier-addition-restaurant-20261129.png",
+      "source_sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "bytes": 2771629,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux clients et un serveur sont visibles en entier, en discussion calme autour d’une addition tenue par le serveur. La cliente la désigne, les mains et appuis sont plausibles ; aucun paiement engagé, aucun montant ou chiffre lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-15-01-noter-rendez-vous-dentiste",
+      "label": "Consulter une note de rendez-vous ensemble",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes debout dans un intérieur neutre discutent en consultant une petite note. Une femme adulte aux cheveux noirs ondulés et lunettes rondes, peau claire avec taches de rousseur, pull mauve et pantalon brun, tient une note papier entièrement muette. Un homme plus âgé aux cheveux gris longs attachés, peau brune et veste ocre, montre la note d’un doigt. Ils échangent un regard pendant la discussion, corps entiers et mains distinctes. Aucun dentiste ni fauteuil dentaire, aucun calendrier, date, heure, horloge ou pictogramme de dent : le rendez-vous est évoqué, pas en cours.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-15-01-noter-rendez-vous-dentiste-20261129.png",
+      "source_sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "bytes": 2438414,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes entiers consultent une note papier muette en se parlant et se regardant. L’homme plus âgé la désigne. Aucun dentiste présent, aucune consultation en cours ni calendrier ou date affichée : le rendez-vous reste un sujet évoqué.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-19-01-carte-identite-cinema",
+      "label": "Présenter sa carte d’identité au cinéma",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-19-01-carte-identite-cinema-20261129.png",
+      "source_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "bytes": 2301383,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Le jeune spectateur adulte montre une carte de dos au contrôleur masculin à cheveux gris, conformément à je suis désolé. Les deux se regardent calmement, les corps et chaussures sont entiers, le comptoir et l’entrée de salle sont plausibles. Aucun âge, date, montant ou film réel écrit.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-51-02-bus-place-mairie",
+      "label": "Demander le bus sur la place de la mairie",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes devant le poteau d’un arrêt de bus sur une place municipale. Un homme adulte de petite taille à la peau claire, cheveux noirs sous un bonnet rouille, manteau bleu pétrole et pantalon brun, demande son chemin. Une femme plus grande à la peau mate, longs cheveux bruns tressés et veste crème, lui montre le poteau en échangeant un regard. Derrière eux la façade d’une mairie avec le seul mot MAIRIE ; pas de drapeau national ni université visible. Corps entiers, espace de circulation réel, aucun numéro ni horaire sur le poteau, pas de gare ferroviaire.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-51-02-bus-place-mairie-20261129.png",
+      "source_sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "bytes": 2872334,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux adultes entiers échangent à un poteau d’arrêt devant une mairie ; le bâtiment municipal et le repère bus distinguent le lieu. La femme désigne l’arrêt, son interlocuteur tient un plan sans texte lisible. Aucun numéro de bus ni université à cet endroit ; seul le mot MAIRIE est affiché.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "scene-reussir-a1-23-01-bus-halles",
+      "label": "Demander quel bus prendre à un arrêt",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À un poteau d’arrêt de bus en bord de rue, une femme adulte à la peau sombre, visage rond et cheveux rasés, manteau bleu cobalt et pantalon beige, demande un renseignement à une femme âgée mince à la peau claire, cheveux blancs ondulés, manteau rose pâle et pantalon anthracite. La dame montre l’affichage muet des lignes et regarde la voyageuse qui l’écoute. Corps entiers et pieds sur le trottoir ; bus urbain en arrière-plan, pas de voie ferrée ni gare ni mairie. Aucun numéro de ligne, destination, plan chiffré, horaire ou nom de ville.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-23-01-bus-halles-20261129.png",
+      "source_sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "bytes": 2803872,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux femmes debout en entier échangent à un arrêt identifiable par le poteau, l’abri et le bus en arrière-plan. La femme âgée, appelée madame dans le dialogue, indique l’affichage muet et regarde son interlocutrice. Le décor est urbain, distinct de la place de la mairie ; aucun numéro, horaire ni destination lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    }
+  ],
+  "existing_reuses": [],
+  "trio_review_notes": {},
+  "ready_trios": [],
+  "summary": {
+    "target_scenes": 11,
+    "prepared_scenes": 11,
+    "activated_scenes": 11,
+    "activated_trios": 0,
+    "prepared_trios": 0,
+    "planned_new_images": 11,
+    "published_images": 11,
+    "images_still_to_finalize": 0,
+    "existing_distinct_reuses": 0
+  },
+  "remaining_asset_ids": [],
+  "scene_bindings": [
+    {
+      "id": "scene-reussir-a1-07-01-horaire-train-rennes",
+      "exercise": "tcf-reussir-delf-a1-07-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/lheure-du-prochain-train-pour-rennes.mp3",
+      "audioSha256": "eaeab383a9d61932d50f932676b62873afe4b9d2bb63b9b323061f6c8aacd873",
+      "transcription": "Le prochain train pour Rennes, s’il vous plaît ? — Vous avez le temps, c’est dans une heure. À 20 h 06, précisément.",
+      "sourceSha256": "6b1b2035c243118f2558beff8104554255d92e26ef2cbedee1cec69615f42436",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "themes": [
+        "transports"
+      ],
+      "sceneKey": "reussir-a1-horaire-train-rennes",
+      "category": "transports",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Une femme adulte à la peau brune, au visage long et aux cheveux poivre et sel courts porte un manteau bordeaux et tient son petit sac de voyage. Elle demande un horaire à un homme adulte de forte corpulence, aux cheveux très courts, dans un fauteuil roulant manuel entièrement visible. Il lui désigne un tableau ferroviaire muet. Ils se regardent en parlant. Hall de gare réel avec départ de quai et train visible derrière des vitrages ; pas de guichet de vente au premier plan.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "8cb978ec2300bcf4dfd307be496868ac8f98c047f18d4e45564261899c235c91"
+    },
+    {
+      "id": "scene-reussir-a1-08-01-paiement-monnaie-boutique",
+      "exercise": "tcf-reussir-delf-a1-08-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/un-paiement-en-especes-et-la-monnaie-rendue.mp3",
+      "audioSha256": "be9e7d7e36f9cc6b336036e70db0759ae33adc3f3c93992c5f6bf443d3db6363",
+      "transcription": "Merci, madame. Combien je vous dois ? — Ça fera 8 euros et 15 centimes, s’il vous plaît. — Je n’ai pas la monnaie. Voilà 20 euros. — 11 euros 85 qui font 20. Au revoir, monsieur.",
+      "sourceSha256": "713133f5ac3f55d4282f256981f8c12ac6608c5c94e0778be99e9ce6f81f4a64",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "themes": [
+        "achats"
+      ],
+      "sceneKey": "reussir-a1-paiement-monnaie-boutique",
+      "category": "magasins",
+      "documented_gender_evidence": [
+        "madame",
+        "monsieur"
+      ],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Une caissière âgée à la peau claire, cheveux gris courts, lunettes rectangulaires et gilet violet rend de petites pièces anonymes à un client masculin grand et mince à la peau sombre, cheveux tressés attachés, veste bleu marine. Ils se regardent pendant que les pièces passent d’une main à l’autre. Petite boutique ordinaire avec comptoir court, vue de trois quarts pour montrer les deux corps et les pieds ou leurs occultations naturelles derrière le comptoir. Aucune nourriture de marché ni carte bancaire.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "21c754cece6210c5a08b38e8d4157c855606189c2c41311c9803243bae12d6df"
+    },
+    {
+      "id": "scene-reussir-a1-09-01-fraises-pommes-prix",
+      "exercise": "tcf-reussir-delf-a1-09-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/comparer-le-prix-des-fraises-et-des-pommes.mp3",
+      "audioSha256": "6c4b72dcd779aa7154dda3ed4a96b72ed231a62a72df0d30547a2432eb00eb92",
+      "transcription": "Quoi ? Cinq euros le kilo de fraises ? C’est beaucoup trop cher ! Tu veux des pommes ? Regarde, elles sont à 2 euros 50 le kilo. — Oui, mais ce n’est pas pareil.",
+      "sourceSha256": "0e88cd2fba768bcadf07ed0775080fb3604fe3dcfcfda5f5afbf50fabd9d3e96",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "themes": [
+        "achats",
+        "alimentation"
+      ],
+      "sceneKey": "reussir-a1-fraises-pommes-prix",
+      "category": "magasins",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Devant deux cageots séparés de fraises et de pommes sur un étal, deux clients adultes discutent. Un homme petit et rond, cheveux noirs raides et peau brune dorée, montre les pommes ; une femme aux cheveux roux bouclés, peau claire, visage anguleux et manteau turquoise regarde les fruits puis son ami. Les deux sont du même côté client, aucun vendeur derrière l’étal. Corps entiers, mouvement de discussion, fruits distincts et sans étiquette.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "70bf9211fc439494dd0fc0389f3a436066660830851b9b99b38772fb87252cca"
+    },
+    {
+      "id": "scene-reussir-a1-10-01-billet-train-bordeaux",
+      "exercise": "tcf-reussir-delf-a1-10-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/reserver-un-billet-de-train-pour-bordeaux.mp3",
+      "audioSha256": "56cb70b6f0f0faeb3ebc4a9f19c25fc1bbe4908398cb820fc4ae57c19dc3f481",
+      "transcription": "Un billet pour Bordeaux, s’il vous plaît. — Un aller-retour ? — Oui. Je pars demain et reviens vendredi. — Ça fait 98 euros, s’il vous plaît.",
+      "sourceSha256": "a51c50abc6e65d865c6314606c734064b02451037f9782143c387abe63e3f7cf",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "themes": [
+        "transports",
+        "achats"
+      ],
+      "sceneKey": "reussir-a1-billet-train-bordeaux",
+      "category": "transports",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Une voyageuse adulte au visage rond, à la peau mate et aux cheveux bruns ondulés, en veste vert sauge et sac à dos ocre, demande un billet à un agent masculin de gare à la peau claire, cheveux noirs courts, lunettes fines et gilet gris. Guichet ferroviaire avec pictogramme de train sans texte ni écran de prix. L’agent écoute et pose sa question, aucun billet n’est déjà tendu. Guichet court de trois quarts avec côté dégagé, appuis et bas des jambes plausibles ; deux personnes se regardant. Pas de fauteuil roulant ni grand tableau d’horaires au premier plan.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "3a05276f9df582bb01f1f70a60301542a94cd113b83842f99f5d74c07deafcb6"
+    },
+    {
+      "id": "scene-reussir-a1-11-01-pommes-de-terre-marche",
+      "exercise": "tcf-reussir-delf-a1-11-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/des-pommes-de-terre-vendues-au-kilo.mp3",
+      "audioSha256": "0ba3b103380a2a9f3fc0d3c1c8585acc1d5c6d93d85919d6ddc51cc1cc98de23",
+      "transcription": "Bonjour, madame. Trois kilos de pommes de terre, s’il vous plaît. — À deux euros le kilo, ça fait six euros, monsieur. — Merci.",
+      "sourceSha256": "398634d105142b52ce633f1ebeafedf479bc532788d9a828dd66cdd0f76d91df",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "themes": [
+        "achats",
+        "alimentation"
+      ],
+      "sceneKey": "reussir-a1-pommes-de-terre-marche",
+      "category": "magasins",
+      "documented_gender_evidence": [
+        "madame",
+        "monsieur"
+      ],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Un client masculin adulte de corpulence moyenne, peau claire et cheveux blonds très courts, en pull corail et pantalon gris, commande à une vendeuse adulte à la peau foncée, cheveux naturels courts et tablier vert. Elle remplit un sac en papier de pommes de terre près d’une balance de marché, en regardant le client. Seulement des pommes de terre bien identifiables à l’avant ; autres légumes discrets à l’arrière. Aucun téléphone, aucune fraise, aucun chiffre sur la balance. Corps entiers et positions naturelles de part et d’autre d’un étal court.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "d098b79a6090c777f09e0b4ed342d3c773321d4d32ec111f511dc4444ba10d06"
+    },
+    {
+      "id": "scene-reussir-a1-12-01-choisir-chaussettes",
+      "exercise": "tcf-reussir-delf-a1-12-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/un-choix-au-rayon-des-chaussettes.mp3",
+      "audioSha256": "67af867f30a305aeb6d1845a17c7a31561d54b419b12146f87ec751b019f394d",
+      "transcription": "Mais tu n’as pas besoin de toutes ces chaussettes ! Deux paires suffisent. — Non, je les prends de toutes les couleurs. J’achète donc les cinq paires.",
+      "sourceSha256": "12feff6ff2616b95e2a69a117f027e266f9ca7cf0e5f61fcb847fdb80f22e0ed",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "themes": [
+        "achats",
+        "vetements"
+      ],
+      "sceneKey": "reussir-a1-choisir-chaussettes",
+      "category": "magasins",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Deux adultes discutent au rayon des chaussettes. Une femme à la peau brune, coupe au carré noir et lunettes ovales, veste prune et pantalon beige, désigne des chaussettes de couleurs. Un homme élancé aux cheveux châtains bouclés, peau claire, veste jaune et pantalon bleu tient une paire et regarde sa compagne. Plusieurs paires pendues naturellement à un présentoir, sans rangement en groupe à compter, sans prix ni texte. Montrer les gestes de choix et leurs corps entiers. Aucun paiement ni comptoir de caisse.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "d543ff964cf0f1ce5bc6781529e2de78dc3e3b6b4d1ab55c5cb18c7d01675779"
+    },
+    {
+      "id": "scene-reussir-a1-13-01-verifier-addition-restaurant",
+      "exercise": "tcf-reussir-delf-a1-13-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/une-addition-corrigee-au-restaurant.mp3",
+      "audioSha256": "2faa4596a7638ada5cc46fe74cf485d67125a5ef3d1a463f2902038efc302afc",
+      "transcription": "Trois formules à six euros, ça fera 18 euros, s’il vous plaît. — Non, nous avons pris deux formules seulement, et à huit euros. — Ah oui, pardon. Alors 16 euros, s’il vous plaît.",
+      "sourceSha256": "746bece8fc5f6eb50ac68d54cee5d3cc89b4b122db6c6831102791ce1ea33e97",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "themes": [
+        "alimentation",
+        "achats"
+      ],
+      "sceneKey": "reussir-a1-verifier-addition-restaurant",
+      "category": "lieux-publics",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 3,
+      "casting_and_action": "À la caisse d’un restaurant, un serveur masculin chauve et corpulent, peau mate et tablier bleu, vérifie une addition papier sans aucune inscription lisible. Une cliente adulte à la peau noire, visage ovale, cheveux attachés en chignon et veste terracotta lui montre le papier du doigt ; son compagnon adulte à la peau claire, cheveux châtains et pull gris attend à ses côtés. Les trois se regardent dans un échange calme. Papier en cours de vérification, aucun argent ni carte tendu. Vue assez large pour voir les trois corps et pieds autour d’un petit pupitre de caisse ; tables de restaurant au fond.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "975da4b2466a7772ea3c1837ff76f20a4f043c072769e7fd268cfbca659b3781"
+    },
+    {
+      "id": "scene-reussir-a1-15-01-noter-rendez-vous-dentiste",
+      "exercise": "tcf-reussir-delf-a1-15-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/retrouver-le-bon-rendez-vous-chez-le-dentiste.mp3",
+      "audioSha256": "ad3819bdbc972b0b1c92197706aa1b8ac3978aa3d7c9c6c4fdc8ce2e7f921110",
+      "transcription": "Tu te souviens de la date du rendez-vous chez le dentiste ? — Oui, c’est le 25 mars, je crois. — Vendredi ? Mais c’est samedi, le rendez-vous ! — Le 26, alors ? — Ah oui, regarde, je l’avais noté. C’est le samedi 26 mars, à 16 heures.",
+      "sourceSha256": "1cbb87712ddcdd2d2ca886eaa1cecf33d70845ceaa3bec1e803ed62a68fdbe88",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "themes": [
+        "sante",
+        "vie-quotidienne"
+      ],
+      "sceneKey": "reussir-a1-noter-rendez-vous-dentiste",
+      "category": "sante",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Deux adultes debout dans un intérieur neutre discutent en consultant une petite note. Une femme adulte aux cheveux noirs ondulés et lunettes rondes, peau claire avec taches de rousseur, pull mauve et pantalon brun, tient une note papier entièrement muette. Un homme plus âgé aux cheveux gris longs attachés, peau brune et veste ocre, montre la note d’un doigt. Ils échangent un regard pendant la discussion, corps entiers et mains distinctes. Aucun dentiste ni fauteuil dentaire, aucun calendrier, date, heure, horloge ou pictogramme de dent : le rendez-vous est évoqué, pas en cours.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "e03b7cad8f820bc689f5f9dd9b18ea14fb8aaba370ebcb1e879962608a57a680"
+    },
+    {
+      "id": "scene-reussir-a1-19-01-carte-identite-cinema",
+      "exercise": "tcf-reussir-delf-a1-19-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/lage-minimum-pour-voir-le-film.mp3",
+      "audioSha256": "ec2b243aa73ab8ceecd4b20ba8e084898c557df1d1e03d0f984e1d9bc569d921",
+      "transcription": "Je suis désolé, mais ce film est violent. Il est interdit aux moins de 16 ans. — Mais j’ai 20 ans ! Regardez ma carte d’identité.",
+      "sourceSha256": "4277197f52c21d57a67eb89d6b8d1c6d5ca0d39bfef619df0dd7977dc98f2604",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "themes": [
+        "loisirs"
+      ],
+      "sceneKey": "reussir-a1-carte-identite-cinema",
+      "category": "loisirs",
+      "documented_gender_evidence": [
+        "Je suis désolé"
+      ],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "a1baaea55ff178190a893f5f5c33050db58904dc2d33460d4cdba03c828ee90e"
+    },
+    {
+      "id": "scene-reussir-a1-23-01-bus-halles",
+      "exercise": "tcf-reussir-delf-a1-23-01",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/le-bus-a-prendre-pour-aller-aux-halles.mp3",
+      "audioSha256": "b619fc49461858fa496fe0d86ed96655ae64fceafe6b9d161cd1c7afba092acd",
+      "transcription": "Pardon, madame, pour aller vers les Halles, je dois prendre quel bus ? — Le numéro 4. — Ce n’est pas le numéro 8 ? — Pas du tout. Pour aller aux Halles, il faut prendre le bus numéro 4.",
+      "sourceSha256": "4a297052b2839869c9edb3b4911c458071af723e2ea1b865c4a4e08658b9c4b3",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "themes": [
+        "transports"
+      ],
+      "sceneKey": "reussir-a1-bus-halles",
+      "category": "transports",
+      "documented_gender_evidence": [
+        "madame"
+      ],
+      "visible_interlocutors": 2,
+      "casting_and_action": "À un poteau d’arrêt de bus en bord de rue, une femme adulte à la peau sombre, visage rond et cheveux rasés, manteau bleu cobalt et pantalon beige, demande un renseignement à une femme âgée mince à la peau claire, cheveux blancs ondulés, manteau rose pâle et pantalon anthracite. La dame montre l’affichage muet des lignes et regarde la voyageuse qui l’écoute. Corps entiers et pieds sur le trottoir ; bus urbain en arrière-plan, pas de voie ferrée ni gare ni mairie. Aucun numéro de ligne, destination, plan chiffré, horaire ou nom de ville.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "1296ad7bfc290f265e663bb84411c4ddd00d4f924d9b03849c61c29086f7b555"
+    },
+    {
+      "id": "scene-reussir-a1-51-02-bus-place-mairie",
+      "exercise": "tcf-reussir-delf-a1-51-02",
+      "dialogue": 1,
+      "audio": "/lib/audio/tcf/co/reussir-delf-a1/le-bus-10-depuis-la-place-de-la-mairie.mp3",
+      "audioSha256": "1cafe63f1599f2fd6eda2f90f3c5bf80789d13b36b757b3d8b3eb0f50ed18e68",
+      "transcription": "Pour aller à l’université, je peux prendre quel bus ? — C’est le numéro 10. Tu peux le prendre place de la mairie et il s’arrête juste en face de l’université.",
+      "sourceSha256": "27c0cd32b7ef72f2eac121509b22fe8b9b40b62bd83c49cbb76f900f389d1e38",
+      "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "themes": [
+        "transports",
+        "ville"
+      ],
+      "sceneKey": "reussir-a1-bus-place-mairie",
+      "category": "transports",
+      "documented_gender_evidence": [],
+      "visible_interlocutors": 2,
+      "casting_and_action": "Deux adultes devant le poteau d’un arrêt de bus sur une place municipale. Un homme adulte de petite taille à la peau claire, cheveux noirs sous un bonnet rouille, manteau bleu pétrole et pantalon brun, demande son chemin. Une femme plus grande à la peau mate, longs cheveux bruns tressés et veste crème, lui montre le poteau en échangeant un regard. Derrière eux la façade d’une mairie avec le seul mot MAIRIE ; pas de drapeau national ni université visible. Corps entiers, espace de circulation réel, aucun numéro ni horaire sur le poteau, pas de gare ferroviaire.",
+      "bank": "src/tcf/content/a0-a1/co.json",
+      "exercise_sha256": "0d79970dcb3210701481b605a635eb5e8bb2370b88e2c590117f64e61b17d5e7"
+    }
+  ],
+  "source_bank_sha256": {
+    "src/tcf/content/a2-b1/co.json": "db77d2e5f738daff5f9fecc8f0fcb96edcd83a31e313d0a2d6e7ee62c6ddf823",
+    "src/tcf/content/a2-b1/ce.json": "28a0d9a038e8dd75c4663dfff7272d7eda5a3fde8b22c7e1d19eada2361d6dfd",
+    "src/tcf/content/a1-a2/co.json": "f05ebee90c4e77f4071777326bdffa04e6f7eaec10eb14713a1e09c06b9c1647",
+    "src/tcf/content/a1-a2/ce.json": "cabee20f77f4b40b673ee1ab56165450405153f072e96345638a3f1c1ce020e1",
+    "src/tcf/content/a0-a1/co.json": "fdb63d7b896322a9d87c8cbbd18a89653a6780209c72fbd29a575c99674487cc",
+    "src/tcf/content/a0-a1/ce.json": "f6c1ce6ac565512f0e136454122fb2c110d8e12985b453f7f38694d7495c4e89"
+  },
+  "publication_journal": [
+    {
+      "id": "scene-reussir-a1-07-01-horaire-train-rennes",
+      "label": "Demander un horaire dans une gare",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une femme adulte à la peau brune, au visage long et aux cheveux poivre et sel courts porte un manteau bordeaux et tient son petit sac de voyage. Elle demande un horaire à un homme adulte de forte corpulence, aux cheveux très courts, dans un fauteuil roulant manuel entièrement visible. Il lui désigne un tableau ferroviaire muet. Ils se regardent en parlant. Hall de gare réel avec départ de quai et train visible derrière des vitrages ; pas de guichet de vente au premier plan.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-07-01-horaire-train-rennes-20261129.png",
+      "source_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+      "bytes": 2871846,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "Deux adultes fictifs se regardent et échangent devant un tableau muet dans une gare. Le fauteuil roulant manuel, ses roues, les repose-pieds et les chaussures sont entiers ; les gestes et les appuis sont cohérents. Aucun horaire, ville ou numéro lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gare",
+        "horaire",
+        "train",
+        "renseignement",
+        "fauteuil roulant"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-08-01-paiement-monnaie-boutique",
+      "label": "Une caissière rend la monnaie à un client",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une caissière âgée à la peau claire, cheveux gris courts, lunettes rectangulaires et gilet violet rend de petites pièces anonymes à un client masculin grand et mince à la peau sombre, cheveux tressés attachés, veste bleu marine. Ils se regardent pendant que les pièces passent d’une main à l’autre. Petite boutique ordinaire avec comptoir court, vue de trois quarts pour montrer les deux corps et les pieds ou leurs occultations naturelles derrière le comptoir. Aucune nourriture de marché ni carte bancaire.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-08-01-paiement-monnaie-boutique-20261129.png",
+      "source_sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+      "bytes": 2630517,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "La caissière âgée rend de petites pièces sans valeur lisible à un client masculin ; madame et monsieur du dialogue sont respectés. Les deux se regardent. Le client est entier ; les jambes de la caissière sont naturellement masquées par le comptoir plein, sans anatomie inventée en transparence. Aucun prix ni montant.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "boutique",
+        "caissière",
+        "client",
+        "monnaie",
+        "paiement"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-09-01-fraises-pommes-prix",
+      "label": "Comparer des fraises et des pommes au marché",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Devant deux cageots séparés de fraises et de pommes sur un étal, deux clients adultes discutent. Un homme petit et rond, cheveux noirs raides et peau brune dorée, montre les pommes ; une femme aux cheveux roux bouclés, peau claire, visage anguleux et manteau turquoise regarde les fruits puis son ami. Les deux sont du même côté client, aucun vendeur derrière l’étal. Corps entiers, mouvement de discussion, fruits distincts et sans étiquette.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-09-01-fraises-pommes-prix-20261129.png",
+      "source_sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+      "bytes": 2985428,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes du même côté de l’étal discutent en regardant les fruits et en échangeant un regard. Fraises et pommes sont séparées, aucun vendeur supposé entre eux, aucun prix ou écriteau. Corps, pieds et mains cohérents.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "marché",
+        "fraises",
+        "pommes",
+        "clients",
+        "discussion"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-10-01-billet-train-bordeaux",
+      "label": "Demander un billet au guichet ferroviaire",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Une voyageuse adulte au visage rond, à la peau mate et aux cheveux bruns ondulés, en veste vert sauge et sac à dos ocre, demande un billet à un agent masculin de gare à la peau claire, cheveux noirs courts, lunettes fines et gilet gris. Guichet ferroviaire avec pictogramme de train sans texte ni écran de prix. L’agent écoute et pose sa question, aucun billet n’est déjà tendu. Guichet court de trois quarts avec côté dégagé, appuis et bas des jambes plausibles ; deux personnes se regardant. Pas de fauteuil roulant ni grand tableau d’horaires au premier plan.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-10-01-billet-train-bordeaux-20261129.png",
+      "source_sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+      "bytes": 2680126,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "La voyageuse et l’agent se parlent et se regardent au guichet signalé par un pictogramme ferroviaire. Aucun billet déjà remis, prix, date ou horaire lisible. La voyageuse est entière, le bas du corps de l’agent est naturellement masqué par le guichet.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gare",
+        "guichet",
+        "billet de train",
+        "voyageuse",
+        "agent"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-11-01-pommes-de-terre-marche",
+      "label": "Commander des pommes de terre au marché",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Un client masculin adulte de corpulence moyenne, peau claire et cheveux blonds très courts, en pull corail et pantalon gris, commande à une vendeuse adulte à la peau foncée, cheveux naturels courts et tablier vert. Elle remplit un sac en papier de pommes de terre près d’une balance de marché, en regardant le client. Seulement des pommes de terre bien identifiables à l’avant ; autres légumes discrets à l’arrière. Aucun téléphone, aucune fraise, aucun chiffre sur la balance. Corps entiers et positions naturelles de part et d’autre d’un étal court.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-11-01-pommes-de-terre-marche-20261129.png",
+      "source_sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+      "bytes": 2973659,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Un client masculin commande à une vendeuse qui remplit un sac de pommes de terre près d’une balance muette. Les genres explicites madame et monsieur sont respectés. Les deux personnes se regardent, leurs pieds et mains sont visibles et plausibles ; aucun prix ou poids écrit.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "marché",
+        "pommes de terre",
+        "client",
+        "vendeuse",
+        "balance"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-12-01-choisir-chaussettes",
+      "label": "Choisir des chaussettes de couleurs",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes discutent au rayon des chaussettes. Une femme à la peau brune, coupe au carré noir et lunettes ovales, veste prune et pantalon beige, désigne des chaussettes de couleurs. Un homme élancé aux cheveux châtains bouclés, peau claire, veste jaune et pantalon bleu tient une paire et regarde sa compagne. Plusieurs paires pendues naturellement à un présentoir, sans rangement en groupe à compter, sans prix ni texte. Montrer les gestes de choix et leurs corps entiers. Aucun paiement ni comptoir de caisse.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-12-01-choisir-chaussettes-20261129.png",
+      "source_sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+      "bytes": 2672899,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes aux silhouettes et coiffures distinctes échangent devant un présentoir de nombreuses paires colorées ; l’un en tient une et l’autre les désigne. Corps entiers, pas de passage en caisse, aucun prix. Le rayonnage n’indique pas le nombre de paires achetées dans le dialogue.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "magasin",
+        "chaussettes",
+        "couleurs",
+        "clients",
+        "choix"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-13-01-verifier-addition-restaurant",
+      "label": "Vérifier une addition au restaurant",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À la caisse d’un restaurant, un serveur masculin chauve et corpulent, peau mate et tablier bleu, vérifie une addition papier sans aucune inscription lisible. Une cliente adulte à la peau noire, visage ovale, cheveux attachés en chignon et veste terracotta lui montre le papier du doigt ; son compagnon adulte à la peau claire, cheveux châtains et pull gris attend à ses côtés. Les trois se regardent dans un échange calme. Papier en cours de vérification, aucun argent ni carte tendu. Vue assez large pour voir les trois corps et pieds autour d’un petit pupitre de caisse ; tables de restaurant au fond.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-13-01-verifier-addition-restaurant-20261129.png",
+      "source_sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+      "bytes": 2771629,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux clients et un serveur sont visibles en entier, en discussion calme autour d’une addition tenue par le serveur. La cliente la désigne, les mains et appuis sont plausibles ; aucun paiement engagé, aucun montant ou chiffre lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "restaurant",
+        "addition",
+        "serveur",
+        "clients",
+        "vérification"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-15-01-noter-rendez-vous-dentiste",
+      "label": "Consulter une note de rendez-vous ensemble",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes debout dans un intérieur neutre discutent en consultant une petite note. Une femme adulte aux cheveux noirs ondulés et lunettes rondes, peau claire avec taches de rousseur, pull mauve et pantalon brun, tient une note papier entièrement muette. Un homme plus âgé aux cheveux gris longs attachés, peau brune et veste ocre, montre la note d’un doigt. Ils échangent un regard pendant la discussion, corps entiers et mains distinctes. Aucun dentiste ni fauteuil dentaire, aucun calendrier, date, heure, horloge ou pictogramme de dent : le rendez-vous est évoqué, pas en cours.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-15-01-noter-rendez-vous-dentiste-20261129.png",
+      "source_sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+      "bytes": 2438414,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adultes entiers consultent une note papier muette en se parlant et se regardant. L’homme plus âgé la désigne. Aucun dentiste présent, aucune consultation en cours ni calendrier ou date affichée : le rendez-vous reste un sujet évoqué.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "rendez-vous",
+        "note",
+        "discussion",
+        "deux adultes"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-19-01-carte-identite-cinema",
+      "label": "Présenter sa carte d’identité au cinéma",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Au guichet d’un cinéma, un jeune spectateur adulte d’environ vingt ans, peau mate, visage étroit, cheveux très courts très bouclés et veste vert foncé, présente sa carte d’identité au contrôleur masculin aux cheveux gris, peau claire, gilet bleu et appareil auditif discret. La carte est tenue de dos, sans texte ni chiffre. Les deux se regardent calmement. Comptoir court de côté et entrée de salle avec écran de cinéma esquissé au fond pour distinguer le lieu. Corps et appuis cohérents, pas de contrôle médical, pas d’affiche d’âge ni prix ni numéro de salle.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-19-01-carte-identite-cinema-20261129.png",
+      "source_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+      "bytes": 2301383,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Le jeune spectateur adulte montre une carte de dos au contrôleur masculin à cheveux gris, conformément à je suis désolé. Les deux se regardent calmement, les corps et chaussures sont entiers, le comptoir et l’entrée de salle sont plausibles. Aucun âge, date, montant ou film réel écrit.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "cinéma",
+        "carte d’identité",
+        "spectateur",
+        "contrôle"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-51-02-bus-place-mairie",
+      "label": "Demander le bus sur la place de la mairie",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. Deux adultes devant le poteau d’un arrêt de bus sur une place municipale. Un homme adulte de petite taille à la peau claire, cheveux noirs sous un bonnet rouille, manteau bleu pétrole et pantalon brun, demande son chemin. Une femme plus grande à la peau mate, longs cheveux bruns tressés et veste crème, lui montre le poteau en échangeant un regard. Derrière eux la façade d’une mairie avec le seul mot MAIRIE ; pas de drapeau national ni université visible. Corps entiers, espace de circulation réel, aucun numéro ni horaire sur le poteau, pas de gare ferroviaire.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-51-02-bus-place-mairie-20261129.png",
+      "source_sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+      "bytes": 2872334,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux adultes entiers échangent à un poteau d’arrêt devant une mairie ; le bâtiment municipal et le repère bus distinguent le lieu. La femme désigne l’arrêt, son interlocuteur tient un plan sans texte lisible. Aucun numéro de bus ni université à cet endroit ; seul le mot MAIRIE est affiché.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "bus",
+        "arrêt",
+        "mairie",
+        "place",
+        "renseignement"
+      ],
+      "reviewed_at": "2026-11-29T11:45:24.492212+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "scene-reussir-a1-23-01-bus-halles",
+      "label": "Demander quel bus prendre à un arrêt",
+      "path": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+      "prompt": "Créer UNE SEULE illustration individuelle complète, fichier PNG natif 1448 x 1086, paysage exact 4:3. Style peint semi-réaliste TCF des références : peinture numérique mate, modelés doux, contours fins, couleurs naturelles, personnages aux proportions adultes naturelles et visages variés. Pas de photo, pas de rendu 3D, pas de dessin animé ni anime, pas de grain de papier ou de brillance artificielle. Reprendre seulement la manière de peindre des références, sans reprendre leur décor, leurs personnages, leur mobilier, leurs instruments ou leurs fleurs. Aucun collage, aucune séparation, aucun triptyque, aucune bordure ni texte de consigne. Composition lisible et caméra assez reculée pour les corps entiers ; fauteuils roulants, jambes, pieds et aides à la mobilité entièrement dans le cadre lorsqu’ils sont visibles, appuis naturels, aucun membre qui traverse le mobilier. Tous les interlocuteurs principaux sont visibles et se parlent en se regardant ; un bref regard partagé sur un document est permis quand il constitue le geste. Au moins deux vrais interlocuteurs, pas une personne seule devant un décor. Aucun prix, somme, montant, pourcentage, chiffre d’horaire, date, jour ou mois dans le dessin. Les petits papiers et écrans sont muets. Aucun résultat de calcul, mot qui donne la réponse ou enseigne inventée. Apparences et tenues nouvelles propres à cet échange, aucun visage copié des références. À un poteau d’arrêt de bus en bord de rue, une femme adulte à la peau sombre, visage rond et cheveux rasés, manteau bleu cobalt et pantalon beige, demande un renseignement à une femme âgée mince à la peau claire, cheveux blancs ondulés, manteau rose pâle et pantalon anthracite. La dame montre l’affichage muet des lignes et regarde la voyageuse qui l’écoute. Corps entiers et pieds sur le trottoir ; bus urbain en arrière-plan, pas de voie ferrée ni gare ni mairie. Aucun numéro de ligne, destination, plan chiffré, horaire ou nom de ville.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/scene-reussir-a1-23-01-bus-halles-20261129.png",
+      "source_sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+      "bytes": 2803872,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "scenes-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Deux femmes debout en entier échangent à un arrêt identifiable par le poteau, l’abri et le bus en arrière-plan. La femme âgée, appelée madame dans le dialogue, indique l’affichage muet et regarde son interlocutrice. Le décor est urbain, distinct de la place de la mairie ; aucun numéro, horaire ni destination lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "bus",
+        "arrêt",
+        "renseignement",
+        "voyageuse",
+        "femme âgée"
+      ],
+      "reviewed_at": "2026-11-29T11:46:00.476997+00:00",
+      "rejected_generations": []
+    }
+  ],
+  "last_updated": "2026-11-29T11:46:00.476997+00:00",
+  "activation_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json",
+  "activated_at": "2026-11-29T11:47:42.727365+00:00"
+}

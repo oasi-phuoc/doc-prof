@@ -9,7 +9,7 @@
     "scenario_bound": 96,
     "scenario_pending": 0,
     "prior_bound": 21,
-    "total_bound": 117,
+    "total_bound": 128,
     "decisions": {
       "keep_message_announcement_or_discourse": 188,
       "keep_temporal_exchange": 4,
@@ -69,7 +69,8 @@
     "final_framing_corrections_20261115": 21,
     "user_accepted_scene_bindings": 79,
     "requested_detail_replacements_20261120": 2,
-    "additional_variants_20261120": 10
+    "additional_variants_20261120": 10,
+    "supplemental_bound_scenes": 11
   },
   "supports": [
     {
@@ -9250,5 +9251,8 @@
     "off_frame_speaker_is_not_a_valid_workaround": true,
     "direct_audio_listening_available": false,
     "automatic_transcription_is_not_voice_gender_validation": true
-  }
+  },
+  "supplemental_registers": [
+    "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
+  ]
 }
