@@ -1,0 +1,98 @@
+{
+  "id": "qcm-corr19-003-service-taxi",
+  "desc": "Une station de taxis dans une rue urbaine, avec un taxi jaune entier près du trottoir, conducteur adulte visible à sa place avant, une cliente adulte avec une petite valise attendant à la portière arrière ouverte. Ils se regardent pendant la prise en charge. Le lumineux sur le toit est sans texte, aucune plaque ou enseigne lisible. Décor complet, cadrage large et traitement peint comparables aux intérieurs restaurant et hôtel proposés dans la question ; aucun panneau isolant le véhicule sur ivoire.",
+  "type": "Scène",
+  "seed": null,
+  "path": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+  ],
+  "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Une station de taxis dans une rue urbaine, avec un taxi jaune entier près du trottoir, conducteur adulte visible à sa place avant, une cliente adulte avec une petite valise attendant à la portière arrière ouverte. Ils se regardent pendant la prise en charge. Le lumineux sur le toit est sans texte, aucune plaque ou enseigne lisible. Décor complet, cadrage large et traitement peint comparables aux intérieurs restaurant et hôtel proposés dans la question ; aucun panneau isolant le véhicule sur ivoire.",
+  "status": "pending_generation",
+  "question_key": "delf-a1-2022-co-ex3-66#7",
+  "choice": 3,
+  "source_context": {
+    "index": 3,
+    "key": "delf-a1-2022-co-ex3-66#7",
+    "bank": "src/tcf/content/a0-a1/co.json",
+    "exercise": "delf-a1-2022-co-ex3-66",
+    "question": 7,
+    "level": "A0-A1",
+    "exercise_type": "complet",
+    "question_snapshot": {
+      "enonce": "Que faut-il aussi réserver pour demain ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Le restaurant",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Un hôtel"
+        },
+        {
+          "id": "c",
+          "texte": "Un taxi"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Le restaurant"
+        },
+        "qcm_image": {
+          "melanger": true,
+          "choix": [
+            {
+              "id": "a",
+              "correct": true,
+              "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+            },
+            {
+              "id": "b",
+              "image": "/lib/images/tcf/co/bg/hotel.webp"
+            },
+            {
+              "id": "c",
+              "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+            }
+          ]
+        }
+      }
+    },
+    "source": "Bonjour, c’est Arwa. Le directeur organise une\nréunion demain. Est-ce que tu peux appeler le\nresponsable de l’agence Boypower ? Son numéro\npersonnel est le 06.61.07.95.30. Il faut lui dire\nque la réunion va durer 45 minutes. Et merci de\nréserver aussi le restaurant pour demain !",
+    "source_sha256": "057f5a6302ef1f9fde19a49b5f70662dffabe21fc11a5b0809c2299fc16d2f3d",
+    "semantic_sha256": "b3a67cef93a340830c6f3f77da9b01c240381827c3cafb1f86be2ccfb18c0ef9",
+    "audio": "/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_66.mp3",
+    "audio_sha256": null,
+    "image_paths": [
+      "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+      "/lib/images/tcf/co/bg/hotel.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+    ],
+    "previous_audit_paths": [
+      "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+      "/lib/images/tcf/co/bg/hotel.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+    ],
+    "labels": [
+      "Le restaurant",
+      "Un hôtel",
+      "Un taxi"
+    ],
+    "reason": "Restaurant et hôtel sont des lieux peints ; le taxi est isolé. Présenter un contexte de prise en charge ou de réservation comparable."
+  },
+  "source_sha256": "d6a203379c6b70f7d8ba4c14328e28e177afb82a8f8040e0310e286ff5d35776",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "unreviewed",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Le cadrage coupe la roue avant et le pare-chocs du taxi. Reprendre une vue plus large et une distribution de personnages propre à cette scène.",
+  "rejected_at": "2026-11-29T12:06:40.023504+00:00"
+}

@@ -1,0 +1,15 @@
+{
+  "updated_at": "2026-11-29T12:15:30.328059+00:00",
+  "summary": {
+    "target_trios": 19,
+    "prepared_trios": 5,
+    "activated_trios": 0,
+    "planned_trios": 19,
+    "planned_new_images": 35,
+    "published_images": 16,
+    "images_still_to_finalize": 19,
+    "existing_distinct_reuses": 19
+  },
+  "human_audio_listening_performed": false,
+  "bank_image_forms_changed": false
+}

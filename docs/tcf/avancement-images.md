@@ -1,5 +1,7 @@
 # Avancement des illustrations CE / CO
 
+**29 novembre : correction des 19 trios de transport en cours.** 5 trios préparés et 16 nouveaux PNG natifs relus ; 19 fichiers restent à finaliser. Les choix déjà adaptés sont réutilisés ; l’activation attend la revue complète des trois réponses. Les onze scènes Réussir DELF A1 sont intégrées. [Préparation et décisions](corrections-transports-20261129-preparation.json).
+
 **29 novembre : onze scènes Réussir DELF A1 ajoutées aux scénarios.** Onze PNG natifs individuels en 4:3, deux interlocuteurs au minimum et apparences propres à chaque scène ; les rôles explicitement indiqués dans les paroles sont respectés. Les liaisons exactes aux transcriptions et MP3 sont vérifiées : 33 sélections manuelles sur les trois niveaux et 600 tirages mixtes passent. Les questions et MP3 sont conservés. [Images et sources](reussir-delf-a1-20261127/scenes-20261129-activation.json). Les 19 trios de transport signalés restent le chantier suivant.
 
 **29 novembre : les derniers trios historiques sont terminés et activés.** Les deux derniers lots couvrent 161 questions et 483 choix : 396 PNG natifs contrôlés, avec réutilisation des images adaptées de la banque. Chaque réponse dispose de son fichier individuel en 4:3, dans le style peint TCF validé. Les transcriptions, textes des questions, corrigés et MP3 restent inchangés. **Aucun trio ni image ne reste à finaliser dans ces lots.** [Compteurs et preuves](lots-images-20261124/progression-20261129.json).

@@ -1,0 +1,99 @@
+{
+  "id": "qcm-corr19-006-jeune-homme-ski",
+  "desc": "Représenter exactement le même jeune homme noir aux cheveux courts et au visage de la première référence de football, cette fois skiant sur de la neige. Vêtements de ski rouges et anthracite adaptés au froid, casque et lunettes, deux skis et deux bâtons entiers, appuis cohérents. Aucun visage féminin ni ballon ni vélo. Le visage doit rester reconnaissable dans cette variante sportive.",
+  "type": "Scène",
+  "seed": null,
+  "path": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+  ],
+  "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Représenter exactement le même jeune homme noir aux cheveux courts et au visage de la première référence de football, cette fois skiant sur de la neige. Vêtements de ski rouges et anthracite adaptés au froid, casque et lunettes, deux skis et deux bâtons entiers, appuis cohérents. Aucun visage féminin ni ballon ni vélo. Le visage doit rester reconnaissable dans cette variante sportive.",
+  "status": "pending_generation",
+  "question_key": "tcf-delf-actif-a1-048-01#1",
+  "choice": 3,
+  "source_context": {
+    "index": 6,
+    "key": "tcf-delf-actif-a1-048-01#1",
+    "bank": "src/tcf/content/a0-a1/co.json",
+    "exercise": "tcf-delf-actif-a1-048-01",
+    "question": 1,
+    "level": "A0-A1",
+    "exercise_type": "complet",
+    "question_snapshot": {
+      "enonce": "Quelle activité le jeune homme faisait-il ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Du vélo",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Du football"
+        },
+        {
+          "id": "c",
+          "texte": "Du ski"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Du vélo"
+        },
+        "qcm_image": {
+          "melanger": true,
+          "choix": [
+            {
+              "id": "a",
+              "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "image": "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+            },
+            {
+              "id": "c",
+              "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+            }
+          ]
+        }
+      }
+    },
+    "source": "Bonjour Monsieur. Bonjour jeune homme. Oh ! Qu’est-ce que vous avez là ? Je fais du vélo et voilà ! J’ai mal à la jambe, vous pouvez me donner des médicaments, s’il vous plaît ? Qu’est-ce que je vous donne ? J’ai besoin d’un désinfectant. J’ai ce produit. Il est très efficace. Quel est prix de ce flacon ? Il coûte 4,80 €. Et vous avez aussi des pansements ? Bien sûr. Voici les pansements. Ils sont à quel prix ? La boîte coûte 3,10 €. Il y a combien de pansements dans une boîte ? Il y a 10 pansements. Je peux prendre des comprimés aussi ? Oui, si vous avez mal vous pouvez prendre ces comprimés un le matin et un le soir. Merci, combien je vous dois en tout ? 10,10 € jeune homme. Voici les 10 € et les 10 centimes. Merci et au revoir. Au revoir.",
+    "source_sha256": "d37ea3f1997ab4712b96ed0bc9cd8ab797cfb3b28afb435004ec0aa78e6a6618",
+    "semantic_sha256": "ed530d26954fbdad521915e29cdb469da621e9aa48098366a68b3bfc00631618",
+    "audio": "/lib/audio/tcf/co/delf-actif-a1/a1-048-01.mp3",
+    "audio_sha256": null,
+    "image_paths": [
+      "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+    ],
+    "previous_audit_paths": [
+      "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp"
+    ],
+    "labels": [
+      "Du vélo",
+      "Du football",
+      "Du ski"
+    ],
+    "reason": "Le dialogue désigne un jeune homme. La cycliste représentée est une femme adulte. Reprendre le trio avec le même jeune homme dans les trois activités."
+  },
+  "source_sha256": "9ff122ad8777bbaa9c4027e2a04ce5c1b4689c2a537858c14507756ce051b0e0",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "unreviewed",
+  "original_bytes_preserved": true,
+  "rejection_reason": "L’extrémité avant du ski le plus proche est coupée par le bas du cadre. Refaire une vue plus large avec les deux skis entiers et une marge visible.",
+  "rejected_at": "2026-11-29T12:03:31.236385+00:00"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "qcm-corr19-001-metro-bus",
+  "desc": "Une courte rame de métro grise et bleue de deux voitures, et un autobus urbain bleu distinct avec roues visibles. Deux véhicules complets au même niveau sur le fond ivoire, vus de trois quarts, aucun cadre, pas de bus transformé en wagon. Retirer tous les décors des exemples anciens.",
+  "type": "Objet",
+  "seed": null,
+  "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-metro-bus.png",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co834-boissons-dessinees.webp"
+  ],
+  "prompt": "Produire une seule illustration peinte TCF dans un nouveau PNG natif 1448 x 1086, paysage 4:3 exact : une courte rame de métro grise et bleue de deux voitures, et un autobus urbain bleu et blanc distinct. Deux véhicules complets regroupés sur le même fond, bien séparés sans se couper ni se fusionner. Rendu semi-réaliste peint mat aux contours fins des références. Le fond doit être une couleur UNIFORME ivoire très clair EXACT #FDF2E1, RGB 253,242,225 : ni plus jaune ni beige foncé, aucune texture, aucun dégradé ni vignette. Garder les quatre coins et tout le pourtour vierges de la même couleur exacte. Seulement de petites ombres de contact sous les véhicules. Aucun paysage, ciel, route, rail, plancher, eau ou socle, aucun texte ou nombre, pas de cadre ni panneau multiple. Métro et bus clairement distincts, roues et attelages cohérents, éléments entièrement dans le cadre avec une marge.",
+  "status": "pending_generation",
+  "question_key": "tcf-ss-a1-s45-co-1#3",
+  "choice": 1,
+  "source_context": {
+    "index": 1,
+    "key": "tcf-ss-a1-s45-co-1#3",
+    "bank": "src/tcf/content/a0-a1/co.json",
+    "exercise": "tcf-ss-a1-s45-co-1",
+    "question": 3,
+    "level": "A0-A1",
+    "exercise_type": "complet",
+    "question_snapshot": {
+      "enonce": "Quels transports peut-il prendre ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Le métro ou le bus",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Le train ou le tramway"
+        },
+        {
+          "id": "c",
+          "texte": "Le taxi ou le bateau"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Le métro ou le bus"
+        },
+        "qcm_image": {
+          "melanger": true,
+          "choix": [
+            {
+              "id": "a",
+              "correct": true,
+              "image": "/lib/images/tcf/qcm-audit/co306-metro-bus-dessine.webp"
+            },
+            {
+              "id": "b",
+              "image": "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp"
+            },
+            {
+              "id": "c",
+              "image": "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp"
+            }
+          ]
+        }
+      }
+    },
+    "source": "- Bonjour monsieur, vous avez un plan de la ville s'il vous plaît ?\nJe cherche la préfecture.\n- Oui, bien sûr.\nVoilà.\nPour aller à la préfecture, vous pouvez prendre le métro ou le bus.\n- Je préfère le métro pour aller plus vite.\nLa station est loin ?\n- Non, regardez sur le plan.\nL'office du tourisme est ici.\nVous traversez la rue, vous tournez à gauche et vous allez tout droit.\nLa station de métro est en face du commissariat.\n- Et c'est direct ?\n- Non, il faut changer à Opéra et prendre la ligne 7",
+    "source_sha256": "03adcfb9e6b37a33b0b05e8fe4c404e0b092ef57c54f8ad4b11042d3e77d4cb3",
+    "semantic_sha256": "27f1f1f7d79ea8a3c688f0b2bee22c55ea075210d768cae6ba01b3d067fda228",
+    "audio": "/lib/audio/tcf/co/vie-quotidienne/bonjour-avez-plan-1.mp3",
+    "audio_sha256": null,
+    "image_paths": [
+      "/lib/images/tcf/qcm-audit/co306-metro-bus-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp"
+    ],
+    "previous_audit_paths": [
+      "/lib/images/tcf/qcm-audit/co306-metro-bus-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp"
+    ],
+    "labels": [
+      "Le métro ou le bus",
+      "Le train ou le tramway",
+      "Le taxi ou le bateau"
+    ],
+    "reason": "Chaque choix montre la paire attendue, mais sous forme de deux vignettes avec décor. Harmoniser les véhicules sur fond ivoire uni, en gardant deux éléments complets par choix."
+  },
+  "visual_review_status": "unreviewed",
+  "original_bytes_preserved": true,
+  "source_sha256": "a6e5d3e2b7b88888587102e37f18aa9b90338b7d1e4c91c521e48879e101024b",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "rejection_reason": "La rame a été transformée en train régional à nez profilé ; conserver un métro urbain à cabine courte et portes nombreuses, distinct du train du leurre.",
+  "rejected_at": "2026-11-29T12:07:51.264694+00:00"
+}

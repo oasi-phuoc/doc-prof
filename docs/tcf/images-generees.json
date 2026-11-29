@@ -191610,6 +191610,798 @@
       "gallery_themes": [
         "Style TCF validé"
       ]
+    },
+    {
+      "id": "qcm-corr19-002-fenetre-train",
+      "label": "Une fenêtre dans un wagon de train",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-002-fenetre-train.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Une fenêtre de train vue de l’intérieur d’un wagon, avec cadre arrondi, paroi ferroviaire et siège voyageurs bleu à côté. Une passagère adulte assise près de cette fenêtre regarde le paysage par la vitre. Une seule scène intérieure, même style peint et échelle quotidienne que la voiture-bar de référence, aucune fenêtre domestique en bois, aucun bar. Le sujet est la fenêtre du véhicule.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-002-fenetre-train-20261129.png",
+      "source_sha256": "6596ba75f4bf8e550778eb1891b51c2958cce7dbfebe109c84a05047928533db",
+      "sha256": "6596ba75f4bf8e550778eb1891b51c2958cce7dbfebe109c84a05047928533db",
+      "bytes": 2403130,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Une passagère est assise près d’une fenêtre à cadre ferroviaire arrondi, avec siège et porte-bagages de wagon. Le leurre montre un équipement de transport, sans fenêtre domestique ni bar ou radio.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-004-tgv-ivoire",
+      "label": "Un train à grande vitesse sur fond ivoire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-004-tgv-ivoire.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Tous les objets demandés sont représentés entiers et séparément reconnaissables, sans se fusionner ni se couper. Fond uniforme et lisse ivoire exact #FDF2E1 (RGB 253,242,225), aucune différence de teinte aux quatre coins. Seulement une ombre de contact douce sous les objets, sans ciel, paysage, sol dessiné, eau, voie ferrée, rail, socle, bordure ou décor. Pas d’inscription ou logo sur les véhicules. Composition commune et sans séparateur, objets groupés naturellement sur le même fond uni, sans petites vignettes. Un train à grande vitesse moderne orange et gris à nez long profilé, rame de voyageurs courte mais complète, incluant les extrémités avant et arrière. Les voitures sont raccordées correctement, roues et pantographes plausibles. Silhouette de train à grande vitesse très différente du petit train régional bleu de référence ; ni logo ni inscription.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-004-tgv-ivoire-20261129.png",
+      "source_sha256": "b80a7f6e9bde74ef68e95272196d3b3842aab6d12f8eda890e667099cd0a6e46",
+      "sha256": "b80a7f6e9bde74ef68e95272196d3b3842aab6d12f8eda890e667099cd0a6e46",
+      "bytes": 1402193,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-train-tgv.png",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-train-tgv.png",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "review_note": "Rame complète orange et grise à nez long profilé, avant et arrière dans le cadre, pantographe et roues cohérents. Aucun rail, paysage, inscription, logo ou chiffre ; fond ivoire mesuré dans la tolérance.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-20261120-train-tgv.png",
+          "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            254.0,
+            241.0,
+            223.0
+          ],
+          [
+            254.0,
+            241.0,
+            223.0
+          ],
+          [
+            254.0,
+            241.0,
+            223.0
+          ],
+          [
+            254.0,
+            241.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 2.0
+      }
+    },
+    {
+      "id": "qcm-corr19-004-fret-ivoire",
+      "label": "Un train de marchandises sur fond ivoire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-004-fret-ivoire.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Tous les objets demandés sont représentés entiers et séparément reconnaissables, sans se fusionner ni se couper. Fond uniforme et lisse ivoire exact #FDF2E1 (RGB 253,242,225), aucune différence de teinte aux quatre coins. Seulement une ombre de contact douce sous les objets, sans ciel, paysage, sol dessiné, eau, voie ferrée, rail, socle, bordure ou décor. Pas d’inscription ou logo sur les véhicules. Composition commune et sans séparateur, objets groupés naturellement sur le même fond uni, sans petites vignettes. Un train de marchandises entier : locomotive verte qui tire trois wagons de fret bien raccordés, dont un wagon couvert brun, un wagon de conteneur rouge et un wagon de marchandises gris. Chaque roue et chaque extrémité reste dans le cadre. Aucun wagon de voyageurs ni paysage, véhicule isolé sur le fond ivoire de référence.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-004-fret-ivoire-20261129.png",
+      "source_sha256": "cba6cb39aec19854afd1b5a6426fca1e82bb2756c534d1f25a701da8132b6d5d",
+      "sha256": "cba6cb39aec19854afd1b5a6426fca1e82bb2756c534d1f25a701da8132b6d5d",
+      "bytes": 1449715,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-train-marchandises.png",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-train-marchandises.png",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "review_note": "Locomotive verte et trois wagons distincts, dont wagon couvert, chargement gris et conteneur rouge. Convoi entier, raccords et roues lisibles ; aucun wagon de voyageurs ni paysage ou rail, fond ivoire conforme.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-20261120-train-marchandises.png",
+          "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            253.0,
+            240.0,
+            223.0
+          ],
+          [
+            253.0,
+            240.0,
+            223.0
+          ],
+          [
+            253.0,
+            240.0,
+            223.0
+          ],
+          [
+            253.0,
+            241.0,
+            223.5
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 2.0
+      }
+    },
+    {
+      "id": "qcm-corr19-005-coiffure-sans-titre",
+      "label": "Un coiffeur coupe les cheveux d’une cliente",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Reprendre la scène de coiffure de la première référence en conservant les personnes, le coiffeur à la peau brune avec ses ciseaux, la cliente rousse assise et le geste de coupe. Retirer entièrement le bandeau SALON DE LA COIFFURE et tout texte ou prix, reconstruire à sa place un décor de salon peint normal sans enseigne. Une vraie scène de service de coiffure, pas une pancarte.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-005-coiffure-sans-titre-20261129.png",
+      "source_sha256": "bba6851977932060883d69fce394295b6b75eccf36d3c2b9a2f59da8ca6e6008",
+      "sha256": "bba6851977932060883d69fce394295b6b75eccf36d3c2b9a2f59da8ca6e6008",
+      "bytes": 2872898,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co57-salon-coiffure.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co57-salon-coiffure.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "La scène conserve le coiffeur et la cliente rousse, le fauteuil et le geste aux ciseaux. Le bandeau SALON DE LA COIFFURE a disparu ; aucun titre ou prix lisible, pieds et appuis cohérents.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co57-salon-coiffure.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-006-jeune-homme-ski",
+      "label": "Le jeune homme fait du ski",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png",
+      "prompt": "Corriger le cadrage de cette illustration peinte semi-réaliste TCF en produisant un NOUVEAU PNG natif 1448 x 1086, paysage 4:3 exact. Garder le même jeune homme noir, son visage, sa combinaison de ski rouge et anthracite, casque, lunettes, geste de descente et style peint mat. Recomposer une vue nettement plus large et plus éloignée pour montrer DEUX skis entièrement, depuis les talons arrière jusqu’aux spatules avant, les deux bâtons et le casque entier. Laisser une marge libre d’au moins 8 % autour du matériel complet, surtout sous les spatules. Aucun ski, bâton, chaussure ou partie du corps ne touche le bord. Une seule scène complète, pas de panneaux ni bordure, pas de texte, chiffre, date ou prix. Les skis restent fixés aux bottes avec appuis réalistes sur la neige ; garder les différences de silhouette d’un jeune homme par rapport à l’ancienne skieuse. Ne pas redimensionner une image existante : redessiner le cadrage à la génération.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-006-jeune-homme-ski-20261129.png",
+      "source_sha256": "1b15ce8dcfe6121d3f5d1b72d6e8acc946c5fc99165467073df16ec509ca174b",
+      "sha256": "1b15ce8dcfe6121d3f5d1b72d6e8acc946c5fc99165467073df16ec509ca174b",
+      "bytes": 2664490,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+      ],
+      "reference_images": [
+        "docs/tcf/corrections-transports-20261129-rejected/qcm-corr19-006-jeune-homme-ski-9ff122ad8777bbaa9c4027e2a04ce5c1b4689c2a537858c14507756ce051b0e0.png",
+        "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+      ],
+      "review_note": "Version reprise en cadrage large : jeune homme à la peau noire, tenue rouge et anthracite, casque et bâtons. Les deux skis, leurs spatules, les chaussures et le corps sont dans le cadre avec marge. Apparence masculine cohérente avec le joueur de football de référence.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-007-groupe-sous-marin",
+      "label": "Trois participants dans un sous-marin",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-sous-marin.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Trois jeunes adultes fictifs en tenues civiles simples : une femme grande à la peau noire avec de courtes tresses, un haut turquoise et un pantalon gris ; un homme de petite taille à la peau claire avec cheveux roux raides, sweat gris et jean ; une femme à la peau mate, cheveux noirs courts, veste bordeaux et pantalon beige. Ce même trio et les mêmes vêtements devront rester reconnaissables dans les variantes. Les trois participants explorent la salle de commandes d’un sous-marin : coque courbe métallique, conduites, grande porte étanche circulaire, vannes et hublot montrant de l’eau bleue, aucune terre ou ciel. Ils discutent et cherchent une commande ensemble, corps entiers et mains plausibles. Aucun uniforme, scaphandre, écriteau, nombre ni personnage supplémentaire. Le lieu est celui d’un jeu d’évasion, sans catastrophe violente.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-007-groupe-sous-marin-20261129.png",
+      "source_sha256": "1b2d486c2bb46516f7e0efca483a8ea53acae9535d0b83e6e668070483bd2acd",
+      "sha256": "1b2d486c2bb46516f7e0efca483a8ea53acae9535d0b83e6e668070483bd2acd",
+      "bytes": 2711075,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/vocab-sous-marin.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/vocab-sous-marin.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Trois jeunes adultes fictifs, deux femmes et un homme roux, explorent ensemble les commandes. Coque courbe, vannes, porte étanche et eau au hublot identifient le sous-marin ; corps entiers, pas d’uniforme ni autre personnage, aucun chiffre lisible.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/vocab-sous-marin.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-009-rencontre-concert",
+      "label": "Deux adolescents se rencontrent à un concert",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-concert.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Deux adolescents fictifs d’environ dix-sept ou dix-huit ans se rencontrent et se parlent en se regardant : un garçon à la peau très brune et aux cheveux noirs courts très bouclés, sweat bordeaux et jean noir, sac à dos vert ; une fille à la peau claire dorée, yeux foncés, carré de cheveux noirs raides, veste menthe et pantalon brun, petit sac bleu. Les mêmes personnes, tenues et sacs restent dans les variantes. Ils sont tous les deux dans le public d’un concert, avec une petite scène et des musiciens peints en arrière-plan, à distance. Les deux adolescents se découvrent et discutent, corps entiers et pieds au sol, aucun adulte les tenant par la main. Pas d’école, wagon ou enseigne de lieu dans la scène.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-009-rencontre-concert-20261129.png",
+      "source_sha256": "559556f26f95755ad55355d45c25371bcc69b5e50796250a4dfc39a3b7ad1e10",
+      "sha256": "559556f26f95755ad55355d45c25371bcc69b5e50796250a4dfc39a3b7ad1e10",
+      "bytes": 2886047,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adolescents fictifs en sweat bordeaux et veste menthe se parlent et se regardent dans le public. Musiciens et scène à l’arrière-plan, corps entiers avec appuis plausibles ; aucun parent, classe ou wagon. Ces mêmes apparences servent aux variantes école et train.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-015-circulation-metro",
+      "label": "Des voyageurs dans une station de métro",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-metro.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Une station de métro souterraine dans une vue de contexte large : rame arrêtée à quai, deux voies, portes ouvertes et voyageurs qui attendent calmement derrière la ligne de sécurité, quelques personnes montent. Montrer le réseau, le quai et la circulation des passagers, pas une rame isolée sur ivoire. Aucune pancarte de grève, horaire, nombre ou slogan inventé. Ni train interurbain ni avion.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-015-circulation-metro-20261129.png",
+      "source_sha256": "5b45241a308b7cb3ce49809d3972a7f35d9f0ac003cc5d48c8c44aba66da42de",
+      "sha256": "5b45241a308b7cb3ce49809d3972a7f35d9f0ac003cc5d48c8c44aba66da42de",
+      "bytes": 2810826,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Vue de station souterraine avec rame à quai, portes ouvertes et flux de voyageurs. Le lieu et le réseau sont montrés en contexte, avec attente et montée à bord ; aucun horaire, slogan de grève ou pourcentage inventé.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-001-train-tramway",
+      "label": "Un train régional et un tramway sur fond ivoire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-train-tramway.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Tous les objets demandés sont représentés entiers et séparément reconnaissables, sans se fusionner ni se couper. Fond uniforme et lisse ivoire exact #FDF2E1 (RGB 253,242,225), aucune différence de teinte aux quatre coins. Seulement une ombre de contact douce sous les objets, sans ciel, paysage, sol dessiné, eau, voie ferrée, rail, socle, bordure ou décor. Pas d’inscription ou logo sur les véhicules. Composition commune et sans séparateur, objets groupés naturellement sur le même fond uni, sans petites vignettes. Un train régional bleu et blanc de trois voitures au maximum, et un tramway urbain vert articulé avec pantographe. Deux véhicules distincts entiers sur le fond ivoire, pas de métro ni autobus.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-001-train-tramway-20261129.png",
+      "source_sha256": "de2af5d5a7a14d8ddf6f5e9468c3a76d4bb38e8c270a473ae7bdb63e1dc80421",
+      "sha256": "de2af5d5a7a14d8ddf6f5e9468c3a76d4bb38e8c270a473ae7bdb63e1dc80421",
+      "bytes": 1707669,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "review_note": "Les deux véhicules sont entiers et distincts : train bleu et blanc, tramway urbain vert à pantographe. Aucun paysage, voie, ciel ou vignette ; fond ivoire mesuré dans la tolérance.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            253.0,
+            239.0,
+            222.0
+          ],
+          [
+            253.0,
+            240.0,
+            222.0
+          ],
+          [
+            253.0,
+            239.0,
+            222.0
+          ],
+          [
+            253.0,
+            240.0,
+            222.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 3.0
+      }
+    },
+    {
+      "id": "qcm-corr19-001-taxi-bateau",
+      "label": "Un taxi et un bateau sur fond ivoire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-taxi-bateau.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Tous les objets demandés sont représentés entiers et séparément reconnaissables, sans se fusionner ni se couper. Fond uniforme et lisse ivoire exact #FDF2E1 (RGB 253,242,225), aucune différence de teinte aux quatre coins. Seulement une ombre de contact douce sous les objets, sans ciel, paysage, sol dessiné, eau, voie ferrée, rail, socle, bordure ou décor. Pas d’inscription ou logo sur les véhicules. Composition commune et sans séparateur, objets groupés naturellement sur le même fond uni, sans petites vignettes. Un taxi jaune avec lumineux muet sur le toit et un bateau bleu et blanc de transport de passagers. Les deux sujets sont entiers, regroupés sur le même fond ivoire uniforme sans vignette, sans route ni eau ni décor. Éviter tout mot TAXI écrit.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-001-taxi-bateau-20261129.png",
+      "source_sha256": "585519b7ce1214cb2b12134305cf8d628f04b7786e9067473cdc241e6507de53",
+      "sha256": "585519b7ce1214cb2b12134305cf8d628f04b7786e9067473cdc241e6507de53",
+      "bytes": 1487607,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+      ],
+      "review_note": "Taxi jaune avec lumineux muet et bateau de passagers bleu et blanc, entièrement visibles dans un seul groupe sans séparation. Aucun mot TAXI, eau, route, paysage ou numéro ; fond ivoire conforme.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            254.0,
+            240.0,
+            222.0
+          ],
+          [
+            254.0,
+            240.0,
+            222.0
+          ],
+          [
+            253.0,
+            240.0,
+            223.0
+          ],
+          [
+            254.0,
+            240.0,
+            223.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 3.0
+      }
+    },
+    {
+      "id": "qcm-corr19-006-jeune-homme-velo",
+      "label": "Le jeune homme fait du vélo",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-velo.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Représenter le même jeune homme à la peau noire, aux cheveux courts et au visage de la première référence de football. Il pédale sur un vélo entier dans un parc urbain, casque de vélo, tee-shirt rouge et pantalon ou short anthracite, chaussures correctement sur les pédales. L’âge doit rester celui d’un jeune homme, pas une femme ni un enfant. Aucun ballon ni blessure ou médicament visible, le sport pratiqué avant le dialogue est illustré.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-006-jeune-homme-velo-20261129.png",
+      "source_sha256": "1203feb0eaa9adca47ae2e36fd81844b77ebb82cc5311999ef8e035e928f93f2",
+      "sha256": "1203feb0eaa9adca47ae2e36fd81844b77ebb82cc5311999ef8e035e928f93f2",
+      "bytes": 2935166,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Le jeune homme à la peau noire reprend le visage et les couleurs du footballeur de référence. Vélo entier, casque, mains au guidon et chaussures sur les pédales ; aucun personnage féminin utilisé pour le protagoniste.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co834-football-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-008-ski-grande-roue",
+      "label": "Deux adolescents font du ski devant une grande roue",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-008-ski-grande-roue.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Deux adolescents plus grands, environ seize à dix-huit ans : un garçon mince à la peau brune, cheveux noirs courts et veste de sport rouge ; une fille à la peau claire, visage rond, cheveux noirs en queue de cheval et veste violette. Les mêmes visages, silhouettes et couleurs de vestes sont conservés dans les trois variantes. Les deux font du ski sur une petite piste enneigée aménagée sur une place urbaine devant une grande roue de fête clairement entière en arrière-plan. Pente douce, bâtons et deux skis pour chacun, gestes cohérents et espaces suffisants, aucun paysage de station de montagne. Les immeubles de la place et la grande roue seront les repères communs des trois choix. Aucune date, affiche, banderole écrite ou numéro.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-008-ski-grande-roue-20261129.png",
+      "source_sha256": "85b2a664b95e50069d7692f241f49815bbf7018d486840107fb62d6afb19f7d2",
+      "sha256": "85b2a664b95e50069d7692f241f49815bbf7018d486840107fb62d6afb19f7d2",
+      "bytes": 2756675,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Deux adolescents de silhouettes différentes font du ski sur une piste enneigée aménagée en ville. La grande roue domine la place et reste un repère net ; skis, bâtons, corps et chaussures sont visibles, aucun décor de station de montagne.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-010-programme-mairie",
+      "label": "Consulter un programme musical à la mairie",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-mairie.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Une personne adulte consulte un panneau de programmation musicale dans le hall d’une mairie, reconnaissable à son guichet municipal et au seul mot MAIRIE au-dessus de l’accueil. Le panneau montre des dessins de scène, guitare et micro avec de simples lignes muettes de programme, sans nom de festival, date, jour, horaire ni montant. Support physique sur place, aucun ordinateur ou téléphone ni train. La consultation doit être évidente, sans récit supplémentaire.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-010-programme-mairie-20261129.png",
+      "source_sha256": "b62799ce9b1455337a8c494592895836586a889f6cc95c034ba8f06dbfb4a4a8",
+      "sha256": "b62799ce9b1455337a8c494592895836586a889f6cc95c034ba8f06dbfb4a4a8",
+      "bytes": 2428062,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Une personne consulte un panneau physique illustré de musique dans le hall marqué MAIRIE. Le programme comporte des lignes muettes, aucune date, heure, somme ou adresse de site ; aucun train ou écran utilisé par la personne.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-010-programme-dans-train",
+      "label": "Consulter un programme musical dans un train",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-dans-train.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. À l’intérieur d’un wagon de train, une personne adulte assise lit une brochure de programmation musicale : guitare, micro et scène en petits dessins, lignes muettes sans nom, date, horaire ou montant. Les sièges ferroviaires et grandes fenêtres situent clairement la consultation à bord, pas sur un quai ni devant un train extérieur. Aucun ordinateur ou téléphone, mairie ni autre support de programme visible.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-010-programme-dans-train-20261129.png",
+      "source_sha256": "8a0586f08408482a7d7407d6d1d183ec383de5b0d1962a359c8941f08fccc68e",
+      "sha256": "8a0586f08408482a7d7407d6d1d183ec383de5b0d1962a359c8941f08fccc68e",
+      "bytes": 2728102,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Une passagère lit une brochure musicale muette à bord d’un wagon avec sièges et fenêtres ferroviaires. Mains et papier cohérents ; aucun train vu de l’extérieur, mairie, prix, date ou horaire.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-013-laverie-sans-titre",
+      "label": "Un employé plie le linge dans une laverie",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-013-laverie-sans-titre.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Reprendre la laverie de la première référence, son employé et le geste de pliage, les machines à laver, le fer à repasser et les paniers de linge. Effacer entièrement le mot LAVERIE sur le mur et tout éventuel texte ou chiffre, puis reconstruire le mur dans le même style peint. L’action professionnelle, et non un titre, identifie le nouveau service. Ne pas ajouter de taxi ou pain.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-013-laverie-sans-titre-20261129.png",
+      "source_sha256": "e9ff16582b28c88c5974beea9fc6f79e6a82cc6eac69949fcb79b59666444df7",
+      "sha256": "e9ff16582b28c88c5974beea9fc6f79e6a82cc6eac69949fcb79b59666444df7",
+      "bytes": 2352521,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp",
+        "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+      ],
+      "review_note": "Le mot LAVERIE a disparu du mur. Le service reste visible par le pliage, les machines à laver et le fer à repasser ; aucun titre, chiffre ou prix, geste et mains plausibles.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-laverie-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-corr19-014-course-ski-materiel",
+      "label": "Du matériel de course et de ski sur fond ivoire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-014-course-ski-materiel.png",
+      "prompt": "Créer un seul fichier PNG natif 1448 x 1086, paysage exact 4:3. Une illustration individuelle pour ce seul choix de réponse, aucun triptyque, aucun collage de panneaux, aucune bordure ni titre donnant la réponse. Style peint semi-réaliste mat TCF des références validées : modelés doux, contours fins, couleurs naturelles, ni photographie, ni rendu 3D brillant, ni cartoon ou anime, ni grain de papier. La référence de style ne fournit aucun personnage, meuble, objet ou décor à copier en dehors des éléments explicitement demandés. Aucune somme, montant, prix, date, jour, mois, horaire ou numéro inventé. Aucun texte lisible, à moins d’un repère court explicitement autorisé ici. Personnages fictifs aux proportions naturelles, mains cohérentes, gestes et appuis plausibles. Toute interaction entre deux personnes doit les montrer se parlant et se regardant. Tous les objets demandés sont représentés entiers et séparément reconnaissables, sans se fusionner ni se couper. Fond uniforme et lisse ivoire exact #FDF2E1 (RGB 253,242,225), aucune différence de teinte aux quatre coins. Seulement une ombre de contact douce sous les objets, sans ciel, paysage, sol dessiné, eau, voie ferrée, rail, socle, bordure ou décor. Pas d’inscription ou logo sur les véhicules. Composition commune et sans séparateur, objets groupés naturellement sur le même fond uni, sans petites vignettes. Un ensemble de matériel représentant les deux sports course à pied et ski : une paire complète de chaussures de course à semelles souples, et une paire de skis alpins avec leurs deux bâtons. Tous les éléments entiers sur le même fond ivoire, sans décor ni vignettes. Les skis ne sont pas des chaussures de patin et les chaussures de course ne sont pas des bottes de ski. Aucun ballon, vélo, personnage ou raquette. Composition peinte comparable aux deux duos de matériel de référence.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-corr19-014-course-ski-materiel-20261129.png",
+      "source_sha256": "14b8276bd450dd9503b538870400f1a05484f4e82372c13cf2f87ca83e55f482",
+      "sha256": "14b8276bd450dd9503b538870400f1a05484f4e82372c13cf2f87ca83e55f482",
+      "bytes": 1834072,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "corrections-transports-20261129-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-duo-natation-velo.png",
+        "/lib/images/tcf/qcm-audit/audit-context-raquette-ballon.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-20261120-duo-natation-velo.png",
+        "/lib/images/tcf/qcm-audit/audit-context-raquette-ballon.webp"
+      ],
+      "review_note": "Une paire de chaussures de course, deux skis alpins et deux bâtons, tous entiers et regroupés sur le même fond ivoire mesuré. Aucun décor, personnage, texte ou panneau séparé.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-20261120-duo-natation-velo.png",
+          "/lib/images/tcf/qcm-audit/audit-context-raquette-ballon.webp"
+        ]
+      },
+      "gallery_types": [
+        "Objet"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "background_review": {
+        "median_rgb": [
+          [
+            253.0,
+            240.0,
+            223.0
+          ],
+          [
+            253.0,
+            240.0,
+            222.0
+          ],
+          [
+            253.0,
+            240.0,
+            222.0
+          ],
+          [
+            253.0,
+            240.0,
+            222.0
+          ]
+        ],
+        "reference_rgb": [
+          253,
+          242,
+          225
+        ],
+        "maximum_channel_delta": 3.0
+      }
     }
   ]
 }
