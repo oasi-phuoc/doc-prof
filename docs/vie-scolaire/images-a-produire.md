@@ -165,5 +165,9 @@ Chaque image correspond à une carte de vocabulaire. Les horaires et les durées
 | un retard | `lexique/retard.webp` | Deux cases comparent l’heure prévue et l’heure d’arrivée. |
 | le rez-de-chaussée | `lexique/rez-de-chaussee.webp` | La flèche désigne le niveau 0, avec la porte qui donne sur l’extérieur. |
 | le premier étage | `lexique/premier-etage.webp` | La flèche désigne le niveau 1, au-dessus de l’entrée. |
+| à côté de | `lexique/a-cote-de.webp` | Un sac au sol est placé juste à droite d’une chaise. |
+| s’habiller | `lexique/shabiller.webp` | Une personne passe son bras dans la manche de son gilet. |
+| faire ses devoirs | `lexique/faire-ses-devoirs.webp` | Une élève utilise son cahier et un livre à la maison. |
+| se coucher | `lexique/se-coucher.webp` | Une personne en pyjama s’assied et soulève sa couverture. |
 
 [Suivi](avancement.md) · [Programme détaillé](programme.md)

@@ -312,7 +312,8 @@ const a1Lessons: readonly SchoolLesson[] = [
       word('le secrétariat', 'Le bureau où je peux demander des informations.', Lieux[1], true),
       word('une salle', 'Une pièce où un groupe suit un cours.', Lieux[0], true),
       word('la bibliothèque', 'Le lieu où lire ou emprunter un livre.', Lieux[2], true),
-      word('à côté de', 'Tout près d’une autre chose.'),
+      illustratedWord('à côté de', 'Tout près d’une autre chose.', 'a-cote-de',
+        'Le sac est au sol, juste à droite de la chaise.'),
     ],
     completion: [
       blank('Le niveau de l’entrée est le ___.', 'rez-de-chaussée', 'premier étage', 'toit', 'On entre dans l’école au rez-de-chaussée.'),
@@ -347,11 +348,14 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'Qu’est-ce que tu peux préparer le soir pour l’école ?', answer: 'Mon sac et mes affaires.', explanation: 'Le lendemain matin, mes affaires sont déjà prêtes.' },
     words: [
       word('se lever', 'Sortir du lit après le réveil.', Routine[0], true),
-      word('s’habiller', 'Mettre ses vêtements.'),
+      illustratedWord('s’habiller', 'Mettre ses vêtements.', 'shabiller',
+        'Un jeune homme passe le bras dans la manche de son gilet vert.'),
       word('prendre son petit déjeuner', 'Manger le premier repas de la journée.', Routine[1], true),
-      word('faire ses devoirs', 'Faire à la maison le travail demandé à l’école.'),
+      illustratedWord('faire ses devoirs', 'Faire à la maison le travail demandé à l’école.', 'faire-ses-devoirs',
+        'Dans la cuisine, une jeune femme écrit dans son cahier. Son livre est ouvert sur la table.'),
       word('préparer son sac', 'Mettre dans son sac les affaires nécessaires.', Routine[2], true),
-      word('se coucher', 'Aller au lit pour dormir.'),
+      illustratedWord('se coucher', 'Aller au lit pour dormir.', 'se-coucher',
+        'Une personne en pyjama s’assied sur le lit et soulève la couverture. On voit la lune par la fenêtre.'),
     ],
     completion: [
       blank('Je sors du lit. Je me ___.', 'lève', 'couche', 'coiffe', 'Se lever, c’est sortir du lit.'),

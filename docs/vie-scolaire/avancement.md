@@ -45,7 +45,7 @@ Dix scènes ont été reprises après relecture des mains, des bras et de leurs 
 
 Les 35 scènes réutilisées ont été relues. 15 ont été remplacées par des illustrations propres aux fiches pour montrer le matériel, les lieux et les gestes attendus. Les mains, les bras et les appuis ont été contrôlés en grand format.
 
-Le lexique A1 dispose de 8 nouveaux visuels, avec 8 schémas. Les illustrations des gestes du quotidien sont en cours de production. Les cartes ajoutées disposent d’un texte alternatif descriptif. [Inventaire des visuels](images-a-produire.md#lexique-illustré-a1)
+Le lexique A1 dispose de 12 nouveaux visuels, avec 8 schémas et 4 illustrations peintes. Les 54 cartes du niveau A1 sont illustrées. Les cartes ajoutées disposent d’un texte alternatif descriptif. [Inventaire des visuels](images-a-produire.md#lexique-illustré-a1)
 
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 

@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9451,
-    "visually_reviewed": 5900,
+    "total": 9455,
+    "visually_reviewed": 5904,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 72,
+      "Vie scolaire": 76,
       "Vocabulaire": 2226
     }
   },
@@ -164654,6 +164654,94 @@
         "flèche"
       ],
       "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/a-cote-de.webp",
+      "sha256": "097f3b5db155509657dcc09ed5b4d96175480921f34cfb63a5f862c95ff00718",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un sac à dos jaune à droite d’une chaise bleue",
+      "current_keywords": "sac à dos cartable chaise à côté de jaune bleu parquet",
+      "visual_label": "Un sac à dos jaune à droite d’une chaise bleue",
+      "visual_keywords": [
+        "sac à dos",
+        "cartable",
+        "chaise",
+        "à côté de",
+        "jaune",
+        "bleu",
+        "parquet"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Peinture numérique semi-réaliste. Geste, appuis et cohérence avec les références ClairFLE vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/shabiller.webp",
+      "sha256": "ff4f5c58ae388e0886b7e070e92b16df73e423ed13288d0fc0404ffe2d5fdd12",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un jeune homme enfile un gilet vert",
+      "current_keywords": "s’habiller enfiler vêtements gilet manche vert jean porte-manteau",
+      "visual_label": "Un jeune homme enfile un gilet vert",
+      "visual_keywords": [
+        "s’habiller",
+        "enfiler",
+        "vêtements",
+        "gilet",
+        "manche",
+        "vert",
+        "jean",
+        "porte-manteau"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Peinture numérique semi-réaliste. Geste, appuis et cohérence avec les références ClairFLE vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/faire-ses-devoirs.webp",
+      "sha256": "293c893637a5890795169fd934650fd51f04a2492df55debcb0e769e29e78184",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une élève écrit dans son cahier à la table de la cuisine",
+      "current_keywords": "devoirs écrire cahier livre stylo table cuisine école sac à dos",
+      "visual_label": "Une élève écrit dans son cahier à la table de la cuisine",
+      "visual_keywords": [
+        "devoirs",
+        "écrire",
+        "cahier",
+        "livre",
+        "stylo",
+        "table",
+        "cuisine",
+        "école",
+        "sac à dos"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Peinture numérique semi-réaliste. Geste, appuis et cohérence avec les références ClairFLE vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/se-coucher.webp",
+      "sha256": "3b7bc50121ad787962611a6bfae4f0f5dff7d597ecbeeef0a7bf68ebc3e52aa0",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne soulève la couverture pour se coucher",
+      "current_keywords": "se coucher lit couverture pyjama nuit lune lampe de chevet chambre",
+      "visual_label": "Une personne soulève la couverture pour se coucher",
+      "visual_keywords": [
+        "se coucher",
+        "lit",
+        "couverture",
+        "pyjama",
+        "nuit",
+        "lune",
+        "lampe de chevet",
+        "chambre"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Peinture numérique semi-réaliste. Geste, appuis et cohérence avec les références ClairFLE vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
     }
   ]
 }
