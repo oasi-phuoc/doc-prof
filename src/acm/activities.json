@@ -5959,43 +5959,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Carte fermée, nouvelle paire de traits plus courts, au milieu de la languette principale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-6-tracer-les-petites-fentes.webp",
+        "alt": "Deux traits de 1 cm sont tracés sur le pli de la première marche, à l’intérieur de la carte."
       },
       {
-        "brief": "Deux petites fentes encadrent la nouvelle languette, à l’intérieur de la grande."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-7-couper-les-petites-fentes.webp",
+        "alt": "Deux petites fentes sont découpées dans la première marche. La nouvelle languette est encore à plat."
       },
       {
-        "brief": "Petite languette pliée, la grande marche et les deux nouvelles fentes sont bien visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-8-plier-la-petite-languette.webp",
+        "alt": "La petite languette est rabattue sur le pli qui relie les extrémités des petites fentes."
       },
       {
-        "brief": "Deux marches de tailles différentes en escalier, carte ouverte à 90 degrés."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-9-former-les-deux-marches.webp",
+        "alt": "La petite marche est centrée devant la grande. Les deux faces verticales sont visibles."
       },
       {
-        "brief": "Pièces découpées de « Étagère sur deux marches » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-livres/etape-10-preparer-les-decoupes.webp",
+        "alt": "La tablette brune et les cinq petits livres de couleur sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Étagère sur deux marches » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-livres/etape-11-fixer-le-motif.webp",
+        "alt": "Trois livres sont sur la grande marche et deux sur la petite."
       },
       {
-        "brief": "Fin du décor de « Étagère sur deux marches ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-livres/etape-12-ajouter-le-detail.webp",
+        "alt": "Un cadre est dessiné sur la page du fond, au-dessus des livres."
       },
       {
-        "brief": "Même carte « Étagère sur deux marches » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-livres/etape-13-realisation-terminee.webp",
+        "alt": "Les cinq livres sont répartis entre les deux marches de la carte ouverte."
       }
     ]
   },
@@ -6030,43 +6043,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Carte fermée, nouvelle paire de traits plus courts, au milieu de la languette principale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-6-tracer-les-petites-fentes.webp",
+        "alt": "Deux traits de 1 cm sont tracés sur le pli de la première marche, à l’intérieur de la carte."
       },
       {
-        "brief": "Deux petites fentes encadrent la nouvelle languette, à l’intérieur de la grande."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-7-couper-les-petites-fentes.webp",
+        "alt": "Deux petites fentes sont découpées dans la première marche. La nouvelle languette est encore à plat."
       },
       {
-        "brief": "Petite languette pliée, la grande marche et les deux nouvelles fentes sont bien visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-8-plier-la-petite-languette.webp",
+        "alt": "La petite languette est rabattue sur le pli qui relie les extrémités des petites fentes."
       },
       {
-        "brief": "Deux marches de tailles différentes en escalier, carte ouverte à 90 degrés."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-9-former-les-deux-marches.webp",
+        "alt": "La petite marche est centrée devant la grande. Les deux faces verticales sont visibles."
       },
       {
-        "brief": "Pièces découpées de « Petit théâtre à deux plans » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-theatre/etape-10-preparer-les-decoupes.webp",
+        "alt": "Le rectangle bordeaux et la silhouette bleue sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Petit théâtre à deux plans » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-theatre/etape-11-fixer-le-motif.webp",
+        "alt": "Le rideau est fixé sur la grande marche. La silhouette bleue est devant, sur la petite."
       },
       {
-        "brief": "Fin du décor de « Petit théâtre à deux plans ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-theatre/etape-12-ajouter-le-detail.webp",
+        "alt": "Une étoile jaune est ajoutée dans un coin du rideau."
       },
       {
-        "brief": "Même carte « Petit théâtre à deux plans » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-theatre/etape-13-realisation-terminee.webp",
+        "alt": "La silhouette bleue se tient devant le rideau bordeaux sur deux marches distinctes."
       }
     ]
   },
@@ -6101,43 +6127,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Carte fermée, nouvelle paire de traits plus courts, au milieu de la languette principale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-6-tracer-les-petites-fentes.webp",
+        "alt": "Deux traits de 1 cm sont tracés sur le pli de la première marche, à l’intérieur de la carte."
       },
       {
-        "brief": "Deux petites fentes encadrent la nouvelle languette, à l’intérieur de la grande."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-7-couper-les-petites-fentes.webp",
+        "alt": "Deux petites fentes sont découpées dans la première marche. La nouvelle languette est encore à plat."
       },
       {
-        "brief": "Petite languette pliée, la grande marche et les deux nouvelles fentes sont bien visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-8-plier-la-petite-languette.webp",
+        "alt": "La petite languette est rabattue sur le pli qui relie les extrémités des petites fentes."
       },
       {
-        "brief": "Deux marches de tailles différentes en escalier, carte ouverte à 90 degrés."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-9-former-les-deux-marches.webp",
+        "alt": "La petite marche est centrée devant la grande. Les deux faces verticales sont visibles."
       },
       {
-        "brief": "Pièces découpées de « Sous-bois sur deux marches » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-foret/etape-10-preparer-les-decoupes.webp",
+        "alt": "Le groupe de sapins clairs et l’arbre foncé sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Sous-bois sur deux marches » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-foret/etape-11-fixer-le-motif.webp",
+        "alt": "Les sapins clairs sont sur la grande marche et l’arbre foncé sur la petite."
       },
       {
-        "brief": "Fin du décor de « Sous-bois sur deux marches ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-foret/etape-12-ajouter-le-detail.webp",
+        "alt": "Un chemin est tracé au crayon entre les deux groupes d’arbres."
       },
       {
-        "brief": "Même carte « Sous-bois sur deux marches » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-foret/etape-13-realisation-terminee.webp",
+        "alt": "Les arbres se soulèvent à deux profondeurs différentes. Le chemin reste à plat."
       }
     ]
   },
@@ -6172,43 +6211,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Carte fermée, nouvelle paire de traits plus courts, au milieu de la languette principale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-6-tracer-les-petites-fentes.webp",
+        "alt": "Deux traits de 1 cm sont tracés sur le pli de la première marche, à l’intérieur de la carte."
       },
       {
-        "brief": "Deux petites fentes encadrent la nouvelle languette, à l’intérieur de la grande."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-7-couper-les-petites-fentes.webp",
+        "alt": "Deux petites fentes sont découpées dans la première marche. La nouvelle languette est encore à plat."
       },
       {
-        "brief": "Petite languette pliée, la grande marche et les deux nouvelles fentes sont bien visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-8-plier-la-petite-languette.webp",
+        "alt": "La petite languette est rabattue sur le pli qui relie les extrémités des petites fentes."
       },
       {
-        "brief": "Deux marches de tailles différentes en escalier, carte ouverte à 90 degrés."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/double/etape-9-former-les-deux-marches.webp",
+        "alt": "La petite marche est centrée devant la grande. Les deux faces verticales sont visibles."
       },
       {
-        "brief": "Pièces découpées de « Cycliste devant un mur » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-cycliste/etape-10-preparer-les-decoupes.webp",
+        "alt": "Le mur gris et la silhouette du vélo à deux roues sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Cycliste devant un mur » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-cycliste/etape-11-fixer-le-motif.webp",
+        "alt": "Le vélo est fixé sur la petite marche, devant le mur. Ses deux roues touchent le sol de papier."
       },
       {
-        "brief": "Fin du décor de « Cycliste devant un mur ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-cycliste/etape-12-ajouter-le-detail.webp",
+        "alt": "Deux petites plantes plates sont ajoutées de part et d’autre du mur."
       },
       {
-        "brief": "Même carte « Cycliste devant un mur » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-cycliste/etape-13-realisation-terminee.webp",
+        "alt": "Le vélo se soulève devant le mur gris. Ses deux roues restent alignées au niveau de la page."
       }
     ]
   },
