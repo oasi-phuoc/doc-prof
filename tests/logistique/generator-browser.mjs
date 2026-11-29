@@ -353,7 +353,7 @@ try {
     await select('Type d’exercice', 'Mathématiques (à compléter)')
     await select('Domaine', 'Logistique Évaluation')
     await select('Format de l’évaluation', 'Histoire suivie')
-    const format = page.getByRole('button', { name: 'Format de l’évaluation', exact: true })
+    const format = generatorButton(page, 'Format de l’évaluation')
     assert.match(await format.innerText(), /Histoire suivie/)
     await select('Sous-thème', '312 — Données de stockage')
     await select('Thème', '600 — Support and Distribution')
