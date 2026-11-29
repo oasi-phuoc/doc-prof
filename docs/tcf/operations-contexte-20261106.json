@@ -41718,6 +41718,3306 @@
       "source_sha256": "e88a39677441a80ccd55fd91be1152ad5ee31d4f091491c5f1a2b5463e479c78",
       "reason": "Deux serviettes bleues à bandes blanches occupent un seul emplacement dans chaque choix. Elles pendent au radiateur, sont pliées dans le placard ouvert ou dépassent de la poubelle ouverte. Les trois repères restent visibles dans le même décor.",
       "review_ledger": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s1-ce-3",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-3.png"
+          }
+        ]
+      },
+      "source_sha256": "e88a39677441a80ccd55fd91be1152ad5ee31d4f091491c5f1a2b5463e479c78",
+      "reason": "La serviette terracotta garde sa couleur et son aspect. Les marches et la fenêtre haute situent le lave-linge au sous-sol, le lavabo identifie la salle de bains et le plan de travail situe le radiateur dans la cuisine.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s1-ce-3",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-3.png"
+          }
+        ]
+      },
+      "source_sha256": "e88a39677441a80ccd55fd91be1152ad5ee31d4f091491c5f1a2b5463e479c78",
+      "reason": "La miche entamée reste la même dans les trois choix. La boîte à pain verte jouxte le four, le réfrigérateur a des bacs et une clayette, le placard est ouvert sur une tablette en bois.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s2-ce-2",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-003-maison-cousins-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-003-maison-cousins-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-maison-ville.png"
+          }
+        ]
+      },
+      "source_sha256": "c3ca580b76589f49f322f71ef0175aade2098a1d7518ce7f98e2993a48c32499",
+      "reason": "Les arbres, la plage et la rue avec tram distinguent sans texte les trois lieux. Les façades conservent la brique orangée, l’étage et le pignon.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s2-ce-3",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-3.png"
+          }
+        ]
+      },
+      "source_sha256": "ed7ce84a4c562e894dde28d4b8e8ee503e8aaf4e78dc5b76077900d3e5a2c29a",
+      "reason": "La même table orange identifiable est près de la grille du parc, dans la cour du château et près du lac. La position du sujet reste visible dans chaque choix.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2j-s2-ce-4",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-deux-rappeurs.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-deux-comediens.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-deux-danseurs.png"
+          }
+        ]
+      },
+      "source_sha256": "b94cf7b55dfbfc47297ed8ce62006da759fd431f402830b0279bd32f4c41af17",
+      "reason": "Source : Bigflo et Oli sont rappeurs. Trois exemples anonymes à deux hommes : performance au micro en tenue ordinaire, scène théâtrale en costumes avec livre de répliques, puis chorégraphie de danse sans micros ni livre. Les mêmes deux personnes illustratives sont conservées, avec corps entiers et appuis naturels ; aucune ressemblance attestée avec les artistes réels n’est annoncée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-s1-ce-1",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-3.png"
+          }
+        ]
+      },
+      "source_sha256": "152625854c7f4669a3156ee5d2a73d420bfb2462c6daa03a873a920c2c9e90a5",
+      "reason": "Les tables, le toboggan et les oies identifient l’estaminet. Le chevalement avec ses wagonnets et les vitrines de poupées distinguent nettement les autres sorties.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-s1-ce-3",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-3.png"
+          }
+        ]
+      },
+      "source_sha256": "dab3b5c9e82142ba2bbe2daa95fc84920b6eda18eeef9583789fd578dea5b6fe",
+      "reason": "Les trois étiquettes apparaissent devant les gâteaux, sous les piles d’assiettes et derrière le battant de la porte. Le décor ne brouille pas la position.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2p-s1-ce-3",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-3.png"
+          }
+        ]
+      },
+      "source_sha256": "1a86e2845a43de51af05d007dcde39f0442736495e181886e1fd1395b7daf336",
+      "reason": "Les deux boîtes bleu ardoise et orange, et la même manette, apparaissent dans le meuble sous l’écran, sur la table basse et dans le placard au-dessus du plan de travail.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2p-s1-ce-3",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-3.png"
+          }
+        ]
+      },
+      "source_sha256": "1a86e2845a43de51af05d007dcde39f0442736495e181886e1fd1395b7daf336",
+      "reason": "Les truffes gardent la même forme et la même assiette. La clayette avec les bacs, la grille derrière la porte du four et le dessus à ailettes du radiateur donnent trois supports clairement distincts.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sa-ce-1",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-3.png"
+          }
+        ]
+      },
+      "source_sha256": "b6ac1e99dc70a8cab00edfbcb22109d7d5d96963f1481160e7c4c67aebe85bec",
+      "reason": "Les mêmes coureurs et tenues restent reconnaissables dans les trois vues. Voitures et marquages, façade de bibliothèque et plaque B fournissent les repères des déplacements.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sa-ce-3",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c1c9203a9d380a754072369f7dc0bc7772804322360abbe432bc4f3335cdc60d",
+      "reason": "L’encadré bleu unique est indiqué dans les deux coins du recto ou sur le verso visible du même formulaire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sb-ce-1",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-3.png"
+          }
+        ]
+      },
+      "source_sha256": "ebd97588127146364ec2c7947463afeffc25aa7ef9ecf3c160c455980c13395c",
+      "reason": "Les matériaux de la chemise d’atelier et du jean, la formalité du costume noir et la cravate rayée de l’uniforme distinguent les trois tenues sur le même ivoire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sb-ce-3",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-3.png"
+          }
+        ]
+      },
+      "source_sha256": "2c61e60de109fe34eaa4a5bea2201db32b39ea39fb33f8b21b443689a95ee9dd",
+      "reason": "Le liquide bleu du nettoyant pour vitres se distingue du pulvérisateur opaque à bouclier. Le savon pour les mains utilise une pompe et une icône de mains.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sc-ce-1",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-3.png"
+          }
+        ]
+      },
+      "source_sha256": "598bcd3a9ed1386e771c69d606c563b60209a5c6fbd4efa5ae6796715ac1e566",
+      "reason": "Les ballons de basket, football et volley sont immédiatement distinguables. La raquette, le bonnet et les lunettes, et le judogi identifient leurs sports associés.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sc-ce-3",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-3.png"
+          }
+        ]
+      },
+      "source_sha256": "1546245cba9b7b441848dfb2da6529d5a3f391390d31eca5a35f1f20c456f376",
+      "reason": "La boîte de pâté et son pictogramme sont constants. La clayette froide, le placard en bois et la table de chevet différencient les lieux.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sc-ce-3",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-3.png"
+          }
+        ]
+      },
+      "source_sha256": "1546245cba9b7b441848dfb2da6529d5a3f391390d31eca5a35f1f20c456f376",
+      "reason": "Le rouleau noir à bande kraft est constant. Le grand placard avec balai, le réfrigérateur ouvert et le lavabo avec douche situent chaque choix.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "tcf-a2-sc-ce-4",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c76153c626491e88706e71304f7fb00516920f4642f1296ef8ee995761e38716",
+      "reason": "La même scène et ses projecteurs se trouvent devant la mairie, entre des rayonnages de livres et au bord de la glace de la patinoire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-005",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-3.png"
+          }
+        ]
+      },
+      "source_sha256": "30b162c3ab17884f3fbc27d35b9ba19ecbd9bc1aa5f340fdd892b177b413b99f",
+      "reason": "Le gratin et la tarte couvrent le salé et le sucré. Le deuxième choix regroupe des plats froids salés. La mousse et la tartelette caractérisent les desserts.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-009",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-complexe-minimes-bowling.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-cinema-ariston.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-rue-centre.png"
+          }
+        ]
+      },
+      "source_sha256": "321e9ba4d529f10f5544fc78c0f16948914b5a85e6a812d781cbdb8e63757faf",
+      "reason": "Source : bowling au complexe des Minimes ; cinéma Ariston et commerces de la rue du Centre sont les autres activités. Deux pistes avec quilles et enseigne COMPLEXE DES MINIMES, façade de cinéma ARISTON, puis rue avec plaque RUE DU CENTRE. Noms tirés du texte, sans montant ou date, vues illustratives et non photographies certifiées.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-019",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-lac-lausanne.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-riviere-geneve.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-mer-marseille.png"
+          }
+        ]
+      },
+      "source_sha256": "218e0ffd52f748885cdcb0370bdbb8b9587c3c85746ccd362920eb8b8b320e24",
+      "reason": "Source : course de bateau sur le lac près de Lausanne. Même voilier entier et même paire illustrative en gilets sur un lac, sur une rivière entre quais à Genève, puis en mer près de Marseille. Chaque cadre comporte le nom de ville fourni et le type d’eau correspondant ; mât et voiles entiers après reprise, aucune durée ou somme dessinée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-025",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-3.png"
+          }
+        ]
+      },
+      "source_sha256": "37102dcc9343c2e44322245a405451304dc51458481bd7bdea03b10a0bb1d019",
+      "reason": "Le même duo et l’album sont conservés. Le salon privé, le tableau avec rangées de pupitres et le comptoir du centre d’accueil différencient les lieux.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-026",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-3.png"
+          }
+        ]
+      },
+      "source_sha256": "016cc76ad76a23dfb98751369fe539e0eeb0c9c730ca5be3d08ac77d76cfb0d6",
+      "reason": "La lectrice et les livres sont les mêmes. La boîte fixée devant la bibliothèque, le comptoir municipal et le portail de l’école placent chaque dépôt dans son contexte.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-029",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-tourisme-internet.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-dans-bus.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-cathedrale.png"
+          }
+        ]
+      },
+      "source_sha256": "91695e647a881fed6b140ab4e48e6476f79c495b259ddfa21aca56c963e7240e",
+      "reason": "Source : pass acheté à l’office du tourisme ou sur Internet. Le premier choix montre les deux canaux dans deux panneaux égaux ; les autres un achat dans le bus ou devant la cathédrale. Aucun tarif, âge ou date dessiné, aucun autre canal concurrent dans les leurres.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-030",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-guichet-distributeur.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-internet.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-dans-train.png"
+          }
+        ]
+      },
+      "source_sha256": "c96944230fad431386c90d2ba256d009e899b62b14b3b26945462b6f99f4f9a0",
+      "reason": "Source : tickets achetés aux guichets et distributeurs des stations. Le premier choix montre les deux possibilités à parts égales ; les deux autres un achat en navigateur ou auprès du contrôleur dans le train. Supports et canaux distincts, sans prix ou date.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-031",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-3.png"
+          }
+        ]
+      },
+      "source_sha256": "36edb3b0d105a0ef9fa5834f46d56922b620c15b59130e478c0121263e5739cf",
+      "reason": "Les grandes formes du sac de sport et du sac à dos se distinguent des deux billets perforés et des livres étiquetés. Les objets sont lisibles sur le même fond ivoire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-032",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bus-gratuit-sortie-gare.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-train-special.png"
+          }
+        ]
+      },
+      "source_sha256": "59c77b9758365362d27298a1699b3f13ec43bf2251ea1b9b87381060511cde52",
+      "reason": "Source : un bus gratuit vert et blanc remplace le métro. Bus portant GRATUIT, taxi jaune marqué TAXI, puis train portant TRAIN SPÉCIAL ; trois modes distincts, aucun montant dessiné.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-032",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bus-gratuit-sortie-gare.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bus-entree-musee.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-bus-derriere-ecole.png"
+          }
+        ]
+      },
+      "source_sha256": "59c77b9758365362d27298a1699b3f13ec43bf2251ea1b9b87381060511cde52",
+      "reason": "Source : bus vert et blanc à la sortie de la gare. Même bus et arrêt devant GARE, devant MUSÉE ou derrière l’école en vue élevée. Le bâtiment et l’arrêt sont montrés ensemble ; la position arrière du troisième choix est explicite.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-033",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-caisse-cinema-carte.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-office-tourisme.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "b05e5157e110fcdfa36261e3d4d0e92b094364938e27473cb81252c96c9a0826",
+      "reason": "Source : obtenir la carte ciné à la caisse du cinéma. Carte remise à la caisse avec salle de cinéma visible, office de tourisme avec plan et brochures, puis bibliothèque avec livres. Aucun prix ou donnée de carte inventé.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-037",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-rdv-salon-version-origin.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-au-travail.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "63bda27633fe2bc6b83cddbbb5600295238ab84830531a2edecb63be04de6c7e",
+      "reason": "Source : ces bonnes habitudes sont demandées chez soi. Réemploi comparé d’un salon domestique, de deux adultes au travail dans un bureau, puis de voyageurs avec bagages dans une gare. Seul le contexte de lieu est illustré, sans attribuer d’habitude nouvelle aux personnes.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-038",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-3.png"
+          }
+        ]
+      },
+      "source_sha256": "ef27062f7f6089ce25bbd7a0dd447361b590135e186d16d7e7fe0b140e20ac74",
+      "reason": "La bouteille et le gobelet restent reconnaissables. Les deux objets sont à terre, dans une poubelle ordinaire et dans un bac marqué pour le tri.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-038",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-encombrants-trottoir.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-devant-centre-commercial.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "ef27062f7f6089ce25bbd7a0dd447361b590135e186d16d7e7fe0b140e20ac74",
+      "reason": "Source : ne pas laisser d’encombrants sur le trottoir. Mobilier volumineux abandonné ; deux femmes portant réellement leurs petits sacs à la main ; cycliste en mouvement sur une piste. Les objets et les actions des trois réponses sont présents.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-038",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-courses-commerces-quartier.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-courses-centre-commercial-loin.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-courses-autre-ville.png"
+          }
+        ]
+      },
+      "source_sha256": "ef27062f7f6089ce25bbd7a0dd447361b590135e186d16d7e7fe0b140e20ac74",
+      "reason": "Même maison CHEZ VOUS : commerces juste à côté, centre commercial très loin à travers la campagne, ou commerces uniquement dans une autre ville séparée. Les commerces proches ont été supprimés du dernier leurre pour éviter deux réponses plausibles.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-046",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-robinet-cantine.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-fontaine-cour.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-cuisine-professeur.png"
+          }
+        ]
+      },
+      "source_sha256": "e2b3963a220db261139f443152c21a3eae5d49a7b8e7a0a334c97b489740b3c5",
+      "reason": "Même carafe : eau d’un robinet de cantine ; eau sortant directement d’un lion en pierre dans la cour ; carafe posée sur comptoir de cuisine privée, sans remplissage. La fontaine a été reprise pour enlever tout robinet métallique.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-047",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-attente-entree-informatique.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-attente-cour-ecole.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-attente-devant-cantine.png"
+          }
+        ]
+      },
+      "source_sha256": "b58a0000d9c45ec88c64c7c0dd6edb1ec415ba0d11fc30d046445962f65cbf15",
+      "reason": "Source : attendre à l’entrée qu’un poste informatique se libère. Deux mêmes étudiants attendent avant l’entrée de la salle informatique occupée, dans la cour, ou devant la cantine. Les trois contextes sont distincts, mêmes personnes, vêtements et cahiers.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-051",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-site-agence-emploi-version-origin.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-ensembles-romans.png"
+          }
+        ]
+      },
+      "source_sha256": "a5e8e93323a6d89fc5196ecb5f9da42b09006fb7e17d2c1f96f6dff71481ac87",
+      "reason": "Source : les jeunes cherchent surtout sur Internet. Ordinateur montrant une interface de site d’informations professionnelles, lecteurs dans une bibliothèque, puis livres portant ROMAN. Support numérique, lieu de lecture et catégorie de livres clairement différents ; aucune information nouvelle affirmée sur les habitudes des personnages.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-053",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-masque-carnaval.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-casque-velo-mat-ivoire.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-couronne-royale-version-origin.png"
+          }
+        ]
+      },
+      "source_sha256": "62d70b320b360722554547a28ef19e16e90741fae4b9a540a9d73224bd6f5e31",
+      "reason": "Source : masques portés à Venise et Rio. Trois exemples d’accessoires : masque de carnaval, casque de vélo, couronne royale. Objets entiers ; le casque a été repeint sur ivoire pour respecter le style, sans modifier l’original. Aucun mois ou date dessiné.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-056",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-3.png"
+          }
+        ]
+      },
+      "source_sha256": "2e5728da307a24a534d695e0ad3c74654a394447b2c4eeb926baa31a5b54c368",
+      "reason": "Les trois familles de chaque choix restent distinctes sur le même fond. Chaque groupe comporte les objets au pluriel et les silhouettes restent entières.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-059",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-parking-zoo.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-interieur-zoo.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-dans-enclos.png"
+          }
+        ]
+      },
+      "source_sha256": "aa4b3a7cf5f374b4c981e604c963ed1a17626aba140e18d6587ab44beb9478cb",
+      "reason": "Source : pique-nique possible sur le parking du zoo, interdit à l’intérieur. Même famille avec même repas près des voitures et de l’entrée, dans l’allée publique intérieure, puis à l’intérieur d’un enclos. Les trois limites de lieu sont lisibles ; aucune image ne suggère une autorisation par coche ou légende.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-060",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-terrain-foot-salle.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-delf2-stade-exterieur.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "bff2829d3136ca46c3a77d85bebb6b462a567e41f69d7d2423898766297b9882",
+      "reason": "Source : les matchs de foot du club se déroulent en salle. Terrain de futsal couvert, terrain de football extérieur à ciel ouvert, puis piscine intérieure vide. Les images illustrent les lieux ; aucune scène absurde de football sous l’eau n’est créée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-061",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-foret-jura.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-bord-mer.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-centre-geneve.png"
+          }
+        ]
+      },
+      "source_sha256": "2cc2deeea6cd4b47be195dcd7cf09e8b28e4b6866e8aaaa148a2ce842adaf91c",
+      "reason": "Même paire d’étangs entourée soit de forêt (JURA), soit d’un littoral séparant étangs et mer, soit du centre-ville avec tram et GENÈVE. Trois environnements lisibles, sans localisation photographique attestée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-062",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-3.png"
+          }
+        ]
+      },
+      "source_sha256": "0bea6a3b88d15fc733daa27e04799a5e08a16d14f1051fbb46de5a4083fb0ab0",
+      "reason": "Le même dos de réveil présente une prise USB rectangulaire, un raccord coaxial rond ou une prise de casque, chaque fois avec son connecteur.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2j-ce-064",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-henri-foret-derriere-maison.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-henri-grotte-pres-mer.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-henri-musee.png"
+          }
+        ]
+      },
+      "source_sha256": "69f8ccdae16bafd7301bb019d9edc29d28b79aa67dca948bd14bfdaa1501be93",
+      "reason": "Même personnage masculin fictif et renard imaginaire bleu : forêt au-delà de l’arrière de sa maison ; grotte ouverte sur la mer ; musée avec vitrine. Le musée a été repris pour conserver le même visage et le haut bleu marine. Pas de vrais portraits ou photogrammes attestés.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-007",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-repos-bord-eau-hotel.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-repos-pied-pistes-ski.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-repos-desert-hotel.png"
+          }
+        ]
+      },
+      "source_sha256": "90db98a071219d482a1c94397f91f84dca55094670414044ee22a766772085de",
+      "reason": "Même couple illustratif âgé et mêmes chaises au bord du lac de l’hôtel, au pied de pistes enneigées avec vestes, ou dans un désert sec sans oasis. Les trois lieux sont entiers et distincts.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-013",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-acteur-musicien-sportif.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-medecin-avocat-pilote.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-enseignant-ingenieur-boulanger.png"
+          }
+        ]
+      },
+      "source_sha256": "c9315999880c3cc97a32a01952daf2acebdf9a7f37dc8132fdd339c2614e53da",
+      "reason": "Chaque choix est une liste de trois métiers, ce qui justifie trois personnages dans son illustration. Les trois réponses sont trois fichiers 4:3 séparés. Les neuf professions sont reconnaissables et les personnes variées, sans portraits réels.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-014",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-musee-armes-tapisseries.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-telephones-ordinateurs-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-musee-voiture-avion.png"
+          }
+        ]
+      },
+      "source_sha256": "6bbe38f3da904c5a0b17bbe5d87f9eea5b561009f0caedbddd04330164912caf",
+      "reason": "Armes ET tapisseries face à téléphones ET ordinateurs ou voiture ET avion. Chaque image rassemble uniquement les éléments d’une même réponse composée ; objets entiers et catégories distinctes.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-023",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-rdv-fontaine-place-midi.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-rdv-devant-gare.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-rdv-devant-bibliotheque.png"
+          }
+        ]
+      },
+      "source_sha256": "a0289e2203c165538573b60937650647fb1dd0a22ff901dc79760294e7fda9ab",
+      "reason": "Paul propose la fontaine de la place du Midi. Même paire illustrative devant trois repères : fontaine et plaque de place, gare, entrée de bibliothèque. Aucun horaire ou montant représenté.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-030",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-facade-salle-fetes.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-gare-facade.png"
+          }
+        ]
+      },
+      "source_sha256": "650428afad2d48bf9a43b64b6a4f036464046fc7e352c51711c464a4d76fbfb4",
+      "reason": "Le premier rendez-vous du mariage est devant la mairie ; trois façades avec leur parvis. Sans invités, les couleurs rouge et noir de la tenue ne sont pas contredites.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-030",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-salle-fetes.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-mairie.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-jardin.png"
+          }
+        ]
+      },
+      "source_sha256": "650428afad2d48bf9a43b64b6a4f036464046fc7e352c51711c464a4d76fbfb4",
+      "reason": "Les mêmes convives en rouge et noir dînent et dansent dans les trois scènes. La salle des fêtes est reconnaissable à sa salle aménagée, la mairie à son décor municipal et le jardin à la pelouse devant la maison. Le déroulement de l’invitation situe le dîner et la danse dans la salle des fêtes.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-036",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-3.png"
+          }
+        ]
+      },
+      "source_sha256": "92700620fae8f7a33ebd7230b0ea5ae10ef1eb203249f351ba1be57ae8799bfb",
+      "reason": "Les trois scènes montrent la même employée âgée aux cheveux gris, blouse beige et gilet bleu, avec les trois flacons de soin vert, crème et ambré. Le produit et le lieu sont ensemble : accueil, salle d’attente avec sièges, parking avec voitures. La source indique explicitement l’accueil ; mains, pieds et chariots relus dans les PNG entiers.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-038",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-3.png"
+          }
+        ]
+      },
+      "source_sha256": "eb289b35db26f9bf7990146cd4399ac9dc976741562ae224ad6e55b4d5ae56df",
+      "reason": "La même petite armoire est près de l’entrée. Les produits sont montrés dans la petite armoire à droite, dans la grande armoire au fond à gauche et à côté du lavabo des toilettes.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-043",
+      "question": 1,
+      "node": [
+        "questions",
+        0,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-3.png"
+          }
+        ]
+      },
+      "source_sha256": "3891cfa9512313d1e4072f0fad8b9273ea670c438ad95ba2bccb096179e06186",
+      "reason": "Même feuille de règlement à bouclier turquoise et six lignes sur un support bleu. Les trois décors sont l’accueil avec vue sur les bassins, le restaurant avec tables et nourriture, le parking avec voitures. La source situe le règlement à l’accueil. Le panneau de pictogrammes différent a été écarté.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-048",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-3.png"
+          }
+        ]
+      },
+      "source_sha256": "e3b4018f815b81856fa50d981a2f12aa10af9f93151f23ec6818e542efa98ba4",
+      "reason": "Le même pot en verre et les framboises se retrouvent sur la clayette froide, sur la grille du four et sur l’étagère du placard.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-052",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-3.png"
+          }
+        ]
+      },
+      "source_sha256": "255bcb19ab2d3ae9f351ca4e74e5c2c548c3aa1438fdc6cebb0a21ecb84c0a4d",
+      "reason": "Le billet perforé, la carte de bus plastifiée et la liste à cases illustrent trois documents distincts, chacun entièrement visible sur l’ivoire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-054",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-054-restes-legumes-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-epluchures-toilettes.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-054-restes-legumes-3.png"
+          }
+        ]
+      },
+      "source_sha256": "3c812322f47cebac60377b1485f8784834811ca6be14f6f4b3f4e2d4ca94debf",
+      "reason": "Les trois choix placent des restes de légumes dans le compost, les toilettes ou un bac à verre : l’objet et le contenant sont ensemble. Les épluchures sont reconnaissables, le bac à verre porte un pictogramme de bouteille. La source demande le compost. Les toilettes réutilisent un fichier déjà peint et validé ; aucun montant, date ou jour.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-055",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-3.png"
+          }
+        ]
+      },
+      "source_sha256": "246b09cc6b4ddde2965edd573385300867a770e26594b86fe7811651ab935c93",
+      "reason": "La rondelle de citron dans le thé clair, le café sombre dans la petite tasse et la canette à éclair identifient les boissons.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-055",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-3.png"
+          }
+        ]
+      },
+      "source_sha256": "246b09cc6b4ddde2965edd573385300867a770e26594b86fe7811651ab935c93",
+      "reason": "Le personnage et son siège sont constants. Chaque vue montre la position de la main gauche sur le ventre, le front ou le genou en regard frontal.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-055",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-sports-tennis-gym-volley.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-sports-ski-surf-escalade.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-sports-golf-rugby-voile.png"
+          }
+        ]
+      },
+      "source_sha256": "246b09cc6b4ddde2965edd573385300867a770e26594b86fe7811651ab935c93",
+      "reason": "Chaque réponse cite trois sports : trois familles d’équipements sont nécessaires dans chaque fichier. Composition sans panneaux : tennis-gym-volley, ski-surf-escalade, golf-rugby-voile. Aucun choix du QCM mélangé avec un autre.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-056",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-3.png"
+          }
+        ]
+      },
+      "source_sha256": "9c0c8ec40311784d5c5da38bc6cd27f49d17148cef729e64ace2dff2fe514f38",
+      "reason": "Les légumes et noix, les gâteaux et bonbons, et les frites avec le hamburger sont trois ensembles distincts. Les objets restent entiers sur l’ivoire contrôlé.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-056",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-3.png"
+          }
+        ]
+      },
+      "source_sha256": "9c0c8ec40311784d5c5da38bc6cd27f49d17148cef729e64ace2dff2fe514f38",
+      "reason": "La source associe la course à pied et le vélo à la stimulation du cerveau. Chacun des trois fichiers correspond à une paire entière : course et vélo ; golf et plongée ; ski et rugby. Les deux derniers fichiers réunissent deux milieux nécessaires aux deux sports d’un seul choix, sans regrouper les trois réponses. Cast cohérent entre les choix et accessoires sportifs distincts.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-058",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist1-site-agence-emploi-version-origin.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "985fa3436ed362db376756dd1cd571519f75ec2cb93312db7750dba3e8a1f9ce",
+      "reason": "Rechercher des informations sur un métier sur Internet. Site d’emploi contre deux lieux génériques restaurant et magasin ; les images des lieux n’attestent pas l’exclusivité exprimée seulement dans les textes des leurres.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-061",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-3.png"
+          }
+        ]
+      },
+      "source_sha256": "4f4a581b1ff27feb2590c8183efc41f30186320f4f236c8b7475306810e76b61",
+      "reason": "Même duo de harpistes et mêmes harpes dans les trois scènes. Le parvis avec façade civique, le kiosque ouvert du jardin et le hall ferroviaire sont entiers et distincts. La source situe la harpe sur le parvis de l’Hôtel de Ville ; aucune heure ou date n’est figurée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-061",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-3.png"
+          }
+        ]
+      },
+      "source_sha256": "4f4a581b1ff27feb2590c8183efc41f30186320f4f236c8b7475306810e76b61",
+      "reason": "Même groupe avec guitare, contrebasse et chant sur les trois images. Kiosque ouvert, parvis devant la mairie et cinéma avec écran et fauteuils sont reconnaissables. Le programme situe les groupes de l’après-midi au kiosque des Amandiers. Les trois choix sont trois fichiers individuels.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-063",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-3.png"
+          }
+        ]
+      },
+      "source_sha256": "4bd7959fa0f9fb7784ce84b457c02e9d1dfe42a1d43d2f7b7cfaa4ef070fb8d4",
+      "reason": "Le même homme remet son CV dans les trois lieux, toujours à une interlocutrice qui lui répond : agence immobilière avec annonces de maisons, restaurant avec tables et carte, université avec pictogramme de diplôme et livres. La source indique les agences de son quartier. Identité illustrative conservée, sans portrait réel.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-063",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-3.png"
+          }
+        ]
+      },
+      "source_sha256": "4bd7959fa0f9fb7784ce84b457c02e9d1dfe42a1d43d2f7b7cfaa4ef070fb8d4",
+      "reason": "Les trois images montrent un commerce dans son environnement complet : village valaisan au pied des coteaux, centre genevois avec tram et jet d’eau, station balnéaire avec mer et plage. La source indique un village près de Sion. La carte géographique réelle n’est pas déduite d’un visage et aucune adresse inventée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-066",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-3.png"
+          }
+        ]
+      },
+      "source_sha256": "22e82a54ee5700d92ee2b6a894c90265c4e6fb2a9e523e97981956b089cd4487",
+      "reason": "Les trois choix associent les mêmes livres anciens et manuscrits à une zone entière : art et lettres avec vitrines muséales, multimédia avec ordinateurs et tablettes, atelier de cuisine avec ustensiles et tabliers. La source situe les collections dans Art et Lettres. Les deux familles de documents sont présentes dans chaque choix.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-066",
+      "question": 10,
+      "node": [
+        "questions",
+        9,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-066-informations-salon-livre-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "22e82a54ee5700d92ee2b6a894c90265c4e6fb2a9e523e97981956b089cd4487",
+      "reason": "La source renvoie explicitement au site Internet du salon. L’écran présente des stands de livres ; les deux leurres montrent un musée et une gare entiers. La recherche de lieu ne nécessite pas de reprendre les visiteurs du musée dans le hall de gare.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-067",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-3.png"
+          }
+        ]
+      },
+      "source_sha256": "212faf92230b1108881f46109b4cbf621aac14265ecc8ba41b0671fe8ef0556e",
+      "reason": "Même marché de légumes et de pain près d’une église, sous une verrière de gare ou à l’entrée d’un musée signalée par des bannières culturelles. Le texte situe le marché sur la place près de l’église. Les repères de chaque relation spatiale sont dans le même cadre et aucune date du texte n’est dessinée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-068",
+      "question": 10,
+      "node": [
+        "questions",
+        9,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-3.png"
+          }
+        ]
+      },
+      "source_sha256": "8e505c31d453b5b9ebf8225f217afb58e1f4444121eb06995d05c9a5ee09ec7e",
+      "reason": "Le site de la chanteuse est le seul canal Internet : écran de commande dans le choix correct, guichet municipal et vente physique au bureau d’école dans les deux autres. Même pochette de chanteuse, billets sans date ou prix. Les deux guichets ne comportent aucun site Internet qui pourrait répéter le bon canal.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/ce.json",
+      "exercise": "delf-a2r-ce-070",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-3.png"
+          }
+        ]
+      },
+      "source_sha256": "ca7441c1c04e0563e8a1c76682fbfc70488d78119f736f31c143ee915a2e1708",
+      "reason": "La source présente le hockey comme sport d’équipe. Quatre joueurs, crosses, palet et but l’illustrent ; le deuxième choix montre une seule personne en patinage libre sans palet ou crosse ; le troisième deux randonneurs en vraies chaussures et raquettes, sans équipement de hockey. Le matériel correspond à chaque activité.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s1-co-1",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-070-entree-apres-billet-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-delf100-vestiaires.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "f740e8bcbf54650b22c848f0e01cce594296fe2db64dbc803b28de74f7f1f9a8",
+      "reason": "Après avoir présenté le billet, la source demande d’entrer dans la salle de spectacle. Les trois choix représentent la salle avec rangées de fauteuils, les vestiaires avec casiers, et le restaurant avec tables dressées. Aucun personnage du leurre n’est attribué à la personne de l’audio.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s1-co-1",
+      "question": 13,
+      "node": [
+        "questions",
+        12,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-3.png"
+          }
+        ]
+      },
+      "source_sha256": "040701b0d971fed68a240a393ea0cff03230e04ec18d9c7b869289431e6d2b36",
+      "reason": "Un seul formulaire vert par image : au comptoir d’accueil derrière les caisses, près du seuil devant les vitrines, ou au rayon magazines. Le formulaire est supprimé de son emplacement antérieur dans chaque variante. La source indique l’accueil derrière les caisses ; les repères sont visibles ensemble.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s1-co-1",
+      "question": 14,
+      "node": [
+        "questions",
+        13,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/extension573-vestiaires.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-072-lieux-parc-aquatique-3.png"
+          }
+        ]
+      },
+      "source_sha256": "a78062a0e5cf1a5bcbeb754af1c3dc2cddd071e23f4517b171730d2f001ee3fb",
+      "reason": "Les casiers et bancs, le bassin et le comptoir d’accueil identifient chacun un espace différent du parc aquatique.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s1-co-2",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-3.png"
+          }
+        ]
+      },
+      "source_sha256": "bbf7e71315e84fbc6fcc619eca6fc0a443a21f5dba8434c357ad12507b31574c",
+      "reason": "Même groupe de trois musiciens dans les trois fichiers individuels : place publique ouverte, théâtre avec rideaux et sièges, gymnase avec lignes et matériel sportif. La source nomme la place Saint-Exupéry, sans heure dessinée dans l’image. Les décors permettent de distinguer les trois lieux.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s1-co-2",
+      "question": 14,
+      "node": [
+        "questions",
+        13,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c30e216f1201fa7468cb2b453e218a35d84b6f52a75ae28c49c7d8cc7666264f",
+      "reason": "Même trio central dans les trois lieux proposés : devant la façade municipale, dans une cour scolaire et à l’entrée d’un stade. Les deux variantes montrent un rassemblement et des panneaux d’animaux, sans modifier le lieu de la réponse dans l’audio. Les personnes dialoguent et les repères de lieu sont visibles ensemble.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s2-co-1",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-college-facade.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-musee-facade.png"
+          }
+        ]
+      },
+      "source_sha256": "5ddf2ee949b2c820cab9496e28afb096ce6a6e96832a885cb42b03b12c1590f9",
+      "reason": "Les trois bâtiments sont vus depuis leur parvis dans le style peint TCF. L’établissement scolaire se distingue de la mairie et du musée. Le choix porte sur le lieu du rendez-vous.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2j-s2-co-1",
+      "question": 14,
+      "node": [
+        "questions",
+        13,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-3.png"
+          }
+        ]
+      },
+      "source_sha256": "94d744f93b1a6add0c337cb66b156d3f298499120eeb62bf3c3bdb140a8a15dd",
+      "reason": "Une seule zone de bornes automatiques dans chaque choix : au fond après les rayons, au premier plan près de l’entrée, ou au premier étage. Aucun écran de paiement à un second emplacement concurrent dans les deux variantes. La source indique le fond du magasin.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2-sa-co-1",
+      "question": 20,
+      "node": [
+        "questions",
+        19,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c70f51f06178c54133f0da7cec93ec0adb3a27e8534d04c09944e7f55b1e30c6",
+      "reason": "Le noyau de trois visiteurs est identifiable dans la cour, le jardin et le hall du château. La cour est pavée entre plusieurs façades, le jardin comporte haies et pelouses, le hall est un espace fermé avec colonnes et plafond. La source fixe le rendez-vous dans la cour. Les membres supplémentaires du groupe ne sont pas des portraits supposés de locuteurs.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-a2-sb-co-4",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-3.png"
+          }
+        ]
+      },
+      "source_sha256": "0628a0f38b084d03b34bf6119681ede6dbeb159c5fe380d7fb68a86d35f72525",
+      "reason": "Même type d’aspirateur traîneau bleu avec tuyau et tube, représenté avec un seul canal d’achat par choix. Le bon choix montre le site de vente ; les autres présentent le produit physique sur un marché et dans une brocante, sans aucun ordinateur ou écran qui répéterait Internet. Aucun prix de l’audio figuré.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s2-co-2",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-3.png"
+          }
+        ]
+      },
+      "source_sha256": "5e4b444080b65b05e90798efd185425860cef3010047c16a7a8caedfa1818d1b",
+      "reason": "Même loterie avec table, urne et tickets neutres dans les trois décors. Le choix correct est dans l’allée centrale du magasin ; les autres sont à l’entrée du parking et au rayon boulangerie. Les trois lieux sont distincts, aucun numéro de ticket ou montant n’est inventé.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s2-co-4",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-pantalon-centre-commercial-corrige-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c3f0b98c44b686e2a04efb3300fddcba9970e16d22087808adcc17c2281d0613",
+      "reason": "Le pantalon bleu est visible dans les trois lieux : boutique du centre commercial avec atrium et escalator, portant sous un auvent de marché, brocante avec meubles et objets d’occasion. La source indique le centre commercial. Le montant du pantalon n’est jamais représenté et le premier choix a été repris pour montrer le vêtement.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s3-co-2",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-081-offres-promotionnelles-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "39953bf9d82d5f02f7d18f60ddc6fa05fee7b4998fc3b1e78954641e757f550c",
+      "reason": "Le message de FMAC renvoie au site Internet pour les offres. L’écran commercial ne montre ni montants ni dates ; les deux lieux leurres sont une bibliothèque et un bureau de poste reconnaissables.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s3-co-3",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-3.png"
+          }
+        ]
+      },
+      "source_sha256": "cc2f8c0d6ad758981a7bd91cac45fcc7a48ef0d215e7049935a14ab88d914818",
+      "reason": "Même bulletin vert sur un support dans les trois lieux : accueil d’une librairie entouré de livres, guichet municipal avec repère civique, îlot d’entrée de parking. Le message nomme l’accueil de la librairie Les Pages. Le formulaire reste à un seul lieu par image, sans coordonnées, montant ou date.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s3-co-3",
+      "question": 15,
+      "node": [
+        "questions",
+        14,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-3.png"
+          }
+        ]
+      },
+      "source_sha256": "8e3578965f47f46a5d6a7bf4f675da2664e8674945599bae995a120f9dfb12b8",
+      "reason": "Même type de trois caisses rapides, exclusivement au niveau demandé : premier étage pour le bon choix, rez-de-chaussée puis deuxième étage pour les leurres. Les paliers et l’escalier permettent de compter les niveaux, sans tarif ni date et sans caisse concurrente à un autre étage.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s7-co-2",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png"
+          }
+        ]
+      },
+      "source_sha256": "14ec5681797e79fca362aef06906e44a6a0f49193615ef2c0c5730c75da1fb7a",
+      "reason": "La transcription indique le tableau d’information à l’entrée. Le même plan scolaire est présenté sur ce tableau, dans un cahier de musique, puis uniquement sur la porte du gymnase. Le tableau du bon choix a disparu des deux leurres ; le gymnase est repéré par son terrain et son panier.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s7-co-2",
+      "question": 6,
+      "node": [
+        "questions",
+        5,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-conference-ecrivain-corrigee-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-3.png"
+          }
+        ]
+      },
+      "source_sha256": "14ec5681797e79fca362aef06906e44a6a0f49193615ef2c0c5730c75da1fb7a",
+      "reason": "Le même écrivain fictif masculin aux cheveux gris donne sa conférence devant le même public dans un auditorium, une cantine ou un gymnase. La source nomme l’auteur Bernard Werber et précise l’auditorium ; ces images ne prétendent pas être son portrait. Le précédent personnage féminin est remplacé dans le trio, sans écraser l’ancien fichier.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s7-co-3",
+      "question": 19,
+      "node": [
+        "questions",
+        18,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/co834-horloge-1600-dessinee.webp",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/co834-horloge-1400-dessinee.webp"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
+          }
+        ]
+      },
+      "source_sha256": "8588bd5d0c8c9dbb8b9bc5f3e3b55c0a941053860e4c55b276380eacd90986a8",
+      "reason": "Les trois cadrans ont le même modèle. La grande aiguille est à douze sur chaque cadran. Les petites aiguilles indiquent les seuils 16 h, 14 h et 18 h dans le contexte de l’après-midi. Le mot « avant » introduit le seuil horaire dans la question.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s8b-co-2",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-3.png"
+          }
+        ]
+      },
+      "source_sha256": "2510aaf1ebd3ee0d667e59ae6e4030c559694529b1ac72900da7f8a7a64380d2",
+      "reason": "Les mêmes exercices de figures apparaissent sur trois supports distincts : cahier d’école ligné, livre scolaire épais à pages imprimées, feuille de dessin non lignée et sans reliure. Un seul support de réponse par fichier. Le professeur indique le cahier ; la date de remise n’est pas dessinée.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s12-co-1",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-3.png"
+          }
+        ]
+      },
+      "source_sha256": "c728e5363aa0f8b8f993ad6efdf7a3e3c225b297d9a42db348b584ccabd82d3d",
+      "reason": "Les mêmes deux amis se parlent et se regardent chez l’un d’eux, devant une salle de concert et à la gare. Le message de Max propose le rendez-vous chez lui avant le repas et le concert. Les heures, la date et le numéro d’adresse du message ne sont pas figurés.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s14-co-2",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-3.png"
+          }
+        ]
+      },
+      "source_sha256": "53b184c8d030123a046a435a65aaa61366aae63d138f9e33f6f5693f07351d18",
+      "reason": "Même autocar bleu et gris au parking de l’école, devant une gare avec voie et train, ou à côté d’une mairie clairement signalée. La source indique le parking de l’école. Le lieu et le bus sont ensemble, véhicule entier et roues en appui naturel ; horaires et jour du départ non dessinés.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s16-co-2",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png"
+          }
+        ]
+      },
+      "source_sha256": "cf88ade07d87c5773c3dae696187d99b664d8f74c46049dde4ecc6e2dffc1f42",
+      "reason": "La transcription annonce un concert de jazz en face du Negresco sans préciser effectif ni instruments. Les trois vues utilisent le même duo fictif — guitariste au manteau bordeaux et violoniste à la peau foncée — en face, dans le hall identifié puis sur une terrasse de toit avec le dôme de l’hôtel en contrebas. Aucun instrument ni musicien supplémentaire.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s20-co-2",
+      "question": 9,
+      "node": [
+        "questions",
+        8,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-3.png"
+          }
+        ]
+      },
+      "source_sha256": "fe7e6cbdf06ab63403614c6a6c0c8d63b674d5452e74c42a98232b7f55c6ca84",
+      "reason": "Les trois comptoirs conservent la cliente et l’employée : accueil de bibliothèque selon la transcription, gare puis librairie explicitement signalée. Les deux derniers choix sont des leurres de lieu.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s20-co-3",
+      "question": 4,
+      "node": [
+        "questions",
+        3,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-grand-huit-corrigees-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-3.png"
+          }
+        ]
+      },
+      "source_sha256": "6e3a08ff6b10f9d712d19df17376543efd8b0da12bbda30ad017d3ee6fdd689b",
+      "reason": "Transcription relue : lunettes, bijoux et appareil photo à ranger dans son sac dans un manège rapide, et non dans un train de transport. Le même ensemble est dans le sac, sur le siège voisin ou sur le quai. Chaque variante ne montre qu’un emplacement.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s20-co-3",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-stand-photo-grand-huit-corrige-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-3.png"
+          }
+        ]
+      },
+      "source_sha256": "6e3a08ff6b10f9d712d19df17376543efd8b0da12bbda30ad017d3ee6fdd689b",
+      "reason": "La transcription place la vente de la photo à la sortie de l’attraction. Les trois fichiers montrent la même photo de deux passagers en montagnes russes, à la sortie, à l’entrée du parc ou dans le restaurant.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s21-co-2",
+      "question": 8,
+      "node": [
+        "questions",
+        7,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png"
+          }
+        ]
+      },
+      "source_sha256": "15ca737e4f43f689713e855efb480295e63a9d9c6ae831aca49756013ac40242",
+      "reason": "La transcription conseille Internet pour les bonnes adresses en Belgique. Même voyageuse fictive dans les trois vues : ordinateur Internet, manuel scolaire de géographie explicitement identifié avec leçon/exercices, puis billet papier. Aucun écran conservé dans les deux leurres, aucun prix ni date.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s25-co-1",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-nourriture-chat-placard-corrigee-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-3.png"
+          }
+        ]
+      },
+      "source_sha256": "dc8a3a81178601bf3c569c69bdeee4996116c51fd3a52b550c2d9d1d4eaab26a",
+      "reason": "La source nomme croquettes et pâtée du chat dans le placard de l’entrée. Les images conservent ces aliments identifiables et opposent entrée, salle de bain et balcon sans emplacement concurrent ni lait.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s26-co-1",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-096-heberger-voyageur-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
+          }
+        ]
+      },
+      "source_sha256": "d7309bf5052584c9cef2661ffb7544c2d09ade7c380f8670da4f05d2183bb2d6",
+      "reason": "La source précise héberger gratuitement un voyageur chez soi. Le choix correct montre un accueil dans un logement privé ; les leurres présentent un hôtel et une école. Le payeur du leurre hôtel n’est pas figuré et aucun prix n’est ajouté.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s37-co-4",
+      "question": 7,
+      "node": [
+        "questions",
+        6,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-3.png"
+          }
+        ]
+      },
+      "source_sha256": "7709e18844f9d17e96a2de9c867a7499a2335c10be5974c9caf3f37b2ceb6e5f",
+      "reason": "Source relue : appels dans le couloir ; la cafétéria existe mais ne constitue pas la réponse. Même homme et même tenue dans le couloir, la cafétéria et son siège de wagon ; ordre des choix conservé.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s38-co-2",
+      "question": 5,
+      "node": [
+        "questions",
+        4,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-3.png"
+          }
+        ]
+      },
+      "source_sha256": "b4fe96e275cc3f7edd43b29b374bf7052ad3b9d5c6f52b0bf3bbd6d29f2bf346",
+      "reason": "La transcription demande le site de la SNCF pour les horaires. Les trois écrans, de même présentation, désignent rail, recettes et musée. Les leurres ne gardent aucun élément ferroviaire de l’écran correct.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s48-co-3",
+      "question": 2,
+      "node": [
+        "questions",
+        1,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-3.png"
+          }
+        ]
+      },
+      "source_sha256": "65f11e137492393370ca0a120125698bb312107e0bfafd803c26442f02ab6ef9",
+      "reason": "Source relue : les enfants gardent les sacs à dos à leur place. Même paire de sacs violet et vert et mêmes enfants dans les trois scènes ; place, soute et remise au chauffeur restent distinctes.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
+    },
+    {
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s48-co-3",
+      "question": 3,
+      "node": [
+        "questions",
+        2,
+        "formes",
+        "qcm_image"
+      ],
+      "before": null,
+      "after": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png"
+          }
+        ]
+      },
+      "source_sha256": "65f11e137492393370ca0a120125698bb312107e0bfafd803c26442f02ab6ef9",
+      "reason": "La source demande de laisser les gros sacs au chauffeur à l’avant du bus. Même duo fictif avec sacs saumon et bleu marine : remise au chauffeur sur sa plate-forme avant, sacs à une place de voyageurs, puis sacs posés dehors à côté du bus arrêté. Les supports et emplacements sont visibles sans duplication des sacs.",
+      "review_ledger": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     }
   ]
 }

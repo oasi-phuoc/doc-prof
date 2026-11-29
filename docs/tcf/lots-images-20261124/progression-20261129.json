@@ -1,33 +1,33 @@
 {
-  "updated_at": "2026-11-29T06:09:27.196686+00:00",
+  "updated_at": "2026-11-29T06:22:18.235779+00:00",
   "packets": {
     "2": {
       "target_trios": 100,
-      "prepared_trios": 96,
-      "activated_trios": 0,
+      "prepared_trios": 100,
+      "activated_trios": 100,
       "planned_trios": 100,
       "planned_new_images": 265,
-      "published_images": 259,
-      "images_still_to_finalize": 6,
+      "published_images": 265,
+      "images_still_to_finalize": 0,
       "existing_distinct_reuses": 32
     },
     "3": {
       "target_trios": 61,
-      "prepared_trios": 10,
+      "prepared_trios": 16,
       "activated_trios": 0,
       "planned_trios": 61,
-      "planned_new_images": 138,
-      "published_images": 14,
-      "images_still_to_finalize": 124,
-      "existing_distinct_reuses": 43
+      "planned_new_images": 133,
+      "published_images": 26,
+      "images_still_to_finalize": 107,
+      "existing_distinct_reuses": 47
     }
   },
   "total_trios": 161,
-  "prepared_trios": 106,
-  "activated_trios": 0,
-  "incomplete_trios": 55,
-  "images_still_to_finalize": 130,
-  "published_packet_images": 273,
+  "prepared_trios": 116,
+  "activated_trios": 100,
+  "incomplete_trios": 45,
+  "images_still_to_finalize": 107,
+  "published_packet_images": 291,
   "native_format": [
     1448,
     1086

@@ -85,7 +85,25 @@
           { "id": "c", "texte": "Dans le restaurant" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans la salle" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans la salle" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-070-entree-apres-billet-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-delf100-vestiaires.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -270,7 +288,25 @@
           { "id": "c", "texte": "Au rayon des magazines" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil, derrière les caisses" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil, derrière les caisses" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-3.png"
+              }
+            ]
+          }
         },
         "audio": 4
       },
@@ -285,7 +321,25 @@
           { "id": "c", "texte": "À l’accueil" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans les vestiaires" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans les vestiaires" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/extension573-vestiaires.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-072-lieux-parc-aquatique-3.png"
+              }
+            ]
+          }
         },
         "audio": 5
       },
@@ -485,7 +539,25 @@
           { "id": "c", "texte": "Dans le gymnase" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur la place Saint-Exupéry" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur la place Saint-Exupéry" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-3.png"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -645,7 +717,25 @@
           { "id": "c", "texte": "À l’entrée du stade" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Devant la place de l’hôtel de ville" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Devant la place de l’hôtel de ville" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png"
+              }
+            ]
+          }
         },
         "audio": 3
       }
@@ -1243,7 +1333,25 @@
           { "id": "c", "texte": "Devant le musée" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Devant l’école" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Devant l’école" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-college-facade.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-musee-facade.png"
+              }
+            ]
+          }
         },
         "audio": 2
       },
@@ -1378,7 +1486,25 @@
           { "id": "c", "texte": "Au premier étage" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Au fond du magasin" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Au fond du magasin" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-3.png"
+              }
+            ]
+          }
         },
         "audio": 4
       },
@@ -2567,7 +2693,25 @@
           { "id": "c", "texte": "Dans le hall d’entrée" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans la cour du château" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans la cour du château" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-3.png"
+              }
+            ]
+          }
         },
         "audio": 5
       },
@@ -4356,7 +4500,25 @@
           { "id": "c", "texte": "Dans une brocante" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur Internet" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur Internet" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-3.png"
+              }
+            ]
+          }
         },
         "audio": 2
       },
@@ -4634,7 +4796,25 @@
           { "id": "c", "texte": "Au rayon boulangerie" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans l’allée centrale du magasin" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans l’allée centrale du magasin" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -4885,7 +5065,25 @@
           { "id": "c", "texte": "Dans une brocante" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Au centre commercial" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Au centre commercial" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-pantalon-centre-commercial-corrige-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-3.png"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -5315,7 +5513,25 @@
           { "id": "c", "texte": "À la poste" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le site Internet de la société" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le site Internet de la société" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-081-offres-promotionnelles-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
+              }
+            ]
+          }
         }
       },
       {
@@ -5466,7 +5682,25 @@
           { "id": "c", "texte": "À l’entrée du parking" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil de la librairie" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil de la librairie" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-3.png"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -5666,7 +5900,25 @@
           { "id": "c", "texte": "Au deuxième étage" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Au premier étage" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Au premier étage" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-3.png"
+              }
+            ]
+          }
         },
         "audio": 5
       },
@@ -6079,7 +6331,25 @@
           { "id": "c", "texte": "Sur la porte du gymnase" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le tableau d’informations à l’entrée" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le tableau d’informations à l’entrée" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -6121,7 +6391,25 @@
           { "id": "c", "texte": "Dans le gymnase" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans l’auditorium" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans l’auditorium" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-conference-ecrivain-corrigee-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -6561,7 +6849,25 @@
           { "id": "c", "texte": "Avant 18 h" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Avant 16 h" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Avant 16 h" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1600-dessinee.webp",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1400-dessinee.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
+              }
+            ]
+          }
         },
         "audio": 6
       }
@@ -6750,7 +7056,25 @@
           { "id": "c", "texte": "Sur une feuille de dessin" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le cahier" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le cahier" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -7404,7 +7728,25 @@
           { "id": "c", "texte": "À la gare" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Chez lui" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Chez lui" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -7676,7 +8018,25 @@
           { "id": "c", "texte": "À côté de la mairie" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le parking de l’école" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le parking de l’école" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9151,7 +9511,25 @@
           { "id": "c", "texte": "Sur le toit de l’hôtel Negresco" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "En face de l’hôtel Negresco" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "En face de l’hôtel Negresco" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9346,7 +9724,25 @@
           { "id": "c", "texte": "Dans une librairie uniquement" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil de la bibliothèque" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "À l’accueil de la bibliothèque" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9442,7 +9838,25 @@
           { "id": "c", "texte": "Sur le quai" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans son sac" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans son sac" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-grand-huit-corrigees-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -9503,7 +9917,25 @@
           { "id": "c", "texte": "Dans le restaurant du parc" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Au stand à la sortie de l’attraction" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Au stand à la sortie de l’attraction" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-stand-photo-grand-huit-corrige-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-3.png"
+              }
+            ]
+          }
         }
       }
     ],
@@ -10177,7 +10609,25 @@
           { "id": "c", "texte": "Sur un billet de train" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur Internet" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur Internet" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png"
+              }
+            ]
+          }
         }
       }
     ],
@@ -11179,7 +11629,25 @@
           { "id": "c", "texte": "Sur le balcon" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le placard de l’entrée" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le placard de l’entrée" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-nourriture-chat-placard-corrigee-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -11856,7 +12324,25 @@
           { "id": "c", "texte": "Dans une école" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Chez soi" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Chez soi" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-096-heberger-voyageur-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -12199,7 +12685,25 @@
           { "id": "c", "texte": "À sa place dans le wagon" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le couloir" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Dans le couloir" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -12405,7 +12909,25 @@
           { "id": "c", "texte": "Sur le site d’un musée" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le site de la SNCF" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Sur le site de la SNCF" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-3.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -12578,7 +13100,25 @@
           { "id": "c", "texte": "Chez le chauffeur" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "À leur place" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "À leur place" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-3.png"
+              }
+            ]
+          }
         },
         "audio": 1
       },
@@ -12593,7 +13133,25 @@
           { "id": "c", "texte": "À l'extérieur du bus" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Au chauffeur à l'avant du bus" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Au chauffeur à l'avant du bus" },
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png"
+              }
+            ]
+          }
         },
         "audio": 1
       },

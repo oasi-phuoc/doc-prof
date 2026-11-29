@@ -29679,6 +29679,222 @@
       ],
       "sha256": "f433cf9f18af85c4fd70ea320cdf6f7441f2427a0a771ec3f8037b2e084c5a03",
       "review_note": "Les mêmes gros sacs saumon et bleu marine sont placés au niveau des sièges de voyageurs et sous le siège, distinctement de la plate-forme d’accueil du chauffeur. Les personnes se regardent et le véhicule est arrêté. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-2.png",
+      "label": "Centre de jeux à l’intérieur de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f9fe1199d026e2d22620a2be073959a441279f147e47044bfe2b4b30dd202bc4",
+      "review_note": "Centre à enseigne de clé réellement dans le hall sous la verrière de la gare, avec train visible. Même groupe de voyageurs, sans local de l’autre côté d’une rue. Image individuelle 4:3 ; style peint et appuis des personnes vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-2.png",
+      "label": "Moto devant l’entrée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "868505a61c8f69f520530fc1bc57a3397a3de6c88d677b98bc9a8532fde111ed",
+      "review_note": "Même moto bleu nuit seule devant les portes d’entrée, entièrement visible sur sa béquille. Le râtelier et les vélos du choix correct sont supprimés. Image individuelle 4:3 ; style peint et appuis des personnes vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-3.png",
+      "label": "Moto dans le parking souterrain",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "81ae4ed3fccb77090a086a86dbfc7cf0bf800bf27b3c3984452ccf29558b32d2",
+      "review_note": "Même moto bleu nuit dans une place souterraine avec piliers, plafond bas et rampe. Ni vélo ni extérieur de bâtiment ; roues et béquille cohérentes. Image individuelle 4:3 ; style peint et appuis des personnes vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-2.png",
+      "label": "Pique-nique sur la place du marché",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e46116d3a268feaddb01d98e68bb4f195f3070c39f5d37077d4f64f1476c0faf",
+      "review_note": "Même famille de premier plan et mêmes tenues et paniers, tables sur une place pavée avec étals. Aucune enseigne Parc des Fleurs ni lac. Image individuelle 4:3 ; style peint et appuis des personnes vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-3.png",
+      "label": "Pique-nique au bord du lac",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "2354de7e1098af05196cbd1497702e129219393f1fd7eb7398f7323d61c37903",
+      "review_note": "Même famille de premier plan et mêmes tables et repas, avec grande étendue d’eau et ponton bien visibles immédiatement derrière. Aucune place de marché ni enseigne du parc. Image individuelle 4:3 ; style peint et appuis des personnes vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
+      "label": "Plan des salles dans le cahier de musique",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c",
+      "review_note": "Plan scolaire dans un cahier ouvert avec portées musicales. Tableau d’entrée retiré du mur ; seul le cahier porte le renseignement. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png",
+      "label": "Plan des salles sur la porte du gymnase",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08",
+      "review_note": "Même plan fixé seulement sur une porte vitrée de gymnase ; terrain et panier visibles derrière. Aucun tableau d’entrée concurrent. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
+      "label": "Concert dans le hall du Negresco",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3",
+      "review_note": "Exactement les deux mêmes musiciens fictifs et les mêmes guitare et violon, à l’intérieur du hall identifié LE NEGRESCO. Ils ont un appui naturel au sol. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png",
+      "label": "Concert sur le toit du Negresco",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf",
+      "review_note": "Même duo et mêmes instruments sur une terrasse haute avec garde-corps, dôme rose et façade de l’hôtel en contrebas. Aucun troisième musicien ni instrument ajouté. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+      "label": "Chercher dans un manuel scolaire",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e",
+      "review_note": "Même voyageuse consultant un manuel de géographie avec leçon et exercices, couverture scolaire visible. Aucun ordinateur ni téléphone ; le livre ne ressemble plus à un guide de restaurants. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png",
+      "label": "Gros sacs à l’extérieur de l’autocar",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94",
+      "review_note": "Les deux mêmes gros sacs saumon et bleu marine sont sur le sol extérieur à côté de l’autocar arrêté. Femme et chauffeur masculin se regardent, sacs absents de la plate-forme intérieure. Image individuelle 4:3 et style peint mat de la référence contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-3.png",
+      "label": "Centre de jeux derrière la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "fa5745789fef04f810638b533f9bf7fdcd54103f901d07e9393fedc477d59563",
+      "review_note": "Vue surélevée montrant deux bâtiments distincts séparés : la gare et sa façade au premier plan, le centre à clé au second plan derrière la gare. Le centre n’est plus une porte intégrée à la gare. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-008-multimedia-etages-1.png",
+      "label": "Multimédia au troisième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a075a0b6d72e955de4852fdcc166f199311b58400c2608a7b9f85a5701d5a569",
+      "review_note": "Même architecture du magasin à quatre niveaux ; les écrans, téléviseurs et ordinateurs sont uniquement à l’étage 3, les aliments à l’étage 1 et la maison/mode à l’étage 2. Repères RDC, 1, 2, 3 alignés sur les planchers. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-019-julien-entree-parc-1.png",
+      "label": "Julien à l’entrée du parc",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "226ff7697df2c412571fb187e40e0ad0de82762af27e74fa55a68cfb69304eeb",
+      "review_note": "Un adolescent masculin fictif, lunettes et sac vert, debout dans la grille ouverte du parc arboré. Posture et pieds naturels ; entrée de parc entière identifiable. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-021-voyageurs-point-information-1.png",
+      "label": "Voyageurs au point information de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "acd382fced7f780c9326d4e1b433c00ae7cf807dc280cf822210b8a650bb9f87",
+      "review_note": "Deux voyageurs fictifs avec valises se rendent au comptoir i dans le hall. La voie 5 est indiquée en face ; ils regardent la personne à l’accueil. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-022-numero-reservation-ecran-1.png",
+      "label": "Numéro de réservation sur un écran",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "ee888957172a488a42e7e0c9056628d2e1a2a99aa21730c5802287567baff52a",
+      "review_note": "Écran mural avec pictogramme de téléphone et traits masquant le numéro, bordure et support visibles. Aucune coordonnée joignable ni chiffre inventé, un seul emplacement du renseignement. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-024-sortie-relative-ecran-1.png",
+      "label": "Sortie à gauche de l’écran",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "45e92bbe33fe628f07ec9a485370fd1c7b0d4ad313ac17447d45f90f8e76f67b",
+      "review_note": "Depuis le point de vue des spectateurs, la porte avec pictogramme de sortie est à gauche du grand écran sur le même mur. Une seule porte de sortie et sièges orientés vers l’écran. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-027-boitier-musique-1.png",
+      "label": "Boîtier intelligent de diffusion musicale",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "b7e66ad27e05477160a17a66bd87a26becdd49932f759bd78057d3cf84bf468b",
+      "review_note": "Un seul boîtier compact avec grille de haut-parleur et pictogrammes musique/Wi-Fi. Aucun autre appareil ni marque. Fond ivoire uni contrôlé dans les quatre coins : RGB médian 252,241,224, dans la tolérance. Fichier individuel 4:3 et style peint de la banque vérifiés."
     }
   ],
   "replacements": [
