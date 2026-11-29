@@ -307,6 +307,7 @@ import { logistiqueCapacityWordingRules } from './banks/capacites-formulations-v
 import { reviewLogistiqueSupplyChainWording } from './banks/chaine-formulations-v040'
 import { reviewLogistiqueFoundationWording } from './banks/fondations-formulations-v028'
 import { reviewLogistiqueMathsWording, reviewLogistiqueWording } from './banks/formulations-v025'
+import { reviewLogistiqueObjectivesWording } from './banks/objectifs-formulations-v041'
 import { reviewLogistiqueVerificationWording } from './banks/verification-formulations-v027'
 import { reviewLogistiqueTransportDigitalWording } from './banks/transport-numerique-formulations-v038'
 import { logistiqueHazardPictogramExercises } from './banks/pictogrammes-sgh-exercices-v039'
@@ -802,6 +803,11 @@ const clearSupplyChainWordingPublication: LogistiquePublication = {
   units: reviewLogistiqueSupplyChainWording(hazardPictogramExercisesPublication.units),
 }
 
+const clearObjectivesWordingPublication: LogistiquePublication = {
+  revision: 'logistique-objectifs-formulations-v041',
+  units: reviewLogistiqueObjectivesWording(clearSupplyChainWordingPublication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -922,6 +928,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearTransportDigitalWordingPublication,
   hazardPictogramExercisesPublication,
   clearSupplyChainWordingPublication,
+  clearObjectivesWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

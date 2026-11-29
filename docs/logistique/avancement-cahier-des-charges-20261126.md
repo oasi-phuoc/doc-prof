@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-chaine-formulations-v040`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-objectifs-formulations-v041`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 903 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 607 sont complets. | Reprendre au 608, fret aérien. Dix notions y restent à illustrer. Continuer par module avec des photos individuelles couleur 4:3. Insérer les scènes utiles dans Complet et Résumé, près des paragraphes concernés, avec habillage encadré et légendes courtes. [Détail des glossaires](#glossaires-illustrés). |
-| Français clair des exercices | 6 569 énoncés existent en Normal et FALC en CFC, dont 5 135 utilisables en AFP. Il reste 2 050 énoncés distincts à relire, soit 788 calculs, 746 vérifications et 516 mises en situation. Le module 102 est complet. | Poursuivre les derniers calculs des dossiers v005 liés au cours (114). Reprendre aussi les 41 énoncés du module 103. Conserver les nombres, unités, notions techniques et corrigés. [Détail des formulations](#reformulation-en-français-clair). |
+| Français clair des exercices | 6 610 énoncés existent en Normal et FALC en CFC, dont 5 170 utilisables en AFP. Il reste 2 009 énoncés distincts à relire, soit 773 calculs, 730 vérifications et 506 mises en situation. Les modules 102 et 103 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Reprendre aussi les 35 énoncés du module 104. Conserver les nombres, unités, notions techniques et corrigés. [Détail des formulations](#reformulation-en-français-clair). |
 | Activités visuelles et évaluations | Les trois formats d’association ou de classement sont actifs, dont les trois exercices SGH du 105. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Enrichir les formats encore ouverts, notamment les QCM à choix illustrés. Étendre la couverture des trames et la sélection mixte d’une même activité. [Lots L1c à L1f](#avancement-par-lot). |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 
@@ -484,7 +484,9 @@ Avec les trois activités SGH du 105, le total atteint 6 529 exercices à deux
 
 La révision `logistique-chaine-formulations-v040` termine la double formulation du module 102, « Structure de la logistique ». Elle reprend 40 énoncés, dont 36 pour l’AFP. Le lot couvre 14 calculs, 14 vérifications et 12 mises en situation. Les termes du cours, les valeurs, les réponses, les identifiants et les conditions d’accès sont conservés. Les recettes antérieures restent liées à leur publication. Les 61 tests de génération passent. Chromium a vérifié 18 exports PDF avec fiche élève et corrigé en A4 et en double A5, avec une réserve minimale de 29,9 px. [Formulations du module 102](../../src/logistique/banks/chaine-formulations-v040.ts)
 
-Le total atteint 6 569 exercices à deux formulations en CFC et 5 135 en AFP. La relecture des 2 050 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+La révision `logistique-objectifs-formulations-v041` termine la double formulation du module 103, « Tâches et objectifs ». Elle reprend 41 énoncés, dont 35 utilisables en AFP. Le lot couvre 15 calculs, 16 vérifications et 10 mises en situation. Il clarifie notamment la règle des 6B, les délais de livraison et la différence entre efficacité et efficience. Le QCM à réponses multiples, le vrai ou faux et l’association gardent leurs choix et leurs corrigés. Les anciennes recettes conservent leur révision. Les 61 tests de génération passent. Chromium a contrôlé 36 exports PDF élève et corrigé en A4 et en double A5. La réserve minimale mesurée avant le pied est de 29,9 px. [Formulations du module 103](../../src/logistique/banks/objectifs-formulations-v041.ts)
+
+Le total atteint 6 610 exercices à deux formulations en CFC et 5 170 en AFP. La relecture des 2 009 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 
