@@ -67,6 +67,8 @@ La mise en page des 19 théories en mode élève et des 19 thèmes du lexique à
 
 Un essai de génération a couvert la théorie, le vocabulaire et les quatre compétences, en fiche élève et en corrigé. Les 12 QR codes de deux enregistrements ont été lus à 150 et 300 ppp sur les PDF convertis en niveaux de gris puis en noir et blanc. Les liens décodés correspondent aux pistes de l’activité, y compris pour le fichier dont le nom contient un accent.
 
+Les six annonces ont aussi été exportées en QCM et en Vrai ou faux, avec fiche élève et corrigé, en A4 et en double A5. Les 76 QR codes des PDF ont été décodés à 150 et 300 ppp, en niveaux de gris et en noir et blanc. Chaque lien correspond à l’annonce de la fiche et les six MP3 sont accessibles sur le site.
+
 ## Vérifications à consigner lors de l’intégration
 
 | Vérification | Suivi attendu |
