@@ -3933,31 +3933,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un rectangle bleu de 13 × 9 cm pour le mur du fond sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-maison/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le rectangle bleu du mur de fond à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une façade beige de 9 × 8 cm et son toit de 10 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-maison/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le rectangle bleu du mur de fond, puis la façade beige et son toit."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une porte de 2 × 4 cm et deux volets bleus de 1 × 2 cm."
+        "src": "/lib/images/acm/paper-layering-maison/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le rectangle bleu du mur de fond, la façade beige et son toit et la porte et les deux petits volets bleus."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Maison à façade superposée », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-maison/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-maison/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-maison/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Maison à façade superposée » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-maison/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Maison à façade superposée » : Découpe une petite marche grise de 3 × 1 cm à placer sous la porte."
+        "src": "/lib/images/acm/paper-layering-maison/etape-8-ajouter-le-detail.webp",
+        "alt": "Une petite marche grise est posée sous la porte."
       },
       {
-        "brief": "Photo finale à trois quarts de « Maison à façade superposée », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-maison/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -3989,31 +3998,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un trapèze brun de 8 cm de haut pour la caissette sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le trapèze brun de la caissette à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre un demi-disque rose de 9 cm pour le glaçage. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le trapèze brun de la caissette, puis le demi-disque rose du glaçage."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit trois bandes crème courbes de 5, 4 et 3 cm."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le trapèze brun de la caissette, le demi-disque rose du glaçage et les trois bandes crème courbes."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Cupcake en papier étagé », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Cupcake en papier étagé » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Cupcake en papier étagé » : une cerise ronde de 12 mm au sommet."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-8-ajouter-le-detail.webp",
+        "alt": "Un petit rond rouge forme la cerise au sommet."
       },
       {
-        "brief": "Photo finale à trois quarts de « Cupcake en papier étagé », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-cupcake/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4101,31 +4119,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une paire d’ailes violettes de 14 cm de large sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande paire d’ailes violette à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une paire bleu clair de 10 cm de large. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande paire d’ailes violette, puis la paire d’ailes bleu clair."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une paire jaune pâle de 6 cm de large."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande paire d’ailes violette, la paire d’ailes bleu clair et la petite paire d’ailes jaune pâle."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Papillon à ailes superposées », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Papillon à ailes superposées » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Papillon à ailes superposées » : une bande brune fine au milieu pour le corps."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-8-ajouter-le-detail.webp",
+        "alt": "Une fine bande brune est placée au milieu pour le corps."
       },
       {
-        "brief": "Photo finale à trois quarts de « Papillon à ailes superposées », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-papillon/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4157,31 +4184,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une grande coquille corail de 11 cm de large sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande coquille corail à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une coque rose ondulée de 8 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande coquille corail, puis la coquille rose à bord ondulé."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une coque crème de 5 cm."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande coquille corail, la coquille rose à bord ondulé et la petite coquille crème."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Coquillage à bords ondulés », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Coquillage à bords ondulés » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Coquillage à bords ondulés » : trois bandelettes rose très clair qui partent de la base vers les ondulations."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-8-ajouter-le-detail.webp",
+        "alt": "Trois bandelettes rose très clair partent de la base vers le bord ondulé."
       },
       {
-        "brief": "Photo finale à trois quarts de « Coquillage à bords ondulés », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-coquillage/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4446,31 +4482,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec trois hexagones ocre de 5 cm de large sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit les trois grands hexagones ocre à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre trois hexagones dorés de 4 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit les trois grands hexagones ocre, puis les trois hexagones dorés."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit trois hexagones jaune pâle de 2,5 cm."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit les trois grands hexagones ocre, les trois hexagones dorés et les trois petits hexagones jaune pâle."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Ruche à hexagones en épaisseur », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Ruche à hexagones en épaisseur » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Ruche à hexagones en épaisseur » : Découpe deux fines ailes blanches et un ovale brun comme petite abeille au-dessus."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-8-ajouter-le-detail.webp",
+        "alt": "Au-dessus, une petite abeille est formée d’un ovale brun et de deux ailes blanches."
       },
       {
-        "brief": "Photo finale à trois quarts de « Ruche à hexagones en épaisseur », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-ruche/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4502,31 +4547,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une bande à vagues bleue de 18 × 5 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande bande de vagues bleue à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une coque brune de 9 cm et une voile blanche triangulaire de 8 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande bande de vagues bleue, puis la coque brune et la voile triangulaire blanche."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une bande de vagues turquoise de 17 × 3 cm."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande bande de vagues bleue, la coque brune et la voile triangulaire blanche et la bande de vagues turquoise."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Voilier et vagues superposées », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Voilier et vagues superposées » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Voilier et vagues superposées » : une petite bande verticale entre coque et voile pour le mât."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-8-ajouter-le-detail.webp",
+        "alt": "Une fine bande verticale relie la coque et la voile pour former le mât."
       },
       {
-        "brief": "Photo finale à trois quarts de « Voilier et vagues superposées », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-voilier/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4726,31 +4780,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une silhouette vert foncé de 12 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-poire/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande silhouette de poire vert foncé à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une silhouette vert moyen de 10 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-poire/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande silhouette de poire vert foncé, puis la silhouette vert moyen."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une silhouette jaune-vert de 8 cm."
+        "src": "/lib/images/acm/paper-layering-poire/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande silhouette de poire vert foncé, la silhouette vert moyen et la petite silhouette jaune-vert."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Poire aux couleurs décalées », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-poire/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-poire/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-poire/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Poire aux couleurs décalées » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-poire/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Poire aux couleurs décalées » : une tige brune au-dessus et une feuille vert sombre sur le côté."
+        "src": "/lib/images/acm/paper-layering-poire/etape-8-ajouter-le-detail.webp",
+        "alt": "Une petite tige brune et une feuille vert sombre sont ajoutées au-dessus."
       },
       {
-        "brief": "Photo finale à trois quarts de « Poire aux couleurs décalées », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-poire/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
