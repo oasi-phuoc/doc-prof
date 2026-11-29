@@ -144,6 +144,33 @@ try {
     }
   })
 
+  await test('the colored views recover every pile of an isometric assembly', () => {
+    const config = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: spatial.ASSEMBLE_SOLID, count: 4 }
+    const findHeight = (view, column, color) => {
+      const index = view.findIndex(row => row[column] === color)
+      return index < 0 ? 0 : view.length - index
+    }
+    for (const difficulty of ['facile', 'moyen', 'avance']) {
+      for (let seed = 1; seed <= 24; seed++) {
+        const pages = buildWorksheets([{ ...config, difficulty }], seed)
+        assert.equal(pages.length, config.count)
+        assert.deepEqual(pages.map(page => page.blocks[0].itemOffset), [0, 1, 2, 3])
+        const patterns = new Set()
+        for (const page of pages) {
+          const { kind, board } = page.items[0].spatialReasoning
+          assert.equal(kind, 'assemble-solid')
+          const [front, right, top] = spatial.solidViews.map(view => spatial.cubeView(board, view))
+          const recovered = top.map((row, y) => row.map((color, x) => color
+            ? Array(Math.max(findHeight(front, x, color), findHeight(right, board.length - 1 - y, color))).fill(color)
+            : []))
+          assert.deepEqual(recovered, board)
+          patterns.add(JSON.stringify(board.map(row => row.map(pile => pile.length))))
+        }
+        assert.equal(patterns.size, config.count)
+      }
+    }
+  })
+
   await test('the original solid exercises derive colored answers from their model, including saved worksheets', async () => {
     const { solidProjections } = await server.ssrLoadModule('/src/math/geometry-measurement.ts')
     const { default: models } = await server.ssrLoadModule('/src/math/media/solid-views/models.json')

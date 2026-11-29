@@ -183,10 +183,89 @@ function SolidDrawingExample() {
   </aside>
 }
 
+function IsometricAssembly({ board, show }: { board: Board; show: boolean }) {
+  const columns = board[0]!.length, rows = board.length, levels = heightOf(board)
+  const halfRise = 9, halfWidth = Math.sqrt(3) * halfRise
+  const point = (x: number, y: number, z = 0): Point => [(x - y) * halfWidth, (x + y - 2 * z) * halfRise]
+  const left = -(rows + 2) * halfWidth, top = -(2 * levels + 2) * halfRise
+  const width = (rows + columns + 4) * halfWidth, height = (rows + columns + 2 * levels + 5) * halfRise
+  const reach = rows + columns + 2 * levels + 8
+  const parallels = Array.from({ length: 2 * reach + 1 }, (_, index) => index - reach)
+  const gridLines = parallels.map(k => {
+    const x = k * halfWidth
+    const y = k * 2 * halfRise
+    const span = reach * halfWidth
+    return `M${x} ${top}V${top + height}M${-span} ${y - reach * halfRise}L${span} ${y + reach * halfRise}M${-span} ${y + reach * halfRise}L${span} ${y - reach * halfRise}`
+  }).join('')
+  const base = polygon([point(0, 0), point(columns, 0), point(columns, rows), point(0, rows)])
+  const footprint = [
+    ...Array.from({ length: columns - 1 }, (_, i) => [point(i + 1, 0), point(i + 1, rows)]),
+    ...Array.from({ length: rows - 1 }, (_, i) => [point(0, i + 1), point(columns, i + 1)]),
+  ].map(([start, end]) => `M${start!.join(' ')}L${end!.join(' ')}`).join('')
+  const [frontX, frontY] = point(columns / 2, rows)
+  const [rightX, rightY] = point(columns, rows / 2)
+  const cubes = show ? board.flatMap((row, y) => row.flatMap((pile, x) => pile.map((color, z) => ({ x, y, z, color }))))
+    .sort((a, b) => (a.x + a.y + a.z) - (b.x + b.y + b.z)) : []
+  const label = show ? board.flatMap((row, y) => row.flatMap((pile, x) => pile.length ? [`${gridCode({ x, y })} : ${pile.length} ${colors[pile[0]!][3]}`] : [])).join('. ') : ''
+  return <RasterDiagram className="spatial-isometric-grid" viewBox={`${left} ${top} ${width} ${height}`} role="img"
+    aria-label={show ? `Assemblage en couleur. ${label}.` : `Quadrillage isométrique. Le plateau au sol compte ${columns} cases de large et ${rows} de profondeur.`}>
+    <path className="spatial-isometric-lines" d={gridLines} fill="none" stroke="#aab9c7" strokeWidth=".75" />
+    <polygon points={base} fill="none" stroke="#536b82" strokeWidth="1.5" />
+    <path d={footprint} fill="none" stroke="#708496" strokeWidth=".95" />
+    {cubes.map(({ x, y, z, color }) => {
+      const [front, roof, right] = colors[color]
+      return <g key={`${x}-${y}-${z}`} data-isometric-cube stroke="#fff" strokeWidth=".75" strokeLinejoin="round">
+        {!board[y + 1]?.[x]?.[z] && <polygon points={polygon([point(x, y+1, z), point(x+1, y+1, z), point(x+1, y+1, z+1), point(x, y+1, z+1)])} fill={front} />}
+        {!board[y]?.[x + 1]?.[z] && <polygon points={polygon([point(x+1, y, z), point(x+1, y+1, z), point(x+1, y+1, z+1), point(x+1, y, z+1)])} fill={right} />}
+        {!board[y]?.[x]?.[z + 1] && <polygon points={polygon([point(x, y, z+1), point(x+1, y, z+1), point(x+1, y+1, z+1), point(x, y+1, z+1)])} fill={roof} />}
+      </g>
+    })}
+    <g fill="#273747" stroke="#fff" strokeWidth="3" paintOrder="stroke" fontWeight="700" fontSize="9" textAnchor="middle">
+      <text x={frontX - 8} y={frontY + 15}>Face</text>
+      <text x={rightX + 12} y={rightY + 14}>Droite</text>
+    </g>
+  </RasterDiagram>
+}
+
+function AssemblyViews({ board }: { board: Board }) {
+  return <div className="spatial-draw-grids spatial-assembly-views">{solidViews.map(view => <figure key={view}>
+    <figcaption>{solidViewNames[view]}</figcaption>
+    <FlatDiagram cells={cubeView(board, view)} top={view === 'top'} drawing="filled" />
+    {view === 'top' && <small>Face en bas</small>}
+  </figure>)}</div>
+}
+
+const assemblyExample: Board = [[[], ['blue', 'blue']], [['green'], []]]
+
+function SolidAssemblyExample() {
+  return <aside className="spatial-drawing-example spatial-assembly-example">
+    <h4>Exemple</h4>
+    <AssemblyViews board={assemblyExample} />
+    <IsometricAssembly board={assemblyExample} show />
+    <ol>
+      <li>Le dessus me montre où placer les piles.</li>
+      <li>De face, je compte 2 carreaux bleus et 1 vert.</li>
+      <li>Je superpose 2 cubes bleus. Je place 1 cube vert.</li>
+    </ol>
+  </aside>
+}
+
 export function SpatialReasoningView({ practice, mode, showDrawingExample = false }: {
   practice: SpatialReasoning; mode: PreviewMode; showDrawingExample?: boolean
 }) {
   const answers = mode === 'answers'
+  if (practice.kind === 'assemble-solid') return <div className="spatial-reasoning spatial-assembly-exercise">
+    <div className={`spatial-assembly-layout${showDrawingExample ? ' has-example' : ''}`}>
+      {showDrawingExample && <SolidAssemblyExample />}
+      <div className="spatial-assembly-task">
+        <AssemblyViews board={practice.board} />
+        <figure className="spatial-assembly-workspace">
+          <figcaption>{answers ? 'Assemblage corrigé' : 'À vous de dessiner'}</figcaption>
+          <IsometricAssembly board={practice.board} show={answers} />
+        </figure>
+      </div>
+    </div>
+  </div>
   if (practice.kind === 'draw-solid') return <div className="spatial-reasoning spatial-draw-exercise">
     <div className={`spatial-draw-support${showDrawingExample ? ' has-example' : ''}`}>
       {showDrawingExample && <SolidDrawingExample />}

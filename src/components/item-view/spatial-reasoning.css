@@ -39,6 +39,18 @@
 .spatial-draw-model > .spatial-cube-scene { width: min(100%, 80mm); }
 .spatial-draw-grids .spatial-drawing-grid { width: min(100%, calc(var(--spatial-drawing-columns) * 11mm + 2.3mm)); }
 .spatial-draw-grids small { font-size: .8em; }
+.spatial-assembly-task { min-width: 0; }
+.spatial-assembly-views { align-items: start; }
+.spatial-assembly-layout.has-example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 3mm; align-items: start; }
+.spatial-assembly-workspace { text-align: center; }
+.spatial-assembly-workspace figcaption { font-size: .9em; font-weight: 700; color: var(--purple); margin-top: 1mm; }
+.spatial-isometric-grid { width: min(100%, 114mm); max-height: 113mm; object-fit: contain; }
+.spatial-assembly-layout.has-example .spatial-assembly-workspace .spatial-isometric-grid { max-height: 86mm; }
+.spatial-assembly-example .spatial-assembly-views { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1mm; font-size: 9pt; }
+.spatial-assembly-example .spatial-isometric-grid { width: min(100%, 39mm); }
+.spatial-assembly-example ol { list-style: decimal outside; margin: 1mm 0 0; padding-inline-start: 4mm; font-size: 10pt; line-height: 1.2; }
+.spatial-assembly-example ol li + li { margin-top: 1mm; }
+.spatial-assembly-example .spatial-drawing-grid { width: min(100%, 13mm); }
 .a5-half .spatial-reasoning { gap: 2.6mm; }
 .a5-half .spatial-cube-scene { width: min(100%, 95mm); max-height: 58mm; object-fit: contain; }
 .a5-half .exercise-block:has(.spatial-reasoning) .exercise-heading { margin-bottom: 6px; }
@@ -61,4 +73,11 @@
 .a5-half .spatial-draw-model > .spatial-cube-scene { max-height: 42mm; }
 .a5-half .spatial-draw-grids { font-size: 11pt; }
 .a5-half .spatial-draw-grids .spatial-drawing-grid { width: min(100%, calc(var(--spatial-drawing-columns) * 8.5mm + 1.8mm)); }
+.a5-half .spatial-assembly-layout.has-example { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2mm; }
+.a5-half .spatial-assembly-task .spatial-assembly-views { font-size: 10pt; gap: 1mm; }
+.a5-half .spatial-assembly-task .spatial-drawing-grid { max-width: 20mm; }
+.a5-half .spatial-assembly-workspace .spatial-isometric-grid { max-height: 75mm; }
+.a5-half .spatial-assembly-layout.has-example .spatial-assembly-workspace .spatial-isometric-grid { max-height: 62mm; }
+.a5-half .spatial-assembly-example ol { font-size: 9pt; }
+.a5-half .spatial-assembly-example .spatial-isometric-grid { max-height: 28mm; }
 .a5-half [data-exercise-type="math-theorie-vues-solides"] .math-theory-lesson figure img { max-height: 29mm; }
