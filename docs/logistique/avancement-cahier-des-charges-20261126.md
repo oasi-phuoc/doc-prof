@@ -4,6 +4,19 @@
 
 Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charges.md). Révision Doc-Prof de départ `0a23f9287`. Révision EPCAS `ac2ceeae3ba7944fb4d24a7de103d41d3da98e1f`.
 
+## Reprise du chantier
+
+Repartir de `origin/main`. La publication active est `logistique-exercices-sgh-v039`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+
+| Chantier | État vérifié | Prochaine reprise |
+|---|---|---|
+| Illustrations du cours et des glossaires | 903 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 607 sont complets. | Reprendre au 608, fret aérien. Dix notions y restent à illustrer. Continuer par module avec des photos individuelles couleur 4:3. Insérer les scènes utiles dans Complet et Résumé, près des paragraphes concernés, avec habillage encadré et légendes courtes. [Détail des glossaires](#glossaires-illustrés). |
+| Français clair des exercices | 6 529 énoncés existent en Normal et FALC en CFC, dont 5 099 utilisables en AFP. Il reste 2 090 énoncés distincts à relire, soit 802 calculs, 760 vérifications et 528 mises en situation. | Poursuivre les derniers calculs des dossiers v005 liés au cours (118). Reprendre aussi les modules 102 et 103, qui comptent 40 et 41 énoncés à traiter. Conserver les nombres, unités, notions techniques et corrigés. [Détail des formulations](#reformulation-en-français-clair). |
+| Activités visuelles et évaluations | Les trois formats d’association ou de classement sont actifs, dont les trois exercices SGH du 105. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Enrichir les formats encore ouverts, notamment les QCM à choix illustrés. Étendre la couverture des trames et la sélection mixte d’une même activité. [Lots L1c à L1f](#avancement-par-lot). |
+| Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
+
+Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs --audit` et `node scripts/report-logistique-exercise-coverage.mjs --wording`. Ajouter un thème ou des codes de module à la deuxième commande pour cibler un lot, par exemple `--wording 102 103`. Exécuter `npm run test:logistique` et contrôler dans Chromium les fiches concernées en A4 et en double A5. Reporter le résultat, la prochaine reprise et la révision dans ce suivi lors de chaque publication sur `origin/main`.
+
 ## Décisions du responsable
 
 - Conserver la structure des fiches, le gabarit A4 et le générateur existants.
