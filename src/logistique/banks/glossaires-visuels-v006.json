@@ -1008,17 +1008,17 @@
     "Trajet": {"src": "/assets/logistique/600/606/glossaire/log-606-trajet-photo-v010.webp", "alt": "Une apprentie suit les routes entre les sites sur une carte."}
   },
   "607": {
-    "Axe ferroviaire": {"src": "/assets/logistique/600/607/glossaire/log-607-01-axe-ferroviaire-schema-v006.webp", "alt": "Axe ferroviaire — Fret · Liaison · Arrêt desservi."},
-    "Bogie": {"src": "/assets/logistique/600/607/glossaire/log-607-02-bogie-schema-v006.webp", "alt": "Bogie — Véhicule · Support des roues."},
-    "Desserte": {"src": "/assets/logistique/600/607/glossaire/log-607-03-desserte-schema-v006.webp", "alt": "Desserte — Fret · Liaison · Arrêt desservi."},
-    "Fret": {"src": "/assets/logistique/600/607/glossaire/log-607-04-fret-schema-v006.webp", "alt": "Fret — Marchandises · Transport."},
-    "Gare de triage": {"src": "/assets/logistique/600/607/glossaire/log-607-05-gare-de-triage-schema-v006.webp", "alt": "Gare de triage — Wagons arrivés · Changement de voie · Nouveau train."},
+    "Axe ferroviaire": {"src": "/assets/logistique/600/607/commun/log-607-axe-ferroviaire-photo-v010.webp", "alt": "Des voies de fret traversent une vallée alpine."},
+    "Bogie": {"src": "/assets/logistique/600/607/commun/log-607-bogie-photo-v010.webp", "alt": "Sous un wagon, un châssis de bogie porte deux paires de roues."},
+    "Desserte": {"src": "/assets/logistique/600/607/commun/log-607-desserte-photo-v010.webp", "alt": "Une voie dessert le quai d’un dépôt où s’arrête un wagon."},
+    "Fret": {"src": "/assets/logistique/600/607/commun/log-607-fret-photo-v010.webp", "alt": "Les marchandises chargées sont visibles dans un wagon arrêté."},
+    "Gare de triage": {"src": "/assets/logistique/600/607/commun/log-607-gare-de-triage-photo-v010.webp", "alt": "Des groupes de wagons occupent les voies d’une gare de triage."},
     "Interface rail-route": {"src": "/assets/logistique/100/102/commun/log-102-plateforme-photo-v002.webp", "alt": "Un conteneur est transféré vers des wagons de fret."},
     "Lettre de voiture": {"src": "/assets/logistique/300/304/glossaire/log-304-lettre-de-voiture-photo-v009.webp", "alt": "Le document accompagne la marchandise et indique les renseignements de son transport."},
-    "Manœuvre": {"src": "/assets/logistique/600/607/glossaire/log-607-08-manoeuvre-schema-v006.webp", "alt": "Manœuvre — Wagon · Changement de voie · Train reformé."},
-    "RID": {"src": "/assets/logistique/600/607/glossaire/log-607-09-rid-schema-v006.webp", "alt": "RID — Fret ferroviaire · Marchandises concernées · Règles."},
-    "Terminal": {"src": "/assets/logistique/600/607/glossaire/log-607-10-terminal-schema-v006.webp", "alt": "Terminal — Route · Terminal · Rail."},
-    "Unité de chargement": {"src": "/assets/logistique/600/607/glossaire/log-607-11-unite-de-chargement-schema-v006.webp", "alt": "Unité de chargement — Marchandises · Unité manipulée."},
+    "Manœuvre": {"src": "/assets/logistique/600/607/commun/log-607-manoeuvre-photo-v010.webp", "alt": "Une locomotive de manœuvre se place devant un wagon de fret."},
+    "RID": {"src": "/assets/logistique/600/607/commun/log-607-rid-photo-v010.webp", "alt": "Une agente vérifie un dossier près d’un wagon-citerne marqué."},
+    "Terminal": {"src": "/assets/logistique/600/607/commun/log-607-terminal-photo-v010.webp", "alt": "Un portique dessert les voies ferrées et la zone réservée aux camions."},
+    "Unité de chargement": {"src": "/assets/logistique/600/607/commun/log-607-unite-de-chargement-photo-v010.webp", "alt": "Un conteneur fermé repose sur un wagon plat."},
     "Wagon": {"src": "/assets/logistique/600/607/commun/log-607-rail-photo-v002.webp", "alt": "Un train de fret transporte des conteneurs sur des wagons plats."}
   },
   "608": {

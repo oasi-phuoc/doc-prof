@@ -1,0 +1,188 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-607-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "7. Le transport ferroviaire",
+      "file": "log-607-fret-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-fret-photo-v010.webp",
+      "alt": "Les marchandises chargées sont visibles dans un wagon arrêté.",
+      "caption": "Des marchandises dans un wagon.",
+      "sha256": "c113534933c0d7ae5f453472d91277fe3f39e972408612953da6e643b3902fc3",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Le {g}fret ferroviaire{/g} désigne les marchandises acheminées par train. Un chargeur peut réserver un wagon entier pour son envoi. Le choix du wagon dépend de la marchandise, de ses dimensions et de la façon de la charger."
+    },
+    {
+      "anchor": "7.1 Principaux itinéraires",
+      "file": "log-607-axe-ferroviaire-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-axe-ferroviaire-photo-v010.webp",
+      "alt": "Des voies de fret traversent une vallée alpine.",
+      "caption": "Un axe de fret alpin.",
+      "sha256": "c5097ea4451769d2d2cd4040ed70b0c50dff0a6da8ce59f79e9dbfc8e7bf7207",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Un {g}axe ferroviaire{/g} relie plusieurs régions par une ligne ou un ensemble de lignes. En Suisse, le corridor nord–sud franchit les Alpes. La {g}NLFA{/g}, ou Nouvelle ligne ferroviaire à travers les Alpes, facilite ce transit.",
+      "replaces": "log-607-rail-photo-v002.webp"
+    },
+    {
+      "anchor": "7.1.1 Suisse",
+      "file": "log-607-desserte-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-desserte-photo-v010.webp",
+      "alt": "Une voie dessert le quai d’un dépôt où s’arrête un wagon.",
+      "caption": "Un dépôt desservi par le rail.",
+      "sha256": "4887a9776fc0fe879f314256d6209a74d74f0a4dcc89822385f9d749f0957ca0",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}desserte{/g} est le service de transport qui relie un lieu au réseau. Une courte voie peut rejoindre un dépôt ou une usine. Le dépôt peut alors recevoir ou faire partir des wagons."
+    },
+    {
+      "anchor": "7.2 Forces dynamiques (rail)",
+      "file": "log-607-gare-de-triage-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-gare-de-triage-photo-v010.webp",
+      "alt": "Des groupes de wagons occupent les voies d’une gare de triage.",
+      "caption": "Les voies d’une gare de triage.",
+      "sha256": "76c874c15c700a4370be27f2f816e88710b9f8ee2f14694b6fe39a7102844c03",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Dans une {g}gare de triage{/g}, les wagons sont répartis entre plusieurs voies. Ils sont regroupés selon leur destination. La réorganisation et les chocs de manœuvre expliquent l’importance de l’arrimage.",
+      "replaces": "log-102-plateforme-photo-v002.webp"
+    },
+    {
+      "anchor": "7.2.1 Sécuriser les wagons",
+      "file": "log-607-manoeuvre-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-manoeuvre-photo-v010.webp",
+      "alt": "Une locomotive de manœuvre se place devant un wagon de fret.",
+      "caption": "Une locomotive de manœuvre.",
+      "sha256": "09f1e3037b3be1828dd836021f7e0c2598063803dc3aba786b6fee18f059090e",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Une {g}manœuvre{/g} déplace un ou plusieurs wagons pour les placer ou former un train. Avant le chargement, le wagon doit être immobilisé et contrôlé selon les consignes du site."
+    },
+    {
+      "anchor": "7.2.2 Charger correctement",
+      "file": "log-607-bogie-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-bogie-photo-v010.webp",
+      "alt": "Sous un wagon, un châssis de bogie porte deux paires de roues.",
+      "caption": "Le bogie sous le wagon.",
+      "sha256": "17088fb7138d18b192387678034d0f8822a3d77e774fb50c9dfd1a95074c03f8",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Le {g}bogie{/g} se trouve sous le wagon et porte ses essieux. Un wagon peut avoir deux bogies. La position de la marchandise détermine la charge sur chacun. Répartissez le chargement selon le plan prévu."
+    },
+    {
+      "anchor": "7.2.2 Charger correctement",
+      "file": "log-607-unite-de-chargement-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-unite-de-chargement-photo-v010.webp",
+      "alt": "Un conteneur fermé repose sur un wagon plat.",
+      "caption": "Un conteneur sur un wagon plat.",
+      "sha256": "3013a85e20e19c2be76fa12bde611e25a3dc61c4c0f3511b9a6ae98ff7fe899e",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Une {g}unité de chargement{/g} regroupe la marchandise pour être transférée d’un véhicule à l’autre. Le conteneur est un exemple. Ses points de fixation servent à le maintenir sur le wagon.",
+      "endOfSection": true
+    },
+    {
+      "anchor": "7.3 Marchandises dangereuses",
+      "file": "log-607-rid-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-rid-photo-v010.webp",
+      "alt": "Une agente vérifie un dossier près d’un wagon-citerne marqué.",
+      "caption": "Un contrôle près d’un wagon-citerne.",
+      "sha256": "2e0572a1f7d4354d3bceebf9865f0dc77adb2c38863e23bcfc44021664d996f1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Le {g}RID{/g} régit le transport ferroviaire international des marchandises dangereuses selon son champ d’application. La scène montre un contrôle. Les marquages et les documents réels se vérifient avec la personne habilitée.",
+      "replaces": "log-107-filiere-photo-v002.webp"
+    },
+    {
+      "anchor": "7.4 Avenir",
+      "file": "log-607-terminal-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-terminal-photo-v010.webp",
+      "alt": "Un portique dessert les voies ferrées et la zone réservée aux camions.",
+      "caption": "Le terminal relie la route au rail.",
+      "sha256": "cde360d6d5d2beaccfa0df4c9599a90f6c8f7ba6ebb9221a77f88e9b960ecfbd",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Un {g}terminal{/g} permet de transférer une unité de chargement. Par exemple, un portique prend le conteneur sur un camion puis le pose sur un wagon. Le transport combiné peut utiliser le rail sur le trajet principal et la route pour la livraison locale."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "7.1 Principaux itinéraires",
+      "file": "log-607-axe-ferroviaire-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-axe-ferroviaire-photo-v010.webp",
+      "alt": "Des voies de fret traversent une vallée alpine.",
+      "caption": "Un axe de fret alpin.",
+      "sha256": "c5097ea4451769d2d2cd4040ed70b0c50dff0a6da8ce59f79e9dbfc8e7bf7207",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Un {g}axe ferroviaire{/g} relie plusieurs régions par une ligne ou un ensemble de lignes. En Suisse, le corridor nord–sud franchit les Alpes. La {g}NLFA{/g}, ou Nouvelle ligne ferroviaire à travers les Alpes, facilite ce transit.",
+      "replaces": "log-607-rail-photo-v002.webp"
+    },
+    {
+      "anchor": "7.1 Principaux itinéraires",
+      "file": "log-607-desserte-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-desserte-photo-v010.webp",
+      "alt": "Une voie dessert le quai d’un dépôt où s’arrête un wagon.",
+      "caption": "Un dépôt desservi par le rail.",
+      "sha256": "4887a9776fc0fe879f314256d6209a74d74f0a4dcc89822385f9d749f0957ca0",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}desserte{/g} est le service de transport qui relie un lieu au réseau. Une courte voie peut rejoindre un dépôt ou une usine. Le dépôt peut alors recevoir ou faire partir des wagons.",
+      "endOfSection": true
+    },
+    {
+      "anchor": "7.2 Forces dynamiques (rail)",
+      "file": "log-607-gare-de-triage-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-gare-de-triage-photo-v010.webp",
+      "alt": "Des groupes de wagons occupent les voies d’une gare de triage.",
+      "caption": "Les voies d’une gare de triage.",
+      "sha256": "76c874c15c700a4370be27f2f816e88710b9f8ee2f14694b6fe39a7102844c03",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Dans une {g}gare de triage{/g}, les wagons sont répartis entre plusieurs voies. Ils sont regroupés selon leur destination. La réorganisation et les chocs de manœuvre expliquent l’importance de l’arrimage.",
+      "replaces": "log-102-plateforme-photo-v002.webp"
+    },
+    {
+      "anchor": "7.2 Forces dynamiques (rail)",
+      "file": "log-607-bogie-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-bogie-photo-v010.webp",
+      "alt": "Sous un wagon, un châssis de bogie porte deux paires de roues.",
+      "caption": "Le bogie sous le wagon.",
+      "sha256": "17088fb7138d18b192387678034d0f8822a3d77e774fb50c9dfd1a95074c03f8",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Le {g}bogie{/g} se trouve sous le wagon et porte ses essieux. Un wagon peut avoir deux bogies. La position de la marchandise détermine la charge sur chacun. Répartissez le chargement selon le plan prévu.",
+      "endOfSection": true
+    },
+    {
+      "anchor": "7.3 Marchandises dangereuses",
+      "file": "log-607-rid-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-rid-photo-v010.webp",
+      "alt": "Une agente vérifie un dossier près d’un wagon-citerne marqué.",
+      "caption": "Un contrôle près d’un wagon-citerne.",
+      "sha256": "2e0572a1f7d4354d3bceebf9865f0dc77adb2c38863e23bcfc44021664d996f1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "Le {g}RID{/g} régit le transport ferroviaire international des marchandises dangereuses selon son champ d’application. La scène montre un contrôle. Les marquages et les documents réels se vérifient avec la personne habilitée.",
+      "replaces": "log-107-filiere-photo-v002.webp"
+    },
+    {
+      "anchor": "7.4 Avenir",
+      "file": "log-607-terminal-photo-v010.webp",
+      "path": "assets/logistique/600/607/commun/log-607-terminal-photo-v010.webp",
+      "alt": "Un portique dessert les voies ferrées et la zone réservée aux camions.",
+      "caption": "Le terminal relie la route au rail.",
+      "sha256": "cde360d6d5d2beaccfa0df4c9599a90f6c8f7ba6ebb9221a77f88e9b960ecfbd",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Un {g}terminal{/g} permet de transférer une unité de chargement. Par exemple, un portique prend le conteneur sur un camion puis le pose sur un wagon. Le transport combiné peut utiliser le rail sur le trajet principal et la route pour la livraison locale."
+    }
+  ]
+}

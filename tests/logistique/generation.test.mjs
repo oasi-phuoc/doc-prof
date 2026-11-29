@@ -24,6 +24,7 @@ const illustratedRevisions = new Map([
   ['604', require('../../docs/logistique/preparation/604-v004.json')],
   ['605', require('../../docs/logistique/preparation/605-v004.json')],
   ['606', require('../../docs/logistique/preparation/606-v004.json')],
+  ['607', require('../../docs/logistique/preparation/607-v004.json')],
   ...['804', '805', '806', '807', '808', '809'].map((code) =>
     [code, require(`../../docs/logistique/preparation/${code}-v004.json`)]),
 ])
