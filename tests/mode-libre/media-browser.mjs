@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import AxeBuilder from '@axe-core/playwright'
 import { chromium } from 'playwright'
 
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
@@ -69,6 +70,16 @@ try {
 
   await button(secondQuestion, 'Recadrer Image A').click()
   crop = secondQuestion.getByRole('group', { name: 'Recadrage de Image A' })
+  await page.setViewportSize({ width: 320, height: 740 })
+  await crop.getByRole('slider', { name: 'Bord droit' }).waitFor()
+  assert(await crop.evaluate((element) => {
+    const { x, right } = element.getBoundingClientRect()
+    return x >= 0 && right <= innerWidth && document.documentElement.scrollWidth <= innerWidth
+  }), 'Le recadrage tient dans le panneau sur téléphone.')
+  const { violations } = await new AxeBuilder({ page }).include('.libre-image-crop')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
+  assert.deepEqual(violations.map(({ id, nodes }) => ({ id, targets: nodes.map(({ target }) => target) })), [])
+  await page.setViewportSize({ width: 1366, height: 900 })
   await crop.getByRole('slider', { name: 'Bord droit' }).fill('50')
   await button(crop, 'Appliquer le recadrage').click()
   await page.waitForFunction(() => {

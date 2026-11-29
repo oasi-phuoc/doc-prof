@@ -35,7 +35,7 @@ try {
     await page.goto('/generateur')
     const printed = page.locator('.print-only-sheets .worksheet-sheet').last().locator('svg.coord-grid').first()
     const preview = page.locator('.a4-frame svg.coord-grid').first()
-    await preview.waitFor()
+    await page.locator('.a4-frame .worksheet-diagram-png.coord-grid').first().waitFor()
     const marks = (grid) => shapes
       ? grid.locator('[data-coord-shape]').evaluateAll((nodes) => nodes.map((node) =>
         [node.getAttribute('data-coord-shape'), node.parentElement.getAttribute('data-coord-cell')]))

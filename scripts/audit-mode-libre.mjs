@@ -9,15 +9,15 @@ import { auditTypes } from './audit-mode-libre-types.mjs'
 import { auditRecipes } from './audit-mode-libre-recipes.mjs'
 
 const [, , output, section] = process.argv
-const sections = ['types', 'recettes', 'controles']
+const sections = ['types', 'recettes', 'controles', 'performances']
 if (!output || (section && !sections.includes(section))) {
-  throw new Error('Usage : node scripts/audit-mode-libre.mjs <dossier de sortie> [types|recettes|controles]')
+  throw new Error('Usage : node scripts/audit-mode-libre.mjs <dossier de sortie> [types|recettes|controles|performances]')
 }
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 const tree = execFileSync('git', ['rev-parse', 'HEAD^{tree}'], { encoding: 'utf8' }).trim()
 const seed = 20261126
 const root = await mkdtemp(join(tmpdir(), 'doc-prof-audit-libre-'))
-const externalUrl = section === 'controles' ? process.env.LIBRE_TEST_URL : undefined
+const externalUrl = section === 'controles' || section === 'performances' ? process.env.LIBRE_TEST_URL : undefined
 const server = externalUrl ? null : await createServer({
   cacheDir: join(root, 'vite'),
   server: { host: '127.0.0.1', port: 0, strictPort: true, hmr: false },
@@ -163,7 +163,7 @@ async function auditAdditionControls(page) {
 }
 
 async function auditControls() {
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
+  browser ??= await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
   const cases = [
     { domain: 'Algèbre' },
     { domain: 'Logistique CFC', module: '105 — Marchandises', type: 'Mathématiques' },
@@ -255,6 +255,111 @@ async function auditControls() {
   return { ...profile, browser: browser.version(), viewportHeight: 900, rows, effects }
 }
 
+async function auditPerformances() {
+  browser ??= await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium' })
+  const viewport = { width: 1366, height: 900 }
+  const context = await browser.newContext({ viewport })
+  const timings = async (test, config, run) => {
+    const page = await context.newPage()
+    try {
+      page.setDefaultTimeout(12000)
+      await page.addInitScript(({ config, test }) => history.replaceState({ ...history.state, clairfleFiche: {
+        id: null, name: test,
+        recipe: { version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
+          libreMode: false, libreSnapshot: null, printCorrections: false,
+          pages: [{ difficulty: 'facile', count: 1, columns: 1, ...config }],
+        },
+      } }, ''), { config, test })
+      await page.goto(base + '/generateur')
+      await page.locator('.a4-frame .worksheet-sheet').first().waitFor()
+      await page.evaluate(async () => { await document.fonts.ready })
+      await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
+      const report = await run(page, page.locator('#activity-editor'))
+      const ordered = report.samples.map(({ elapsedMs }) => elapsedMs).sort((a, b) => a - b)
+      const p95Ms = ordered[Math.ceil(ordered.length * 0.95) - 1]
+      return { test, ...report, p95Ms,
+        status: report.samples.every(({ focusKept }) => focusKept) &&
+          (report.objectiveMs == null || p95Ms <= report.objectiveMs) ? 'réussi' : 'échoué' }
+    } catch (error) {
+      return { test, status: 'bloqué', reason: error.message }
+    } finally {
+      await page.close()
+    }
+  }
+  const collect = async (field, values, check) => {
+    const samples = []
+    for (const value of values) {
+      const start = performance.now()
+      await field.fill(value)
+      await check(value)
+      const elapsedMs = round(performance.now() - start)
+      const focusKept = await field.evaluate((element) => element === document.activeElement)
+      samples.push({ value, elapsedMs, focusKept })
+    }
+    return samples
+  }
+  try {
+    await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
+    const arithmetic = await timings('Saisie et correction d’une addition', {
+      domain: 'algèbre', topic: 'addition', exerciseType: 'addition-ligne', count: 8,
+    }, async (page, panel) => {
+      await page.getByRole('button', { name: 'Fiche élève (cliquer pour corrigé)', exact: true }).click()
+      const calculation = panel.getByRole('group', { name: 'Calcul 1', exact: true })
+      const field = calculation.getByRole('textbox', { name: '1ʳᵉ', exact: true })
+      const other = Number(await calculation.getByRole('textbox', { name: '2ᵉ', exact: true }).inputValue())
+      const items = page.locator(previewItems)
+      const samples = await collect(field, Array.from({ length: 24 }, (_, index) => String(31 + index)), async (value) => {
+        const text = (await items.first().innerText()).replace(/\s/g, '')
+        if (!text.includes(`${value}+${other}=${Number(value) + other}`)) throw new Error('Le corrigé ne reflète pas la saisie.')
+      })
+      return { samples, questions: await items.count(), objectiveMs: 150 }
+    })
+    const ruler = await timings('Recalcul et rendu de la règle graduée', {
+      domain: 'géométrie', topic: 'conversions', exerciseType: 'mesures-lire-segment',
+    }, async (page, panel) => {
+      const field = panel.getByLabel('Arrivée sur la règle (mm)', { exact: true })
+      const correction = panel.getByRole('status', { name: 'Corrigé 1', exact: true })
+      const lengths = ['80', '90', '100', '70']
+      const samples = await collect(field, [...lengths, ...lengths, ...lengths], async (value) => {
+        if (!(await correction.textContent()).includes(`${Number(value) / 10} − 0 = ${Number(value) / 10} cm`)) {
+          throw new Error('La longueur attendue ne figure pas dans le corrigé.')
+        }
+        const selector = `.a4-frame img.math-ruler-segment[alt="Sur la règle, le segment part de 0 cm et arrive à ${Number(value) / 10} cm."]`
+        await page.waitForFunction((selector) => {
+          const image = document.querySelector(selector)
+          return image?.complete && image.naturalWidth > 0
+        }, selector)
+      })
+      return { samples, questions: 1 }
+    })
+
+    const acm = await timings('Édition et pagination d’un atelier illustré', {
+      domain: 'acm', topic: 'acm-origami', exerciseType: 'acm-origami-chien',
+    }, async (page, panel) => {
+      const sheets = page.locator('.print-only-sheets .worksheet-sheet')
+      const printedSteps = sheets.locator('.acm-step-text')
+      const firstStep = panel.getByRole('group', { name: 'Étapes de l’activité' }).locator('summary').first()
+      await firstStep.click()
+      const field = panel.getByRole('textbox', { name: 'Texte de l’étape 1', exact: true })
+      const pages = await sheets.count()
+      const steps = await printedSteps.count()
+      if (pages < 2 || steps < 3) throw new Error('L’atelier témoin doit couvrir plusieurs pages.')
+      const samples = await collect(field, Array.from({ length: 12 }, (_, index) => `Pliez le papier pour former le pli ${index + 1}.`), async (value) => {
+        if ((await printedSteps.first().textContent()) !== value || await printedSteps.count() !== steps || await sheets.count() !== pages) {
+          throw new Error('L’atelier imprimable ne reflète pas la saisie ou perd des étapes.')
+        }
+      })
+      return { samples, pages, steps }
+    })
+
+    return { ...profile, browser: browser.version(), viewport,
+      method: 'Playwright, du remplissage du champ à la lecture du contenu appliqué, avec contrôle du focus',
+      rows: [arithmetic, ruler, acm] }
+  } finally {
+    await context.close()
+  }
+}
+
 try {
   await server?.listen()
   base = externalUrl ?? `http://127.0.0.1:${server.httpServer.address().port}`
@@ -263,6 +368,7 @@ try {
     ['audit-types', () => auditTypes(server, profile, seed)],
     ['audit-recettes', () => auditRecipes(server, profile, seed)],
     ['audit-controles', auditControls],
+    ['audit-performances', auditPerformances],
   ]
   for (const [name, execute] of reports) {
     if (section && name !== 'audit-' + section) continue

@@ -142,7 +142,11 @@ Sur `81ff8bcb`, `node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception recet
 
 Le panneau Libre permet de recadrer une illustration de question ou de choix. Le recadrage se règle au clavier et l’image résultante est intégrée à la recette. Des flèches déplacent les choix illustrés avec leur image et leur correction. La modification est portée par la question concernée. Les recettes historiques qui appliquent un remplacement par source continuent de l’afficher.
 
-`BASE_URL=http://127.0.0.1:3169 node tests/mode-libre/media-browser.mjs` vérifie le recadrage de l’un de deux QCM illustrés qui partagent une source, l’annulation du recadrage au clavier, le déplacement du choix, la confirmation de la correction, la sauvegarde et les images imprimables après réouverture.
+`BASE_URL=http://127.0.0.1:3170 node tests/mode-libre/media-browser.mjs` vérifie le recadrage de l’un de deux QCM illustrés qui partagent une source, l’annulation du recadrage au clavier, le déplacement du choix, la confirmation de la correction, la sauvegarde et les images imprimables après réouverture. À 320 px, les commandes de recadrage tiennent dans le panneau et le contrôle axe-core ciblé passe avec les règles WCAG 2.2 AA.
+
+`LIBRE_TEST_URL=http://127.0.0.1:3170 node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception performances` mesure trois opérations en Chromium. Le 95ᵉ centile est de 94,93 ms pour la saisie et le corrigé sur une fiche de huit additions, de 601,21 ms pour le recalcul jusqu’à l’image chargée d’une règle graduée, et de 63,18 ms pour la mise à jour et le contrôle de pagination d’un atelier illustré de deux pages. Le focus est conservé sur les 48 saisies. Une exécution précédente avec d’autres tests simultanés a atteint 238,45 ms sur le calcul. La mesure en conditions formateur reste à faire.
+
+Les essais de repérage et de symétrie mesurent les images effectivement imprimées. Un repère de lecture de droites nominalement large de 171 mm est ajusté à 168,94 mm pour tenir entre les marges. Les quatre variantes de symétrie atteignent la largeur demandée à 0,6 mm près dans les cas testés.
 
 ### Symétries axiales et centrales en A4
 
