@@ -301,6 +301,8 @@ import { reviewLogistiqueMeasurementsWording } from './banks/mesures-formulation
 import { illustrateNavigationGlossary, illustratedNavigation } from './banks/module-609-navigation-illustree-v049'
 import { shareLogistiqueGlossaryPhotos } from './banks/glossaires-photos-partagees-v050'
 import { illustrateCombinedTransportGlossary, illustratedCombinedTransport } from './banks/module-610-transport-illustre-v051'
+import { illustrateLogistiqueModules } from './banks/module-photos'
+import { preparationAndRoutePhotos } from './banks/module-611-612-photos-v052'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -878,6 +880,11 @@ const illustratedCombinedTransportPublication: LogistiquePublication = {
   }),
 }
 
+const illustratedPreparationAndRoutePublication: LogistiquePublication = {
+  revision: 'logistique-preparation-tournees-illustrees-v052',
+  units: illustrateLogistiqueModules(illustratedCombinedTransportPublication.units, preparationAndRoutePhotos),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1009,6 +1016,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedNavigationPublication,
   sharedGlossaryPhotosPublication,
   illustratedCombinedTransportPublication,
+  illustratedPreparationAndRoutePublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

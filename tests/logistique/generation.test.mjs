@@ -452,6 +452,35 @@ test('les photos réutilisées conservent une illustration distincte et la défi
   assert.equal(replacements, 17)
 })
 
+test('les nouvelles photos de distribution figurent dans le glossaire et les deux versions du cours', () => {
+  const historical = 'logistique-transport-combine-illustre-v051'
+  for (const [module, count, diplomas] of [
+    ['611', 9, ['AFP', 'CFC']], ['612', 7, ['CFC']],
+  ]) for (const diploma of diplomas) {
+    const glossary = config(diploma, module, 'glossaire')
+    const getItems = (page) => generateLogistique(page, 9).items
+    const getOldItems = (page) => getItems({ ...page, logistiqueBankRevision: historical })
+    const before = getOldItems(glossary)
+    const after = getItems(glossary)
+    assert.deepEqual(after.map(({ theoryBlock }) => theoryBlock), before.map(({ theoryBlock }) => theoryBlock))
+    const figures = after.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
+    assert.equal(new Set(figures.map(({ src }) => src)).size, after.length)
+    assert(figures.every(({ src, alt }) => alt.trim() && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v014.webp'))
+    assert.equal(newPhotos.length, count, module)
+    for (const logistiqueTheoryView of ['complet', 'resume']) {
+      const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
+      const blocks = getItems(page).map(({ theoryBlock }) => theoryBlock)
+      const oldBlocks = getOldItems(page).map(({ theoryBlock }) => theoryBlock)
+      const newRow = (block) => block.kind === 'image-row' && block.cells.some(({ src }) => src.endsWith('-photo-v014.webp'))
+      assert.deepEqual(blocks.filter((block) => !newRow(block)), oldBlocks)
+      const photosInCourse = blocks.filter(newRow).flatMap(({ cells }) => cells)
+      assert.deepEqual(photosInCourse.map(({ src }) => src).sort(), newPhotos.map(({ src }) => src).sort(), module)
+    }
+  }
+  assert.deepEqual(generateLogistique(config('AFP', '612', 'glossaire'), 9).items, [])
+})
+
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {
   const page = { ...config('AFP', '616', 'maths'), count: 6 }
   const historical = { ...page, logistiqueBankRevision: 'logistique-614-615-616-v001' }
