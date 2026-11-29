@@ -300,6 +300,7 @@ import { logistiquePhotoChoices } from './banks/qcm-photos-v047'
 import { reviewLogistiqueMeasurementsWording } from './banks/mesures-formulations-v048'
 import { illustrateNavigationGlossary, illustratedNavigation } from './banks/module-609-navigation-illustree-v049'
 import { shareLogistiqueGlossaryPhotos } from './banks/glossaires-photos-partagees-v050'
+import { illustrateCombinedTransportGlossary, illustratedCombinedTransport } from './banks/module-610-transport-illustre-v051'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -867,6 +868,16 @@ const sharedGlossaryPhotosPublication: LogistiquePublication = {
   units: shareLogistiqueGlossaryPhotos(illustratedNavigationPublication.units),
 }
 
+const illustratedCombinedTransportPublication: LogistiquePublication = {
+  revision: 'logistique-transport-combine-illustre-v051',
+  units: sharedGlossaryPhotosPublication.units.map((unit) => {
+    if (unit.module !== '610') return unit
+    if (unit.kind === 'theorie') return illustratedCombinedTransport
+    if (unit.kind === 'glossaire') return illustrateCombinedTransportGlossary(unit)
+    return unit
+  }),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -997,6 +1008,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearMeasurementsWordingPublication,
   illustratedNavigationPublication,
   sharedGlossaryPhotosPublication,
+  illustratedCombinedTransportPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

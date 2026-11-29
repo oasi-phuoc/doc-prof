@@ -402,9 +402,10 @@ test('les glossaires repris fournissent une photo individuelle pour chaque notio
   }
 })
 
-test('les cours de fret aérien et de navigation utilisent les photos sans modifier les anciens glossaires', () => {
+test('les cours de transport utilisent les photos sans modifier les anciens glossaires', () => {
   for (const [module, count, publication] of [
     ['608', 10, 'logistique-flux-formulations-v045'], ['609', 9, 'logistique-mesures-formulations-v048'],
+    ['610', 7, 'logistique-glossaires-photos-partagees-v050'],
   ]) {
     const glossary = config('AFP', module, 'glossaire')
     const previous = generateLogistique({ ...glossary, logistiqueBankRevision: publication }, 9).items
