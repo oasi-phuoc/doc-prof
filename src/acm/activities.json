@@ -3326,28 +3326,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et deux bandes blanches de 22 cm, deux brunes de 24 cm, une orange de 9 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-hibou/etape-1-preparer-les-bandes.webp",
+        "alt": "Deux bandes brunes, deux bandes blanches et une bande orange plus courte sont alignées sous une règle retournée."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-hibou/etape-2-enrouler-la-bande.webp",
+        "alt": "Les doigts enroulent une bande brune autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer deux boucles brunes de 24 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-hibou/etape-3-former-les-boucles.webp",
+        "alt": "Deux boucles rondes brunes sont posées à plat. Un doigt maintient le bout de l’une d’elles."
       },
       {
-        "brief": "Deux disques blancs égaux, deux anneaux bruns et un triangle orange."
+        "src": "/lib/images/acm/quilling-hibou/etape-4-former-les-pieces.webp",
+        "alt": "Deux boucles brunes, deux disques blancs serrés et un triangle orange sont séparés sur la table."
       },
       {
-        "brief": "Paire d’yeux symétriques et triangle orange sous le centre."
+        "src": "/lib/images/acm/quilling-hibou/etape-5-placer-les-pieces.webp",
+        "alt": "Les deux disques blancs sont au centre des boucles brunes. Le bec orange est sous les deux yeux."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Deux yeux de hibou en spirales ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-hibou/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève un disque blanc pour montrer la colle sur son bord inférieur."
       },
       {
-        "brief": "Visage de hibou avec sourcils arqués, yeux blancs et bec orange."
+        "src": "/lib/images/acm/quilling-hibou/etape-7-ajouter-le-detail.webp",
+        "alt": "Un doigt remet en place l’une des deux bandes brunes arquées au-dessus des yeux."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Deux yeux de hibou en spirales » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-hibou/etape-8-realisation-terminee.webp",
+        "alt": "Le hibou terminé a deux yeux bruns à centre blanc, un bec orange et deux sourcils arqués."
       }
     ]
   },
@@ -3377,28 +3385,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et sept bandes de couleurs différentes de 18 cm, une bande brune de 12 cm et deux chutes de 4 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-1-preparer-les-bandes.webp",
+        "alt": "Sept bandes de couleurs différentes, une bande brune et deux chutes plus courtes sont prêtes."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-2-enrouler-la-bande.webp",
+        "alt": "Un crayon rond sert à enrouler la bande rouge."
       },
       {
-        "brief": "Sur la table, montrer sept boucles de 13 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-3-former-les-boucles.webp",
+        "alt": "Sept boucles rondes de couleurs différentes sont séparées. Un doigt maintient le bout de l’une d’elles."
       },
       {
-        "brief": "Sept cercles et un petit cadre brun rectangulaire à part."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-4-former-les-pieces.webp",
+        "alt": "Les sept boucles sont prêtes. Le petit cadre rectangulaire brun de la nacelle est posé à côté."
       },
       {
-        "brief": "Ballon à sept cercles et nacelle rectangulaire séparée en dessous."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-5-placer-les-pieces.webp",
+        "alt": "Six boucles entourent la boucle jaune. La nacelle brune est posée en dessous, avec un espace entre les deux."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Montgolfière en spirales multicolores ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève une boucle pour montrer la colle sous son bord."
       },
       {
-        "brief": "Montgolfière avec deux cordages plats sur la tranche et nacelle brune."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-7-ajouter-le-detail.webp",
+        "alt": "Un doigt positionne l’une des deux bandes qui relient le ballon à la nacelle."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Montgolfière en spirales multicolores » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-montgolfiere/etape-8-realisation-terminee.webp",
+        "alt": "La montgolfière terminée a sept boucles colorées, deux cordages et une nacelle brune."
       }
     ]
   },
@@ -3428,28 +3444,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et quatre bandes roses de 12 cm, trois vertes de 17 cm et une brune de 18 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-1-preparer-les-bandes.webp",
+        "alt": "Quatre bandes roses, trois bandes vertes plus longues et une bande brune sont préparées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-2-enrouler-la-bande.webp",
+        "alt": "Les doigts guident une bande rose autour du crayon rond."
       },
       {
-        "brief": "Sur la table, montrer quatre boucles roses de 10 mm et trois vertes de 14 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-3-former-les-boucles.webp",
+        "alt": "Quatre boucles roses et trois boucles vertes sont séparées. Un doigt maintient le bout d’une boucle."
       },
       {
-        "brief": "Rangée de quatre bourgeons roses et trois feuilles vertes, tige brune courbée."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-4-former-les-pieces.webp",
+        "alt": "Quatre bourgeons roses en goutte et trois feuilles vertes en amande sont à côté de la tige brune courbée."
       },
       {
-        "brief": "Branche en diagonale, feuilles alternées et quatre bourgeons près du haut."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-5-placer-les-pieces.webp",
+        "alt": "Les pointes des bourgeons et des feuilles touchent la tige brune posée en diagonale."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Branche aux bourgeons roulés ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève un bourgeon et montre le bord à coller."
       },
       {
-        "brief": "Branche collée avec des spirales intactes et des points d’attache nets."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-7-ajouter-le-detail.webp",
+        "alt": "Un doigt maintient la tige. Les quatre bourgeons roses et les trois feuilles vertes restent bien visibles."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Branche aux bourgeons roulés » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-branche-bourgeons/etape-8-realisation-terminee.webp",
+        "alt": "La branche terminée a une tige brune courbe, quatre bourgeons roses et trois feuilles vertes."
       }
     ]
   },
@@ -3479,28 +3503,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et trois bandes bleues de 26 cm et deux turquoise de 18 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-vague/etape-1-preparer-les-bandes.webp",
+        "alt": "Trois longues bandes bleu foncé et deux bandes turquoise plus courtes sont alignées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-vague/etape-2-enrouler-la-bande.webp",
+        "alt": "Les doigts enroulent la bande bleu foncé autour du crayon."
       },
       {
-        "brief": "Sur la table, montrer une boucle d’essai de 12 mm dans une chute à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-vague/etape-3-former-les-boucles.webp",
+        "alt": "Un doigt maintient une petite boucle ronde d’essai sur la table."
       },
       {
-        "brief": "Cinq bandes en S séparées, deux volutes roulées en sens opposés sur chacune."
+        "src": "/lib/images/acm/quilling-vague/etape-4-former-les-pieces.webp",
+        "alt": "Cinq bandes en S sont séparées. Les deux bouts de chaque bande sont enroulés en sens opposés."
       },
       {
-        "brief": "Vagues de deux tailles décalées sur deux rangs, toutes inclinées pareil."
+        "src": "/lib/images/acm/quilling-vague/etape-5-placer-les-pieces.webp",
+        "alt": "Trois grands S bleu foncé sont alignés en bas. Deux petits S turquoise sont décalés au-dessus."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Vagues en double volute ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-vague/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève un bout de la bande bleu foncé pour montrer où mettre la colle."
       },
       {
-        "brief": "Vagues bleues et turquoise en relief, volutes espacées et ouvertes."
+        "src": "/lib/images/acm/quilling-vague/etape-7-ajouter-le-detail.webp",
+        "alt": "L’angle de la photo montre le relief des cinq vagues et l’espace à l’intérieur des volutes."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Vagues en double volute » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-vague/etape-8-realisation-terminee.webp",
+        "alt": "Les vagues terminées forment deux rangées décalées de trois grands S et deux petits S."
       }
     ]
   },
@@ -3530,28 +3562,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et quatre bandes bleu clair de 24 cm et une bande verte de 22 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-libellule/etape-1-preparer-les-bandes.webp",
+        "alt": "Quatre bandes bleu clair de même longueur et une bande verte sont alignées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-libellule/etape-2-enrouler-la-bande.webp",
+        "alt": "Une main tient le crayon pendant que l’autre enroule une bande bleu clair."
       },
       {
-        "brief": "Sur la table, montrer quatre boucles bleu clair de 19 mm et une verte de 14 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-libellule/etape-3-former-les-boucles.webp",
+        "alt": "Quatre boucles bleu clair et une boucle verte plus petite restent rondes."
       },
       {
-        "brief": "Quatre amandes allongées bleues et un corps vert étroit."
+        "src": "/lib/images/acm/quilling-libellule/etape-4-former-les-pieces.webp",
+        "alt": "Quatre ailes en amande bleu clair et un corps vert étroit sont séparés sur la table."
       },
       {
-        "brief": "Libellule montée à sec, quatre ailes réparties autour du même corps."
+        "src": "/lib/images/acm/quilling-libellule/etape-5-placer-les-pieces.webp",
+        "alt": "Les quatre ailes touchent le corps vert. Elles sont réparties par paires de chaque côté."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Libellule à quatre ailes fines ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-libellule/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève une aile bleue. Un filet de colle apparaît sur son bord inférieur."
       },
       {
-        "brief": "Libellule collée avec deux petits disques verts en haut du corps."
+        "src": "/lib/images/acm/quilling-libellule/etape-7-ajouter-le-detail.webp",
+        "alt": "Un doigt place l’un des deux petits disques verts en haut du corps pour former les yeux."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Libellule à quatre ailes fines » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-libellule/etape-8-realisation-terminee.webp",
+        "alt": "La libellule terminée a quatre ailes bleu clair, un corps vert et deux yeux en petits rouleaux."
       }
     ]
   },
@@ -3581,28 +3621,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Vue de dessus montrant une règle et une bande bleue de 28 cm, une bleue de 14 cm et deux grises de 13 cm, déjà coupées à 5 mm de large."
+        "src": "/lib/images/acm/quilling-tasse/etape-1-preparer-les-bandes.webp",
+        "alt": "Une longue bande bleue, une plus courte et deux bandes grises sont préparées."
       },
       {
-        "brief": "Gros plan sur les doigts qui enroulent la première bande, papier à plat sur le crayon sans torsion."
+        "src": "/lib/images/acm/quilling-tasse/etape-2-enrouler-la-bande.webp",
+        "alt": "Les doigts guident une bande bleue autour du crayon rond."
       },
       {
-        "brief": "Sur la table, montrer une grande boucle bleue de 22 mm et une petite de 12 mm à côté d’une règle. Un doigt maintient la jonction d’une boucle."
+        "src": "/lib/images/acm/quilling-tasse/etape-3-former-les-boucles.webp",
+        "alt": "Une grande boucle bleue et une petite boucle bleue sont posées à plat."
       },
       {
-        "brief": "Bol bleu arrondi sur le haut avec fond plat, anneau bleu séparé."
+        "src": "/lib/images/acm/quilling-tasse/etape-4-former-les-pieces.webp",
+        "alt": "Le grand rouleau bleu a un fond plat. Le petit anneau bleu de l’anse est séparé à droite."
       },
       {
-        "brief": "Corps bleu et anse à droite, positionnés sur la feuille."
+        "src": "/lib/images/acm/quilling-tasse/etape-5-placer-les-pieces.webp",
+        "alt": "Le corps de la tasse repose sur son fond plat. L’anneau bleu touche le côté droit."
       },
       {
-        "brief": "Vue oblique rapprochée du montage « Tasse et vapeur en quilling ». Une pièce est légèrement soulevée pour montrer sa tranche à encoller."
+        "src": "/lib/images/acm/quilling-tasse/etape-6-montrer-la-colle.webp",
+        "alt": "Une main soulève l’anse pour montrer la colle sous le bord."
       },
       {
-        "brief": "Tasse finie avec deux filets de vapeur gris pointant vers le haut."
+        "src": "/lib/images/acm/quilling-tasse/etape-7-ajouter-le-detail.webp",
+        "alt": "Deux bandes grises courbées en S sont placées au-dessus de la tasse."
       },
       {
-        "brief": "Vue d’ensemble de la réalisation « Tasse et vapeur en quilling » sèche, posée sur le fond A5. Les ombres fines montrent le relief des bandes."
+        "src": "/lib/images/acm/quilling-tasse/etape-8-realisation-terminee.webp",
+        "alt": "La tasse terminée a une anse ronde bleue et deux filets de vapeur gris."
       }
     ]
   },
