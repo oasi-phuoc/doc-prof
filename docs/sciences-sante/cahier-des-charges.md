@@ -111,9 +111,27 @@ Le premier lot a commencé avec les fiches du dépôt. Les documents transmis on
 
 | Niveau proposé | Thèmes, avec CE, CO, PE et PO |
 |---|---|
-| A1 | Parties du corps, blessures et douleurs, spécialistes, médecin et pharmacie |
-| A2 | Parties du corps et organes, maladies et symptômes, médecin et pharmacie, hygiène, habitudes alimentaires |
-| B1 | Alimentation, santé mentale, bien-être et mal-être, gestion du stress |
+| A1 | Parties du corps, blessures et douleurs, maladies et symptômes, spécialistes, médecin et pharmacie, hygiène, habitudes alimentaires |
+| A2 | Les dix thèmes |
+| B1 | Maladies et symptômes, alimentation, santé mentale, bien-être et mal-être, gestion du stress |
+
+### Nouvelles séquences du 29 novembre
+
+Les neuf séquences ci-dessous ajoutent chacune une fiche de théorie et une activité dans chaque compétence. Les supports travaillent le même scénario. Les consignes de production donnent les informations nécessaires pour utiliser les fiches seules.
+
+| Niveau | Situation | Action travaillée |
+|---|---|---|
+| A1 | Un cours manqué | Nommer un symptôme et prévenir le secrétariat. |
+| A1 | Une sortie à la piscine | Lire la liste, préparer son sac et vérifier les objets à prendre. |
+| A1 | Le repas à la cantine | Lire un menu, commander et demander le prix. |
+| A2 | Une chute au sport | Raconter la chute, situer la douleur et préciser sa durée. |
+| A2 | Un rendez-vous dans un centre de santé | Identifier le service, se repérer et demander comment accéder au cabinet. |
+| A2 | Une première visite au point d’écoute | Demander un créneau et vérifier si une amie peut accompagner le personnage. |
+| A2 | Une pause entre deux cours | Exprimer un besoin et convenir d’un lieu et d’un moment pour se retrouver. |
+| A2 | Un essai avant un exposé | Expliquer une difficulté et organiser une répétition avec un camarade. |
+| B1 | Une affiche sur les absences | Distinguer la règle et les avis, justifier un choix et proposer un exemple. |
+
+Les CE et CO comportent quatre questions par support. Le choix entre texte et réponse courte est disponible sur ces questions. Le choix en images est ajouté quand les trois réponses désignent des éléments qui se reconnaissent visuellement. Chaque production écrite a un exemple de réponse. Les jeux de rôle ont une grille de trois critères. La théorie s’appuie sur le vocabulaire illustré et sur quatre scènes propres aux nouvelles situations A2. Le corrigé reprend le texte des dialogues. [Références des pistes](sources.md#dialogues-du-29-novembre)
 
 | Lot | Travail | Résultat à vérifier |
 |---|---|---|

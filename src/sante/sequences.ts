@@ -1,3 +1,4 @@
+import type { GrammarTheoryBlock, TheoryImageCell } from '@/francais/grammar-theory'
 import { p, sheet, table } from '@/grammaire/theory/falc-sheet'
 import type {
   TcfCeAnnonce,
@@ -13,37 +14,76 @@ import type { SanteActivity, SanteLevel } from './types'
 
 type Comprehension = { title: string; text: string; questions: string[][] }
 
+type Theory = {
+  title: string
+  intro: string
+  examples: string[]
+  words: string[][]
+  recap: string[]
+  images?: TheoryImageCell[]
+  practice?: { prompt: string; answer: string; explanation: string }
+}
+
 type Sequence = {
   topic: string
   level: SanteLevel
-  theory?: { title: string; intro: string; examples: string[]; words: string[][]; recap: string[] }
+  theory?: Theory
   ce?: Comprehension
   co?: Comprehension & { slug: string }
-  pe?: { title: string; prompt: string; words: number[]; model: string }
-  po?: { title: string; prompt: string; dialogue: string[][] }
+  pe?: { title: string; prompt: string; words: number[]; model: string; tags?: string[] }
+  po?: { title: string; prompt: string; dialogue: string[][]; criteria?: string[] }
 }
 
 const niveaux: Record<SanteLevel, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
 
-const bodyImages: Record<string, string> = {
-  'Le menton': 'menton',
-  'Le front': 'front',
-  'L’oreille': 'oreille',
-  'Le nez': 'nez',
-  'Les poumons': 'poumon',
-  'Le cœur': 'coeur',
-  'L’estomac': 'estomac',
-  'Le cerveau': 'cerveau',
+const bodyImages = {
+  'Le menton': 'corps/menton',
+  'Le front': 'corps/front',
+  'L’oreille': 'corps/oreille',
+  'Le nez': 'corps/nez',
+  'Les yeux': 'corps/yeux',
+  'Les poumons': 'corps/poumon',
+  'Le cœur': 'corps/coeur',
+  'L’estomac': 'corps/estomac',
+  'Le cerveau': 'corps/cerveau',
+  'Le poignet': 'corps/poignet',
+  'Le genou': 'corps/genou',
+  'Le ventre': 'corps/ventre',
+}
+
+const choiceImagesByTopic: Partial<Record<string, Record<string, string>>> = {
+  corps: bodyImages,
+  douleurs: bodyImages,
+  maladies: bodyImages,
+  hygiene: {
+    'Une serviette': 'hygiene/serviette',
+    'Une brosse à dents': 'hygiene/brosse-a-dents',
+    'Un peigne': 'hygiene/peigne',
+    'Le savon': 'hygiene/savon',
+    'Le dentifrice': 'hygiene/dentifrice',
+    'Le shampooing': 'hygiene/shampoing',
+  },
+  alimentation: {
+    'L’omelette': 'aliments/omelette',
+    'Le sandwich': 'aliments/sandwich',
+    'La quiche': 'aliments/quiche',
+    'La soupe': 'aliments/soupe',
+    'Le riz': 'aliments/riz',
+    'Le yaourt': 'aliments/yaourt',
+    'Le croissant': 'aliments/croissant',
+    'La brioche': 'aliments/brioche',
+  },
 }
 
 function comprehensionQuestions(resource: Comprehension, topic: string): TcfQuestion[] {
+  const imageBank = choiceImagesByTopic[topic]
   return resource.questions.map(([enonce, correct, ...distractors]) => {
     const choices = [correct!, ...distractors].map((texte, index) => ({
       id: String(index + 1),
       texte,
       correct: index === 0,
     }))
-    const canUseImages = topic === 'corps' && choices.every(({ texte }) => bodyImages[texte])
+    const canUseImages = imageBank && choices.every(({ texte }) => imageBank[texte])
     return {
       enonce: enonce!,
       type_reponse: 'qcm_texte',
@@ -57,7 +97,7 @@ function comprehensionQuestions(resource: Comprehension, topic: string): TcfQues
             melanger: true,
             choix: choices.map(({ id, texte, correct }) => ({
               id,
-              image: `/lib/images/vocabulaire/corps/${bodyImages[texte]}.webp`,
+              image: `/lib/images/vocabulaire/${imageBank[texte]}.webp`,
               correct,
             })),
           },
@@ -74,14 +114,24 @@ function sequenceActivities(sequence: Sequence): SanteActivity[] {
   const idFor = (skill: string) => `${topic}-${skill}-${level.toLowerCase()}`
 
   if (theory) {
+    const expliquer: GrammarTheoryBlock[] = [table(['Mot', 'Exemple ou explication'], theory.words)]
+    if (theory.images?.length === 1) {
+      expliquer.unshift({ kind: 'image', ...theory.images[0]! })
+    } else if (theory.images?.length) {
+      expliquer.unshift({ kind: 'image-row', label: 'Les mots en images', cells: theory.images })
+    }
+    const retenir = theory.recap.map(p)
+    if (theory.practice) {
+      retenir.push({ kind: 'practice', instruction: 'Je m’entraîne', items: [theory.practice] })
+    }
     activities.push({
       id: idFor('theorie'), topic, level, label: `Théorie — ${theory.title}`,
       theory: sheet({
         title: theory.title,
         intro: theory.intro,
         regarder: theory.examples,
-        expliquer: [table(['Mot', 'Exemple ou explication'], theory.words)],
-        retenir: theory.recap.map(p),
+        expliquer,
+        retenir,
       }),
     })
   }
@@ -112,7 +162,7 @@ function sequenceActivities(sequence: Sequence): SanteActivity[] {
     const id = idFor('pe')
     const exercise: TcfPeQuestionTexte = {
       id: `sante-${id}`, niveau, competence: 'PE', type_exercice: 'question_texte', scene: pe.title,
-      points: 10, questions: [],
+      points: 10, questions: [], tags: pe.tags,
       support: { consigne: pe.prompt, nb_mots: { min: pe.words[0], max: pe.words[1] }, reponse_modele: pe.model },
     }
     activities.push({ id, topic, level, label: `PE — ${pe.title}`, exercise })
@@ -120,11 +170,13 @@ function sequenceActivities(sequence: Sequence): SanteActivity[] {
 
   if (po) {
     const id = idFor('po')
+    const grille = po.criteria && { points: po.criteria.length, criteres: po.criteria }
     const exercise: TcfPoDialogue = {
       id: `sante-${id}`, niveau, competence: 'PO', type_exercice: 'dialogue', scene: po.title,
-      points: 5, questions: [],
+      points: grille ? 10 - grille.points : 5, questions: [],
       support: {
         situation: po.prompt,
+        grille,
         repliques_au_corrige: true,
         repliques: po.dialogue.flatMap(([question, model]) => [
           { locuteur: 'examinateur', texte: question! },

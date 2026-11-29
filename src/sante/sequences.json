@@ -457,5 +457,608 @@
       "prompt": "Faut-il prévoir cinq minutes de préparation avant un contrôle oral ? Prenez position. Donnez deux raisons et un exemple. Répondez à une objection liée au temps ou aux besoins des élèves.",
       "dialogue": [["Qu’en pensez-vous ?", "Je suis pour, car cinq minutes peuvent aider à relire la consigne et à choisir comment commencer. Par exemple, je peux préparer trois mots-clés."], ["Le cours est déjà court. Comment trouver le temps ?", "On peut afficher l’ordre des passages la veille et garder cinq minutes au début."], ["Tout le monde doit-il répéter en binômes ?", "Je laisserais le choix entre répéter avec quelqu’un et préparer seul."]]
     }
+  },
+  {
+    "topic": "maladies",
+    "level": "A1",
+    "theory": {
+      "title": "Je dis ce que je ressens",
+      "intro": "Je dis où j’ai mal. Je nomme un symptôme.",
+      "examples": ["J’ai mal au ventre.", "Je tousse."],
+      "words": [
+        ["le ventre", "J’ai mal au ventre."],
+        ["le nez", "Mon nez coule."],
+        ["la toux", "Je tousse."],
+        ["la fièvre", "J’ai de la fièvre."]
+      ],
+      "recap": ["La toux est un symptôme.", "Je peux dire « je tousse » au téléphone."],
+      "practice": {
+        "prompt": "Complète avec « au » ou « à la ». J’ai mal ___ ventre.",
+        "answer": "au",
+        "explanation": "Je dis « le ventre », puis « au ventre »."
+      },
+      "images": [
+        {
+          "src": "/lib/images/vocabulaire/corps/ventre.webp",
+          "caption": "Le ventre",
+          "alt": "Une personne montre son ventre."
+        },
+        {
+          "src": "/lib/images/vocabulaire/corps/nez.webp",
+          "caption": "Le nez",
+          "alt": "Le nez est montré sur le visage."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Un message d’absence",
+      "text": "Bonjour, c’est Nina. Je suis dans le groupe A. J’ai mal à la tête. Je tousse aussi. Je reste à la maison ce matin. Je vous écris à midi. Nina",
+      "questions": [
+        ["Qui écrit le message ?", "Nina", "Le professeur", "Une amie"],
+        ["Dans quel groupe est Nina ?", "Le groupe A", "Le groupe B", "Le groupe C"],
+        ["Où a-t-elle mal ?", "À la tête", "Au genou", "Au ventre"],
+        ["Quand va-t-elle écrire ?", "À midi", "Ce soir", "Demain matin"]
+      ]
+    },
+    "co": {
+      "title": "Signaler une absence par téléphone",
+      "slug": "signaler-une-absence-par-telephone",
+      "text": "Nina — Bonjour, c’est Nina. Je suis dans le groupe A. Je ne viens pas en classe ce matin.\nSecrétaire — Bonjour Nina. Quel est le problème ?\nNina — Je tousse. Mon nez coule.\nSecrétaire — D’accord. Le cours finit à onze heures. Vous pouvez demander les devoirs à votre professeur cet après-midi.",
+      "questions": [
+        ["Quand Nina manque-t-elle le cours ?", "Ce matin", "Cet après-midi", "Demain matin"],
+        ["D’après Nina, qu’est-ce qui coule ?", "Le nez", "L’oreille", "Les yeux"],
+        ["À quelle heure finit le cours ?", "À onze heures", "À neuf heures", "À midi"],
+        ["À qui peut-elle demander les devoirs ?", "À son professeur", "À une autre élève", "À son médecin"]
+      ]
+    },
+    "pe": {
+      "title": "Écrire au secrétariat",
+      "prompt": "Vous jouez le rôle de Nina. Écrivez un message au secrétariat. Donnez votre groupe et un symptôme. Dites que vous ne venez pas ce matin. Signez le message.",
+      "words": [18, 30],
+      "model": "Bonjour, je suis dans le groupe A. Je tousse. Je ne viens pas en classe ce matin. Merci. Nina"
+    },
+    "po": {
+      "title": "Dire pourquoi on est absent",
+      "prompt": "Jouez l’appel. L’élève A joue Nina et donne son nom, le moment de son absence et un symptôme. L’élève B joue la personne du secrétariat.",
+      "dialogue": [
+        ["Comment vous appelez-vous ?", "Je m’appelle Nina."],
+        ["Quand êtes-vous absente ?", "Je suis absente ce matin."],
+        ["Quel est le problème ?", "Je tousse."]
+      ],
+      "criteria": ["Donne son nom et le moment de son absence.", "Nomme un symptôme.", "Répond aux questions de l’accueil."]
+    }
+  },
+  {
+    "topic": "hygiene",
+    "level": "A1",
+    "theory": {
+      "title": "Je prépare mon sac de piscine",
+      "intro": "Je reconnais trois objets pour la piscine.",
+      "examples": ["Je mets le savon dans mon sac.", "Je prends une serviette."],
+      "words": [
+        ["le savon", "Je me lave avec le savon."],
+        ["la serviette", "Je me sèche avec la serviette."],
+        ["la trousse", "Je mets le savon dans la trousse."]
+      ],
+      "recap": ["Je dis « une serviette » et « du savon ».", "Je demande « Il faut une serviette ? »"],
+      "practice": {
+        "prompt": "Quel objet j’utilise pour me sécher ? ___",
+        "answer": "La serviette.",
+        "explanation": "Je me sèche avec une serviette."
+      },
+      "images": [
+        {
+          "src": "/lib/images/vocabulaire/hygiene/savon.webp",
+          "caption": "Le savon",
+          "alt": "Un morceau de savon."
+        },
+        {
+          "src": "/lib/images/vocabulaire/hygiene/serviette.webp",
+          "caption": "La serviette",
+          "alt": "Une serviette de toilette."
+        }
+      ]
+    },
+    "ce": {
+      "title": "L’affiche de la sortie à la piscine",
+      "text": "Sortie à la piscine vendredi. Rendez-vous à neuf heures devant l’école. Dans votre sac, mettez un maillot, du savon et une serviette. Après la piscine, mettez le maillot mouillé dans un petit sac.",
+      "questions": [
+        ["Quel jour est la sortie ?", "Vendredi", "Jeudi", "Samedi"],
+        ["Où est le rendez-vous ?", "Devant l’école", "Devant la piscine", "Dans la classe"],
+        ["Quel objet de toilette faut-il mettre dans le sac ?", "Une serviette", "Une brosse à dents", "Un peigne"],
+        ["Où faut-il mettre le maillot mouillé ?", "Dans un petit sac", "Dans une boîte", "Dans la trousse de toilette"]
+      ]
+    },
+    "co": {
+      "title": "Un rappel avant la piscine",
+      "slug": "un-rappel-avant-la-piscine",
+      "text": "Monitrice — Je vous rappelle la sortie à la piscine. Prenez votre maillot, votre serviette et du savon.\nAmine — Il faut une brosse à dents ?\nMonitrice — Non, Amine. À l’arrivée, posez votre sac dans le vestiaire. Le vestiaire est à droite.\nAmine — D’accord. Je prends aussi un petit sac pour le maillot mouillé.",
+      "questions": [
+        ["Quel produit pour se laver faut-il prendre ?", "Le savon", "Le dentifrice", "Le shampooing"],
+        ["Où faut-il poser son sac ?", "Dans le vestiaire", "Près du bassin", "Dehors"],
+        ["De quel côté est le vestiaire ?", "À droite", "À gauche", "En face"],
+        ["Pourquoi Amine prend-il un petit sac ?", "Pour le maillot mouillé", "Pour le savon", "Pour ses chaussures"]
+      ]
+    },
+    "pe": {
+      "title": "Donner la liste à un ami",
+      "prompt": "Votre ami a perdu la liste de la piscine. Écrivez-lui un message. Donnez trois choses à prendre. Dites où mettre le maillot mouillé.",
+      "words": [17, 30],
+      "model": "Salut Amine ! Prends un maillot, une serviette et du savon. Mets le maillot mouillé dans un petit sac. À vendredi !"
+    },
+    "po": {
+      "title": "Vérifier son sac de piscine",
+      "prompt": "En binômes, une personne prépare le sac. Elle demande quels objets prendre et où mettre le maillot après la piscine. L’autre joue la monitrice ou le moniteur.",
+      "dialogue": [
+        ["Quels objets je prends ?", "Tu prends un maillot, une serviette et du savon."],
+        ["Je prends la brosse à dents ?", "Non."],
+        ["Où je mets mon maillot mouillé ?", "Dans un petit sac."]
+      ],
+      "criteria": ["Demande quels objets prendre.", "Demande où mettre le maillot mouillé.", "Répond avec des mots compréhensibles."]
+    }
+  },
+  {
+    "topic": "alimentation",
+    "level": "A1",
+    "theory": {
+      "title": "Je choisis un plat à la cantine",
+      "intro": "Je lis un menu. Je commande un plat.",
+      "examples": ["Je voudrais la soupe, s’il vous plaît.", "Je prends du riz."],
+      "words": [
+        ["le menu", "Le menu donne les plats du jour."],
+        ["la soupe", "Je voudrais la soupe."],
+        ["l’omelette", "Je prends une omelette."],
+        ["le riz", "Je prends du riz."]
+      ],
+      "recap": ["Je commande avec « Je voudrais… ».", "Je termine avec « s’il vous plaît »."],
+      "practice": {
+        "prompt": "Tu commandes la soupe. Complète « Je voudrais ___ ».",
+        "answer": "la soupe, s’il vous plaît.",
+        "explanation": "« Je voudrais » permet de demander un plat."
+      },
+      "images": [
+        {
+          "src": "/lib/images/vocabulaire/aliments/soupe.webp",
+          "caption": "La soupe",
+          "alt": "Un bol de soupe."
+        },
+        {
+          "src": "/lib/images/vocabulaire/aliments/omelette.webp",
+          "caption": "L’omelette",
+          "alt": "Une omelette dans une assiette."
+        },
+        {
+          "src": "/lib/images/vocabulaire/aliments/riz.webp",
+          "caption": "Le riz",
+          "alt": "Du riz prêt à servir."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Le menu du mercredi",
+      "text": "Mercredi, la cantine ouvre à midi. Le menu du jour propose une soupe, une omelette avec du riz et un yaourt. Le repas coûte huit francs. Prenez un plateau à l’entrée. L’eau est sur les tables.",
+      "questions": [
+        ["Quel jour est présenté ?", "Mercredi", "Lundi", "Vendredi"],
+        ["Quel plat est servi avec du riz ?", "L’omelette", "Le sandwich", "La quiche"],
+        ["Combien coûte le repas ?", "Huit francs", "Six francs", "Dix francs"],
+        ["Où est l’eau ?", "Sur les tables", "À l’entrée", "À la caisse"]
+      ]
+    },
+    "co": {
+      "title": "Commander au comptoir de la cantine",
+      "slug": "commander-au-comptoir-de-la-cantine",
+      "text": "Employée — Bonjour. Il y a de la soupe et une omelette avec du riz.\nIdris — Je voudrais la soupe, s’il vous plaît. Et un yaourt.\nEmployée — D’accord. Vous prenez le yaourt au comptoir des desserts.\nIdris — Et pour payer ?\nEmployée — Vous payez à la caisse, près de la porte.",
+      "questions": [
+        ["Quel plat choisit Idris ?", "La soupe", "L’omelette", "Le riz"],
+        ["Quel dessert choisit-il ?", "Le yaourt", "Le croissant", "La brioche"],
+        ["Où prend-il son dessert ?", "Au comptoir des desserts", "Sur sa table", "À l’entrée"],
+        ["Où paie-t-il ?", "À la caisse près de la porte", "À sa table", "Au comptoir des desserts"]
+      ]
+    },
+    "pe": {
+      "title": "Noter sa commande",
+      "prompt": "Vous commandez à la cantine. Écrivez votre plat, votre dessert et une boisson. Utilisez « je voudrais » et « s’il vous plaît ».",
+      "words": [12, 25],
+      "model": "Bonjour, je voudrais une omelette, un yaourt et un verre d’eau, s’il vous plaît. Merci."
+    },
+    "po": {
+      "title": "Commander un repas",
+      "prompt": "Une personne tient la cantine. L’autre commande un plat et une boisson, puis demande le prix. Changez les rôles et les plats.",
+      "dialogue": [
+        ["Bonjour, vous prenez quel plat ?", "Je voudrais la soupe, s’il vous plaît."],
+        ["Vous voulez boire quelque chose ?", "De l’eau, merci."],
+        ["Autre chose ?", "Non, merci. Combien coûte le repas ?"]
+      ],
+      "criteria": ["Commande un plat et une boisson.", "Demande le prix.", "Utilise une formule de politesse."]
+    }
+  },
+  {
+    "topic": "douleurs",
+    "level": "A2",
+    "theory": {
+      "title": "Je raconte une chute",
+      "intro": "Je dis ce qui s’est passé. Je précise où et depuis quand.",
+      "examples": ["J’ai glissé dans le gymnase.", "J’ai mal au poignet droit depuis ce matin."],
+      "words": [
+        ["la chute", "J’ai fait une chute."],
+        ["le poignet", "J’ai mal au poignet droit."],
+        ["depuis", "J’ai mal depuis dix minutes."],
+        ["vers", "Je suis tombée vers neuf heures."]
+      ],
+      "recap": ["Je dis d’abord où j’ai glissé.", "Je précise le côté et le début de la douleur."],
+      "practice": {
+        "prompt": "La douleur a commencé ce matin. Complète « J’ai mal ___ ce matin. »",
+        "answer": "depuis",
+        "explanation": "Depuis indique quand la douleur a commencé."
+      },
+      "images": [
+        {
+          "src": "/lib/images/vocabulaire/corps/poignet.webp",
+          "caption": "Le poignet",
+          "alt": "Un repère montre le poignet, entre la main et le bras."
+        },
+        {
+          "src": "/lib/images/vocabulaire/corps/genou.webp",
+          "caption": "Le genou",
+          "alt": "Un repère montre le genou."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Une note après le cours de sport",
+      "text": "Fiche de suivi du centre sportif. Ce matin, vers neuf heures et demie, Hana a glissé près de la porte du gymnase. Elle est tombée sur la main droite. Elle a d’abord parlé d’une douleur à la main. Dix minutes plus tard, elle a montré son poignet droit. Elle a quitté le cours et a prévenu l’accueil. Le responsable lui demande d’écrire un court message pour expliquer la chute.",
+      "questions": [
+        ["Où Hana a-t-elle glissé ?", "Près de la porte du gymnase", "Dans le vestiaire", "Sur les marches du centre"],
+        ["Sur quel côté est-elle tombée ?", "Sur sa main droite", "Sur sa main gauche", "Sur son genou droit"],
+        ["Quelle partie du corps montre-t-elle après dix minutes ?", "Le poignet", "Le genou", "Le ventre"],
+        ["Pourquoi le responsable demande-t-il un message ?", "Pour garder le récit de la chute", "Pour organiser un autre cours", "Pour demander un nouveau badge"]
+      ]
+    },
+    "co": {
+      "title": "Raconter une chute à l’accueil",
+      "slug": "raconter-une-chute-a-l-accueil",
+      "text": "Responsable — Accueil du centre sportif, bonjour. Vous avez quitté le cours, Hana. Que s’est-il passé ?\nHana — J’ai glissé près de la porte du gymnase, vers neuf heures et demie. Je suis tombée sur la main droite.\nResponsable — Vous avez mal à la main en ce moment ?\nHana — Au poignet droit. J’ai mal depuis la chute. Je l’ai surtout senti quand j’ai ouvert mon sac.\nResponsable — Merci. Vous pouvez envoyer votre message à l’accueil avant la fin de la journée.",
+      "questions": [
+        ["Vers quelle heure Hana est-elle tombée ?", "Vers neuf heures et demie", "Vers huit heures et demie", "Vers onze heures"],
+        ["Quel côté de son corps indique-t-elle ?", "Le côté droit", "Le côté gauche", "Les deux côtés"],
+        ["Quand a-t-elle surtout senti la douleur ?", "En ouvrant son sac", "En fermant la porte", "En levant le bras"],
+        ["Quand doit-elle envoyer le message ?", "Avant la fin de la journée", "Le lendemain matin", "Avant le début du cours"]
+      ]
+    },
+    "pe": {
+      "title": "Expliquer une chute par écrit",
+      "prompt": "Vous jouez le rôle de Hana. Vous avez glissé près de la porte du gymnase vers neuf heures et demie. Écrivez à l’accueil. Racontez la chute, dites où et depuis quand vous avez mal et proposez un moyen de vous joindre.",
+      "words": [40, 60],
+      "model": "Bonjour, je suis Hana. Ce matin, vers neuf heures et demie, j’ai glissé près de la porte du gymnase. Je suis tombée sur la main droite. Depuis la chute, j’ai mal au poignet droit. Vous pouvez me répondre à cette adresse si vous avez besoin d’une autre information. Merci."
+    },
+    "po": {
+      "title": "Préciser où et depuis quand",
+      "prompt": "En binômes, jouez Hana et la personne de l’accueil du centre sportif. Hana est tombée en entrant dans le gymnase. La personne de l’accueil demande le lieu, l’heure et le côté. Puis rejouez avec un autre lieu ou une autre heure.",
+      "dialogue": [
+        ["Où et quand êtes-vous tombée ?", "J’ai glissé près de la porte du gymnase vers neuf heures et demie."],
+        ["Sur quel côté êtes-vous tombée ?", "Je suis tombée sur ma main droite."],
+        ["Depuis quand avez-vous mal au poignet ?", "J’ai mal depuis la chute."]
+      ],
+      "criteria": ["Raconte la chute dans l’ordre.", "Précise le lieu, le côté et la durée.", "Répond à une demande de précision."]
+    }
+  },
+  {
+    "topic": "specialistes",
+    "level": "A2",
+    "theory": {
+      "title": "Je demande le nom du service",
+      "intro": "Je précise mon besoin. Je vérifie le lieu et l’heure.",
+      "examples": ["Je cherche le service des yeux.", "Où est le cabinet d’ophtalmologie ?"],
+      "words": [
+        ["l’ophtalmologue", "Ce médecin s’occupe des yeux."],
+        ["l’opticien", "Il prépare ou ajuste des lunettes."],
+        ["le cabinet", "Le cabinet est au deuxième étage."],
+        ["le service", "Je demande le nom du service."]
+      ],
+      "recap": ["Je commence par « Je cherche… ».", "Je note l’étage et l’heure."],
+      "practice": {
+        "prompt": "Complète pour demander un lieu. « ___ est le cabinet ? »",
+        "answer": "Où",
+        "explanation": "Avec « où », je demande un lieu."
+      },
+      "images": [
+        {
+          "src": "/lib/images/sante/accueil-centre-sante.webp",
+          "caption": "L’accueil du centre de santé",
+          "alt": "La réceptionniste écoute la demande de Samir et indique l’ascenseur à droite de l’escalier."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Le panneau du centre de santé",
+      "text": "Le Centre des Tilleuls a une seule entrée, rue des Écoles. L’accueil se trouve au rez-de-chaussée. Au premier étage, l’opticien reçoit les personnes qui viennent pour leurs lunettes. Le cabinet d’ophtalmologie est au deuxième étage. Les personnes qui ont rendez-vous au cabinet se présentent d’abord à l’accueil. L’ascenseur est à droite de l’escalier. Le centre est ouvert le lundi, le mardi et le jeudi. Le vendredi, seul le magasin de lunettes est ouvert.",
+      "questions": [
+        ["Où faut-il aller d’abord pour un rendez-vous au cabinet ?", "À l’accueil", "Au premier étage", "Au magasin de lunettes"],
+        ["Quel service se trouve au deuxième étage ?", "Le cabinet d’ophtalmologie", "L’opticien", "L’accueil"],
+        ["Où se trouve l’ascenseur ?", "À droite de l’escalier", "Dans le magasin", "À gauche de l’escalier"],
+        ["Quel service peut-on trouver le vendredi ?", "Le magasin de lunettes", "Le cabinet d’ophtalmologie", "Les deux services"]
+      ]
+    },
+    "co": {
+      "title": "Retrouver le cabinet au centre de santé",
+      "slug": "retrouver-le-cabinet-au-centre-de-sante",
+      "text": "Samir — Bonjour, j’ai un rendez-vous jeudi au Centre des Tilleuls. Je cherche le cabinet d’ophtalmologie.\nRéceptionniste — Bonjour. Le cabinet est au deuxième étage. Passez d’abord à l’accueil au rez-de-chaussée, s’il vous plaît.\nSamir — D’accord. Est-ce que je peux venir avec ma mère ? Elle marche difficilement.\nRéceptionniste — Oui, l’ascenseur est à droite de l’escalier. Venez dix minutes avant le rendez-vous.\nSamir — J’ai rendez-vous à onze heures. Je viens donc à dix heures cinquante.",
+      "questions": [
+        ["Quel jour Samir a-t-il rendez-vous ?", "Jeudi", "Mardi", "Vendredi"],
+        ["Où doit-il passer avant de monter ?", "À l’accueil", "Chez l’opticien", "Dans la salle d’attente du cabinet"],
+        ["Pourquoi Samir se renseigne-t-il sur l’accès ?", "Sa mère marche difficilement.", "Il a oublié le nom du médecin.", "Le magasin va fermer."],
+        ["À quelle heure Samir dit-il qu’il va arriver ?", "À dix heures cinquante", "À onze heures", "À onze heures dix"]
+      ]
+    },
+    "pe": {
+      "title": "Confirmer son rendez-vous et vérifier l’accès",
+      "prompt": "Vous êtes Samir. Écrivez au Centre des Tilleuls. Votre rendez-vous est jeudi à onze heures au cabinet d’ophtalmologie. Dites que votre mère vous accompagne et demandez où se trouve l’ascenseur. Signez le message.",
+      "words": [40, 60],
+      "model": "Bonjour, je m’appelle Samir. Je vous confirme mon rendez-vous de jeudi à onze heures au cabinet d’ophtalmologie. Ma mère va m’accompagner. Elle marche difficilement. Pouvez-vous m’indiquer où se trouve l’ascenseur et me dire si je dois passer à l’accueil avant de monter ? Merci pour votre réponse. Samir"
+    },
+    "po": {
+      "title": "Demander un service et vérifier l’itinéraire",
+      "prompt": "Jouez un appel au Centre des Tilleuls. L’élève A a rendez-vous au cabinet d’ophtalmologie et vient avec sa mère. Il demande où se trouve l’accueil et comment monter. L’élève B confirme le lieu et propose un autre horaire si nécessaire.",
+      "dialogue": [
+        ["Vous cherchez quel service ?", "Le cabinet d’ophtalmologie. Où se trouve l’accueil ?"],
+        ["L’accueil est au rez-de-chaussée. Il y a un ascenseur à droite de l’escalier.", "Merci. Est-ce que je dois arriver plus tôt ?"],
+        ["Oui, venez dix minutes avant le rendez-vous.", "D’accord. Pour onze heures, j’arrive à dix heures cinquante."]
+      ],
+      "criteria": ["Identifie le service recherché.", "Demande où aller et comment monter.", "Vérifie l’heure ou reformule le trajet."]
+    }
+  },
+  {
+    "topic": "sante-mentale",
+    "level": "A2",
+    "theory": {
+      "title": "Je demande un moment pour parler",
+      "intro": "Je dis que j’aimerais parler. Je demande où et quand.",
+      "examples": ["Je voudrais parler à quelqu’un.", "Est-ce que je peux venir avec une amie ?"],
+      "words": [
+        ["le point d’écoute", "C’est un lieu où une personne écoute."],
+        ["un créneau", "C’est un moment proposé pour venir."],
+        ["une personne de confiance", "Je me sens à l’aise avec cette personne."],
+        ["accompagner", "Mon amie peut venir avec moi."]
+      ],
+      "recap": ["Je peux demander un créneau.", "Je peux poser une question sur le premier accueil."],
+      "practice": {
+        "prompt": "Complète avec « heure » ou « lieu ». « À quelle ___ puis-je venir ? »",
+        "answer": "heure",
+        "explanation": "Je demande un moment avec « à quelle heure »."
+      },
+      "images": [
+        {
+          "src": "/lib/images/sante/premiere-visite-point-ecoute.webp",
+          "caption": "Je peux venir avec une amie ?",
+          "alt": "Inès et Lou sont côte à côte. La personne de l’accueil leur montre le banc près de la porte."
+        }
+      ]
+    },
+    "ce": {
+      "title": "L’annonce du point d’écoute",
+      "text": "Le point d’écoute de la Maison du quartier accueille les élèves le mardi après les cours. La salle 12 est au premier étage, à côté de la bibliothèque. Pour une première visite, vous pouvez venir seul ou avec une personne de confiance. Vous pouvez demander un rendez-vous au bureau d’accueil. Juste après la sonnerie, il y a souvent du monde. Si vous préférez un moment plus calme, choisissez le créneau de seize heures trente.",
+      "questions": [
+        ["Où se trouve la salle 12 ?", "À côté de la bibliothèque", "En face du bureau d’accueil", "Au rez-de-chaussée"],
+        ["Avec qui peut-on venir pour une première visite ?", "Une personne de confiance", "Uniquement un parent", "Uniquement un enseignant"],
+        ["Où demande-t-on un rendez-vous ?", "Au bureau d’accueil", "Dans la bibliothèque", "Devant la salle 12"],
+        ["Quel créneau est proposé pour avoir plus de calme ?", "Seize heures trente", "Juste après la sonnerie", "Midi"]
+      ]
+    },
+    "co": {
+      "title": "Choisir l’heure d’une première visite",
+      "slug": "choisir-l-heure-d-une-premiere-visite",
+      "text": "Inès — Bonjour. Je voudrais venir au point d’écoute mardi. Est-ce que Lou peut venir avec moi ?\nAccueil — Oui. Vous pouvez venir ensemble. Voulez-vous passer après la sonnerie ou à seize heures trente ?\nInès — Lou finit son cours à seize heures. Seize heures trente nous va mieux.\nAccueil — D’accord. Si la porte de la salle douze est fermée, attendez sur le banc à côté. On viendra vous chercher.",
+      "questions": [
+        ["Quelle personne Inès veut-elle emmener ?", "Lou", "Un parent", "Une enseignante"],
+        ["Pourquoi le deuxième créneau convient-il mieux ?", "Lou finit son cours à seize heures.", "La bibliothèque ferme plus tôt.", "Inès travaille à seize heures trente."],
+        ["À quelle heure vont-elles venir ?", "À seize heures trente", "À seize heures", "Juste après la sonnerie"],
+        ["Où faut-il attendre si la porte est fermée ?", "Sur le banc à côté", "À la bibliothèque", "Dans l’escalier"]
+      ]
+    },
+    "pe": {
+      "title": "Demander un premier rendez-vous",
+      "prompt": "Vous jouez Inès. Écrivez au point d’écoute pour demander un rendez-vous mardi. Proposez l’heure de seize heures trente. Demandez si votre amie Lou peut venir, et vérifiez le lieu.",
+      "words": [40, 60],
+      "model": "Bonjour, je vous écris pour demander un premier rendez-vous au point d’écoute mardi à seize heures trente. J’aimerais venir avec mon amie Lou. Est-ce possible ? Pouvez-vous me dire si je dois venir directement dans la salle douze ou passer d’abord au bureau d’accueil ? Merci pour votre réponse. Inès"
+    },
+    "po": {
+      "title": "Préparer une première visite",
+      "prompt": "En binômes, jouez Inès et la personne de l’accueil. Inès demande un créneau, vérifie si Lou peut l’accompagner et demande où attendre. La personne de l’accueil propose deux heures.",
+      "dialogue": [
+        ["À quel moment voulez-vous venir ?", "Mardi à seize heures trente, si c’est possible."],
+        ["Vous venez seule ?", "Je voudrais venir avec mon amie Lou. Est-ce possible ?"],
+        ["Oui. Venez à la salle douze.", "Merci. Où pouvons-nous attendre si la porte est fermée ?"]
+      ],
+      "criteria": ["Propose ou choisit un créneau.", "Vérifie si une amie peut l’accompagner.", "Demande où attendre."]
+    }
+  },
+  {
+    "topic": "bien-etre",
+    "level": "A2",
+    "theory": {
+      "title": "Je dis ce dont j’ai besoin",
+      "intro": "Je nomme mon besoin pendant une pause.",
+      "examples": ["J’ai besoin d’un endroit calme.", "J’aimerais parler un peu avec un ami."],
+      "words": [
+        ["une pause", "C’est un court moment sans cours."],
+        ["le calme", "Il y a peu de bruit."],
+        ["discuter", "Je parle avec quelqu’un."],
+        ["avoir besoin de", "J’ai besoin de cinq minutes."]
+      ],
+      "recap": ["Je dis « j’ai besoin de… ».", "Je cherche un lieu adapté à mon besoin."],
+      "practice": {
+        "prompt": "Il y a trop de bruit. Complète « J’ai besoin de ___ ».",
+        "answer": "calme",
+        "explanation": "Dans un lieu calme, il y a peu de bruit."
+      },
+      "images": [
+        {
+          "src": "/lib/images/sante/pause-endroit-calme.webp",
+          "caption": "J’ai besoin d’un endroit calme.",
+          "alt": "Karim lit dans la salle bleue. Dans la salle voisine, Eva discute avec une amie."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Deux espaces pour la pause",
+      "text": "Le centre de formation ouvre deux espaces entre deux cours. La salle bleue est un lieu calme. On peut y lire ou se reposer pendant quinze minutes. Les téléphones restent en mode silencieux. Dans la salle jaune, on peut discuter et jouer à un jeu de cartes. La salle jaune ferme cinq minutes avant la reprise des cours. Les deux salles sont au même étage. Il n’est pas nécessaire de réserver.",
+      "questions": [
+        ["Où peut-on lire sans bruit ?", "Dans la salle bleue", "Dans la salle jaune", "Dans le hall d’entrée"],
+        ["Que fait-on d’un téléphone dans la salle bleue ?", "On le met en mode silencieux.", "On le dépose à l’accueil.", "On utilise le haut-parleur."],
+        ["Quelle salle ferme avant la reprise ?", "La salle jaune", "La salle bleue", "Les deux salles"],
+        ["Que faut-il faire pour avoir une place ?", "On peut venir sans réserver.", "Il faut réserver un jour avant.", "Il faut passer à l’accueil."]
+      ]
+    },
+    "co": {
+      "title": "Choisir un lieu pour sa pause",
+      "slug": "choisir-un-lieu-pour-sa-pause",
+      "text": "Karim — Après deux heures de cours, j’ai besoin de calme. Tu viens avec moi dans la salle bleue ?\nEva — Tout à l’heure, oui. Maintenant, j’ai envie de discuter avec Léa. Je vais dans la salle jaune.\nKarim — D’accord. Je reste dix minutes dans la salle bleue. Puis on se retrouve devant l’escalier.\nEva — Ça me va. S’il y a beaucoup de monde dans la salle jaune, je t’envoie un message.",
+      "questions": [
+        ["De quoi Karim a-t-il besoin ?", "De calme", "De parler en groupe", "De jouer aux cartes"],
+        ["Pourquoi Eva va-t-elle dans la salle jaune ?", "Pour discuter avec Léa", "Pour lire en silence", "Pour ranger son téléphone"],
+        ["Où vont-ils se retrouver ?", "Devant l’escalier", "Dans la salle jaune", "Dehors"],
+        ["Quand Eva enverra-t-elle un message ?", "S’il y a beaucoup de monde dans la salle jaune", "Dès le début de la pause", "Quand le cours aura repris"]
+      ]
+    },
+    "pe": {
+      "title": "Proposer un lieu et un moment",
+      "prompt": "Vous jouez Karim. Écrivez à Eva avant la pause. Expliquez que vous voulez être au calme pendant dix minutes. Proposez-lui un lieu pour discuter ensuite et un point de rencontre.",
+      "words": [40, 60],
+      "model": "Salut Eva, après le cours, je vais passer dix minutes dans la salle bleue. J’ai besoin d’un peu de calme. Ensuite, je voudrais discuter avec toi dans la salle jaune. On peut se retrouver devant l’escalier à la fin de mes dix minutes. Est-ce que ça te va ? Karim"
+    },
+    "po": {
+      "title": "Se mettre d’accord pour la pause",
+      "prompt": "Jouez deux personnes qui ont des envies différentes pendant la pause. L’une veut du calme. L’autre veut discuter. Chacun explique son besoin. Trouvez un lieu et un moment pour vous retrouver.",
+      "dialogue": [
+        ["Tu veux venir jouer aux cartes ?", "Pour le moment, j’ai besoin d’un endroit calme."],
+        ["D’accord. Est-ce qu’on discute plus tard ?", "Oui. Je reste dix minutes ici, puis je viens."],
+        ["Où est-ce qu’on se retrouve ?", "Devant l’escalier."]
+      ],
+      "criteria": ["Nomme un besoin pendant la pause.", "Écoute et prend en compte l’autre besoin.", "Propose un lieu et un moment de rencontre."]
+    }
+  },
+  {
+    "topic": "stress",
+    "level": "A2",
+    "theory": {
+      "title": "Je demande un essai avant un oral",
+      "intro": "Je dis ce qui me stresse. Je demande un essai.",
+      "examples": ["Je suis stressée avant l’oral.", "Est-ce que je peux répéter avec toi ?"],
+      "words": [
+        ["un exposé", "Je présente un sujet à la classe."],
+        ["le début", "Les premières phrases de mon oral."],
+        ["répéter", "Je redis mon texte avant le jour de l’oral."],
+        ["un essai", "Je présente mon début une première fois."]
+      ],
+      "recap": ["Je précise ce qui me stresse.", "Je propose un moment pour faire un essai."],
+      "practice": {
+        "prompt": "Tu veux faire un essai. Complète « Est-ce que je peux ___ avec toi ? »",
+        "answer": "répéter",
+        "explanation": "Je répète mon exposé avant de le présenter."
+      },
+      "images": [
+        {
+          "src": "/lib/images/sante/repeter-un-expose.webp",
+          "caption": "Je répète le début de mon exposé.",
+          "alt": "Farah tient ses notes et répète son exposé. Ali l’écoute depuis une table."
+        }
+      ]
+    },
+    "ce": {
+      "title": "Les créneaux pour répéter un exposé",
+      "text": "Les exposés de la classe commencent vendredi. Vous pouvez répéter votre début le mercredi à midi ou le jeudi après le cours. Le mercredi, la salle est ouverte pendant vingt minutes. Le jeudi, une personne de la classe peut écouter votre introduction et donner un avis. Chaque essai dure trois minutes. Pour choisir un créneau, écrivez votre prénom sur la feuille près de la porte. Vous pouvez venir avec vos notes.",
+      "questions": [
+        ["Quand commencent les exposés ?", "Vendredi", "Mercredi", "Jeudi"],
+        ["Quel créneau permet d’avoir un avis ?", "Jeudi après le cours", "Mercredi à midi", "Vendredi avant les exposés"],
+        ["Combien de temps dure un essai ?", "Trois minutes", "Vingt minutes", "Une heure"],
+        ["Comment choisit-on un créneau ?", "On écrit son prénom sur la feuille.", "On envoie un courriel.", "On prend un ticket à l’accueil."]
+      ]
+    },
+    "co": {
+      "title": "Trouver un moment pour répéter",
+      "slug": "trouver-un-moment-pour-repeter",
+      "text": "Ali — Tu veux répéter ton exposé mercredi à midi ?\nFarah — Mercredi, je travaille à midi. Le début de l’exposé me stresse. Je préfère essayer jeudi après le cours.\nAli — Ça marche. Je peux écouter tes trois premières phrases et te poser une question.\nFarah — Merci. Je vais apporter mes notes. On se retrouve devant la porte de la classe.",
+      "questions": [
+        ["Pourquoi mercredi ne convient-il pas à Farah ?", "Elle travaille à midi.", "Elle a déjà un exposé ce jour-là.", "La salle est fermée."],
+        ["Quelle partie de l’exposé la stresse ?", "Le début", "La fin", "Les images"],
+        ["Que propose Ali ?", "Écouter les trois premières phrases et poser une question", "Écrire les notes de Farah", "Présenter l’exposé à sa place"],
+        ["Où vont-ils se retrouver ?", "Devant la porte de la classe", "En bas de l’escalier", "Devant l’entrée du centre"]
+      ]
+    },
+    "pe": {
+      "title": "Demander un autre créneau de répétition",
+      "prompt": "Vous jouez Farah. Écrivez à Ali. Expliquez pourquoi mercredi à midi ne convient pas. Proposez jeudi après le cours et demandez-lui d’écouter le début de votre exposé.",
+      "words": [40, 60],
+      "model": "Salut Ali, mercredi à midi, je travaille. Je ne peux donc pas répéter à ce moment-là. Est-ce que jeudi après le cours te convient ? Le début de mon exposé me stresse un peu. Peux-tu écouter mes trois premières phrases et me poser une question ? Je vais apporter mes notes. Merci, Farah"
+    },
+    "po": {
+      "title": "Organiser un essai avec un camarade",
+      "prompt": "Jouez en binômes. Farah veut répéter avant son exposé et précise ce qui la stresse. Ali propose deux moments et une façon de l’aider. Mettez-vous d’accord sur l’heure, le lieu et ce que fera Ali.",
+      "dialogue": [
+        ["Tu peux venir mercredi à midi ?", "Non, je travaille à midi. Est-ce que jeudi après le cours te va ?"],
+        ["Oui. Qu’est-ce que tu veux répéter ?", "Le début. Est-ce que tu peux écouter mes trois premières phrases ?"],
+        ["Oui, puis je te pose une question. Où on se retrouve ?", "Devant la porte de la classe."]
+      ],
+      "criteria": ["Dit quelle partie de l’oral pose difficulté.", "Propose un autre moment.", "Se met d’accord sur l’aide attendue."]
+    }
+  },
+  {
+    "topic": "maladies",
+    "level": "B1",
+    "theory": {
+      "title": "Je distingue un fait et un avis",
+      "intro": "Je repère ce que le message indique. Puis je repère les avis.",
+      "examples": ["Fait dans le message. La permanence ouvre à huit heures.", "Avis. À mon avis, huit heures est trop tôt."],
+      "words": [
+        ["un fait", "Je peux vérifier l’heure sur l’affiche."],
+        ["un avis", "Une personne trouve qu’il est trop tôt."],
+        ["un indice", "« À mon avis » annonce une opinion."],
+        ["reformuler", "Je redis l’idée avec mes propres mots."]
+      ],
+      "recap": ["Je demande « Où puis-je vérifier cette information ? »", "Je rapporte l’avis avec « Selon… »."],
+      "practice": {
+        "prompt": "« Je trouve l’affiche trop longue. » Est-ce un fait ou un avis ? ___",
+        "answer": "Un avis.",
+        "explanation": "« Je trouve » annonce ce que la personne pense."
+      }
+    },
+    "ce": {
+      "title": "Deux façons d’annoncer une absence",
+      "text": "Le centre de formation souhaite mettre à jour l’affiche sur les absences. La règle actuelle est affichée à l’accueil. Une personne qui manque le cours peut appeler le secrétariat à partir de huit heures ou envoyer un message. Elle indique son nom, son groupe et la date de son absence. Elle peut expliquer la raison en quelques mots si elle le souhaite.\n\nPour le nouveau modèle, Lila préfère le message. Elle trouve plus facile de relire son texte avant de l’envoyer, surtout quand elle ne se sent pas bien. Thomas préfère l’appel. Selon lui, une réponse directe permet de demander le travail à faire et d’éviter un deuxième échange. L’équipe envisage une affiche courte qui présenterait les deux solutions. Elle souhaite vérifier en classe si les consignes sont assez claires pour un nouvel élève.",
+      "questions": [
+        ["Quel élément relève de la règle actuelle ?", "Le secrétariat prend les appels à partir de huit heures.", "Un message est toujours plus clair qu’un appel.", "Chaque personne doit expliquer la raison en détail."],
+        ["Pourquoi Lila préfère-t-elle le message ?", "Elle peut le relire avant de l’envoyer.", "Elle reçoit toujours une réponse immédiate.", "Elle peut éviter de dire son groupe."],
+        ["Quel avantage Thomas voit-il dans l’appel ?", "Il permet de demander directement le travail à faire.", "Il permet de préparer un texte à relire.", "Il laisse toujours une trace écrite."],
+        ["Pourquoi l’équipe veut-elle essayer l’affiche en classe ?", "Pour voir si un nouvel élève comprend les consignes.", "Pour décider quels élèves peuvent être absents.", "Pour remplacer le secrétariat par un formulaire."]
+      ]
+    },
+    "co": {
+      "title": "Discuter des consignes d’absence",
+      "slug": "discuter-des-consignes-d-absence",
+      "text": "Thomas — Sur l’affiche, je mettrais le téléphone en premier. On peut poser une question sur le cours et avoir une réponse tout de suite.\nLila — Je comprends. Mais quand j’ai de la fièvre, je préfère préparer un message et le relire. L’affiche doit aussi donner cette possibilité.\nThomas — D’accord pour proposer les deux. À mon avis, il faut préciser l’heure d’ouverture du secrétariat. Si je dois prévenir avant huit heures, je peux envoyer un message.\nLila — Bonne idée. Pour tester l’affiche, donnons-la à quelqu’un qui vient d’arriver au centre. On lui demande de nous expliquer quoi faire dans les deux cas.",
+      "questions": [
+        ["Pourquoi Thomas veut-il montrer le téléphone en premier ?", "Il permet de poser une question et d’obtenir une réponse directe.", "Il permet de relire ce qu’on a dit.", "Il est disponible avant huit heures."],
+        ["Pourquoi Lila veut-elle garder le message ?", "Elle peut le préparer et le relire quand elle se sent mal.", "Elle veut imposer le message à tout le monde.", "Elle préfère ne jamais écrire au secrétariat."],
+        ["Que propose Thomas si une personne doit prévenir avant huit heures ?", "Envoyer un message", "Appeler l’accueil du cours", "Attendre le lendemain"],
+        ["Comment Lila veut-elle tester l’affiche ?", "Faire expliquer les deux procédures par une nouvelle personne", "Compter les mots de l’affiche", "Demander un avis uniquement au secrétariat"]
+      ]
+    },
+    "pe": {
+      "title": "Donner un avis sur la nouvelle affiche",
+      "prompt": "Le centre prépare une affiche sur les absences. On peut appeler le secrétariat à partir de huit heures ou envoyer un message. Écrivez à l’équipe. Donnez un avantage de chaque solution. Dites ce que vous mettriez sur l’affiche et justifiez votre choix avec un exemple.",
+      "words": [80, 120],
+      "model": "Bonjour, je proposerais de montrer les deux moyens de prévenir le centre. Un appel permet de poser tout de suite une question sur les devoirs. Un message est plus pratique si le secrétariat est fermé et on peut le relire avant de l’envoyer. Sur l’affiche, je donnerais l’heure d’ouverture et un exemple avec le nom, le groupe et la date. Par exemple, une élève qui tousse et qui manque le premier cours peut envoyer un message avant huit heures. Je demanderais aussi à une personne nouvelle de vérifier que les consignes sont claires. Merci.",
+      "tags": ["argumentation"]
+    },
+    "po": {
+      "title": "S’accorder sur une affiche claire",
+      "prompt": "Jouez deux élèves qui aident à écrire l’affiche des absences. Une personne préfère un appel. L’autre préfère un message. Justifiez chaque position, reformulez l’avis de votre partenaire et proposez ensemble un exemple à afficher.",
+      "dialogue": [
+        ["Je préfère appeler. On peut poser des questions directement. Et vous ?", "Si je comprends bien, vous voulez une réponse rapide. Moi, je préfère relire mon message avant de l’envoyer."],
+        ["Que fait un élève qui doit prévenir avant huit heures ?", "Il peut envoyer un message avec son nom, son groupe et la date. Ajoutons cet exemple sous l’heure d’ouverture."],
+        ["Peut-on indiquer les deux options ?", "Oui. Donnons un exemple pour chaque option."]
+      ],
+      "criteria": ["Justifie une position avec un argument.", "Reformule l’avis de son partenaire.", "Propose un exemple pour l’affiche."]
+    }
   }
 ]
