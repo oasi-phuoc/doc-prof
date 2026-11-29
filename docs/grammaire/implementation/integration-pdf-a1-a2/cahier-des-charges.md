@@ -6,6 +6,7 @@ L’audit part de `dde0d88db`. Les références ci-dessous utilisent la paginati
 
 Le [programme de refonte illustrée](programme-refonte.md) détaille les concepts, le scénario visuel et les exercices à vérifier sur chaque plage de pages.
 Le [lot Déterminer et décrire](determiner-decrire.md) détaille les écarts des banques et les décisions d’adaptation pour les articles, les possessifs, les démonstratifs, les métiers et la description.
+Les [comparaisons des lots 4 à 15](comparaison-lots-4-15.md) détaillent le reste des exercices, leur couverture et les ajouts proposés.
 
 ## Correspondances à vérifier par lot
 
