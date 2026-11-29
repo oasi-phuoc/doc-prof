@@ -97,6 +97,7 @@ import locations from './data/e1.json'
 import directions from './data/e6.json'
 import locationArticles from './data/e7.json'
 import { banksWithWordExercises } from './word-exercise-banks'
+import { pdfExerciseBanks } from './pdf-exercise-banks'
 import { activityDailyBanks } from './daily-bank-aliases'
 import type { ExerciseType } from '@/math/types'
 import { assertGrammarBank } from './validation'
@@ -105,11 +106,12 @@ import { isNegativeGrammarOrder, isProtectedGrammarCo, type GrammarBank, type Gr
 /** Banques graduées et historique de leurs relectures. */
 const originalBanks = [...raw, ...specialEr, ...pastContrast, ...directObjects, ...subjunctive, ...have, ...go, ...regularEr, ...ir, ...reOir, ...modals, ...reflexive, ...simpleNegation, ...otherNegations, ...addressForms, ...greetings, ...politeness, ...subjectPronouns, ...origins, ...identities, ...nationalities, ...families, ...familyCompletion,...closedQuestions,...openQuestions,...quelQuestions,...exclamations,...activities,...tonicPronouns,...locations,...directions,...locationArticles,...moments,...durations,...frequencies,...chronology,...demonstratives,...requests,...acceptances,...decriref4,...decriref5,...decriref6,...decriref7,...decriref8,...comparisons,...adjectivePosition,...superlatives,...quantityComparisons,...physicalDescriptions,...politeAdvice,...imperatives,...past0,...past1,...past2,...past3,...past4,...past5,...past6,...past7,...pronouni1,...pronouni2,...pronouni3,...pronouni5,...pronouni6,...pronouni7,...pronouni8,...pronouni9,...foodg1,...foodg2,...foodg3,...foodg4,...foodg5,...foodg6,...actionj1,...actionj2,...actionj3,...avenir0,...avenir1,...avenir2,...avenir3,...avenir4,...faitsj6,...faitsj7,...faitsj8,...faitsj9,...faitsj10,...finalk1,...finalk2,...finalk3,...finalk4,...finalk5,...finalk6,...finalk7,...finalk8,...finalk9,...finalk11,...finalk12,...finalk13,...activityDailyBanks(reflexive as GrammarBank[])] as GrammarBank[]
 export const GRAMMAR_PILOT_BANKS = banksWithWordExercises(originalBanks)
-GRAMMAR_PILOT_BANKS.forEach(assertGrammarBank)
+export const GRAMMAR_ACTIVE_BANKS = [...GRAMMAR_PILOT_BANKS, ...pdfExerciseBanks]
+GRAMMAR_ACTIVE_BANKS.forEach(assertGrammarBank)
 
 export function grammarBanksForType(typeId: string): GrammarBank[] {
   if (isProtectedGrammarCo(typeId)) return []
-  return GRAMMAR_PILOT_BANKS.filter(bank=>bank.activityId===typeId)
+  return GRAMMAR_ACTIVE_BANKS.filter(bank=>bank.activityId===typeId)
 }
 export function grammarBankFor(typeId: string, level: GrammarLevel, revision?: string): GrammarBank | undefined {
   const current = grammarBanksForType(typeId).find((bank) => bank.level === level)
@@ -134,7 +136,7 @@ export const isNewGrammarPilotType = (typeId: string): boolean => typeId.include
  * rejects their former level-less recipes instead of using an old generator. */
 export const grammarUsesGradedDefault = (typeId:string):boolean => grammarBanksForType(typeId).length>0
 
-export const GRAMMAR_NEW_PILOT_TYPES: ExerciseType[] = GRAMMAR_PILOT_BANKS.filter((bank,index,banks)=>
+export const GRAMMAR_NEW_PILOT_TYPES: ExerciseType[] = GRAMMAR_ACTIVE_BANKS.filter((bank,index,banks)=>
   isNewGrammarPilotType(bank.activityId) && banks.findIndex(b=>b.activityId===bank.activityId)===index).map(bank=>({
   id:bank.activityId,topic:bank.topic??'gram-present',label:bank.label,description:bank.objective,
   instruction:bank.instructions[bank.presentations[0]!]!,visual:'texte' as const,preferredColumns:1,

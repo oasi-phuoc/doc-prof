@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
 const {load,root}=require('./gattegno-loader.cjs')
-const {GRAMMAR_PILOT_BANKS:banks,defaultGrammarPilot}=load(root+'/src/grammaire/curriculum/registry.ts')
+const {GRAMMAR_ACTIVE_BANKS:banks,defaultGrammarPilot}=load(root+'/src/grammaire/curriculum/registry.ts')
 const {buildPage,buildWorksheets}=load(root+'/src/math/generate.ts')
 const {grammarPageBreakQuestionId:key,splitGradedGrammarPages}=load(root+'/src/grammaire/curriculum/pagination.ts')
 const {blockItemsForConfig}=load(root+'/src/components/generator/sheet-items.ts')

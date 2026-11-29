@@ -1,6 +1,7 @@
 # Suivi par thème
 
 P1 désigne les lots prioritaires de théorie en situation. Chaque lot passe successivement par comparaison, révision, contrôles et publication. Le cahier des charges donne les pages et banques candidates.
+Les [activités issues des PDF déjà intégrées](exercices-ajoutes.md) sont listées par thème, avec leur niveau et leur format.
 
 | Ordre et thème | Pages | Priorité | Tâches | Dépendance | État | Vérifications | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- |

@@ -49,7 +49,7 @@ import {
   subthemesForTopicAll,
 } from '@/grammaire/exercises'
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
-import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_PILOT_BANKS, grammarBanksForType } from '@/grammaire/curriculum/registry'
+import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_ACTIVE_BANKS, grammarBanksForType } from '@/grammaire/curriculum/registry'
 import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
@@ -165,7 +165,7 @@ export function typeChoicesForBlock(
       .filter(scenario => scenario.type.topic === sub.topic && scenario.subthemeId === sub.id)
       .map(scenario => scenario.type)
     if(['c1','c2','c3'].includes(sub.id)){
-      const ids=[...new Set(GRAMMAR_PILOT_BANKS.filter(b=>b.subthemeId===sub.id).map(b=>b.activityId))]
+      const ids=[...new Set(GRAMMAR_ACTIVE_BANKS.filter(b=>b.subthemeId===sub.id).map(b=>b.activityId))]
       return [...theory, ...scenarios, ...ids.map(id=>exerciseTypeById[id]).filter((t):t is NonNullable<typeof t>=>Boolean(t))]
     }
     const choices=[...theory, ...scenarios, ...practice, ...graded]
