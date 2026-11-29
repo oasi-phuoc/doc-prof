@@ -30339,6 +30339,90 @@
       ],
       "sha256": "397e88333e9f62a0d6e299309a2d8c5e54d301cc6bb2fcb3e27bf26c21d90ac8",
       "review_note": "Vrai stade avec terrain, but complet, filet et tribunes ; un seul ballon au sol juste à l’extérieur du poteau droit, pas dans le but. Le décor de mairie est retiré. Joueur en rouge et short blanc, gardien en jaune, mouvements cohérents. Fichier individuel 4:3, rendu peint et géométrie relus."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png",
+      "label": "Chercher les lunettes dans le sac",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "8b9dbfd977c6dde1196d61645d721ee19b8018c43a4421e102e17be784c1198b",
+      "review_note": "Une seule paire de lunettes de vue à monture bleue dans la poche d’un sac ouvert : visualisation hypothétique du lieu où chercher, sans prétendre que la source confirme les avoir retrouvées."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png",
+      "label": "Bureau au deuxième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "b74b1d2179155f087734443e9b344bd278fef2a96eee66a24384dc1be47bdfa9",
+      "review_note": "Bâtiment RDC/1/2, entrée au niveau de la rue. Un seul bureau marqué Bureau au niveau 2, autres salles avec barres de danse ; repères alignés sur les paliers."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-042-reparation-telephones-1.png",
+      "label": "Réparer les téléphones dans une entreprise",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "39dfeea2c8b469209c5c512ba4558a4d6c91212b96cd3420c15b3dc5e2fae5fd",
+      "review_note": "Technicienne fictive, cheveux courts bruns avec mèche grise, tenue bleu foncé, réparant un smartphone avec petit outillage à une table de bureaux d’entreprise. Téléphone, collègues et cloisons visibles."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-1.png",
+      "label": "Tomates cueillies dans le jardin du vendeur",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1880689df62e20bf5ec0e31391fe5108fb279b955fafaad7d570681afbf52743",
+      "review_note": "Vendeur masculin fictif âgé à la peau foncée, chapeau de paille et tablier vert, cueillant des tomates parmi les plants tuteurés d’un jardin domestique. La provenance vient du jardin montré, pas d’une origine supposée de la personne."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-1.png",
+      "label": "Mère plus loin sur le sentier de montagne",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "286a7ccbc60dc1778f2cdd03ec0d304278bcb10b87428ba2f1c3af41726b83de",
+      "review_note": "Trois enfants au premier plan et leur mère fictive plus loin sur le même sentier de montagne, sous ciel orageux. Elle est identifiable avec veste verte et sac à dos ; appuis stables sur le chemin."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-1.png",
+      "label": "Dédicaces dans le salon Obélix",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "42048ba09079d2da9306eb7a040e6166f833745d9ffa95a0eeddf78fde18109a",
+      "review_note": "Un auteur et une autrice fictifs signent des albums à deux tables dans le salon explicitement indiqué Salon Obélix, entourés d’albums. Couvertures inventées, pas de portrait d’auteur réel ni personnage connu reproduit."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-1.png",
+      "label": "Un rappeur sur scène",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "fcf3acdd34529bea45b67bb178b5bc07b01811c8545f159b845b383f6bc72a2d",
+      "review_note": "Musicien masculin fictif brun au micro, gestes de rap et petite régie avec ordinateur sur une scène. Illustration du métier, sans recherche de ressemblance avec le frère réel d’Angèle."
     }
   ],
   "replacements": [
