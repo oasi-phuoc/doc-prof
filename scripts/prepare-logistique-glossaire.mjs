@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 
 const require = createRequire(import.meta.url)
 const { load, root } = require('./gattegno-loader.cjs')
-const { logistiquePublication } = load(root + '/src/logistique/approved-banks.ts')
+const { currentLogistiquePublication, logistiquePublication } = load(root + '/src/logistique/approved-banks.ts')
 const source = logistiquePublication('logistique-implantations-stockage-v006')
 const glossaries = source.units.filter(({ kind }) => kind === 'glossaire').map(({ module, blocks, illustrations, approvedFor }) => ({
   module, approvedFor,
@@ -18,11 +18,12 @@ const glossaries = source.units.filter(({ kind }) => kind === 'glossaire').map((
 }))
 
 if (process.argv.includes('--audit')) {
-  const registry = JSON.parse(readFileSync(root + '/src/logistique/banks/glossaires-visuels-v006.json', 'utf8'))
+  const registry = new Map(currentLogistiquePublication.units.filter(({ kind }) => kind === 'glossaire')
+    .map(({ module, illustrations }) => [module, illustrations]))
   let total = 0
   let photographs = 0
   for (const { module, entries, approvedFor } of glossaries) {
-    const rows = registry[module]
+    const rows = registry.get(module)
     if (Object.keys(rows ?? {}).length !== entries.length) throw new Error(`Taille du glossaire différente : ${module}`)
     const used = new Set()
     let complete = 0

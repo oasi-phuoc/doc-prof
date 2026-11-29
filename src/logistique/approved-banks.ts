@@ -293,6 +293,9 @@ import { module105 as hazardPictograms105 } from './banks/module-105-v004.genera
 import { illustratedGoods } from './banks/module-105-theorie-illustree-v042'
 import { module405 as hazardPictograms405 } from './banks/module-405-v005.generated.ts'
 import { illustratedWarehouseSafety } from './banks/module-405-theorie-illustree-v043'
+import { illustratedWarehouseOrganisation } from './banks/module-408-theorie-illustree-v044'
+import { reviewLogistiqueProcessWording } from './banks/flux-formulations-v045'
+import { illustrateAirTransportGlossary, illustratedAirTransport } from './banks/module-608-fret-illustre-v046'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -327,7 +330,7 @@ type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 
 type UnitContent =
   | { kind: 'objectifs-apercu'; blocks: ReferenceBlock[] }
-  | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure> }
+  | { kind: 'glossaire'; blocks: ReferenceBlock[]; illustrations?: Record<string, LogistiqueGlossaryFigure>; illustrationsVersioned?: true }
   | { kind: 'theorie'; blocks: ReferenceBlock[]; summaryBlocks?: ReferenceBlock[] }
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
   | { kind: 'verification'; prompt: string; answer: string; options?: readonly string[]; theorySection?: string;
@@ -707,6 +710,7 @@ const glossaryTablesPublication: LogistiquePublication = {
     ...unit,
     revision: `${unit.module}-glossaire-illustre-v006`,
     illustrations: logistiqueGlossaryFigures[unit.module],
+    illustrationsVersioned: true,
   } : unit),
 }
 
@@ -815,6 +819,24 @@ const illustratedGoodsPublication = reviewedIllustrationPublication(clearObjecti
 
 const illustratedWarehouseSafetyPublication = reviewedIllustrationPublication(illustratedGoodsPublication,
   'logistique-dangers-entrepot-illustres-v043', illustratedWarehouseSafety)
+
+const illustratedWarehouseOrganisationPublication = reviewedIllustrationPublication(illustratedWarehouseSafetyPublication,
+  'logistique-organisation-entrepot-illustree-v044', illustratedWarehouseOrganisation)
+
+const clearProcessWordingPublication: LogistiquePublication = {
+  revision: 'logistique-flux-formulations-v045',
+  units: reviewLogistiqueProcessWording(illustratedWarehouseOrganisationPublication.units),
+}
+
+const illustratedAirTransportPublication: LogistiquePublication = {
+  revision: 'logistique-fret-aerien-illustre-v046',
+  units: clearProcessWordingPublication.units.map((unit) => {
+    if (unit.module !== '608') return unit
+    if (unit.kind === 'theorie') return illustratedAirTransport
+    if (unit.kind === 'glossaire') return illustrateAirTransportGlossary(unit)
+    return unit
+  }),
+}
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -939,6 +961,9 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearObjectivesWordingPublication,
   illustratedGoodsPublication,
   illustratedWarehouseSafetyPublication,
+  illustratedWarehouseOrganisationPublication,
+  clearProcessWordingPublication,
+  illustratedAirTransportPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

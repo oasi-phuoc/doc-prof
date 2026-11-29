@@ -47,7 +47,7 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
     case 'glossaire':
       return unit.blocks.map((theoryBlock, index) => completeLogistiqueGlossaryItem({
         layout: 'theory', prompt: `${unit.id}:${index}`, answer: '', theoryBlock,
-      }, unit.module, unit.illustrations))
+      }, unit.module, unit.illustrations, unit.illustrationsVersioned))
     case 'maths':
       return [{
         logistiqueSource,

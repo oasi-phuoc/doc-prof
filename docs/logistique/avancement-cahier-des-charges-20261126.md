@@ -6,13 +6,13 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-dangers-entrepot-illustres-v043`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-fret-aerien-illustre-v046`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 903 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 607 sont complets. | Reprendre au 608, fret aérien. Dix notions y restent à illustrer. Continuer par module avec des photos individuelles couleur 4:3. Insérer les scènes utiles dans Complet et Résumé, près des paragraphes concernés, avec habillage encadré et légendes courtes. [Détail des glossaires](#glossaires-illustrés). |
-| Théorie illustrée par chapitre | Les modules 105 et 405 présentent les marchandises et les risques en entrepôt dans des tableaux de photos. | Relire les 125 listes qui restent dans le cours complet de 43 modules. Poursuivre avec le 408, « L’organisation de l’entrepôt », puis reprendre chaque groupe de puces qui se prête à une illustration. [Module 105](#théorie-illustrée-du-105--marchandises) · [Module 405](#théorie-illustrée-du-405--dangers-dans-lentrepôt) |
-| Français clair des exercices | 6 610 énoncés existent en Normal et FALC en CFC, dont 5 170 utilisables en AFP. Il reste 2 009 énoncés distincts à relire, soit 773 calculs, 730 vérifications et 506 mises en situation. Les modules 102 et 103 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Reprendre aussi les 35 énoncés du module 104. Conserver les nombres, unités, notions techniques et corrigés. [Détail des formulations](#reformulation-en-français-clair). |
+| Illustrations du cours et des glossaires | 913 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 608 sont complets. | Reprendre au 609. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
+| Théorie illustrée par chapitre | Les modules 105, 405, 408 et 608 proposent des tableaux de photos pour les notions comparables. | Relire les 124 listes des 42 autres cours repérés. Reprendre chaque groupe de puces qui se prête à une illustration. [Organisation de l’entrepôt](#théorie-illustrée-du-408--organisation-de-lentrepôt) |
+| Français clair des exercices | 6 645 énoncés existent en Normal et FALC en CFC, dont 5 201 utilisables en AFP. Il reste 1 974 énoncés distincts à relire, soit 762 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les trois formats d’association ou de classement sont actifs, dont les trois exercices SGH du 105. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Enrichir les formats encore ouverts, notamment les QCM à choix illustrés. Étendre la couverture des trames et la sélection mixte d’une même activité. [Lots L1c à L1f](#avancement-par-lot). |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 
@@ -183,6 +183,12 @@ Le principe STOP présente quatre scènes distinctes dans l’ordre substitution
 
 Chromium a contrôlé huit exports PDF du cours et du résumé en CFC et AFP, en A4 et en double A5. La réserve minimale avant le pied est de 62,48 px. Les 63 tests de génération passent.
 
+## Théorie illustrée du 408 · Organisation de l’entrepôt
+
+La révision `logistique-organisation-entrepot-illustree-v044` réunit 13 tableaux dans Complet et 8 dans Résumé. Les élèves comparent le stockage en blocs, en rangées et en épis, les charges statiques, ponctuelles et dynamiques, les largeurs d’allée et les surfaces globale, brute et nette. Les tableaux montrent aussi la réception, les emplacements, la préparation, l’expédition et l’état du stock. Les textes, calculs et tableaux de données du cours sont conservés. Les largeurs du cours restent des exemples. L’implantation se vérifie avec les données du constructeur et du site. [Théorie du 408](../../src/logistique/banks/module-408-theorie-illustree-v044.ts)
+
+Les huit exports PDF du cours complet et du résumé en AFP et CFC passent en A4 et en double A5. La réserve minimale mesurée avant le pied de page est de 59,83 px.
+
 ## Habillage des photos dans la théorie
 
 Dans les cours et résumés, les photos en couleur suivies d’un paragraphe suffisamment long s’affichent à droite dans un cadre qui contient aussi la légende. Le texte reprend toute la largeur sous le cadre. La pagination réunit la photo et le paragraphe sur la même feuille. Un saut manuel explicite ou une largeur de texte insuffisante donne une composition verticale. Les tableaux et les frises, dont ceux du 101, gardent leur disposition de lecture.
@@ -274,7 +280,11 @@ La révision `logistique-transport-routier-illustre-v035` montre la desserte d�
 
 La révision `logistique-transport-ferroviaire-illustre-v037` montre le fret, un axe alpin, une desserte locale, le triage, une manœuvre, le bogie, le conteneur, un contrôle RID et un terminal intermodal. Les figures encadrées sont intégrées aux passages correspondants avec des légendes courtes. Les douze notions du glossaire sont illustrées. [Préparation du 607](preparation/607-v004.json).
 
-Il reste 267 notions à illustrer. Le thème 600 en compte 93 à partir du module 608, le 700 en compte 50, le 800 en compte 96 et le 900 en compte 28. Les glossaires des thèmes 100 à 500 et des modules 601 à 607 sont entièrement en photos.
+La révision `logistique-fret-aerien-illustre-v046` complète le glossaire du 608, « Le transport aérien ». Dix scènes photographiques individuelles montrent le fret, la correspondance, le hub, le vol et sa replanification, la sûreté, le dédouanement, la pesée, l’heure limite et la lettre de transport. Les photos originales au format 4:3 sont publiées sans recadrage. Les douze entrées ont chacune un visuel en AFP et CFC. Les dix nouvelles photos figurent aussi dans le cours complet et dans son résumé. Les anciennes recettes conservent leurs illustrations. [Registre des images](preparation/608-illustrations-v004.md)
+
+Les douze PDF du module 608 couvrent Complet, Résumé et Glossaire en AFP et CFC, en A4 et en double A5. La réserve minimale mesurée avant le pied de page est de 39,16 px. Les 66 tests de génération et les vérifications TypeScript de l’application et du Worker passent.
+
+Il reste 257 notions à illustrer. Le thème 600 en compte 83 à partir du module 609, le 700 en compte 50, le 800 en compte 96 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 
@@ -513,7 +523,9 @@ La révision `logistique-chaine-formulations-v040` termine la double formulation
 
 La révision `logistique-objectifs-formulations-v041` termine la double formulation du module 103, « Tâches et objectifs ». Elle reprend 41 énoncés, dont 35 utilisables en AFP. Le lot couvre 15 calculs, 16 vérifications et 10 mises en situation. Il clarifie notamment la règle des 6B, les délais de livraison et la différence entre efficacité et efficience. Le QCM à réponses multiples, le vrai ou faux et l’association gardent leurs choix et leurs corrigés. Les anciennes recettes conservent leur révision. Les 61 tests de génération passent. Chromium a contrôlé 36 exports PDF élève et corrigé en A4 et en double A5. La réserve minimale mesurée avant le pied est de 29,9 px. [Formulations du module 103](../../src/logistique/banks/objectifs-formulations-v041.ts)
 
-Le total atteint 6 610 exercices à deux formulations en CFC et 5 170 en AFP. La relecture des 2 009 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+La révision `logistique-flux-formulations-v045` termine le module 104, « Chaîne de processus ». Elle ajoute une formulation FALC à 35 exercices, dont 31 utilisables en AFP. Les 11 calculs, 13 vérifications et 11 mises en situation conservent leur énoncé normal, leurs données et leur corrigé. Les formulations FALC clarifient notamment le prix d’achat, les étapes de la chaîne, les opérations TTS et la séparation des flux. [Formulations du module 104](../../src/logistique/banks/flux-formulations-v045.ts)
+
+Le total atteint 6 645 exercices à deux formulations en CFC et 5 201 en AFP. La relecture des 1 974 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 

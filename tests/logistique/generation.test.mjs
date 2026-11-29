@@ -110,7 +110,8 @@ test('les références actives séparent objectifs, aperçu et théorie illustr�
     assert(intro.some((block) => block.kind === 'heading' && /^Aperçu/.test(block.text)), type.id)
     assert.doesNotMatch(JSON.stringify(intro), /EnterSite|ASFL|SVBL|"text":"Source"/i, type.id)
     assert(!theory.some((block) => block.kind === 'heading' && /^(?:Objectifs du module|Aperçu)/.test(block.text)), type.id)
-    assert(theory.filter((block) => block.kind === 'image').length >= 2, type.id)
+    const figureCount = theory.reduce((count, block) => count + (block.kind === 'image-row' ? block.cells.length : Number(block.kind === 'image')), 0)
+    assert(figureCount >= 2, type.id)
   }
   const historical = { ...config('AFP', '105', 'theorie'), logistiqueBankRevision: 'logistique-105-v001' }
   assert.equal(freezeLogistiquePages([historical])[0].logistiqueBankRevision, historical.logistiqueBankRevision)
@@ -198,8 +199,10 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
           const plan = illustratedRevisions.get(code)
           const additions = code === '306' ? [palletPhoto] :
             (view.logistiqueTheoryView === 'resume' ? plan?.summaryVisuals : undefined) ?? plan?.visuals ?? []
-          const retained = ['105', '405'].includes(code)
-            ? generateLogistique({ ...view, logistiqueBankRevision: 'logistique-pictogrammes-sgh-v033' }, 7).items
+          const referenceRevision = code === '408' ? 'logistique-dangers-entrepot-illustres-v043'
+            : ['105', '405'].includes(code) ? 'logistique-pictogrammes-sgh-v033' : undefined
+          const retained = referenceRevision
+            ? generateLogistique({ ...view, logistiqueBankRevision: referenceRevision }, 7).items
               .map(({ theoryBlock }) => theoryBlock)
             : version
           for (const addition of code === '306' ? [] : additions) {
@@ -345,9 +348,31 @@ test('le râtelier vertical et le stockage en épis ont une illustration dans le
       for (const logistiqueTheoryView of ['complet', 'resume']) {
         const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
         const { items } = generateLogistique(page, 7)
-        const figure = items.find(({ theoryBlock }) => theoryBlock.src?.endsWith(file))?.theoryBlock
+        const figure = items.flatMap(({ theoryBlock }) =>
+          theoryBlock.kind === 'image-row' ? theoryBlock.cells : [theoryBlock]).find(({ src }) => src?.endsWith(file))
         assert(figure?.caption.trim() && existsSync(root + '/public' + figure.src), `${module} ${diploma} ${logistiqueTheoryView}`)
       }
+    }
+  }
+})
+
+test('le cours 408 compare les formes de stockage, les charges et les surfaces en photos', () => {
+  const earlier = 'logistique-dangers-entrepot-illustres-v043'
+  const text = (blocks) => blocks.filter(({ kind }) => kind !== 'image' && kind !== 'image-row')
+  const topics = [
+    ['Trois façons de ranger au sol', ['En blocs', 'En rangées', 'En épis']],
+    ['Les charges qui s’exercent sur le sol', ['Charge statique', 'Charge ponctuelle', 'Charge dynamique']],
+    ['Surface globale, brute et nette', ['Surface globale', 'Surface brute', 'Surface nette']],
+  ]
+  for (const diploma of ['CFC', 'AFP']) for (const logistiqueTheoryView of ['complet', 'resume']) {
+    const page = { ...config(diploma, '408', 'theorie'), logistiqueTheoryView }
+    const blocks = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
+    const previous = generateLogistique({ ...page, logistiqueBankRevision: earlier }, 7).items.map(({ theoryBlock }) => theoryBlock)
+    assert.deepEqual(text(blocks), text(previous))
+    for (const [label, captions] of topics) {
+      const row = blocks.find((block) => block.kind === 'image-row' && block.label === label)
+      assert.deepEqual(row?.cells.map(({ caption }) => caption), captions)
+      assert(row.cells.every(({ alt, description, src }) => alt && description && existsSync(root + '/public' + src)))
     }
   }
 })
@@ -372,6 +397,27 @@ test('les glossaires repris fournissent une photo individuelle pour chaque notio
       assert.equal(photos.length, count)
       assert(photos.every((photo) => photo?.alt.trim() && /-photo-v\d+\.webp$/.test(photo.src) && existsSync(root + '/public' + photo.src)))
       assert.equal(new Set(photos.map(({ src }) => src)).size, photos.length)
+    }
+  }
+})
+
+test('le fret aérien utilise les photos dans le cours et conserve les anciens glossaires', () => {
+  const publication = 'logistique-flux-formulations-v045'
+  const glossary = config('AFP', '608', 'glossaire')
+  const previous = generateLogistique({ ...glossary, logistiqueBankRevision: publication }, 9).items
+    .map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure.src)
+  assert.equal(previous.filter((src) => src.endsWith('-schema-v006.webp')).length, 10)
+  for (const diploma of ['AFP', 'CFC']) {
+    const figures = generateLogistique(config(diploma, '608', 'glossaire'), 9).items.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
+    assert.equal(new Set(figures.map(({ src }) => src)).size, 12)
+    assert(figures.every(({ src, alt }) => alt && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v013.webp'))
+    assert.equal(newPhotos.length, 10)
+    for (const logistiqueTheoryView of ['complet', 'resume']) {
+      const page = { ...config(diploma, '608', 'theorie'), logistiqueTheoryView }
+      const rows = generateLogistique(page, 9).items.flatMap(({ theoryBlock }) =>
+        theoryBlock.kind === 'image-row' ? theoryBlock.cells.map(({ src }) => src) : [])
+      assert(newPhotos.every(({ src }) => rows.includes(src)))
     }
   }
 })
