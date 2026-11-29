@@ -1,10 +1,11 @@
 import { createRng } from '@/math/rng'
 import type { Difficulty, MathItem } from '@/math/types'
 import { initialInventoryStory, inventoryStoryModules, inventoryStorySteps, type LogistiqueStoryStep } from './inventory-story'
+import { dispatchStoryModules, dispatchStorySteps, initialDispatchStory } from './dispatch-story'
 
 const receptionStoryModules = ['303', '312', '601'] as const
-type StoryModule = (typeof receptionStoryModules | typeof inventoryStoryModules)[number]
-export type LogistiqueStoryTemplate = 'reception' | 'inventaire'
+type StoryModule = (typeof receptionStoryModules | typeof inventoryStoryModules | typeof dispatchStoryModules)[number]
+export type LogistiqueStoryTemplate = 'reception' | 'inventaire' | 'expedition'
 
 export const logistiqueBloomLevels = {
   memoriser: 'Mémoriser', comprendre: 'Comprendre', appliquer: 'Appliquer',
@@ -49,8 +50,18 @@ export const initialLogistiqueStory: LogistiqueStory = {
 }
 
 export const logistiqueStoryTemplates = {
-  reception: { label: 'De la réception à l’expédition', modules: receptionStoryModules, initial: initialLogistiqueStory },
-  inventaire: { label: 'De l’inventaire à la préparation', modules: inventoryStoryModules, initial: initialInventoryStory },
+  reception: {
+    label: 'De la réception à l’expédition', modules: receptionStoryModules, initial: initialLogistiqueStory,
+    steps: receptionStorySteps, revision: 'evaluation-v010', questionPrefix: 'log-histoire', number: 'v010',
+  },
+  inventaire: {
+    label: 'De l’inventaire à la préparation', modules: inventoryStoryModules, initial: initialInventoryStory,
+    steps: inventoryStorySteps, revision: 'evaluation-inventaire-v014', questionPrefix: 'log-histoire-inventaire', number: 'v014',
+  },
+  expedition: {
+    label: 'De l’emballage à l’expédition', modules: dispatchStoryModules, initial: initialDispatchStory,
+    steps: dispatchStorySteps, revision: 'evaluation-expedition-v036', questionPrefix: 'log-histoire-expedition', number: 'v036',
+  },
 } as const
 
 export function logistiqueStoryModules(story?: LogistiqueStory): readonly StoryModule[] {
@@ -58,7 +69,7 @@ export function logistiqueStoryModules(story?: LogistiqueStory): readonly StoryM
 }
 
 export function isLogistiqueStoryQuestion(revision?: string): boolean {
-  return revision === 'evaluation-v010' || revision === 'evaluation-inventaire-v014'
+  return Object.values(logistiqueStoryTemplates).some((template) => template.revision === revision)
 }
 
 export function validLogistiqueStory(value: unknown): value is LogistiqueStory {
@@ -66,11 +77,11 @@ export function validLogistiqueStory(value: unknown): value is LogistiqueStory {
   const story = value as LogistiqueStory
   const { template, company, article, expected, received, held, ordered, introduction, introductionLocked, passages } = story
   const text = (input: unknown, maximum: number) => typeof input === 'string' && input.trim() && input.length <= maximum
-  return (template === undefined || template === 'reception' || template === 'inventaire') &&
+  return (template === undefined || (typeof template === 'string' && Object.hasOwn(logistiqueStoryTemplates, template))) &&
     Boolean(text(company, 70) && text(article, 70)) &&
     [expected, received, held, ordered].every((quantity) =>
       Number.isSafeInteger(quantity) && quantity >= 0 && quantity <= 1_000_000) &&
-    held <= received &&
+    held <= received && (template !== 'expedition' || ordered >= 1) &&
     (introduction === undefined || (typeof introduction === 'string' && introduction.length <= 500)) &&
     (introductionLocked === undefined || typeof introductionLocked === 'boolean') &&
     (passages === undefined || (passages !== null && typeof passages === 'object' && !Array.isArray(passages) &&
@@ -131,6 +142,9 @@ export function logistiqueStorySelectionCompatible(
 }
 
 export function logistiqueStoryIntro(story: LogistiqueStory): string {
+  if (story.template === 'expedition') {
+    return story.introduction?.trim() || `Chez ${story.company.trim()}, vous préparez un envoi de ${story.article.trim()}.`
+  }
   if (story.template === 'inventaire') {
     return story.introduction?.trim() || `Vous comptez des ${story.article} chez ${story.company}.`
   }
@@ -179,23 +193,29 @@ function receptionStorySteps(story: LogistiqueStory): Record<(typeof receptionSt
 }
 
 export function logistiqueStoryQuestions(story: LogistiqueStory, modules: readonly string[]): MathItem[] {
-  const inventory = story.template === 'inventaire'
-  const steps: Partial<Record<StoryModule, LogistiqueStoryStep>> = inventory ? inventoryStorySteps(story) : receptionStorySteps(story)
+  const template = logistiqueStoryTemplates[story.template ?? 'reception']
+  const steps: Partial<Record<StoryModule, LogistiqueStoryStep>> = template.steps(story)
   return logistiqueStoryModules(story).filter((module) => modules.includes(module)).map((module, index) => {
     const step = steps[module]!
     const passage = story.passages?.[module]?.text.trim() || step.passage
     return {
       layout: 'text', prompt: step.prompt, calcAnswer: step.calculation, answer: step.answer, responseAnswer: step.answer,
       points: step.points, logistiqueAssessment: step.assessment,
-      logistiqueNarrative: index === 0 ? `${logistiqueStoryIntro(story)}\n${passage}` : passage,
-      logistiqueSource: inventory ? { id: `log-histoire-inventaire-${module}-v014`, module, revision: 'evaluation-inventaire-v014' }
-        : { id: `log-histoire-${module}-v010`, module, revision: 'evaluation-v010' },
+      logistiqueNarrative: index === 0 ? [logistiqueStoryIntro(story), passage].filter(Boolean).join('\n') : passage,
+      logistiqueSource: { id: `${template.questionPrefix}-${module}-${template.number}`, module, revision: template.revision },
     }
   })
 }
 
 export function logistiqueStoryVariant(story: LogistiqueStory, seed: number): LogistiqueStory {
   const rng = createRng(seed)
+  if (story.template === 'expedition') {
+    const expected = 36 + Math.floor(rng() * 90)
+    const ordered = 4 + Math.floor(rng() * 9)
+    const held = 1 + Math.floor(rng() * 4)
+    const received = Math.ceil(expected / ordered) + held - 2 + Math.floor(rng() * 5)
+    return { ...story, expected, received, held, ordered }
+  }
   const expected = 30 + 5 * Math.floor(rng() * 15)
   const received = expected - 6 + Math.floor(rng() * 13)
   const inventory = story.template === 'inventaire'

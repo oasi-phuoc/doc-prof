@@ -165,8 +165,8 @@ export function LogistiqueEvaluationFields({ type, activeBlock, themes, items, d
       ))}
       {story && <SelectBox label="Trame de l’évaluation" value={story.template ?? 'reception'} onChange={(value) => {
         if (value === (story.template ?? 'reception')) return
-        const template = logistiqueStoryTemplates[value === 'inventaire' ? 'inventaire' : 'reception']
-        startStory([...template.modules], template.initial)
+        const template = Object.entries(logistiqueStoryTemplates).find(([id]) => id === value)?.[1]
+        if (template) startStory([...template.modules], template.initial)
       }}>
         {Object.entries(logistiqueStoryTemplates).map(([id, { label }]) => <option key={id} value={id}>{label}</option>)}
       </SelectBox>}

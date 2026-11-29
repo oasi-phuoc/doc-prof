@@ -222,6 +222,12 @@
   white-space: pre-line;
 }
 
+.is-logistique .item-content:has(> .logistique-narrative-passage) .problem-block .draft-pad:has(.draft-pad-answer) {
+  aspect-ratio: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
 :root {
   --logistique-compact-a5-scale: min(var(--sheet-font-scale, 1), 1);
 }

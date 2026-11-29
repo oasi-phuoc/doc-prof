@@ -36,6 +36,7 @@ const { buildPage } = load(root + '/src/math/generate.ts')
 const { initialLogistiqueStory, allocateLogistiquePoints, applyLogistiqueStoryChange, logistiqueDuration,
   logistiqueStoryVariant, validLogistiqueStory } = load(root + '/src/logistique/evaluation.ts')
 const { initialInventoryStory } = load(root + '/src/logistique/inventory-story.ts')
+const { initialDispatchStory } = load(root + '/src/logistique/dispatch-story.ts')
 const { editLogistiqueGaps, logistiqueGapDistractors, validLogistiqueGaps } = load(root + '/src/logistique/gaps.ts')
 const { logistiqueCasePoints, validLogistiqueExerciseTable } = load(root + '/src/logistique/tables.ts')
 const { freezeLogistiquePages, validLogistiquePages } = load(root + '/src/logistique/recipe.ts')
@@ -1256,6 +1257,41 @@ test('la trame inventaire, FIFO et préparation recalcule les seules questions l
     assert(!validLogistiqueStory({ ...story, passages: { 303: { text: 'Au quai.' } } }))
     const [frozen] = freezeLogistiquePages([page], true)
     assert.deepEqual(buildPage(frozen, 77).items, items)
+  }
+})
+
+test('la trame d’expédition relie le carton disponible, le cerclage, le tarif et le reliquat', () => {
+  const story = initialDispatchStory
+  for (const diploma of ['CFC', 'AFP']) {
+    const page = { ...config(diploma, '602', 'maths'), count: 3,
+      logistiqueSelection: { modules: ['605', '602', '603'], quantities: { 602: 1, 603: 1, 605: 1 } },
+      logistiqueEvaluation: { mode: 'histoire', story } }
+    assert(validLogistiquePages([page]))
+    const items = generateLogistique(page, 25).items
+    assert.deepEqual(items.map(({ logistiqueSource }) => logistiqueSource.id),
+      ['602', '603', '605'].map((code) => 'log-histoire-expedition-' + code + '-v036'))
+    assert.deepEqual(items.map(({ answer }) => answer), [
+      'Il faut 10 cartons. Vous en préparez 9.',
+      'Prévoyez 18 bandes de cerclage.',
+      'L’affranchissement coûte CHF 63. Il reste 2 pièces à expédier.',
+    ])
+    const [frozen] = freezeLogistiquePages([page], true)
+    assert.deepEqual(buildPage(frozen, 77).items, items)
+
+    const changed = applyLogistiqueStoryChange(story, { ...story, ordered: 10 }, page.logistiqueSelection.modules, items)
+    assert.deepEqual(changed.items.map(({ answer }) => answer), [
+      'Il faut 8 cartons. Vous en préparez 8.',
+      'Prévoyez 16 bandes de cerclage.',
+      'L’affranchissement coûte CHF 56. Il reste 0 pièce à expédier.',
+    ])
+    const empty = applyLogistiqueStoryChange(story, { ...story, received: 2 }, page.logistiqueSelection.modules, items)
+    assert.equal(empty.items[1].answer, 'Prévoyez 0 bande de cerclage.')
+    assert.equal(empty.items[2].answer, 'L’affranchissement coûte CHF 0. Il reste 74 pièces à expédier.')
+    const locked = { ...story, passages: { 605: { text: 'Affranchissement de neuf colis.', locked: true } } }
+    assert(applyLogistiqueStoryChange(locked, { ...locked, ordered: 10 }, page.logistiqueSelection.modules).conflict)
+    assert(!validLogistiqueStory({ ...story, ordered: 0 }))
+    assert(!validLogistiqueStory({ ...story, held: 12 }))
+    for (let seed = 20; seed < 40; seed++) assert(validLogistiqueStory(logistiqueStoryVariant(story, seed)))
   }
 })
 

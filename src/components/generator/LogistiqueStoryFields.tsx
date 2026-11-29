@@ -13,6 +13,26 @@ const inventoryQuantities = [
   ['held', 'Quantité dans le lot le plus ancien'],
   ['ordered', 'Quantité demandée par le client'],
 ] as const
+const dispatchQuantities = [
+  ['expected', 'Pièces commandées'],
+  ['received', 'Cartons disponibles avant contrôle'],
+  ['held', 'Cartons écartés'],
+  ['ordered', 'Capacité maximale par carton (pièces)'],
+] as const
+const storyFields = {
+  reception: {
+    quantities: receptionQuantities,
+    invalid: 'Renseignez l’entreprise et la marchandise. Les quantités doivent être des entiers positifs ou nuls et la quantité bloquée doit tenir dans la réception.',
+  },
+  inventaire: {
+    quantities: inventoryQuantities,
+    invalid: 'Renseignez l’entreprise et la marchandise. Les quantités doivent être entières et positives ou nulles. Le lot le plus ancien fait partie du stock réel.',
+  },
+  expedition: {
+    quantities: dispatchQuantities,
+    invalid: 'Renseignez l’entreprise et la marchandise. Saisissez des quantités entières. La capacité doit être d’au moins une pièce. Le nombre de cartons écartés doit rester dans le lot disponible.',
+  },
+}
 
 export function LogistiqueStoryFields({ story, modules, onChange }: {
   story: LogistiqueStory
@@ -22,16 +42,11 @@ export function LogistiqueStoryFields({ story, modules, onChange }: {
   const [draft, setDraft] = useState<{ basis: LogistiqueStory; value: LogistiqueStory; error: string }>()
   const local = draft?.basis === story ? draft : undefined
   const value = local?.value ?? story
-  const inventory = story.template === 'inventaire'
-  const quantities = inventory ? inventoryQuantities : receptionQuantities
+  const { quantities, invalid } = storyFields[story.template ?? 'reception']
 
   function update(patch: Partial<LogistiqueStory>) {
     const next = { ...value, ...patch }
-    const error = !validLogistiqueStory(next)
-      ? inventory
-        ? 'Renseignez l’entreprise et la marchandise. Les quantités doivent être entières et positives ou nulles. Le lot le plus ancien fait partie du stock réel.'
-        : 'Renseignez l’entreprise et la marchandise. Les quantités doivent être des entiers positifs ou nuls et la quantité bloquée doit tenir dans la réception.'
-      : onChange(next)
+    const error = validLogistiqueStory(next) ? onChange(next) : invalid
     setDraft(error ? { basis: story, value: next, error } : undefined)
   }
 
@@ -50,7 +65,7 @@ export function LogistiqueStoryFields({ story, modules, onChange }: {
       </label>
       {quantities.map(([key, label]) => <label key={key}>
         {label}
-        <input className="pill-input" type="number" min={0} max={1_000_000} step={1}
+        <input className="pill-input" type="number" min={story.template === 'expedition' && key === 'ordered' ? 1 : 0} max={1_000_000} step={1}
           value={Number.isNaN(value[key]) ? '' : value[key]}
           onChange={(event) => update({ [key]: event.target.valueAsNumber })} />
       </label>)}
