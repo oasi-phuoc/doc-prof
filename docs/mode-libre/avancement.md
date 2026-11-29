@@ -122,6 +122,12 @@ Le cinquième lot rend éditables les opérandes des calculs en ligne, les terme
 
 `tests/mode-libre/numeric-constructions.test.mjs` vérifie les formes générées, le recalcul et les tirages de dictées. `tests/mode-libre/numeric-constructions-browser.mjs` vérifie le calcul des fractions, une construction et les coordonnées CSC dans Chromium. L’audit compte 157 raccordements A4 restants sur 5 096 contextes et les tirages de référence restent identiques.
 
+### Problèmes, expressions, équations et consignes — 100 raccordements
+
+Le sixième lot raccorde les problèmes, les exercices guidés de nombres et de fonctions, les expressions, les équations et plusieurs familles de figures. Les valeurs communes sont conservées lors d’un nouveau tirage d’expression. Les consignes des tests sont éditables dans le panneau et conservent leur présentation.
+
+`tests/mode-libre/algebra-problems.test.mjs` vérifie les corrections d’équations et d’expressions sur plusieurs niveaux et tirages, la relecture des réglages communs et les consignes TPF et TCF. `tests/mode-libre/algebra-problems-browser.mjs` vérifie les modifications sur la fiche et les erreurs de saisie. L’audit compte 57 raccordements A4 restants sur 5 096 contextes.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.

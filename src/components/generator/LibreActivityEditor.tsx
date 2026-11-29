@@ -41,6 +41,8 @@ import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
 import { SelectBox } from './SelectBox'
+import { TextField } from '@/tcf/fields'
+import { tcfInformationParts } from '@/components/tcf/TcfInformations'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
 import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
@@ -62,11 +64,13 @@ type LibreActivityEditorProps = {
   isPhraseDomain: boolean
   isNumberLibreDomain: boolean
   liveArithmetic: boolean
+  arithmeticContent: SheetBlockItems | null
   liveTcf: boolean
   evalMode: boolean
   livePhrase: boolean
   liveAcm: boolean
   liveSante: boolean
+  liveTcfInformation: boolean
   liveGrammarScenario: boolean
   onGrammarStage: (stage: number) => void
   fixedGrammarOral: boolean
@@ -131,11 +135,13 @@ export function LibreActivityEditor({
   isPhraseDomain,
   isNumberLibreDomain,
   liveArithmetic,
+  arithmeticContent,
   liveTcf,
   evalMode,
   livePhrase,
   liveAcm,
   liveSante,
+  liveTcfInformation,
   liveGrammarScenario,
   onGrammarStage,
   fixedGrammarOral,
@@ -221,12 +227,13 @@ export function LibreActivityEditor({
         .find((entry) => entry.logistiqueSource?.id === source.id)
     },
   } : undefined
-  const activeItems = activeBlock.libreItems ?? activeSheet?.blocks.find((block, position) =>
-    (block.sourceBlockIndex ?? position) === safeBlockIndex)?.items ?? []
+  const renderedBlock = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
+  const activeItems = activeBlock.libreItems ?? renderedBlock?.items ?? []
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
   const editedActivityId = halfEditor?.id ?? arithmeticId
-  const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ?? activeItems, editedActivityId) : activeItems
+  const arithmeticItems = liveArithmetic ? identifyItems(halfEditor?.content?.items ??
+    activeBlock.libreItems ?? arithmeticContent?.items ?? activeItems, editedActivityId) : activeItems
   const logicContent = logic && (halfEditor?.content ?? logic)
   const questions = textExercise ? halfEditor?.content ?? textExercise :
     logistiqueQuestionType ? { items: genericItems, instruction: activeBlock.libreInstruction ?? logistiqueQuestionType.instruction } : null
@@ -244,6 +251,7 @@ export function LibreActivityEditor({
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
   const sante = liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
+  const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
     ?.items[0]?.grammarScenarioStage ?? 0
@@ -431,6 +439,7 @@ export function LibreActivityEditor({
           exerciseType={activeBlock.exerciseType}
           instruction={arithmeticInstruction}
           items={arithmeticItems}
+          givens={renderedBlock?.givens}
           maxQuestions={maxQuestions}
           transient={liveArithmetic ? { fields: transientFields, write: onTransientField } : undefined}
           onRegenerate={liveArithmetic ? (id) => onRegenerateBlock?.(safeBlockIndex, halfEditor?.value, id) : undefined}
@@ -553,7 +562,19 @@ export function LibreActivityEditor({
           onChange={(next) => updatePage(next)}
         />
       ) : null}
-      {isTcf ? (
+      {tcfInformation && tcfInformation.tcf?.kind === 'informations' && (
+        <section className="quad-libre-block" aria-label="Consignes du test">
+          {tcfInformationParts.map(({ id, titre, slogan }) => {
+            const content = tcfInformation.tcf
+            if (content?.kind !== 'informations') return null
+            return <TextField key={id} label={titre} value={content.descriptions?.[id] ?? slogan}
+              onChange={(value) => editActivityItems([{ ...tcfInformation,
+                tcf: { ...content, descriptions: { ...content.descriptions, [id]: value } },
+              }], arithmeticInstruction, true)} />
+          })}
+        </section>
+      )}
+      {isTcf && !liveTcfInformation ? (
         <TcfExerciseEditor
           live={liveTcf}
           scored={evalMode}

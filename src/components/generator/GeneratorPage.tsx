@@ -1058,11 +1058,13 @@ export function GeneratorPage({
                 isPhraseDomain={ctx.isPhraseDomain}
                 isNumberLibreDomain={ctx.isNumberLibreDomain}
                 liveArithmetic={liveArithmetic}
+                arithmeticContent={liveArithmetic ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 liveTcf={liveTcf}
                 evalMode={evalMode}
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
                 liveSante={activeProfile === 'activite-sante'}
+                liveTcfInformation={activeProfile === 'informations-tcf'}
                 grammarWordVocab={activeProfile === 'vocabulaire-illustre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 liveGrammarScenario={activeProfile === 'parcours-grammaire'}
                 onGrammarStage={(stage) => {

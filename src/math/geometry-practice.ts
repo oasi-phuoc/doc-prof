@@ -53,6 +53,17 @@ const CUBE_NETS = [
   { image: '12', valid: false },
 ] as const
 
+export function geometryImageChoices(type: string): MathItem[] {
+  if (type === 'figures-angles') return ANGLES.map(({ image: id, answer }) => ({
+    layout: 'text', exerciseImage: { kind: 'angles', id }, answer,
+  }))
+  if (type === 'figures-patrons-cube') return CUBE_NETS.map(({ image: id, valid }) => ({
+    layout: 'text', exerciseImage: { kind: 'cube-nets', id },
+    answer: valid ? 'Oui, c’est un patron de cube.' : 'Non, des faces se superposeraient.',
+  }))
+  return []
+}
+
 function generateTranslation(rng: Rng): MathItem {
   const dx = int(rng, 4, 6) * (rng() < 0.5 ? -1 : 1)
   const dy = pick(rng, [-2, -1, 1, 2])

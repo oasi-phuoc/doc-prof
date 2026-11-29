@@ -15,14 +15,14 @@ export function isConstructionExercise(type: string): boolean {
   return types.includes(type)
 }
 
-type Control = { label: string; value: number; options?: readonly string[] }
-type ConstructionEditor = { controls: Control[]; change: (position: number, value: number) => MathItem | string }
+export type MathEditorControl = { label: string; value: number; options?: readonly string[] }
+export type MathEditorModel = { controls: MathEditorControl[]; change: (position: number, value: number) => MathItem | string }
 
-export function constructionEditor(item: MathItem, type: string): ConstructionEditor | undefined {
+export function constructionEditor(item: MathItem, type: string): MathEditorModel | undefined {
   const scene = item.coordScene
   if (!scene) return
   const { paths = [], marks } = scene
-  function model(controls: Control[], build: (values: number[]) => MathItem | string): ConstructionEditor {
+  function model(controls: MathEditorControl[], build: (values: number[]) => MathItem | string): MathEditorModel {
     return {
       controls,
       change(position, value) {

@@ -1,6 +1,8 @@
 import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { isGuidedColumnType } from '@/math/guided-practice'
+import { isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
+import { isCfrProblemExercise } from '@/tcm-cfr/problems'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
@@ -81,20 +83,40 @@ export function rerollFlatActivity(
     : !item.logistiqueRetained)
   if (!items.some(eligible)) return page
 
+  const groupedProblem = isCfrProblemExercise(block.exerciseType)
   const template = pageAsConfig(page, {
-    ...block, count: Math.max(items.length * 2, 6), libreItems: undefined, libreInstruction: undefined,
+    ...block, count: groupedProblem ? block.count : Math.max(items.length * 2, 6), libreItems: undefined, libreInstruction: undefined,
   })
-  const generated = profile === 'vocabulaire-illustre'
-    ? wordVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall))
-    : buildPage(template, pageSeed + newSeed, 1, seed).items
+  const vocab = profile === 'vocabulaire-illustre'
+  const raw = vocab ? undefined : buildPage(template, pageSeed + newSeed, 1, seed)
+  let generated = vocab ? wordVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall)) : raw?.items ?? []
+  if (isSharedExpression(block.exerciseType)) {
+    const givens = old.blocks[0]?.givens ?? []
+    const nextGivens = raw?.blocks[0]?.givens ?? []
+    if (givens.length !== nextGivens.length) return page
+    const letters = new Map(nextGivens.map(({ letter }, index) => [letter, givens[index]!.letter]))
+    generated = generated.flatMap((item) => {
+      const prompt = (item.prompt ?? '').replace(/[a-z]/g, (letter) => letters.get(letter) ?? letter)
+      const next = updateSchoolAlgebra(item, block.exerciseType, prompt, givens)
+      return typeof next === 'string' ? [] : [next]
+    })
+  }
+  if (groupedProblem) {
+    if (targeted || items.some(({ libreLocked }) => libreLocked) || !generated.length) return page
+    return setPageBlock(page, blockIndex, {
+      libreId: activityId, libreItems: identifyItems(generated, activityId), libreInstruction: instruction ?? old.instruction,
+    })
+  }
   const signature = ({
     layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments, coordScene,
-    symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions,
+    symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
+    baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
-    audioSrc, audioParts, metroMap?.id, metroQuestions])
+    audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
+    functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||

@@ -4,7 +4,8 @@ import { isJeuxType } from '@/jeux/templates'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { parsePhraseType } from '@/francais/phrase'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
-import { isTpfFamilyDomain, tcfSlotByTypeId } from '@/tcf/catalog'
+import { isTcfConsignesType, isTpfFamilyDomain, tcfSlotByTypeId } from '@/tcf/catalog'
+import { isTpmFamilyConsignesType } from '@/tpm/informations'
 import { isAlphaEditableQuestionKind, parseAlphaType } from '@/alphabetisation/kinds'
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { audioOrderKind } from '@/francais/soutien/audio-order'
@@ -24,6 +25,8 @@ import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from '@/math/me
 import { isMathReferenceType } from '@/math/theory-lessons'
 import { hasNumericExerciseFields } from '@/math/libre-numeric-exercises'
 import { isConstructionExercise } from '@/math/libre-constructions'
+import { hasEditableTextExercise } from '@/math/libre-text-exercises'
+import { isSchoolAlgebraExercise } from '@/math/libre-algebra'
 import { isGuidedColumnType } from '@/math/guided-practice'
 import type { Domain } from '@/math/types'
 import type { SheetFormat } from '../sheet-format'
@@ -64,6 +67,11 @@ function structuredMathProfile(domain: Domain, type: string) {
   if ((domain === 'algèbre' || domain === 'tpm') && isGuidedColumnType(type) || isTestColumnType(type)) return 'calcul-en-colonnes'
   if (domain === 'tpm' && (type === 'tpm-operations' || type === 'tpm-quatre-ops')) return 'calcul-en-ligne'
   if (domain === 'tpm' && type === 'tpm-conversions-mixte') return 'conversion'
+  if ((domain === 'algèbre' || domain === 'géométrie' || domain === 'tpm') &&
+    (hasEditableTextExercise(type) || isSchoolAlgebraExercise(type) || type === 'perimetres-composees') ||
+    domain === 'tpm' && /^tpm-(priorite-ops|expressions-reduire|expressions-evaluer|equations)$/.test(type) ||
+    domain === 'tcm-csc' && /^tcm-csc-ex2[2-4]$/.test(type) ||
+    domain === 'tcm-cfr' && /^tcm-cfr-ex1[45]$/.test(type)) return 'calcul-structure'
   if ((domain === 'algèbre' || domain === 'géométrie' || domain === 'tpm' || domain === 'tcm-cfr') &&
     hasNumericExerciseFields(type) ||
     (domain === 'géométrie' || domain === 'tpm') && (isConstructionExercise(type) ||
@@ -100,6 +108,8 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
     if (isWordVocabType(exerciseType)) return 'vocabulaire-illustre'
   }
   if (format === 'a4-portrait') {
+    if (isTpfFamilyDomain(domain) && isTcfConsignesType(exerciseType)) return 'informations-tcf'
+    if (isTpmFamilyConsignesType(exerciseType)) return 'theorie'
     const structured = structuredMathProfile(domain, exerciseType)
     if (structured) return structured
   }
@@ -208,7 +218,8 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
     profile === 'mots-illustres' || profile === 'mot-a-trou' || profile === 'theorie' ||
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
     isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
-    profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle' || profile === 'parcours-grammaire'
+    profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle' ||
+    profile === 'parcours-grammaire' || profile === 'informations-tcf'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {

@@ -628,6 +628,7 @@ export type MathItem = {
   problemTemplateId?: string
   /** Variables numériques du problème (partagées entre les deux parties). */
   problemVars?: Record<string, number>
+  schoolGivens?: AlgebraGiven[]
   /** Métadonnées des champs éditables (libellé + partie). */
   problemVarDefs?: Array<{ key: string; label: string; editOn: 0 | 1 | 'both' }>
   /** Index de la partie (0 = 1ʳᵉ question, 1 = 2ᵉ). */
@@ -645,6 +646,7 @@ export type MathItem = {
   placeParts?: string[]
   /** Figure composée cotée (périmètre). */
   compositeScene?: CompositeScene
+  compositeTemplate?: number
   /** Lignes « libellé : réponse » sans bordure (propriétés des figures). */
   propertyLines?: { label: string; answer: string }[]
   /** Geo : deux cadres de brouillon côte à côte (périmètre / aire). */

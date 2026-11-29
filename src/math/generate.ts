@@ -517,6 +517,10 @@ export function buildPage(
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map((item) => {
       const sanitized = sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (sanitized.tcf?.kind === 'informations' && sanitized.tcf.descriptions) {
+        const original = result.items[0]?.tcf
+        if (original?.kind === 'informations') return { ...sanitized, tcf: { ...original, descriptions: sanitized.tcf.descriptions } }
+      }
       if (sanitized.grammarWordVocab) {
         const recall = block.grammarVocabRecall === true
         return { ...sanitized, hideItemNumber: !recall, grammarWordVocab: { ...sanitized.grammarWordVocab, recall } }
@@ -562,7 +566,7 @@ export function buildPage(
         ? { ...clean, tcf: { ...clean.tcf, ceTextFont: block.tcfCeTextFont } }
         : clean
     })
-    const libreGivens = givensFromEvaluerLibre(rawItems)
+    const libreGivens = rawItems.find((item) => item.schoolGivens)?.schoolGivens ?? givensFromEvaluerLibre(rawItems)
     const corrigeAudios = collectCorrigeAudioSrcs(items, result.document?.audioSrc)
     // En CE TPF, garder le document et les trois premières questions sur la même feuille.
     const placementReadingBreaks = tpfPlacementTask(block.exerciseType)?.competence === 'CE' && items.length > 4

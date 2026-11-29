@@ -911,3 +911,18 @@ export function generatePerimetreCompose(rng: Rng, difficulty: Difficulty, range
 export function compositeTemplateCount(): number {
   return MAKERS.length
 }
+
+export const compositeTemplateLabels = [
+  'Maison avec annexe', 'Drapeau rectangulaire', 'Cerf-volant découpé', 'Coussin', 'Arc découpé', 'Chapelle',
+  'Bac arrondi', 'Stade', 'Trois quarts de cercle', 'Coin coupé', 'Carré avec encoche', 'Maison avec longueur à trouver',
+  'Trapèze avec longueur à trouver', 'Figure en L', 'Hexagone tronqué', 'Figure en U', 'Figure en T', 'Croix',
+  'Escalier à deux marches', 'Escalier à trois marches', 'Cadre rectangulaire', 'Demi-anneau', 'Éventail',
+  'Cornet de glace', 'Flèche', 'Hexagone', 'Fenêtre cintrée', 'Pont', 'Figure en Z', 'Figure en H',
+  'Drapeau triangulaire', 'Cerf-volant avec queue', 'Secteur de cercle', 'Rectangle et quarts de cercle',
+  'Coin plié', 'Losange découpé', 'Double L',
+] as const
+
+export function compositeTemplateItem(index: number, rng: Rng, difficulty: Difficulty): MathItem | undefined {
+  const maker = MAKERS[index]
+  return maker ? { ...itemOf(maker(rng, difficulty)), compositeTemplate: index } : undefined
+}

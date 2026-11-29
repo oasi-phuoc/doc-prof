@@ -9,7 +9,7 @@ type Partie = {
   exercices: (niveau: TcfNiveau) => number
 }
 
-const PARTIES: readonly Partie[] = [
+export const tcfInformationParts: readonly Partie[] = [
   {
     id: 'CE',
     titre: 'Compréhension écrite',
@@ -41,8 +41,14 @@ function exercicesLabel(n: number): string {
 }
 
 /** Page 1 du TPF / TCF : les quatre parties du test. */
-export function TcfInformations({ niveau, placement, pointsByCompetence }: { niveau: TcfNiveau; placement?: boolean; pointsByCompetence?: Record<TcfCompetence, number> }) {
-  const parties = placement ? [PARTIES[1]!, PARTIES[0]!, PARTIES[2]!, PARTIES[3]!] : PARTIES
+export function TcfInformations({ niveau, placement, pointsByCompetence, descriptions }: {
+  niveau: TcfNiveau
+  placement?: boolean
+  pointsByCompetence?: Record<TcfCompetence, number>
+  descriptions?: Partial<Record<TcfCompetence, string>>
+}) {
+  const parts = tcfInformationParts
+  const parties = placement ? [parts[1]!, parts[0]!, parts[2]!, parts[3]!] : parts
   return (
     <div className="tcf-info">
       <ul className="tcf-info-parties">
@@ -56,7 +62,7 @@ export function TcfInformations({ niveau, placement, pointsByCompetence }: { niv
               <CompetenceIcon competence={p.id} />
               <div className="tcf-info-texte">
                 <p className="tcf-info-partie-title">{p.titre}</p>
-                <p className="tcf-info-partie-slogan">{p.slogan}</p>
+                <p className="tcf-info-partie-slogan">{descriptions?.[p.id] ?? p.slogan}</p>
                 <p className="tcf-info-partie-count">{exercicesLabel(n)}</p>
               </div>
               <span className="tcf-info-points">{(pointsByCompetence?.[p.id] ?? 25).toLocaleString('fr-CH', { maximumFractionDigits: 2 })} pts</span>

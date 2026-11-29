@@ -10,7 +10,7 @@ import { updateColumnCalculation } from '@/components/generator/libre/column-cal
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { TcmCscFields } from './TcmCscFields'
 import { hasCscFields } from '@/tcm-csc/recalculate'
-import type { ArithOp, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
+import type { AlgebraGiven, ArithOp, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
 import { fmt } from '@/math/column-arith'
 import type { ShapeKind } from '@/components/math/FractionShape'
 import {
@@ -53,6 +53,10 @@ import { clampFracShapeCfr } from '@/math/fraction-shapes'
 import { schoolFigureChoices } from '@/math/figures-school'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor } from '@/math/libre-constructions'
+import { textExerciseEditor } from '@/math/libre-text-exercises'
+import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
+import { geometryImageChoices } from '@/math/geometry-practice'
+import { compositeTemplateItem, compositeTemplateLabels } from '@/math/perimetre-compose'
 import { COORD_SHAPE_LABEL, COORD_SHAPES, formatCellCoord } from '@/math/coord-reperage'
 import {
   CONVERT_FAMILY_OPTIONS,
@@ -93,6 +97,7 @@ import {
 } from '@/tpm/reduire'
 import { TPM_PROPORTION_KG_TEMPLATES } from '@/tpm/proportion-kg'
 import {
+  isCfrProblemExercise,
   problemOptionsForExercise,
   rebuildProblemItems,
   rollProblemItems,
@@ -599,6 +604,7 @@ function isInlineOperation(item: MathItem, exerciseType: string): item is MathIt
 export function TpmLibreEditor({
   instruction,
   items,
+  givens,
   exerciseType,
   liveArithmetic = false,
   fixedTest = false,
@@ -610,6 +616,7 @@ export function TpmLibreEditor({
 }: {
   instruction: string
   items: MathItem[]
+  givens?: AlgebraGiven[]
   exerciseType: string
   liveArithmetic?: boolean
   fixedTest?: boolean
@@ -649,7 +656,9 @@ export function TpmLibreEditor({
       }
       next = recalculated
     }
-    onChangeItems(items.map((item, i) => (i === index ? next : item)))
+    onChangeItems(items.map((item, i) => i === index ? {
+      ...next, libreId: next.libreId ?? item.libreId, libreLocked: next.libreLocked ?? item.libreLocked,
+    } : item))
   }
 
   const rerollItem = (index: number) => {
@@ -700,7 +709,9 @@ export function TpmLibreEditor({
   }
 
   const withProps = exerciseType.includes('ex16')
-  const canRegenerate = onRegenerate && items.some(({ libreLocked }) => !libreLocked)
+  const groupedProblem = liveArithmetic && isCfrProblemExercise(exerciseType)
+  const canRegenerate = onRegenerate && items.some(({ libreLocked }) => !libreLocked) &&
+    (!groupedProblem || items.every(({ libreLocked }) => !libreLocked))
   const canSelect = liveArithmetic && items.length > 1
   const inlineCalculations = items.every((item) => isInlineOperation(item, exerciseType))
 
@@ -732,6 +743,27 @@ export function TpmLibreEditor({
           onChange={(e) => onChangeInstruction(e.target.value)}
         />
       </label>
+      {liveArithmetic && isSharedExpression(exerciseType) && givens?.length ? (
+        <fieldset>
+          <legend>Valeurs communes des lettres</legend>
+          <div className="libre-inline-triple">
+            {givens.map(({ letter, value }, position) => (
+              <Field label={letter} key={letter}>
+                <NumInput compact value={fmt(value)} ariaLabel={'Valeur de ' + letter} applyWhileTyping
+                  validate={(value) => !Number.isInteger(value) || Math.abs(value) > 999
+                    ? 'Choisissez un entier entre −999 et 999.' : undefined}
+                  onCommit={(raw) => {
+                    const next = parseFrNumber(raw)
+                    if (next == null) return
+                    const values = givens.map((given, i) => i === position ? { ...given, value: next } : given)
+                    const updated = items.map((item) => updateSchoolAlgebra(item, exerciseType, item.prompt ?? '', values))
+                    if (updated.every((item) => typeof item !== 'string')) onChangeItems(updated)
+                  }} />
+              </Field>
+            ))}
+          </div>
+        </fieldset>
+      ) : null}
       {(canRegenerate || canSelect) && (
         <div className="libre-question-tools">
           {canRegenerate && (
@@ -759,7 +791,7 @@ export function TpmLibreEditor({
                 <button type="button" className="button secondary small" disabled={!selected.length} onClick={() => setSelection([])}>Vider la sélection</button>
                 <button type="button" className="button secondary small" disabled={!unlocked.length} onClick={() => lockSelection(true)}>Verrouiller la sélection</button>
                 <button type="button" className="button secondary small" disabled={selected.length === unlocked.length} onClick={() => lockSelection(false)}>Déverrouiller la sélection</button>
-                {onRegenerate && (
+                {onRegenerate && !groupedProblem && (
                   <button type="button" className="button secondary small" disabled={!unlocked.length}
                     onClick={() => onRegenerate(unlocked.map(({ libreId }) => libreId!))}>
                     Régénérer la sélection déverrouillée
@@ -789,7 +821,7 @@ export function TpmLibreEditor({
                     ? [...selection, item.libreId!]
                     : selection.filter((id) => id !== item.libreId))} />
               )}
-              <button
+              {!groupedProblem && <button
                 type="button"
                 className="libre-item-reroll no-print"
                 aria-label={`Autres nombres pour la question ${index + 1}`}
@@ -798,10 +830,10 @@ export function TpmLibreEditor({
                 onClick={() => rerollItem(index)}
               >
                 <RefreshIcon />
-              </button>
+              </button>}
             </div>
             <div className="libre-item-body">
-              {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest)}
+              {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
               {liveArithmetic && (
                 <div className="libre-unit-actions">
                   <button
@@ -893,6 +925,7 @@ function renderFields(
   liveArithmetic = false,
   transient?: TransientArithmeticInputs,
   fixedTest = false,
+  givens?: AlgebraGiven[],
 ) {
   const notation = liveArithmetic ? numberQuestion(item, exerciseType) : undefined
   const numeric = liveArithmetic ? numericExerciseFields(item, exerciseType) : undefined
@@ -921,7 +954,7 @@ function renderFields(
       </>
     )
   }
-  const construction = liveArithmetic ? constructionEditor(item, exerciseType) : undefined
+  const construction = liveArithmetic ? constructionEditor(item, exerciseType) ?? textExerciseEditor(item, exerciseType) : undefined
   if (construction) {
     return (
       <>
@@ -951,6 +984,59 @@ function renderFields(
           ))}
         </div>
         <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
+  if (liveArithmetic && isSchoolAlgebraExercise(exerciseType)) {
+    const field = transientInput(transient, item, 'expression')
+    const prompt = field?.value ?? item.prompt ?? ''
+    const result = field?.value == null ? undefined : updateSchoolAlgebra(item, exerciseType, prompt, givens)
+    return (
+      <>
+        <Field label={item.layout === 'equation' ? 'Équation' : 'Expression'}>
+          <textarea className="libre-line-input is-textarea" rows={item.systemBrace ? 3 : 2}
+            aria-label={(item.layout === 'equation' ? 'Équation ' : 'Expression ') + (index + 1)} value={prompt}
+            onChange={(event) => {
+              const text = event.target.value
+              const next = updateSchoolAlgebra(item, exerciseType, text, givens)
+              field?.write(typeof next === 'string' ? text : null)
+              if (typeof next !== 'string') patch(index, next)
+            }} />
+        </Field>
+        {typeof result === 'string' && <small className="libre-field-error" role="alert">{result}</small>}
+        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
+  if (liveArithmetic && item.exerciseImage && geometryImageChoices(exerciseType).length) {
+    const choices = geometryImageChoices(exerciseType)
+    return (
+      <>
+        <Field label="Figure">
+          <LineSelect value={item.exerciseImage.id} ariaLabel={'Figure ' + (index + 1)}
+            options={choices.map((choice) => ({ value: choice.exerciseImage!.id, label: 'Figure ' + choice.exerciseImage!.id }))}
+            onChange={(id) => {
+              const replacement = choices.find((choice) => choice.exerciseImage!.id === id)
+              if (replacement) patch(index, { ...item, ...replacement })
+            }} />
+        </Field>
+        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
+  if (liveArithmetic && item.compositeScene) {
+    return (
+      <>
+        <Field label="Figure composée">
+          <LineSelect value={String(item.compositeTemplate ?? '')} ariaLabel={'Figure composée ' + (index + 1)}
+            options={[{ value: '', label: 'Figure du tirage' }, ...compositeTemplateLabels.map((label, i) => ({ value: String(i), label }))]}
+            onChange={(value) => {
+              if (!value) return
+              const next = compositeTemplateItem(Number(value), createRng(++libreProblemRoll), 'moyen')
+              if (next) patch(index, { ...item, ...next })
+            }} />
+        </Field>
+        <Field label="Périmètre"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
       </>
     )
   }
@@ -2453,7 +2539,9 @@ function renderFields(
         return
       }
       const rebuilt = rebuildProblemItems(item.problemTemplateId, nextVars)
-      if (rebuilt) onChangeItems(rebuilt)
+      if (rebuilt) onChangeItems(rebuilt.map((part, i) => ({
+        ...part, libreId: items[i]?.libreId, libreLocked: items[i]?.libreLocked,
+      })))
     }
     return (
       <>
@@ -2472,7 +2560,9 @@ function renderFields(
                   return
                 }
                 const rolled = rollProblemItems(id, rng)
-                if (rolled) onChangeItems(rolled)
+                if (rolled) onChangeItems(rolled.map((part, i) => ({
+                  ...part, libreId: items[i]?.libreId, libreLocked: items[i]?.libreLocked,
+                })))
               }}
             />
           </Field>
@@ -2511,7 +2601,10 @@ function renderFields(
           <CorrigeBox value={item.responseAnswer ?? ''} ariaLabel={`Phrase ${index + 1}`} wide />
         </Field>
         <Field label="Réponse">
-          <CorrigeBox value={item.answer ?? ''} ariaLabel={`Réponse ${index + 1}`} />
+          {liveArithmetic && exerciseType === 'problemes-donnees-utiles' ? (
+            <LineInput value={item.answer} wide ariaLabel="Données utiles et opération"
+              onChange={(answer) => patch(index, { ...item, answer })} />
+          ) : <CorrigeBox value={item.answer ?? ''} ariaLabel={'Réponse ' + (index + 1)} />}
         </Field>
       </>
     )

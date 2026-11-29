@@ -4,6 +4,7 @@ import { mathGlossaryBank, type GlossaryFigureId } from '@/math/glossary-banks'
 import { mathTheoryTopic } from '@/math/theory-lessons'
 import type { MathItem } from '@/math/types'
 import { isSanteTheoryType } from '@/sante/catalog'
+import { isTpmFamilyConsignesType } from '@/tpm/informations'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isSocieteTheoryType } from '@/societe/types'
 import { ImageField } from '@/tcf/fields'
@@ -233,12 +234,14 @@ export function TheoryEditor({ exerciseType, items, onChange }: {
     isSocieteTheoryType(exerciseType) || isVieScolaireTheoryType(exerciseType) || isSanteTheoryType(exerciseType) || logistiqueType(exerciseType)?.kind === 'theorie'
   const glossaryBank = mathGlossaryBank(exerciseType)
   const figures = new Map<GlossaryFigureId, string>()
+  const heading = isTpmFamilyConsignesType(exerciseType) ? 'Consignes du test'
+    : exerciseType === 'sante-soins-vocabulaire-a1' ? 'Contenu du vocabulaire' : 'Contenu de la théorie'
   for (const { id, figure, term } of glossaryBank ?? []) {
     if (id === figure || !figures.has(figure)) figures.set(figure, term)
   }
   return (
-    <div className="quad-libre-block" aria-label="Contenu de la théorie">
-      <b>Contenu de la théorie</b>
+    <div className="quad-libre-block" aria-label={heading}>
+      <b>{heading}</b>
       {items.map((item, index) => {
         const remove = removable && items.length > 1 ? () => onChange(withoutAt(items, index), index) : undefined
         if (item.mathTheory) {

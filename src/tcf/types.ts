@@ -511,4 +511,5 @@ export type TcfSheetItem =
       bulles?: boolean
     }
   | { kind: 'vide'; message: string }
-  | { kind: 'informations'; niveau: TcfNiveau; placement?: boolean; pointsByCompetence?: Record<TcfCompetence, number> }
+  | { kind: 'informations'; niveau: TcfNiveau; placement?: boolean; pointsByCompetence?: Record<TcfCompetence, number>
+      descriptions?: Partial<Record<TcfCompetence, string>> }
