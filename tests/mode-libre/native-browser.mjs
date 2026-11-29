@@ -247,7 +247,7 @@ try {
   const axes = preview(coordinates).locator('svg.coord-grid.scene-axes')
   const linesBefore = await axes.locator('line.coord-line').evaluateAll((lines) => lines.map((line) => line.outerHTML))
   assert(linesBefore.length > 0)
-  await toggleLive(coordinates)
+  await toggleLive(coordinates, () => preview(coordinates).textContent())
   assert.equal(await coordinates.locator('#activity-editor .coord-questions-libre').count(), 1)
   await coordinates.getByRole('textbox', { name: 'Énoncé de la question 1', exact: true }).fill('Observez la première droite.')
   await coordinates.getByRole('textbox', { name: 'Réponse de la question 1', exact: true }).fill('Elle est horizontale.')
@@ -258,11 +258,18 @@ try {
   await button(coordinates, 'Fiche élève (cliquer pour corrigé)').click()
   assert.match(await preview(coordinates).innerText(), /Elle est horizontale/)
   await coordinates.emulateMedia({ media: 'print' })
-  const measured = await coordinates.locator('.print-only-sheets svg.coord-grid.scene-axes').first().evaluate((svg) => ({
-    writtenMm: Number.parseFloat(svg.getAttribute('width')),
-    renderedMm: svg.getBoundingClientRect().width * 25.4 / 96,
-  }))
-  assert(Math.abs(measured.writtenMm - measured.renderedMm) < 0.6)
+  const printAxes = coordinates.locator('.print-only-sheets svg.coord-grid.scene-axes').first()
+  const writtenMm = Number.parseFloat(await printAxes.getAttribute('width'))
+  const heightMm = Number.parseFloat(await printAxes.getAttribute('height'))
+  const printedDiagram = coordinates.locator('.print-only-sheets img.worksheet-diagram-png.coord-grid.scene-axes').first()
+  await printedDiagram.waitFor()
+  const { width, height, available } = await printedDiagram.evaluate((image) => {
+    const { width, height } = image.getBoundingClientRect()
+    return { width, height, available: image.parentElement.getBoundingClientRect().width }
+  })
+  const expectedMm = Math.min(writtenMm, available * 25.4 / 96)
+  assert(Math.abs(expectedMm - width * 25.4 / 96) < 0.6)
+  assert(Math.abs(heightMm * expectedMm / writtenMm - height * 25.4 / 96) < 0.6)
   await coordinates.close()
 
   const theory = await open(context, {
@@ -276,8 +283,7 @@ try {
   const theoryEditor = theory.getByLabel('Contenu de la théorie', { exact: true })
   await theoryEditor.getByRole('textbox', { name: 'Titre', exact: true }).fill('Choisir une formule de politesse')
   assert.match(await preview(theory).innerText(), /Choisir une formule de politesse/)
-  await theoryEditor.locator(':scope > details > summary').filter({ hasText: /^Section / }).last().click()
-  await theoryEditor.locator('summary').filter({ hasText: /^Tableau / }).last().click()
+  await theoryEditor.locator(':scope > details > summary').filter({ hasText: /^Tableau / }).last().click()
   await theoryEditor.getByRole('textbox', { name: 'En-tête 1', exact: true }).fill('Une personne proche')
   assert.equal(await printedTheory.count(), 2)
   assert.match(await printedTheory.nth(1).textContent(), /Une personne proche/)
@@ -475,6 +481,8 @@ try {
   assert(await button(oralGrammar, 'Autre série au hasard').isDisabled())
   await oralGrammar.close()
 
+  await context.route('**/assets/logistique/100/101/**', (route) =>
+    route.fulfill({ contentType: 'image/png', body: tinyPng }))
   for (const diploma of ['afp', 'cfc']) {
     const course = await open(context, {
       domain: `logistique-${diploma}`, topic: `log-${diploma}-theme-100`,
@@ -548,8 +556,11 @@ try {
     domain: 'société', topic: 'societe-suisse', exerciseType: 'societe-suisse-ex-devoirs',
   })
   await toggleLive(civics)
+  const printedCivics = civics.locator('.print-only-sheets')
+  assert.match(await printedCivics.textContent(), /participer|consultation/i)
   await civics.getByRole('textbox', { name: 'Énoncé', exact: true }).first().fill('Donnez un exemple de devoir civique.')
-  assert.match(await preview(civics).innerText(), /Donnez un exemple de devoir civique/)
+  assert.match(await printedCivics.textContent(), /Donnez un exemple de devoir civique/)
+  assert.equal(await civics.locator('#activity-editor .generic-libre-editor').count(), 0)
   await civics.close()
 
   const glossary = await open(context, {
@@ -614,7 +625,7 @@ try {
   const mathTheoryEditor = mathTheory.locator('#activity-editor').getByLabel('Contenu de la théorie', { exact: true })
   const lesson = preview(mathTheory).locator('.math-theory-lesson')
   assert.equal(await mathTheory.locator('.tpm-libre-editor').count(), 0)
-  await mathTheoryEditor.getByRole('textbox', { name: 'Titre', exact: true }).fill('Réunir deux quantités')
+  await mathTheoryEditor.getByRole('textbox', { name: 'Texte d’introduction', exact: true }).fill('Réunir deux quantités')
   assert.equal(await lesson.locator('h3').innerText(), 'Réunir deux quantités')
   await mathTheoryEditor.getByRole('textbox', { name: 'Définition 1', exact: true }).fill('On regroupe.')
   assert.equal(await lesson.locator('dd').first().innerText(), 'On regroupe.')
@@ -625,7 +636,7 @@ try {
   await button(mathTheory, 'Annuler').click()
   assert.equal(await lesson.locator('figcaption').innerText(), '8 + 5 = 13.')
   const initialVisual = await lesson.locator('img').getAttribute('src')
-  await mathTheoryEditor.locator('.tcf-image-field input[type=file]').setInputFiles({
+  await mathTheoryEditor.locator('.tcf-image-field input[type=file]').first().setInputFiles({
     name: 'schema.png', mimeType: 'image/png', buffer: tinyPng,
   })
   await lesson.locator('img[src^="data:image/"]').waitFor()
