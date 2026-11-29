@@ -12,8 +12,8 @@ Les identifiants renvoient aux banques actuelles de `src/grammaire/curriculum/da
 | --- | --- | --- | --- |
 | 7–11 | `b1`, `b2`, `b3` | Arrivée et départ, échange entre proches et accueil au guichet | Repérage des salutations, graphie, dialogue, choix de registre |
 | 12–19, 38–42 | `a1`, `a2`, `a3`, `a6`, `c1`–`c3`, `f8` | Première rencontre, fiche d’inscription, métiers en situation | Associer questions et réponses, présenter une personne, interroger et répondre |
-| 20–37 | `f5`–`f7`, `famille`, `famille-completion` | Un objet parmi plusieurs, objet connu, propriétaire et objet montré | Choisir ou transformer les déterminants, distinguer référent et possesseur |
-| 43–56 | `etre`, `avoir`, `f4`, `f8`, `f12`, `description-physique` | Décrire une personne, montrer son état, présenter quelqu’un | Être et avoir en contexte, accords de genre, expressions figées, c’est/il est |
+| 20–37 | `g1`, `g2`, `f1`, `f6`, `famille`, `famille-completion` | Un objet parmi plusieurs, objet connu, propriétaire et objet montré | Choisir ou transformer les déterminants, distinguer référent et possesseur |
+| 43–56 | `etre`, `avoir`, `f5`, `f7`, `f8`, `f12`, `description-physique` | Décrire une personne, montrer son état, présenter quelqu’un | Être et avoir en contexte, accords de genre, expressions figées, c’est/il est |
 | 57–60, 99–102 | `e1`, `e6`, `e7`, `aller-destination` | Même objet déplacé dans un décor stable, trajets et lieux du quotidien | Décrire une position, choisir la préposition et la contraction selon le lieu |
 | 61–87, 109–110, 116–117 | `er`, `er-particuliers`, `ir`, `re-oir`, `j3` | Même activité avec sujets différents, tableaux de formes et alternances visibles | Conjuguer par famille, réviser les radicaux et les verbes en -indre, bilan contextualisé |
 | 88–98 | `modaux`, `f1`–`f3`, `f10`, `f11` | Invitation entre collègues, règlement dans un lieu identifiable | Inviter, accepter, décliner, demander ou exprimer permission, interdiction et obligation |

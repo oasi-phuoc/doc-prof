@@ -41,8 +41,13 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
   'Complète avec « m’appelle » ou « habite ».', [
     exercise('Je dis mon prénom. « Je ___ Daniel. »', 'm’appelle', 'Daniel est un prénom.'),
     exercise('Je donne ma ville. « J’___ à Martigny. »', 'habite', 'Martigny est la ville où je vis.'),
-  ], reference('Dire plusieurs choses sur moi', ['Ce que je dis', 'Ma phrase'], [
-    ['Mon prénom', 'Je m’appelle Yara.'], ['Ma ville', 'J’habite à Sion.'], ['Une langue', 'Je parle arabe.'], ['Ma nationalité', 'Je suis suisse.'],
+  ], reference('Questions au premier cours et exemples de réponses', ['Avec tu', 'Avec vous', 'Réponse possible'], [
+    ['Comment tu t’appelles ?', 'Comment vous vous appelez ?', 'Je m’appelle Yara.'],
+    ['Tu habites où ?', 'Vous habitez où ?', 'J’habite à Sion.'],
+    ['Quelles langues tu parles ?', 'Quelles langues vous parlez ?', 'Je parle arabe et français.'],
+    ['Quelle est ta nationalité ?', 'Quelle est votre nationalité ?', 'Je suis suisse.'],
+    ['Quel est ton métier ?', 'Quel est votre métier ?', 'Je suis cuisinière.'],
+    ['Qu’est-ce que tu aimes faire ?', 'Qu’est-ce que vous aimez faire ?', 'J’aime marcher en montagne.'],
   ])),
 
   a3: lesson('Lire deux présentations avec la même nationalité', [
@@ -260,9 +265,14 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
   'Complète avec « Où » ou « Quand ».', [
     exercise('Je demande un lieu. « ___ se trouve la poste ? »', 'Où', 'Le lieu indique l’endroit où se trouve la poste.'),
     exercise('Je demande un jour. « ___ fermes-tu ? »', 'Quand', 'Le jour indique un moment.'),
-  ], reference('Choisir un mot pour demander une information', ['Je cherche', 'Question'], [
-    ['Une personne', 'Qui vient ?'], ['Une chose', 'Qu’est-ce que tu cherches ?'], ['Un lieu', 'Où habites-tu ?'],
-    ['Un moment', 'Quand ouvre la poste ?'], ['Une raison', 'Pourquoi pars-tu ?'], ['Une manière ou une quantité', 'Comment viens-tu ? Combien de billets ?'],
+  ], reference('Choisir un mot pour demander une information', ['Je cherche', 'Question', 'Réponse possible'], [
+    ['Une personne', 'Qui vient ?', 'Lina vient.'],
+    ['Une chose', 'Qu’est-ce que tu cherches ?', 'Mon sac.'],
+    ['Un lieu', 'Tu habites où ?', 'À Sion.'],
+    ['Un moment', 'Quand ouvre la poste ?', 'À huit heures.'],
+    ['Une raison', 'Pourquoi tu pars ?', 'Parce que j’ai un rendez-vous.'],
+    ['Une manière', 'Comment tu viens ?', 'En bus.'],
+    ['Une quantité', 'Combien de billets voulez-vous ?', 'Deux billets.'],
   ])),
 
   e1: lesson('Placer une clé sur une boîte ou dans une boîte', [

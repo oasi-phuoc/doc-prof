@@ -17,3 +17,5 @@ La fiche `b1` montre déjà le tutoiement entre proches et le vouvoiement dans l
 - `node scripts/test-grammar-theory-falc.cjs` couvre les 98 fiches, leur génération A4 et double A5, les fichiers d’illustration et la réouverture en mode Libre.
 - `npm run test:grammar:pagination` couvre 601 offres, le regroupement automatique et les coupures manuelles avec réouverture.
 - Le parcours navigateur de pagination a expiré en attendant le sélecteur de niveau. Le résultat reste à confirmer dans le navigateur.
+
+Un essai navigateur ciblé a ensuite chargé l’image de la fiche, vérifié le dialogue et les lacunes, puis généré six questions sur une page. Le clic après la troisième question a créé une deuxième page et l’annulation a rétabli la page unique, avec les mêmes questions dans le même ordre.
