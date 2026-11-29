@@ -994,18 +994,18 @@
     "Tri": {"src": "/assets/logistique/600/605/commun/log-605-tri-photo-v010.webp", "alt": "La trieuse place le colis dans le bac du secteur correspondant à sa destination."}
   },
   "606": {
-    "Accélération": {"src": "/assets/logistique/600/606/glossaire/log-606-01-acceleration-schema-v006.webp", "alt": "Accélération — Variation de vitesse · Variation par seconde."},
+    "Accélération": {"src": "/assets/logistique/600/606/commun/log-606-acceleration-photo-v010.webp", "alt": "Le camion commence à rouler depuis la ligne peinte sur le sol."},
     "Arrimage": {"src": "/assets/logistique/600/603/commun/log-603-sangles-photo-v002.webp", "alt": "Les unités chargées dans un véhicule sont réparties et maintenues."},
     "Charge utile": {"src": "/assets/logistique/300/305/glossaire/log-305-charge-utile-photo-v009.webp", "alt": "Un opérateur consulte les données de charge du camion avant de prendre en charge les marchandises."},
-    "Desserte routière": {"src": "/assets/logistique/600/606/glossaire/log-606-04-desserte-routiere-schema-v006.webp", "alt": "Desserte routière — Départ · Trajet · Arrivée."},
-    "Essieu": {"src": "/assets/logistique/600/606/glossaire/log-606-05-essieu-schema-v006.webp", "alt": "Essieu — Véhicule · Support des roues."},
-    "Force": {"src": "/assets/logistique/600/606/glossaire/log-606-06-force-schema-v006.webp", "alt": "Force — Masse · Effort appliqué."},
-    "Kilométrage": {"src": "/assets/logistique/600/606/glossaire/log-606-07-kilometrage-schema-v006.webp", "alt": "Kilométrage — Départ → arrivée · Distance."},
+    "Desserte routière": {"src": "/assets/logistique/600/606/commun/log-606-desserte-routiere-photo-v010.webp", "alt": "La route donne au camion accès au quai du site desservi."},
+    "Essieu": {"src": "/assets/logistique/600/606/commun/log-606-essieu-photo-v010.webp", "alt": "Sous le châssis, l’essieu relie les roues d’un même niveau."},
+    "Force": {"src": "/assets/logistique/600/606/commun/log-606-force-photo-v010.webp", "alt": "Une apprentie mesure l’effort de traction sur un chariot avec un dynamomètre."},
+    "Kilométrage": {"src": "/assets/logistique/600/606/glossaire/log-606-kilometrage-photo-v010.webp", "alt": "À l’arrêt, le conducteur recopie la distance indiquée au compteur."},
     "Lettre de voiture": {"src": "/assets/logistique/300/304/glossaire/log-304-lettre-de-voiture-photo-v009.webp", "alt": "Le conducteur vérifie sur la lettre de voiture les informations de la prise en charge."},
-    "Masse": {"src": "/assets/logistique/600/606/glossaire/log-606-09-masse-schema-v006.webp", "alt": "Masse — Unité · Masse en kg."},
-    "Répartition": {"src": "/assets/logistique/600/606/glossaire/log-606-10-repartition-schema-v006.webp", "alt": "Répartition — Chargement · Distribution des masses."},
-    "RPLP": {"src": "/assets/logistique/600/606/glossaire/log-606-11-rplp-schema-v006.webp", "alt": "RPLP — Poids lourd · Distance · Redevance."},
-    "Trajet": {"src": "/assets/logistique/600/606/glossaire/log-606-12-trajet-schema-v006.webp", "alt": "Trajet — Départ → arrivée · Distance."}
+    "Masse": {"src": "/assets/logistique/600/606/commun/log-606-masse-photo-v010.webp", "alt": "Le camion se trouve sur la plate-forme d’un pont-bascule."},
+    "Répartition": {"src": "/assets/logistique/600/606/commun/log-606-repartition-photo-v010.webp", "alt": "Deux palettes sont disposées à des positions distinctes le long du véhicule."},
+    "RPLP": {"src": "/assets/logistique/600/606/commun/log-606-rplp-photo-v010.webp", "alt": "Une agente compare les données de trajet et du véhicule nécessaires au dossier de redevance."},
+    "Trajet": {"src": "/assets/logistique/600/606/glossaire/log-606-trajet-photo-v010.webp", "alt": "Une apprentie suit les routes entre les sites sur une carte."}
   },
   "607": {
     "Axe ferroviaire": {"src": "/assets/logistique/600/607/glossaire/log-607-01-axe-ferroviaire-schema-v006.webp", "alt": "Axe ferroviaire — Fret · Liaison · Arrêt desservi."},

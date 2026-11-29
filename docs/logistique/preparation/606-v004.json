@@ -1,0 +1,142 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-606-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "anchor": "6.1 Trafic routier",
+      "file": "log-606-desserte-routiere-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-desserte-routiere-photo-v010.webp",
+      "alt": "La route donne au camion accès au quai du site desservi.",
+      "caption": "Un camion rejoint le quai.",
+      "sha256": "007a6d5ecb956c7add91cf82dee711e1ce4c7d36d2b60f411fe268b4c1e558d8",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}desserte routière{/g} relie les lieux prévus sur la tournée. Repère l’accès de livraison et les contraintes du site avant le départ. Prévois les arrêts, les documents et le temps nécessaire.",
+      "replaces": "log-305-dechargement-photo-v002.webp"
+    },
+    {
+      "anchor": "6.1.1 Forces dynamiques",
+      "file": "log-606-acceleration-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-acceleration-photo-v010.webp",
+      "alt": "Le camion commence à rouler depuis la ligne peinte sur le sol.",
+      "caption": "Le camion accélère au départ.",
+      "sha256": "fb6f2e9a2803242f84fbe68c838e28fb425fbf3280bd42d6c47b866754d27b6f",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "L’{g}accélération{/g} correspond à un changement de vitesse par unité de temps. Au départ, le camion augmente sa vitesse. Au freinage, sa vitesse diminue. La marchandise tend à poursuivre son mouvement, ce qui explique l’utilité de l’arrimage."
+    },
+    {
+      "anchor": "6.1.1 Forces dynamiques",
+      "file": "log-606-force-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-force-photo-v010.webp",
+      "alt": "Une apprentie mesure l’effort de traction sur un chariot avec un dynamomètre.",
+      "caption": "Mesurer une force en newtons.",
+      "sha256": "231f110257439d20f544df222cd8c733acddf8b24b46ec37ae3abfa98468c017",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Un dynamomètre mesure la {g}force{/g} exercée sur le chariot. Une force s’exprime en newtons, de symbole N. Ici, l’apprentie compare l’effort qui met le chariot en mouvement avec celui qui le maintient en mouvement."
+    },
+    {
+      "anchor": "6.2 Répartition de la charge",
+      "file": "log-606-repartition-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-repartition-photo-v010.webp",
+      "alt": "Deux palettes sont disposées à des positions distinctes le long du véhicule.",
+      "caption": "Position des palettes dans le véhicule.",
+      "sha256": "e29cfb2fe5d7ec0e11c6aa1255888e6ecd82cdcb812fdea1179106a1f1cb33c1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}répartition de la charge{/g} dépend de la masse des palettes et de leur position. Deux chargements de même masse totale peuvent solliciter les essieux différemment. Vérifie le plan de chargement et l’arrimage prévu.",
+      "replaces": "log-603-sangles-photo-v002.webp"
+    },
+    {
+      "anchor": "6.2.3 Chargement",
+      "file": "log-606-essieu-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-essieu-photo-v010.webp",
+      "alt": "Sous le châssis, l’essieu relie les roues d’un même niveau.",
+      "caption": "Un essieu sous le châssis.",
+      "sha256": "3e3e0b2aff2a90f6688ddc2a471889dbc49546da2f3cda09bfa25e06333b76af",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "L’{g}essieu{/g} est l’ensemble transversal associé à des roues. La charge d’un essieu correspond à la part de la masse du véhicule et du chargement qu’il supporte. Vérifie chaque limite, en plus de la masse totale."
+    },
+    {
+      "anchor": "6.2.1 Bases légales",
+      "file": "log-606-masse-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-masse-photo-v010.webp",
+      "alt": "Le camion se trouve sur la plate-forme d’un pont-bascule.",
+      "caption": "Le camion sur le pont-bascule.",
+      "sha256": "acb2a19b9d3ac859703647ce8dae08201ee380e67c2d87c1da398a2b92ec66b5",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "Le pont-bascule mesure la {g}masse totale{/g} du véhicule pendant la pesée. Pour connaître les charges par essieu, il faut disposer d’une mesure adaptée ou des données du plan de chargement."
+    },
+    {
+      "anchor": "6.3 RPLP",
+      "file": "log-606-rplp-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-rplp-photo-v010.webp",
+      "alt": "Une agente compare les données de trajet et du véhicule nécessaires au dossier de redevance.",
+      "caption": "Vérifier les données de la RPLP.",
+      "sha256": "eae5d12cc56d36fe8d8af5f60de1eee2bf6449f14e3e1dc38a83a64e8f627aa1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "La {g}RPLP{/g} est la redevance sur le trafic des poids lourds liée aux prestations. Pour suivre un trajet, vérifie la distance et les données du véhicule. La catégorie d’émissions compte aussi. La fiche de calcul indique le taux fictif à utiliser.",
+      "replaces": "log-606-rplp-schema-v003.webp"
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "anchor": "6.1 Trafic routier",
+      "file": "log-606-desserte-routiere-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-desserte-routiere-photo-v010.webp",
+      "alt": "La route donne au camion accès au quai du site desservi.",
+      "caption": "Un camion rejoint le quai.",
+      "sha256": "007a6d5ecb956c7add91cf82dee711e1ce4c7d36d2b60f411fe268b4c1e558d8",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}desserte routière{/g} relie les lieux prévus sur la tournée. Repère l’accès de livraison et les contraintes du site avant le départ. Prévois les arrêts, les documents et le temps nécessaire.",
+      "replaces": "log-305-dechargement-photo-v002.webp"
+    },
+    {
+      "anchor": "6.2 Répartition de la charge",
+      "file": "log-606-repartition-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-repartition-photo-v010.webp",
+      "alt": "Deux palettes sont disposées à des positions distinctes le long du véhicule.",
+      "caption": "Position des palettes dans le véhicule.",
+      "sha256": "e29cfb2fe5d7ec0e11c6aa1255888e6ecd82cdcb812fdea1179106a1f1cb33c1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "gauche",
+      "prose": "La {g}répartition de la charge{/g} dépend de la masse des palettes et de leur position. Deux chargements de même masse totale peuvent solliciter les essieux différemment. Vérifie le plan de chargement et l’arrimage prévu.",
+      "replaces": "log-603-sangles-photo-v002.webp"
+    },
+    {
+      "anchor": "6.2 Répartition de la charge",
+      "file": "log-606-essieu-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-essieu-photo-v010.webp",
+      "alt": "Sous le châssis, l’essieu relie les roues d’un même niveau.",
+      "caption": "Un essieu sous le châssis.",
+      "sha256": "3e3e0b2aff2a90f6688ddc2a471889dbc49546da2f3cda09bfa25e06333b76af",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "L’{g}essieu{/g} est l’ensemble transversal associé à des roues. La charge d’un essieu correspond à la part de la masse du véhicule et du chargement qu’il supporte. Vérifie chaque limite, en plus de la masse totale.",
+      "endOfSection": true
+    },
+    {
+      "anchor": "6.3 RPLP",
+      "file": "log-606-rplp-photo-v010.webp",
+      "path": "assets/logistique/600/606/commun/log-606-rplp-photo-v010.webp",
+      "alt": "Une agente compare les données de trajet et du véhicule nécessaires au dossier de redevance.",
+      "caption": "Vérifier les données de la RPLP.",
+      "sha256": "eae5d12cc56d36fe8d8af5f60de1eee2bf6449f14e3e1dc38a83a64e8f627aa1",
+      "origin": "Reconstitution photographique individuelle en couleur, au format 4:3 natif, pour Doc-Prof.",
+      "logistiquePlacement": "droite",
+      "prose": "La {g}RPLP{/g} est la redevance sur le trafic des poids lourds liée aux prestations. Pour suivre un trajet, vérifie la distance et les données du véhicule. La catégorie d’émissions compte aussi. La fiche de calcul indique le taux fictif à utiliser.",
+      "replaces": "log-606-rplp-schema-v003.webp"
+    }
+  ]
+}

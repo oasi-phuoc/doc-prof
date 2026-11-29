@@ -215,6 +215,7 @@ L’inventaire initial dénombre 193 entrées illustrées par une photo et 977 p
 | Modules 601 à 603 | 865 entrées en photo sur 1 170 | Les 17 nouvelles images individuelles montrent notamment la consolidation, la lecture d’un code-barres, le calage, le cerclage et la mesure de traction. Quatre photos complètent les cours et résumés. Les 36 PDF CFC et AFP couvrent l’A4 et le double A5 avec au moins 68,86 px avant le pied de page. |
 | Module 604 | 875 entrées en photo sur 1 170 | Dix photos individuelles en couleur et au format 4:3 natif complètent le glossaire. La vente directe et la vente via un magasin montrent le parcours du même produit. Les six PDF CFC couvrent le glossaire, le cours et le résumé en A4 et en double A5, avec une réserve minimale de 71 px. |
 | Module 605 | 885 entrées en photo sur 1 170 | Dix photos individuelles en couleur et au format 4:3 natif complètent le glossaire. Six illustrent le cours et quatre le résumé. Les douze PDF CFC et AFP couvrent le glossaire, le cours et le résumé dans les deux formats avec une réserve minimale de 64,17 px. |
+| Module 606 | 894 entrées en photo sur 1 170 | Neuf photos individuelles en couleur au format 4:3 complètent le glossaire. Sept illustrent le cours et quatre le résumé. Les douze PDF CFC et AFP couvrent le glossaire, le cours et le résumé en A4 et en double A5, avec une réserve minimale de 71 px. |
 
 La révision `logistique-stockage-illustre-v020` inscrit les nouvelles scènes aux chapitres correspondants. [Préparation du 405](preparation/405-v004.json), [du 406](preparation/406-v004.json) et [du 408](preparation/408-v006.json).
 
@@ -228,7 +229,9 @@ La révision `logistique-canaux-illustres-v030` intègre cinq photos au cours et
 
 La révision `logistique-envoi-postal-illustre-v032` montre l’adressage, le NPA, l’affranchissement, les formalités douanières, le tri et le suivi. Chaque légende relie la scène à l’action décrite. [Préparation du 605](preparation/605-v004.json).
 
-Il reste 285 notions à illustrer. Le thème 600 en compte 111 à partir du module 606, le 700 en compte 50, le 800 en compte 96 et le 900 en compte 28. Les glossaires des thèmes 100 à 500 et des modules 601 à 605 sont entièrement en photos.
+La révision `logistique-transport-routier-illustre-v035` montre la desserte d’un quai, l’accélération, la force lors d’un freinage, la pesée, la répartition de la charge, un essieu et le calcul de la RPLP. Les figures encadrées occupent les deux côtés du texte et portent des légendes courtes. Les douze notions du glossaire sont illustrées. [Préparation du 606](preparation/606-v004.json).
+
+Il reste 276 notions à illustrer. Le thème 600 en compte 102 à partir du module 607, le 700 en compte 50, le 800 en compte 96 et le 900 en compte 28. Les glossaires des thèmes 100 à 500 et des modules 601 à 606 sont entièrement en photos.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 
