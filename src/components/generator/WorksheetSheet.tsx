@@ -672,6 +672,7 @@ export function WorksheetSheet({
                         : item.tcf?.kind === 'qcm' || item.tcf?.kind === 'lignes' ? `Question ${item.tcf.numeroLabel ?? item.tcf.numero}`
                         : item.tcf?.kind === 'audio_cadre' ? item.tcf.audioLabel : `Question ${sourceIndex + 1}`}
                       mode={mode}
+                      showSolidDrawingExample={!evalMode && sourceIndex === 0}
                       itemLabel={/^tcm-(?:csc|cfr)-ex0[12]$/.test(block.exerciseType)?String.fromCharCode(65+index+itemOffset):undefined}
                       seriesNumber={/^tcm-csc-ex16$/.test(block.exerciseType)||/^tcm-cfr-ex16$/.test(block.exerciseType)?index+itemOffset+1:undefined}
                       hideNumber={/^tcm-csc-ex(?:10|11)$/.test(block.exerciseType)||/^tcm-cfr-ex(?:07|08|09|10|16)$/.test(block.exerciseType)}

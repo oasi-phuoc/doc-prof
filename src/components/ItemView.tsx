@@ -130,6 +130,7 @@ export function ItemView({
   stackGeo = false,
   readableGeo = false,
   showGeoFigure = true,
+  showSolidDrawingExample = false,
   onToggleFormulaireLetterGrid,
   hideMotsBanque = false,
   coordEdit,
@@ -150,6 +151,7 @@ export function ItemView({
   /** Zone de brouillon avec grille 4×4 mm (problèmes). */
   draftGrid?: boolean
   problemHelp?: boolean
+  showSolidDrawingExample?: boolean
   onToggleDraftGrid?: () => void
   oralAnswerMode?: 'qcm' | 'text' | 'images'
   onCycleOralAnswerMode?: () => void
@@ -519,7 +521,7 @@ export function ItemView({
         {item.grammarWordVocab && <GrammarWordVocab card={item.grammarWordVocab} mode={mode} />}
         {item.grammarCoTrueFalse && item.tcf?.kind !== 'audio_cadre' && <GrammarCoTrueFalse statements={item.grammarCoTrueFalse} mode={mode} />}
         {item.spatial && <SpatialPracticeView practice={item.spatial} mode={mode} />}
-        {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} />}
+        {item.spatialReasoning && <SpatialReasoningView practice={item.spatialReasoning} mode={mode} showDrawingExample={showSolidDrawingExample} />}
         {item.measureScale && <MeasurementScale scale={item.measureScale} />}
         {item.rulerSegment && <RulerSegmentFigure segment={item.rulerSegment} />}
         {item.rectangleMeasures && <RectangleMeasuresPractice rectangle={item.rectangleMeasures} mode={mode} />}

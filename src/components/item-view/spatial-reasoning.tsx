@@ -1,10 +1,10 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { RasterDiagram } from '@/components/math/RasterDiagram'
 import './spatial-reasoning.css'
 import {
-  cameraCorner, choiceLetter, cubeView, gridCode, heightOf, sideView, solidViewNames, symbolNames, topView,
+  cameraCorner, choiceLetter, cubeView, gridCode, heightOf, sideView, solidViewNames, solidViews, symbolNames, topView,
   type Board, type Camera, type CubeColor, type FlatView, type GridPractice, type GridSymbol,
-  type SpatialReasoning, type ViewingSide,
+  type SolidView, type SpatialReasoning, type ViewingSide,
 } from '@/math/spatial-reasoning'
 import type { PreviewMode } from '@/math/types'
 
@@ -41,7 +41,9 @@ function CubeScene({ board, arrow, corner = false, oriented = false, compact = f
   } as const
   const width = 125 + cols * 24 + rows * 13
   const heightBox = 96 + height * 22 + rows * 10
-  const box = corner ? '57 20 179 119' : compact ? `51 43 ${width - 101} ${heightBox - 77}` : `0 0 ${width} ${heightBox}`
+  const box = corner ? '57 20 179 119'
+    : compact && oriented ? `36 46 ${width - 47} ${heightBox - 50}`
+    : compact ? `51 43 ${width - 101} ${heightBox - 77}` : `0 0 ${width} ${heightBox}`
   const boardAlt = board.flatMap((row, y) => row.flatMap((pile, x) => pile.length
     ? [`${gridCode({ x, y })}, ${pile.length} ${pile.length === 1 ? 'cube' : 'cubes'} ${colors[pile[0]!][3]}`] : [])).join('. ')
   const title = corner ? 'Vue depuis un coin.' : arrow ? `Plateau de cubes. La flèche part ${({ 2: 'du fond', 4: 'de la droite', 6: 'du bas', 8: 'de la gauche' })[arrow]}. ${boardAlt}.` : `Plateau de cubes. ${boardAlt}.`
@@ -74,9 +76,14 @@ function CubeScene({ board, arrow, corner = false, oriented = false, compact = f
   </RasterDiagram>
 }
 
-function FlatDiagram({ cells, top = false, cameras = false }: { cells: FlatView; top?: boolean; cameras?: boolean }) {
-  const unit = 19, w = cells[0]!.length * unit, h = cells.length * unit
+function FlatDiagram({ cells, top = false, cameras = false, drawing }: {
+  cells: FlatView; top?: boolean; cameras?: boolean; drawing?: 'blank' | 'filled'
+}) {
+  const columns = cells[0]!.length
+  const unit = 19, w = columns * unit, h = cells.length * unit
   const pad = cameras ? 35 : 2
+  const grid = top || Boolean(drawing)
+  const inset = top && !drawing ? 2.9 : 0.7
   const descriptors = top ? cells.map((row, index) => row.flatMap((color, x) => color ? [`${gridCode({ x, y: index })} ${colors[color][3]}`] : []).join(', ')).filter(Boolean)
     : cells[0]!.map((_, x) => [...cells].reverse().flatMap(row => row[x] ? [colors[row[x]!][3]] : []).join(', ') || 'vide')
   const directions: { label: Camera; corner: Point; dx: number; dy: number }[] = [
@@ -85,14 +92,17 @@ function FlatDiagram({ cells, top = false, cameras = false }: { cells: FlatView;
     { label: 5, corner: [w, h], dx: 1, dy: 1 }, { label: 6, corner: [w / 2, h], dx: 0, dy: 1 },
     { label: 7, corner: [0, h], dx: -1, dy: 1 }, { label: 8, corner: [0, h / 2], dx: -1, dy: 0 },
   ]
-  return <RasterDiagram className={cameras ? 'spatial-camera-plan' : 'spatial-flat-view'} viewBox={`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad + (top ? 0 : 5)}`}
-    role="img" aria-label={`${top ? 'Vue de dessus' : 'Vue de gauche à droite, cubes du bas vers le haut'}. ${descriptors.join(' · ')}.`}>
-    {!top && <rect x="0" y={h} width={w} height="5" fill="#d5dde4" stroke="#596374" strokeWidth=".8" />}
+  return <RasterDiagram className={drawing ? 'spatial-drawing-grid' : cameras ? 'spatial-camera-plan' : 'spatial-flat-view'} viewBox={`${-pad} ${-pad} ${w + 2 * pad} ${h + 2 * pad + (grid ? 0 : 5)}`}
+    style={drawing ? { '--spatial-drawing-columns': columns } as CSSProperties : undefined}
+    role="img" aria-label={drawing === 'blank' ? `Quadrillage vide de ${columns} colonnes et ${cells.length} lignes.`
+      : `${top ? 'Vue de dessus' : 'Vue de gauche à droite, cubes du bas vers le haut'}. ${descriptors.join(' · ')}.`}>
+    {!grid && <rect x="0" y={h} width={w} height="5" fill="#d5dde4" stroke="#596374" strokeWidth=".8" />}
     {cells.map((row, y) => row.map((color, x) => <g key={`${x}-${y}`}>
-      {top && <rect x={x * unit} y={y * unit} width={unit} height={unit} fill="#fff" stroke="#5d6573" strokeWidth=".8" />}
-      {color && <rect x={x * unit + (top ? 2.9 : 0.7)} y={y * unit + (top ? 2.9 : 0.7)} width={unit - (top ? 5.8 : 1.4)} height={unit - (top ? 5.8 : 1.4)}
+      {grid && <rect x={x * unit} y={y * unit} width={unit} height={unit} fill="#fff" stroke="#5d6573" strokeWidth=".8" />}
+      {drawing !== 'blank' && color && <rect x={x * unit + inset} y={y * unit + inset} width={unit - 2 * inset} height={unit - 2 * inset}
         fill={colors[color][0]} stroke={colors[color][2]} strokeWidth=".65" />}
     </g>))}
+    {drawing && !top && <line x1="0" y1={h} x2={w} y2={h} stroke="#454f5a" strokeWidth="1.6" />}
     {cameras && directions.map(({ corner: [x, y], dx, dy, label }) => <g key={label}>
       <text x={x + dx * 28} y={y + dy * 26 + 3} textAnchor="middle" fill="#222a38" fontSize="12" fontWeight="700">{label}</text>
       <Arrow start={[x + dx * 18, y + dy * 18]} end={[x + dx * 3, y + dy * 3]} />
@@ -152,8 +162,45 @@ function ShortAnswer({ children }: { children?: ReactNode }) {
   return <span className={`spatial-short-answer${children ? ' is-filled' : ''}`}>{children || '\u00a0'}</span>
 }
 
-export function SpatialReasoningView({ practice, mode }: { practice: SpatialReasoning; mode: PreviewMode }) {
+const workedDrawingBoard: Board = [[['yellow'], ['blue', 'blue']], [['green'], ['red']]]
+const drawingSteps: Record<SolidView, string> = {
+  face: 'Le rouge cache le bleu du bas.',
+  right: 'Le rouge cache le vert.',
+  top: 'Je vois aussi le jaune.',
+}
+
+function SolidDrawingExample() {
+  return <aside className="spatial-drawing-example">
+    <h4>Exemple</h4>
+    <div>
+      <figure><figcaption>Le modèle</figcaption><CubeScene board={workedDrawingBoard} oriented compact /></figure>
+      {solidViews.map(view => <figure key={view}>
+        <figcaption>{solidViewNames[view]}</figcaption>
+        <FlatDiagram cells={cubeView(workedDrawingBoard, view)} top={view === 'top'} drawing="filled" />
+        <p>{drawingSteps[view]}</p>
+      </figure>)}
+    </div>
+  </aside>
+}
+
+export function SpatialReasoningView({ practice, mode, showDrawingExample = false }: {
+  practice: SpatialReasoning; mode: PreviewMode; showDrawingExample?: boolean
+}) {
   const answers = mode === 'answers'
+  if (practice.kind === 'draw-solid') return <div className="spatial-reasoning spatial-draw-exercise">
+    <div className={`spatial-draw-support${showDrawingExample ? ' has-example' : ''}`}>
+      {showDrawingExample && <SolidDrawingExample />}
+      <figure className="spatial-draw-model">
+        {showDrawingExample && <figcaption>Le solide à dessiner</figcaption>}
+        <CubeScene board={practice.board} oriented compact />
+      </figure>
+    </div>
+    <div className="spatial-draw-grids">{solidViews.map(view => <figure key={view}>
+      <figcaption>{solidViewNames[view]}</figcaption>
+      <FlatDiagram cells={cubeView(practice.board, view)} top={view === 'top'} drawing={answers ? 'filled' : 'blank'} />
+      {view === 'top' && <small>Face en bas</small>}
+    </figure>)}</div>
+  </div>
   if (practice.kind === 'grid') return <div className="spatial-reasoning">
     <GridFigure practice={practice} answers={answers} />
     <ol className="spatial-grid-questions">

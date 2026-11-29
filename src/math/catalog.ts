@@ -3,7 +3,7 @@ import { DECIMAL_LINE_PRACTICE, LENGTH_PRACTICE, PLACE_VALUE_PRACTICE, SHAPE_PRA
 import { SHORT_PROBLEM_DISTANCES, SHORT_PROBLEM_HOURS, SHORT_PROBLEM_PRICES } from './short-problems'
 import { ALGEBRA_GLOSSARY, GEOMETRY_GLOSSARY } from './glossary-banks'
 import { CFR_GUIDED_TYPES } from './cfr-guided-practice'
-import { CAMERA_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
+import { CAMERA_VIEWS, DRAW_SOLID_VIEWS, SIDE_VIEW, TOP_VIEW } from './spatial-reasoning'
 import {
   ADDITION_CARRY_TYPE,
   REAL_MAP_TYPE,
@@ -662,6 +662,7 @@ export const exerciseTypes: ExerciseType[] = [
   t(SIDE_VIEW, 'vues-solides', 'Choisir la vue de côté', 'Comparer quatre vues d’un plateau de cubes colorés.', 'Placez-vous au départ de la flèche. Regardez dans son sens. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(TOP_VIEW, 'vues-solides', 'Choisir la vue de dessus', 'Retrouver les places et les couleurs des piles.', 'Imaginez que vous regardez le plateau d’en haut. Gardez le fond du plateau en haut du dessin. Cochez la bonne vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
   t(CAMERA_VIEWS, 'vues-solides', 'Associer les vues aux flèches', 'Reconnaître les vues de face et depuis un coin d’un assemblage.', 'Regardez les flèches autour de l’assemblage. Sous chaque image, écrivez le numéro de la flèche qui donne cette vue.', 'texte', { preferredColumns: 1, preferredCount: 1, maxCount: 1, supportsNumberRange: false }),
+  t(DRAW_SOLID_VIEWS, 'vues-solides', 'Dessiner les trois vues d’un solide', 'Dessiner les vues de face, du côté droit et du dessus sur trois quadrillages.', 'Suivez les flèches. Dessinez les trois vues. Pour chaque cube visible, coloriez un carreau de la même couleur.', 'texte', { preferredColumns: 1, preferredCount: 2, maxCount: 4, supportsNumberRange: false }),
   t('figures-angles', 'figures', 'Classer les angles', 'Reconnaître des angles aigus, droits et obtus dans différentes orientations.', 'Indiquez si chaque angle est aigu, droit ou obtus.', 'geo', { preferredColumns: 2, preferredCount: 6, maxCount: 8 }),
   t('figures-reproduire', 'figures', 'Reproduire sur quadrillage', 'Recopier une silhouette en s’aidant du quadrillage.', 'Reproduisez le modèle en comptant les carreaux.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),
   t('figures-agrandir', 'figures', 'Agrandir sur quadrillage', 'Reproduire une silhouette en doublant les longueurs en carreaux.', 'Reproduisez le modèle. Chaque longueur mesurée en carreaux doit être doublée.', 'geo', { preferredColumns: 1, preferredCount: 1, maxCount: 2 }),

@@ -122,6 +122,28 @@ try {
     assert.deepEqual(buildWorksheets([mixed], 29).map(page => page.items[0].spatialReasoning.kind), ['cameras', 'grid'])
   })
 
+  await test('drawing solid views uses one exercise per page and keeps a full grid for each direction', () => {
+    const config = { ...defaultPage('géométrie'), topic: 'vues-solides', exerciseType: spatial.DRAW_SOLID_VIEWS, count: 4 }
+    for (const [difficulty, rows, columns] of [['facile', 2, 3], ['moyen', 3, 3], ['avance', 3, 4]]) {
+      const pages = buildWorksheets([{ ...config, difficulty }], 29)
+      assert.equal(pages.length, config.count)
+      assert.deepEqual(pages.map(page => page.blocks[0].itemOffset), [0, 1, 2, 3])
+      const boards = pages.map(page => {
+        const { kind, board } = page.items[0].spatialReasoning
+        assert.equal(kind, 'draw-solid')
+        const projections = spatial.solidViews.map(view => spatial.cubeView(board, view))
+        const height = spatial.heightOf(board)
+        assert.deepEqual(projections.map(view => [view.length, view[0].length]), [[height, columns], [height, rows], [rows, columns]])
+        if (difficulty === 'avance') {
+          assert.equal(projections[0][0][columns - 1], board[0][columns - 1][height - 1])
+          assert.equal(projections[0].at(-1)[columns - 1], board.at(-1)[columns - 1][0])
+        }
+        return JSON.stringify(board)
+      })
+      assert.equal(new Set(boards).size, pages.length)
+    }
+  })
+
   await test('the original solid exercises derive colored answers from their model, including saved worksheets', async () => {
     const { solidProjections } = await server.ssrLoadModule('/src/math/geometry-measurement.ts')
     const { default: models } = await server.ssrLoadModule('/src/math/media/solid-views/models.json')
