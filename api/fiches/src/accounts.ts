@@ -1,7 +1,14 @@
+import { logistiqueAccessDomains } from '../../../src/logistique/domains'
+
 export interface AccountsDB {
  prepare(sql: string): { bind(...values: unknown[]): ReturnType<AccountsDB['prepare']>; run(): Promise<unknown>; first<T>(): Promise<T | null> }
 }
-export interface AccountsEnv { DB: AccountsDB }
+export interface AccountsEnv {
+ DB: AccountsDB
+ ACCESS_LOG?: string
+ ACCESS_DOMAINS_LOG?: string
+ ACCESS_LOG_RATE_LIMIT?: { limit(input: { key: string }): Promise<{ success: boolean }> }
+}
 export const MINIMUM_DOMAINS = ['algèbre', 'géométrie', 'alphabetisation']
 export type PersonalUser = { id: string; givenName: string; familyName: string; email: string; account: 'partial' | 'full' | 'admin'; domains: string[] }
 type UserRow = { domains: string; id: string; given_name: string; family_name: string; email: string; account: PersonalUser['account']; password_hash: string; password_salt: string; verified_at: string | null; failed_logins: number; locked_until: number }
@@ -9,7 +16,16 @@ type Reply = (status: number, body: unknown) => Response
 const encoder = new TextEncoder()
 const hex = (bytes: ArrayBuffer | Uint8Array) => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('')
 const random = () => hex(crypto.getRandomValues(new Uint8Array(32)))
+const LOGISTIQUE_SESSION = /^cfl_[a-f0-9]{64}$/
+const LOGISTIQUE_SESSION_DURATION = 12 * 60 * 60 * 1000
 export const hashToken = async (token: string) => hex(await crypto.subtle.digest('SHA-256', encoder.encode(token)))
+// Le changement de code invalide les jetons existants.
+const hashLogistiqueToken = (token: string, secret: string) => hashToken(`${token}:${secret}`)
+export function safeEqual(a: string, b: string): boolean {
+ const left = encoder.encode(a)
+ const right = encoder.encode(b)
+ return left.byteLength === right.byteLength && crypto.subtle.timingSafeEqual(left, right)
+}
 async function passwordHash(password: string, salt: string) {
  const key = await crypto.subtle.importKey('raw', encoder.encode(password), 'PBKDF2', false, ['deriveBits'])
  return hex(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 100000, salt: encoder.encode(salt) }, key, 256))
@@ -29,6 +45,40 @@ export async function personalUser(token: string, env: AccountsEnv): Promise<Per
  const row = await env.DB.prepare('SELECT u.* FROM users u JOIN user_sessions s ON s.user_id = u.id WHERE s.token_hash = ? AND s.expires_at > ? AND u.verified_at IS NOT NULL').bind(await hashToken(token), Date.now()).first<UserRow>()
  return row ? profile(row) : null
 }
+
+export async function logistiqueSession(token: string, env: AccountsEnv): Promise<boolean> {
+ const secret = env.ACCESS_LOG?.trim()
+ if (!secret || !LOGISTIQUE_SESSION.test(token)) return false
+ const row = await env.DB.prepare('SELECT 1 FROM logistique_sessions WHERE token_hash = ? AND expires_at > ?')
+  .bind(await hashLogistiqueToken(token, secret), Date.now()).first()
+ return Boolean(row)
+}
+
+async function loginLogistique(request: Request, env: AccountsEnv, reply: Reply): Promise<Response> {
+ const secret = env.ACCESS_LOG?.trim()
+ const domains = logistiqueAccessDomains(env.ACCESS_DOMAINS_LOG)
+ if (!secret || !domains.length || !env.ACCESS_LOG_RATE_LIMIT) {
+  return reply(503, { error: 'La connexion Logistique est indisponible. Contactez l’administrateur.' })
+ }
+
+ const { success } = await env.ACCESS_LOG_RATE_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'local' })
+ if (!success) return reply(429, { error: 'Trop de tentatives. Réessayez dans une minute.' })
+ const body = await formBody(request, reply)
+ if (body instanceof Response) return body
+ const code = typeof body.code === 'string' ? body.code.trim() : ''
+ if (!code || code.length > 128 || !safeEqual(code, secret)) {
+  return reply(401, { error: 'Code Logistique incorrect. Vérifiez-le et réessayez.' })
+ }
+
+ const token = 'cfl_' + random()
+ const now = Date.now()
+ const expiresAt = now + LOGISTIQUE_SESSION_DURATION
+ await env.DB.prepare('DELETE FROM logistique_sessions WHERE expires_at <= ?').bind(now).run()
+ await env.DB.prepare('INSERT INTO logistique_sessions (token_hash, expires_at) VALUES (?, ?)')
+  .bind(await hashLogistiqueToken(token, secret), expiresAt).run()
+ return reply(200, { token, account: 'log', domains, expiresAt })
+}
+
 /** Appelée uniquement après le contrôle du rôle administrateur dans le routeur. */
 export async function createPersonalAccount(request: Request, env: AccountsEnv, allowedDomains: readonly string[], reply: Reply): Promise<Response> {
  const body = await formBody(request, reply)
@@ -53,7 +103,16 @@ export async function handleAccounts(request: Request, env: AccountsEnv, reply: 
  const action = parts[1]
  const token = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '') ?? ''
  if (action === 'me' && request.method === 'GET') { const user = await personalUser(token, env); return user ? reply(200, { user }) : reply(401, { error: 'Votre session a expiré. Reconnectez-vous.' }) }
- if (action === 'logout' && request.method === 'POST') { if (/^cfu_[a-f0-9]{64}$/.test(token)) await env.DB.prepare('DELETE FROM user_sessions WHERE token_hash = ?').bind(await hashToken(token)).run(); return reply(200, { ok: true }) }
+ if (action === 'logout' && request.method === 'POST') {
+  if (/^cfu_[a-f0-9]{64}$/.test(token)) {
+   await env.DB.prepare('DELETE FROM user_sessions WHERE token_hash = ?').bind(await hashToken(token)).run()
+  } else if (LOGISTIQUE_SESSION.test(token) && env.ACCESS_LOG?.trim()) {
+   await env.DB.prepare('DELETE FROM logistique_sessions WHERE token_hash = ?')
+    .bind(await hashLogistiqueToken(token, env.ACCESS_LOG.trim())).run()
+  }
+  return reply(200, { ok: true })
+ }
+ if (action === 'logistique' && request.method === 'POST') return loginLogistique(request, env, reply)
  if (request.method !== 'POST' || action !== 'login') return reply(404, { error: 'Adresse inconnue.' })
  const body = await formBody(request, reply)
  if (body instanceof Response) return body

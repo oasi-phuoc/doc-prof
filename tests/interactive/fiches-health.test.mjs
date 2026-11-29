@@ -5,13 +5,14 @@ import { DatabaseSync } from 'node:sqlite'
 import test from 'node:test'
 import { createServer } from 'vite'
 
-const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql']
+const migrations = await Promise.all(['0001_fiches.sql', '0002_personal_accounts.sql', '0003_admin_accounts.sql', '0004_logistique_sessions.sql']
   .map(name => readFile(`api/fiches/migrations/${name}`, 'utf8')))
 const descriptor = Object.getOwnPropertyDescriptor(crypto.subtle, 'timingSafeEqual')
 Object.defineProperty(crypto.subtle, 'timingSafeEqual', { value: timingSafeEqual, configurable: true })
 const vite = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
 try {
   const worker = (await vite.ssrLoadModule('/api/fiches/src/index.ts')).default
+  const { logistiqueTypes } = await vite.ssrLoadModule('/src/logistique/catalog.ts')
   function harness({ secret = 'fixture-admin', schema = migrations.join(''), missingBinding = false } = {}) {
     const db = new DatabaseSync(':memory:')
     db.exec(schema)
@@ -27,8 +28,10 @@ try {
         }
       },
     } }
-    return { db, env, close: () => db.close(), async request(path = '/health', token) {
+    return { db, env, close: () => db.close(), async request(path = '/health', token, { method = 'GET', body } = {}) {
       const response = await worker.fetch(new Request(`https://api.example.test${path}`, {
+        method,
+        body: body === undefined ? undefined : JSON.stringify(body),
         headers: { Origin: 'https://doc-prof.vercel.app', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       }), env)
       return { response, body: await response.json() }
@@ -125,6 +128,61 @@ try {
       assert.deepEqual(good.body, { users: [] })
       assert.deepEqual((await h.request('/')).body, { ok: true })
       assert.equal((await h.request('/health/extra')).response.status, 404)
+    } finally { h.close() }
+  })
+
+  await test('le code Logistique donne une session révocable limitée aux domaines du Worker', async () => {
+    const h = harness()
+    try {
+      const code = 'fixture-logistique'
+      const login = code => h.request('/auth/logistique', null, { method: 'POST', body: { code } })
+      assert.equal((await login(code)).response.status, 503)
+
+      h.env.ACCESS_LOG = code
+      h.env.ACCESS_DOMAINS_LOG = 'logistique-afp,algèbre'
+      h.env.ACCESS_LOG_RATE_LIMIT = { limit: async () => ({ success: false }) }
+      assert.equal((await login(code)).response.status, 429)
+      h.env.ACCESS_LOG_RATE_LIMIT = { limit: async () => ({ success: true }) }
+      assert.equal((await login('faux-code')).response.status, 401)
+      assert.equal((await h.request('/fiches', code)).response.status, 401)
+
+      const { response, body } = await login(code)
+      assert.equal(response.status, 200)
+      assert.equal(response.headers.get('Cache-Control'), 'no-store')
+      assert(!JSON.stringify(body).includes(code))
+      assert.match(body.token, /^cfl_[a-f0-9]{64}$/)
+      assert.equal(body.account, 'log')
+      assert.deepEqual(body.domains, ['logistique-afp'])
+      assert(body.expiresAt > Date.now())
+      const stored = h.db.prepare('SELECT token_hash, expires_at FROM logistique_sessions').get()
+      assert.match(stored.token_hash, /^[a-f0-9]{64}$/)
+      assert.equal(stored.expires_at, body.expiresAt)
+
+      const save = domain => {
+        const type = logistiqueTypes.find(type => type.domain === domain)
+        return h.request('/fiches', body.token, { method: 'POST', body: {
+          name: 'Fiche de test',
+          recipe: {
+            version: 1, seed: 1, pages: [{ domain, exerciseType: type?.id ?? 'addition', topic: type?.topic }],
+            institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false, libreSnapshot: null,
+          },
+        } })
+      }
+      assert.equal((await save('logistique-afp')).response.status, 201)
+      assert.equal((await save('logistique-cfc')).response.status, 403)
+      assert.equal((await save('algèbre')).response.status, 403)
+      assert.equal((await h.request('/fiches', body.token)).body.fiches.length, 1)
+      assert.equal((await h.request('/users', body.token)).response.status, 403)
+
+      const expired = await login(code)
+      h.db.prepare('UPDATE logistique_sessions SET expires_at = 0 WHERE expires_at = ?').run(expired.body.expiresAt)
+      assert.equal((await h.request('/fiches', expired.body.token)).response.status, 401)
+      const fresh = await login(code)
+      h.env.ACCESS_LOG = 'fixture-rotated'
+      assert.equal((await h.request('/fiches', fresh.body.token)).response.status, 401)
+      h.env.ACCESS_LOG = code
+      assert.equal((await h.request('/auth/logout', fresh.body.token, { method: 'POST' })).response.status, 200)
+      assert.equal((await h.request('/fiches', fresh.body.token)).response.status, 401)
     } finally { h.close() }
   })
 } finally {

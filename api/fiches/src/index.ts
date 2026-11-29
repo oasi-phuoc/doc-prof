@@ -1,7 +1,7 @@
 import { FICHE_BODY_MAX_CHARS, validLibreMetadata, validLibreRaster } from '../../../src/fiches/libre-metadata'
 import { validLogistiqueCataloguePages } from '../../../src/logistique/catalog'
 import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS, LOGISTIQUE_EVALUATION_DOMAIN } from '../../../src/logistique/domains'
-import { createPersonalAccount, handleAccounts, personalUser, type AccountsEnv } from './accounts'
+import { createPersonalAccount, handleAccounts, logistiqueSession, personalUser, safeEqual, type AccountsEnv } from './accounts'
 import { handleCompetitionRequest, type CompetitionEnv } from './competition'
 export { ClassroomCompetitionRoom } from './competition'
 
@@ -21,8 +21,6 @@ interface Env extends CompetitionEnv, AccountsEnv {
   ACCESS_ADMIN?: string
   ACCESS_FULL?: string
   ACCESS_PARTIAL?: string
-  ACCESS_LOG?: string
-  ACCESS_DOMAINS_LOG?: string
   ACCESS_DOMAINS_ADMIN?: string
   ACCESS_DOMAINS_FULL?: string
   ACCESS_DOMAINS_PARTIAL?: string
@@ -144,19 +142,11 @@ async function accountsHealth(request: Request, env: Env): Promise<Response> {
   return response
 }
 
-function safeEqual(a: string, b: string): boolean {
-  const left = new TextEncoder().encode(a)
-  const right = new TextEncoder().encode(b)
-  if (left.byteLength !== right.byteLength) return false
-  return crypto.subtle.timingSafeEqual(left, right)
-}
-
 function accountFromPassword(password: string, env: Env): Account | null {
   const pairs: Array<[string | undefined, Account]> = [
     [env.ACCESS_ADMIN, 'admin'],
     [env.ACCESS_FULL, 'full'],
     [env.ACCESS_PARTIAL, 'partial'],
-    [env.ACCESS_LOG?.trim(), 'log'],
   ]
   for (const [secret, account] of pairs) {
     if (!secret || !password) continue
@@ -326,8 +316,13 @@ export default {
     }
 
     if (parts[0] === 'auth') {
-      try { return await handleAccounts(request, env, (status, body) => json(request, status, body)) }
-      catch { return json(request, 503, { error: 'La gestion des comptes est indisponible. Réessayez plus tard.' }) }
+      const reply = (status: number, body: unknown) => {
+        const response = json(request, status, body)
+        response.headers.set('Cache-Control', 'no-store')
+        return response
+      }
+      try { return await handleAccounts(request, env, reply) }
+      catch { return reply(503, { error: 'La gestion des comptes est indisponible. Réessayez plus tard.' }) }
     }
 
     if (!['fiches', 'users'].includes(parts[0]) || parts.length > 2) {
@@ -336,10 +331,17 @@ export default {
 
     const token = bearer(request)
     let user: Awaited<ReturnType<typeof personalUser>> = null
-    try { user = await personalUser(token, env) } catch { return json(request, 503, { error: 'La synchronisation est indisponible.' }) }
-    const account = user?.account ?? accountFromPassword(token, env)
+    let account: Account | null
+    try {
+      if (token.startsWith('cfl_')) {
+        account = await logistiqueSession(token, env) ? 'log' : null
+      } else {
+        user = await personalUser(token, env)
+        account = user?.account ?? accountFromPassword(token, env)
+      }
+    } catch { return json(request, 503, { error: 'La synchronisation est indisponible.' }) }
     if (!account) {
-      if (parts[0] === 'users' && token && !token.startsWith('cfu_') && !adminAccessConfigured(env)) {
+      if (parts[0] === 'users' && token && !token.startsWith('cfu_') && !token.startsWith('cfl_') && !adminAccessConfigured(env)) {
         return json(request, 503, { error: 'L’accès administrateur n’est pas configuré sur le serveur. Ajoutez ACCESS_ADMIN comme secret du Worker dans Variables and Secrets, en dehors de la section Builds.' })
       }
       return json(request, 401, { error: 'Mot de passe refusé.' })

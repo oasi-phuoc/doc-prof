@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from 'react'
 import { readAccessPassword } from '@/fiches/password'
+import { FichesApiError } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
 import { normalizeFicheAuthor, readFicheAuthor, rememberFicheAuthor } from '@/fiches/author'
 
@@ -20,6 +21,7 @@ export function SaveFicheDialog({
   const [savedBy, setSavedBy] = useState(() => sessionUser ? `${sessionUser.givenName} ${sessionUser.familyName}` : readFicheAuthor())
   const [password, setPassword] = useState('')
   const [needsPassword, setNeedsPassword] = useState(() => !readAccessPassword())
+  const [needsLogistiqueLogin, setNeedsLogistiqueLogin] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -55,7 +57,8 @@ export function SaveFicheDialog({
     } catch (caught) {
       const message = caught instanceof Error ? caught.message : 'L’enregistrement n’a pas abouti. Réessayez.'
       setError(message)
-      if (!readAccessPassword()) setNeedsPassword(true)
+      if (caught instanceof FichesApiError && caught.code === 'logistique-session') setNeedsLogistiqueLogin(true)
+      else if (!readAccessPassword()) setNeedsPassword(true)
     } finally {
       setBusy(false)
     }
@@ -115,7 +118,9 @@ export function SaveFicheDialog({
             onChange={(event) => { setSavedBy(event.target.value); if (error) setError(null) }}
             maxLength={160} required readOnly={Boolean(sessionUser)} placeholder={readFicheAuthor() || 'Votre prénom et votre nom'} />
         </label>
-        {needsPassword ? (
+        {needsLogistiqueLogin ? (
+          <a className="text-link" href="/acces?logistique">Se reconnecter à Logistique</a>
+        ) : needsPassword ? (
           <label className="access-field">
             <span>Mot de passe</span>
             <input
@@ -133,14 +138,14 @@ export function SaveFicheDialog({
         ) : null}
         <div className="save-fiche-actions">
           {canUpdate ? (
-            <button className="button full" type="button" disabled={busy} onClick={() => void submit(false)}>
+            <button className="button full" type="button" disabled={busy || needsLogistiqueLogin} onClick={() => void submit(false)}>
               Mettre à jour
             </button>
           ) : (
             <button
               className="topbar-icon-btn save-fiche-save"
               type="submit"
-              disabled={busy}
+              disabled={busy || needsLogistiqueLogin}
               aria-label="Enregistrer"
               title="Enregistrer"
             >
@@ -153,7 +158,7 @@ export function SaveFicheDialog({
             </button>
           )}
           {canUpdate ? (
-            <button className="button secondary full" type="button" disabled={busy} onClick={() => void submit(true)}>
+            <button className="button secondary full" type="button" disabled={busy || needsLogistiqueLogin} onClick={() => void submit(true)}>
               Enregistrer une nouvelle fiche
             </button>
           ) : null}

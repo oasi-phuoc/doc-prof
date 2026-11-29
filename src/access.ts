@@ -1,6 +1,6 @@
-import { readSessionUser } from '@/fiches/session'
-import { readAccessPassword } from '@/fiches/password'
-import { canonicalLogistiqueDomain, logistiqueAccessDomains, LOGISTIQUE_DOMAIN_OPTIONS } from '@/logistique/domains'
+import { readLogistiqueDomains, readSessionUser } from '@/fiches/session'
+import { clearAccessPassword, readAccessPassword } from '@/fiches/password'
+import { canonicalLogistiqueDomain, LOGISTIQUE_DOMAIN_OPTIONS } from '@/logistique/domains'
 import type { Domain } from '@/math/types'
 
 /**
@@ -178,25 +178,20 @@ function orderDomains(domains: Domain[]): Domain[] {
   return ACCESS_DOMAIN_OPTIONS.map((d) => d.id).filter((id) => allowed.has(id))
 }
 
-function configuredLogistiqueDomains(): Domain[] {
-  return import.meta.env.VITE_ACCESS_LOG?.trim()
-    ? logistiqueAccessDomains(import.meta.env.VITE_ACCESS_DOMAINS_LOG)
-    : []
-}
-
 export function resolveAccountFromPassword(password: string): AccessAccount | null {
   const key = password.trim()
   const known = passwordMap()
   if (Object.hasOwn(known, key)) return known[key] ?? null
-  const logistics = import.meta.env.VITE_ACCESS_LOG?.trim()
-  return logistics && logistics === key && configuredLogistiqueDomains().length ? 'log' : null
+  return null
 }
 
 export function readAccessAccount(): AccessAccount | null {
   if (typeof document === 'undefined') return null
   const user = readSessionUser()
   if (user) return user.account
-  if (readAccessPassword()?.startsWith('cfu_')) return null
+  if (readLogistiqueDomains().length) return 'log'
+  const token = readAccessPassword()
+  if (token?.startsWith('cfu_') || token?.startsWith('cfl_')) return null
   for (const part of document.cookie.split(';')) {
     const trimmed = part.trim()
     if (!trimmed.startsWith(`${ACCESS_COOKIE}=`)) continue
@@ -204,7 +199,10 @@ export function readAccessAccount(): AccessAccount | null {
     if (value === '1' || value === 'jebosseplus' || value === 'full') return 'full'
     if (value === 'synecom' || value === 'partial') return 'partial'
     if (value === 'admin') return 'admin'
-    if (value === 'log' && configuredLogistiqueDomains().length) return 'log'
+    if (value === 'log') {
+      clearAccessPassword()
+      clearAccessAccount()
+    }
   }
   return null
 }
@@ -227,7 +225,7 @@ export function domainsForAccount(account: AccessAccount | null): Domain[] {
   const user = readSessionUser()
   if (user?.account === account && Array.isArray(user.domains)) return orderDomains(user.domains as Domain[])
   if (account === 'admin') return orderDomains(adminDomainsFromEnv())
-  if (account === 'log') return orderDomains(configuredLogistiqueDomains())
+  if (account === 'log') return orderDomains(readLogistiqueDomains())
   return orderDomains(domainsFromEnv(account))
 }
 

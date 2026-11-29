@@ -4,7 +4,7 @@ import { migrateDomainToken, parseFicheRecipe, type FicheRecipe, type SavedFiche
 import type { Domain } from '@/math/types'
 
 export class FichesApiError extends Error {
-  readonly code: 'config' | 'password' | 'unauthorized' | 'forbidden' | 'network' | 'validation' | 'missing'
+  readonly code: 'config' | 'password' | 'unauthorized' | 'logistique-session' | 'forbidden' | 'network' | 'validation' | 'missing'
 
   constructor(
     code: FichesApiError['code'],
@@ -79,7 +79,10 @@ export async function request(path: string, init?: RequestInit): Promise<unknown
     )
   }
   if (response.status === 401) {
-    clearAccessPassword()
+    if (readAccessPassword() === password) clearAccessPassword()
+    if (password.startsWith('cfl_')) {
+      throw new FichesApiError('logistique-session', 'Votre session Logistique a expiré. Reconnectez-vous.')
+    }
     throw new FichesApiError(
       'unauthorized',
       'Le mot de passe n’est pas reconnu par la synchronisation. Saisissez-le à nouveau.',

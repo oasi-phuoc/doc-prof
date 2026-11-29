@@ -22,9 +22,9 @@ Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs
 
 Le domaine **Logistique Évaluation** reprend les banques AFP et CFC. Le sélecteur Diplôme détermine les modules et les questions disponibles pour toute la fiche. On y prépare des évaluations avec des questions indépendantes ou des histoires suivies, un barème et un corrigé. Les domaines Logistique AFP et Logistique CFC proposent les cours et les exercices. Les évaluations enregistrées avant ce changement conservent leur recette, leur tirage et leurs points.
 
-Vercel utilise `VITE_ACCESS_LOG` pour le code partagé et `VITE_ACCESS_DOMAINS_LOG` pour le périmètre. La liste canonique est `logistique-afp,logistique-cfc,logistique-eva`. Les noms de variables en minuscules et les anciennes graphies `logisitique-*` sont aussi interprétés. Le compte Logistique ne reçoit que des domaines Logistique.
+Sur l’écran de connexion, choisir « Accès logistique ». Le Worker Cloudflare valide le code avec son secret `ACCESS_LOG`. Le navigateur reçoit un jeton de session valable 12 heures et la liste des domaines autorisés par le Worker.
 
-La synchronisation des fiches utilise l’API Cloudflare. Activer le même code avec le secret `ACCESS_LOG` du Worker, puis déployer l’API. Le cas échéant, configurer `ACCESS_DOMAINS_LOG` sur le Worker pour restreindre ce même périmètre. Vercel et le Worker lisent chacun leur propre configuration.
+Appliquer la migration `0004_logistique_sessions.sql` avant de déployer l’API. Configurer `ACCESS_DOMAINS_LOG` sur le Worker pour restreindre l’accès aux domaines `logistique-afp`, `logistique-cfc` et `logistique-eva`. Supprimer les anciennes variables `VITE_ACCESS_LOG` et `VITE_ACCESS_DOMAINS_LOG` de Vercel. Si le code figurait dans un ancien site compilé, renouveler le secret sur Cloudflare.
 
 ## Décisions du responsable
 

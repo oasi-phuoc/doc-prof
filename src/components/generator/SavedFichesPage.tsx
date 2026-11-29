@@ -82,6 +82,7 @@ export function SavedFichesPage({
   const [pendingDelete, setPendingDelete] = useState<string | null>(null)
   const [modelError, setModelError] = useState<{ id: string; message: string } | null>(null)
   const [unlockError, setUnlockError] = useState<string | null>(null)
+  const [needsLogistiqueLogin, setNeedsLogistiqueLogin] = useState(false)
 
   const load = async () => {
     setLoading(true)
@@ -91,7 +92,9 @@ export function SavedFichesPage({
       setFiches(rows.filter((fiche) => fiche.domains.every((domain) => allowed.has(domain))))
       setUnlocked(true)
     } catch (caught) {
-      if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
+      if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
+        setNeedsLogistiqueLogin(true)
+      } else if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
         setUnlocked(false)
         setUnlockError(caught.message)
         setError(null)
@@ -115,7 +118,9 @@ export function SavedFichesPage({
         setFiches(rows.filter((fiche) => fiche.domains.every((domain) => allowed.has(domain))))
       } catch (caught) {
         if (cancelled) return
-        if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
+        if (caught instanceof FichesApiError && caught.code === 'logistique-session') {
+          setNeedsLogistiqueLogin(true)
+        } else if (caught instanceof FichesApiError && (caught.code === 'password' || caught.code === 'unauthorized')) {
           setUnlocked(false)
           setUnlockError(caught.message)
           setError(null)
@@ -223,6 +228,11 @@ export function SavedFichesPage({
               L’adresse de l’API n’est pas encore indiquée sur ce site. Les fiches pourront être
               enregistrées et retrouvées dès qu’elle le sera.
             </p>
+          </section>
+        ) : needsLogistiqueLogin ? (
+          <section className="access-card fiches-card">
+            <h1>Votre session Logistique a expiré</h1>
+            <a className="text-link" href="/acces?logistique">Se reconnecter à Logistique</a>
           </section>
         ) : !unlocked ? (
           <form className="access-card fiches-card" onSubmit={unlock}>
