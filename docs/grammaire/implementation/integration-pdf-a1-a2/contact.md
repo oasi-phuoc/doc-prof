@@ -19,3 +19,11 @@ La fiche `b1` montre déjà le tutoiement entre proches et le vouvoiement dans l
 - Le parcours navigateur de pagination a expiré en attendant le sélecteur de niveau. Le résultat reste à confirmer dans le navigateur.
 
 Un essai navigateur ciblé a ensuite chargé l’image de la fiche, vérifié le dialogue et les lacunes, puis généré six questions sur une page. Le clic après la troisième question a créé une deuxième page et l’annulation a rétabli la page unique, avec les mêmes questions dans le même ordre.
+
+## Refonte des trois fiches
+
+- **Tu et vous**, p. 9–10. Nora répète la même demande à une amie et à l’accueil. Les deux répliques mettent côte à côte « tu sais » et « vous savez ». Une troisième situation, dans la pratique, introduit « vous » pour deux amis. Les exemples de présentation montrent aussi « tu t’appelles » et « vous vous appelez ».
+- **Les salutations**, p. 10–11. Le duo de scènes distingue l’arrivée du départ dans le même centre de cours. Le tableau reprend les formules de la source selon le moment et le registre. Le dialogue donne un exemple complet de première rencontre. La pratique permet de réécrire « bonjour », « bonsoir » et « bonne soirée ». Les choix et jeux de rôle de la banque A1 complètent la fiche.
+- **Les remerciements**, p. 10. Le départ « bonne journée » et la réponse à « ça va ? » introduisent « merci » dans un échange. La fiche prolonge cet usage par un service rendu. Les deux scènes des cahiers sont réemployées pour leur continuité et la visibilité du geste.
+
+Les quatre nouveaux visuels représentent le même centre de cours. Leur traitement s’appuie sur la référence TCF `co834-club-photo-dessine.webp`. Les fichiers `tu-parler-a-une-amie.webp`, `vous-demander-a-l-accueil.webp`, `salut-devant-le-centre.webp` et `au-revoir-en-quittant-le-centre.webp` sont autonomes, au ratio 4:3. Les répliques et les noms restent éditables dans la fiche. La scène de bibliothèque est écartée à la demande de l’utilisateur.

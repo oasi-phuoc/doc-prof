@@ -90,66 +90,71 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
     ['Nous, vous, eux', 'Notre sœur. Votre frère. Leurs parents.'],
   ])),
 
-  b1: lesson('Demander de l’aide à un ami ou à une personne inconnue', [
-    scene('Une amie', 'Malik parle à son amie Inès. Ils se disent déjà « tu ».', '« {c}Tu peux{/c} m’aider ? »',
-      'Deux amis parlent près d’une voiture. Malik s’adresse à Inès.', '/lib/images/tcf/co/scenes/reprises/dialogue-projet-voiture-deux-amis.png'),
-    scene('Une personne inconnue', 'Dans la rue, Yanis demande son chemin à une personne inconnue.', '« Excusez-moi, {c}vous pouvez{/c} m’aider ? »',
-      'Yanis parle à une passante. Elle lui montre le chemin.', '/lib/images/tcf/co/scenes/delf-actif/scenario-demander-chemin-spectacle.png'),
+  b1: lesson('Tu ou vous au centre de cours', [
+    scene('Je parle à une amie', 'Nora retrouve son amie Léa près de la salle.', '« Salut Léa ! {c}Tu{/c} sais où est la salle ? »',
+      'Deux élèves se saluent et se regardent près d’une porte de salle de cours.', '/lib/images/grammaire/theorie/tu-parler-a-une-amie.webp'),
+    scene('Je parle à une personne que je connais peu', 'Nora demande le chemin à la personne de l’accueil.', '« Bonjour ! {c}Vous{/c} savez où est la salle ? »',
+      'Une élève pose une question à une personne assise derrière un comptoir d’accueil.', '/lib/images/grammaire/theorie/vous-demander-a-l-accueil.webp'),
   ], [
-    'Avec un ami ou une personne proche, tu dis souvent {c}tu{/c}.',
-    'Avec un adulte que tu ne connais pas, commence par {c}vous{/c}.',
-    'Pour parler à plusieurs personnes, dis aussi {c}vous{/c}, même à tes amis.',
-  ], 'Complète avec « tu » ou « vous ».', [
-    exercise('Je parle à ma sœur. « ___ viens avec moi ? »', 'Tu', 'Je dis « tu » quand je parle à ma sœur.'),
-    exercise('Je parle à deux amis. « ___ venez avec moi ? »', 'Vous', 'Je parle à deux personnes. « Vous » sert aussi avec des amis.'),
-  ], reference('Une personne ou plusieurs personnes', ['Situation', 'Exemple'], [
-    ['Un enfant', 'Tu as quel âge ?'], ['Un camarade que tu tutoies', 'Tu habites où ?'],
-    ['Un professeur ou une médecin, dans une relation de politesse', 'Vous pouvez répéter ?'],
-    ['Un groupe', 'Vous êtes prêts ?'], ['Une personne te propose de dire « tu »', 'D’accord, on peut se dire « tu ».'],
+    'Dis {c}tu{/c} à une seule personne proche, par exemple une amie.',
+    'Avec un adulte que tu connais peu, commence par {c}vous{/c}.',
+    'Dis aussi {c}vous{/c} si tu parles à plusieurs personnes, même à tes amis.',
+    'Le verbe change avec le pronom. Compare « tu sais » et « vous savez ».',
+  ], 'Écris « tu » ou « vous ». Regarde à qui la personne parle.', [
+    exercise('Léa parle à son frère. « ___ viens avec moi ? »', 'Tu', 'Elle parle à une seule personne qu’elle tutoie.'),
+    exercise('Nora parle à une personne inconnue à l’accueil. « ___ pouvez m’aider ? »', 'Vous', 'Elle parle poliment à un adulte qu’elle connaît peu.'),
+    exercise('Nora parle à deux amis. « ___ venez avec moi ? »', 'Vous', 'Elle parle à deux personnes.'),
+  ], reference('La même question, selon la situation', ['Avec tu', 'Avec vous'], [
+    ['Tu vas bien ?', 'Vous allez bien ?'],
+    ['Comment tu t’appelles ?', 'Comment vous vous appelez ?'],
+    ['Tu peux répéter ?', 'Vous pouvez répéter ?'],
   ])),
 
-  b2: lesson('Saluer devant l’école ou au restaurant', [
-    scene('Je retrouve un camarade', 'Devant l’école, Maya salue un autre élève sous la pluie.', 'Maya dit « {c}Salut{/c}, ça va ? »',
-      'Devant l’école, deux personnes se serrent la main sous leurs parapluies.', '/lib/images/tcf/co/scenes/ecole/se-saluer-sous-la-pluie.webp'),
-    scene('Le soir, j’arrive', 'À 19 heures, Simran entre au restaurant.', '« {c}Bonsoir{/c} ! »',
-      'Simran salue le serveur à l’entrée. Dans la rue, les lampes sont allumées et le ciel est sombre.', '/lib/images/grammaire/theorie/saluer-le-soir.webp'),
+  b2: lesson('Dire bonjour en arrivant et au revoir en partant', [
+    scene('En arrivant', 'Deux amies se retrouvent devant le centre.', '« {c}Salut{/c}, ça va ? » « Oui, ça va, merci. Et toi ? »',
+      'Devant l’entrée du centre de cours, deux élèves se saluent en levant la main.', '/lib/images/grammaire/theorie/salut-devant-le-centre.webp'),
+    scene('En partant', 'Nora sort du centre. Elle salue la personne de l’accueil.', '« {c}Au revoir{/c}, bonne journée ! »',
+      'Une élève lève la main en franchissant la porte du centre pendant que la personne de l’accueil lui répond.', '/lib/images/grammaire/theorie/au-revoir-en-quittant-le-centre.webp'),
   ], [
-    'Quand tu arrives, dis {c}bonjour{/c} le matin et pendant la journée.',
-    'Le soir, tu peux dire {c}bonsoir{/c}. Il n’y a pas d’heure fixe.',
-    'Quand tu pars le soir, tu peux dire « Au revoir » ou « Bonne soirée ».',
-  ], 'Complète chaque formule d’après la situation. Les lettres déjà écrites t’aident.', [
-    exercise('Tu arrives le matin. B·nj·ur → ___', 'Bonjour', 'Tu arrives pendant la journée. « Bonjour » s’écrit en un mot.'),
-    exercise('Tu arrives le soir. B·ns·ir → ___', 'Bonsoir', 'Tu arrives le soir. « Bonsoir » s’écrit en un mot.'),
-    exercise('Tu pars le soir. Au r·v·ir et bonne s·ir·e → ___', 'Au revoir et bonne soirée', '« Au revoir » et « bonne soirée » s’écrivent chacun en deux mots.'),
+    'Quand tu arrives, dis {c}bonjour{/c} pendant la journée ou {c}bonsoir{/c} le soir.',
+    'Quand tu pars, dis {c}au revoir{/c}. Tu peux ajouter « Bonne journée ! » ou « Bonne soirée ! ».',
+    'Avec des proches, {c}salut{/c} convient à l’arrivée et au départ.',
+  ], 'Observe le moment de la rencontre. Complète la formule avec l’aide des lettres.', [
+    exercise('Tu arrives le matin. B·nj·ur → ___', 'Bonjour', 'On écrit « bonjour » en un seul mot.'),
+    exercise('Tu arrives le soir. B·ns·ir → ___', 'Bonsoir', 'On écrit « bonsoir » en un seul mot.'),
+    exercise('Tu pars le soir. Bonne s·ir·e → ___', 'Bonne soirée', 'On écrit « bonne soirée » en deux mots, avec un accent sur le é.'),
   ], [
-    ...reference('Saluer à l’arrivée et au départ', ['Quand tu arrives', 'Quand tu pars'], [
-      ['Bonjour ! pendant la journée', 'Au revoir ! à tout moment'],
-      ['Bonsoir ! le soir', 'Bonne soirée ! le soir'],
-      ['Salut ! ou Coucou ! avec des proches', 'Salut ! ou Ciao ! avec des proches'],
-      ['Bonjour et bonsoir conviennent avec tu et vous.', 'Bonne journée ! pendant la journée. À bientôt ! si tu penses revoir la personne.'],
+    ...reference('Quelle formule choisir ?', ['Quand tu arrives', 'Quand tu pars'], [
+      ['Bonjour ! (la journée)', 'Au revoir !'],
+      ['Bonsoir ! (le soir)', 'Bonne soirée ! (le soir)'],
+      ['Salut ! ou Coucou ! (avec des proches)', 'Salut ! ou Ciao ! (avec des proches)'],
+      ['Salut, ça va ? (avec des proches)', 'Bonne journée ! ou À bientôt !'],
     ]),
-    { kind: 'heading', sub: true, text: 'Exemple de dialogue' },
+    { kind: 'heading', sub: true, text: 'Une première rencontre' },
     { kind: 'examples', items: [
-      'Maya : Salut, ça va ?',
-      'Amir : Oui, ça va bien, merci. Et toi ?',
-      'Maya : Très bien. Au fait, je m’appelle Maya. Et toi ?',
-      'Amir : Moi, c’est Amir. Enchanté !',
-      'Maya : Enchantée ! Je dois y aller. Bonne journée !',
-      'Amir : Merci, à bientôt !',
+      'Nora : Salut ! Comment tu t’appelles ?',
+      'Sami : Je m’appelle Sami. Et toi ?',
+      'Nora : Moi, c’est Nora. Enchantée !',
+      'Sami : Enchanté ! À bientôt.',
     ] },
   ]),
 
   b3: lesson('Remercier et répondre dans la même scène', [
-    scene('Je remercie', 'Les cahiers de Ravi tombent. Lila les ramasse et les lui donne.', 'Ravi dit « {c}Merci{/c} ! »',
+    scene('Je dis merci', 'Lila ramasse les cahiers de Ravi et les lui rend.', 'Ravi dit « {c}Merci{/c} ! »',
       'Dans le couloir, Lila tend deux cahiers à Ravi, assis dans son fauteuil roulant.', '/lib/images/grammaire/theorie/rendre-des-cahiers.webp'),
-    scene('Je réponds', 'Ravi remercie Lila. Elle lui répond.', 'Lila répond « {c}De rien{/c} ! »',
-      'Ravi tient les deux cahiers sur ses genoux. Lila lui sourit et ouvre les mains en lui répondant.', '/lib/images/grammaire/theorie/repondre-apres-un-remerciement.webp'),
-  ], ['Dis {c}merci{/c} quand quelqu’un t’aide.', 'Quand on te dit « merci », tu peux répondre {c}de rien{/c}.'],
-  'Complète avec « merci » ou « de rien ».', [
+    scene('Je réponds à un merci', 'Ravi a récupéré ses cahiers. Lila lui répond.', 'Lila dit « {c}De rien{/c} ! »',
+      'Ravi tient les cahiers sur ses genoux et Lila lui sourit en répondant.', '/lib/images/grammaire/theorie/repondre-apres-un-remerciement.webp'),
+  ], [
+    'Pour remercier quelqu’un qui t’aide, dis {c}merci{/c} ou « merci beaucoup ».',
+    'Tu peux répondre {c}de rien{/c} ou « avec plaisir » quand quelqu’un te remercie.',
+    'Dans « Ça va bien, merci » ou « Merci, bonne journée », merci fait aussi partie de l’échange.',
+  ], 'Complète avec « merci » ou « de rien ». Regarde qui parle.', [
     exercise('On te prête un stylo. Tu dis « ___ ! »', 'Merci', 'Tu remercies la personne qui te prête le stylo.'),
-    exercise('Tu rends un service. On te dit merci. Tu réponds « ___ ! »', 'De rien', 'Tu réponds à la personne qui te remercie.'),
-  ], reference('Remercier et répondre avec d’autres mots', ['Pour remercier', 'Pour répondre'], [
-    ['Merci beaucoup !', 'Avec plaisir !'], ['C’est gentil de votre part !', 'Je vous en prie !'], ['Merci de m’avoir aidé.', 'Il n’y a pas de quoi.'],
+    exercise('Tu rends service. La personne te dit merci. Tu réponds « ___ ! »', 'De rien', 'Tu réponds à la personne qui remercie.'),
+  ], reference('Exemples de formules', ['Pour remercier', 'Pour répondre'], [
+    ['Merci pour ton aide.', 'De rien !'],
+    ['Merci beaucoup !', 'Avec plaisir !'],
+    ['C’est gentil de votre part.', 'Je vous en prie !'],
   ])),
 
   a2: lesson('La même personne parle ou devient le sujet de la phrase', [
