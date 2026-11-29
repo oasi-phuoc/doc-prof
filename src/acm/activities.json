@@ -5036,31 +5036,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Gâteau à bougies pop-up » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-gateau/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le gâteau rose et les trois bougies jaunes sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Gâteau à bougies pop-up » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gateau/etape-7-fixer-le-motif.webp",
+        "alt": "Le gâteau prend appui au bas de la marche. Les bougies dépassent du bord haut."
       },
       {
-        "brief": "Fin du décor de « Gâteau à bougies pop-up ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-gateau/etape-8-ajouter-le-detail.webp",
+        "alt": "L’assiette est dessinée au crayon sur la page, devant le gâteau."
       },
       {
-        "brief": "Même carte « Gâteau à bougies pop-up » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-gateau/etape-9-realisation-terminee.webp",
+        "alt": "Sur la carte ouverte, le gâteau rose et ses trois bougies se soulèvent au-dessus de l’assiette."
       }
     ]
   },
@@ -5146,31 +5155,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Montagne qui se lève » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-montagne/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le grand triangle gris et le petit sommet blanc sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Montagne qui se lève » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-montagne/etape-7-fixer-le-motif.webp",
+        "alt": "Le sommet blanc est en place. Le triangle s’appuie sur la face de la marche."
       },
       {
-        "brief": "Fin du décor de « Montagne qui se lève ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-montagne/etape-8-ajouter-le-detail.webp",
+        "alt": "Deux petits sapins sont collés à plat de chaque côté, à distance du pli."
       },
       {
-        "brief": "Même carte « Montagne qui se lève » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-montagne/etape-9-realisation-terminee.webp",
+        "alt": "La montagne se tient sur la marche. Les deux sapins restent à plat."
       }
     ]
   },
@@ -5256,31 +5274,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Maison qui sort de la carte » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-maison/etape-6-preparer-les-decoupes.webp",
+        "alt": "La façade ocre et le toit rouge sont découpés à côté de la carte."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Maison qui sort de la carte » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-maison/etape-7-fixer-le-motif.webp",
+        "alt": "La façade est collée sur la marche, avec le toit rouge vers le haut."
       },
       {
-        "brief": "Fin du décor de « Maison qui sort de la carte ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-maison/etape-8-ajouter-le-detail.webp",
+        "alt": "Une petite fenêtre apparaît sur la façade. Le sentier reste à plat devant la maison."
       },
       {
-        "brief": "Même carte « Maison qui sort de la carte » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-maison/etape-9-realisation-terminee.webp",
+        "alt": "La maison se tient sur la marche et le sentier reste à plat sur la page."
       }
     ]
   },
@@ -5311,31 +5338,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Phare sur une île en relief » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-phare/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le phare blanc et rouge et le rocher gris sont préparés à côté de la carte."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Phare sur une île en relief » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-phare/etape-7-fixer-le-motif.webp",
+        "alt": "Le rocher couvre le bas du phare et son dos est fixé sur la marche."
       },
       {
-        "brief": "Fin du décor de « Phare sur une île en relief ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-phare/etape-8-ajouter-le-detail.webp",
+        "alt": "Quelques traits bleus sont dessinés à plat, de chaque côté du rocher."
       },
       {
-        "brief": "Même carte « Phare sur une île en relief » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-phare/etape-9-realisation-terminee.webp",
+        "alt": "Le phare se redresse sur le rocher, au-dessus des petits traits d’eau."
       }
     ]
   },
