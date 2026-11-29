@@ -427,6 +427,29 @@ test('les cours de fret aérien et de navigation utilisent les photos sans modif
   }
 })
 
+test('les photos réutilisées conservent une illustration distincte et la définition de chaque notion', () => {
+  const before = logistiquePublications.find(({ revision }) => revision === 'logistique-navigation-illustree-v049')
+  const after = logistiquePublications.find(({ revision }) => revision === 'logistique-glossaires-photos-partagees-v050')
+  const previous = new Map(before.units.map((unit) => [unit.id, unit]))
+  let replacements = 0
+  for (const unit of after.units) {
+    const old = previous.get(unit.id)
+    if (unit === old) continue
+    assert.equal(unit.kind, 'glossaire')
+    assert.deepEqual(unit.approvedFor, old.approvedFor)
+    assert.deepEqual(unit.blocks, old.blocks)
+    assert.equal(new Set(Object.values(unit.illustrations).map(({ src }) => src)).size, unit.blocks.length)
+    for (const [term, figure] of Object.entries(unit.illustrations)) {
+      if (figure === old.illustrations[term]) continue
+      const { src, alt } = figure
+      assert(old.illustrations[term].src.endsWith('-schema-v006.webp'))
+      assert(alt && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src))
+      replacements++
+    }
+  }
+  assert.equal(replacements, 17)
+})
+
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {
   const page = { ...config('AFP', '616', 'maths'), count: 6 }
   const historical = { ...page, logistiqueBankRevision: 'logistique-614-615-616-v001' }

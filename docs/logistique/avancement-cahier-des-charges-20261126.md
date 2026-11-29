@@ -6,11 +6,11 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-navigation-illustree-v049`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-glossaires-photos-partagees-v050`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 922 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 609 sont complets. | Reprendre au 610. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
+| Illustrations du cours et des glossaires | 939 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 609 sont complets. | Reprendre au 610. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les modules 105, 405, 408, 608 et 609 proposent des tableaux de photos pour les notions comparables. | Relire les 124 listes des 42 autres cours repérés. Reprendre chaque groupe de puces qui se prête à une illustration. [Organisation de l’entrepôt](#théorie-illustrée-du-408--organisation-de-lentrepôt) |
 | Français clair des exercices | 6 665 énoncés existent en Normal et FALC en CFC, dont 5 221 utilisables en AFP. Il reste 1 959 énoncés distincts à relire, soit 747 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Reprendre au 702 les 97 derniers calculs des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre la banque de QCM illustrés et les trames d’histoire suivie. Ajouter la sélection mixte et les autres formats encore ouverts. [Lots L1c à L1f](#avancement-par-lot) |
@@ -288,7 +288,9 @@ La révision `logistique-navigation-illustree-v049` complète le glossaire du 60
 
 Les douze PDF du 609 couvrent Complet, Résumé et Glossaire en AFP et CFC, en A4 et en double A5. La réserve minimale avant le pied de page est de 39,16 px.
 
-Il reste 248 notions à illustrer. Le thème 600 en compte 74 à partir du module 610, le 700 en compte 50, le 800 en compte 96 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
+La révision `logistique-glossaires-photos-partagees-v050` réutilise 17 photos pour la même notion dans un contexte compatible. Les rapprochements incluent le terminal intermodal, le hub, le NPA, la rupture de stock, l’ordre de fabrication et la cadence. Les dix glossaires concernés gardent leurs définitions et une image distincte par entrée. Les 68 tests de génération et l’audit des chemins, des droits par diplôme et des doublons passent. [Correspondances entre modules](../../src/logistique/banks/glossaires-photos-partagees-v050.ts)
+
+Il reste 231 notions à illustrer. Le thème 600 en compte 66 à partir du module 610, le 700 en compte 47, le 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 

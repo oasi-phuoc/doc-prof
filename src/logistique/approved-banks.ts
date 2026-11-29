@@ -299,6 +299,7 @@ import { illustrateAirTransportGlossary, illustratedAirTransport } from './banks
 import { logistiquePhotoChoices } from './banks/qcm-photos-v047'
 import { reviewLogistiqueMeasurementsWording } from './banks/mesures-formulations-v048'
 import { illustrateNavigationGlossary, illustratedNavigation } from './banks/module-609-navigation-illustree-v049'
+import { shareLogistiqueGlossaryPhotos } from './banks/glossaires-photos-partagees-v050'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -861,6 +862,11 @@ const illustratedNavigationPublication: LogistiquePublication = {
   }),
 }
 
+const sharedGlossaryPhotosPublication: LogistiquePublication = {
+  revision: 'logistique-glossaires-photos-partagees-v050',
+  units: shareLogistiqueGlossaryPhotos(illustratedNavigationPublication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -990,6 +996,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   photoChoicesPublication,
   clearMeasurementsWordingPublication,
   illustratedNavigationPublication,
+  sharedGlossaryPhotosPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
