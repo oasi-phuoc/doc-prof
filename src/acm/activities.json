@@ -7123,28 +7123,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Poisson en une seule pièce aplatie, corps ovale et queue large."
+        "src": "/lib/images/acm/pate-a-sel-poisson/etape-4-modeler-la-forme.webp",
+        "alt": "Le corps ovale et la queue triangulaire sont découpés d’un seul tenant."
       },
       {
-        "brief": "Gros plan sur des arcs imprimés en petites rangées décalées."
+        "src": "/lib/images/acm/pate-a-sel-poisson/etape-5-marquer-la-pate.webp",
+        "alt": "La paille inclinée imprime des demi-cercles en trois rangées, en partant de la queue."
       },
       {
-        "brief": "Œil rond à gauche et queue à droite, écailles visibles entre les deux."
+        "src": "/lib/images/acm/pate-a-sel-poisson/etape-6-finir-le-modelage.webp",
+        "alt": "Un rond marque l’œil. Une petite ligne creusée près de la tête forme la bouche."
       },
       {
-        "brief": "La pièce « Poisson plat à écailles » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-poisson/etape-7-faire-secher.webp",
+        "alt": "Le poisson sèche à plat. Les écailles, l’œil et la bouche restent lisibles."
       },
       {
-        "brief": "Photo finale de « Poisson plat à écailles » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-poisson/etape-8-realisation-terminee.webp",
+        "alt": "Le poisson a le corps bleu et la queue jaune. Les trois rangées d’écailles restent visibles."
       }
     ]
   },
@@ -7663,25 +7671,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Carton brun avec rectangle et toit tracés en un seul contour."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-1-preparer-la-base.webp",
+        "alt": "Un contour de nichoir est tracé sur le carton brun. Le sommet du toit est au milieu."
       },
       {
-        "brief": "Nichoir découpé avec cercle au crayon au centre, toit vers le haut."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-2-former-les-pieces.webp",
+        "alt": "La silhouette est découpée. Un cercle est dessiné au milieu de la façade."
       },
       {
-        "brief": "Trou rond ouvert et disque détaché à côté, contour du nichoir entier."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Le trou est découpé depuis l’intérieur. Le disque brun retiré est posé à côté."
       },
       {
-        "brief": "Pièces jaunes, orange et vertes posées devant le nichoir."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-4-preparer-les-details.webp",
+        "alt": "Le rond jaune, le bec orange et les deux ovales verts sont découpés."
       },
       {
-        "brief": "Poussin rond en papier, yeux dessinés et bec bien centré."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-5-assembler.webp",
+        "alt": "Le bec orange est collé sur le rond jaune. Deux petits yeux sont dessinés au-dessus."
       },
       {
-        "brief": "Vue arrière du nichoir avec le disque jaune fixé en bas de l’ouverture."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-6-fixer-les-details.webp",
+        "alt": "Vu de dos, le rond jaune est collé contre la moitié basse de l’ouverture."
       },
       {
-        "brief": "Façade vue de face, poussin visible dans le trou et feuilles vertes dessous."
+        "src": "/lib/images/acm/creations-saisonnieres-nichoir-printemps/etape-7-realisation-terminee.webp",
+        "alt": "Le visage du poussin se voit dans le trou du nichoir. Deux feuilles vertes sont collées en dessous."
       }
     ]
   },
