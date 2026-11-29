@@ -54,6 +54,7 @@ import { schoolFigureChoices } from '@/math/figures-school'
 import { numericExerciseFields } from '@/math/libre-numeric-exercises'
 import { constructionEditor } from '@/math/libre-constructions'
 import { textExerciseEditor } from '@/math/libre-text-exercises'
+import { spatialExerciseEditor } from '@/math/libre-spatial-exercises'
 import { isSchoolAlgebraExercise, isSharedExpression, updateSchoolAlgebra } from '@/math/libre-algebra'
 import { geometryImageChoices } from '@/math/geometry-practice'
 import { compositeTemplateItem, compositeTemplateLabels } from '@/math/perimetre-compose'
@@ -954,7 +955,8 @@ function renderFields(
       </>
     )
   }
-  const construction = liveArithmetic ? constructionEditor(item, exerciseType) ?? textExerciseEditor(item, exerciseType) : undefined
+  const construction = liveArithmetic ? constructionEditor(item, exerciseType) ??
+    textExerciseEditor(item, exerciseType) ?? spatialExerciseEditor(item, exerciseType) : undefined
   if (construction) {
     return (
       <>
@@ -1651,7 +1653,7 @@ function renderFields(
               ariaLabel={`Nombre ${index + 1}`}
               onCommit={(raw) => {
                 const nn = parseFrNumber(raw)
-                if (nn == null) return
+                if (nn == null || liveArithmetic && nn < 0) return
                 const value = (pct * nn) / 100
                 patch(index, {
                   ...item,
@@ -1710,7 +1712,7 @@ function renderFields(
               ariaLabel={`Masse A ${index + 1}`}
               onCommit={(raw) => {
                 const ka = parseFrNumber(raw)
-                if (ka == null || ka === 0) return
+                if (ka == null || ka === 0 || liveArithmetic && ka < 0) return
                 const pb = Math.round(((priceA * kgB) / ka) * 1000) / 1000
                 patch(index, {
                   ...item,
@@ -1730,7 +1732,7 @@ function renderFields(
               ariaLabel={`Prix A ${index + 1}`}
               onCommit={(raw) => {
                 const pa = parseFrNumber(raw)
-                if (pa == null) return
+                if (pa == null || liveArithmetic && pa < 0) return
                 const pb = Math.round(((pa * kgB) / kgA) * 1000) / 1000
                 patch(index, {
                   ...item,
@@ -1750,7 +1752,7 @@ function renderFields(
               ariaLabel={`Masse B ${index + 1}`}
               onCommit={(raw) => {
                 const kb = parseFrNumber(raw)
-                if (kb == null) return
+                if (kb == null || liveArithmetic && kb < 0) return
                 const pb = Math.round(((priceA * kb) / kgA) * 1000) / 1000
                 patch(index, {
                   ...item,

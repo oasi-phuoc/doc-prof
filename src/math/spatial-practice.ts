@@ -12,6 +12,7 @@ type MapScene = typeof maps[number]
 function code({ x, y }: SpatialPoint) {
   return `${String.fromCharCode(65 + x)}${y + 1}`
 }
+export { code as mapCellCode }
 
 function shortestPath(
   start: SpatialPoint, end: SpatialPoint, forbidden: Set<string>,
@@ -55,12 +56,16 @@ function gridCode(scene: MapScene, rng: Rng, difficulty: Difficulty): MathItem {
 
 function direction(scene: MapScene, rng: Rng, difficulty: Difficulty): MathItem {
   const [from, to] = shuffle(rng, scene.landmarks)
+  return directionItem(scene, from!, to!, difficulty === 'facile')
+}
+
+function directionItem(scene: MapScene, from: MapScene['landmarks'][number], to: MapScene['landmarks'][number], verticalOnly: boolean): MathItem {
   const dx = to!.x - from!.x
   const dy = to!.y - from!.y
-  const prompt = difficulty === 'facile'
+  const prompt = verticalOnly
     ? `Depuis « ${from!.name} », « ${to!.name} » se trouve-t-il plus haut, plus bas ou sur la même ligne ?`
     : `Pour aller de « ${from!.name} » à « ${to!.name} », indiquez le déplacement horizontal puis vertical. Donnez le nombre de cases et le sens à chaque fois.`
-  const answer = difficulty === 'facile'
+  const answer = verticalOnly
     ? dy === 0 ? 'Sur la même ligne' : dy < 0 ? 'Plus haut' : 'Plus bas'
     : [dx ? `${Math.abs(dx)} vers ${dx > 0 ? 'l’est' : 'l’ouest'}` : '0 à l’horizontale',
        dy ? `${Math.abs(dy)} vers le ${dy > 0 ? 'sud' : 'nord'}` : '0 à la verticale'].join(' · ')
@@ -78,10 +83,25 @@ function route(scene: MapScene, rng: Rng, difficulty: Difficulty): MathItem {
   }))
   const detours = candidates.filter((pair) => pair.detour === (difficulty === 'avance'))
   const { from, to, path } = pick(rng, detours.length ? detours : candidates)
+  return routeItem(scene, from, to, path)
+}
+
+function routeItem(scene: MapScene, from: MapScene['landmarks'][number], to: MapScene['landmarks'][number], path: SpatialPoint[]): MathItem {
   const distance = path.length - 1
   const prompt = `Tracez un trajet le plus court possible de « ${from.name} » à « ${to.name} ». Avancez d’une case à la fois, sans diagonale et sans entrer dans les cases hachurées. Combien de déplacements faites-vous ?`
   const answer = `${distance} déplacements. Le dessin montre un trajet possible.`
   return { layout: 'text', spatial: { map: scene.id, questions: [{ prompt, answer }], path }, answer }
+}
+
+export function editLandmarkRoute(mapId: string, fromIndex: number, toIndex: number, shortest: boolean, verticalOnly: boolean): MathItem | undefined {
+  const scene = getSpatialMap(mapId)
+  const from = scene?.landmarks[fromIndex]
+  const to = scene?.landmarks[toIndex]
+  if (!scene || !from || !to || from === to) return
+  if (!shortest) return directionItem(scene, from, to, verticalOnly)
+  const forbidden = new Set(scene.blocked.map(([x, y]) => code({ x: x!, y: y! })))
+  const path = shortestPath(from, to, forbidden)
+  return path.length > 1 ? routeItem(scene, from, to, path) : undefined
 }
 
 function viewpoint(scene: MapScene, rng: Rng, difficulty: Difficulty): MathItem {

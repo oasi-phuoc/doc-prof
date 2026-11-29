@@ -112,11 +112,14 @@ export function rerollFlatActivity(
     logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments, coordScene,
     symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions, compositeScene,
     baseTen, numberLine, functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage,
+    spatialReasoning, spatial, sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures,
+    translationPractice, labels, result,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
     segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
     audioSrc, audioParts, metroMap?.id, metroQuestions, compositeScene, baseTen, numberLine,
-    functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage])
+    functionPairs, cfrGuided, graphPractice, menuPrices, shapePractice, exerciseImage, spatialReasoning, spatial,
+    sionMap, rulerSegment, lengthPractice, measureScale, lengthUnits, areaFigures, rectangleMeasures, translationPractice, labels, result])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||
@@ -126,6 +129,7 @@ export function rerollFlatActivity(
   const guided = isGuidedColumnType(block.exerciseType)
   const mixedOperations = ['tpm-operations', 'tpm-quatre-ops'].includes(block.exerciseType)
   const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
+  const mixedProportions = block.exerciseType === 'tpm-proportion-kg'
   const matchingExercise = (item: MathItem, candidate: MathItem) => {
     if (guided) return candidate.additionCarryPractice === item.additionCarryPractice &&
       candidate.subtractionExchange?.guided === item.subtractionExchange?.guided
@@ -133,6 +137,7 @@ export function rerollFlatActivity(
       Number.isInteger(candidate.a) === Number.isInteger(item.a)
     if (mixedOperations) return candidate.op === item.op &&
       (block.exerciseType !== 'tpm-operations' || candidate.missing === item.missing)
+    if (mixedProportions) return candidate.labels?.[0] === item.labels?.[0]
     if (mixedConversions) return candidate.convert?.family === item.convert?.family ||
       !['poids', 'litre', 'temps'].includes(item.convert?.family ?? '') &&
       !['poids', 'litre', 'temps'].includes(candidate.convert?.family ?? '')

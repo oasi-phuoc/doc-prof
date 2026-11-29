@@ -1,4 +1,4 @@
-import { int, shuffle, type Rng } from './rng'
+import { createRng, int, shuffle, type Rng } from './rng'
 import solidModels from './media/solid-views/models.json'
 import { solidProjections } from './geometry-measurement'
 import type { Difficulty, MathItem, SpatialPoint } from './types'
@@ -221,6 +221,10 @@ function matchView(kind: 'side' | 'top', rng: Rng, difficulty: Difficulty): Math
   const side = viewingSides[int(rng, difficulty === 'facile' ? 1 : 0, viewingSides.length - 1)]!
   const size = difficulty === 'avance' ? 6 : 5
   const board = stackBoard(rng, side, size, difficulty === 'facile' ? 3 : 4)
+  return viewChoices(kind, board, side, rng)
+}
+
+function viewChoices(kind: 'side' | 'top', board: Board, side: ViewingSide, rng: Rng): MathItem {
   const exact = kind === 'top' ? topView(board) : sideView(board, side)
   const candidates = kind === 'top' ? [1, 2, 3].map(turn => rotateGrid(exact, turn)) : [
     ...shuffle(rng, viewingSides.filter(other => other !== side)).map(other => sideView(board, other)),
@@ -238,6 +242,34 @@ function matchView(kind: 'side' | 'top', rng: Rng, difficulty: Difficulty): Math
   const choices = shuffle(rng, [exact, ...distractors])
   const correct = choices.indexOf(exact)
   return { layout: 'text', spatialReasoning: { kind, side, board, choices, correct }, answer: choiceLetter(correct) }
+}
+
+export function spatialQuestionWithPayload(question: Exclude<SpatialReasoning, GridPractice>): MathItem | string {
+  const item = (answer: string): MathItem => ({ layout: 'text', spatialReasoning: question, answer })
+  switch (question.kind) {
+    case 'side':
+    case 'top': {
+      const next = viewChoices(question.kind, question.board, question.side, createRng(863))
+      const p = next.spatialReasoning
+      return p && (p.kind === 'side' || p.kind === 'top') && p.choices.length > 1
+        ? next : 'Il doit rester au moins deux vues différentes parmi les choix.'
+    }
+    case 'cameras':
+      return item(question.cameras.map((camera, i) => `${choiceLetter(i)} : ${camera}`).join(' · '))
+    case 'label-solid':
+      return labelSolid(question.board, question.order)
+    case 'choose-solid':
+      return chooseSolid(question.boards, question.shown, question.correct)
+    case 'draw-solid':
+      return item(solidViews.map((view) =>
+        `${solidViewNames[view]} : ${cubeView(question.board, view).flat().filter(Boolean).length} cases coloriées`).join(' · '))
+    case 'assemble-solid': {
+      const heights = question.board.map((row) => row.map((pile) => pile.length))
+      return readableAssembly(heights)
+        ? item(`${heights.flat().reduce((total, height) => total + height, 0)} cubes`)
+        : 'Le sommet de chaque pile doit rester visible de face ou du côté droit.'
+    }
+  }
 }
 
 export function cameraBoard(colors: readonly CubeColor[]): Board {

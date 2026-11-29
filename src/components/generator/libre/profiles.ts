@@ -27,6 +27,7 @@ import { hasNumericExerciseFields } from '@/math/libre-numeric-exercises'
 import { isConstructionExercise } from '@/math/libre-constructions'
 import { hasEditableTextExercise } from '@/math/libre-text-exercises'
 import { isSchoolAlgebraExercise } from '@/math/libre-algebra'
+import { isSpatialLibreExercise } from '@/math/libre-spatial-exercises'
 import { isGuidedColumnType } from '@/math/guided-practice'
 import type { Domain } from '@/math/types'
 import type { SheetFormat } from '../sheet-format'
@@ -72,6 +73,8 @@ function structuredMathProfile(domain: Domain, type: string) {
     domain === 'tpm' && /^tpm-(priorite-ops|expressions-reduire|expressions-evaluer|equations)$/.test(type) ||
     domain === 'tcm-csc' && /^tcm-csc-ex2[2-4]$/.test(type) ||
     domain === 'tcm-cfr' && /^tcm-cfr-ex1[45]$/.test(type)) return 'calcul-structure'
+  if ((domain === 'géométrie' || domain === 'tpm') && isSpatialLibreExercise(type) ||
+    domain === 'tpm' && type === 'tpm-proportion-kg') return 'calcul-structure'
   if ((domain === 'algèbre' || domain === 'géométrie' || domain === 'tpm' || domain === 'tcm-cfr') &&
     hasNumericExerciseFields(type) ||
     (domain === 'géométrie' || domain === 'tpm') && (isConstructionExercise(type) ||

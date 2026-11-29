@@ -128,6 +128,14 @@ Le sixième lot raccorde les problèmes, les exercices guidés de nombres et de 
 
 `tests/mode-libre/algebra-problems.test.mjs` vérifie les corrections d’équations et d’expressions sur plusieurs niveaux et tirages, la relecture des réglages communs et les consignes TPF et TCF. `tests/mode-libre/algebra-problems-browser.mjs` vérifie les modifications sur la fiche et les erreurs de saisie. L’audit compte 57 raccordements A4 restants sur 5 096 contextes.
 
+### Dernier lot de géométrie et de proportionnalité — 57 raccordements
+
+Le dernier lot raccorde 28 types de géométrie dans chacun des domaines Géométrie et TPM, ainsi que le type de proportionnalité du TPM. Les modifications de cotes, graduations, piles, repères, trajets, vues et transformations reconstruisent le support et son corrigé.
+
+`tests/mode-libre/spatial-exercises.test.mjs` vérifie les 56 contextes sur plusieurs niveaux et tirages ainsi que la proportionnalité du TPM. Chromium vérifie la règle, un itinéraire, un empilement, un quart de tour et la réouverture d’une fiche enregistrée. Le test de mise en page couvre le panneau à gauche et la fiche à droite sur grand écran, ainsi que le verrou et l’impression du double A5.
+
+L’audit compte **0 raccordement A4 restant**. Sur 5 096 contextes recensés, 5 056 sont générables et raccordés, dont les 601 contextes de l’aperçu pilote. Le relevé tient aussi compte de 39 contextes masqués et d’un emplacement réservé. Les tirages de référence gardent le même contenu. Les six lots de 100 et le dernier lot de 57 couvrent les 657 raccordements recensés au début de la reprise.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.
