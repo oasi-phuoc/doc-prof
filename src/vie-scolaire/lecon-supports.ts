@@ -18,6 +18,9 @@ export function picture(path: string, caption: string, description?: string): Sc
 export function word(label: string, clue: string, image?: SchoolPicture, pending = false): SchoolWord {
   return { label, clue, image: image?.src, pending: image?.hideInRecall || (pending && (image?.provisional ?? true)) }
 }
+export function illustratedWord(label: string, clue: string, path: string, imageAlt: string): SchoolWord {
+  return { label, clue, image: `/lib/images/${path}`, imageAlt }
+}
 export function choice(prompt: string, answer: string, first: string, second: string, image?: SchoolPicture): FicheQuestion {
   return { prompt, answer, options: [first, answer, second], image: image?.src }
 }

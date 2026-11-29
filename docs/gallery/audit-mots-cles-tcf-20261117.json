@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9455,
-    "visually_reviewed": 5904,
+    "total": 9474,
+    "visually_reviewed": 5923,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 76,
+      "Vie scolaire": 95,
       "Vocabulaire": 2226
     }
   },
@@ -164742,6 +164742,397 @@
         "chambre"
       ],
       "review_note": "Lexique A1 de Vie scolaire. Peinture numérique semi-réaliste. Geste, appuis et cohérence avec les références ClairFLE vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/consigne.webp",
+      "sha256": "46eca3366f82c69f0f4b3821a2b501b8f2a2661e92da3b9c13efc5d7680b49c5",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une phrase demande de cocher la bonne réponse",
+      "current_keywords": "feuille consigne case à cocher oui non calcul",
+      "visual_label": "Une phrase demande de cocher la bonne réponse",
+      "visual_keywords": [
+        "feuille",
+        "consigne",
+        "case à cocher",
+        "oui",
+        "non",
+        "calcul"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/date-limite.webp",
+      "sha256": "ce867ec1fd4b70e7119ba1fc1a9293396179af41e5e9ac8e13e90251b7935eae",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le 14 mai est le jour indiqué pour rendre un travail",
+      "current_keywords": "calendrier 14 mai date jour à rendre flèche",
+      "visual_label": "Le 14 mai est le jour indiqué pour rendre un travail",
+      "visual_keywords": [
+        "calendrier",
+        "14 mai",
+        "date",
+        "jour",
+        "à rendre",
+        "flèche"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/justificatif.webp",
+      "sha256": "f61c3ae23f3664ec489a84bc013be775f96aa1486d8cad21c4c9ae0c7d520155",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un reçu prouve un paiement de 40 CHF",
+      "current_keywords": "document reçu preuve paiement 40 CHF coche",
+      "visual_label": "Un reçu prouve un paiement de 40 CHF",
+      "visual_keywords": [
+        "document",
+        "reçu",
+        "preuve",
+        "paiement",
+        "40 CHF",
+        "coche"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/confirmation.webp",
+      "sha256": "41c9703f7a797aebd1471b038cb1ad9de39c38e2374e6bd2ef54cefb2b992ef8",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un message indique que la demande a été acceptée",
+      "current_keywords": "message enveloppe demande acceptée courrier coche",
+      "visual_label": "Un message indique que la demande a été acceptée",
+      "visual_keywords": [
+        "message",
+        "enveloppe",
+        "demande",
+        "acceptée",
+        "courrier",
+        "coche"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/format-a4-a5.webp",
+      "sha256": "40cc913497b8d13596dd8d90e82105da1bceeec181cb4607b20f781fe635b8be",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux feuilles aux proportions A4 et A5",
+      "current_keywords": "papier feuille format taille A4 A5",
+      "visual_label": "Deux feuilles aux proportions A4 et A5",
+      "visual_keywords": [
+        "papier",
+        "feuille",
+        "format",
+        "taille",
+        "A4",
+        "A5"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/prix-unitaire.webp",
+      "sha256": "cef97a9b27e4f0afc6f4db3c27594aedc65f2b33c11daf5aa26b6751ee8339df",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le prix d’un seul cahier est de 2 CHF",
+      "current_keywords": "cahier prix unité 2 CHF francs vert",
+      "visual_label": "Le prix d’un seul cahier est de 2 CHF",
+      "visual_keywords": [
+        "cahier",
+        "prix",
+        "unité",
+        "2 CHF",
+        "francs",
+        "vert"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/quantite.webp",
+      "sha256": "573cb052d42acb8125accfbbb229a57a7849572f5d7dc7cc0057cd5146ca346a",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Trois cahiers alignés pour visualiser le nombre d’articles",
+      "current_keywords": "cahiers trois 3 nombre quantité articles",
+      "visual_label": "Trois cahiers alignés pour visualiser le nombre d’articles",
+      "visual_keywords": [
+        "cahiers",
+        "trois",
+        "3",
+        "nombre",
+        "quantité",
+        "articles"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/total.webp",
+      "sha256": "adfc7db36a97a5bef88a3fecceadfb2293754db2a6b2af42501bbad93d117072",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La somme à payer pour trois cahiers à 2 CHF",
+      "current_keywords": "cahiers prix addition répétée multiplication 6 CHF 2 CHF somme",
+      "visual_label": "La somme à payer pour trois cahiers à 2 CHF",
+      "visual_keywords": [
+        "cahiers",
+        "prix",
+        "addition répétée",
+        "multiplication",
+        "6 CHF",
+        "2 CHF",
+        "somme"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/espace-commun.webp",
+      "sha256": "a04fcf76e7bd8ca618cd533a61234b670bb18e18428bea9ada5cc18bdd9b3c5b",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux habitants utilisent la même buanderie",
+      "current_keywords": "buanderie lessive lave-linge paniers serviettes plier immeuble linge",
+      "visual_label": "Deux habitants utilisent la même buanderie",
+      "visual_keywords": [
+        "buanderie",
+        "lessive",
+        "lave-linge",
+        "paniers",
+        "serviettes",
+        "plier",
+        "immeuble",
+        "linge"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Peinture semi-réaliste. Expressions, mains, bras et appuis vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/regie.webp",
+      "sha256": "ecb1d78772ca5935af6e2cf1a8453b14706c593e9a9efd1319aacdd0214683cd",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux personnes discutent d’un robinet qui fuit dans un bureau",
+      "current_keywords": "robinet fuite réparation bureau clés dossier discussion évier",
+      "visual_label": "Deux personnes discutent d’un robinet qui fuit dans un bureau",
+      "visual_keywords": [
+        "robinet",
+        "fuite",
+        "réparation",
+        "bureau",
+        "clés",
+        "dossier",
+        "discussion",
+        "évier"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Peinture semi-réaliste. Expressions, mains, bras et appuis vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/debutant.webp",
+      "sha256": "a9c3726f06d37c9d81a5d3fd62d3e0db3ec6c5644b74ed4c1444fd866ca8e5c5",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un premier dessin de pomme avec une formatrice",
+      "current_keywords": "atelier de dessin crayons cahiers pomme cercle apprendre élève formatrice",
+      "visual_label": "Un premier dessin de pomme avec une formatrice",
+      "visual_keywords": [
+        "atelier de dessin",
+        "crayons",
+        "cahiers",
+        "pomme",
+        "cercle",
+        "apprendre",
+        "élève",
+        "formatrice"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Peinture semi-réaliste. Expressions, mains, bras et appuis vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/niveau.webp",
+      "sha256": "b3ca8b434d9b5a20b43197c1343605f77f7e107fc9e8397431e035f0f483c304",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Trois niveaux sont représentés par des marches numérotées",
+      "current_keywords": "marches niveau progression dessin nombre 1 2 3",
+      "visual_label": "Trois niveaux sont représentés par des marches numérotées",
+      "visual_keywords": [
+        "marches",
+        "niveau",
+        "progression",
+        "dessin",
+        "nombre",
+        "1 2 3"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/inscription.webp",
+      "sha256": "d852d11d1d8e1539ed6772d0579c0911bf94ba585fe6768fcf83544c8450fb25",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un formulaire pour rejoindre un atelier de dessin",
+      "current_keywords": "formulaire atelier dessin prénom bouton envoyer activité",
+      "visual_label": "Un formulaire pour rejoindre un atelier de dessin",
+      "visual_keywords": [
+        "formulaire",
+        "atelier dessin",
+        "prénom",
+        "bouton",
+        "envoyer",
+        "activité"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/gratuit.webp",
+      "sha256": "a298baa48c4af4e13a04ad85d0fce1d640648d22c78fe5382227cec599953057",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un billet d’atelier affiche 0 CHF",
+      "current_keywords": "billet atelier prix 0 CHF francs entrée",
+      "visual_label": "Un billet d’atelier affiche 0 CHF",
+      "visual_keywords": [
+        "billet",
+        "atelier",
+        "prix",
+        "0 CHF",
+        "francs",
+        "entrée"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/week-end.webp",
+      "sha256": "420c496e28ba89786ef7d5399d27c6aa869a38ac50e22d5fc35b670de768314e",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Samedi et dimanche sont mis en évidence dans la semaine",
+      "current_keywords": "semaine jours samedi dimanche calendrier week-end",
+      "visual_label": "Samedi et dimanche sont mis en évidence dans la semaine",
+      "visual_keywords": [
+        "semaine",
+        "jours",
+        "samedi",
+        "dimanche",
+        "calendrier",
+        "week-end"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/ensuite.webp",
+      "sha256": "9334069654b67826a0351b8c32ed127abdb16f678ea3c3e0e1d33b24f4b7c3ed",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche relie les actions manger et sortir",
+      "current_keywords": "ordre suite manger sortir flèche assiette porte",
+      "visual_label": "Une flèche relie les actions manger et sortir",
+      "visual_keywords": [
+        "ordre",
+        "suite",
+        "manger",
+        "sortir",
+        "flèche",
+        "assiette",
+        "porte"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/ca-ma-plu.webp",
+      "sha256": "a1d49f289b3fdaae1f768571c7cfa1db63fe37e5f2101ad079048bea5288489b",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux personnes sourient en parlant devant un cinéma",
+      "current_keywords": "cinéma film billets affiche sourire discussion soir",
+      "visual_label": "Deux personnes sourient en parlant devant un cinéma",
+      "visual_keywords": [
+        "cinéma",
+        "film",
+        "billets",
+        "affiche",
+        "sourire",
+        "discussion",
+        "soir"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Peinture semi-réaliste. Expressions, mains, bras et appuis vérifiés en grand format. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/programme.webp",
+      "sha256": "4b8cd7f6edcacc48423b2b8c03065664af9831a6ddd9b6b41e74d20417beddfd",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Deux activités de week-end avec leurs horaires",
+      "current_keywords": "programme samedi dimanche musée piscine horaire activités",
+      "visual_label": "Deux activités de week-end avec leurs horaires",
+      "visual_keywords": [
+        "programme",
+        "samedi",
+        "dimanche",
+        "musée",
+        "piscine",
+        "horaire",
+        "activités"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/meteo.webp",
+      "sha256": "953a1ad1ad2c1f0ea2e47b4aa230c5024031ae008e9194aed567e78f1c120548",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un soleil et 18 degrés annoncés pour demain à Sion",
+      "current_keywords": "météo Sion soleil température 18 °C demain prévision",
+      "visual_label": "Un soleil et 18 degrés annoncés pour demain à Sion",
+      "visual_keywords": [
+        "météo",
+        "Sion",
+        "soleil",
+        "température",
+        "18 °C",
+        "demain",
+        "prévision"
+      ],
+      "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
     }
   ]
 }

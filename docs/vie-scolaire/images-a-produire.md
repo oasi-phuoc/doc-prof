@@ -170,4 +170,34 @@ Chaque image correspond à une carte de vocabulaire. Les horaires et les durées
 | faire ses devoirs | `lexique/faire-ses-devoirs.webp` | Une élève utilise son cahier et un livre à la maison. |
 | se coucher | `lexique/se-coucher.webp` | Une personne en pyjama s’assied et soulève sa couverture. |
 
+## Lexique illustré A2
+
+| Mot ou expression | Visuel | Repère sur l’image |
+|---|---|---|
+| une consigne | [schéma](../../public/lib/images/vie-scolaire/lexique/consigne.webp) | La feuille dit « Coche la bonne réponse. » La case Oui est cochée pour 2 + 2 = 4. |
+| la date limite | [schéma](../../public/lib/images/vie-scolaire/lexique/date-limite.webp) | Sous « À rendre », une flèche montre le 14 mai sur le calendrier. |
+| un justificatif | [schéma](../../public/lib/images/vie-scolaire/lexique/justificatif.webp) | Un document porte la mention « Paiement reçu » et indique 40 CHF. |
+| un dossier | [Catalogue](../../public/lib/images/vie-scolaire/inscription/preparer-son-dossier.webp) | Une personne réunit un formulaire et d’autres papiers dans une chemise. |
+| une confirmation | [schéma](../../public/lib/images/vie-scolaire/lexique/confirmation.webp) | Une enveloppe et un message qui dit « Ta demande est acceptée. » |
+| le format | [schéma](../../public/lib/images/vie-scolaire/lexique/format-a4-a5.webp) | Deux feuilles sont comparées. La feuille A4 est plus grande que la feuille A5. |
+| le prix à l’unité | [schéma](../../public/lib/images/vie-scolaire/lexique/prix-unitaire.webp) | Sous un seul cahier vert, une étiquette indique 2 CHF. |
+| la quantité | [schéma](../../public/lib/images/vie-scolaire/lexique/quantite.webp) | Trois cahiers de couleurs différentes sont alignés. Le nombre 3 est indiqué sous eux. |
+| le total | [schéma](../../public/lib/images/vie-scolaire/lexique/total.webp) | Trois cahiers à 2 CHF donnent une somme de 6 CHF. |
+| le linge | [Catalogue](../../public/lib/images/tcf/catalogue/objets/maison/panier-a-linge.webp) | Un panier contient des vêtements et une serviette. |
+| un espace commun | [illustration peinte](../../public/lib/images/vie-scolaire/lexique/espace-commun.webp) | Deux habitants utilisent la même buanderie. L’un remplit une machine. L’autre plie une serviette. |
+| le calme | [Catalogue](../../public/lib/images/vie-scolaire/vie-de-classe/lire-au-calme.webp) | Deux personnes lisent en silence à la même table de la bibliothèque. |
+| la régie | [illustration peinte](../../public/lib/images/vie-scolaire/lexique/regie.webp) | Une habitante parle d’un robinet qui fuit. La personne au bureau regarde le dessin du robinet. Des clés sont suspendues au mur. |
+| un débutant | [illustration peinte](../../public/lib/images/vie-scolaire/lexique/debutant.webp) | Une personne s’exerce à tracer son premier cercle. La formatrice lui montre comment le transformer en pomme. |
+| un niveau | [schéma](../../public/lib/images/vie-scolaire/lexique/niveau.webp) | Pour le dessin, trois marches portent les nombres 1, 2 et 3. La marche 2 est mise en évidence. |
+| une inscription | [schéma](../../public/lib/images/vie-scolaire/lexique/inscription.webp) | Sur le formulaire de l’atelier dessin, le prénom Nora est saisi. Le bouton « Envoyer » est visible. |
+| gratuit | [schéma](../../public/lib/images/vie-scolaire/lexique/gratuit.webp) | Un billet pour un atelier affiche le prix de 0 CHF. |
+| un vestiaire | [Catalogue](../../public/lib/images/tcf/qcm-audit/extension573-vestiaires.webp) | Un banc et des casiers sont placés à côté de la piscine. Un sac de sport est sur le banc. |
+| une équipe | [Catalogue](../../public/lib/images/tcf/qcm-audit/qcm-delf2-reunion-equipe-sportive.png) | Quatre joueurs portent le même maillot. Leur entraîneuse tient un ballon devant le dessin du terrain. |
+| le week-end | [schéma](../../public/lib/images/vie-scolaire/lexique/week-end.webp) | La frise montre les sept jours de la semaine. Un trait rassemble le samedi et le dimanche. |
+| ensuite | [schéma](../../public/lib/images/vie-scolaire/lexique/ensuite.webp) | Une flèche relie deux actions. D’abord « Je mange », puis « Je sors ». |
+| ça m’a plu | [illustration peinte](../../public/lib/images/vie-scolaire/lexique/ca-ma-plu.webp) | Devant le cinéma, une personne sourit et parle du film. Elle tient deux billets. |
+| un programme | [schéma](../../public/lib/images/vie-scolaire/lexique/programme.webp) | Le document annonce le musée samedi à 10 h et la piscine dimanche à 14 h. |
+| réserver | [Catalogue](../../public/lib/images/tcf/qcm-audit/qcm-delf100-reservation-en-ligne.png) | Une personne utilise son ordinateur. Le curseur est sur un bouton avec un billet, sous le dessin d’un livre. |
+| la météo | [schéma](../../public/lib/images/vie-scolaire/lexique/meteo.webp) | À Sion, un soleil indique du beau temps pour demain. La température annoncée est de 18 degrés. |
+
 [Suivi](avancement.md) · [Programme détaillé](programme.md)

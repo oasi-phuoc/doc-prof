@@ -1,6 +1,6 @@
 # Vie scolaire · suivi
 
-## État au 28 novembre 2026
+## État au 29 novembre 2026
 
 Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension orale, dont 224 associées à une transcription dans les banques et six annonces à préparer. Les 19 pistes pilotes ont un exemple de QCM et de vrai ou faux. Le générateur propose les 19 thèmes A1–B1, avec 133 activités et 57 pistes réutilisées. Chaque piste a deux présentations, QCM à trois choix et tableau Vrai ou faux.
 
@@ -46,6 +46,8 @@ Dix scènes ont été reprises après relecture des mains, des bras et de leurs 
 Les 35 scènes réutilisées ont été relues. 15 ont été remplacées par des illustrations propres aux fiches pour montrer le matériel, les lieux et les gestes attendus. Les mains, les bras et les appuis ont été contrôlés en grand format.
 
 Le lexique A1 dispose de 12 nouveaux visuels, avec 8 schémas et 4 illustrations peintes. Les 54 cartes du niveau A1 sont illustrées. Les cartes ajoutées disposent d’un texte alternatif descriptif. [Inventaire des visuels](images-a-produire.md#lexique-illustré-a1)
+
+Les 54 cartes A2 sont illustrées. Les 25 compléments associent 15 schémas, 4 scènes peintes et 6 visuels réutilisés. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique A2](images-a-produire.md#lexique-illustré-a2)
 
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 

@@ -1,6 +1,6 @@
 import { SCHOOL_A2_LESSONS } from './lecons-a2'
 import { SCHOOL_B1_LESSONS } from './lecons-b1'
-import { blank, choice, picture, word } from './lecon-supports'
+import { blank, choice, illustratedWord, picture, word } from './lecon-supports'
 import type { SchoolLesson, SchoolWord } from './types'
 
 function clock(time: string, caption: string, description: string) {
@@ -8,9 +8,6 @@ function clock(time: string, caption: string, description: string) {
 }
 function object(label: string, clue: string, path: string): SchoolWord {
   return { label, clue, image: `/lib/images/vocabulaire/ecole-bureau/${path}.webp` }
-}
-function illustratedWord(label: string, clue: string, path: string, imageAlt: string): SchoolWord {
-  return { label, clue, image: `/lib/images/vie-scolaire/lexique/${path}.webp`, imageAlt }
 }
 const Regles = [
   picture('reglement/attendre-son-tour', 'Je lève la main et j’attends.'),
@@ -219,13 +216,13 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'Il est dix heures et quart. Écris l’heure en chiffres.', answer: '10 h 15.', explanation: 'Un quart d’heure correspond à 15 minutes.' },
     words: [
       { label: 'une horloge', clue: 'Elle indique l’heure au mur.', image: '/lib/images/vocabulaire/heure-horloge/horloge.webp' },
-      illustratedWord('une aiguille', 'Une tige qui tourne sur le cadran.', 'aiguille',
+      illustratedWord('une aiguille', 'Une tige qui tourne sur le cadran.', 'vie-scolaire/lexique/aiguille.webp',
         'Une flèche montre la tige longue du cadran.'),
       word('midi', 'Le milieu de la journée.', Heures[5]),
       word('minuit', 'Le moment où commence une nouvelle journée.', Heures[6]),
-      illustratedWord('un quart d’heure', 'Une durée de 15 minutes.', 'quart-d-heure',
+      illustratedWord('un quart d’heure', 'Une durée de 15 minutes.', 'vie-scolaire/lexique/quart-d-heure.webp',
         'La zone entre le haut et la droite du cadran est colorée. Elle couvre 15 minutes.'),
-      illustratedWord('une demi-heure', 'Une durée de 30 minutes.', 'demi-heure',
+      illustratedWord('une demi-heure', 'Une durée de 30 minutes.', 'vie-scolaire/lexique/demi-heure.webp',
         'Tout le côté droit du cadran est coloré. Il couvre 30 minutes.'),
     ],
     completion: [
@@ -264,12 +261,12 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'La pause finit à 10 h 15. À quelle heure faut-il revenir ?', answer: 'À 10 h 15.', explanation: 'L’heure de fin de la pause indique quand le cours reprend.' },
     words: [
       word('un emploi du temps', 'Un tableau avec les jours, heures et cours.', Horaires[0], true),
-      illustratedWord('le début', 'Le moment où le cours commence.', 'debut-du-cours',
+      illustratedWord('le début', 'Le moment où le cours commence.', 'vie-scolaire/lexique/debut-du-cours.webp',
         'Le cours dure de 8 h 30 à 10 h. La flèche indique 8 h 30.'),
-      illustratedWord('la fin', 'Le moment où le cours se termine.', 'fin-du-cours',
+      illustratedWord('la fin', 'Le moment où le cours se termine.', 'vie-scolaire/lexique/fin-du-cours.webp',
         'Le cours dure de 8 h 30 à 10 h. La flèche indique 10 h.'),
       word('la pause', 'Un moment court sans cours.', Horaires[2], true),
-      illustratedWord('un retard', 'Une arrivée après l’heure prévue.', 'retard',
+      illustratedWord('un retard', 'Une arrivée après l’heure prévue.', 'vie-scolaire/lexique/retard.webp',
         'L’heure prévue est 8 h 30. La personne arrive à 8 h 45.'),
       word('prévenir', 'Donner une information à quelqu’un avant ou dès que possible.', Horaires[3], true),
     ],
@@ -305,14 +302,14 @@ const a1Lessons: readonly SchoolLesson[] = [
     example: 'La salle 12 est au premier étage. Après l’escalier, tourne à droite. La salle est près de la bibliothèque.',
     practice: { prompt: 'La salle est près de la bibliothèque. Quel lieu t’aide à la trouver ?', answer: 'La bibliothèque.', explanation: 'La bibliothèque sert de repère pour trouver la salle.' },
     words: [
-      illustratedWord('le rez-de-chaussée', 'Le niveau de l’entrée.', 'rez-de-chaussee',
+      illustratedWord('le rez-de-chaussée', 'Le niveau de l’entrée.', 'vie-scolaire/lexique/rez-de-chaussee.webp',
         'La flèche montre le niveau 0. La porte d’entrée donne directement sur ce niveau.'),
-      illustratedWord('le premier étage', 'Le niveau juste au-dessus de l’entrée.', 'premier-etage',
+      illustratedWord('le premier étage', 'Le niveau juste au-dessus de l’entrée.', 'vie-scolaire/lexique/premier-etage.webp',
         'La flèche montre le niveau 1. L’escalier monte à ce niveau depuis l’entrée.'),
       word('le secrétariat', 'Le bureau où je peux demander des informations.', Lieux[1], true),
       word('une salle', 'Une pièce où un groupe suit un cours.', Lieux[0], true),
       word('la bibliothèque', 'Le lieu où lire ou emprunter un livre.', Lieux[2], true),
-      illustratedWord('à côté de', 'Tout près d’une autre chose.', 'a-cote-de',
+      illustratedWord('à côté de', 'Tout près d’une autre chose.', 'vie-scolaire/lexique/a-cote-de.webp',
         'Le sac est au sol, juste à droite de la chaise.'),
     ],
     completion: [
@@ -348,13 +345,13 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'Qu’est-ce que tu peux préparer le soir pour l’école ?', answer: 'Mon sac et mes affaires.', explanation: 'Le lendemain matin, mes affaires sont déjà prêtes.' },
     words: [
       word('se lever', 'Sortir du lit après le réveil.', Routine[0], true),
-      illustratedWord('s’habiller', 'Mettre ses vêtements.', 'shabiller',
+      illustratedWord('s’habiller', 'Mettre ses vêtements.', 'vie-scolaire/lexique/shabiller.webp',
         'Un jeune homme passe le bras dans la manche de son gilet vert.'),
       word('prendre son petit déjeuner', 'Manger le premier repas de la journée.', Routine[1], true),
-      illustratedWord('faire ses devoirs', 'Faire à la maison le travail demandé à l’école.', 'faire-ses-devoirs',
+      illustratedWord('faire ses devoirs', 'Faire à la maison le travail demandé à l’école.', 'vie-scolaire/lexique/faire-ses-devoirs.webp',
         'Dans la cuisine, une jeune femme écrit dans son cahier. Son livre est ouvert sur la table.'),
       word('préparer son sac', 'Mettre dans son sac les affaires nécessaires.', Routine[2], true),
-      illustratedWord('se coucher', 'Aller au lit pour dormir.', 'se-coucher',
+      illustratedWord('se coucher', 'Aller au lit pour dormir.', 'vie-scolaire/lexique/se-coucher.webp',
         'Une personne en pyjama s’assied sur le lit et soulève la couverture. On voit la lune par la fenêtre.'),
     ],
     completion: [
