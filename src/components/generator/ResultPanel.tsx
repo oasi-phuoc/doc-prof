@@ -33,7 +33,6 @@ export type ResultPanelProps = {
   libreMode: boolean
   settingsTarget?: HTMLElement | null
   settingsBlockIndex: number
-  validateManual: () => void
   correctionsToReview?: boolean
   isTcf: boolean
   isGrammaireExercise?: boolean
@@ -110,7 +109,6 @@ export function ResultPanel({
   libreMode,
   settingsTarget,
   settingsBlockIndex,
-  validateManual,
   correctionsToReview,
   isTcf,
   isGrammaireExercise,
@@ -414,22 +412,6 @@ export function ResultPanel({
                     />
                   </svg>
                 </button>
-                {!libreMode ? null : (
-                  <button
-                    className="print-chip is-icon is-validate"
-                    type="button"
-                    onClick={validateManual}
-                    aria-label="Valider les changements"
-                    title="Valider les changements"
-                  >
-                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-                      <path
-                        fill="currentColor"
-                        d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
-                      />
-                    </svg>
-                  </button>
-                )}
                 {showTcfAudioDownload ||
                 isTcmCfr ||
                 isTcmCsc ||

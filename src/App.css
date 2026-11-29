@@ -2284,7 +2284,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   font-size:calc(13pt * var(--app-font-scale, 1));font-weight:700;color:var(--ink);white-space:nowrap;line-height:1.7
 }
 .result-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-/* Valider / Générer / Imprimer : pastilles icône (même taille). */
+/* Actions de l’aperçu : pastilles icône de même taille. */
 .result-head-actions .print-chip.is-icon{
   box-sizing:border-box;
   width:40px;min-width:40px;max-width:40px;
@@ -2296,18 +2296,13 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   border:1px solid color-mix(in srgb, var(--purple) 40%, #fff);border-radius:999px;background:#fff;color:var(--purple);
   font-size:calc(13px * var(--app-font-scale, 1));font-weight:700;cursor:pointer;box-shadow:none
 }
-.print-chip.is-validate{
-  border-color:color-mix(in srgb, var(--purple) 55%, #fff);
-  background:color-mix(in srgb, var(--purple) 8%, #fff)
-}
 .print-chip:hover{
   border-color:var(--purple);
   background:color-mix(in srgb, var(--purple) 10%, #fff);
   color:var(--purple)
 }
 .print-chip:active,
-.print-chip.is-generate:active,
-.print-chip.is-validate:active{
+.print-chip.is-generate:active{
   background:var(--purple);border-color:var(--purple);color:var(--theme-on,#fff)
 }
 .print-chip.is-generate{
@@ -5158,6 +5153,15 @@ textarea.pill-input,
 .tcf-row.is-wrap{align-items:center}
 .tcf-image-row{display:flex;gap:6px;align-items:center}
 .tcf-image-row .pill-input{flex:1;min-width:0;cursor:pointer}
+.tcf-image-field.is-durable .tcf-image-row{flex-wrap:wrap}
+.tcf-image-field.is-durable .tcf-image-row .pill-input{flex-basis:7rem}
+.libre-image-crop{display:grid;gap:8px;min-width:0;margin-top:8px}
+.libre-image-crop-preview{position:relative;justify-self:start;max-width:100%;overflow:hidden}
+.libre-image-crop-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:14rem}
+.libre-image-crop-frame{position:absolute;border:2px solid #fff;box-shadow:0 0 0 100vmax #0008;pointer-events:none}
+.libre-image-crop-edges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.libre-image-crop-edges label{display:grid;gap:4px;min-width:0}
+.libre-image-crop-edges input{margin:0;width:100%;min-width:0}
 .tcf-vocab-picker-backdrop{
   position:fixed;inset:0;z-index:1200;background:rgba(20,16,30,.45);
   display:flex;align-items:center;justify-content:center;padding:16px

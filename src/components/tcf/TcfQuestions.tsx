@@ -216,6 +216,7 @@ function QuestionShell({
             src={src}
             alt={`Image ${i + 1} de la question ${numero}`}
             className="tcf-image is-question is-beside"
+            editable={false}
           />
         ))}
       </div>
@@ -330,7 +331,7 @@ export function QuestionQCMImage({
       <ul className={`tcf-qcm-images is-${choix.length}`}>
         {choix.map((c) => (
           <li key={c.lettre} className={show && c.correct ? 'is-correct' : undefined}>
-            <TcfImage src={c.image ?? ''} alt={`Choix ${c.lettre}`} />
+            <TcfImage src={c.image ?? ''} alt={`Choix ${c.lettre}`} editable={false} />
             <span className="tcf-qcm-image-foot">
               <span className={`tcf-case${show && c.correct ? ' is-filled' : ''}`} aria-hidden />
               <Lettre lettre={c.lettre} />

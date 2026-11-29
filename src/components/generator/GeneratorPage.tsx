@@ -814,7 +814,6 @@ export function GeneratorPage({
     libreMode,
     settingsTarget: libreMode ? worksheetSettingsTarget : undefined,
     settingsBlockIndex: safeBlockIndex,
-    validateManual,
     correctionsToReview,
     downloadActiveTcfAudios: audio.downloadActiveTcfAudios,
     downloadActiveTcmCfrAudios: audio.downloadActiveTcmCfrAudios,
@@ -958,6 +957,7 @@ export function GeneratorPage({
           <p className="hero-text">Chaque génération crée une nouvelle série d’exercices aléatoires.</p>
         </div>
         {openedFiche?.notice && <p role="status" className="no-print">{openedFiche.notice}</p>}
+        <WorksheetImageProvider enabled={libreMode} overrides={imageOverrides} onChange={setImageOverrides}>
         <div
           className={`workspace${libreMode ? ' has-libre-panel' : ''}${!libreMode && footerPanelOpen ? ' has-footer-panel' : ''}`}
           data-libre-view={libreMode ? libreView : undefined}
@@ -1131,13 +1131,12 @@ export function GeneratorPage({
               </button>
             )}
           </SettingsPanel>
-          <WorksheetImageProvider enabled={libreMode} overrides={imageOverrides} onChange={setImageOverrides}>
-            <ResultPanel {...resultPanelProps} />
-          </WorksheetImageProvider>
+          <ResultPanel {...resultPanelProps} />
           {!libreMode && footerPanelOpen && (
             <FooterSidePanel {...footerFields} onClose={() => setFooterPanelOpen(false)} />
           )}
         </div>
+        </WorksheetImageProvider>
       </main>
       {saveOpen ? (
         <SaveFicheDialog

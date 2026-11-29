@@ -1,7 +1,7 @@
 import { ceArtFor } from '@/tcf/ce-art'
 import { textFontFamily, type CeTextFontId } from '@/typography/font-families'
 import { CePoster } from './CePoster'
-import { WorksheetImage } from '@/components/WorksheetImage'
+import { useWorksheetImageSource, WorksheetImage } from '@/components/WorksheetImage'
 import { useState, type ReactNode } from 'react'
 import { SheetCopy } from '@/components/sheet-copy'
 import type { PreviewMode } from '@/math/types'
@@ -81,16 +81,19 @@ function TcfImage({
   className = 'tcf-image',
   /** Affiche un cadre avec le nom du fichier si l’image est absente ou en erreur (défaut : oui). */
   placeholder = true,
+  editable = true,
 }: {
   src: string
   alt: string
   className?: string
   placeholder?: boolean
+  editable?: boolean
 }) {
   const resolved = tcfImageSrc(src)
-  const [failed, setFailed] = useState(false)
+  const displayed = useWorksheetImageSource(resolved)
+  const [failedSource, setFailedSource] = useState<string>()
   const label = tcfImageFileLabel(src)
-  if (!resolved || failed) {
+  if (!displayed || failedSource === displayed) {
     if (!placeholder) return null
     return (
       <span
@@ -108,7 +111,8 @@ function TcfImage({
       className={className}
       src={resolved}
       alt={alt}
-      onError={() => setFailed(true)}
+      editable={editable}
+      onError={() => setFailedSource(displayed)}
     />
   )
 }

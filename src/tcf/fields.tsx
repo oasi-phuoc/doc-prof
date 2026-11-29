@@ -7,6 +7,8 @@ import { tcfAudioDisplayName, type TcfAudioEntry } from './audio-bank'
 import { tcfAudioSrc, tcfImageSrc } from './media'
 import { TcfAudioPicker } from './TcfAudioPicker'
 import { VocabImagePicker } from './VocabImagePicker'
+import { LibreImageCrop } from './LibreImageCrop'
+import { useWorksheetImageSource } from '@/components/WorksheetImage'
 
 /** Champ texte (une ligne ou zone multiligne). */
 export function TextField({
@@ -117,22 +119,36 @@ export function ImageField({
   value,
   onChange,
   durable = false,
+  removable = false,
 }: {
   label: string
   value: string
   onChange: (value: string) => void
   durable?: boolean
+  removable?: boolean
 }) {
   const fileRef = useRef<HTMLInputElement | null>(null)
+  const cropButton = useRef<HTMLButtonElement>(null)
   const [error, setError] = useState<string | null>(null)
   const [pickerOpen, setPickerOpen] = useState(false)
-  const src = tcfImageSrc(value)
+  const [cropSource, setCropSource] = useState('')
+  const src = useWorksheetImageSource(tcfImageSrc(value))
   const updateNumber = useRef(0)
   const latest = useRef({ value, onChange })
   useLayoutEffect(() => { latest.current = { value, onChange } }, [value, onChange])
   useLayoutEffect(() => () => { updateNumber.current += 1 }, [])
+  function changeImage(image: string) {
+    updateNumber.current += 1
+    setCropSource('')
+    setError(null)
+    onChange(image)
+  }
+  function closeCrop() {
+    setCropSource('')
+    cropButton.current?.focus({ preventScroll: true })
+  }
   return (
-    <div className="tcf-field tcf-image-field">
+    <div className={`tcf-field tcf-image-field${durable ? ' is-durable' : ''}`}>
       <span>{label}</span>
       <div className="tcf-image-row">
         <button
@@ -158,6 +174,7 @@ export function ImageField({
             const read = durable ? readLibreImage : readGameImageFile
             read(file).then((dataUrl) => {
               if (update !== updateNumber.current || latest.current.value !== source) return
+              setCropSource('')
               latest.current.onChange(dataUrl)
               setError(null)
             }).catch((err: unknown) => {
@@ -190,16 +207,28 @@ export function ImageField({
         >
           Fichier
         </button>
+        {durable && src && (
+          <button ref={cropButton} type="button" className="tcf-btn" aria-label={`Recadrer ${label}`}
+            aria-expanded={src === cropSource} onClick={() => setCropSource(src === cropSource ? '' : src)}>
+            Recadrer
+          </button>
+        )}
+        {durable && removable && value && (
+          <button type="button" className="tcf-btn" onClick={() => changeImage('')}>Retirer l’image</button>
+        )}
       </div>
+      {durable && src && src === cropSource && (
+        <LibreImageCrop key={src} src={src} label={label} onCancel={closeCrop}
+          onApply={(image) => {
+            changeImage(image)
+            cropButton.current?.focus({ preventScroll: true })
+          }} />
+      )}
       {error ? <small className="questions-overflow-hint">{error}</small> : null}
       <VocabImagePicker
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}
-        onPick={(path) => {
-          updateNumber.current += 1
-          onChange(path)
-          setError(null)
-        }}
+        onPick={changeImage}
       />
     </div>
   )

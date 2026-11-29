@@ -136,10 +136,21 @@ export function QuestionEditor({
           step={0.5}
           onChange={(points) => onChange({ ...q, points: points > 0 ? points : undefined })}
         />}
-        {!hideQuestionImage ? (
+        {!hideQuestionImage && live && q.images?.length ? (
+          q.images.map((image, position) => (
+            <ImageField key={`${q.images!.length}:${position}`} label={`Image sous l’énoncé ${position + 1}`}
+              durable removable value={image}
+              onChange={(value) => {
+                const images = (q.images ?? []).flatMap((source, index) =>
+                  index !== position ? [source] : value ? [value] : [])
+                onChange({ ...q, images: images.length ? images : undefined, image: undefined })
+              }} />
+          ))
+        ) : !hideQuestionImage ? (
           <ImageField
             label="Image sous l’énoncé (optionnelle)"
             durable={live}
+            removable
             value={q.image ?? ''}
             onChange={(image) => onChange({ ...q, image: image || undefined })}
           />
@@ -199,6 +210,15 @@ export function QuestionEditor({
                   })
                 }
               }
+              const moveChoice = (direction: -1 | 1) => {
+                if (q.type_reponse !== 'qcm_image') return
+                const destination = i + direction
+                if (destination < 0 || destination >= q.choix.length) return
+                const choix = [...q.choix]
+                const [choice] = choix.splice(i, 1)
+                choix.splice(destination, 0, choice!)
+                onChange({ ...q, choix })
+              }
               return (
                 <li key={c.id} className="tcf-choix-row">
                   <label className="tcf-choix-correct" title="Bonne réponse">
@@ -235,6 +255,14 @@ export function QuestionEditor({
                     />
                     fixe
                   </label>
+                  {live && q.type_reponse === 'qcm_image' && q.choix.length > 1 && (
+                    <div className="libre-unit-actions">
+                      <button type="button" className="tcf-btn" disabled={i === 0}
+                        aria-label={`Monter le choix ${TCF_LETTRES[i]}`} onClick={() => moveChoice(-1)}>↑</button>
+                      <button type="button" className="tcf-btn" disabled={i === q.choix.length - 1}
+                        aria-label={`Descendre le choix ${TCF_LETTRES[i]}`} onClick={() => moveChoice(1)}>↓</button>
+                    </div>
+                  )}
                   {(live ? q.choix.length > TCF_QCM_MIN : i >= TCF_QCM_MIN) ? (
                     <button
                       type="button"

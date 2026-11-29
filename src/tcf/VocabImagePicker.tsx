@@ -35,6 +35,7 @@ export function VocabImagePicker({
   uploadError,
   uploadAccept = 'image/jpeg,image/png,image/webp,image/svg+xml',
   uploadLabel = 'Importer une image temporaire',
+  durableUpload = false,
   choices=ALL_WORDS,
 }: {
   open: boolean
@@ -46,6 +47,7 @@ export function VocabImagePicker({
   uploadError?: string
   uploadAccept?: string
   uploadLabel?: string
+  durableUpload?: boolean
   choices?: readonly VocabHit[]
 }) {
   const [query, setQuery] = useState('')
@@ -117,7 +119,9 @@ export function VocabImagePicker({
                 event.target.value = ''
               }} />
             </label>
-            <small>Ou déposez le fichier ici. Utilisable dans cette session et à l’impression ; non ajouté à la banque et non enregistré dans la fiche.</small>
+            <small>{durableUpload
+              ? 'Le fichier peut aussi être déposé ici. L’image suit cette fiche après enregistrement.'
+              : 'Le fichier peut aussi être déposé ici. L’image est disponible pendant cette session et à l’impression.'}</small>
             {uploadError ? <p role="alert">{uploadError}</p> : null}
           </div>
         ) : null}

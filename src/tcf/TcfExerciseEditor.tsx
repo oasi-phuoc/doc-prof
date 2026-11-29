@@ -447,7 +447,7 @@ function SupportEditor({
                     index={questionIndex}
                     question={question}
                     reponses={reponses}
-                    hideQuestionImage
+                    hideQuestionImage={!live}
                     hideFormsHint
                     hideQuestionRemove
                     onChange={(next) => setQuestions(

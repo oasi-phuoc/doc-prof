@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Édition des références structurées et questions simples en A4. Conservation des références modifiées au passage en double A5. Poursuivre les formats structurés, les activités mixtes et la mesure papier sur les autres modules. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | À lancer après la couverture | Critères de réception, preuves par contexte, accessibilité, performances et revue. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM. Les vérifications par profil et les barèmes standard restent à poursuivre. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -135,6 +135,14 @@ Le dernier lot raccorde 28 types de géométrie dans chacun des domaines Géomé
 `tests/mode-libre/spatial-exercises.test.mjs` vérifie les 56 contextes sur plusieurs niveaux et tirages ainsi que la proportionnalité du TPM. Chromium vérifie la règle, un itinéraire, un empilement, un quart de tour et la réouverture d’une fiche enregistrée. Le test de mise en page couvre le panneau à gauche et la fiche à droite sur grand écran, ainsi que le verrou et l’impression du double A5.
 
 L’audit compte **0 raccordement A4 restant**. Sur 5 096 contextes recensés, 5 056 sont générables et raccordés, dont les 601 contextes de l’aperçu pilote. Le relevé tient aussi compte de 39 contextes masqués et d’un emplacement réservé. Les tirages de référence gardent le même contenu. Les six lots de 100 et le dernier lot de 57 couvrent les 657 raccordements recensés au début de la reprise.
+
+### Réception A4 et médias des QCM
+
+Sur `81ff8bcb`, `node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception recettes` rouvre les 14 recettes témoins. Avec `LIBRE_TEST_URL` réglé sur l’aperçu, `node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception controles` compare 11 parcours A4 et vérifie deux parcours historiques en double A5. Les dimensions de l’aperçu et le texte extrait du PDF restent identiques à l’ouverture de Libre. La mesure locale du calcul en ligne donne 55,47 ms au 95ᵉ centile entre la saisie et la mise à jour du corrigé. Cette mesure couvre un seul type d’activité.
+
+Le panneau Libre permet de recadrer une illustration de question ou de choix. Le recadrage se règle au clavier et l’image résultante est intégrée à la recette. Des flèches déplacent les choix illustrés avec leur image et leur correction. La modification est portée par la question concernée. Les recettes historiques qui appliquent un remplacement par source continuent de l’afficher.
+
+`BASE_URL=http://127.0.0.1:3169 node tests/mode-libre/media-browser.mjs` vérifie le recadrage de l’un de deux QCM illustrés qui partagent une source, l’annulation du recadrage au clavier, le déplacement du choix, la confirmation de la correction, la sauvegarde et les images imprimables après réouverture.
 
 ### Symétries axiales et centrales en A4
 

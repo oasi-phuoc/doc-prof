@@ -15,6 +15,17 @@ export function useWorksheetImageSources(): Record<string, string> {
   return useContext(ImageContext).replacements
 }
 
+function imageOverrideKey(src: string, replacements: Record<string, string>) {
+  const alias = logistiqueArchiveImageAlias(src)
+  return alias && !Object.hasOwn(replacements, src) && Object.hasOwn(replacements, alias) ? alias : src
+}
+
+export function useWorksheetImageSource(src: string): string {
+  const sources = useWorksheetImageSources()
+  const key = src && imageOverrideKey(src, sources)
+  return key ? logistiqueRasterImagePath(sources[key] ?? key) : ''
+}
+
 export function WorksheetPrintImages({ sources, children }: { sources: Record<string, string>; children: ReactNode }) {
   return <ImageContext.Provider value={{ enabled: false, replacements: sources, edit: () => {} }}>{children}</ImageContext.Provider>
 }
@@ -70,6 +81,7 @@ export function WorksheetImageProvider({ enabled, overrides, onChange, children 
         }}
         uploadAccept={LIBRE_IMAGE_ACCEPT}
         uploadLabel="Importer une image"
+        durableUpload
         uploadError={error}
       />
     </ImageContext.Provider>
@@ -81,9 +93,7 @@ export function WorksheetImage({ editable = true, applyOverrides = true, src, al
   ImgHTMLAttributes<HTMLImageElement> & { editable?: boolean; applyOverrides?: boolean }) {
   const editor = useContext(ImageContext)
   const canEdit = editor.enabled && editable && Boolean(src) && !/^Audio\b/i.test(alt ?? '') && !/qr|game-card-border/.test(className ?? '')
-  const alias = src && logistiqueArchiveImageAlias(src)
-  const overrideKey = src && applyOverrides && !Object.hasOwn(editor.replacements, src) &&
-    alias && Object.hasOwn(editor.replacements, alias) ? alias : src
+  const overrideKey = src && applyOverrides ? imageOverrideKey(src, editor.replacements) : src
   const imageSource = overrideKey && applyOverrides ? editor.replacements[overrideKey] ?? overrideKey : src
   return <><img {...props} src={imageSource && logistiqueRasterImagePath(imageSource)} alt={alt}
     className={`${className ?? ''}${canEdit ? ' is-editable-word-image' : ''}`.trim() || undefined}
