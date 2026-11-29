@@ -412,7 +412,6 @@ async function removeTheoryParts(context) {
   for (const config of [
     { domain: 'géométrie', topic: 'glossaire-geometrie', exerciseType: 'glossaire-geometrie-mots' },
     { domain: 'logistique-afp', topic: 'log-afp-theme-100', exerciseType: 'log-afp-101-glossaire' },
-    { domain: 'société', topic: 'societe-voisins', exerciseType: 'societe-voisins-lexique' },
   ]) {
     const page = await context.newPage()
     await openFiche(page, theoryRecipe(config), false)
@@ -420,6 +419,16 @@ async function removeTheoryParts(context) {
     assert.equal(await panel.getByRole('button', { name: /^Retirer / }).count(), 0)
     await page.close()
   }
+  const vocabulary = await context.newPage()
+  await openFiche(vocabulary, theoryRecipe({
+    domain: 'société', topic: 'societe-voisins', exerciseType: 'societe-voisins-lexique',
+  }), false)
+  const vocabularyEditor = vocabulary.locator('#activity-editor')
+  await vocabularyEditor.locator('summary').filter({ hasText: /^1\. / }).first().click()
+  await vocabularyEditor.getByRole('textbox', { name: 'Mot ou expression' }).first().fill('un poste-frontière')
+  assert.match(await vocabulary.locator('.print-only-sheets').textContent(), /un poste-frontière/)
+  assert.equal(await vocabularyEditor.getByRole('button', { name: /^Retirer / }).count(), 0)
+  await vocabulary.close()
 }
 
 async function alphaStoryReading(context) {

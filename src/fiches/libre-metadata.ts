@@ -94,6 +94,12 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
   }
   function validActivity(block: unknown) {
     if (!record(block) || !validTcfMetadata(block.tcfExercise)) return false
+    if (block.societeCoStatements !== undefined) {
+      const statements = block.societeCoStatements
+      if (!Array.isArray(statements) || statements.length !== 3 || statements.some((statement) =>
+        !record(statement) || !validId(statement.id) || typeof statement.text !== 'string' ||
+        typeof statement.correct !== 'boolean' || typeof statement.evidence !== 'string')) return false
+    }
     if (block.grammarScenarioExercises !== undefined &&
       (!record(block.grammarScenarioExercises) || Object.entries(block.grammarScenarioExercises).some(([id, value]) =>
         !validId(id) || !record(value) || value.id !== id || !record(value.support) ||

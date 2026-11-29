@@ -22,7 +22,7 @@ import { tpfPlacementTask } from '@/tcf/tpf-placement'
  * Tirage maths purs → `./generate-items` ; colonnes → `./column-arith`.
  */
 import { tryGenerateAlgebraBatch } from './algebra'
-import { defaultPage, exerciseTypeById, topicById } from './catalog'
+import { exerciseTypeById, topicById } from './catalog'
 import { numberRangeFrom } from './difficulty'
 import { generateConstruire } from './coord-construire'
 import { generateDroites } from './coord-droites'
@@ -462,11 +462,8 @@ export function buildPage(
   worksheetSeed = seed,
   logistiqueEvaluation = true,
 ): WorksheetPage {
-  const societyDefault = config.domain === 'société' ? defaultPage('société') : undefined
   // CE « Lire des instructions » : 1 document = 1 exercice (pas 2 docs dans le même).
-  const page: PageConfig = societyDefault && config.exerciseType !== societyDefault.exerciseType
-    ? societyDefault
-    : expandTcfInstructionDocuments(config, seed)
+  const page = expandTcfInstructionDocuments(config, seed)
   const blocksIn = pageBlocks(page)
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = blocksIn.map((block, index) => {

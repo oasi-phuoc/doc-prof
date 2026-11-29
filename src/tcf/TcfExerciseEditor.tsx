@@ -1174,6 +1174,7 @@ export function TcfExerciseEditor({
   questionCount,
   fallbackExercise,
   fixedSource = false,
+  hideQuestions = false,
   variant = 'tcf',
   live = false,
   scored = true,
@@ -1191,16 +1192,17 @@ export function TcfExerciseEditor({
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
   fixedSource?: boolean
-  variant?: 'tcf' | 'grammaire' | 'santé'
+  hideQuestions?: boolean
+  variant?: 'tcf' | 'grammaire' | 'activité'
   live?: boolean
   scored?: boolean
   onChange: (patch: EditorPatch) => void
   onReroll?: () => void
 }) {
   const isGrammaire = variant === 'grammaire'
-  const isSante = variant === 'santé'
-  const hasNativeSource = isGrammaire || isSante
-  const restrictSource = isSante || fixedSource
+  const isActivity = variant === 'activité'
+  const hasNativeSource = isGrammaire || isActivity
+  const restrictSource = isActivity || fixedSource
   const slot = tcfSlotByTypeId[typeId]
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
@@ -1214,7 +1216,7 @@ export function TcfExerciseEditor({
         : TCF_TYPES.filter((t) => t.competence === slot?.competence),
     [slot, isGrammaire],
   )
-  const edited = edits != null && (isGrammaire || (isSante
+  const edited = edits != null && (isGrammaire || (isActivity
     ? edits.id === fallbackExercise?.id && edits.competence === fallbackExercise.competence &&
       edits.type_exercice === fallbackExercise.type_exercice
     : slot != null && edits.competence === slot.competence))
@@ -1275,12 +1277,12 @@ export function TcfExerciseEditor({
     () =>
       current
         ? validateTcfExercise(current, {
-            allowVariableAudioCount: current.type_exercice === 'six_courts' && (edited || isSante),
+            allowVariableAudioCount: current.type_exercice === 'six_courts' && (edited || isActivity),
             scenarioAudioPaths:
               current.type_exercice === 'association_images' ? scenarioAudioPaths : undefined,
           })
         : null,
-    [current, scenarioAudioPaths, edited, isSante],
+    [current, scenarioAudioPaths, edited, isActivity],
   )
 
   if (!current || (!hasNativeSource && !slot)) return null
@@ -1571,7 +1573,7 @@ export function TcfExerciseEditor({
               </>}
             </>
           ) : null}
-          {usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
+          {!hideQuestions && usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
             <>
               <b>Questions ({exercise.questions.length})</b>
               {exercise.questions.map((q, i) => (

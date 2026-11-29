@@ -115,6 +115,9 @@ export function usePageConfig({
     let patch = writesNativePayload(editorProfile, change)
       ? { ...change, libreItems: undefined, libreInstruction: undefined }
       : change
+    if (patch.exerciseType && patch.exerciseType !== activeBlock.exerciseType && activeBlock.societeCoStatements) {
+      patch = { ...patch, societeCoStatements: undefined }
+    }
     const releasesTcf = Object.hasOwn(patch, 'tcfExercise') && patch.tcfExercise === undefined
     if (hasLockedItems(activeBlock) && (patch.exerciseType !== undefined || releasesTcf)) {
       if (!window.confirm('Remplacer cette activité et ses questions verrouillées ?')) return

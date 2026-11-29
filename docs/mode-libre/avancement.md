@@ -32,7 +32,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L3 — Mathématiques et tests | En cours | Calculs en ligne, opérations posées, conversions, repérage, comparaison, tri, leçons et glossaires de mathématiques, choix dans la banque de Logique. Raccorder les autres familles mathématiques et les activités restantes des évaluations TPM / TCM. |
 | L4 — Autres profils imprimables | En cours | Les 707 contextes d’Alphabétisation, les 45 contextes de Gattegno et les contextes générables de Soutien FR sont raccordés en A4, ainsi que la calligraphie et les cartes. Poursuivre les vérifications par profil et par format papier. |
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
-| L6 — Société et Logistique AFP/CFC | En cours | Édition des références structurées et questions simples en A4. Conservation des références modifiées au passage en double A5. Poursuivre les formats structurés, les activités mixtes et la mesure papier sur les autres modules. |
+| L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
 | L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM. Les vérifications par profil et les barèmes standard restent à poursuivre. |
 
@@ -149,6 +149,16 @@ Le même parcours importe aussi un PNG et vérifie que le rejet d’un fichier i
 `LIBRE_TEST_URL=http://127.0.0.1:3170 node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception performances` mesure trois opérations en Chromium. Le 95ᵉ centile est de 94,93 ms pour la saisie et le corrigé sur une fiche de huit additions, de 601,21 ms pour le recalcul jusqu’à l’image chargée d’une règle graduée, et de 63,18 ms pour la mise à jour et le contrôle de pagination d’un atelier illustré de deux pages. Le focus est conservé sur les 48 saisies. Une exécution précédente avec d’autres tests simultanés a atteint 238,45 ms sur le calcul. La mesure en conditions formateur reste à faire.
 
 Les essais de repérage et de symétrie mesurent les images effectivement imprimées. Un repère de lecture de droites nominalement large de 171 mm est ajusté à 168,94 mm pour tenir entre les marges. Les quatre variantes de symétrie atteignent la largeur demandée à 0,6 mm près dans les cas testés.
+
+### Société suisse en A4
+
+Le générateur respecte le thème et le type sélectionnés sur chaque fiche de Société suisse. L’ancienne recette sur les devoirs civiques ouvre le thème Participation. Les recettes qui contiennent des questions déjà personnalisées gardent ces questions et leur éditeur.
+
+Les 60 activités de compréhension ou de production donnent accès à leur support, aux questions et aux champs de correction applicables. La compréhension orale conserve les modifications en passant de Questions à Vrai ou faux. Les trois affirmations, leur réponse et leur justification sont éditables. Le lexique réutilise l’éditeur de cartes illustrées.
+
+`node --test tests/mode-libre/societe.test.mjs` vérifie la génération des types du catalogue, y compris l’atlas, et la conservation des supports personnalisés sur les 60 activités de communication. `BASE_URL=http://127.0.0.1:3174 node tests/mode-libre/societe-browser.mjs` vérifie les quatre compétences, les deux présentations de compréhension orale, l’annulation et la réouverture des recettes.
+
+L’audit renouvelé compte 100 contextes de Société générables. Sur les 5 096 contextes recensés dans tous les domaines, les 5 056 contextes générables ont un profil A4 et la génération ne relève aucune erreur. Les 14 recettes témoins se rouvrent.
 
 ### Symétries axiales et centrales en A4
 

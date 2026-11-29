@@ -37,6 +37,9 @@ import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreE
 import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
+import { societeExerciseForType } from '@/societe/generate'
+import { listeningStatements } from '@/societe/ecoute'
+import { isSocieteVocabType } from '@/societe/types'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
@@ -70,6 +73,7 @@ type LibreActivityEditorProps = {
   livePhrase: boolean
   liveAcm: boolean
   liveSante: boolean
+  liveSociete: boolean
   liveTcfInformation: boolean
   liveGrammarScenario: boolean
   onGrammarStage: (stage: number) => void
@@ -141,6 +145,7 @@ export function LibreActivityEditor({
   livePhrase,
   liveAcm,
   liveSante,
+  liveSociete,
   liveTcfInformation,
   liveGrammarScenario,
   onGrammarStage,
@@ -250,7 +255,11 @@ export function LibreActivityEditor({
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
-  const sante = liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
+  const communication = liveSociete && !activeBlock.libreItems?.length ? societeExerciseForType(activeBlock.exerciseType)
+    : liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
+  const societeTrueFalse = liveSociete && communication?.competence === 'CO' && activeBlock.grammarCoFormat === 'true-false'
+  const statements = societeTrueFalse ? activeBlock.societeCoStatements ??
+    listeningStatements(activeBlock.exerciseType.slice('societe-'.length, -'-co'.length)) : undefined
   const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
@@ -589,9 +598,27 @@ export function LibreActivityEditor({
           onChange={(patch) => updatePage(patch)}
         />
       ) : null}
-      {sante && <TcfExerciseEditor variant="santé" live scored={evalMode} niveau={sante.niveau}
-        typeId={activeBlock.exerciseType} exercise={activeBlock.tcfExercise} fallbackExercise={sante}
+      {communication && <TcfExerciseEditor variant="activité" live scored={evalMode} niveau={communication.niveau}
+        typeId={activeBlock.exerciseType} exercise={activeBlock.tcfExercise} fallbackExercise={communication}
+        hideQuestions={societeTrueFalse}
         onChange={(patch) => updatePage({ ...patch, libreItems: undefined, libreInstruction: undefined })} />}
+      {statements && <section className="quad-libre-block" aria-label="Affirmations vrai ou faux">
+        {statements.map((statement, index) => {
+          const update = (patch: Partial<typeof statement>) => updatePage({
+            societeCoStatements: statements.map((entry, position) => position === index ? { ...entry, ...patch } : entry),
+          })
+          return <fieldset key={statement.id} className="tcf-question-editor">
+            <legend>Affirmation {index + 1}</legend>
+            <TextField label="Énoncé" value={statement.text} onChange={(text) => update({ text })} />
+            <SelectBox label="Réponse" value={statement.correct ? 'vrai' : 'faux'}
+              onChange={(value) => update({ correct: value === 'vrai' })}>
+              <option value="vrai">Vrai</option>
+              <option value="faux">Faux</option>
+            </SelectBox>
+            <TextField label="Justification" value={statement.evidence} onChange={(evidence) => update({ evidence })} />
+          </fieldset>
+        })}
+      </section>}
       {scenario && stage && (
         <section aria-label={stage.title}>
           <SelectBox label="Étape du parcours" value={String(stageIndex)} onChange={(value) => onGrammarStage(Number(value))}>
@@ -613,7 +640,7 @@ export function LibreActivityEditor({
           key={editedActivityId}
           items={identifyItems(grammarWordVocab.items, editedActivityId)}
           instruction={grammarWordVocab.instruction}
-          onChange={editActivityItems}
+          onChange={(items, instruction) => editActivityItems(items, instruction, isSocieteVocabType(activeBlock.exerciseType))}
           onRegenerate={onRegenerateBlock && wordVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
             grammarWordVocab.items.every((item) => item.grammarWordVocab?.id !== card?.id))
             ? (id) => onRegenerateBlock(safeBlockIndex, undefined, id) : undefined}
@@ -646,6 +673,7 @@ export function LibreActivityEditor({
       !isPhraseDomain &&
       !liveAcm &&
       !liveSante &&
+      !communication &&
       !liveGrammarScenario &&
       !grammarWordVocab &&
       !isCalliDomain &&

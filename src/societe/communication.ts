@@ -5,7 +5,7 @@ import type { TcfExercise, TcfNiveau } from '@/tcf/types'
 import { listeningStatements } from './ecoute'
 import type { SocieteImage, SocieteNiveau, SocieteProduction, SocieteUnite } from './types'
 
-type Competence = 'ce' | 'co' | 'po' | 'pe'
+export type SocieteCompetence = 'ce' | 'co' | 'po' | 'pe'
 
 const niveaux: Record<SocieteNiveau, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
 const lignes: Record<SocieteNiveau, number> = { A1: 4, A2: 6, B1: 9 }
@@ -14,9 +14,9 @@ function productionPrompt({ consigne, actions }: SocieteProduction): string {
   return [consigne, ...actions.map((action) => `• ${action}`)].join('\n')
 }
 
-function communicationExercise(
+export function societeCommunicationExercise(
   unit: SocieteUnite,
-  kind: Competence,
+  kind: SocieteCompetence,
   context: SocieteImage | undefined,
   documentImage: SocieteImage | undefined,
   listeningImage: SocieteImage | undefined,
@@ -81,17 +81,14 @@ function communicationExercise(
 
 export function societeCommunicationItems(
   unit: SocieteUnite,
-  kind: Competence,
+  exercise: TcfExercise,
   config: PageConfig,
   rng: Rng,
-  context: SocieteImage | undefined,
-  documentImage: SocieteImage | undefined,
-  listeningImage: SocieteImage | undefined,
 ): MathItem[] {
-  const exercise = communicationExercise(unit, kind, context, documentImage, listeningImage)
   return ficheCommunicationItems(exercise, config, rng, {
     reference: 'Société suisse',
     writingLines: lignes[unit.niveau],
-    statements: kind === 'co' ? listeningStatements(unit.id) : undefined,
+    statements: exercise.competence === 'CO'
+      ? config.societeCoStatements ?? listeningStatements(unit.id) : undefined,
   })
 }

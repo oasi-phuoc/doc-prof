@@ -81,6 +81,7 @@ import {
 } from '@/components/math/PrintDocumentChrome'
 import { defaultPage, exerciseTypeById } from '@/math/catalog'
 import { joinCalliLines } from '@/calligraphie/defaults'
+import { isSocieteCoType } from '@/societe/types'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { phraseSelection } from '@/francais/phrase-options'
 import { isPhraseThemeId } from '@/francais/phrase-themes'
@@ -609,7 +610,8 @@ export function GeneratorPage({
   }
 
   const correctionsToReview = pages.some((page) => pageBlocks(page)
-    .some(({ tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }) => hasTcfCorrectionsToReview(tcfExercise) ||
+    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }) =>
+      (!(isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false') && hasTcfCorrectionsToReview(tcfExercise)) ||
       Boolean(grammarSnapshot?.libreCorrectionsPending?.length) ||
       coordQuestionsLibre?.some((question) => question.correctionPending) ||
       libreItems?.some((item) => item.libreCorrectionPending) ||
@@ -625,9 +627,12 @@ export function GeneratorPage({
           !parts.some((part) => 't' in part && /\p{L}/u.test(part.t)))
       return !item.prompt?.trim()
     }
-    if (pages.some((page) => pageBlocks(page).some(({ tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => isTcfSubjectIncomplete(tcfExercise) ||
-      coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
-      libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)))) {
+    if (pages.some((page) => pageBlocks(page).some(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => {
+      const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
+        ? societeCoStatements?.some((statement) => !statement.text.trim()) : isTcfSubjectIncomplete(tcfExercise)
+      return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
+        libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
+    }))) {
       window.alert('Une question ou un support est incomplet. Complétez le contenu concerné avant d’imprimer.')
       return
     }
@@ -1064,6 +1069,7 @@ export function GeneratorPage({
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
                 liveSante={activeProfile === 'activite-sante'}
+                liveSociete={activeProfile === 'activite-societe'}
                 liveTcfInformation={activeProfile === 'informations-tcf'}
                 grammarWordVocab={activeProfile === 'vocabulaire-illustre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 liveGrammarScenario={activeProfile === 'parcours-grammaire'}

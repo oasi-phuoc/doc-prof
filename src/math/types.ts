@@ -1104,6 +1104,7 @@ export type ExerciseBlock = {
   grammarCoLevel?: 'A1' | 'A2'
   grammarCoAudioId?: string
   grammarCoFormat?: 'questions' | 'true-false'
+  societeCoStatements?: import('@/grammaire/exercises/co-true-false').GrammarCoStatement[]
   grammarVocabRecall?: boolean
   completionPresentation?: 'choice' | 'gap'
   /** Additive non-CO curriculum. Absence preserves the historical generator. */

@@ -4,7 +4,7 @@ import type { MathItem, PageConfig } from '@/math/types'
 import { completionFicheItems } from '@/grammaire/exercises/completion-fiche'
 import { CANTONS, CARTE_ACTIVITES, GALERIES_ATLAS, LISTE_CANTONS_ID, imageVue } from './atlas'
 import { SOCIETE_KINDS } from './catalog'
-import { societeCommunicationItems } from './communication'
+import { societeCommunicationExercise, societeCommunicationItems, type SocieteCompetence } from './communication'
 import { normalizeSocieteBlock } from './legacy'
 import { SOCIETE_UNITS } from './parcours'
 import { theoriesIllustrees } from './parcours/theorie-illustree'
@@ -104,6 +104,20 @@ function atlasBlock(exerciseType: string, config: PageConfig, rng: Rng): { instr
 
 const contexteEcoute = new Set(['voisins', 'paysages', 'commune', 'transports', 'logement', 'formation', 'salaire'])
 
+function communicationSource(unit: SocieteUnite, kind: SocieteCompetence) {
+  const lecon = theoriesIllustrees[unit.id]
+  const image = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
+  return societeCommunicationExercise(unit, kind, image, unit.document.image ?? lecon.exemple[0],
+    contexteEcoute.has(unit.id) ? image : undefined)
+}
+
+export function societeExerciseForType(typeId: string) {
+  const match = /^societe-(.+)-(ce|co|po|pe)$/.exec(typeId)
+  if (!match) return undefined
+  const unit = units.get(match[1])
+  return unit ? communicationSource(unit, match[2] as SocieteCompetence) : undefined
+}
+
 export function tryGenerateSocieteBlock(config: PageConfig, rng: Rng): { instruction: string; items: MathItem[] } | null {
   if (!isSocieteType(config.exerciseType)) return null
   const { exerciseType } = normalizeSocieteBlock(config)
@@ -116,11 +130,9 @@ export function tryGenerateSocieteBlock(config: PageConfig, rng: Rng): { instruc
   const type = SOCIETE_KINDS.find(([candidate]) => candidate === kind)
   if (!unit || !type) return null
   const formatVraiFaux = kind === 'co' && config.grammarCoFormat === 'true-false'
-  const instruction = kind === 'theorie' ? unit.titre : formatVraiFaux
+  let instruction = kind === 'theorie' ? unit.titre : formatVraiFaux
     ? 'Écoutez l’enregistrement. Pour chaque phrase, cochez Vrai ou Faux.'
     : type[2]
-  const lecon = theoriesIllustrees[id]
-  const imageActivite = lecon.contexte[0] ?? unit.image ?? lecon.exemple[0]
   let items: MathItem[]
   switch (kind) {
     case 'theorie':
@@ -136,12 +148,15 @@ export function tryGenerateSocieteBlock(config: PageConfig, rng: Rng): { instruc
     case 'ce':
     case 'co':
     case 'po':
-    case 'pe':
-      items = societeCommunicationItems(
-        unit, kind, config, rng, imageActivite, unit.document.image ?? lecon.exemple[0],
-        contexteEcoute.has(id) ? imageActivite : undefined,
-      )
+    case 'pe': {
+      const source = communicationSource(unit, kind)
+      const edited = config.tcfExercise
+      const exercise = edited?.id === source.id && edited.competence === source.competence &&
+        edited.type_exercice === source.type_exercice ? edited : source
+      instruction = exercise.consigne ?? instruction
+      items = societeCommunicationItems(unit, exercise, config, rng)
       break
+    }
     default:
       return null
   }

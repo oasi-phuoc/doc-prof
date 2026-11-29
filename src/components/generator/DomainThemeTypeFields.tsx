@@ -586,7 +586,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(isGrammaireDomain && availableTrueFalse > 0) || fixedListening ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarCoFormat ?? 'questions'}
                   onChange={(value) => updatePage({
-                    ...clearLibreContentFreeze(),
+                    ...(isSocieteCoType(activeBlock.exerciseType) ? { libreItems: undefined, libreInstruction: undefined } : clearLibreContentFreeze()),
                     grammarCoFormat: value === 'true-false' ? 'true-false' : 'questions',
                     count: fixedListening ? activeBlock.count : Math.min(activeBlock.count, value === 'true-false' ? availableTrueFalse : (selectedGrammarCoAudio?.exercise.questions.length ?? 1)),
                     tcfPageBreakAfter: undefined,

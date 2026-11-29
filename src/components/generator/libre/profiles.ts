@@ -16,7 +16,7 @@ import { isWordVocabType } from '@/grammaire/exercises/word-vocab'
 import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curriculum/types'
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
-import { isSocieteTheoryType, isSocieteType } from '@/societe/types'
+import { isSocieteTheoryType, isSocieteType, isSocieteVocabType } from '@/societe/types'
 import { isSanteExerciseType, isSanteTheoryType } from '@/sante/catalog'
 import { isLogiqueType } from '@/logique/types'
 import { isReperageCadrans, isReperageConstruire, isReperageDroites, isReperageFormes } from '@/math/coord-reperage'
@@ -105,6 +105,10 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && ACM_LIBRE_THEMES.has(getAcmActivity(exerciseType)?.theme ?? '')) return 'activite-manuelle'
   if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
+  if (domain === 'société' && format === 'a4-portrait') {
+    if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'
+    if (isSocieteVocabType(exerciseType)) return 'vocabulaire-illustre'
+  }
   if (format === 'a4-portrait' && domain === 'grammaire') {
     if (grammarScenarioFor(exerciseType)) return 'parcours-grammaire'
     if (isGrammarOralVisualType(exerciseType)) return 'oral-grammaire'
@@ -194,7 +198,8 @@ type LiveEditorProfile = ReturnType<typeof liveEditorProfile>
 
 export function isTcfLiveProfile(profile: LiveEditorProfile): boolean {
   return profile === 'document' || profile === 'audio-qcm' || profile === 'audio-grammaire' ||
-    profile === 'production-ecrite' || profile === 'production-orale' || profile === 'activite-sante' || profile === 'oral-grammaire'
+    profile === 'production-ecrite' || profile === 'production-orale' || profile === 'activite-sante' ||
+    profile === 'activite-societe' || profile === 'oral-grammaire'
 }
 
 export function isCalculationProfile(profile: LiveEditorProfile): boolean {
