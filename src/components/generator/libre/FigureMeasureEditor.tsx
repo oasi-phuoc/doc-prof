@@ -121,7 +121,7 @@ export function FigureMeasureEditor({ type, difficulty, items, instruction, fiel
             <div className="libre-unit-actions">
               <button type="button" className="button small secondary" aria-pressed={Boolean(item.libreLocked)}
                 aria-label={`Verrou de la question ${index + 1}`} onClick={() => update(index, { ...item, libreLocked: !item.libreLocked })}>
-                {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
+                Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
               </button>
               {item.libreId && !item.libreLocked && (
                 <button type="button" className="button small secondary" onClick={() => regenerate(item.libreId)}>Autre question</button>

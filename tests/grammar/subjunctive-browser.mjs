@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -16,7 +17,7 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  await page.getByRole('button',{name:label,exact:true}).click()
+  await generatorButton(page, label).click()
   await page.getByRole('option',{name:option,exact:true}).click()
  }
  const setCount=async(n)=>{
@@ -28,7 +29,7 @@ try {
  await choose('Domaine','Grammaire');await choose('Thème','Exprimer quelque chose')
  await choose('Sous-thème','Le subjonctif (emplois principaux)')
  await choose('Type d’exercice','Employer le subjonctif')
- const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+ const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
  assert.equal(await level.textContent(),'B1')
  for(const [type,presentation,label] of [
   ['qcm-conj','choice','Employer le subjonctif'],['qcm-conj','gap','Employer le subjonctif'],
@@ -37,7 +38,7 @@ try {
  ]) {
   await page.emulateMedia({media:'screen'});await choose('Type d’exercice',label)
   if(await level.textContent()!=='B1')await choose('Niveau de grammaire','B1')
-  await page.getByRole('button',{name:'Niveau de grammaire',exact:true}).click()
+  await generatorButton(page, 'Niveau de grammaire').click()
   assert.equal(await page.getByRole('option',{name:'A2',exact:true}).count(),0)
   await page.keyboard.press('Escape')
   if(presentation==='choice'||presentation==='gap')await page.getByRole('button',{name:presentation==='choice'?'QCM':'Lacune',exact:true}).click()

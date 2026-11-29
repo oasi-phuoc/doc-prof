@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,7 +16,7 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  const control=page.getByRole('button',{name:label,exact:true})
+  const control=generatorButton(page, label)
   if(await control.locator('.select-control-value').textContent()===option)return
   await control.click()
   await page.getByRole('option',{name:option,exact:true}).click()
@@ -25,7 +26,7 @@ try {
  for(const [sub,subLabel,qLabel] of [['aller-destination','Aller','Indiquer la destination'],['er','Verbes en -er','Conjuguer en -er']]) {
   await choose('Sous-thème',subLabel)
   await choose('Type d’exercice',qLabel)
-  const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+  const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
   assert.equal(await level.textContent(),'A1')
   const offerings=[['choice',qLabel],['gap',qLabel],['correct','Corriger l’erreur'],['order','Mots dans l’ordre'],['transform','Transformer une phrase']]
   if(sub==='aller-destination')offerings.push(['open-oral','Dire où l’on va'])
@@ -37,8 +38,8 @@ try {
    await count.fill('50');await count.blur()
    await page.waitForTimeout(150)
    assert.equal(await count.inputValue(),'50')
-   assert.equal(await page.getByRole('button',{name:'Sous-thème',exact:true}).locator('.select-control-value').textContent(),subLabel)
-   assert.equal(await page.getByRole('button',{name:'Type d’exercice',exact:true}).locator('.select-control-value').textContent(),label)
+   assert.equal(await generatorButton(page, 'Sous-thème').locator('.select-control-value').textContent(),subLabel)
+   assert.equal(await generatorButton(page, 'Type d’exercice').locator('.select-control-value').textContent(),label)
    const hintCount=await page.locator('.a4-frame .grammar-verb-hint,.a4-frame .phrase-verb-hint').count()
    assert(sub==='er'?hintCount>0:hintCount===0,`Infinitive hint contract: ${sub}/${presentation}`)
    await page.emulateMedia({media:'print'})

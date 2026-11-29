@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import {gameControl} from './browser-actions.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -25,11 +26,11 @@ const results = [], errors = []
 const button = (page, name) => gameControl(page,name)
 const preview = (page) => page.locator('.sheet-stage:not(.print-only-sheets) .worksheet-sheet:visible').first()
 async function select(page, label, value) {
-  await gameControl(page,label).click()
+  await generatorButton(page, label).click()
   await page.getByRole('option', { name: value, exact: true }).click()
-  await gameControl(page,label).getByText(value, { exact: true }).waitFor()
+  await generatorButton(page, label).getByText(value, { exact: true }).waitFor()
   // The historical colour fixture chooses its format explicitly; S-V-C is now first.
-  if(label==='Thème'){await button(page,'Type d’exercice').click();await page.getByRole('option',{name:/^Colorier /}).click()}
+  if(label==='Thème'){await generatorButton(page, 'Type d’exercice').click();await page.getByRole('option',{name:/^Colorier /}).click()}
 }
 async function countInPreview(page, selector, count) {
   await page.waitForFunction(({ selector, count }) => document.querySelector('.sheet-stage:not(.print-only-sheets) .worksheet-sheet')?.querySelectorAll(selector).length === count, { selector, count })

@@ -59,7 +59,7 @@ export function LogicEditor({ items, type, instruction, onInstruction, onChange,
                 <div className="libre-unit-actions">
                   <button type="button" className="button secondary small" aria-pressed={Boolean(item.libreLocked)}
                     aria-label={`Verrou de la question ${position + 1}`} onClick={() => update(position, { ...item, libreLocked: !item.libreLocked })}>
-                    {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
+                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
                   </button>
                   {item.libreId && !item.libreLocked && (
                     <button type="button" className="button secondary small" onClick={() => onRegenerate(item.libreId)}>Autre question</button>

@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
@@ -59,7 +60,7 @@ try {
   })
 
   async function select(label, choice) {
-    await page.getByRole('button', { name: label, exact: true }).click()
+    await generatorButton(page, label).click()
     await page.getByRole('option', { name: choice, exact: true }).click()
   }
 
@@ -97,7 +98,7 @@ try {
     })
     assert(reserve >= 25, `Le calcul tient dans la zone A4 en ${diploma} : ${reserve}px`)
 
-    await page.getByRole('button', { name: 'Type d’exercice', exact: true }).click()
+    await generatorButton(page, 'Type d’exercice').click()
     const check = page.getByRole('option', { name: /^Vérification des connaissances/ })
     assert.equal(await check.isDisabled(), false)
     assert.equal(await check.innerText(), diploma === 'AFP'
@@ -575,7 +576,7 @@ try {
   for (const diploma of ['CFC', 'AFP']) {
     await select('Domaine', 'Logistique ' + diploma)
     await select('Thème', '700 — FICO')
-    if (await page.getByRole('button', { name: 'Sous-thème', exact: true }).count()) await select('Sous-thème', "701 — L'inventaire")
+    if (await generatorButton(page, 'Sous-thème').count()) await select('Sous-thème', "701 — L'inventaire")
     await select('Type d’exercice', 'Mathématiques (à compléter)')
     await select('Domaine', 'Logistique Évaluation')
     await select('Format de l’évaluation', 'Histoire suivie')
@@ -623,7 +624,7 @@ try {
     const previous = await slot.getByLabel('Énoncé', { exact: true }).inputValue()
     const chooser = slot.getByRole('button', { name: 'Choisir dans la banque pour la question 1', exact: true })
     await chooser.click()
-    await slot.getByRole('button', { name: 'Nouvelle question', exact: true }).click()
+    await generatorButton(slot, 'Nouvelle question').click()
     const optionList = slot.getByRole('listbox', { name: 'Nouvelle question', exact: true })
     assert.equal(await optionList.getByRole('option', { name: previous, exact: true }).count(), 0)
     if (diploma === 'AFP') assert.equal(await optionList.getByRole('option', { name: 'Quel écart de qualité bloque l’échange ?' }).count(), 0)

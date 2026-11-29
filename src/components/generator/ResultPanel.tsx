@@ -561,7 +561,8 @@ export function ResultPanel({
               </div>
             </div>
             {grammarTheoryItems.length > 0 && <GrammarTheoryReading key={activeConfig} items={grammarTheoryItems} mode={sheetProps.mode} />}
-            <div ref={previewScrollRef} className="sheet-preview-wrap no-print-nav">
+            <div ref={previewScrollRef} className="sheet-preview-wrap no-print-nav"
+              role="region" aria-label="Défilement de l’aperçu" tabIndex={0}>
               <div className="sheet-preview-cluster">
                 <div className={`sheet-preview-row${showCorrectionFollow || showTranscriptionPreview ? ' is-po-stack' : ''}${showPageStack ? ' is-page-stack' : ''}`}>
                   <div className={`sheet-stage${a5Pairs ? ' is-a5-double' : ''}${showPageStack ? ' is-page-stack' : ''}`}>

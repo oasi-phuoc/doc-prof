@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -157,7 +158,7 @@ try {
   await page.close()
   await other.evaluate(storeAccount, 'bob')
   await other.reload()
-  await other.getByRole('button', { name: 'Domaine', exact: true }).waitFor()
+  await generatorButton(other, 'Domaine').waitFor()
   assert.equal(await other.getByText('Brouillons sur cet appareil', { exact: true }).count(), 0)
   assert.equal(await other.locator('#activity-editor').count(), 0)
   await other.getByRole('button', { name: 'Mode libre', exact: true }).click()

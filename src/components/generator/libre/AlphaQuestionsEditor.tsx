@@ -205,7 +205,7 @@ export function AlphaQuestionsEditor({ type, items, instruction, fields, writeFi
                 <div className="libre-unit-actions">
                   <button type="button" className="button small secondary" aria-pressed={Boolean(item.libreLocked)}
                     aria-label={`Verrou de la question ${index + 1}`} onClick={() => update({ ...item, libreLocked: !item.libreLocked })}>
-                    {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
+                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
                   </button>
                   {!item.libreLocked && <button type="button" className="button small secondary" onClick={() => onRegenerate(item.libreId)}>Autre question</button>}
                 </div>

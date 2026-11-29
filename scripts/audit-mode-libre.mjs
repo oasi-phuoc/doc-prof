@@ -1,3 +1,4 @@
+import { generatorButton } from '../tests/generator-controls.mjs'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -185,7 +186,7 @@ async function auditControls() {
           await page.goto(base + '/generateur')
           await page.locator('.a4-frame .worksheet-sheet').first().waitFor()
           async function select(label, choice) {
-            await page.getByRole('button', { name: label, exact: true }).click()
+            await generatorButton(page, label).click()
             await page.getByRole('option', { name: choice, exact: true }).click()
           }
           await select('Domaine', entry.domain)

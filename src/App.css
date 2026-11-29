@@ -49,14 +49,6 @@ body { font-size: 16px; }
   min-width:36px;min-height:36px;padding:8px;line-height:1
 }
 .page-tabs .tab-number,.mode-toggle .tab-number{display:flex;align-items:center;justify-content:center;min-width:1.1em;text-align:center}
-.page-tabs .tab-remove,.mode-toggle .tab-remove{
-  position:absolute;top:-5px;right:-5px;width:16px;height:16px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:999px;background:#fff;border:1px solid var(--line);
-  color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));font-weight:700;line-height:1
-}
-.page-tabs .tab-remove:hover,.mode-toggle .tab-remove:hover{color:var(--purple);border-color:color-mix(in srgb, var(--purple) 35%, #fff)}
-.mode-toggle button.active .tab-remove{background:#fff;color:var(--purple);border-color:transparent}
 .settings-panel .page-structure-actions{order:2}
 .page-structure-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .page-structure-actions .button{flex:1;min-height:40px;padding:8px 12px;font-size:calc(13px * var(--app-font-scale, 1))}
@@ -2176,6 +2168,13 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 }
 .mode-toggle.is-tabs.page-tabs button{
   flex:unset;min-width:0;width:100%
+}
+.mode-toggle.is-tabs.page-tabs .tab-remove{
+  min-width:26px;min-height:36px;padding:0;background:#fff;border:1px solid var(--line)
+}
+.mode-toggle.is-tabs.page-tabs .tab-remove:hover{color:var(--purple);border-color:var(--purple)}
+.select-control:focus-visible,.select-option:focus-visible,.sheet-preview-wrap:focus-visible{
+  outline:2px solid var(--ink);outline-offset:-2px
 }
 .mode-toggle.is-tabs.page-tabs.is-card-tabs{
   grid-template-columns:repeat(auto-fit,minmax(min(100%,86px),1fr))

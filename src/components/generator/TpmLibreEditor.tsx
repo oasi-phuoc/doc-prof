@@ -858,7 +858,7 @@ export function TpmLibreEditor({
                     aria-pressed={Boolean(item.libreLocked)}
                     onClick={() => patch(index, { ...item, libreLocked: !item.libreLocked })}
                   >
-                    {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
+                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
                   </button>
                   {!fixedTest && <details>
                     <summary aria-label={`Actions de la question ${index + 1}`}>⋯</summary>

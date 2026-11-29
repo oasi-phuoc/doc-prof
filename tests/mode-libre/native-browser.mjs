@@ -1,10 +1,11 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
 const server = process.env.BASE_URL ? null : await createServer({ server: { host: '127.0.0.1', port: 0 } })
 let browser
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+const button = (scope, name) => generatorButton(scope, name)
 const preview = (page) => page.locator('.a4-frame .worksheet-sheet').first()
 const tinyPng = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGPU9r7DgA0wYRUdtBIAC9IBYkd6Sd0AAAAASUVORK5CYII=', 'base64')
 

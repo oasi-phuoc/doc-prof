@@ -1,9 +1,10 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
 const server = process.env.BASE_URL ? null : await createServer({ server: { host: '127.0.0.1', port: 0 } })
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+const button = (scope, name) => generatorButton(scope, name)
 let browser
 
 try {

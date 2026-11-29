@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,7 +16,7 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  const control=page.getByRole('button',{name:label,exact:true})
+  const control=generatorButton(page, label)
   if(await control.locator('.select-control-value').textContent()===option)return
   await control.click();await page.getByRole('option',{name:option,exact:true}).click()
  }
@@ -30,7 +31,7 @@ try {
   ['b3','Les remerciements','Remercier et répondre','Compléter merci / s’il vous plaît'],
  ]) {
   await choose('Sous-thème',subLabel);await choose('Type d’exercice',qLabel)
-  const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+  const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
   assert.equal(await level.textContent(),'A1')
   const offers=[]
   if(fillLabel)offers.push(['gap-only',fillLabel])
@@ -46,7 +47,7 @@ try {
    const count=page.getByLabel(presentation==='scenario-set'?'Nombre de situations':'Nombre de questions',{exact:true})
    await count.fill('50');await count.blur()
    await page.waitForFunction(()=>document.querySelectorAll('.a4-frame .layout-grammar').length===50)
-   assert.equal(await page.getByRole('button',{name:'Sous-thème',exact:true}).locator('.select-control-value').textContent(),subLabel)
+   assert.equal(await generatorButton(page, 'Sous-thème').locator('.select-control-value').textContent(),subLabel)
    if(presentation==='choice')await page.waitForFunction(()=>document.querySelectorAll('.a4-frame .grammar-choices').length===50)
    if(['gap','gap-only'].includes(presentation))assert.equal(await page.locator('.a4-frame .grammar-choices').count(),0)
    if(presentation==='match')assert.equal(await page.locator('.a4-frame .grammar-match-columns').count(),50)

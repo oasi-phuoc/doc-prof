@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM et copies des tests de mathématiques et de français. Les essais en conditions formateur restent à mener. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -44,7 +44,15 @@ La bascule conserve le même panneau de gauche. Le mode Libre ajoute l’éditio
 
 En mode simple, une liste à une seule valeur disparaît et les réglages de quantité ou de difficulté suivent les capacités du générateur. Les plages numériques, les modèles de calligraphie et la personnalisation du contenu des jeux sont accessibles dans le mode Libre. Les bornes et les niveaux des types de mathématiques ont été comparés sur trois graines fixes, avec le même contexte de génération. Les réglages de contenu et de présentation qui dépendent d’un support sont affichés selon les unités effectivement rendues.
 
-`tests/mode-libre/layout-browser.mjs` couvre huit largeurs en A4 et deux en double A5, de 320 à 1 920 px. Le parcours vérifie le maintien du panneau, la visibilité des réglages selon l’activité, l’application des options d’impression et d’en-tête et leur annulation. `tests/mode-libre/structured-browser.mjs` vérifie aussi les sauts de page et l’import d’images initiés dans le panneau.
+`tests/mode-libre/layout-browser.mjs` couvre neuf largeurs en A4 et deux en double A5, de 320 à 2 560 px. Le parcours vérifie le maintien du panneau, la visibilité des réglages selon l’activité, l’application des options d’impression et d’en-tête et leur annulation. `tests/mode-libre/structured-browser.mjs` vérifie aussi les sauts de page et l’import d’images initiés dans le panneau.
+
+#### Navigation au clavier et au toucher
+
+Les listes annoncent le champ et sa valeur. Les flèches parcourent les options disponibles, Début et Fin ouvrent l’accès aux extrémités, et Échap ramène le focus au champ. Les boutons de retrait des pages et exercices sont distincts des boutons de sélection. En mode Libre, le défilement de l’aperçu est accessible au clavier. Le retour depuis l’aperçu sur téléphone restaure le dernier champ, et la fermeture du panneau revient au bouton Mode libre.
+
+`tests/mode-libre/accessibility-browser.mjs` vérifie ces parcours et passe six audits axe-core WCAG 2.2 AA à 1 366 px et 320 px. Les états testés couvrent notamment les listes ouvertes au clavier, le verrou annoncé et l’aperçu tactile. Les vérifications avec un lecteur d’écran et des formateurs restent ouvertes.
+
+La suite Logistique passe 69 tests de génération et de compatibilité des recettes. Le contrôle de pagination de Grammaire passe sur 618 variantes avec conservation de l’ordre, des supports et des sauts manuels. Le parcours historique du lot Action vérifie encore une répartition automatique des longues fiches, alors que la pagination active repose sur les sauts posés par l’enseignant. [Décision de pagination en Grammaire](../grammaire/implementation/pagination-manuelle-20261124.md)
 
 L’inventaire de la version intégrée `e500ef9e` compte 4 272 contextes, dont 4 233 générables avec les pilotes, 36 masqués et trois domaines en attente de contenu. Il compte 852 contextes générables à raccorder en A4 et 2 134 en double A5. Les suites unitaires de métadonnées, de génération et de droits totalisent 47 réussites. Les dix recettes témoins conservent le contenu et les données libres après réouverture.
 

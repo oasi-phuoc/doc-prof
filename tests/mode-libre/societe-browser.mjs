@@ -1,9 +1,10 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
-const button = (scope, name) => scope.getByRole('button', { name, exact: true })
+const button = (scope, name) => generatorButton(scope, name)
 
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } })

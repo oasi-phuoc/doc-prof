@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,14 +16,14 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  const control=page.getByRole('button',{name:label,exact:true})
+  const control=generatorButton(page, label)
   if(await control.locator('.select-control-value').textContent()===option)return
   await control.click();await page.getByRole('option',{name:option,exact:true}).click()
  }
  await page.goto(base+'/generateur',{waitUntil:'networkidle',timeout:120000})
  await choose('Domaine','Grammaire');await choose('Thème','Conjuguer au présent');await choose('Sous-thème','Autres négations')
  await choose('Type d’exercice','Choisir une autre négation')
- const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+ const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
  assert.equal(await level.textContent(),'A1')
  await choose('Niveau de grammaire','A1');await page.getByRole('button',{name:'Lacune',exact:true}).click()
  await choose('Niveau de grammaire','A2')
@@ -40,13 +41,13 @@ try {
   if(['choice','gap'].includes(presentation))await page.getByRole('button',{name:presentation==='choice'?'QCM':'Lacune',exact:true}).click()
   if(presentation==='order')await page.getByRole('group',{name:'Forme des phrases',exact:true}).getByRole('button',{name:'Négative',exact:true}).click()
   if(['correct','transform'].includes(presentation)) {
-   await page.getByRole('button',{name:'Niveau de grammaire',exact:true}).click()
+   await generatorButton(page, 'Niveau de grammaire').click()
    assert.equal(await page.getByRole('option',{name:'A1',exact:true}).count(),0)
    await page.keyboard.press('Escape')
   }
   const count=page.getByLabel('Nombre de questions',{exact:true});await count.fill('50');await count.blur()
   await page.waitForFunction(()=>document.querySelectorAll('.a4-frame .layout-grammar').length===50)
-  assert.equal(await page.getByRole('button',{name:'Sous-thème',exact:true}).locator('.select-control-value').textContent(),'Autres négations')
+  assert.equal(await generatorButton(page, 'Sous-thème').locator('.select-control-value').textContent(),'Autres négations')
   if(['choice','gap'].includes(presentation))assert.equal(await page.locator('.a4-frame .grammar-cue').count(),50)
   await page.emulateMedia({media:'print'})
   const boxes=await page.locator('.print-only-sheets .worksheet-sheet').evaluateAll(sheets=>sheets.filter(s=>s.getBoundingClientRect().height>0).map(s=>{

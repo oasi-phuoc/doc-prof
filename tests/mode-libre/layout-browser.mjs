@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
@@ -13,7 +14,7 @@ const server = process.env.BASE_URL ? null : await createServer({
 })
 let browser
 
-const button = (page, name) => page.getByRole('button', { name, exact: true })
+const button = (page, name) => generatorButton(page, name)
 const frame = '.a4-frame:visible'
 const items = '.a4-frame .exercise-item'
 const editor = '.side-tool-panel.is-libre'

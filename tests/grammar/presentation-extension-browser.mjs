@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -21,7 +22,7 @@ try {
  const page=await context.newPage();page.setDefaultTimeout(60000)
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,value)=>{
-  const button=page.getByRole('button',{name:label,exact:true});await button.waitFor()
+  const button=generatorButton(page, label);await button.waitFor()
   if(await button.locator('.select-control-value').textContent()===value)return
   await button.click();await page.getByRole('option',{name:value,exact:true}).click()
  }

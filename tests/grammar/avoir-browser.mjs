@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,13 +16,13 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  await page.getByRole('button',{name:label,exact:true}).click()
+  await generatorButton(page, label).click()
   await page.getByRole('option',{name:option,exact:true}).click()
  }
  await page.goto(base+'/generateur',{waitUntil:'networkidle',timeout:120000})
  await choose('Domaine','Grammaire');await choose('Thème','Conjuguer au présent');await choose('Sous-thème','Avoir')
  await choose('Type d’exercice','Conjuguer avoir')
- const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+ const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
  assert.equal(await level.textContent(),'A1')
  for(const [suffix,presentation,label] of [
   ['qcm-conj','choice','Conjuguer avoir'],['qcm-conj','gap','Conjuguer avoir'],

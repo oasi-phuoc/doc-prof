@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { readdir, readFile } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -54,7 +55,7 @@ try {
   const sheet = page.locator('.a4-frame .worksheet-sheet').first()
 
   async function select(label, choice) {
-    await page.getByRole('button', { name: label, exact: true }).click()
+    await generatorButton(page, label).click()
     await page.getByRole('option', { name: choice, exact: true }).click()
   }
 

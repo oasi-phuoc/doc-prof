@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -19,7 +20,7 @@ try {
  const page=await context.newPage();page.setDefaultTimeout(60000)
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  const control=page.getByRole('button',{name:label,exact:true})
+  const control=generatorButton(page, label)
   if(await control.locator('.select-control-value').textContent()===option)return
   await control.click();await page.getByRole('option',{name:option,exact:true}).click()
  }
@@ -36,7 +37,7 @@ try {
   await choose('Sous-thème',resolveGramSubthemeAll(b.topic,b.activityId).label)
   // The new matching/transform types use their editorial label; legacy labels are retained.
   await choose('Type d’exercice',b.label)
-  if(await page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value').textContent()!=='A1')await choose('Niveau de grammaire','A1')
+  if(await generatorButton(page, 'Niveau de grammaire').locator('.select-control-value').textContent()!=='A1')await choose('Niveau de grammaire','A1')
   if(b.presentations.length>1)await page.getByRole('button',{name:p==='choice'?'QCM':'Lacune',exact:true}).click()
   const field=page.getByLabel('Nombre de questions',{exact:true});await field.fill(String(count));await field.blur()
   await page.waitForFunction(n=>document.querySelectorAll('.a4-frame .layout-grammar').length===n,count)

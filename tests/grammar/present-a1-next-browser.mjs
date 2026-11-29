@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,7 +16,7 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  const control=page.getByRole('button',{name:label,exact:true})
+  const control=generatorButton(page, label)
   if(await control.locator('.select-control-value').textContent()===option)return
   await control.click();await page.getByRole('option',{name:option,exact:true}).click()
  }
@@ -30,7 +31,7 @@ try {
  ]) {
   if(process.env.GRAMMAR_A1_SUBTHEMES&&!process.env.GRAMMAR_A1_SUBTHEMES.split(',').includes(sub))continue
   await choose('Sous-thème',subLabel);await choose('Type d’exercice',qLabel)
-  const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+  const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
   assert.equal(await level.textContent(),'A1')
   const offers=[['choice',qLabel],['gap',qLabel],['order','Mots dans l’ordre']]
   if(sub!=='a9')offers.push(['correct','Corriger l’erreur'])
@@ -51,7 +52,7 @@ try {
     console.log(JSON.stringify({sub,presentation,count:await input.inputValue(),maximum:await input.getAttribute('max'),controls:await page.locator('.select-shell').allTextContents(),preview:await page.locator('.a4-frame').first().innerText().catch(()=>''),errors}))
     throw e
    }
-   assert.equal(await page.getByRole('button',{name:'Sous-thème',exact:true}).locator('.select-control-value').textContent(),subLabel)
+   assert.equal(await generatorButton(page, 'Sous-thème').locator('.select-control-value').textContent(),subLabel)
    assert.equal(await page.locator('.a4-frame .grammar-production-model,.a4-frame .grammar-rubric,.a4-frame .grammar-explanation').count(),0)
    if(sub==='a9'&&['choice','gap'].includes(presentation))assert.equal(await page.locator('.a4-frame .grammar-cue').count(),50)
    if(presentation==='scenario-set')assert.equal(await page.locator('.a4-frame .grammar-scenario-open').count(),50)

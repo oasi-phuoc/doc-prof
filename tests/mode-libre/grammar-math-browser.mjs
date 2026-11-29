@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
@@ -6,7 +7,7 @@ const server = process.env.BASE_URL ? null : await createServer({
   server: { host: '127.0.0.1', port: 0, hmr: false },
   define: { 'import.meta.env.VITE_FICHES_API_URL': JSON.stringify('/__libre_fiches') },
 })
-const button = (scope, name) => scope.getByRole('button', { name, exact: typeof name === 'string' })
+const button = (scope, name) => generatorButton(scope, name)
 let browser
 try {
   await server?.listen()

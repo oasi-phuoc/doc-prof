@@ -46,106 +46,76 @@ export function PageStructureTabs({
 }: PageStructureTabsProps) {
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
   const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
+  const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
+
+  function removeExercise() {
+    const block = pageExerciseBlocks[safeBlockIndex]
+    if (block && hasLockedItems(block) &&
+      !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
+    const numbers = pageExerciseBlocks.map((entry, index) =>
+      activeSheet?.blocks?.[index]?.exerciseIndex ?? entry.exerciseNo ?? firstExerciseNo + index)
+    setPages((current) => current.map((page, index) =>
+      index === pageIndex ? removePageBlock(page, safeBlockIndex, numbers) : page))
+    setBlockIndex(Math.max(0, safeBlockIndex - 1))
+  }
+
   return (
     <>
-            {!libreMode && <div className="panel-title">
-              <h3>Paramètres de l’activité</h3>
-            </div>}
-            <div className="page-navigation-controls">
-            <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`} role="tablist" aria-label="Feuilles">
-              {worksheets.map((sheet, index) => {
-                if (sheet.isContinuation) return null
-                const config = sheet.configIndex ?? index
-                const isJeux = sheet.domain === 'jeux'
-                const sideLabel = sheet.title?.includes('—')
-                  ? sheet.title.split('—').pop()?.trim()
-                  : undefined
-                const activeConfig = activeSheet?.configIndex ?? safeSheetIndex
-                const lotoGrid = sheet.items[0]?.gameBoard?.panels?.[0]?.title
-                const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
-                const cue = lotoPage > 0 && sideLabel ? `${sideLabel} ${lotoPage}` : sideLabel
-                const tabLabel = isJeux && cue ? cue : isJeux ? String(index + 1) : String(config + 1)
-                const active = isJeux ? safeSheetIndex === index : config === activeConfig
-                return (
-                <button
-                  key={`${config}-main-${index}`}
-                  type="button"
-                  className={active ? 'active' : ''}
-                  onClick={() => {
-                    setSheetIndex(index)
-                    setBlockIndex(0)
-                  }}
-                  aria-label={isJeux && cue ? cue : `Page ${config + 1}`}
-                >
-                  <span className="tab-number">{tabLabel}</span>
-                  {!fixedStructure &&
-                  pages.length > 1 &&
-                  (isJeux ? safeSheetIndex === index : config === pageIndex) ? (
-                    <TabRemoveButton
-                      label="Retirer cette page"
-                      onRemove={() => removePage(sheet.configIndex ?? index)}
-                    />
-                  ) : null}
-                </button>
-                )
-              })}
-            </div>
-            {fixedStructure ? null : (
-              <div className="page-structure-actions">
-                <button className="button secondary" type="button" onClick={addPage}>
-                  + Page
-                </button>
-                {pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' ? (
-                  <button className="button secondary" type="button" onClick={addExerciseOnPage}>
-                    + Exercice
-                  </button>
-                ) : null}
-              </div>
+      {!libreMode && <div className="panel-title"><h3>Paramètres de l’activité</h3></div>}
+      <div className="page-navigation-controls">
+        <div className={`mode-toggle is-tabs page-tabs${activeSheet?.domain === 'jeux' ? ' is-card-tabs' : ''}`}
+          role="group" aria-label="Feuilles">
+          {worksheets.map((sheet, index) => {
+            if (sheet.isContinuation) return null
+            const config = sheet.configIndex ?? index
+            const isJeux = sheet.domain === 'jeux'
+            const sideLabel = sheet.title?.includes('—') ? sheet.title.split('—').pop()?.trim() : undefined
+            const lotoGrid = sheet.items[0]?.gameBoard?.panels?.[0]?.title
+            const lotoPage = lotoGrid ? Math.ceil(Number(lotoGrid.match(/\d+$/)?.[0]) / 3) : 0
+            const cue = lotoPage > 0 && sideLabel ? `${sideLabel} ${lotoPage}` : sideLabel
+            const tabLabel = isJeux ? cue ?? String(index + 1) : String(config + 1)
+            const active = isJeux ? safeSheetIndex === index : config === activeConfig
+            return (
+              <button key={`${config}-main-${index}`} type="button" className={active ? 'active' : ''}
+                aria-pressed={active} aria-label={isJeux && cue ? cue : `Page ${config + 1}`}
+                onClick={() => {
+                  setSheetIndex(index)
+                  setBlockIndex(0)
+                }}>
+                <span className="tab-number">{tabLabel}</span>
+              </button>
+            )
+          })}
+          {!fixedStructure && pages.length > 1 && (
+            <TabRemoveButton label="Retirer cette page" onRemove={() => removePage(pageIndex)} />
+          )}
+        </div>
+        {!fixedStructure && (
+          <div className="page-structure-actions">
+            <button className="button secondary" type="button" onClick={addPage}>+ Page</button>
+            {pages[pageIndex]?.domain !== 'acm' && pages[pageIndex]?.domain !== 'société' && (
+              <button className="button secondary" type="button" onClick={addExerciseOnPage}>+ Exercice</button>
             )}
-            </div>
-            {pageExerciseBlocks.length > 1 ? (
-              <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="tablist" aria-label="Exercices de la page">
-                {pageExerciseBlocks.map((_, index) => {
-                  const tabNo =
-                    activeSheet?.blocks?.[index]?.exerciseIndex ?? firstExerciseNo + index
-                  return (
-                  <button
-                    key={index}
-                    type="button"
-                    className={safeBlockIndex === index ? 'active' : ''}
-                    onClick={() => setBlockIndex(index)}
-                    aria-label={`Exercice ${tabNo}`}
-                  >
-                    <span className="tab-number">{tabNo}</span>
-                    {!isTpmLike && !fixedAssessmentStructure && pageExerciseBlocks.length > 1 && index === safeBlockIndex ? (
-                      <TabRemoveButton
-                        label="Retirer cet exercice"
-                        onRemove={() => {
-                          const blockIdx = index
-                          const block = pageExerciseBlocks[blockIdx]
-                          if (block && hasLockedItems(block) &&
-                            !window.confirm('Retirer cet exercice et ses questions verrouillées ?')) return
-                          const numbers = pageExerciseBlocks.map(
-                            (block, i) =>
-                              activeSheet?.blocks?.[i]?.exerciseIndex ??
-                              block.exerciseNo ??
-                              firstExerciseNo + i,
-                          )
-                          setPages((current) =>
-                            current.map((page, pageIdx) =>
-                              pageIdx === pageIndex ? removePageBlock(page, blockIdx, numbers) : page,
-                            ),
-                          )
-                          setBlockIndex(Math.max(0, blockIdx - 1))
-                        }}
-                      />
-                    ) : null}
-                  </button>
-                  )
-                })}
-              </div>
-            ) : null}
-
+          </div>
+        )}
+      </div>
+      {pageExerciseBlocks.length > 1 && (
+        <div className="mode-toggle is-tabs page-tabs exercise-tabs" role="group" aria-label="Exercices de la page">
+          {pageExerciseBlocks.map((_, index) => {
+            const number = activeSheet?.blocks?.[index]?.exerciseIndex ?? firstExerciseNo + index
+            const active = safeBlockIndex === index
+            return (
+              <button key={index} type="button" className={active ? 'active' : ''} onClick={() => setBlockIndex(index)}
+                aria-pressed={active} aria-label={`Exercice ${number}`}>
+                <span className="tab-number">{number}</span>
+              </button>
+            )
+          })}
+          {!isTpmLike && !fixedAssessmentStructure && (
+            <TabRemoveButton label="Retirer cet exercice" onRemove={removeExercise} />
+          )}
+        </div>
+      )}
     </>
   )
 }

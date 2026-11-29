@@ -177,6 +177,7 @@ export function GeneratorPage({
   const [libreView, setLibreView] = useState<'editor' | 'preview'>('editor')
   const [worksheetSettingsTarget, setWorksheetSettingsTarget] = useState<HTMLDivElement | null>(null)
   const editorFocusRef = useRef<HTMLElement | null>(null)
+  const libreButtonRef = useRef<HTMLButtonElement>(null)
   const changeLibreView = (view: 'editor' | 'preview') => {
     if (view === libreView) return
     setLibreView(view)
@@ -969,8 +970,10 @@ export function GeneratorPage({
             footerOpen={footerPanelOpen}
             onToggleFooter={() => setFooterPanelOpen((open) => !open)}
             libreOpen={libreMode}
+            libreButtonRef={libreButtonRef}
             onToggleLibre={() => {
               if (!libreAvailable) return
+              if (!libreMode) requestAnimationFrame(() => document.getElementById('activity-editor')?.focus({ preventScroll: true }))
               setLibreView('editor')
               setFooterPanelOpen(false)
               setLibreMode((prev) => {
@@ -1071,7 +1074,10 @@ export function GeneratorPage({
           )}
           <SettingsPanel
             settings={settingsPanelProps}
-            header={libreMode && <LibrePanelHeader history={libreHistory} onClose={closeLibre} />}
+            header={libreMode && <LibrePanelHeader history={libreHistory} onClose={() => {
+              closeLibre()
+              requestAnimationFrame(() => libreButtonRef.current?.focus({ preventScroll: true }))
+            }} />}
             presentation={libreMode ? (
               <>
                 {assessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { CatalogMenu, SettingsIcon } from './CatalogNavigation'
 import { SheetFontSelect } from './SheetFontSelect'
 import type { SheetFontId } from '@/typography/font-families'
@@ -25,6 +25,7 @@ function IconBtn({
   onClick,
   children,
   className = '',
+  buttonRef,
 }: {
   label: string
   active?: boolean
@@ -32,9 +33,11 @@ function IconBtn({
   onClick: () => void
   children: ReactNode
   className?: string
+  buttonRef?: Ref<HTMLButtonElement>
 }) {
   return (
     <button
+      ref={buttonRef}
       type="button"
       className={`topbar-icon-btn${active ? ' active' : ''}${className ? ` ${className}` : ''}`}
       aria-label={label}
@@ -570,6 +573,7 @@ export function TopbarTools({
   footerOpen,
   onToggleFooter,
   libreOpen,
+  libreButtonRef,
   onToggleLibre,
   previewMode,
   onTogglePreviewMode,
@@ -580,6 +584,7 @@ export function TopbarTools({
   footerOpen: boolean
   onToggleFooter: () => void
   libreOpen: boolean
+  libreButtonRef?: Ref<HTMLButtonElement>
   onToggleLibre: () => void
   /** Mode d’aperçu : fiche élève (student) ou corrigé (answers). */
   previewMode: 'student' | 'answers'
@@ -622,7 +627,7 @@ export function TopbarTools({
           />
         </svg>
       </IconBtn>}
-      <IconBtn label="Mode libre" active={libreOpen} onClick={onToggleLibre}
+      <IconBtn label="Mode libre" active={libreOpen} onClick={onToggleLibre} buttonRef={libreButtonRef}
         disabledReason={isA5DoubleFormat(settings.sheetFormat) ? 'Mode libre disponible en A4 uniquement' : undefined}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
           <path

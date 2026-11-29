@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import {gameControl} from './browser-actions.mjs'
 import assert from 'node:assert/strict'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -28,7 +29,7 @@ async function colours(scope){for(const frame of await scope.locator('.phrase-im
 async function axe(page,selector){let scan=new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']);if(selector)scan=scan.include(selector);const report=await scan.analyze();assert.deepEqual(report.violations.map(issue=>({id:issue.id,targets:issue.nodes.map(node=>node.target)})),[])}
 async function checkForms(page){
   assert.equal(await page.getByRole('group',{name:'Nombre de colonnes',exact:true}).count(),0)
-  await button(page,'Type d’exercice').click();await page.getByRole('option',{name:'S-V-C : sujet, verbe et complément',exact:true}).click()
+  await generatorButton(page, 'Type d’exercice').click();await page.getByRole('option',{name:'S-V-C : sujet, verbe et complément',exact:true}).click()
   await preview(page).locator('.phrase-svc-block').first().waitFor();assert.equal(await preview(page).locator('.phrase-svc-sujet').count(),0)
   await button(page,'Fiche élève (cliquer pour corrigé)').click();assert.ok(await preview(page).locator('.phrase-svc-sujet').count()>0);assert.ok(await preview(page).locator('.phrase-svc-verbe').count()>0)
   await page.getByRole('group',{name:'Type de phrase',exact:true}).getByRole('button',{name:'Interrogatif',exact:true}).click()
@@ -39,7 +40,7 @@ async function checkForms(page){
   await page.getByRole('group',{name:'Type de phrase',exact:true}).getByRole('button',{name:'Affirmatif',exact:true}).click()
   await page.getByRole('group',{name:'Forme des phrases',exact:true}).getByRole('button',{name:'Positive',exact:true}).click()
   await button(page,'Corrigé (cliquer pour fiche élève)').click()
-  await button(page,'Type d’exercice').click();await page.getByRole('option',{name:'Écrire une phrase en images',exact:true}).click();await rows(page).first().waitFor();await page.getByRole('spinbutton',{name:'Nombre de questions',exact:true}).fill('4')
+  await generatorButton(page, 'Type d’exercice').click();await page.getByRole('option',{name:'Écrire une phrase en images',exact:true}).click();await rows(page).first().waitFor();await page.getByRole('spinbutton',{name:'Nombre de questions',exact:true}).fill('4')
 }
 async function pickImage(page,index,label){await button(page,`Changer l’image ${index}, phrase 1`).click();const dialog=page.getByRole('dialog',{name:'Choisir une image vocabulaire',exact:true});await dialog.getByRole('searchbox').fill(label);await dialog.locator('.tcf-vocab-picker-list button').filter({has:page.getByText(label,{exact:true})}).click();await dialog.waitFor({state:'detached'})}
 try{
@@ -62,7 +63,7 @@ try{
     const page=await context.newPage();page.setDefaultTimeout(30000);page.on('pageerror',error=>errors.push(error.message))
     await page.goto(base+'/generateur');await rows(page).first().waitFor({timeout:120000});assert.equal(await rows(page).count(),3)
     await page.evaluate(()=>document.fonts.ready);await checkForms(page);await pictures(page);await colours(preview(page));await axe(page,'.phrase-images-block')
-    await button(page,'Type d’exercice').click();const labels=await page.getByRole('option').allTextContents();assert.ok(labels.findIndex(label=>label==='Écrire une phrase en images')<labels.findIndex(label=>label==='Production écrite'));await page.keyboard.press('Escape')
+    await generatorButton(page, 'Type d’exercice').click();const labels=await page.getByRole('option').allTextContents();assert.ok(labels.findIndex(label=>label==='Écrire une phrase en images')<labels.findIndex(label=>label==='Production écrite'));await page.keyboard.press('Escape')
     for(const row of await rows(page).all()){const ys=await row.locator('.phrase-image-clue').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().top));assert.ok(Math.max(...ys)-Math.min(...ys)<1,'Printed clues remain on one line')}
     assert.equal(await preview(page).locator('.phrase-slot-answer').count(),0)
     assert.equal(await preview(page).locator('.phrase-image-clue figcaption').count(),0)

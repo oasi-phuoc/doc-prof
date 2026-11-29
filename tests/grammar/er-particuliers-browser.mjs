@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {mkdirSync,writeFileSync} from 'node:fs'
@@ -15,7 +16,7 @@ try {
  const page=await context.newPage(),errors=[]
  page.on('pageerror',e=>errors.push(e.message))
  const choose=async(label,option)=>{
-  await page.getByRole('button',{name:label,exact:true}).click()
+  await generatorButton(page, label).click()
   await page.getByRole('option',{name:option,exact:true}).click()
  }
  await page.goto(base+'/generateur',{waitUntil:'networkidle',timeout:120000})
@@ -23,7 +24,7 @@ try {
  await choose('Thème','Conjuguer au présent')
  await choose('Sous-thème','Verbes en -er particuliers')
  await choose('Type d’exercice','Les formes particulières')
- const level=page.getByLabel('Niveau de grammaire',{exact:true}).locator('.select-control-value')
+ const level=generatorButton(page, 'Niveau de grammaire').locator('.select-control-value')
  assert.equal(await level.textContent(),'A1')
  await choose('Niveau de grammaire','A1')
  await page.getByRole('button',{name:'Lacune',exact:true}).click()
@@ -47,7 +48,7 @@ try {
   if(await level.textContent()!==grade)await choose('Niveau de grammaire',grade)
   if(presentation==='choice'||presentation==='gap')await page.getByRole('button',{name:presentation==='choice'?'QCM':'Lacune',exact:true}).click()
   if(presentation==='transform'||presentation==='correct') {
-   await page.getByRole('button',{name:'Niveau de grammaire',exact:true}).click()
+   await generatorButton(page, 'Niveau de grammaire').click()
    assert.equal(await page.getByRole('option',{name:'A1',exact:true}).count(),0)
    await page.keyboard.press('Escape')
   }

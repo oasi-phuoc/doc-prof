@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 import {mkdir,readFile,writeFile} from 'node:fs/promises'
@@ -53,7 +54,7 @@ async function checkFullPlayer(page,type) {
 }
 try{
  await mkdir(evidence,{recursive:true});const context=await browser.newContext({viewport:{width:1440,height:1100}});await context.addCookies([{name:'clairfle-fiche-access',value:'admin',url:base}])
- const page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/generateur',{waitUntil:'domcontentloaded',timeout:120000});await page.getByLabel('Domaine',{exact:true}).click();await page.getByRole('option',{name:'TCM CSC',exact:true}).click();await page.getByLabel('Page 17',{exact:true}).waitFor()
+ const page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));await page.goto(base+'/generateur',{waitUntil:'domcontentloaded',timeout:120000});await generatorButton(page, 'Domaine').click();await page.getByRole('option',{name:'TCM CSC',exact:true}).click();await page.getByLabel('Page 17',{exact:true}).waitFor()
  assert.match(await preview(page).innerText(),/Le score maximum est de 100 points\./);await preview(page).screenshot({path:evidence+'/premiere-page-100-points.png'})
  await page.getByLabel('Page 2',{exact:true}).click();await button(page,'Fiche élève (cliquer pour corrigé)').click();await checkPlayers(page,'tcm-csc-ex03','Nombre',false);const fullAudios=[await checkFullPlayer(page,'tcm-csc-ex03')]
  await page.getByLabel('Page 3',{exact:true}).click();await checkPlayers(page,'tcm-csc-ex01','Nombre',false);fullAudios.push(await checkFullPlayer(page,'tcm-csc-ex01'));await checkPlayers(page,'tcm-csc-ex02','Calcul',true);fullAudios.push(await checkFullPlayer(page,'tcm-csc-ex02'));await preview(page).screenshot({path:evidence+'/lecteurs-audios-complets.png'})

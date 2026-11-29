@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 const { chromium } = createRequire(import.meta.url)('playwright')
@@ -14,7 +15,7 @@ try {
  await context.addCookies([{name:'clairfle-fiche-access',value:'admin',url:base}])
  const page=await context.newPage();const errors=[]
  const choose=async(label,option)=>{
-  await page.getByRole('button',{name:label,exact:true}).click()
+  await generatorButton(page, label).click()
   await page.getByRole('option',{name:option,exact:true}).click()
  }
  page.on('pageerror',e=>errors.push(e.message))
@@ -23,7 +24,7 @@ try {
  await choose('Thème','Conjuguer au présent')
  await choose('Sous-thème','Être')
  await choose('Type d’exercice','Conjuguer être')
- const level=page.getByLabel('Niveau de grammaire',{exact:true})
+ const level=generatorButton(page, 'Niveau de grammaire')
  assert.equal(await level.locator('.select-control-value').textContent(),'A1')
  await choose('Niveau de grammaire','A1')
  await page.locator('.a4-frame .grammar-choices').first().waitFor()

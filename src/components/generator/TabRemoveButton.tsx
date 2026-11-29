@@ -1,22 +1,22 @@
 export function TabRemoveButton({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <span
+    <button
+      type="button"
       className="tab-remove"
-      role="button"
-      tabIndex={0}
       aria-label={label}
+      title={label}
       onClick={(event) => {
-        event.stopPropagation()
+        const button = event.currentTarget
+        const panel = button.closest('aside')
         onRemove()
-      }}
-      onKeyDown={(event) => {
-        if (event.key !== 'Enter' && event.key !== ' ') return
-        event.preventDefault()
-        event.stopPropagation()
-        onRemove()
+        requestAnimationFrame(() => {
+          if (!button.isConnected && document.activeElement === document.body) {
+            panel?.querySelector<HTMLButtonElement>('.page-tabs button[aria-pressed="true"]')?.focus()
+          }
+        })
       }}
     >
       ×
-    </span>
+    </button>
   )
 }

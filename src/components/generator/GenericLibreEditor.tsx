@@ -391,7 +391,7 @@ export function GenericLibreEditor({
                   <button type="button" className="button" aria-pressed={Boolean(item.libreLocked)}
                     aria-label={`Verrou de la question ${index + 1}`}
                     onClick={() => patchItem(index, { libreLocked: !item.libreLocked })}>
-                    {item.libreLocked ? 'Verrouillée' : 'Verrouiller'}
+                    Verrou{item.libreLocked && <span aria-hidden> ✓</span>}
                   </button>
                   {onRegenerate && <button type="button" className="button" disabled={item.libreLocked}
                     onClick={() => {

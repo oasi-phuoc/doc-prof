@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import {gameControl} from './browser-actions.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
@@ -93,7 +94,7 @@ try {
   page.on('pageerror', (error) => errors.push(error.message))
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: base }])
   await page.goto(`${base}/generateur`)
-  await page.getByLabel('Domaine', { exact: true }).click({ timeout: 120000 })
+  await generatorButton(page, 'Domaine').click({ timeout: 120000 })
   await page.getByRole('option', { name: 'TCM CSC', exact: true }).click()
   await page.getByLabel('Page 17', { exact: true }).waitFor()
   assert.match(await preview(page).innerText(), /24 exercices/)
@@ -102,7 +103,7 @@ try {
   await checkTypography(page,20)
   await button(page,'Paramètres').click();await setFont(page,22);await button(page,'Paramètres').click()
   await page.reload()
-  await page.getByLabel('Domaine',{exact:true}).click({timeout:120000});await page.getByRole('option',{name:'TCM CSC',exact:true}).click()
+  await generatorButton(page, 'Domaine').click({timeout:120000});await page.getByRole('option',{name:'TCM CSC',exact:true}).click()
   await button(page,'Paramètres').click();assert.equal(await page.getByRole('slider',{name:'Taille du corps du texte',exact:true}).inputValue(),'22');await setFont(page,20)
   await page.getByRole('radio',{name:/Paysage — double A5/}).click();await button(page,'Paramètres').click()
   await checkTypography(page,20)
@@ -271,7 +272,7 @@ try {
   page = await context.newPage()
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto(`${base}/generateur`)
-  await page.getByLabel('Domaine', { exact: true }).click({ timeout: 120000 })
+  await generatorButton(page, 'Domaine').click({ timeout: 120000 })
   await page.getByRole('option', { name: 'TCM CSC', exact: true }).click()
 
   for(const pageNumber of [16,17]){
@@ -326,7 +327,7 @@ try {
   assert.match(await preview(page).locator('.csc-problem-text').first().innerText(), /44 livres/)
   await preview(page).screenshot({ path: 'docs/tcm-csc/screenshots/problemes-corriges.png' })
   results.push({ freeMode: 'source logic question selectable; 103 problem contexts available; changing to subtraction with 98 and 54 recomputes 44 books after validation', numbering: 'exercise 21 omitted; exercises 22, 23 and 24 kept' })
-  await page.getByLabel('Domaine', { exact: true }).click()
+  await generatorButton(page, 'Domaine').click()
   await page.getByRole('option',{name:'TCM CFR',exact:true}).click()
   await page.getByLabel('Page 1',{exact:true}).click();await checkTypography(page,20)
   await page.getByLabel('Page 2',{exact:true}).click()

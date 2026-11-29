@@ -1,3 +1,4 @@
+import { generatorButton } from '../generator-controls.mjs'
 import assert from 'node:assert/strict'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { createServer } from 'vite'
@@ -47,7 +48,7 @@ try {
     await loader(boot.page, 'Ouverture de ClairFLE', width)
     await boot.page.screenshot({ path: `docs/interactive/screenshots/loading-start-${width}.png` })
     releaseBoot()
-    await boot.page.getByLabel('Domaine', { exact: true }).waitFor({ timeout: 120000 })
+    await generatorButton(boot.page, 'Domaine').waitFor({ timeout: 120000 })
     assert.equal(await boot.page.locator('[data-loading-screen]').count(), 0)
     await boot.context.close()
     results.push({ width, initialHtml: 'branded animated loading screen visible before JavaScript loads; centered and contained in the viewport; no automatic axe violations' })
@@ -65,7 +66,7 @@ try {
       await loader(page, title, width)
       if (path === '/interactif/demo') await page.screenshot({ path: `docs/interactive/screenshots/loading-game-${width}.png` })
       release()
-      if (path === '/generateur') await page.getByLabel('Domaine', { exact: true }).waitFor({ timeout: 120000 })
+      if (path === '/generateur') await generatorButton(page, 'Domaine').waitFor({ timeout: 120000 })
       else if (path === '/interactif/demo') await page.locator('.ci-launch:enabled').waitFor({ timeout: 120000 })
       else await page.waitForFunction(() => !document.querySelector('[data-loading-screen]'), null, { timeout: 120000 })
       assert.equal(await page.locator('[data-loading-screen]').count(), 0)
