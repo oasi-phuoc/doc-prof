@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T06:42:35.923362+00:00",
+  "updated_at": "2026-11-29T06:46:51.170471+00:00",
   "packets": {
     "2": {
       "target_trios": 100,
@@ -13,21 +13,21 @@
     },
     "3": {
       "target_trios": 61,
-      "prepared_trios": 30,
+      "prepared_trios": 31,
       "activated_trios": 0,
       "planned_trios": 61,
-      "planned_new_images": 133,
-      "published_images": 63,
-      "images_still_to_finalize": 70,
+      "planned_new_images": 132,
+      "published_images": 70,
+      "images_still_to_finalize": 62,
       "existing_distinct_reuses": 47
     }
   },
   "total_trios": 161,
-  "prepared_trios": 130,
+  "prepared_trios": 131,
   "activated_trios": 100,
-  "incomplete_trios": 31,
-  "images_still_to_finalize": 70,
-  "published_packet_images": 328,
+  "incomplete_trios": 30,
+  "images_still_to_finalize": 62,
+  "published_packet_images": 335,
   "native_format": [
     1448,
     1086

@@ -1,0 +1,115 @@
+{
+  "id": "qcm-hist3-044-myriam-sport-1",
+  "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Myriam, adolescente de 17 ans de taille moyenne à peau brune, visage ovale, cheveux bouclés attachés. Tenue spécifique à chaque activité. Poser les membres et les appuis de manière réaliste. Elle pratique la GYMNASTIQUE ACROBATIQUE AU SOL avec trois copines. Sur un grand tapis, Myriam est en appui renversé, ses deux mains posées à plat et son corps aligné ; une copine debout à côté la stabilise au niveau du bassin. Deux autres copines debout derrière attendent leur tour, quatre adolescentes fictives au total en vêtements de sport souples. Membres et appuis anatomiquement justes, aucun corps qui se traverse. Pas de poutre, barre de danse, tutu ni raquette. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+  ],
+  "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
+  "job_spec": {
+    "id": "qcm-hist3-044-myriam-sport-1",
+    "desc": "Elle pratique la gymnastique artistique dans un gymnase, en exercice d’équilibre sur une poutre basse avec tapis au sol.",
+    "type": "Scène",
+    "seed": null,
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+    "refs": [
+      "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même Myriam, adolescente de 17 ans de taille moyenne à peau brune, visage ovale, cheveux bouclés attachés. Tenue spécifique à chaque activité. Poser les membres et les appuis de manière réaliste. Elle pratique la GYMNASTIQUE ACROBATIQUE AU SOL avec trois copines. Sur un grand tapis, Myriam est en appui renversé, ses deux mains posées à plat et son corps aligné ; une copine debout à côté la stabilise au niveau du bassin. Deux autres copines debout derrière attendent leur tour, quatre adolescentes fictives au total en vêtements de sport souples. Membres et appuis anatomiquement justes, aucun corps qui se traverse. Pas de poutre, barre de danse, tutu ni raquette.",
+    "status": "pending_generation",
+    "question_key": "tcf-ss-b1-s2-co-4#3",
+    "choice": 1
+  },
+  "question_context": {
+    "key": "tcf-ss-b1-s2-co-4#3",
+    "bank": "src/tcf/content/a2-b1/co.json",
+    "exercise": "tcf-ss-b1-s2-co-4",
+    "question": 3,
+    "level": "A2-B1",
+    "source": "Bonjour et bienvenue sur Radio Zigzag. Aujourd'hui, nous allons parler de vos loisirs préférés à vous les ados. Selon des sondages récents, c'est le football qui est en tête chez les garçons de 12 à 18 ans avec 76% de préférence. Et les sorties entre copines chez les filles avec 53% de préférence, juste devant les activités artistiques en général, 47,5%. Est-ce que ces sondages reflètent la réalité des jeunes d'aujourd'hui ? Pour en parler, nous avons deux invités sur le plateau. Myriam et Christopher. Myriam, tu as 17 ans, c'est ça ? Oui, je suis en terminale au lycée Goethe. Et quels sont tes loisirs préférés ? Bah moi, ce que je préfère, c'est les soirées avec les copains, faire du shopping, tout ça. Quand j'étais petite, je faisais de la gymnastique acrobatique, du ballet, du piano, la totale, quoi. Mais après, j'ai arrêté. Maintenant, il n'y a que la gymnastique acrobatique que je continue. Avec trois copines, parfois, on fait un petit spectacle au lycée quand il y a une fête. Et pourquoi tu as arrêté toutes les autres activités ? Je n'avais le temps de rien faire. Et puis le ballet, le piano, tout ça, c'est un peu comme à l'école. Des activités encadrées où on ne peut pas vraiment faire ce qu'on veut. Moi, je préfère avoir plus de liberté. Et toi, Christopher, quels sont tes loisirs préférés et que penses-tu de l'opinion de Myriam ? Je suis complètement d'accord avec elle. Je pense qu'il y a une grosse différence entre le temps libre qui est à nous et ce qu'on nous impose comme activité. Moi, par exemple, j'ai tennis tous les lundis et mercredi. C'est une activité extrascolaire, mais je ne considère pas que ce soit du loisir. Et quels seraient vos loisirs idéaux ou bien que feriez-vous avec plus de temps libre pour vous ? Pour moi, sans hésitation, un jour entier pour sortir, aller voir les copains et faire ce que je veux sans mes parents. Et pour toi, Christopher. Pas de cours de tennis et un après-midi et une soirée en plus complètement libre. Peut-être avec la famille, mais pas planifié à l'avance.",
+    "source_sha256": "b6f6c0c0762df2365c853f9c1613ad4f53fcd566a2650a0f7d2335c38b605a32",
+    "semantic_sha256": "66db011ee3d42f7b609077aae1d7a02dd686daaac279cca6d47fa836e4c2374c",
+    "audio": "/lib/audio/tcf/co/radio/10-radio-loisirs-préférés-des-adolescents.mp3",
+    "audio_sha256": "f891f9158220de7a78ad6cf3037df107df62c4c00c13ab3eecc68eacd1e66237",
+    "question_snapshot": {
+      "enonce": "Quel sport Myriam pratique-t-elle ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "La gymnastique",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Le ballet"
+        },
+        {
+          "id": "c",
+          "texte": "Le tennis"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 2,
+          "reponse_modele": "La gymnastique"
+        }
+      }
+    },
+    "prior_context_review": {
+      "key": "tcf-ss-b1-s2-co-4#3",
+      "bank": "src/tcf/content/a2-b1/co.json",
+      "exercise": "tcf-ss-b1-s2-co-4",
+      "question": 3,
+      "enonce": "Quel sport Myriam pratique-t-elle ?",
+      "labels": [
+        "La gymnastique",
+        "Le ballet",
+        "Le tennis"
+      ],
+      "status": "artwork_needed_whole_answer_concepts",
+      "source_sha256": "b6f6c0c0762df2365c853f9c1613ad4f53fcd566a2650a0f7d2335c38b605a32",
+      "audio": "/lib/audio/tcf/co/radio/10-radio-loisirs-préférés-des-adolescents.mp3",
+      "review_index": 726,
+      "semantic_sha256": "66db011ee3d42f7b609077aae1d7a02dd686daaac279cca6d47fa836e4c2374c",
+      "reviewed": true,
+      "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
+      "reason": "Rechercher d’abord une illustration validée de chaque réponse entière ; préserver les ingrédients, accessoires, actions, espèces, quantités et qualificatifs utiles. Ne pas activer un trio partiel.",
+      "brief": {
+        "context_question": "Quel sport Myriam pratique-t-elle ?",
+        "choices_to_illustrate": [
+          "La gymnastique",
+          "Le ballet",
+          "Le tennis"
+        ],
+        "source_bank": "src/tcf/content/a2-b1/co.json",
+        "source_exercise": "tcf-ss-b1-s2-co-4",
+        "source_question": 3,
+        "source_sha256": "b6f6c0c0762df2365c853f9c1613ad4f53fcd566a2650a0f7d2335c38b605a32",
+        "constraints": [
+          "Relire la source complète liée avant génération et identifier précisément le sujet/objet du récit.",
+          "Trois illustrations distinctes ; mêmes objets et repères quand la relation spatiale change.",
+          "Style peint semi-réaliste validé, contours fins, paysage 4:3 exact, sujets entiers.",
+          "Réutiliser les images existantes seulement si le sens entier correspond ; aucune activation partielle.",
+          "Pas de prix, dates, jours ou mois ; pas de propriété privée ou de lien familial déduit de l’apparence.",
+          "Revue visuelle et corrigé synchronisé avant toute activation."
+        ]
+      },
+      "source_refresh_review": {
+        "date": "2026-11-12",
+        "note": "Relecture éditoriale du 12 novembre : réponse et référent vérifiés dans la transcription actuelle après les corrections audio. Aucun nouveau changement de corrigé et aucune écoute humaine revendiquée."
+      }
+    }
+  },
+  "source_sha256": "d259e89f84dc8fa5084870d68496824c0947039dc5b1e0aa14397ce8ba6e25d1",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "rejected",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Les quatre adolescentes et les appuis sont corrects, mais la salle recopie une cuisine de restaurant. Conserver leur pose dans un vrai gymnase scolaire sans mobilier de restauration."
+}

@@ -47,10 +47,10 @@
       "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
       "status": "preparing",
       "activated_trios": 0,
-      "prepared_trios": 30,
-      "published_images": 63,
+      "prepared_trios": 31,
+      "published_images": 70,
       "planned_trios": 61,
-      "images_still_to_finalize": 70,
+      "images_still_to_finalize": 62,
       "published_images_requested_for_redraw": 0
     }
   ],

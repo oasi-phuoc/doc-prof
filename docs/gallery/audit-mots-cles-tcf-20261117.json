@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9566,
-    "visually_reviewed": 6015,
+    "total": 9573,
+    "visually_reviewed": 6022,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5761,
+      "TCF": 5768,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -166847,6 +166847,136 @@
         "stade"
       ],
       "review_note": "Vrai stade avec terrain, but complet, filet et tribunes ; un seul ballon au sol juste à l’extérieur du poteau droit, pas dans le but. Le décor de mairie est retiré. Joueur en rouge et short blanc, gardien en jaune, mouvements cohérents. Fichier individuel 4:3, rendu peint et géométrie relus.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-1.png",
+      "sha256": "8b9dbfd977c6dde1196d61645d721ee19b8018c43a4421e102e17be784c1198b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Chercher les lunettes dans le sac",
+      "previous_keywords": "lunettes, sac, recherche",
+      "current_label": "Chercher les lunettes dans le sac",
+      "current_keywords": "lunettes, sac, recherche",
+      "visual_label": "Chercher les lunettes dans le sac",
+      "visual_keywords": [
+        "lunettes",
+        "sac",
+        "recherche"
+      ],
+      "review_note": "Une seule paire de lunettes de vue à monture bleue dans la poche d’un sac ouvert : visualisation hypothétique du lieu où chercher, sans prétendre que la source confirme les avoir retrouvées.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-1.png",
+      "sha256": "b74b1d2179155f087734443e9b344bd278fef2a96eee66a24384dc1be47bdfa9",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Bureau au deuxième étage",
+      "previous_keywords": "bureau, deuxième étage, cours de danse",
+      "current_label": "Bureau au deuxième étage",
+      "current_keywords": "bureau, deuxième étage, cours de danse",
+      "visual_label": "Bureau au deuxième étage",
+      "visual_keywords": [
+        "bureau",
+        "deuxième étage",
+        "cours de danse"
+      ],
+      "review_note": "Bâtiment RDC/1/2, entrée au niveau de la rue. Un seul bureau marqué Bureau au niveau 2, autres salles avec barres de danse ; repères alignés sur les paliers.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-042-reparation-telephones-1.png",
+      "sha256": "39dfeea2c8b469209c5c512ba4558a4d6c91212b96cd3420c15b3dc5e2fae5fd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Réparer les téléphones dans une entreprise",
+      "previous_keywords": "technicienne, téléphone, entreprise, réparation",
+      "current_label": "Réparer les téléphones dans une entreprise",
+      "current_keywords": "technicienne, téléphone, entreprise, réparation",
+      "visual_label": "Réparer les téléphones dans une entreprise",
+      "visual_keywords": [
+        "technicienne",
+        "téléphone",
+        "entreprise",
+        "réparation"
+      ],
+      "review_note": "Technicienne fictive, cheveux courts bruns avec mèche grise, tenue bleu foncé, réparant un smartphone avec petit outillage à une table de bureaux d’entreprise. Téléphone, collègues et cloisons visibles.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-1.png",
+      "sha256": "1880689df62e20bf5ec0e31391fe5108fb279b955fafaad7d570681afbf52743",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Tomates cueillies dans le jardin du vendeur",
+      "previous_keywords": "tomates, jardin, vendeur, potager",
+      "current_label": "Tomates cueillies dans le jardin du vendeur",
+      "current_keywords": "tomates, jardin, vendeur, potager",
+      "visual_label": "Tomates cueillies dans le jardin du vendeur",
+      "visual_keywords": [
+        "tomates",
+        "jardin",
+        "vendeur",
+        "potager"
+      ],
+      "review_note": "Vendeur masculin fictif âgé à la peau foncée, chapeau de paille et tablier vert, cueillant des tomates parmi les plants tuteurés d’un jardin domestique. La provenance vient du jardin montré, pas d’une origine supposée de la personne.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-1.png",
+      "sha256": "286a7ccbc60dc1778f2cdd03ec0d304278bcb10b87428ba2f1c3af41726b83de",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Mère plus loin sur le sentier de montagne",
+      "previous_keywords": "mère, montagne, enfants, recherche",
+      "current_label": "Mère plus loin sur le sentier de montagne",
+      "current_keywords": "mère, montagne, enfants, recherche",
+      "visual_label": "Mère plus loin sur le sentier de montagne",
+      "visual_keywords": [
+        "mère",
+        "montagne",
+        "enfants",
+        "recherche"
+      ],
+      "review_note": "Trois enfants au premier plan et leur mère fictive plus loin sur le même sentier de montagne, sous ciel orageux. Elle est identifiable avec veste verte et sac à dos ; appuis stables sur le chemin.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-1.png",
+      "sha256": "42048ba09079d2da9306eb7a040e6166f833745d9ffa95a0eeddf78fde18109a",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Dédicaces dans le salon Obélix",
+      "previous_keywords": "bande dessinée, dédicace, salon Obélix",
+      "current_label": "Dédicaces dans le salon Obélix",
+      "current_keywords": "bande dessinée, dédicace, salon Obélix",
+      "visual_label": "Dédicaces dans le salon Obélix",
+      "visual_keywords": [
+        "bande dessinée",
+        "dédicace",
+        "salon Obélix"
+      ],
+      "review_note": "Un auteur et une autrice fictifs signent des albums à deux tables dans le salon explicitement indiqué Salon Obélix, entourés d’albums. Couvertures inventées, pas de portrait d’auteur réel ni personnage connu reproduit.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-047-metier-musique-frere-1.png",
+      "sha256": "fcf3acdd34529bea45b67bb178b5bc07b01811c8545f159b845b383f6bc72a2d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un rappeur sur scène",
+      "previous_keywords": "rappeur, musique, micro, scène",
+      "current_label": "Un rappeur sur scène",
+      "current_keywords": "rappeur, musique, micro, scène",
+      "visual_label": "Un rappeur sur scène",
+      "visual_keywords": [
+        "rappeur",
+        "musique",
+        "micro",
+        "scène"
+      ],
+      "review_note": "Musicien masculin fictif brun au micro, gestes de rap et petite régie avec ordinateur sur une scène. Illustration du métier, sans recherche de ressemblance avec le frère réel d’Angèle.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     }
   ]
