@@ -8313,25 +8313,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Deux rectangles emboîtés tracés au crayon."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-1.webp",
+        "alt": "Deux rectangles emboîtés tracés au crayon."
       },
       {
-        "brief": "Cadre brun avec fenêtre rectangulaire ouverte."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-2.webp",
+        "alt": "Cadre brun avec fenêtre rectangulaire ouverte."
       },
       {
-        "brief": "Dos du cadre, feuille orange fixée sur quatre bords."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-3.webp",
+        "alt": "Dos du cadre, feuille orange fixée sur quatre bords."
       },
       {
-        "brief": "Trois feuilles translucides rouge clair et rouge sombre."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-4.webp",
+        "alt": "Trois feuilles translucides rouge clair et rouge sombre."
       },
       {
-        "brief": "Montage à sec sur l’orange avec zone de recouvrement visible."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-5.webp",
+        "alt": "Montage à sec sur l’orange avec zone de recouvrement visible."
       },
       {
-        "brief": "Main lissant une feuille rouge sur le fond orange."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-6.webp",
+        "alt": "Main lissant une feuille rouge sur le fond orange."
       },
       {
-        "brief": "Cadre fini contre une fenêtre claire, recouvrements colorés bien visibles."
+        "src": "/lib/images/acm/creations-saisonnieres-lumiere-automne/etape-7.webp",
+        "alt": "La lumière traverse le fond orange et les trois feuilles rouges. Le chevauchement est plus foncé."
       }
     ]
   },
@@ -8360,25 +8367,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Trois corps de glands en papier clair, fond ivoire."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-1.webp",
+        "alt": "Trois corps de glands en papier clair, fond ivoire."
       },
       {
-        "brief": "Trois coiffes brunes en carton disposées au-dessus des ovales."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-2.webp",
+        "alt": "Trois coiffes brunes en carton disposées au-dessus des ovales."
       },
       {
-        "brief": "Un ovale froissé tenu entre doigts, bord haut prêt à coller."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-3.webp",
+        "alt": "Un ovale froissé tenu entre doigts, bord haut prêt à coller."
       },
       {
-        "brief": "Trois glands montés, chevauchement visible sur le dernier."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-4.webp",
+        "alt": "Trois glands montés, chevauchement visible sur le dernier."
       },
       {
-        "brief": "Feuille verte avec bords ondulés et pli central discret."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-5.webp",
+        "alt": "Feuille verte avec bords ondulés et pli central discret."
       },
       {
-        "brief": "Composition à plat, trois glands et une feuille reliés."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-6.webp",
+        "alt": "Composition à plat, trois glands et une feuille reliés."
       },
       {
-        "brief": "Grappe sèche à trois quarts, carton et papier froissé clairement distincts."
+        "src": "/lib/images/acm/creations-saisonnieres-glands-automne/etape-7.webp",
+        "alt": "Les trois glands de papier froissé sont réunis par leurs coiffes en carton près de la feuille."
       }
     ]
   },
@@ -8546,25 +8560,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Trois disques blancs alignés et règle confirmant les tailles."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-1.webp",
+        "alt": "Trois disques blancs alignés et règle confirmant les tailles."
       },
       {
-        "brief": "Corps de bonhomme à trois disques monté à sec."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-2.webp",
+        "alt": "Corps de bonhomme à trois disques monté à sec."
       },
       {
-        "brief": "Main pose le petit disque de tête sur les deux disques déjà fixés."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-3.webp",
+        "alt": "Main pose le petit disque de tête sur les deux disques déjà fixés."
       },
       {
-        "brief": "Bras, carotte et écharpe dans leurs couleurs, séparés sur la table."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-4.webp",
+        "alt": "Bras, carotte et écharpe dans leurs couleurs, séparés sur la table."
       },
       {
-        "brief": "Les deux bras bruns rejoignent le corps à sa hauteur moyenne."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-5.webp",
+        "alt": "Les deux bras bruns rejoignent le corps à sa hauteur moyenne."
       },
       {
-        "brief": "Visage terminé et écharpe rouge entre la tête et le corps."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-6.webp",
+        "alt": "Visage terminé et écharpe rouge entre la tête et le corps."
       },
       {
-        "brief": "Bonhomme fini sur fond bleu avec petits morceaux blancs éparpillés."
+        "src": "/lib/images/acm/creations-saisonnieres-bonhomme-hiver/etape-7.webp",
+        "alt": "Le bonhomme est formé de trois disques. Des points de neige blancs entourent ses bras et son écharpe."
       }
     ]
   },
