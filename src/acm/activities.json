@@ -8731,28 +8731,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Couloir et portes en profondeur »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Une petite porte rectangulaire et quatre lignes qui passent par ses coins et s’écartent vers les bords du dessin."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-2.webp",
+        "alt": "Une petite porte rectangulaire et quatre lignes qui passent par ses coins et s’écartent vers les bords du dessin."
       },
       {
-        "brief": "Premier encadrement de porte à gauche, hauteur délimitée par des lignes convergentes."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-3.webp",
+        "alt": "Premier encadrement de porte à gauche, hauteur délimitée par des lignes convergentes."
       },
       {
-        "brief": "À gauche, trois portes dont la dernière approche le point. Mur droit encore vide."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-4.webp",
+        "alt": "À gauche, trois portes dont la dernière approche le point. Mur droit encore vide."
       },
       {
-        "brief": "Règle posée sur un des guides de « Couloir et portes en profondeur » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Couloir fini, portes graduées, plinthe et cadre à droite."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-6.webp",
+        "alt": "Couloir fini, portes graduées, plinthe et cadre à droite."
       },
       {
-        "brief": "Même dessin « Couloir et portes en profondeur », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Couloir et portes en profondeur » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-couloir/etape-8.webp",
+        "alt": "Dessin final de « Couloir et portes en profondeur » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -8780,28 +8788,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Voie ferrée et traverses rapprochées »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Deux rails crayonnés se rejoignent au milieu de l’horizon, écart large au bas de la page."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-2.webp",
+        "alt": "Deux rails crayonnés se rejoignent au milieu de l’horizon, écart large au bas de la page."
       },
       {
-        "brief": "Deux rails à double trait et une traverse horizontale rectangulaire au premier plan."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-3.webp",
+        "alt": "Deux rails à double trait et une traverse horizontale rectangulaire au premier plan."
       },
       {
-        "brief": "Cinq traverses visibles, intervalles progressivement plus courts et extrémités juste au-delà des rails."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-4.webp",
+        "alt": "Cinq traverses visibles, intervalles progressivement plus courts et extrémités juste au-delà des rails."
       },
       {
-        "brief": "Règle posée sur un des guides de « Voie ferrée et traverses rapprochées » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Voie ferrée finie, traverses resserrées et cailloux plus petits au loin."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-6.webp",
+        "alt": "Voie ferrée finie, traverses resserrées et cailloux plus petits au loin."
       },
       {
-        "brief": "Même dessin « Voie ferrée et traverses rapprochées », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Voie ferrée et traverses rapprochées » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-rails/etape-8.webp",
+        "alt": "Dessin final de « Voie ferrée et traverses rapprochées » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -8829,28 +8845,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Rayonnage vu de face »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Cadre frontal du meuble et quatre fils légers vers le point aligné au centre, sans livres."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-2.webp",
+        "alt": "Cadre frontal du meuble et quatre fils légers vers le point aligné au centre, sans livres."
       },
       {
-        "brief": "Deux rectangles emboîtés liés aux coins, profondeur de meuble visible."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-3.webp",
+        "alt": "Deux rectangles emboîtés liés aux coins, profondeur de meuble visible."
       },
       {
-        "brief": "Rayonnage à deux tablettes, dessus et côtés des tablettes suivent les mêmes directions."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-4.webp",
+        "alt": "Rayonnage à deux tablettes, dessus et côtés des tablettes suivent les mêmes directions."
       },
       {
-        "brief": "Règle posée sur un des guides de « Rayonnage vu de face » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Rayonnage fini avec livres debout et faces frontales bien verticales."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-6.webp",
+        "alt": "Rayonnage fini avec livres debout et faces frontales bien verticales."
       },
       {
-        "brief": "Même dessin « Rayonnage vu de face », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Rayonnage vu de face » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-bibliotheque/etape-8.webp",
+        "alt": "Dessin final de « Rayonnage vu de face » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -8878,28 +8902,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Tunnel rectangulaire »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Grande bouche d’un tunnel et quatre guides qui convergent dans son ouverture."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-2.webp",
+        "alt": "Grande bouche d’un tunnel et quatre guides qui convergent dans son ouverture."
       },
       {
-        "brief": "Deux ouvertures emboîtées, toutes les horizontalités et verticalités parallèles."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-3.webp",
+        "alt": "Deux ouvertures emboîtées, toutes les horizontalités et verticalités parallèles."
       },
       {
-        "brief": "Trois sections du tunnel alignées et lignes longitudinales au plafond."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-4.webp",
+        "alt": "Trois sections du tunnel alignées et lignes longitudinales au plafond."
       },
       {
-        "brief": "Règle posée sur un des guides de « Tunnel rectangulaire » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Tunnel fini dont le volume gris encadre une ouverture claire, sans traces de construction hors du tunnel."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-6.webp",
+        "alt": "Tunnel fini dont le volume gris encadre une ouverture claire, sans traces de construction hors du tunnel."
       },
       {
-        "brief": "Même dessin « Tunnel rectangulaire », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Tunnel rectangulaire » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-tunnel/etape-8.webp",
+        "alt": "Dessin final de « Tunnel rectangulaire » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -8927,28 +8959,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Dallage en profondeur »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Cinq diagonales rayonnent du même point jusqu’au bord inférieur, aucune ligne transversale pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-2.webp",
+        "alt": "Cinq diagonales rayonnent du même point jusqu’au bord inférieur, aucune ligne transversale pour l’instant."
       },
       {
-        "brief": "Première rangée de dalles trapézoïdales, cinq guides visibles."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-3.webp",
+        "alt": "Première rangée de dalles trapézoïdales, cinq guides visibles."
       },
       {
-        "brief": "Plusieurs rangées de dalles avec intervalles de plus en plus petits vers l’horizon."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-4.webp",
+        "alt": "Plusieurs rangées de dalles avec intervalles de plus en plus petits vers l’horizon."
       },
       {
-        "brief": "Règle posée sur un des guides de « Dallage en profondeur » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Damier en profondeur, alternance continue et rangs resserrés au loin."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-6.webp",
+        "alt": "Damier en profondeur, alternance continue et rangs resserrés au loin."
       },
       {
-        "brief": "Même dessin « Dallage en profondeur », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Dallage en profondeur » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-dalles/etape-8.webp",
+        "alt": "Dessin final de « Dallage en profondeur » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -8976,28 +9016,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Pont à garde-corps convergents »."
+        "src": "/lib/images/acm/perspective-espace-gestes/horizon-et-un-point.webp",
+        "alt": "Un trait d’horizon léger traverse la feuille. Un seul point est marqué sur la ligne."
       },
       {
-        "brief": "Deux bords du pont qui se resserrent vers le point, bas du tablier large."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-2.webp",
+        "alt": "Deux bords du pont qui se resserrent vers le point, bas du tablier large."
       },
       {
-        "brief": "Montant proche et ligne du haut du garde-corps gauche convergente."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-3.webp",
+        "alt": "Montant proche et ligne du haut du garde-corps gauche convergente."
       },
       {
-        "brief": "Deux garde-corps avec montants verticaux de hauteurs décroissantes, même fuite."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-4.webp",
+        "alt": "Deux garde-corps avec montants verticaux de hauteurs décroissantes, même fuite."
       },
       {
-        "brief": "Règle posée sur un des guides de « Pont à garde-corps convergents » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Petit pont fini, rambardes symétriques, planches en profondeur."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-6.webp",
+        "alt": "Petit pont fini, rambardes symétriques, planches en profondeur."
       },
       {
-        "brief": "Même dessin « Pont à garde-corps convergents », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Pont à garde-corps convergents » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-pont/etape-8.webp",
+        "alt": "Dessin final de « Pont à garde-corps convergents » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -9025,28 +9073,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 à l’horizontale, trait d’horizon léger et un seul point visible pour « Allée de lampadaires »."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-1.webp",
+        "alt": "Le point de fuite est marqué sur l’horizon, légèrement à droite du milieu."
       },
       {
-        "brief": "Allée convergente avec point décentré, zones latérales encore vides."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-2.webp",
+        "alt": "Allée convergente avec point décentré, zones latérales encore vides."
       },
       {
-        "brief": "Lampadaire proche vertical, pied sur le bord de l’allée et sommet sur le guide supérieur."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-3.webp",
+        "alt": "Lampadaire proche vertical, pied sur le bord de l’allée et sommet sur le guide supérieur."
       },
       {
-        "brief": "Quatre lampadaires correctement alignés dont les hauteurs diminuent vers le fond."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-4.webp",
+        "alt": "Quatre lampadaires correctement alignés dont les hauteurs diminuent vers le fond."
       },
       {
-        "brief": "Règle posée sur un des guides de « Allée de lampadaires » jusqu’au point de fuite. Aucun repère supplémentaire ajouté."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-5.webp",
+        "alt": "La règle suit un guide de profondeur jusqu’au point de fuite."
       },
       {
-        "brief": "Allée avec lampadaires détaillés, fleurs et herbe rares et plus fines au loin."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-6.webp",
+        "alt": "Allée avec lampadaires détaillés, fleurs et herbe rares et plus fines au loin."
       },
       {
-        "brief": "Même dessin « Allée de lampadaires », une gomme enlève uniquement un dépassement de construction."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-7.webp",
+        "alt": "Les contours utiles restent lisibles. La gomme est posée près d’une zone où les guides ont été effacés."
       },
       {
-        "brief": "Photo finale de « Allée de lampadaires » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
+        "src": "/lib/images/acm/perspective-espace-allee/etape-8.webp",
+        "alt": "Dessin final de « Allée de lampadaires » au graphite, cadrage bien perpendiculaire à la feuille, bords et fuites entièrement lisibles."
       }
     ]
   },
@@ -9074,28 +9130,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-1.webp",
+        "alt": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
       },
       {
-        "brief": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-2.webp",
+        "alt": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
       },
       {
-        "brief": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-3.webp",
+        "alt": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
       },
       {
-        "brief": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-4.webp",
+        "alt": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
       },
       {
-        "brief": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-5.webp",
+        "alt": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
       },
       {
-        "brief": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-6.webp",
+        "alt": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
       },
       {
-        "brief": "Petite boîte rectangulaire, trois motifs de trait sur la face gauche alignés vers le point."
+        "src": "/lib/images/acm/perspective-espace-boite/etape-7.webp",
+        "alt": "Petite boîte rectangulaire, trois motifs de trait sur la face gauche alignés vers le point."
       },
       {
-        "brief": "Dessin final « Boîte vue par un coin » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
+        "src": "/lib/images/acm/perspective-espace-boite/etape-8.webp",
+        "alt": "Dessin final « Boîte vue par un coin » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
       }
     ]
   },
@@ -9123,28 +9187,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-1.webp",
+        "alt": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
       },
       {
-        "brief": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-2.webp",
+        "alt": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
       },
       {
-        "brief": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-3.webp",
+        "alt": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
       },
       {
-        "brief": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-4.webp",
+        "alt": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
       },
       {
-        "brief": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-5.webp",
+        "alt": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
       },
       {
-        "brief": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-6.webp",
+        "alt": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
       },
       {
-        "brief": "Chalet construit sur la boîte, pignon triangulaire et toit suivant la fuite du côté droit."
+        "src": "/lib/images/acm/perspective-espace-chalet/etape-7.webp",
+        "alt": "Chalet construit sur la boîte, pignon triangulaire et toit suivant la fuite du côté droit."
       },
       {
-        "brief": "Dessin final « Chalet vu de trois quarts » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
+        "src": "/lib/images/acm/perspective-espace-chalet/etape-8.webp",
+        "alt": "Dessin final « Chalet vu de trois quarts » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
       }
     ]
   },
@@ -9172,28 +9244,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-1.webp",
+        "alt": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
       },
       {
-        "brief": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-2.webp",
+        "alt": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
       },
       {
-        "brief": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-3.webp",
+        "alt": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
       },
       {
-        "brief": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-4.webp",
+        "alt": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
       },
       {
-        "brief": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-5.webp",
+        "alt": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
       },
       {
-        "brief": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-6.webp",
+        "alt": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
       },
       {
-        "brief": "Stand rectangulaire avec fenêtre et panneau, contours droits orientés vers le bon point."
+        "src": "/lib/images/acm/perspective-espace-stand/etape-7.webp",
+        "alt": "Stand rectangulaire avec fenêtre et panneau, contours droits orientés vers le bon point."
       },
       {
-        "brief": "Dessin final « Stand de marché vu de biais » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
+        "src": "/lib/images/acm/perspective-espace-stand/etape-8.webp",
+        "alt": "Dessin final « Stand de marché vu de biais » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
       }
     ]
   },
@@ -9221,28 +9301,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-1.webp",
+        "alt": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
       },
       {
-        "brief": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-2.webp",
+        "alt": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
       },
       {
-        "brief": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-3.webp",
+        "alt": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
       },
       {
-        "brief": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-4.webp",
+        "alt": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
       },
       {
-        "brief": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-5.webp",
+        "alt": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
       },
       {
-        "brief": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-6.webp",
+        "alt": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
       },
       {
-        "brief": "Assise trapézoïdale en perspective, pieds verticaux sous les trois coins visibles."
+        "src": "/lib/images/acm/perspective-espace-banc/etape-7.webp",
+        "alt": "Assise trapézoïdale en perspective, pieds verticaux sous les trois coins visibles."
       },
       {
-        "brief": "Dessin final « Banc et assise en perspective » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
+        "src": "/lib/images/acm/perspective-espace-banc/etape-8.webp",
+        "alt": "Dessin final « Banc et assise en perspective » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
       }
     ]
   },
@@ -9270,28 +9358,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-1.webp",
+        "alt": "Feuille en paysage avec horizon clair et deux points bien écartés à gauche et à droite."
       },
       {
-        "brief": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-2.webp",
+        "alt": "Segment vertical rectiligne en dessous de la ligne d’horizon, aucun autre trait de construction pour l’instant."
       },
       {
-        "brief": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-3.webp",
+        "alt": "Deux guides de fuite gauche tracés depuis les deux bouts de l’arête verticale."
       },
       {
-        "brief": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-4.webp",
+        "alt": "Quatre guides au total, deux vers chaque point, reliés à l’arête proche."
       },
       {
-        "brief": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-5.webp",
+        "alt": "Une borne verticale sur chaque face. Les deux faces visibles sont bien limitées."
       },
       {
-        "brief": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
+        "src": "/lib/images/acm/perspective-espace-gestes/deux-points-etape-6.webp",
+        "alt": "Face supérieure en quadrilatère, les deux guides du fond se rejoignent en un quatrième sommet."
       },
       {
-        "brief": "Deux faces de mur, quatre rangées dont les joints tournent au coin et s’alignent sur les deux fuites distinctes."
+        "src": "/lib/images/acm/perspective-espace-angle-mur/etape-7.webp",
+        "alt": "Deux faces de mur, quatre rangées dont les joints tournent au coin et s’alignent sur les deux fuites distinctes."
       },
       {
-        "brief": "Dessin final « Angle de mur en briques » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
+        "src": "/lib/images/acm/perspective-espace-angle-mur/etape-8.webp",
+        "alt": "Dessin final « Angle de mur en briques » au graphite, deux faces en valeurs différentes avec des arêtes cohérentes."
       }
     ]
   },
@@ -9319,28 +9415,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Rive légère d’un lac, grand espace libre pour l’eau."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-2.webp",
+        "alt": "Rive légère d’un lac, grand espace libre pour l’eau."
       },
       {
-        "brief": "Petite barque au fond, coque claire juste devant la rive."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-3.webp",
+        "alt": "Petite barque au fond, coque claire juste devant la rive."
       },
       {
-        "brief": "Deux tailles de barques, la moyenne montre son banc."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-4.webp",
+        "alt": "Deux tailles de barques, la moyenne montre son banc."
       },
       {
-        "brief": "Grande barque proche et deux plus petites flottant à trois hauteurs."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-5.webp",
+        "alt": "Grande barque proche et deux plus petites flottant à trois hauteurs."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Trois barques sur un lac », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-6.webp",
+        "alt": "Gomme posée près d’un chevauchement de « Trois barques sur un lac », premier plan intact."
       },
       {
-        "brief": "Trois barques finies, reflets courts au fond et larges devant."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-7.webp",
+        "alt": "Trois barques finies, reflets courts au fond et larges devant."
       },
       {
-        "brief": "Photo finale du dessin « Trois barques sur un lac » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-barques/etape-8.webp",
+        "alt": "Dessin final « Trois barques sur un lac » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9368,28 +9472,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Deux zones au crayon léger, ligne de colline au fond."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-2.webp",
+        "alt": "Deux zones au crayon léger, ligne de colline au fond."
       },
       {
-        "brief": "Trois petits arbres au fond, peu détaillés."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-3.webp",
+        "alt": "Trois petits arbres au fond, peu détaillés."
       },
       {
-        "brief": "Arbre de plan moyen clairement séparé de la crête."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-4.webp",
+        "alt": "Arbre de plan moyen clairement séparé de la crête."
       },
       {
-        "brief": "Grand arbre devant la colline, contours de la colline interrompus derrière lui."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-5.webp",
+        "alt": "Grand arbre devant la colline, contours de la colline interrompus derrière lui."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Champ avec arbres qui rétrécissent », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-6.webp",
+        "alt": "Gomme posée près d’un chevauchement de « Champ avec arbres qui rétrécissent », premier plan intact."
       },
       {
-        "brief": "Paysage fini, trois échelles d’arbres, contraste fort devant."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-7.webp",
+        "alt": "Paysage fini, trois échelles d’arbres, contraste fort devant."
       },
       {
-        "brief": "Photo finale du dessin « Champ avec arbres qui rétrécissent » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-champ/etape-8.webp",
+        "alt": "Dessin final « Champ avec arbres qui rétrécissent » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
