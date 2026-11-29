@@ -297,6 +297,8 @@ import { illustratedWarehouseOrganisation } from './banks/module-408-theorie-ill
 import { reviewLogistiqueProcessWording } from './banks/flux-formulations-v045'
 import { illustrateAirTransportGlossary, illustratedAirTransport } from './banks/module-608-fret-illustre-v046'
 import { logistiquePhotoChoices } from './banks/qcm-photos-v047'
+import { reviewLogistiqueMeasurementsWording } from './banks/mesures-formulations-v048'
+import { illustrateNavigationGlossary, illustratedNavigation } from './banks/module-609-navigation-illustree-v049'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -844,6 +846,21 @@ const photoChoicesPublication: LogistiquePublication = {
   units: [...illustratedAirTransportPublication.units, ...logistiquePhotoChoices],
 }
 
+const clearMeasurementsWordingPublication: LogistiquePublication = {
+  revision: 'logistique-mesures-formulations-v048',
+  units: reviewLogistiqueMeasurementsWording(photoChoicesPublication.units),
+}
+
+const illustratedNavigationPublication: LogistiquePublication = {
+  revision: 'logistique-navigation-illustree-v049',
+  units: clearMeasurementsWordingPublication.units.map((unit) => {
+    if (unit.module !== '609') return unit
+    if (unit.kind === 'theorie') return illustratedNavigation
+    if (unit.kind === 'glossaire') return illustrateNavigationGlossary(unit)
+    return unit
+  }),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -971,6 +988,8 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearProcessWordingPublication,
   illustratedAirTransportPublication,
   photoChoicesPublication,
+  clearMeasurementsWordingPublication,
+  illustratedNavigationPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

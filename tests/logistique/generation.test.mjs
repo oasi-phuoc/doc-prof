@@ -402,23 +402,27 @@ test('les glossaires repris fournissent une photo individuelle pour chaque notio
   }
 })
 
-test('le fret aérien utilise les photos dans le cours et conserve les anciens glossaires', () => {
-  const publication = 'logistique-flux-formulations-v045'
-  const glossary = config('AFP', '608', 'glossaire')
-  const previous = generateLogistique({ ...glossary, logistiqueBankRevision: publication }, 9).items
-    .map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure.src)
-  assert.equal(previous.filter((src) => src.endsWith('-schema-v006.webp')).length, 10)
-  for (const diploma of ['AFP', 'CFC']) {
-    const figures = generateLogistique(config(diploma, '608', 'glossaire'), 9).items.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
-    assert.equal(new Set(figures.map(({ src }) => src)).size, 12)
-    assert(figures.every(({ src, alt }) => alt && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
-    const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v013.webp'))
-    assert.equal(newPhotos.length, 10)
-    for (const logistiqueTheoryView of ['complet', 'resume']) {
-      const page = { ...config(diploma, '608', 'theorie'), logistiqueTheoryView }
-      const rows = generateLogistique(page, 9).items.flatMap(({ theoryBlock }) =>
-        theoryBlock.kind === 'image-row' ? theoryBlock.cells.map(({ src }) => src) : [])
-      assert(newPhotos.every(({ src }) => rows.includes(src)))
+test('les cours de fret aérien et de navigation utilisent les photos sans modifier les anciens glossaires', () => {
+  for (const [module, count, publication] of [
+    ['608', 10, 'logistique-flux-formulations-v045'], ['609', 9, 'logistique-mesures-formulations-v048'],
+  ]) {
+    const glossary = config('AFP', module, 'glossaire')
+    const previous = generateLogistique({ ...glossary, logistiqueBankRevision: publication }, 9).items
+      .map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure.src)
+    assert.equal(previous.filter((src) => src.endsWith('-schema-v006.webp')).length, count)
+    for (const diploma of ['AFP', 'CFC']) {
+      const figures = generateLogistique(config(diploma, module, 'glossaire'), 9).items
+        .map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
+      assert.equal(new Set(figures.map(({ src }) => src)).size, 12)
+      assert(figures.every(({ src, alt }) => alt && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+      const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v013.webp'))
+      assert.equal(newPhotos.length, count)
+      for (const logistiqueTheoryView of ['complet', 'resume']) {
+        const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
+        const rows = generateLogistique(page, 9).items.flatMap(({ theoryBlock }) =>
+          theoryBlock.kind === 'image-row' ? theoryBlock.cells.map(({ src }) => src) : [])
+        assert(newPhotos.every(({ src }) => rows.includes(src)))
+      }
     }
   }
 })
