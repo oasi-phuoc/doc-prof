@@ -307,6 +307,7 @@ import { logistiqueCapacityWordingRules } from './banks/capacites-formulations-v
 import { reviewLogistiqueFoundationWording } from './banks/fondations-formulations-v028'
 import { reviewLogistiqueMathsWording, reviewLogistiqueWording } from './banks/formulations-v025'
 import { reviewLogistiqueVerificationWording } from './banks/verification-formulations-v027'
+import { reviewLogistiqueTransportDigitalWording } from './banks/transport-numerique-formulations-v038'
 import type { LogistiquePair } from './matching'
 import type { LogistiqueChoice } from './choices'
 import type { LogistiqueExerciseTable } from './tables'
@@ -785,6 +786,10 @@ const illustratedRoadTransportPublication = reviewedIllustrationPublication(guid
   'logistique-transport-routier-illustre-v035', photoDistribution606)
 const illustratedRailTransportPublication = reviewedIllustrationPublication(illustratedRoadTransportPublication,
   'logistique-transport-ferroviaire-illustre-v037', photoDistribution607)
+const clearTransportDigitalWordingPublication: LogistiquePublication = {
+  revision: 'logistique-transport-numerique-formulations-v038',
+  units: reviewLogistiqueTransportDigitalWording(illustratedRailTransportPublication.units),
+}
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -903,6 +908,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   guidedDigitalPublication,
   illustratedRoadTransportPublication,
   illustratedRailTransportPublication,
+  clearTransportDigitalWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

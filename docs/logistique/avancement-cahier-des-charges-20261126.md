@@ -463,7 +463,9 @@ La révision `logistique-capacites-formulations-v029` ajoute 346 problèmes refo
 
 Les huit nouveaux exercices sur photo proposent chacun une formulation normale et une formulation FALC. Le total atteint 6 477 exercices à deux formulations en CFC et 5 076 en AFP.
 
-La relecture des 2 139 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+La révision `logistique-transport-numerique-formulations-v038` reformule 49 problèmes en CFC, dont 20 accessibles en AFP. Elle reprend les calculs de RPLP (606), la clé de contrôle GTIN-13 et le tirage d’étiquettes (801), les formats de dates, de nombres et de fichiers (804), les marges et l’impression dans Word (805), les formules Excel (806), le minutage et la mise en page des diapositives (807) et les ressources OneNote (808). Les données et corrigés sont identiques dans les deux formulations. Les 176 configurations de contrôle comprennent 88 PDF élève et corrigé. [Énoncés relus](../../src/logistique/banks/transport-numerique-formulations-v038.ts).
+
+Le total atteint 6 526 exercices à deux formulations en CFC et 5 096 en AFP. La relecture des 2 090 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 

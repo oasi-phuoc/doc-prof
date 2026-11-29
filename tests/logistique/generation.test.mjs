@@ -1028,6 +1028,31 @@ test('la relecture des calculs corrige les répétitions sans modifier le lot d�
   assert.match(wording.falc, /Il indique 13 écarts\.\nCalculez le taux d’écart en pourcentage/)
 })
 
+test('les problèmes de transport et de bureautique reformulés conservent leur calcul et leur corrigé', () => {
+  const older = logistiquePublications.find(({ revision }) => revision === 'logistique-transport-ferroviaire-illustre-v037')
+  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-transport-numerique-formulations-v038')
+  const originals = new Map(older.units.map((unit) => [unit.id, unit]))
+  const revised = current.units.filter((unit) => originals.get(unit.id) !== unit)
+  assert.equal(revised.length, 49)
+  assert.equal(revised.filter(({ approvedFor }) => approvedFor.includes('AFP')).length, 20)
+  for (const { wording, prompt, ...unit } of revised) {
+    const { prompt: previous, ...original } = originals.get(unit.id)
+    assert.equal(unit.kind, 'maths')
+    assert.notEqual(previous, prompt)
+    assert.equal(wording.normal, prompt)
+    assert.notEqual(wording.normal, wording.falc)
+    assert(wording.falc.includes('\n'), unit.id)
+    assert.deepEqual(unit, original)
+  }
+  for (const diploma of ['CFC', 'AFP']) {
+    const type = catalog.logistiqueType(config(diploma, '606', 'maths').exerciseType)
+    const examples = logistiqueQuestionItems(type, ['606'], current.revision)
+    const sample = examples.find(({ logistiqueSource }) => logistiqueSource.id === 'log-606-maths-v005-rplp-2')
+    assert.equal(sample.prompt, sample.logistiqueWording[diploma === 'AFP' ? 'falc' : 'normal'])
+    assert.equal(sample.answer, 'CHF 140,4')
+  }
+})
+
 test('les vérifications des dossiers ont une version FALC qui garde la notion et les références', () => {
   const publication = logistiquePublications.find(({ revision }) => revision === 'logistique-verification-formulations-v027')
   const units = publication.units.filter(({ revision, kind }) => /^dossiers-\d{3}-v005$/.test(revision) && kind === 'verification')
