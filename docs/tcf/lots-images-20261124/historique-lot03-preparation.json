@@ -6,7 +6,7 @@
   "selected_questions": [
     {
       "key": "tcf-ss-a2-s50-co-1#7",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ss-a2-s50-co-1",
       "question": 7,
       "level": "A1-A2",
@@ -86,7 +86,7 @@
     },
     {
       "key": "tcf-ss-a2-s51-co-2#9",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ss-a2-s51-co-2",
       "question": 9,
       "level": "A1-A2",
@@ -165,7 +165,7 @@
     },
     {
       "key": "tcf-ss-a2-s55-co-3#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ss-a2-s55-co-3",
       "question": 3,
       "level": "A1-A2",
@@ -244,7 +244,7 @@
     },
     {
       "key": "tcf-ss-a2-s55-co-3#7",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ss-a2-s55-co-3",
       "question": 7,
       "level": "A1-A2",
@@ -323,7 +323,7 @@
     },
     {
       "key": "tcf-ss-a2-s56-co-3#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ss-a2-s56-co-3",
       "question": 6,
       "level": "A1-A2",
@@ -402,7 +402,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-3-3-co-2#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-3-3-co-2",
       "question": 3,
       "level": "A1-A2",
@@ -485,7 +485,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-4-5-co-2#1",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-4-5-co-2",
       "question": 1,
       "level": "A1-A2",
@@ -564,7 +564,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-4-5-co-2#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-4-5-co-2",
       "question": 3,
       "level": "A1-A2",
@@ -643,7 +643,7 @@
     },
     {
       "key": "tcf-ssx-a2-conversation-22-co-4#11",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-conversation-22-co-4",
       "question": 11,
       "level": "A1-A2",
@@ -723,7 +723,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-1-4-co-2#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-1-4-co-2",
       "question": 3,
       "level": "A1-A2",
@@ -802,7 +802,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-1-6-co-2#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-1-6-co-2",
       "question": 2,
       "level": "A1-A2",
@@ -885,7 +885,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-3-5-co-2#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-3-5-co-2",
       "question": 2,
       "level": "A1-A2",
@@ -968,7 +968,7 @@
     },
     {
       "key": "tcf-ssx-a2-annonce-5-2-co-2#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-annonce-5-2-co-2",
       "question": 3,
       "level": "A1-A2",
@@ -1047,7 +1047,7 @@
     },
     {
       "key": "tcf-ssx-a2-radio-17-2-co-3#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-radio-17-2-co-3",
       "question": 2,
       "level": "A1-A2",
@@ -1126,7 +1126,7 @@
     },
     {
       "key": "tcf-sc-10-fete-de-la-nature-co-2#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-sc-10-fete-de-la-nature-co-2",
       "question": 2,
       "level": "A1-A2",
@@ -1205,7 +1205,7 @@
     },
     {
       "key": "tcf-ssx-a2-offres-incroyables-co-2#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-offres-incroyables-co-2",
       "question": 3,
       "level": "A1-A2",
@@ -1284,7 +1284,7 @@
     },
     {
       "key": "tcf-ssx-a2-famille-heure-du-repas-co-4#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-famille-heure-du-repas-co-4",
       "question": 2,
       "level": "A1-A2",
@@ -1363,7 +1363,7 @@
     },
     {
       "key": "tcf-ssx-a2-famille-telephone-perdu-co-4#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-famille-telephone-perdu-co-4",
       "question": 2,
       "level": "A1-A2",
@@ -1442,7 +1442,7 @@
     },
     {
       "key": "tcf-ssx-a2-ecole-nouvel-eleve-co-4#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "tcf-ssx-a2-ecole-nouvel-eleve-co-4",
       "question": 2,
       "level": "A1-A2",
@@ -1521,7 +1521,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-01#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-01",
       "question": 2,
       "level": "A1-A2",
@@ -1601,7 +1601,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-01#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-01",
       "question": 5,
       "level": "A1-A2",
@@ -1681,7 +1681,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-02#13",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-02",
       "question": 13,
       "level": "A1-A2",
@@ -1761,7 +1761,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-05#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-05",
       "question": 2,
       "level": "A1-A2",
@@ -1840,7 +1840,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-08#4",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-08",
       "question": 4,
       "level": "A1-A2",
@@ -1920,7 +1920,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-08#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-08",
       "question": 5,
       "level": "A1-A2",
@@ -2000,7 +2000,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-09#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-09",
       "question": 5,
       "level": "A1-A2",
@@ -2080,7 +2080,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-10#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-10",
       "question": 2,
       "level": "A1-A2",
@@ -2159,7 +2159,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-16#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-16",
       "question": 2,
       "level": "A1-A2",
@@ -2239,7 +2239,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-16#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-16",
       "question": 5,
       "level": "A1-A2",
@@ -2319,7 +2319,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex3-17#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex3-17",
       "question": 5,
       "level": "A1-A2",
@@ -2399,7 +2399,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex3-24#1",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex3-24",
       "question": 1,
       "level": "A1-A2",
@@ -2478,7 +2478,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex4-31#14",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex4-31",
       "question": 14,
       "level": "A1-A2",
@@ -2558,7 +2558,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-34#17",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-34",
       "question": 17,
       "level": "A1-A2",
@@ -2638,7 +2638,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-35#13",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-35",
       "question": 13,
       "level": "A1-A2",
@@ -2718,7 +2718,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex1-35#21",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex1-35",
       "question": 21,
       "level": "A1-A2",
@@ -2798,7 +2798,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-37#9",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-37",
       "question": 9,
       "level": "A1-A2",
@@ -2878,7 +2878,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-38#4",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-38",
       "question": 4,
       "level": "A1-A2",
@@ -2958,7 +2958,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex2-38#9",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex2-38",
       "question": 9,
       "level": "A1-A2",
@@ -3038,7 +3038,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex3-39#4",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex3-39",
       "question": 4,
       "level": "A1-A2",
@@ -3117,7 +3117,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex4-44#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex4-44",
       "question": 5,
       "level": "A1-A2",
@@ -3197,7 +3197,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex4-44#10",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex4-44",
       "question": 10,
       "level": "A1-A2",
@@ -3277,7 +3277,7 @@
     },
     {
       "key": "delf-a2-2021-co-ex4-45#14",
-      "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+      "bank": "src/tcf/content/a1-a2/co.json",
       "exercise": "delf-a2-2021-co-ex4-45",
       "question": 14,
       "level": "A1-A2",
@@ -3357,7 +3357,7 @@
     },
     {
       "key": "tcf-ss-b1-s2-co-2#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s2-co-2",
       "question": 5,
       "level": "A2-B1",
@@ -3440,7 +3440,7 @@
     },
     {
       "key": "tcf-ss-b1-s2-co-4#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s2-co-4",
       "question": 3,
       "level": "A2-B1",
@@ -3523,7 +3523,7 @@
     },
     {
       "key": "tcf-ss-b1-s3-co-3#4",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s3-co-3",
       "question": 4,
       "level": "A2-B1",
@@ -3606,7 +3606,7 @@
     },
     {
       "key": "tcf-ss-b1-s5-co-4#1",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s5-co-4",
       "question": 1,
       "level": "A2-B1",
@@ -3689,7 +3689,7 @@
     },
     {
       "key": "tcf-ss-b1-s6-co-2#10",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s6-co-2",
       "question": 10,
       "level": "A2-B1",
@@ -3772,7 +3772,7 @@
     },
     {
       "key": "tcf-ss-b1-s6-co-4#5",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s6-co-4",
       "question": 5,
       "level": "A2-B1",
@@ -3855,7 +3855,7 @@
     },
     {
       "key": "tcf-ss-b1-s7-co-1#10",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s7-co-1",
       "question": 10,
       "level": "A2-B1",
@@ -3938,7 +3938,7 @@
     },
     {
       "key": "tcf-ss-b1-s7-co-3#7",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s7-co-3",
       "question": 7,
       "level": "A2-B1",
@@ -4017,7 +4017,7 @@
     },
     {
       "key": "tcf-ss-b1-s9-co-3#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s9-co-3",
       "question": 6,
       "level": "A2-B1",
@@ -4100,7 +4100,7 @@
     },
     {
       "key": "tcf-ss-b1-s10-co-3#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s10-co-3",
       "question": 6,
       "level": "A2-B1",
@@ -4179,7 +4179,7 @@
     },
     {
       "key": "tcf-ss-b1-s11-co-2#8",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s11-co-2",
       "question": 8,
       "level": "A2-B1",
@@ -4262,7 +4262,7 @@
     },
     {
       "key": "tcf-ss-b1-s11-co-2#10",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s11-co-2",
       "question": 10,
       "level": "A2-B1",
@@ -4345,7 +4345,7 @@
     },
     {
       "key": "tcf-ss-b1-s11-co-3#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s11-co-3",
       "question": 6,
       "level": "A2-B1",
@@ -4424,7 +4424,7 @@
     },
     {
       "key": "tcf-ss-b1-s11-co-4#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s11-co-4",
       "question": 6,
       "level": "A2-B1",
@@ -4507,7 +4507,7 @@
     },
     {
       "key": "tcf-ss-b1-s12-co-1#8",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s12-co-1",
       "question": 8,
       "level": "A2-B1",
@@ -4590,7 +4590,7 @@
     },
     {
       "key": "tcf-ss-b1-s12-co-4#1",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s12-co-4",
       "question": 1,
       "level": "A2-B1",
@@ -4673,7 +4673,7 @@
     },
     {
       "key": "tcf-ss-b1-s12-co-4#2",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s12-co-4",
       "question": 2,
       "level": "A2-B1",
@@ -4756,7 +4756,7 @@
     },
     {
       "key": "tcf-ss-b1-s14-co-3#6",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s14-co-3",
       "question": 6,
       "level": "A2-B1",
@@ -4839,7 +4839,7 @@
     },
     {
       "key": "tcf-ss-b1-s14-co-4#3",
-      "bank": "/workspace/doc-prof/src/tcf/content/a2-b1/co.json",
+      "bank": "src/tcf/content/a2-b1/co.json",
       "exercise": "tcf-ss-b1-s14-co-4",
       "question": 3,
       "level": "A2-B1",
@@ -4979,9 +4979,11 @@
         "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. La gare et le local sont sur les deux trottoirs opposés d’une même rue visible. Leurs façades se font face. Bâtiment de GARe avec quais, train visible et petite enseigne GARE, en face du local de jeu d’évasion symbolisé par une clé. Pas de mairie ni enseigne MAIRIE. La rue et les deux trottoirs doivent être vus ensemble, le centre sur un trottoir et la gare sur l’autre.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s51-co-2#9",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-1.png",
+      "sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c"
     },
     {
       "id": "qcm-hist3-002-centre-evasion-gare-2",
@@ -4993,7 +4995,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. Le local occupe une alcôve du hall de la gare, accessible par une porte intérieure sous la verrière.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. Le local occupe une alcôve du hall de la gare, accessible par une porte intérieure sous la verrière. Montrer le local de jeu à clé DANS LE HALL de la gare, sous la verrière avec train visible derrière. Aucun second local sur un trottoir ni hors de la gare. Les personnages et valises restent ceux de la première référence.",
       "status": "pending_generation",
       "question_key": "tcf-ss-a2-s51-co-2#9",
       "choice": 2
@@ -5008,7 +5010,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. Le local est au-delà de la façade arrière de la gare. Depuis un côté, le hall et l’épaisseur du bâtiment le séparent nettement du parvis.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. Le local est au-delà de la façade arrière de la gare. Depuis un côté, le hall et l’épaisseur du bâtiment le séparent nettement du parvis. Vue trois quarts légèrement en hauteur : façade principale de la gare et ses quais, puis centre de jeux à clé DERRIÈRE le bâtiment de la gare, sur sa face arrière. Aucun local en face sur la rue ni dans le hall. Ne montrer qu’un local.",
       "status": "pending_generation",
       "question_key": "tcf-ss-a2-s51-co-2#9",
       "choice": 3
@@ -5490,9 +5492,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée près d’un râtelier avec plusieurs vélos complets dans une zone extérieure aménagée.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ssx-a2-annonce-5-2-co-2#3",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-1.png",
+      "sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f"
     },
     {
       "id": "qcm-hist3-013-moto-pres-velos-2",
@@ -5504,7 +5508,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée devant l’entrée principale d’un bâtiment, à côté des portes vitrées et du parvis.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée devant l’entrée principale d’un bâtiment, à côté des portes vitrées et du parvis. La même et seule moto bleu nuit est directement DEVANT LES PORTES D’ENTRÉE. Supprimer tout vélo, tout râtelier et toute deuxième moto de l’image. Moto entièrement visible et stable sur sa béquille.",
       "status": "pending_generation",
       "question_key": "tcf-ssx-a2-annonce-5-2-co-2#3",
       "choice": 2
@@ -5519,7 +5523,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée dans une place marquée du parking souterrain, entre deux colonnes.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée dans une place marquée du parking souterrain, entre deux colonnes. La même et seule moto bleu nuit est dans un PARKING SOUTERRAIN clairement reconnaissable aux piliers, plafond bas, rampe et places marquées. Aucun vélo ni râtelier, aucune place extérieure.",
       "status": "pending_generation",
       "question_key": "tcf-ssx-a2-annonce-5-2-co-2#3",
       "choice": 3
@@ -5535,9 +5539,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables dans un parc municipal avec parterres fleuris, pelouse et petit repère « Parc des Fleurs » sur un panneau d’entrée.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-sc-10-fete-de-la-nature-co-2#2",
-      "choice": 1
+      "choice": 1,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-1.png",
+      "sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f"
     },
     {
       "id": "qcm-hist3-015-pique-nique-parc-fleurs-2",
@@ -5549,7 +5555,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables sur une place marchande pavée, avec des étals et des façades urbaines.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables sur une place marchande pavée, avec des étals et des façades urbaines. Recomposer le pique-nique sur une PLACE DE MARCHÉ pavée, avec façades urbaines et étals au fond. Garder la famille de premier plan de la référence et leurs vêtements. Supprimer le portail et toute enseigne Parc des Fleurs, la pelouse de parc et tout lac.",
       "status": "pending_generation",
       "question_key": "tcf-sc-10-fete-de-la-nature-co-2#2",
       "choice": 2
@@ -5564,7 +5570,7 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables installées sur la rive aménagée d’un lac, eau et roselière visibles derrière le groupe.",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables installées sur la rive aménagée d’un lac, eau et roselière visibles derrière le groupe. Recomposer le même pique-nique AU BORD D’UN LAC, étendue d’eau très visible immédiatement derrière les tables avec rive et ponton. Garder la famille de premier plan et leurs vêtements. Aucun portail Parc des Fleurs ni place de marché.",
       "status": "pending_generation",
       "question_key": "tcf-sc-10-fete-de-la-nature-co-2#2",
       "choice": 3
@@ -8417,6 +8423,126 @@
       "gallery_themes": [
         "Style TCF validé"
       ]
+    },
+    {
+      "id": "qcm-hist3-002-centre-evasion-gare-1",
+      "label": "Centre de jeux en face de la gare",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. La gare et le local sont sur les deux trottoirs opposés d’une même rue visible. Leurs façades se font face. Bâtiment de GARe avec quais, train visible et petite enseigne GARE, en face du local de jeu d’évasion symbolisé par une clé. Pas de mairie ni enseigne MAIRIE. La rue et les deux trottoirs doivent être vus ensemble, le centre sur un trottoir et la gare sur l’autre. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-002-centre-evasion-gare-1-20261128.png",
+      "source_sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c",
+      "sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c",
+      "bytes": 3167642,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : la gare avec son train et son enseigne GARE se trouve sur le trottoir opposé au centre signalé par une clé. Rue et façades en vis-à-vis lisibles ; aucune mairie. Style peint mat et format individuel 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-013-moto-pres-velos-1",
+      "label": "Moto garée près des vélos",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée près d’un râtelier avec plusieurs vélos complets dans une zone extérieure aménagée. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-013-moto-pres-velos-1-20261128.png",
+      "source_sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f",
+      "sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f",
+      "bytes": 3114728,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : moto bleu nuit complète sur sa béquille à côté des vélos et de leur râtelier, roues et guidon cohérents. Aucune plaque lisible ; le voisinage des vélos constitue le repère principal. Style et 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist3-015-pique-nique-parc-fleurs-1",
+      "label": "Pique-nique au parc des Fleurs",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables dans un parc municipal avec parterres fleuris, pelouse et petit repère « Parc des Fleurs » sur un panneau d’entrée. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-015-pique-nique-parc-fleurs-1-20261128.png",
+      "source_sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f",
+      "sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f",
+      "bytes": 3395698,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : familles variées discutant aux tables avec paniers-repas, sandwiches et salades dans un parc fleuri identifié Parc des Fleurs. Personnages assis sur des bancs, aucune rive ni place de marché. Style peint et 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
     }
   ],
   "existing_reuses": [
@@ -9228,14 +9354,13 @@
     "activated_trios": 0,
     "planned_trios": 61,
     "planned_new_images": 138,
-    "published_images": 11,
-    "images_still_to_finalize": 127,
+    "published_images": 14,
+    "images_still_to_finalize": 124,
     "existing_distinct_reuses": 43
   },
   "remaining_asset_ids": [
     "qcm-hist3-001-rendez-vous-concert-2",
     "qcm-hist3-001-rendez-vous-concert-3",
-    "qcm-hist3-002-centre-evasion-gare-1",
     "qcm-hist3-002-centre-evasion-gare-2",
     "qcm-hist3-002-centre-evasion-gare-3",
     "qcm-hist3-003-regarder-train-2",
@@ -9260,10 +9385,8 @@
     "qcm-hist3-012-telephone-train-1",
     "qcm-hist3-012-telephone-train-2",
     "qcm-hist3-012-telephone-train-3",
-    "qcm-hist3-013-moto-pres-velos-1",
     "qcm-hist3-013-moto-pres-velos-2",
     "qcm-hist3-013-moto-pres-velos-3",
-    "qcm-hist3-015-pique-nique-parc-fleurs-1",
     "qcm-hist3-015-pique-nique-parc-fleurs-2",
     "qcm-hist3-015-pique-nique-parc-fleurs-3",
     "qcm-hist3-018-telephone-sur-bureau-2",
@@ -9361,7 +9484,7 @@
     "qcm-hist3-061-vetements-collecte-2",
     "qcm-hist3-061-vetements-collecte-3"
   ],
-  "last_updated": "2026-11-28T19:18:46.871902+00:00",
+  "last_updated": "2026-11-29T06:05:12.010166+00:00",
   "source_context_review": {
     "method": "Préparation des trois réponses par question à partir de la source et du contrôle contextuel existant.",
     "scope": "61 questions du troisième lot historique. Les contraintes de dialogue et de placement déterminent les briefs. Les mots-clés, les coordonnées, les noms ou les sommes de la source ne deviennent pas des inscriptions décoratives.",
@@ -9929,6 +10052,152 @@
         "avant"
       ],
       "reviewed_at": "2026-11-28T19:18:46.871902+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-002-centre-evasion-gare-1",
+      "label": "Centre de jeux en face de la gare",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même gare en pierre claire, même porte du local de jeux d’évasion, avec un petit symbole de clé. Montrer les volumes et l’emplacement depuis une vue trois quarts adaptée, sans nom de rue ni numéro. La gare et le local sont sur les deux trottoirs opposés d’une même rue visible. Leurs façades se font face. Bâtiment de GARe avec quais, train visible et petite enseigne GARE, en face du local de jeu d’évasion symbolisé par une clé. Pas de mairie ni enseigne MAIRIE. La rue et les deux trottoirs doivent être vus ensemble, le centre sur un trottoir et la gare sur l’autre. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-002-centre-evasion-gare-1-20261128.png",
+      "source_sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c",
+      "sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c",
+      "bytes": 3167642,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : la gare avec son train et son enseigne GARE se trouve sur le trottoir opposé au centre signalé par une clé. Rue et façades en vis-à-vis lisibles ; aucune mairie. Style peint mat et format individuel 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "gare",
+        "centre",
+        "jeux",
+        "en face",
+        "rue"
+      ],
+      "reviewed_at": "2026-11-29T06:05:12.010166+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-013-moto-pres-velos-1",
+      "label": "Moto garée près des vélos",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Montrer la même moto bleu nuit vue de trois quarts, à l’arrêt sur sa béquille, avec roues bien orientées et sans plaque lisible. La moto est garée près d’un râtelier avec plusieurs vélos complets dans une zone extérieure aménagée. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-013-moto-pres-velos-1-20261128.png",
+      "source_sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f",
+      "sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f",
+      "bytes": 3114728,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : moto bleu nuit complète sur sa béquille à côté des vélos et de leur râtelier, roues et guidon cohérents. Aucune plaque lisible ; le voisinage des vélos constitue le repère principal. Style et 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "moto",
+        "vélos",
+        "râtelier",
+        "stationnement"
+      ],
+      "reviewed_at": "2026-11-29T06:05:12.010166+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist3-015-pique-nique-parc-fleurs-1",
+      "label": "Pique-nique au parc des Fleurs",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-1.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même pique-nique public à plusieurs tables, avec paniers-repas et familles distinctes. Adultes et enfants de plusieurs tailles, carnations et âges. Donner une place assise réaliste à chaque personne, avec pieds au sol. Tables dans un parc municipal avec parterres fleuris, pelouse et petit repère « Parc des Fleurs » sur un panneau d’entrée. Une image individuelle pour ce seul choix. Les références donnent uniquement le rendu illustré mat semi-réaliste, jamais leurs objets, personnes ni enseignes. Aucun prix, montant, date, jour ou mois.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist3-015-pique-nique-parc-fleurs-1-20261128.png",
+      "source_sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f",
+      "sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f",
+      "bytes": 3395698,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot03-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+        "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+      ],
+      "review_note": "Revue visuelle : familles variées discutant aux tables avec paniers-repas, sandwiches et salades dans un parc fleuri identifié Parc des Fleurs. Personnages assis sur des bancs, aucune rive ni place de marché. Style peint et 4:3 conformes.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+          "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "pique-nique",
+        "parc",
+        "fleurs",
+        "familles",
+        "tables"
+      ],
+      "reviewed_at": "2026-11-29T06:05:12.010166+00:00",
       "rejected_generations": []
     }
   ],
@@ -11313,5 +11582,10 @@
       "not_used_for": "55#2",
       "reason": "Le PNG montre une femme ; la question porte sur le père de Lucy."
     }
-  ]
+  ],
+  "bank_path_portability": {
+    "status": "relative_paths",
+    "previous_root": "/workspace/doc-prof",
+    "note": "Chemins de métadonnées rendus portables ; textes, corrigés, sources et empreintes inchangés."
+  }
 }
