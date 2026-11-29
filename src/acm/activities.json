@@ -4981,31 +4981,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Bouquet sur une marche » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-bouquet/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le vase turquoise et les trois fleurs roses sont prêts, à côté de la carte."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Bouquet sur une marche » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-bouquet/etape-7-fixer-le-motif.webp",
+        "alt": "Le vase est collé sur la face verticale. Les fleurs dépassent de la marche."
       },
       {
-        "brief": "Fin du décor de « Bouquet sur une marche ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-bouquet/etape-8-ajouter-le-detail.webp",
+        "alt": "Deux petites feuilles sont ajoutées au bas du vase."
       },
       {
-        "brief": "Même carte « Bouquet sur une marche » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-bouquet/etape-9-realisation-terminee.webp",
+        "alt": "La carte ouverte soulève le vase turquoise et ses trois fleurs roses."
       }
     ]
   },
@@ -5100,31 +5109,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Voilier qui se redresse » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-bateau/etape-6-preparer-les-decoupes.webp",
+        "alt": "La coque orange et la voile bleue sont séparées sur la table."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Voilier qui se redresse » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-bateau/etape-7-fixer-le-motif.webp",
+        "alt": "La coque est fixée sur la face levée. La voile bleue dépasse au-dessus."
       },
       {
-        "brief": "Fin du décor de « Voilier qui se redresse ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-bateau/etape-8-ajouter-le-detail.webp",
+        "alt": "Deux bandes ondulées sont posées à plat devant le voilier."
       },
       {
-        "brief": "Même carte « Voilier qui se redresse » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-bateau/etape-9-realisation-terminee.webp",
+        "alt": "Le voilier se redresse au-dessus des bandes de papier ondulées."
       }
     ]
   },
@@ -5219,31 +5237,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Cadeau sur un petit socle » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-paquet/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le carré violet et les deux bandes jaunes sont séparés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Cadeau sur un petit socle » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-paquet/etape-7-fixer-le-motif.webp",
+        "alt": "Les deux bandes jaunes se croisent sur le paquet, collé sur la marche."
       },
       {
-        "brief": "Fin du décor de « Cadeau sur un petit socle ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-paquet/etape-8-ajouter-le-detail.webp",
+        "alt": "Un petit nœud jaune est ajouté sur le bord haut du paquet."
       },
       {
-        "brief": "Même carte « Cadeau sur un petit socle » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-paquet/etape-9-realisation-terminee.webp",
+        "alt": "La carte ouverte fait apparaître le paquet violet, son ruban jaune et son petit nœud."
       }
     ]
   },
@@ -5402,31 +5429,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Carte fermée avec deux traits parallèles de 2 cm partant exactement du pli, à 4 cm l’un de l’autre."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-2-tracer-les-fentes.webp",
+        "alt": "Deux traits courts partent du pli, vers la droite. Ils sont parallèles et espacés de 4 cm."
       },
       {
-        "brief": "Gros plan sur deux fentes et la languette encore dans le plan de la carte fermée."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-3-couper-les-fentes.webp",
+        "alt": "Les deux fentes arrivent à la même profondeur. La languette entre elles fait encore partie de la carte."
       },
       {
-        "brief": "Languette pliée contre la carte, nouvelle ligne entre les bouts des fentes visible."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-4-plier-la-languette.webp",
+        "alt": "La languette est rabattue vers la droite. Le nouveau pli relie les extrémités des deux fentes."
       },
       {
-        "brief": "Vue de trois quarts : le centre de la carte s’enfonce en marche rectangulaire, avec un dessus et une face verticale."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/one/etape-5-former-la-marche.webp",
+        "alt": "La languette poussée vers l’intérieur forme une petite marche, avec un dessus horizontal et une face verticale."
       },
       {
-        "brief": "Pièces découpées de « Fenêtre à deux volets » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-volets/etape-6-preparer-les-decoupes.webp",
+        "alt": "Le rectangle bleu et les deux volets jaunes sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Fenêtre à deux volets » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-volets/etape-7-fixer-le-motif.webp",
+        "alt": "Les volets tiennent par leurs bords extérieurs et peuvent s’ouvrir."
       },
       {
-        "brief": "Fin du décor de « Fenêtre à deux volets ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-volets/etape-8-ajouter-le-detail.webp",
+        "alt": "Les deux volets sont ouverts. Une petite plante est dessinée sur la vitre bleue."
       },
       {
-        "brief": "Même carte « Fenêtre à deux volets » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-volets/etape-9-realisation-terminee.webp",
+        "alt": "La fenêtre est levée par la marche et ses deux volets sont entrouverts."
       }
     ]
   },
@@ -5460,40 +5496,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Montgolfière montée en V » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-montgolfiere/etape-9-preparer-les-decoupes.webp",
+        "alt": "Le ballon orange, le panier brun et les deux bandes de papier sont préparés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Montgolfière montée en V » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-montgolfiere/etape-10-fixer-le-motif.webp",
+        "alt": "Deux bandes relient le ballon au panier. Le motif tient sur un seul côté du pont."
       },
       {
-        "brief": "Fin du décor de « Montgolfière montée en V ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-montgolfiere/etape-11-ajouter-le-detail.webp",
+        "alt": "Deux petits nuages sont collés à plat, hors de la zone de pliage."
       },
       {
-        "brief": "Même carte « Montgolfière montée en V » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-montgolfiere/etape-12-realisation-terminee.webp",
+        "alt": "La montgolfière se soulève avec un seul côté du pont. Les deux nuages restent à plat."
       }
     ]
   },
@@ -5594,40 +5642,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Papillon aux ailes en V » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-papillon/etape-9-preparer-les-decoupes.webp",
+        "alt": "Les deux ailes mauves sont découpées et reliées par le pli central."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Papillon aux ailes en V » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-papillon/etape-10-fixer-le-motif.webp",
+        "alt": "Chaque aile est collée sur un côté du pont et sa pointe reste libre."
       },
       {
-        "brief": "Fin du décor de « Papillon aux ailes en V ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-papillon/etape-11-ajouter-le-detail.webp",
+        "alt": "Chaque aile porte deux petits ovales clairs."
       },
       {
-        "brief": "Même carte « Papillon aux ailes en V » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-papillon/etape-12-realisation-terminee.webp",
+        "alt": "Les deux ailes mauves s’écartent quand la carte s’ouvre."
       }
     ]
   },
@@ -5728,40 +5788,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Oiseau aux ailes mobiles » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-ailes-oiseau/etape-9-preparer-les-decoupes.webp",
+        "alt": "Les deux ailes bleu clair et le corps bleu foncé sont séparés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Oiseau aux ailes mobiles » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-ailes-oiseau/etape-10-fixer-le-motif.webp",
+        "alt": "Une aile est fixée de chaque côté du pont. Le corps est posé à plat."
       },
       {
-        "brief": "Fin du décor de « Oiseau aux ailes mobiles ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-ailes-oiseau/etape-11-ajouter-le-detail.webp",
+        "alt": "Le bec et les deux pattes sont dessinés sur la page."
       },
       {
-        "brief": "Même carte « Oiseau aux ailes mobiles » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-ailes-oiseau/etape-12-realisation-terminee.webp",
+        "alt": "Les deux ailes se soulèvent avec le pont, au-dessus du corps à plat."
       }
     ]
   },
@@ -6147,43 +6219,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande crème de 12 × 5 cm avec cinq repères appariés sur les bords."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-2-tracer-les-reperes.webp",
+        "alt": "Cinq paires de repères se font face sur les bords longs, tous les 2 cm."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 2 cm avec 1 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-3-marquer-le-premier-pli.webp",
+        "alt": "Le papier est plié au repère de 2 cm."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 4 cm avec 2 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-4-marquer-le-deuxieme-pli.webp",
+        "alt": "Le papier est plié au repère de 4 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 6 cm avec 3 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-5-marquer-le-troisieme-pli.webp",
+        "alt": "Le papier est plié au repère de 6 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 8 cm avec 4 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-6-marquer-le-quatrieme-pli.webp",
+        "alt": "Le papier est plié au repère de 8 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 10 cm avec 5 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-7-marquer-le-cinquieme-pli.webp",
+        "alt": "Le papier est plié au repère de 10 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Accordéon ouvert à sec, un pan à plat par page, plis en relief parallèles à la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-8-placer-les-deux-pans.webp",
+        "alt": "Les deux pans extérieurs sont posés en miroir sur les pages. Leurs plis sont parallèles à la charnière."
       },
       {
-        "brief": "Accordéon qui se déploie avec les deux derniers pans collés en miroir aux pages."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-9-coller-les-deux-pans.webp",
+        "alt": "Les deux pans sont collés. À la réouverture, les creux et les bosses restent visibles."
       },
       {
-        "brief": "Pièces découpées de « Coquille en éventail dans une carte » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-10-preparer-les-decoupes.webp",
+        "alt": "Un demi-cercle crème est préparé à côté du pliage corail."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Coquille en éventail dans une carte » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-11-fixer-le-motif.webp",
+        "alt": "Le demi-cercle est collé sur un seul pan. Sa courbe dépasse des plis voisins."
       },
       {
-        "brief": "Fin du décor de « Coquille en éventail dans une carte ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-12-ajouter-le-detail.webp",
+        "alt": "Trois petits ronds sont collés à plat devant la coquille."
       },
       {
-        "brief": "Même carte « Coquille en éventail dans une carte » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-coquille/etape-13-realisation-terminee.webp",
+        "alt": "La coquille s’ouvre en accordéon au-dessus des trois petits ronds clairs."
       }
     ]
   },
@@ -6218,43 +6303,56 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande crème de 12 × 5 cm avec cinq repères appariés sur les bords."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-2-tracer-les-reperes.webp",
+        "alt": "Cinq paires de repères se font face sur les bords longs, tous les 2 cm."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 2 cm avec 1 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-3-marquer-le-premier-pli.webp",
+        "alt": "Le papier est plié au repère de 2 cm."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 4 cm avec 2 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-4-marquer-le-deuxieme-pli.webp",
+        "alt": "Le papier est plié au repère de 4 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 6 cm avec 3 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-5-marquer-le-troisieme-pli.webp",
+        "alt": "Le papier est plié au repère de 6 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 8 cm avec 4 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-6-marquer-le-quatrieme-pli.webp",
+        "alt": "Le papier est plié au repère de 8 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Gros plan sur l’accordéon au repère de 10 cm avec 5 pli(s) déjà formé(s). Le reste est encore plat."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-7-marquer-le-cinquieme-pli.webp",
+        "alt": "Le papier est plié au repère de 10 cm, dans le sens opposé au pli précédent."
       },
       {
-        "brief": "Accordéon ouvert à sec, un pan à plat par page, plis en relief parallèles à la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-8-placer-les-deux-pans.webp",
+        "alt": "Les deux pans extérieurs sont posés en miroir sur les pages. Leurs plis sont parallèles à la charnière."
       },
       {
-        "brief": "Accordéon qui se déploie avec les deux derniers pans collés en miroir aux pages."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-9-coller-les-deux-pans.webp",
+        "alt": "Les deux pans sont collés. À la réouverture, les creux et les bosses restent visibles."
       },
       {
-        "brief": "Pièces découpées de « Couronne de feuilles qui s’ouvre » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-10-preparer-les-decoupes.webp",
+        "alt": "Cinq feuilles vertes sont découpées à côté de l’accordéon."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Couronne de feuilles qui s’ouvre » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-11-fixer-le-motif.webp",
+        "alt": "Une feuille est fixée par son pied sur chacun des cinq pans."
       },
       {
-        "brief": "Fin du décor de « Couronne de feuilles qui s’ouvre ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-12-ajouter-le-detail.webp",
+        "alt": "De petites baies rouges sont dessinées à plat autour de la couronne."
       },
       {
-        "brief": "Même carte « Couronne de feuilles qui s’ouvre » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-couronne/etape-13-realisation-terminee.webp",
+        "alt": "L’accordéon se déploie et écarte les cinq feuilles vertes."
       }
     ]
   },
@@ -6416,28 +6514,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Disque et six rayons triangulaires posés à côté."
+        "src": "/lib/images/acm/pate-a-sel-soleil/etape-4-modeler-la-forme.webp",
+        "alt": "Un disque et six petites pointes sont découpés et posés séparément."
       },
       {
-        "brief": "Les petites stries de raccord sont visibles sur un rayon et le bord du disque."
+        "src": "/lib/images/acm/pate-a-sel-soleil/etape-5-marquer-la-pate.webp",
+        "alt": "Les dents de la fourchette griffent le bord du disque. Les bases des rayons portent aussi des stries."
       },
       {
-        "brief": "Six rayons soudés au disque, le doigt lisse la dernière jonction."
+        "src": "/lib/images/acm/pate-a-sel-soleil/etape-6-finir-le-modelage.webp",
+        "alt": "Les six rayons sont répartis autour du disque. Un doigt lisse la dernière jonction."
       },
       {
-        "brief": "La pièce « Soleil à rayons modelés » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-soleil/etape-7-faire-secher.webp",
+        "alt": "Le soleil à six rayons sèche sur le papier cuisson. Sa surface est encore claire."
       },
       {
-        "brief": "Photo finale de « Soleil à rayons modelés » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-soleil/etape-8-realisation-terminee.webp",
+        "alt": "Le soleil en pâte à sel a un centre orange et six rayons jaunes."
       }
     ]
   },
