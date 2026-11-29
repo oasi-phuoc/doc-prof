@@ -179,7 +179,7 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
           const plan = illustratedRevisions.get(code)
           const additions = code === '306' ? [palletPhoto] :
             (view.logistiqueTheoryView === 'resume' ? plan?.summaryVisuals : undefined) ?? plan?.visuals ?? []
-          const retained = code === '105'
+          const retained = ['105', '405'].includes(code)
             ? generateLogistique({ ...view, logistiqueBankRevision: 'logistique-pictogrammes-sgh-v033' }, 7).items
               .map(({ theoryBlock }) => theoryBlock)
             : version
@@ -228,6 +228,24 @@ test('le module 105 associe les critères et les températures à des photos dan
       assert(figures.every(({ src, alt }) => alt && existsSync(root + '/public' + src)))
       const legacy = { ...page, logistiqueBankRevision: 'logistique-pictogrammes-sgh-v033' }
       assert.equal(generateLogistique(legacy, 7).items.filter(({ theoryBlock }) => theoryBlock.kind === 'image-row').length, 3)
+    }
+  }
+})
+
+test('le module 405 illustre STOP et les dispositifs incendie dans le cours et le résumé', () => {
+  for (const diploma of ['CFC', 'AFP']) {
+    for (const logistiqueTheoryView of ['complet', 'resume']) {
+      const page = { ...config(diploma, '405', 'theorie'), logistiqueTheoryView }
+      const rows = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
+        .filter(({ kind }) => kind === 'image-row')
+      const stop = rows.filter(({ label }) => label.startsWith('STOP ·')).flatMap(({ cells }) => cells)
+      assert.deepEqual(stop.map(({ caption }) => caption.slice(0, 1)), ['S', 'T', 'O', 'P'])
+      assert.equal(new Set(stop.map(({ src }) => src)).size, 4)
+      const fire = rows.find(({ label }) => label === 'Trois dispositifs de détection ou d’extinction')
+      assert.deepEqual(fire.cells.map(({ caption }) => caption), ['Détecteur', 'Sprinkler', 'Extinction au CO₂'])
+      assert(rows.flatMap(({ cells }) => cells).every(({ src, alt }) => alt && existsSync(root + '/public' + src)))
+      const previous = { ...page, logistiqueBankRevision: 'logistique-marchandises-illustrees-v042' }
+      assert.equal(generateLogistique(previous, 7).items.filter(({ theoryBlock }) => theoryBlock.kind === 'image-row').length, 1)
     }
   }
 })

@@ -22,11 +22,14 @@ const theories = new Map(photoFiles.map((file) => {
   const modules = readLogistiqueGeneratedBank(bank)
   return [file.slice(0, 3), modules.find(({ kind }) => kind === 'theorie')]
 }))
-if (theories.has('105')) {
+const revisedCourses = ['105', '405'].filter((code) => theories.has(code))
+if (revisedCourses.length) {
   const require = createRequire(import.meta.url)
   const { load, root } = require('../../scripts/gattegno-loader.cjs')
   const { currentLogistiquePublication } = load(root + '/src/logistique/approved-banks.ts')
-  theories.set('105', currentLogistiquePublication.units.find(({ kind, module }) => kind === 'theorie' && module === '105'))
+  for (const code of revisedCourses) {
+    theories.set(code, currentLogistiquePublication.units.find(({ kind, module }) => kind === 'theorie' && module === code))
+  }
 }
 assert(requestedModules.every((module) => photoPlans.has(module)), 'Module illustré inconnu')
 const externalUrl = process.env.LOGISTIQUE_TEST_URL
@@ -235,7 +238,7 @@ try {
       assert.equal(await page.getByRole('group', { name: 'Nombre de colonnes', exact: true }).count(), 0)
       const complete = await inspectPrint(`${code} ${diploma} complet`)
       if (code === '306') assert(complete.pages.some(({ wraps }) => wraps.length > 0), 'Photos de palettes habillées')
-      const images = page.locator('.print-only-sheets .exercise-item img[src*="/assets/logistique/"][src$=".webp"]')
+      const images = page.locator('.print-only-sheets .exercise-item img[src$=".webp"]')
       assert.equal(await images.count(), imageCount(theory.blocks))
       if (code === '306') assert.equal(await page.locator('.print-only-sheets .theory-image-table img[src$="log-306-palette-synthetique-photo-v011.webp"]').count(), 1)
       if (code === '101') await verifyHistoryTable()

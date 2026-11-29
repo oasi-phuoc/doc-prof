@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-marchandises-illustrees-v042`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-dangers-entrepot-illustres-v043`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 903 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 607 sont complets. | Reprendre au 608, fret aérien. Dix notions y restent à illustrer. Continuer par module avec des photos individuelles couleur 4:3. Insérer les scènes utiles dans Complet et Résumé, près des paragraphes concernés, avec habillage encadré et légendes courtes. [Détail des glossaires](#glossaires-illustrés). |
-| Théorie illustrée par chapitre | Le module 105 place les critères, effets, températures et méthodes de conservation dans des tableaux de photos. | Relire les 126 listes encore présentes dans les cours complets de 44 modules. Commencer par les thèmes liés au stockage et à la sécurité, en particulier le 405. Reprendre chaque groupe de puces qui se prête à une illustration dans un tableau. [Théorie illustrée du 105](#théorie-illustrée-du-105--marchandises) |
+| Théorie illustrée par chapitre | Les modules 105 et 405 présentent les marchandises et les risques en entrepôt dans des tableaux de photos. | Relire les 125 listes qui restent dans le cours complet de 43 modules. Poursuivre avec le 408, « L’organisation de l’entrepôt », puis reprendre chaque groupe de puces qui se prête à une illustration. [Module 105](#théorie-illustrée-du-105--marchandises) · [Module 405](#théorie-illustrée-du-405--dangers-dans-lentrepôt) |
 | Français clair des exercices | 6 610 énoncés existent en Normal et FALC en CFC, dont 5 170 utilisables en AFP. Il reste 2 009 énoncés distincts à relire, soit 773 calculs, 730 vérifications et 506 mises en situation. Les modules 102 et 103 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Reprendre aussi les 35 énoncés du module 104. Conserver les nombres, unités, notions techniques et corrigés. [Détail des formulations](#reformulation-en-français-clair). |
 | Activités visuelles et évaluations | Les trois formats d’association ou de classement sont actifs, dont les trois exercices SGH du 105. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Enrichir les formats encore ouverts, notamment les QCM à choix illustrés. Étendre la couverture des trames et la sélection mixte d’une même activité. [Lots L1c à L1f](#avancement-par-lot). |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -166,6 +166,14 @@ Le cours utilise 61 visuels distincts, dont les neuf pictogrammes SGH et sept no
 Chromium a contrôlé les huit exports PDF du cours complet et du résumé en CFC et AFP, en A4 et en double A5. La réserve minimale avant le pied est de 29,08 px. Les tableaux des critères et des températures ont aussi été relus en niveaux de gris. Les 62 tests de génération passent.
 
 Pour la suite, relire les chapitres un par un. Regrouper les photos en tableaux de deux ou trois colonnes quand les notions se comparent. Associer chaque photo à un repère court qui nomme le détail observable, sa cause ou la pratique correspondante. Placer les tableaux auprès du passage concerné dans Complet et reprendre les repères essentiels dans Résumé. Vérifier la lisibilité en A4 et en double A5. Le relevé de départ compte 126 listes en texte dans 44 des 80 cours complets. Chaque liste doit être relue pour déterminer quels points se prêtent à un visuel.
+
+## Théorie illustrée du 405 · Dangers dans l’entrepôt
+
+La révision `logistique-dangers-entrepot-illustres-v043` illustre le cours complet et le résumé en CFC et AFP. Le cours relie les risques à des situations visibles dans l’entrepôt. Les tableaux montrent la circulation, l’empilage, les charges au sol, les rayonnages, l’évacuation, le vol, le stockage des matières dangereuses et les nuisibles. [Théorie du 405](../../src/logistique/banks/module-405-theorie-illustree-v043.ts)
+
+Le principe STOP présente quatre scènes distinctes dans l’ordre substitution, technique, organisation et protection personnelle. Un tableau à trois colonnes compare le détecteur, le sprinkler et l’extinction au CO₂. Les seuils cités dans le cours sont des exemples propres aux installations. Le cours utilise 27 visuels distincts, dont six nouvelles reconstitutions photographiques individuelles au format 4:3. [Registre des nouvelles images](preparation/405-illustrations-v006.md)
+
+Chromium a contrôlé huit exports PDF du cours et du résumé en CFC et AFP, en A4 et en double A5. La réserve minimale avant le pied est de 62,48 px. Les 63 tests de génération passent.
 
 ## Habillage des photos dans la théorie
 
