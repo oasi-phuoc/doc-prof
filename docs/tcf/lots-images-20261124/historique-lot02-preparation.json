@@ -1,7 +1,7 @@
 {
   "date": "2026-11-24",
   "baseline_commit": "f96dee7f0896d14179c1e8351dfbf9aa17556692",
-  "status": "preparing",
+  "status": "completed",
   "human_audio_listening_performed": false,
   "selected_questions": [
     {
@@ -11550,9 +11550,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est dessiné dans un cahier de musique ouvert, reconnaissable aux portées de musique sur la page d’en face, posé sur une table. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s7-co-2#3",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
+      "sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c"
     },
     {
       "id": "qcm-hist2-084-information-salles-3",
@@ -11565,9 +11567,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est affiché à hauteur des yeux sur la porte du gymnase, panier et salle sportive visibles derrière les vitres. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s7-co-2#3",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png",
+      "sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08"
     },
     {
       "id": "qcm-hist2-085-lieux-conference-ecrivain-1",
@@ -11801,9 +11805,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue DANS le hall de l’hôtel Negresco, décor Belle Époque, réception avec petit repère LE NEGRESCO. Aucun littoral, rue ou façade de l’hôtel vu de l’extérieur. Les deux personnes sont en pied à l’intérieur.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s16-co-2#7",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
+      "sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3"
     },
     {
       "id": "qcm-hist2-090-concert-jazz-negresco-3",
@@ -11816,9 +11822,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue sur une terrasse de TOIT de l’hôtel Negresco, avec un haut garde-corps de sécurité. La côte de Nice et la coupole rose de l’hôtel se voient en contrebas, montrant que les musiciens sont sur le toit et non devant l’hôtel dans la rue. Les deux personnes sont en pied sur le sol stable de la terrasse.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s16-co-2#7",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png",
+      "sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf"
     },
     {
       "id": "qcm-hist2-091-reservation-bibliotheque-1",
@@ -12000,10 +12008,12 @@
         "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
-      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan.",
-      "status": "pending_generation",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan. Remplacer le guide de voyage par un MANUEL SCOLAIRE de géographie : couverture lisible GÉOGRAPHIE et CAHIER SCOLAIRE, pages ouvertes avec une courte leçon et des exercices de classe, aucune liste de restaurants ni repères de bonnes adresses touristiques. La voyageuse consulte ce seul manuel papier. Aucun téléphone ni ordinateur.",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s21-co-2#8",
-      "choice": 2
+      "choice": 2,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+      "sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e"
     },
     {
       "id": "qcm-hist2-094-bonnes-adresses-belgique-3",
@@ -12288,9 +12298,11 @@
         "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
       ],
       "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les mêmes deux gros sacs de voyage gris foncé et orange, entiers et à des places différentes selon le choix. Aucun petit sac à dos au premier plan. Autocar peint cohérent dans chaque image. Les gros sacs sont sur le trottoir à l’extérieur de l’autocar, à distance de la porte et des roues, aucun enfant en action. Référence d’apparence prioritaire : les gros sacs réels sont un sac de voyage rose saumon et un sac bleu marine ; conserver ces deux sacs, sans recoloration en vert. Les gros sacs se trouvent uniquement à l’emplacement demandé ; aucune copie à l’avant ou ailleurs dans ce choix.",
-      "status": "pending_generation",
+      "status": "visually_reviewed",
       "question_key": "tcf-ss-a2-s48-co-3#3",
-      "choice": 3
+      "choice": 3,
+      "source": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png",
+      "sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94"
     },
     {
       "id": "qcm-hist2-085-conference-ecrivain-corrigee-1",
@@ -12389,7 +12401,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 2,
@@ -12405,7 +12418,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 3,
@@ -12421,7 +12435,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-003-maison-cousins-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist1-maison-ville.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 4,
@@ -12437,7 +12452,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 5,
@@ -12453,7 +12469,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-deux-comediens.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-deux-danseurs.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 6,
@@ -12469,7 +12486,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 7,
@@ -12485,7 +12503,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 8,
@@ -12501,7 +12520,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 9,
@@ -12517,7 +12537,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 10,
@@ -12533,7 +12554,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 11,
@@ -12549,7 +12571,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 12,
@@ -12565,7 +12588,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 13,
@@ -12581,7 +12605,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 14,
@@ -12597,7 +12622,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 15,
@@ -12613,7 +12639,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 16,
@@ -12629,7 +12656,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 17,
@@ -12645,7 +12673,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 18,
@@ -12661,7 +12690,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 19,
@@ -12677,7 +12707,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-cinema-ariston.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-rue-centre.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 20,
@@ -12693,7 +12724,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-riviere-geneve.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-mer-marseille.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 21,
@@ -12709,7 +12741,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 22,
@@ -12725,7 +12758,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 23,
@@ -12741,7 +12775,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-dans-bus.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-cathedrale.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 24,
@@ -12757,7 +12792,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-internet.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-dans-train.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 25,
@@ -12773,7 +12809,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 26,
@@ -12789,7 +12826,8 @@
         "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-train-special.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 27,
@@ -12805,7 +12843,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-bus-entree-musee.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-bus-derriere-ecole.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 28,
@@ -12821,7 +12860,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-office-tourisme.png",
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 29,
@@ -12837,7 +12877,8 @@
         "/lib/images/tcf/qcm-audit/qcm-a1-lot20-au-travail.png",
         "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 30,
@@ -12853,7 +12894,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 31,
@@ -12869,7 +12911,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-devant-centre-commercial.png",
         "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 32,
@@ -12885,7 +12928,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-courses-centre-commercial-loin.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-courses-autre-ville.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 33,
@@ -12901,7 +12945,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-fontaine-cour.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-cuisine-professeur.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 34,
@@ -12917,7 +12962,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-attente-cour-ecole.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-attente-devant-cantine.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 35,
@@ -12933,7 +12979,8 @@
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-ensembles-romans.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 36,
@@ -12949,7 +12996,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-casque-velo-mat-ivoire.png",
         "/lib/images/tcf/qcm-audit/qcm-hist1-couronne-royale-version-origin.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 37,
@@ -12965,7 +13013,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 38,
@@ -12981,7 +13030,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-interieur-zoo.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-dans-enclos.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 39,
@@ -12997,7 +13047,8 @@
         "/lib/images/tcf/qcm-audit/qcm-delf2-stade-exterieur.png",
         "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 40,
@@ -13013,7 +13064,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-bord-mer.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-centre-geneve.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 41,
@@ -13029,7 +13081,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 42,
@@ -13045,7 +13098,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-henri-grotte-pres-mer.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-henri-musee.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 43,
@@ -13061,7 +13115,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-repos-pied-pistes-ski.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-repos-desert-hotel.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 44,
@@ -13077,7 +13132,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-medecin-avocat-pilote.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-enseignant-ingenieur-boulanger.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 45,
@@ -13093,7 +13149,8 @@
         "/lib/images/tcf/qcm-audit/co306-telephones-ordinateurs-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-musee-voiture-avion.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 46,
@@ -13109,7 +13166,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-rdv-devant-gare.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-rdv-devant-bibliotheque.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 47,
@@ -13125,7 +13183,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-facade-salle-fetes.png",
         "/lib/images/tcf/qcm-audit/qcm-a1-gare-facade.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 48,
@@ -13141,7 +13200,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-mairie.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-jardin.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 49,
@@ -13157,7 +13217,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 50,
@@ -13173,7 +13234,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 51,
@@ -13189,7 +13251,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 52,
@@ -13205,7 +13268,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 53,
@@ -13221,7 +13285,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 54,
@@ -13237,7 +13302,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-epluchures-toilettes.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-054-restes-legumes-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 55,
@@ -13253,7 +13319,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 56,
@@ -13269,7 +13336,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 57,
@@ -13285,7 +13353,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-sports-ski-surf-escalade.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-sports-golf-rugby-voile.png"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 58,
@@ -13301,7 +13370,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 59,
@@ -13317,7 +13387,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 60,
@@ -13333,7 +13404,8 @@
         "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp"
       ],
-      "status": "proposed"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 61,
@@ -13349,7 +13421,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 62,
@@ -13365,7 +13438,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 63,
@@ -13381,7 +13455,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 64,
@@ -13397,7 +13472,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 65,
@@ -13413,7 +13489,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 66,
@@ -13429,7 +13506,8 @@
         "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 67,
@@ -13445,7 +13523,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 68,
@@ -13461,7 +13540,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 69,
@@ -13477,7 +13557,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 70,
@@ -13493,7 +13574,8 @@
         "/lib/images/tcf/qcm-audit/qcm-delf100-vestiaires.png",
         "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 71,
@@ -13509,7 +13591,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 72,
@@ -13525,7 +13608,8 @@
         "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-072-lieux-parc-aquatique-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 73,
@@ -13541,7 +13625,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 74,
@@ -13557,7 +13642,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 75,
@@ -13573,7 +13659,8 @@
         "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-a1-musee-facade.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 76,
@@ -13589,7 +13676,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 77,
@@ -13605,7 +13693,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 78,
@@ -13621,7 +13710,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 79,
@@ -13637,7 +13727,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 80,
@@ -13653,7 +13744,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 81,
@@ -13669,7 +13761,8 @@
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 82,
@@ -13685,7 +13778,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 83,
@@ -13701,7 +13795,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 84,
@@ -13717,7 +13812,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 85,
@@ -13733,7 +13829,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 86,
@@ -13749,7 +13846,8 @@
         "/lib/images/tcf/qcm-audit/co834-horloge-1400-dessinee.webp",
         "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 87,
@@ -13765,7 +13863,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 88,
@@ -13781,7 +13880,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 89,
@@ -13797,7 +13897,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 90,
@@ -13813,7 +13914,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 91,
@@ -13829,7 +13931,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 92,
@@ -13845,7 +13948,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 93,
@@ -13861,7 +13965,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 94,
@@ -13877,7 +13982,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 95,
@@ -13893,7 +13999,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 96,
@@ -13909,7 +14016,8 @@
         "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png",
         "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 97,
@@ -13925,7 +14033,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 98,
@@ -13941,7 +14050,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 99,
@@ -13957,7 +14067,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     },
     {
       "index": 100,
@@ -13973,7 +14084,8 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png"
       ],
-      "status": "proposed_not_activated"
+      "status": "active_reviewed_trio",
+      "review_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
     }
   ],
   "published_images": [
@@ -25424,6 +25536,234 @@
       "gallery_themes": [
         "Style TCF validé"
       ]
+    },
+    {
+      "id": "qcm-hist2-084-information-salles-2",
+      "label": "Plan des salles dans le cahier de musique",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est dessiné dans un cahier de musique ouvert, reconnaissable aux portées de musique sur la page d’en face, posé sur une table. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-084-information-salles-2-20261128.png",
+      "source_sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c",
+      "sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c",
+      "bytes": 2502644,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "review_note": "Plan scolaire dans un cahier ouvert avec portées musicales. Tableau d’entrée retiré du mur ; seul le cahier porte le renseignement. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist2-084-information-salles-3",
+      "label": "Plan des salles sur la porte du gymnase",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est affiché à hauteur des yeux sur la porte du gymnase, panier et salle sportive visibles derrière les vitres. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-084-information-salles-3-20261128.png",
+      "source_sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08",
+      "sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08",
+      "bytes": 2572627,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "review_note": "Même plan fixé seulement sur une porte vitrée de gymnase ; terrain et panier visibles derrière. Aucun tableau d’entrée concurrent. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist2-090-concert-jazz-negresco-2",
+      "label": "Concert dans le hall du Negresco",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue DANS le hall de l’hôtel Negresco, décor Belle Époque, réception avec petit repère LE NEGRESCO. Aucun littoral, rue ou façade de l’hôtel vu de l’extérieur. Les deux personnes sont en pied à l’intérieur. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-090-concert-jazz-negresco-2-20261128.png",
+      "source_sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3",
+      "sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3",
+      "bytes": 2976924,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "review_note": "Exactement les deux mêmes musiciens fictifs et les mêmes guitare et violon, à l’intérieur du hall identifié LE NEGRESCO. Ils ont un appui naturel au sol. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist2-090-concert-jazz-negresco-3",
+      "label": "Concert sur le toit du Negresco",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue sur une terrasse de TOIT de l’hôtel Negresco, avec un haut garde-corps de sécurité. La côte de Nice et la coupole rose de l’hôtel se voient en contrebas, montrant que les musiciens sont sur le toit et non devant l’hôtel dans la rue. Les deux personnes sont en pied sur le sol stable de la terrasse. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-090-concert-jazz-negresco-3-20261128.png",
+      "source_sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf",
+      "sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf",
+      "bytes": 2946043,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "review_note": "Même duo et mêmes instruments sur une terrasse haute avec garde-corps, dôme rose et façade de l’hôtel en contrebas. Aucun troisième musicien ni instrument ajouté. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist2-094-bonnes-adresses-belgique-2",
+      "label": "Chercher dans un manuel scolaire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan. Remplacer le guide de voyage par un MANUEL SCOLAIRE de géographie : couverture lisible GÉOGRAPHIE et CAHIER SCOLAIRE, pages ouvertes avec une courte leçon et des exercices de classe, aucune liste de restaurants ni repères de bonnes adresses touristiques. La voyageuse consulte ce seul manuel papier. Aucun téléphone ni ordinateur. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-094-bonnes-adresses-belgique-2-20261128.png",
+      "source_sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e",
+      "sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e",
+      "bytes": 2838065,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+      ],
+      "review_note": "Même voyageuse consultant un manuel de géographie avec leçon et exercices, couverture scolaire visible. Aucun ordinateur ni téléphone ; le livre ne ressemble plus à un guide de restaurants. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
+    },
+    {
+      "id": "qcm-hist2-100-gros-sacs-autocar-3",
+      "label": "Gros sacs à l’extérieur de l’autocar",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les mêmes deux gros sacs de voyage gris foncé et orange, entiers et à des places différentes selon le choix. Aucun petit sac à dos au premier plan. Autocar peint cohérent dans chaque image. Les gros sacs sont sur le trottoir à l’extérieur de l’autocar, à distance de la porte et des roues, aucun enfant en action. Référence d’apparence prioritaire : les gros sacs réels sont un sac de voyage rose saumon et un sac bleu marine ; conserver ces deux sacs, sans recoloration en vert. Les gros sacs se trouvent uniquement à l’emplacement demandé ; aucune copie à l’avant ou ailleurs dans ce choix. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-100-gros-sacs-autocar-3-20261128.png",
+      "source_sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94",
+      "sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94",
+      "bytes": 2489723,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+      ],
+      "review_note": "Les deux mêmes gros sacs saumon et bleu marine sont sur le sol extérieur à côté de l’autocar arrêté. Femme et chauffeur masculin se regardent, sacs absents de la plate-forme intérieure. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ]
     }
   ],
   "existing_reuses": [
@@ -25800,7 +26140,11 @@
     "95": "La source nomme croquettes et pâtée du chat dans le placard de l’entrée. Les images conservent ces aliments identifiables et opposent entrée, salle de bain et balcon sans emplacement concurrent ni lait.",
     "97": "Source relue : appels dans le couloir ; la cafétéria existe mais ne constitue pas la réponse. Même homme et même tenue dans le couloir, la cafétéria et son siège de wagon ; ordre des choix conservé.",
     "98": "La transcription demande le site de la SNCF pour les horaires. Les trois écrans, de même présentation, désignent rail, recettes et musée. Les leurres ne gardent aucun élément ferroviaire de l’écran correct.",
-    "99": "Source relue : les enfants gardent les sacs à dos à leur place. Même paire de sacs violet et vert et mêmes enfants dans les trois scènes ; place, soute et remise au chauffeur restent distinctes."
+    "99": "Source relue : les enfants gardent les sacs à dos à leur place. Même paire de sacs violet et vert et mêmes enfants dans les trois scènes ; place, soute et remise au chauffeur restent distinctes.",
+    "84": "La transcription indique le tableau d’information à l’entrée. Le même plan scolaire est présenté sur ce tableau, dans un cahier de musique, puis uniquement sur la porte du gymnase. Le tableau du bon choix a disparu des deux leurres ; le gymnase est repéré par son terrain et son panier.",
+    "90": "La transcription annonce un concert de jazz en face du Negresco sans préciser effectif ni instruments. Les trois vues utilisent le même duo fictif — guitariste au manteau bordeaux et violoniste à la peau foncée — en face, dans le hall identifié puis sur une terrasse de toit avec le dôme de l’hôtel en contrebas. Aucun instrument ni musicien supplémentaire.",
+    "94": "La transcription conseille Internet pour les bonnes adresses en Belgique. Même voyageuse fictive dans les trois vues : ordinateur Internet, manuel scolaire de géographie explicitement identifié avec leçon/exercices, puis billet papier. Aucun écran conservé dans les deux leurres, aucun prix ni date.",
+    "100": "La source demande de laisser les gros sacs au chauffeur à l’avant du bus. Même duo fictif avec sacs saumon et bleu marine : remise au chauffeur sur sa plate-forme avant, sacs à une place de voyageurs, puis sacs posés dehors à côté du bus arrêté. Les supports et emplacements sont visibles sans duplication des sacs."
   },
   "ready_trios": [
     {
@@ -25811,7 +26155,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-001-serviette-sale-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La serviette terracotta garde sa couleur et son aspect. Les marches et la fenêtre haute situent le lave-linge au sous-sol, le lavabo identifie la salle de bains et le plan de travail situe le radiateur dans la cuisine.",
       "preview_image_form": {
         "melanger": true,
@@ -25840,7 +26184,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-002-pain-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La miche entamée reste la même dans les trois choix. La boîte à pain verte jouxte le four, le réfrigérateur a des bacs et une clayette, le placard est ouvert sur une tablette en bois.",
       "preview_image_form": {
         "melanger": true,
@@ -25869,7 +26213,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-003-maison-cousins-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist1-maison-ville.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les arbres, la plage et la rue avec tram distinguent sans texte les trois lieux. Les façades conservent la brique orangée, l’étage et le pignon.",
       "preview_image_form": {
         "melanger": true,
@@ -25898,7 +26242,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-004-inscription-course-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La même table orange identifiable est près de la grille du parc, dans la cour du château et près du lac. La position du sujet reste visible dans chaque choix.",
       "preview_image_form": {
         "melanger": true,
@@ -25927,7 +26271,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-deux-comediens.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-deux-danseurs.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : Bigflo et Oli sont rappeurs. Trois exemples anonymes à deux hommes : performance au micro en tenue ordinaire, scène théâtrale en costumes avec livre de répliques, puis chorégraphie de danse sans micros ni livre. Les mêmes deux personnes illustratives sont conservées, avec corps entiers et appuis naturels ; aucune ressemblance attestée avec les artistes réels n’est annoncée.",
       "preview_image_form": {
         "melanger": true,
@@ -25956,7 +26300,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-006-estaminet-ferme-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les tables, le toboggan et les oies identifient l’estaminet. Le chevalement avec ses wagonnets et les vitrines de poupées distinguent nettement les autres sorties.",
       "preview_image_form": {
         "melanger": true,
@@ -25985,7 +26329,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-007-etiquettes-gateaux-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois étiquettes apparaissent devant les gâteaux, sous les piles d’assiettes et derrière le battant de la porte. Le décor ne brouille pas la position.",
       "preview_image_form": {
         "melanger": true,
@@ -26014,7 +26358,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-008-rangement-jeux-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les deux boîtes bleu ardoise et orange, et la même manette, apparaissent dans le meuble sous l’écran, sur la table basse et dans le placard au-dessus du plan de travail.",
       "preview_image_form": {
         "melanger": true,
@@ -26043,7 +26387,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-009-boules-chocolat-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les truffes gardent la même forme et la même assiette. La clayette avec les bacs, la grille derrière la porte du four et le dessus à ailettes du radiateur donnent trois supports clairement distincts.",
       "preview_image_form": {
         "melanger": true,
@@ -26072,7 +26416,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-010-rendez-vous-coureurs-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les mêmes coureurs et tenues restent reconnaissables dans les trois vues. Voitures et marquages, façade de bibliothèque et plaque B fournissent les repères des déplacements.",
       "preview_image_form": {
         "melanger": true,
@@ -26101,7 +26445,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-011-numero-abonne-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "L’encadré bleu unique est indiqué dans les deux coins du recto ou sur le verso visible du même formulaire.",
       "preview_image_form": {
         "melanger": true,
@@ -26130,7 +26474,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-012-tenues-atelier-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les matériaux de la chemise d’atelier et du jean, la formalité du costume noir et la cravate rayée de l’uniforme distinguent les trois tenues sur le même ivoire.",
       "preview_image_form": {
         "melanger": true,
@@ -26159,7 +26503,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-013-produits-nettoyage-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le liquide bleu du nettoyant pour vitres se distingue du pulvérisateur opaque à bouclier. Le savon pour les mains utilise une pompe et une icône de mains.",
       "preview_image_form": {
         "melanger": true,
@@ -26188,7 +26532,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-014-paires-sports-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les ballons de basket, football et volley sont immédiatement distinguables. La raquette, le bonnet et les lunettes, et le judogi identifient leurs sports associés.",
       "preview_image_form": {
         "melanger": true,
@@ -26217,7 +26561,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-015-pate-du-chat-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La boîte de pâté et son pictogramme sont constants. La clayette froide, le placard en bois et la table de chevet différencient les lieux.",
       "preview_image_form": {
         "melanger": true,
@@ -26246,7 +26590,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-016-sac-poubelle-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le rouleau noir à bande kraft est constant. Le grand placard avec balai, le réfrigérateur ouvert et le lavabo avec douche situent chaque choix.",
       "preview_image_form": {
         "melanger": true,
@@ -26275,7 +26619,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-017-spectacle-lumiere-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La même scène et ses projecteurs se trouvent devant la mairie, entre des rayonnages de livres et au bord de la glace de la patinoire.",
       "preview_image_form": {
         "melanger": true,
@@ -26304,7 +26648,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-018-plats-club-cuisine-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le gratin et la tarte couvrent le salé et le sucré. Le deuxième choix regroupe des plats froids salés. La mousse et la tartelette caractérisent les desserts.",
       "preview_image_form": {
         "melanger": true,
@@ -26333,7 +26677,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-cinema-ariston.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-rue-centre.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : bowling au complexe des Minimes ; cinéma Ariston et commerces de la rue du Centre sont les autres activités. Deux pistes avec quilles et enseigne COMPLEXE DES MINIMES, façade de cinéma ARISTON, puis rue avec plaque RUE DU CENTRE. Noms tirés du texte, sans montant ou date, vues illustratives et non photographies certifiées.",
       "preview_image_form": {
         "melanger": true,
@@ -26362,7 +26706,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-riviere-geneve.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-bateau-mer-marseille.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : course de bateau sur le lac près de Lausanne. Même voilier entier et même paire illustrative en gilets sur un lac, sur une rivière entre quais à Genève, puis en mer près de Marseille. Chaque cadre comporte le nom de ville fourni et le type d’eau correspondant ; mât et voiles entiers après reprise, aucune durée ou somme dessinée.",
       "preview_image_form": {
         "melanger": true,
@@ -26391,7 +26735,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-021-album-photo-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le même duo et l’album sont conservés. Le salon privé, le tableau avec rangées de pupitres et le comptoir du centre d’accueil différencient les lieux.",
       "preview_image_form": {
         "melanger": true,
@@ -26420,7 +26764,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-022-retour-livres-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La lectrice et les livres sont les mêmes. La boîte fixée devant la bibliothèque, le comptoir municipal et le portail de l’école placent chaque dépôt dans son contexte.",
       "preview_image_form": {
         "melanger": true,
@@ -26449,7 +26793,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-dans-bus.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-pass-cathedrale.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : pass acheté à l’office du tourisme ou sur Internet. Le premier choix montre les deux canaux dans deux panneaux égaux ; les autres un achat dans le bus ou devant la cathédrale. Aucun tarif, âge ou date dessiné, aucun autre canal concurrent dans les leurres.",
       "preview_image_form": {
         "melanger": true,
@@ -26478,7 +26822,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-internet.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-achat-tickets-dans-train.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : tickets achetés aux guichets et distributeurs des stations. Le premier choix montre les deux possibilités à parts égales ; les deux autres un achat en navigateur ou auprès du contrôleur dans le train. Supports et canaux distincts, sans prix ou date.",
       "preview_image_form": {
         "melanger": true,
@@ -26507,7 +26851,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-025-affaires-a-emporter-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les grandes formes du sac de sport et du sac à dos se distinguent des deux billets perforés et des livres étiquetés. Les objets sont lisibles sur le même fond ivoire.",
       "preview_image_form": {
         "melanger": true,
@@ -26536,7 +26880,7 @@
         "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-train-special.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : un bus gratuit vert et blanc remplace le métro. Bus portant GRATUIT, taxi jaune marqué TAXI, puis train portant TRAIN SPÉCIAL ; trois modes distincts, aucun montant dessiné.",
       "preview_image_form": {
         "melanger": true,
@@ -26565,7 +26909,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-bus-entree-musee.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-bus-derriere-ecole.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : bus vert et blanc à la sortie de la gare. Même bus et arrêt devant GARE, devant MUSÉE ou derrière l’école en vue élevée. Le bâtiment et l’arrêt sont montrés ensemble ; la position arrière du troisième choix est explicite.",
       "preview_image_form": {
         "melanger": true,
@@ -26594,7 +26938,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-office-tourisme.png",
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : obtenir la carte ciné à la caisse du cinéma. Carte remise à la caisse avec salle de cinéma visible, office de tourisme avec plan et brochures, puis bibliothèque avec livres. Aucun prix ou donnée de carte inventé.",
       "preview_image_form": {
         "melanger": true,
@@ -26623,7 +26967,7 @@
         "/lib/images/tcf/qcm-audit/qcm-a1-lot20-au-travail.png",
         "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : ces bonnes habitudes sont demandées chez soi. Réemploi comparé d’un salon domestique, de deux adultes au travail dans un bureau, puis de voyageurs avec bagages dans une gare. Seul le contexte de lieu est illustré, sans attribuer d’habitude nouvelle aux personnes.",
       "preview_image_form": {
         "melanger": true,
@@ -26652,7 +26996,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-030-jeter-dechets-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La bouteille et le gobelet restent reconnaissables. Les deux objets sont à terre, dans une poubelle ordinaire et dans un bac marqué pour le tri.",
       "preview_image_form": {
         "melanger": true,
@@ -26681,7 +27025,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-devant-centre-commercial.png",
         "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : ne pas laisser d’encombrants sur le trottoir. Mobilier volumineux abandonné ; deux femmes portant réellement leurs petits sacs à la main ; cycliste en mouvement sur une piste. Les objets et les actions des trois réponses sont présents.",
       "preview_image_form": {
         "melanger": true,
@@ -26710,7 +27054,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-courses-centre-commercial-loin.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-courses-autre-ville.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même maison CHEZ VOUS : commerces juste à côté, centre commercial très loin à travers la campagne, ou commerces uniquement dans une autre ville séparée. Les commerces proches ont été supprimés du dernier leurre pour éviter deux réponses plausibles.",
       "preview_image_form": {
         "melanger": true,
@@ -26739,7 +27083,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-fontaine-cour.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-carafe-cuisine-professeur.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même carafe : eau d’un robinet de cantine ; eau sortant directement d’un lion en pierre dans la cour ; carafe posée sur comptoir de cuisine privée, sans remplissage. La fontaine a été reprise pour enlever tout robinet métallique.",
       "preview_image_form": {
         "melanger": true,
@@ -26768,7 +27112,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-attente-cour-ecole.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-attente-devant-cantine.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : attendre à l’entrée qu’un poste informatique se libère. Deux mêmes étudiants attendent avant l’entrée de la salle informatique occupée, dans la cour, ou devant la cantine. Les trois contextes sont distincts, mêmes personnes, vêtements et cahiers.",
       "preview_image_form": {
         "melanger": true,
@@ -26797,7 +27141,7 @@
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-ensembles-romans.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : les jeunes cherchent surtout sur Internet. Ordinateur montrant une interface de site d’informations professionnelles, lecteurs dans une bibliothèque, puis livres portant ROMAN. Support numérique, lieu de lecture et catégorie de livres clairement différents ; aucune information nouvelle affirmée sur les habitudes des personnages.",
       "preview_image_form": {
         "melanger": true,
@@ -26826,7 +27170,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-casque-velo-mat-ivoire.png",
         "/lib/images/tcf/qcm-audit/qcm-hist1-couronne-royale-version-origin.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : masques portés à Venise et Rio. Trois exemples d’accessoires : masque de carnaval, casque de vélo, couronne royale. Objets entiers ; le casque a été repeint sur ivoire pour respecter le style, sans modifier l’original. Aucun mois ou date dessiné.",
       "preview_image_form": {
         "melanger": true,
@@ -26855,7 +27199,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-037-articles-vendus-zoo-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois familles de chaque choix restent distinctes sur le même fond. Chaque groupe comporte les objets au pluriel et les silhouettes restent entières.",
       "preview_image_form": {
         "melanger": true,
@@ -26884,7 +27228,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-interieur-zoo.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-pique-nique-dans-enclos.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : pique-nique possible sur le parking du zoo, interdit à l’intérieur. Même famille avec même repas près des voitures et de l’entrée, dans l’allée publique intérieure, puis à l’intérieur d’un enclos. Les trois limites de lieu sont lisibles ; aucune image ne suggère une autorisation par coche ou légende.",
       "preview_image_form": {
         "melanger": true,
@@ -26913,7 +27257,7 @@
         "/lib/images/tcf/qcm-audit/qcm-delf2-stade-exterieur.png",
         "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source : les matchs de foot du club se déroulent en salle. Terrain de futsal couvert, terrain de football extérieur à ciel ouvert, puis piscine intérieure vide. Les images illustrent les lieux ; aucune scène absurde de football sous l’eau n’est créée.",
       "preview_image_form": {
         "melanger": true,
@@ -26942,7 +27286,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-bord-mer.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-etangs-centre-geneve.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même paire d’étangs entourée soit de forêt (JURA), soit d’un littoral séparant étangs et mer, soit du centre-ville avec tram et GENÈVE. Trois environnements lisibles, sans localisation photographique attestée.",
       "preview_image_form": {
         "melanger": true,
@@ -26971,7 +27315,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-041-prises-reveil-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le même dos de réveil présente une prise USB rectangulaire, un raccord coaxial rond ou une prise de casque, chaque fois avec son connecteur.",
       "preview_image_form": {
         "melanger": true,
@@ -27000,7 +27344,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-henri-grotte-pres-mer.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-henri-musee.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même personnage masculin fictif et renard imaginaire bleu : forêt au-delà de l’arrière de sa maison ; grotte ouverte sur la mer ; musée avec vitrine. Le musée a été repris pour conserver le même visage et le haut bleu marine. Pas de vrais portraits ou photogrammes attestés.",
       "preview_image_form": {
         "melanger": true,
@@ -27029,7 +27373,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-repos-pied-pistes-ski.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-repos-desert-hotel.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même couple illustratif âgé et mêmes chaises au bord du lac de l’hôtel, au pied de pistes enneigées avec vestes, ou dans un désert sec sans oasis. Les trois lieux sont entiers et distincts.",
       "preview_image_form": {
         "melanger": true,
@@ -27058,7 +27402,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-medecin-avocat-pilote.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-metiers-enseignant-ingenieur-boulanger.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Chaque choix est une liste de trois métiers, ce qui justifie trois personnages dans son illustration. Les trois réponses sont trois fichiers 4:3 séparés. Les neuf professions sont reconnaissables et les personnes variées, sans portraits réels.",
       "preview_image_form": {
         "melanger": true,
@@ -27087,7 +27431,7 @@
         "/lib/images/tcf/qcm-audit/co306-telephones-ordinateurs-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-musee-voiture-avion.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Armes ET tapisseries face à téléphones ET ordinateurs ou voiture ET avion. Chaque image rassemble uniquement les éléments d’une même réponse composée ; objets entiers et catégories distinctes.",
       "preview_image_form": {
         "melanger": true,
@@ -27116,7 +27460,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist1-rdv-devant-gare.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-rdv-devant-bibliotheque.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Paul propose la fontaine de la place du Midi. Même paire illustrative devant trois repères : fontaine et plaque de place, gare, entrée de bibliothèque. Aucun horaire ou montant représenté.",
       "preview_image_form": {
         "melanger": true,
@@ -27145,7 +27489,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-facade-salle-fetes.png",
         "/lib/images/tcf/qcm-audit/qcm-a1-gare-facade.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le premier rendez-vous du mariage est devant la mairie ; trois façades avec leur parvis. Sans invités, les couleurs rouge et noir de la tenue ne sont pas contredites.",
       "preview_image_form": {
         "melanger": true,
@@ -27174,7 +27518,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-mairie.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-mariage-diner-jardin.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les mêmes convives en rouge et noir dînent et dansent dans les trois scènes. La salle des fêtes est reconnaissable à sa salle aménagée, la mairie à son décor municipal et le jardin à la pelouse devant la maison. Le déroulement de l’invitation situe le dîner et la danse dans la salle des fêtes.",
       "preview_image_form": {
         "melanger": true,
@@ -27203,7 +27547,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-049-produits-manquants-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois scènes montrent la même employée âgée aux cheveux gris, blouse beige et gilet bleu, avec les trois flacons de soin vert, crème et ambré. Le produit et le lieu sont ensemble : accueil, salle d’attente avec sièges, parking avec voitures. La source indique explicitement l’accueil ; mains, pieds et chariots relus dans les PNG entiers.",
       "preview_image_form": {
         "melanger": true,
@@ -27232,7 +27576,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-050-armoire-entretien-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La même petite armoire est près de l’entrée. Les produits sont montrés dans la petite armoire à droite, dans la grande armoire au fond à gauche et à côté du lavabo des toilettes.",
       "preview_image_form": {
         "melanger": true,
@@ -27261,7 +27605,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-051-reglement-piscine-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même feuille de règlement à bouclier turquoise et six lignes sur un support bleu. Les trois décors sont l’accueil avec vue sur les bassins, le restaurant avec tables et nourriture, le parking avec voitures. La source situe le règlement à l’accueil. Le panneau de pictogrammes différent a été écarté.",
       "preview_image_form": {
         "melanger": true,
@@ -27290,7 +27634,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-052-yaourt-dessert-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le même pot en verre et les framboises se retrouvent sur la clayette froide, sur la grille du four et sur l’étagère du placard.",
       "preview_image_form": {
         "melanger": true,
@@ -27319,7 +27663,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-053-documents-a-conserver-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le billet perforé, la carte de bus plastifiée et la liste à cases illustrent trois documents distincts, chacun entièrement visible sur l’ivoire.",
       "preview_image_form": {
         "melanger": true,
@@ -27348,7 +27692,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-epluchures-toilettes.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-054-restes-legumes-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois choix placent des restes de légumes dans le compost, les toilettes ou un bac à verre : l’objet et le contenant sont ensemble. Les épluchures sont reconnaissables, le bac à verre porte un pictogramme de bouteille. La source demande le compost. Les toilettes réutilisent un fichier déjà peint et validé ; aucun montant, date ou jour.",
       "preview_image_form": {
         "melanger": true,
@@ -27377,7 +27721,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-055-boissons-douces-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La rondelle de citron dans le thé clair, le café sombre dans la petite tasse et la canette à éclair identifient les boissons.",
       "preview_image_form": {
         "melanger": true,
@@ -27406,7 +27750,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-056-main-respiration-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le personnage et son siège sont constants. Chaque vue montre la position de la main gauche sur le ventre, le front ou le genou en regard frontal.",
       "preview_image_form": {
         "melanger": true,
@@ -27435,7 +27779,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-sports-ski-surf-escalade.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-sports-golf-rugby-voile.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Chaque réponse cite trois sports : trois familles d’équipements sont nécessaires dans chaque fichier. Composition sans panneaux : tennis-gym-volley, ski-surf-escalade, golf-rugby-voile. Aucun choix du QCM mélangé avec un autre.",
       "preview_image_form": {
         "melanger": true,
@@ -27464,7 +27808,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-058-groupes-aliments-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les légumes et noix, les gâteaux et bonbons, et les frites avec le hamburger sont trois ensembles distincts. Les objets restent entiers sur l’ivoire contrôlé.",
       "preview_image_form": {
         "melanger": true,
@@ -27493,7 +27837,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-059-paires-sports-memoire-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La source associe la course à pied et le vélo à la stimulation du cerveau. Chacun des trois fichiers correspond à une paire entière : course et vélo ; golf et plongée ; ski et rugby. Les deux derniers fichiers réunissent deux milieux nécessaires aux deux sports d’un seul choix, sans regrouper les trois réponses. Cast cohérent entre les choix et accessoires sportifs distincts.",
       "preview_image_form": {
         "melanger": true,
@@ -27522,7 +27866,7 @@
         "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-supermarche-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Rechercher des informations sur un métier sur Internet. Site d’emploi contre deux lieux génériques restaurant et magasin ; les images des lieux n’attestent pas l’exclusivité exprimée seulement dans les textes des leurres.",
       "preview_image_form": {
         "melanger": true,
@@ -27551,7 +27895,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-061-spectacle-harpe-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même duo de harpistes et mêmes harpes dans les trois scènes. Le parvis avec façade civique, le kiosque ouvert du jardin et le hall ferroviaire sont entiers et distincts. La source situe la harpe sur le parvis de l’Hôtel de Ville ; aucune heure ou date n’est figurée.",
       "preview_image_form": {
         "melanger": true,
@@ -27580,7 +27924,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-062-kiosque-groupes-musique-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même groupe avec guitare, contrebasse et chant sur les trois images. Kiosque ouvert, parvis devant la mairie et cinéma avec écran et fauteuils sont reconnaissables. Le programme situe les groupes de l’après-midi au kiosque des Amandiers. Les trois choix sont trois fichiers individuels.",
       "preview_image_form": {
         "melanger": true,
@@ -27609,7 +27953,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-063-depot-cv-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le même homme remet son CV dans les trois lieux, toujours à une interlocutrice qui lui répond : agence immobilière avec annonces de maisons, restaurant avec tables et carte, université avec pictogramme de diplôme et livres. La source indique les agences de son quartier. Identité illustrative conservée, sans portrait réel.",
       "preview_image_form": {
         "melanger": true,
@@ -27638,7 +27982,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-064-travail-pres-sion-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois images montrent un commerce dans son environnement complet : village valaisan au pied des coteaux, centre genevois avec tram et jet d’eau, station balnéaire avec mer et plage. La source indique un village près de Sion. La carte géographique réelle n’est pas déduite d’un visage et aucune adresse inventée.",
       "preview_image_form": {
         "melanger": true,
@@ -27667,7 +28011,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-065-espaces-salon-livres-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois choix associent les mêmes livres anciens et manuscrits à une zone entière : art et lettres avec vitrines muséales, multimédia avec ordinateurs et tablettes, atelier de cuisine avec ustensiles et tabliers. La source situe les collections dans Art et Lettres. Les deux familles de documents sont présentes dans chaque choix.",
       "preview_image_form": {
         "melanger": true,
@@ -27696,7 +28040,7 @@
         "/lib/images/tcf/qcm-audit/co306-musee-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-gare-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La source renvoie explicitement au site Internet du salon. L’écran présente des stands de livres ; les deux leurres montrent un musée et une gare entiers. La recherche de lieu ne nécessite pas de reprendre les visiteurs du musée dans le hall de gare.",
       "preview_image_form": {
         "melanger": true,
@@ -27725,7 +28069,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-067-position-marche-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même marché de légumes et de pain près d’une église, sous une verrière de gare ou à l’entrée d’un musée signalée par des bannières culturelles. Le texte situe le marché sur la place près de l’église. Les repères de chaque relation spatiale sont dans le même cadre et aucune date du texte n’est dessinée.",
       "preview_image_form": {
         "melanger": true,
@@ -27754,7 +28098,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-068-places-chanteuse-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le site de la chanteuse est le seul canal Internet : écran de commande dans le choix correct, guichet municipal et vente physique au bureau d’école dans les deux autres. Même pochette de chanteuse, billets sans date ou prix. Les deux guichets ne comportent aucun site Internet qui pourrait répéter le bon canal.",
       "preview_image_form": {
         "melanger": true,
@@ -27783,7 +28127,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-069-activites-hiver-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La source présente le hockey comme sport d’équipe. Quatre joueurs, crosses, palet et but l’illustrent ; le deuxième choix montre une seule personne en patinage libre sans palet ou crosse ; le troisième deux randonneurs en vraies chaussures et raquettes, sans équipement de hockey. Le matériel correspond à chaque activité.",
       "preview_image_form": {
         "melanger": true,
@@ -27812,7 +28156,7 @@
         "/lib/images/tcf/qcm-audit/qcm-delf100-vestiaires.png",
         "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Après avoir présenté le billet, la source demande d’entrer dans la salle de spectacle. Les trois choix représentent la salle avec rangées de fauteuils, les vestiaires avec casiers, et le restaurant avec tables dressées. Aucun personnage du leurre n’est attribué à la personne de l’audio.",
       "preview_image_form": {
         "melanger": true,
@@ -27841,7 +28185,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-071-accueil-librairie-caisses-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Un seul formulaire vert par image : au comptoir d’accueil derrière les caisses, près du seuil devant les vitrines, ou au rayon magazines. Le formulaire est supprimé de son emplacement antérieur dans chaque variante. La source indique l’accueil derrière les caisses ; les repères sont visibles ensemble.",
       "preview_image_form": {
         "melanger": true,
@@ -27870,7 +28214,7 @@
         "/lib/images/tcf/qcm-audit/co306-piscine-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-hist2-072-lieux-parc-aquatique-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les casiers et bancs, le bassin et le comptoir d’accueil identifient chacun un espace différent du parc aquatique.",
       "preview_image_form": {
         "melanger": true,
@@ -27899,7 +28243,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-073-lieux-concerts-festival-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même groupe de trois musiciens dans les trois fichiers individuels : place publique ouverte, théâtre avec rideaux et sièges, gymnase avec lignes et matériel sportif. La source nomme la place Saint-Exupéry, sans heure dessinée dans l’image. Les décors permettent de distinguer les trois lieux.",
       "preview_image_form": {
         "melanger": true,
@@ -27928,7 +28272,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-074-lieux-manifestation-animaux-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même trio central dans les trois lieux proposés : devant la façade municipale, dans une cour scolaire et à l’entrée d’un stade. Les deux variantes montrent un rassemblement et des panneaux d’animaux, sans modifier le lieu de la réponse dans l’audio. Les personnes dialoguent et les repères de lieu sont visibles ensemble.",
       "preview_image_form": {
         "melanger": true,
@@ -27957,7 +28301,7 @@
         "/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp",
         "/lib/images/tcf/qcm-audit/qcm-a1-musee-facade.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois bâtiments sont vus depuis leur parvis dans le style peint TCF. L’établissement scolaire se distingue de la mairie et du musée. Le choix porte sur le lieu du rendez-vous.",
       "preview_image_form": {
         "melanger": true,
@@ -27986,7 +28330,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-076-position-caisses-automatiques-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Une seule zone de bornes automatiques dans chaque choix : au fond après les rayons, au premier plan près de l’entrée, ou au premier étage. Aucun écran de paiement à un second emplacement concurrent dans les deux variantes. La source indique le fond du magasin.",
       "preview_image_form": {
         "melanger": true,
@@ -28015,7 +28359,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-077-lieux-chateau-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le noyau de trois visiteurs est identifiable dans la cour, le jardin et le hall du château. La cour est pavée entre plusieurs façades, le jardin comporte haies et pelouses, le hall est un espace fermé avec colonnes et plafond. La source fixe le rendez-vous dans la cour. Les membres supplémentaires du groupe ne sont pas des portraits supposés de locuteurs.",
       "preview_image_form": {
         "melanger": true,
@@ -28044,7 +28388,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même type d’aspirateur traîneau bleu avec tuyau et tube, représenté avec un seul canal d’achat par choix. Le bon choix montre le site de vente ; les autres présentent le produit physique sur un marché et dans une brocante, sans aucun ordinateur ou écran qui répéterait Internet. Aucun prix de l’audio figuré.",
       "preview_image_form": {
         "melanger": true,
@@ -28073,7 +28417,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-079-lieux-loterie-magasin-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même loterie avec table, urne et tickets neutres dans les trois décors. Le choix correct est dans l’allée centrale du magasin ; les autres sont à l’entrée du parking et au rayon boulangerie. Les trois lieux sont distincts, aucun numéro de ticket ou montant n’est inventé.",
       "preview_image_form": {
         "melanger": true,
@@ -28102,7 +28446,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le pantalon bleu est visible dans les trois lieux : boutique du centre commercial avec atrium et escalator, portant sous un auvent de marché, brocante avec meubles et objets d’occasion. La source indique le centre commercial. Le montant du pantalon n’est jamais représenté et le premier choix a été repris pour montrer le vêtement.",
       "preview_image_form": {
         "melanger": true,
@@ -28131,7 +28475,7 @@
         "/lib/images/tcf/qcm-audit/co306-bibliotheque-dessine.webp",
         "/lib/images/tcf/qcm-audit/co306-bureau-poste-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le message de FMAC renvoie au site Internet pour les offres. L’écran commercial ne montre ni montants ni dates ; les deux lieux leurres sont une bibliothèque et un bureau de poste reconnaissables.",
       "preview_image_form": {
         "melanger": true,
@@ -28160,7 +28504,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-082-bulletin-librairie-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même bulletin vert sur un support dans les trois lieux : accueil d’une librairie entouré de livres, guichet municipal avec repère civique, îlot d’entrée de parking. Le message nomme l’accueil de la librairie Les Pages. Le formulaire reste à un seul lieu par image, sans coordonnées, montant ou date.",
       "preview_image_form": {
         "melanger": true,
@@ -28189,7 +28533,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-083-etages-caisses-rapides-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même type de trois caisses rapides, exclusivement au niveau demandé : premier étage pour le bon choix, rez-de-chaussée puis deuxième étage pour les leurres. Les paliers et l’escalier permettent de compter les niveaux, sans tarif ni date et sans caisse concurrente à un autre étage.",
       "preview_image_form": {
         "melanger": true,
@@ -28211,6 +28555,35 @@
       }
     },
     {
+      "index": 84,
+      "key": "tcf-ss-a2-s7-co-2#3",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png"
+      ],
+      "status": "activated",
+      "visual_review": "La transcription indique le tableau d’information à l’entrée. Le même plan scolaire est présenté sur ce tableau, dans un cahier de musique, puis uniquement sur la porte du gymnase. Le tableau du bon choix a disparu des deux leurres ; le gymnase est repéré par son terrain et son panier.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 85,
       "key": "tcf-ss-a2-s7-co-2#6",
       "image_paths": [
@@ -28218,7 +28591,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-085-lieux-conference-ecrivain-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Le même écrivain fictif masculin aux cheveux gris donne sa conférence devant le même public dans un auditorium, une cantine ou un gymnase. La source nomme l’auteur Bernard Werber et précise l’auditorium ; ces images ne prétendent pas être son portrait. Le précédent personnage féminin est remplacé dans le trio, sans écraser l’ancien fichier.",
       "preview_image_form": {
         "melanger": true,
@@ -28247,7 +28620,7 @@
         "/lib/images/tcf/qcm-audit/co834-horloge-1400-dessinee.webp",
         "/lib/images/tcf/qcm-audit/co834-horloge-1800-dessinee.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois cadrans ont le même modèle. La grande aiguille est à douze sur chaque cadran. Les petites aiguilles indiquent les seuils 16 h, 14 h et 18 h dans le contexte de l’après-midi. Le mot « avant » introduit le seuil horaire dans la question.",
       "preview_image_form": {
         "melanger": true,
@@ -28276,7 +28649,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-087-supports-exercices-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les mêmes exercices de figures apparaissent sur trois supports distincts : cahier d’école ligné, livre scolaire épais à pages imprimées, feuille de dessin non lignée et sans reliure. Un seul support de réponse par fichier. Le professeur indique le cahier ; la date de remise n’est pas dessinée.",
       "preview_image_form": {
         "melanger": true,
@@ -28305,7 +28678,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-088-rendez-vous-max-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les mêmes deux amis se parlent et se regardent chez l’un d’eux, devant une salle de concert et à la gare. Le message de Max propose le rendez-vous chez lui avant le repas et le concert. Les heures, la date et le numéro d’adresse du message ne sont pas figurés.",
       "preview_image_form": {
         "melanger": true,
@@ -28334,7 +28707,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Même autocar bleu et gris au parking de l’école, devant une gare avec voie et train, ou à côté d’une mairie clairement signalée. La source indique le parking de l’école. Le lieu et le bus sont ensemble, véhicule entier et roues en appui naturel ; horaires et jour du départ non dessinés.",
       "preview_image_form": {
         "melanger": true,
@@ -28356,6 +28729,35 @@
       }
     },
     {
+      "index": 90,
+      "key": "tcf-ss-a2-s16-co-2#7",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png"
+      ],
+      "status": "activated",
+      "visual_review": "La transcription annonce un concert de jazz en face du Negresco sans préciser effectif ni instruments. Les trois vues utilisent le même duo fictif — guitariste au manteau bordeaux et violoniste à la peau foncée — en face, dans le hall identifié puis sur une terrasse de toit avec le dôme de l’hôtel en contrebas. Aucun instrument ni musicien supplémentaire.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 91,
       "key": "tcf-ss-a2-s20-co-2#9",
       "image_paths": [
@@ -28363,7 +28765,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Les trois comptoirs conservent la cliente et l’employée : accueil de bibliothèque selon la transcription, gare puis librairie explicitement signalée. Les deux derniers choix sont des leurres de lieu.",
       "preview_image_form": {
         "melanger": true,
@@ -28392,7 +28794,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Transcription relue : lunettes, bijoux et appareil photo à ranger dans son sac dans un manège rapide, et non dans un train de transport. Le même ensemble est dans le sac, sur le siège voisin ou sur le quai. Chaque variante ne montre qu’un emplacement.",
       "preview_image_form": {
         "melanger": true,
@@ -28421,7 +28823,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La transcription place la vente de la photo à la sortie de l’attraction. Les trois fichiers montrent la même photo de deux passagers en montagnes russes, à la sortie, à l’entrée du parc ou dans le restaurant.",
       "preview_image_form": {
         "melanger": true,
@@ -28443,6 +28845,35 @@
       }
     },
     {
+      "index": 94,
+      "key": "tcf-ss-a2-s21-co-2#8",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png"
+      ],
+      "status": "activated",
+      "visual_review": "La transcription conseille Internet pour les bonnes adresses en Belgique. Même voyageuse fictive dans les trois vues : ordinateur Internet, manuel scolaire de géographie explicitement identifié avec leçon/exercices, puis billet papier. Aucun écran conservé dans les deux leurres, aucun prix ni date.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png"
+          }
+        ]
+      }
+    },
+    {
       "index": 95,
       "key": "tcf-ss-a2-s25-co-1#7",
       "image_paths": [
@@ -28450,7 +28881,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La source nomme croquettes et pâtée du chat dans le placard de l’entrée. Les images conservent ces aliments identifiables et opposent entrée, salle de bain et balcon sans emplacement concurrent ni lait.",
       "preview_image_form": {
         "melanger": true,
@@ -28479,7 +28910,7 @@
         "/lib/images/tcf/qcm-audit/qcm-a1-hotel-facade.png",
         "/lib/images/tcf/qcm-audit/co306-ecole-dessine.webp"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La source précise héberger gratuitement un voyageur chez soi. Le choix correct montre un accueil dans un logement privé ; les leurres présentent un hôtel et une école. Le payeur du leurre hôtel n’est pas figuré et aucun prix n’est ajouté.",
       "preview_image_form": {
         "melanger": true,
@@ -28508,7 +28939,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source relue : appels dans le couloir ; la cafétéria existe mais ne constitue pas la réponse. Même homme et même tenue dans le couloir, la cafétéria et son siège de wagon ; ordre des choix conservé.",
       "preview_image_form": {
         "melanger": true,
@@ -28537,7 +28968,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "La transcription demande le site de la SNCF pour les horaires. Les trois écrans, de même présentation, désignent rail, recettes et musée. Les leurres ne gardent aucun élément ferroviaire de l’écran correct.",
       "preview_image_form": {
         "melanger": true,
@@ -28566,7 +28997,7 @@
         "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-2.png",
         "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-3.png"
       ],
-      "status": "prepared_not_activated",
+      "status": "activated",
       "visual_review": "Source relue : les enfants gardent les sacs à dos à leur place. Même paire de sacs violet et vert et mêmes enfants dans les trois scènes ; place, soute et remise au chauffeur restent distinctes.",
       "preview_image_form": {
         "melanger": true,
@@ -28586,27 +29017,49 @@
           }
         ]
       }
+    },
+    {
+      "index": 100,
+      "key": "tcf-ss-a2-s48-co-3#3",
+      "image_paths": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png",
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png"
+      ],
+      "status": "activated",
+      "visual_review": "La source demande de laisser les gros sacs au chauffeur à l’avant du bus. Même duo fictif avec sacs saumon et bleu marine : remise au chauffeur sur sa plate-forme avant, sacs à une place de voyageurs, puis sacs posés dehors à côté du bus arrêté. Les supports et emplacements sont visibles sans duplication des sacs.",
+      "preview_image_form": {
+        "melanger": true,
+        "choix": [
+          {
+            "id": "a",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png",
+            "correct": true
+          },
+          {
+            "id": "b",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png"
+          },
+          {
+            "id": "c",
+            "image": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png"
+          }
+        ]
+      }
     }
   ],
   "summary": {
     "target_trios": 100,
-    "prepared_trios": 96,
-    "activated_trios": 0,
+    "prepared_trios": 100,
+    "activated_trios": 100,
     "planned_trios": 100,
     "planned_new_images": 265,
-    "published_images": 259,
-    "images_still_to_finalize": 6,
+    "published_images": 265,
+    "images_still_to_finalize": 0,
     "existing_distinct_reuses": 32
   },
-  "remaining_asset_ids": [
-    "qcm-hist2-084-information-salles-2",
-    "qcm-hist2-084-information-salles-3",
-    "qcm-hist2-090-concert-jazz-negresco-2",
-    "qcm-hist2-090-concert-jazz-negresco-3",
-    "qcm-hist2-094-bonnes-adresses-belgique-2",
-    "qcm-hist2-100-gros-sacs-autocar-3"
-  ],
-  "last_updated": "2026-11-29T06:08:24.063043+00:00",
+  "remaining_asset_ids": [],
+  "last_updated": "2026-11-29T06:18:02.902076+00:00",
   "source_context_review": {
     "method": "Préparation des trois réponses par question à partir de la source et du contrôle contextuel existant.",
     "scope": "100 questions du deuxième lot historique. Les contraintes de dialogue et de placement déterminent les briefs. Les mots-clés, les coordonnées, les noms ou les sommes de la source ne deviennent pas des inscriptions décoratives.",
@@ -42120,6 +42573,279 @@
       ],
       "reviewed_at": "2026-11-29T06:08:24.063043+00:00",
       "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-084-information-salles-2",
+      "label": "Plan des salles dans le cahier de musique",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est dessiné dans un cahier de musique ouvert, reconnaissable aux portées de musique sur la page d’en face, posé sur une table. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-084-information-salles-2-20261128.png",
+      "source_sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c",
+      "sha256": "0cb04ca411d8b17567a4e5ac5bc54f237b40a029eb6b2c8020a220b8f1f6d40c",
+      "bytes": 2502644,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "review_note": "Plan scolaire dans un cahier ouvert avec portées musicales. Tableau d’entrée retiré du mur ; seul le cahier porte le renseignement. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "plan",
+        "salles",
+        "cahier",
+        "musique"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-084-information-salles-3",
+      "label": "Plan des salles sur la porte du gymnase",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même plan de localisation des salles, composé de formes non légendées et d’un schéma de tracé clairement visible. L’information reste sur un seul support distinct, décor scolaire et couleurs peintes comparables. Le plan est affiché à hauteur des yeux sur la porte du gymnase, panier et salle sportive visibles derrière les vitres. Un seul plan des salles existe dans cette image, sur le support demandé. Supprimer entièrement le tableau d’information de l’entrée de la référence ; aucun ancien plan mural en arrière-plan. Cadrer le nouveau support avec ses repères, l’ancien tableau reste hors champ. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-084-information-salles-3-20261128.png",
+      "source_sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08",
+      "sha256": "006fdd4a17dc86807d42c761f269cf1b7d5b7c19a8b2fe78bb1f4e5f169c5c08",
+      "bytes": 2572627,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+      ],
+      "review_note": "Même plan fixé seulement sur une porte vitrée de gymnase ; terrain et panier visibles derrière. Aucun tableau d’entrée concurrent. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-084-information-salles-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "plan",
+        "porte",
+        "gymnase"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-090-concert-jazz-negresco-2",
+      "label": "Concert dans le hall du Negresco",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-2.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue DANS le hall de l’hôtel Negresco, décor Belle Époque, réception avec petit repère LE NEGRESCO. Aucun littoral, rue ou façade de l’hôtel vu de l’extérieur. Les deux personnes sont en pied à l’intérieur. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-090-concert-jazz-negresco-2-20261128.png",
+      "source_sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3",
+      "sha256": "b4514844d4a34aa0d2cc7d9e4d7f4280e63542f78f6586c68547c9b7c2cb9fa3",
+      "bytes": 2976924,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "review_note": "Exactement les deux mêmes musiciens fictifs et les mêmes guitare et violon, à l’intérieur du hall identifié LE NEGRESCO. Ils ont un appui naturel au sol. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "concert",
+        "duo",
+        "hôtel",
+        "Negresco"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-090-concert-jazz-negresco-3",
+      "label": "Concert sur le toit du Negresco",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-3.png",
+      "prompt": "Une seule illustration individuelle en PNG natif 1448 × 1086, paysage 4:3 exact, style peint mat semi-réaliste de la première référence. EXACTEMENT DEUX musiciens et deux instruments : la femme aux cheveux bruns bouclés, manteau et écharpe bordeaux, robe fleurie, joue de la guitare ; l’homme à peau foncée en chemise bleu gris et pantalon beige joue du violon avec archet. Les visages, vêtements et instruments sont ceux du duo de référence. Aucune autre personne, aucun saxophone, contrebasse, batterie ou autre instrument. Aucun prix, montant, date, jour ou mois. Le duo joue sur une terrasse de TOIT de l’hôtel Negresco, avec un haut garde-corps de sécurité. La côte de Nice et la coupole rose de l’hôtel se voient en contrebas, montrant que les musiciens sont sur le toit et non devant l’hôtel dans la rue. Les deux personnes sont en pied sur le sol stable de la terrasse. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-090-concert-jazz-negresco-3-20261128.png",
+      "source_sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf",
+      "sha256": "a25c4f01eceaf2bc5cf4fe6145639bf5391897ee11c706ac54e4bc145cd629bf",
+      "bytes": 2946043,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+      ],
+      "review_note": "Même duo et mêmes instruments sur une terrasse haute avec garde-corps, dôme rose et façade de l’hôtel en contrebas. Aucun troisième musicien ni instrument ajouté. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-090-concert-jazz-negresco-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "concert",
+        "duo",
+        "toit",
+        "Negresco"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-094-bonnes-adresses-belgique-2",
+      "label": "Chercher dans un manuel scolaire",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan. Remplacer le guide de voyage par un MANUEL SCOLAIRE de géographie : couverture lisible GÉOGRAPHIE et CAHIER SCOLAIRE, pages ouvertes avec une courte leçon et des exercices de classe, aucune liste de restaurants ni repères de bonnes adresses touristiques. La voyageuse consulte ce seul manuel papier. Aucun téléphone ni ordinateur. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-094-bonnes-adresses-belgique-2-20261128.png",
+      "source_sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e",
+      "sha256": "947da57dd4a70c3bbd6a016ab108306654bf33b59d1615ab9c0208f5fc631c1e",
+      "bytes": 2838065,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+      ],
+      "review_note": "Même voyageuse consultant un manuel de géographie avec leçon et exercices, couverture scolaire visible. Aucun ordinateur ni téléphone ; le livre ne ressemble plus à un guide de restaurants. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "manuel scolaire",
+        "géographie",
+        "livre"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
+    },
+    {
+      "id": "qcm-hist2-100-gros-sacs-autocar-3",
+      "label": "Gros sacs à l’extérieur de l’autocar",
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-3.png",
+      "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Les mêmes deux gros sacs de voyage gris foncé et orange, entiers et à des places différentes selon le choix. Aucun petit sac à dos au premier plan. Autocar peint cohérent dans chaque image. Les gros sacs sont sur le trottoir à l’extérieur de l’autocar, à distance de la porte et des roues, aucun enfant en action. Référence d’apparence prioritaire : les gros sacs réels sont un sac de voyage rose saumon et un sac bleu marine ; conserver ces deux sacs, sans recoloration en vert. Les gros sacs se trouvent uniquement à l’emplacement demandé ; aucune copie à l’avant ou ailleurs dans ce choix. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+      "source_png": "/tmp/tcf-generated-images-preserved-20261105/qcm-hist2-100-gros-sacs-autocar-3-20261128.png",
+      "source_sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94",
+      "sha256": "992f2479d3d5935f703080af6daea0c63adeaf5f615825b2ad2c803756767f94",
+      "bytes": 2489723,
+      "width": 1448,
+      "height": 1086,
+      "aspect_ratio": "4:3",
+      "original_bytes_preserved": true,
+      "status": "visually_reviewed",
+      "domain": "ce-co",
+      "batch": "historique-lot02-preparation",
+      "style_reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+      "style_references": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+      ],
+      "reference_images": [
+        "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+      ],
+      "review_note": "Les deux mêmes gros sacs saumon et bleu marine sont sur le sol extérieur à côté de l’autocar arrêté. Femme et chauffeur masculin se regardent, sacs absents de la plate-forme intérieure. Image individuelle 4:3 et style peint mat de la référence contrôlés.",
+      "style_review": {
+        "status": "aligned",
+        "reference_commit": "48a753d8d6bd095e41968b39da88dbcb331fee11",
+        "references": [
+          "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-1.png"
+        ]
+      },
+      "gallery_types": [
+        "Scène"
+      ],
+      "gallery_themes": [
+        "Style TCF validé"
+      ],
+      "visual_keywords": [
+        "autocar",
+        "gros sacs",
+        "extérieur"
+      ],
+      "reviewed_at": "2026-11-29T06:18:02.902076+00:00",
+      "rejected_generations": []
     }
   ],
   "working_source_archive": [
@@ -42969,5 +43695,7 @@
     "status": "relative_paths",
     "previous_root": "/workspace/doc-prof",
     "note": "Chemins de métadonnées rendus portables ; textes, corrigés, sources et empreintes inchangés."
-  }
+  },
+  "activated_at": "2026-11-29T06:18:09.392285+00:00",
+  "activation_register": "docs/tcf/lots-images-20261124/historique-lot02-activation.json"
 }
