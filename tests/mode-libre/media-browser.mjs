@@ -59,6 +59,12 @@ try {
   const secondQuestion = panel.locator('.tcf-question-editor').nth(1)
   await secondQuestion.waitFor()
   assert.equal(await shown.first().getAttribute('role'), null)
+  const choiceARow = secondQuestion.locator('.tcf-choix-row').first()
+  await button(choiceARow, 'Choisir dans la banque d’images pour Image A').focus()
+  await page.keyboard.press('Tab')
+  assert(await button(choiceARow, 'Importer').evaluate((element) => document.activeElement === element))
+  await page.keyboard.press('Tab')
+  assert(await button(choiceARow, 'Recadrer Image A').evaluate((element) => document.activeElement === element))
   await button(secondQuestion, 'Recadrer Image A').click()
   let crop = secondQuestion.getByRole('group', { name: 'Recadrage de Image A' })
   await crop.getByRole('slider', { name: 'Bord gauche' }).press('Home')
@@ -102,6 +108,17 @@ try {
   const choiceB = page.locator('.a4-frame .tcf-qcm-images img[alt="Choix B"]')
   assert.equal(await choiceB.nth(1).getAttribute('src'), cropped)
   assert.equal(await secondQuestion.locator('.tcf-choix-row').nth(1).locator('input[type=radio]:checked').count(), 1)
+
+  const choiceCRow = secondQuestion.locator('.tcf-choix-row').nth(2)
+  const file = choiceCRow.locator('input[type=file]')
+  await file.setInputFiles({ name: 'illustration.png', mimeType: 'image/png', buffer: Buffer.from(images[3].split(',')[1], 'base64') })
+  const choiceC = page.locator('.a4-frame .tcf-qcm-images img[alt="Choix C"]').nth(1)
+  await choiceC.and(page.locator('img[src^="data:image/webp"]')).waitFor()
+  const imported = await choiceC.getAttribute('src')
+  await file.setInputFiles({ name: 'illustration.png', mimeType: 'image/png', buffer: Buffer.from('fichier illisible') })
+  await choiceCRow.getByText('Ce fichier ne contient pas une image lisible.', { exact: true }).waitFor()
+  assert.equal(await choiceC.getAttribute('src'), imported)
+
   await button(secondQuestion, 'Confirmer le corrigé').click()
   await button(page, 'Enregistrer').click()
   const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
@@ -114,6 +131,7 @@ try {
   assert.deepEqual(questions[1].choix.slice(0, 2).map(({ id, image }) => ({ id, image })), [
     { id: 'b', image: images[1] }, { id: 'a', image: cropped },
   ])
+  assert.equal(questions[1].choix[2].image, imported)
   assert.equal(saved.imageOverrides[source], images[1])
   await page.reload()
   await shown.nth(1).waitFor()
@@ -122,7 +140,22 @@ try {
   const printed = page.locator('.print-only-sheets .tcf-qcm-images img[alt="Choix B"]')
   assert.deepEqual(await printed.evaluateAll((list) => list.map((image) => image.getAttribute('src'))),
     [images[1], cropped, images[1], cropped])
-  console.log('Recadrage isolé, déplacement du choix, ancien remplacement, impression et réouverture vérifiés.')
+
+  const otherContext = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
+  await otherContext.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
+  const reopened = await otherContext.newPage()
+  await reopened.addInitScript((recipe) => history.replaceState({ ...history.state, clairfleFiche: {
+    id: 'fixture', name: 'Deux QCM illustrés', recipe,
+  } }, ''), saved)
+  await reopened.goto('/generateur')
+  for (const [letter, expected] of [['B', cropped], ['C', imported]]) {
+    const image = reopened.locator(`.a4-frame .tcf-qcm-images img[alt="Choix ${letter}"]`).nth(1)
+    await image.waitFor()
+    await image.evaluate((element) => element.decode())
+    assert.equal(await image.getAttribute('src'), expected)
+  }
+  await otherContext.close()
+  console.log('Recadrage, déplacement, import, rejet de fichier, impression et réouverture dans un nouveau contexte vérifiés.')
 } finally {
   await browser.close()
 }

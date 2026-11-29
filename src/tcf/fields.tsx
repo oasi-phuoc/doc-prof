@@ -154,7 +154,7 @@ export function ImageField({
         <button
           type="button"
           className={`game-entry-thumb${src ? ' has-image' : ''}`}
-          aria-label={src ? `Aperçu : ${label}` : `Choisir une image : ${label}`}
+          aria-label={durable ? `Choisir dans la banque d’images pour ${label}` : src ? `Aperçu : ${label}` : `Choisir une image : ${label}`}
           title="Rechercher une image vocabulaire"
           onClick={() => setPickerOpen(true)}
         >
@@ -164,6 +164,7 @@ export function ImageField({
           ref={fileRef}
           className="visually-hidden"
           type="file"
+          tabIndex={durable ? -1 : undefined}
           accept={durable ? LIBRE_IMAGE_ACCEPT : GAME_IMAGE_ACCEPT}
           onChange={(event) => {
             const file = event.target.files?.[0]
@@ -182,13 +183,12 @@ export function ImageField({
             })
           }}
         />
-        <input
+        {!durable && <input
           className="pill-input"
           type="text"
           value={value.startsWith('data:') ? '' : value}
           placeholder={value.startsWith('data:') ? 'Image importée' : '/lib/images/vocabulaire/…'}
           aria-label={`Fichier : ${label}`}
-          readOnly={durable}
           onChange={(event) => onChange(event.target.value)}
           onClick={() => setPickerOpen(true)}
           onFocus={(event) => {
@@ -198,14 +198,14 @@ export function ImageField({
               setPickerOpen(true)
             }
           }}
-        />
+        />}
         <button
           type="button"
           className="tcf-btn"
           title="Importer un fichier image"
           onClick={() => fileRef.current?.click()}
         >
-          Fichier
+          {durable ? 'Importer' : 'Fichier'}
         </button>
         {durable && src && (
           <button ref={cropButton} type="button" className="tcf-btn" aria-label={`Recadrer ${label}`}
@@ -224,7 +224,7 @@ export function ImageField({
             cropButton.current?.focus({ preventScroll: true })
           }} />
       )}
-      {error ? <small className="questions-overflow-hint">{error}</small> : null}
+      {error ? <small role="alert" className="questions-overflow-hint">{error}</small> : null}
       <VocabImagePicker
         open={pickerOpen}
         onClose={() => setPickerOpen(false)}

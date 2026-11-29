@@ -5154,7 +5154,6 @@ textarea.pill-input,
 .tcf-image-row{display:flex;gap:6px;align-items:center}
 .tcf-image-row .pill-input{flex:1;min-width:0;cursor:pointer}
 .tcf-image-field.is-durable .tcf-image-row{flex-wrap:wrap}
-.tcf-image-field.is-durable .tcf-image-row .pill-input{flex-basis:7rem}
 .libre-image-crop{display:grid;gap:8px;min-width:0;margin-top:8px}
 .libre-image-crop-preview{position:relative;justify-self:start;max-width:100%;overflow:hidden}
 .libre-image-crop-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:14rem}
