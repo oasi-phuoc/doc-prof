@@ -4917,31 +4917,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un ballon rouge de 11 cm de haut sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-1-decouper-le-fond.webp",
+        "alt": "La forme rouge du ballon est découpée et posée sur le carton A5."
       },
       {
-        "brief": "Le plan du milieu montre un panneau ovale orange de 9 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-2-decouper-le-milieu.webp",
+        "alt": "La forme rouge et le panneau ovale orange sont posés côte à côte."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit un panneau jaune de 7 cm et une nacelle brune de 4 cm."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-3-decouper-le-devant.webp",
+        "alt": "Les découpes rouge, orange et jaune et la nacelle brune sont séparées sur la table."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Ballon de papier à quartiers saillants », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois pièces du ballon sont alignées. Un espace sépare le ballon de la nacelle."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans du carton mince."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-6-coller-le-milieu.webp",
+        "alt": "La forme rouge est posée à plat. Une main montre deux cales sous le panneau orange."
       },
       {
-        "brief": "Plan rapproché du devant de « Ballon de papier à quartiers saillants » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-7-fixer-le-devant.webp",
+        "alt": "Un doigt maintient le panneau jaune. La nacelle est encore séparée du ballon."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Ballon de papier à quartiers saillants » : deux bandelettes entre nacelle et ballon pour les cordes."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-8-ajouter-les-cordes.webp",
+        "alt": "Deux fines bandes relient le ballon à la nacelle. Un doigt appuie sur l’une d’elles."
       },
       {
-        "brief": "Photo finale à trois quarts de « Ballon de papier à quartiers saillants », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-montgolfiere/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les ombres du ballon terminé montrent les trois couches de papier."
       }
     ]
   },
