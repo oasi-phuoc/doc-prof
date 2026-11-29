@@ -6980,28 +6980,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Bloc bas de pâte à surface supérieure plate, crayon à côté."
+        "src": "/lib/images/acm/pate-a-sel-porte-crayon-rainure/etape-4-modeler-la-forme.webp",
+        "alt": "Le bloc de pâte est lisse et tient à plat. Sa tranche montre son épaisseur."
       },
       {
-        "brief": "Crayon posé en travers, creusant une rainure arrondie superficielle."
+        "src": "/lib/images/acm/pate-a-sel-porte-crayon-rainure/etape-5-marquer-la-pate.webp",
+        "alt": "Le crayon est posé en travers du bloc. Deux doigts l’enfoncent de quelques millimètres."
       },
       {
-        "brief": "Repose-crayon à rainure ouverte, bords lissés, crayon retiré."
+        "src": "/lib/images/acm/pate-a-sel-porte-crayon-rainure/etape-6-finir-le-modelage.webp",
+        "alt": "Le crayon est soulevé. Une épaisseur de pâte reste visible sous la rainure."
       },
       {
-        "brief": "La pièce « Repose-crayon à rainure » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-porte-crayon-rainure/etape-7-faire-secher.webp",
+        "alt": "Le repose-crayon sèche à plat, avec la rainure dégagée."
       },
       {
-        "brief": "Photo finale de « Repose-crayon à rainure » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-porte-crayon-rainure/etape-8-realisation-terminee.webp",
+        "alt": "Le crayon repose dans la rainure entre les deux bandes de couleur. La base reste d’un seul tenant."
       }
     ]
   },
@@ -7354,28 +7362,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Ovale à base plate et deux oreilles pincées."
+        "src": "/lib/images/acm/pate-a-sel-hibou/etape-4-modeler-la-forme.webp",
+        "alt": "L’ovale est aplati à la base. Deux petites oreilles sont pincées en haut."
       },
       {
-        "brief": "Deux empreintes d’œil concentriques avec le bouchon à côté."
+        "src": "/lib/images/acm/pate-a-sel-hibou/etape-5-marquer-la-pate.webp",
+        "alt": "Deux grands cercles sont imprimés avec le bouchon. Chacun contient un petit rond fait à la paille."
       },
       {
-        "brief": "Hibou complet, bec gravé et plumage posé en creux."
+        "src": "/lib/images/acm/pate-a-sel-hibou/etape-6-finir-le-modelage.webp",
+        "alt": "Un petit triangle forme le bec. Quatre traits courts marquent les plumes du ventre."
       },
       {
-        "brief": "La pièce « Hibou aux yeux imprimés » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-hibou/etape-7-faire-secher.webp",
+        "alt": "Le hibou sèche à plat. Les yeux et les plumes gravées restent visibles."
       },
       {
-        "brief": "Photo finale de « Hibou aux yeux imprimés » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-hibou/etape-8-realisation-terminee.webp",
+        "alt": "Le hibou a une tête brune, deux grands contours d’yeux crème et des traits de plumes gravés."
       }
     ]
   },
@@ -7989,25 +8005,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Coquille découpée, base étroite et bord arrondi net."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-1-preparer-la-base.webp",
+        "alt": "Une première coquille en carton est découpée. Elle servira de gabarit."
       },
       {
-        "brief": "Cinq coquilles identiques alignées sur la table."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-2-former-les-pieces.webp",
+        "alt": "Quatre coquilles sont reproduites à partir du premier modèle. Il y en a cinq en tout."
       },
       {
-        "brief": "Une coquille sous le crayon, nervures en éventail."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Des nervures au crayon s’écartent de la base vers le bord arrondi."
       },
       {
-        "brief": "Demi-cercles bleus présentés à sec sur les coquilles."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-4-preparer-les-details.webp",
+        "alt": "Cinq petits demi-cercles bleus sont posés près des bases des coquilles."
       },
       {
-        "brief": "Vue de dos, cinq coquilles retournées et ficelle horizontale."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-5-assembler.webp",
+        "alt": "Les cinq coquilles sont retournées. La ficelle traverse leurs dos près du bord du haut."
       },
       {
-        "brief": "Gros plan du ruban qui maintient la ficelle sans déborder."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-6-fixer-les-details.webp",
+        "alt": "Les coquilles sont espacées. Un morceau de ruban fixe la ficelle au dos de chacune."
       },
       {
-        "brief": "Guirlande à cinq coquilles nervurées, toutes tournées de face."
+        "src": "/lib/images/acm/creations-saisonnieres-frise-mer-ete/etape-7-realisation-terminee.webp",
+        "alt": "Cinq coquilles sont suspendues à la même ficelle. Chacune porte des nervures et un demi-cercle bleu."
       }
     ]
   },
@@ -8035,25 +8058,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Triangle ocre orienté en pointe basse, règle à côté."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-1-preparer-la-base.webp",
+        "alt": "Le triangle ocre est découpé. Sa pointe est tournée vers le bas."
       },
       {
-        "brief": "Deux ronds de même taille, formes encore séparées du cornet."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-2-former-les-pieces.webp",
+        "alt": "Deux ronds de même taille sont découpés, un violet et un vert."
       },
       {
-        "brief": "Cornet et deux boules de papier superposés à sec."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Le rond violet recouvre le haut du cornet. Le rond vert est décalé sur le côté et vers le haut."
       },
       {
-        "brief": "Cône décoré d’un quadrillage léger qui s’arrête près de la boule."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-4-preparer-les-details.webp",
+        "alt": "Des diagonales se croisent sur le cornet. Une bande reste libre près du haut."
       },
       {
-        "brief": "Les deux premières couches collées, le disque vert est encore à part."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-5-assembler.webp",
+        "alt": "Le cornet et le rond violet sont collés. Un doigt lisse le papier du centre vers le bord."
       },
       {
-        "brief": "Cornet à deux boules, chevauchement visible."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-6-fixer-les-details.webp",
+        "alt": "Le rond vert est collé sur le violet. Une partie du violet reste visible à gauche et en bas."
       },
       {
-        "brief": "Cornet fini avec petits éclats de papier sur la boule verte."
+        "src": "/lib/images/acm/creations-saisonnieres-mosaique-glace-ete/etape-7-realisation-terminee.webp",
+        "alt": "Le rond vert recouvre une partie du rond violet. De petits morceaux de papier décorent le dessus du cornet."
       }
     ]
   },
@@ -8136,25 +8166,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Les deux feuilles pliées ensemble et la charnière à gauche."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-1-preparer-la-base.webp",
+        "alt": "Les deux feuilles blanches sont pliées ensemble. Les bords se superposent."
       },
       {
-        "brief": "Deux doubles pages ouvertes, plis parallèles visibles."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-2-former-les-pieces.webp",
+        "alt": "Les deux feuilles sont séparées. Chacune porte un pli au milieu."
       },
       {
-        "brief": "Couverture corail pliée, même taille que les deux feuilles blanches."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "La couverture verte est découpée à la taille des feuilles ouvertes et pliée au milieu."
       },
       {
-        "brief": "Carnet ouvert, trois charnières alignées, coins à hauteur égale."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-4-preparer-les-details.webp",
+        "alt": "Les deux feuilles sont glissées dans la couverture. Les trois plis sont alignés."
       },
       {
-        "brief": "Gros plan sur le ruban posé au bout du pli du livret ouvert."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-5-assembler.webp",
+        "alt": "Un morceau de ruban fixe le haut du pli et un autre fixe le bas."
       },
       {
-        "brief": "Couverture décorée de deux motifs simples au crayon."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-6-fixer-les-details.webp",
+        "alt": "Une petite feuille et un coquillage sont dessinés sur la couverture."
       },
       {
-        "brief": "Carnet achevé ouvert, une observation et des pages encore blanches."
+        "src": "/lib/images/acm/creations-saisonnieres-carnet-ete/etape-7-realisation-terminee.webp",
+        "alt": "Le carnet est ouvert à la première page, celle du dessin de galet. L’intérieur de la couverture est à gauche."
       }
     ]
   },
