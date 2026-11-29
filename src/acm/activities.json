@@ -7226,28 +7226,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Plaque rectangulaire ovale aux coins, bâtonnet posé à côté."
+        "src": "/lib/images/acm/pate-a-sel-lettre-initiale/etape-4-modeler-la-forme.webp",
+        "alt": "La plaque est rectangulaire. Un doigt arrondit un coin."
       },
       {
-        "brief": "Grande lettre gravée avec l’outil dans une main, surface nette."
+        "src": "/lib/images/acm/pate-a-sel-lettre-initiale/etape-5-marquer-la-pate.webp",
+        "alt": "La lettre M est tracée au centre. Une marge reste libre tout autour."
       },
       {
-        "brief": "Plaque entière avec lettre et cadre de petits points empreints."
+        "src": "/lib/images/acm/pate-a-sel-lettre-initiale/etape-6-finir-le-modelage.webp",
+        "alt": "De petites empreintes espacées forment un cadre autour de la lettre."
       },
       {
-        "brief": "La pièce « Plaque avec son initiale » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-lettre-initiale/etape-7-faire-secher.webp",
+        "alt": "La plaque sèche à plat. La lettre et le cadre sont encore sans peinture."
       },
       {
-        "brief": "Photo finale de « Plaque avec son initiale » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-lettre-initiale/etape-8-realisation-terminee.webp",
+        "alt": "La lettre M gravée est bleue. De petites empreintes forment un cadre autour."
       }
     ]
   },
@@ -7655,28 +7663,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Plaquette ovale lisse et tissu à trame épaisse plié à côté."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-tissu/etape-4-modeler-la-forme.webp",
+        "alt": "Le dos de la cuillère lisse la surface de l’ovale avant l’empreinte."
       },
       {
-        "brief": "Tissu appliqué sur une moitié de la plaquette, sans plis."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-tissu/etape-5-marquer-la-pate.webp",
+        "alt": "Le tissu est posé sur une moitié. Le doigt presse du centre vers le bord."
       },
       {
-        "brief": "Empreinte de trame lisible à côté de la partie lisse."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-tissu/etape-6-finir-le-modelage.webp",
+        "alt": "Le tissu est soulevé. Une ligne sépare l’empreinte de la moitié restée lisse."
       },
       {
-        "brief": "La pièce « Plaquette à empreinte de tissu » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-tissu/etape-7-faire-secher.webp",
+        "alt": "La plaquette sèche à plat. L’empreinte et la moitié lisse restent visibles."
       },
       {
-        "brief": "Photo finale de « Plaquette à empreinte de tissu » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-tissu/etape-8-realisation-terminee.webp",
+        "alt": "La moitié bleu vert porte l’empreinte du tissu. La moitié terre cuite est lisse."
       }
     ]
   },
@@ -7704,25 +7720,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Anneau de carton entier et disque retiré à côté. Montrer la largeur du bord."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-1-preparer-la-base.webp",
+        "alt": "Le disque central est retiré. Il reste un anneau de carton d’environ 3 cm de large."
       },
       {
-        "brief": "Six feuilles vertes en papier, une feuille pliée légèrement le long de sa nervure."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-2-former-les-pieces.webp",
+        "alt": "Six feuilles vertes sont découpées. Un léger pli marque leur milieu."
       },
       {
-        "brief": "Quatre corolles et leurs quatre centres jaunes, pièces encore séparées."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Quatre fleurs roses et quatre petits disques jaunes sont découpés séparément."
       },
       {
-        "brief": "Main appuyant sur le dernier disque au milieu d’une corolle rose."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-4-preparer-les-details.webp",
+        "alt": "Un disque jaune est fixé au centre de chaque fleur rose."
       },
       {
-        "brief": "Disposition à sec des quatre fleurs et six feuilles sur la couronne."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-5-assembler.webp",
+        "alt": "Les quatre fleurs sont réparties en croix. Les six feuilles se glissent entre elles."
       },
       {
-        "brief": "Fleurs posées sur les feuilles collées, pinceau de colle absent de l’image."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-6-fixer-les-details.webp",
+        "alt": "Une fleur est collée au-dessus de la pointe d’une feuille déjà fixée."
       },
       {
-        "brief": "Couronne de printemps sèche, quatre centres jaunes et ouverture ronde entière visibles."
+        "src": "/lib/images/acm/creations-saisonnieres-couronne-printemps/etape-7-realisation-terminee.webp",
+        "alt": "Quatre fleurs roses entourent l’anneau. Six petites feuilles vertes occupent les intervalles."
       }
     ]
   },
@@ -7805,25 +7828,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille verte avec trait vertical et repère visible à un tiers de sa hauteur."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-1-preparer-la-base.webp",
+        "alt": "Une ligne verticale est tracée. Un repère est placé à 6 cm du haut."
       },
       {
-        "brief": "Contour du cerf-volant avec croix centrée sur le tiers supérieur."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-2-former-les-pieces.webp",
+        "alt": "Les axes se croisent au repère. Les quatre extrémités reliées forment le contour du cerf-volant."
       },
       {
-        "brief": "Forme entière découpée et axes légers visibles, chutes à côté."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "La forme est découpée. Un doigt marque les deux axes sans plier le papier en deux."
       },
       {
-        "brief": "Gros plan au dos, ficelle maintenue à la pointe basse."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-4-preparer-les-details.webp",
+        "alt": "La ficelle est fixée au dos de la pointe basse. Le bout du ruban est replié pour tenir."
       },
       {
-        "brief": "Ficelle avec quatre nœuds de papier de couleurs espacés."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-5-assembler.webp",
+        "alt": "Quatre rectangles pincés au milieu sont fixés le long de la ficelle."
       },
       {
-        "brief": "Cerf-volant vu de face, deux quartiers opposés décorés."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-6-fixer-les-details.webp",
+        "alt": "Deux triangles de couleur sont fixés dans des quartiers opposés."
       },
       {
-        "brief": "Cerf-volant décoratif suspendu contre un mur clair, queue entière dans le cadre."
+        "src": "/lib/images/acm/creations-saisonnieres-cerf-volant-printemps/etape-7-realisation-terminee.webp",
+        "alt": "Deux quartiers opposés sont décorés. Quatre nœuds de papier pendent sur la même ficelle."
       }
     ]
   },
@@ -7851,25 +7881,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Tronc brun évasé posé à blanc sur un carton ivoire."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-1-preparer-la-base.webp",
+        "alt": "Un tronc brun, plus large à la base, est posé au milieu du carton."
       },
       {
-        "brief": "Trois rameaux en papier inclinés autour du tronc."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-2-former-les-pieces.webp",
+        "alt": "Trois rameaux de longueurs différentes sont inclinés vers le haut, de part et d’autre du tronc."
       },
       {
-        "brief": "Doigt appuyant sur un raccord de papier brun."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Un doigt presse le raccord où l’un des trois rameaux rejoint le tronc."
       },
       {
-        "brief": "Une main forme une boulette rose, avec les autres pièces triées par couleur."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-4-preparer-les-details.webp",
+        "alt": "Neuf morceaux de papier fin, roses et blancs, sont froissés en petites boulettes."
       },
       {
-        "brief": "Arbre monté à sec avec neuf petites boulettes de couleurs."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-5-assembler.webp",
+        "alt": "Les neuf boulettes sont essayées près des rameaux. Les bouts bruns restent visibles."
       },
       {
-        "brief": "Gros plan sur la dernière boulette fixée, texture du papier visible."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-6-fixer-les-details.webp",
+        "alt": "Un doigt maintient une boulette sur sa touche de colle, sans l’écraser."
       },
       {
-        "brief": "Arbre fini avec trois feuilles vertes et des bourgeons en relief."
+        "src": "/lib/images/acm/creations-saisonnieres-bourgeons-printemps/etape-7-realisation-terminee.webp",
+        "alt": "Trois rameaux portent chacun trois boulettes de papier rose ou blanc et une petite feuille verte."
       }
     ]
   },
@@ -7898,25 +7935,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-cercle tracé, base horizontale de 14 cm."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-1-preparer-la-base.webp",
+        "alt": "Un demi-cercle est tracé sur la feuille épaisse, avec le bord droit en bas."
       },
       {
-        "brief": "Parapluie de carton avec trois pans découpés en bas."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-2-former-les-pieces.webp",
+        "alt": "Le contour est découpé. Trois petites courbes forment le bord du parapluie."
       },
       {
-        "brief": "Dos du parapluie et trois fils de longueurs différentes attachés."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Trois fils sont fixés au dos du parapluie avec trois petits morceaux de ruban."
       },
       {
-        "brief": "Six gouttes bleues en trois paires sur la table."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-4-preparer-les-details.webp",
+        "alt": "Six gouttes de papier bleu sont découpées et réunies par paires."
       },
       {
-        "brief": "Gros plan d’une goutte au bout du fil, seconde moitié prête à fermer."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-5-assembler.webp",
+        "alt": "Chaque fil est pris entre deux gouttes de papier. Les deux découpes cachent le ruban."
       },
       {
-        "brief": "Dos avec poignée et fils attachés sans croisement."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-6-fixer-les-details.webp",
+        "alt": "Le haut de la poignée courbe est fixé au dos de la voûte, entre les fils."
       },
       {
-        "brief": "Parapluie entier, poignée courbe et trois gouttes suspendues et espacées."
+        "src": "/lib/images/acm/creations-saisonnieres-pluie-printemps/etape-7-realisation-terminee.webp",
+        "alt": "Trois fils pendent sous le parapluie. Une goutte bleue est fixée au bout de chacun."
       }
     ]
   },
