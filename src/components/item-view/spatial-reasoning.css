@@ -70,6 +70,10 @@
 .a5-half .spatial-drawing-example > div { gap: 1.5mm; }
 .a5-half .spatial-drawing-example .spatial-drawing-grid { width: min(100%, 12mm); }
 .a5-half .spatial-drawing-example .spatial-cube-scene { max-height: 19mm; }
+.a5-half .spatial-draw-support .spatial-drawing-example { padding-block: 1mm; margin-bottom: 0; }
+.a5-half .spatial-draw-support .spatial-drawing-example :is(h4, figcaption) { line-height: 1.2; margin-bottom: .6mm; }
+.a5-half .spatial-draw-support .spatial-drawing-example .spatial-cube-scene { max-height: 17mm; }
+.a5-half .spatial-draw-support .spatial-drawing-example .spatial-drawing-grid { width: min(100%, 11mm); }
 .a5-half .spatial-draw-model > .spatial-cube-scene { max-height: 42mm; }
 .a5-half .spatial-draw-grids { font-size: 11pt; }
 .a5-half .spatial-draw-grids .spatial-drawing-grid { width: min(100%, calc(var(--spatial-drawing-columns) * 8.5mm + 1.8mm)); }

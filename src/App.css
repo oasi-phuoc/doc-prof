@@ -6982,10 +6982,6 @@ textarea.pill-input,
 }
 
 .has-compact-math-header .doc-header.institutional { margin-bottom: 8px; padding-top: 0; }
-.has-compact-math-header .doc-header.institutional:has(.doc-document-title) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
 .has-compact-math-header .doc-header-top { padding-bottom: 4px; }
 .has-compact-math-header .doc-header-course {
   display: flex;
@@ -6994,8 +6990,6 @@ textarea.pill-input,
   padding-block: 3px;
   font-size: 10pt;
 }
-.has-compact-math-header .doc-header-top,
-.has-compact-math-header .doc-student-block { grid-column: 1 / -1; }
 .has-compact-math-header .doc-student-block { gap: 6px; margin-top: 5px; padding: 0; }
 .has-compact-math-header .doc-student-fields {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -7007,13 +7001,8 @@ textarea.pill-input,
 .has-compact-math-header .doc-student-label { width: auto; }
 .has-compact-math-header .doc-eval-cell { min-height: 18px; }
 .has-compact-math-header .doc-document-title {
-  grid-column: 2;
-  grid-row: 2;
-  margin: 0;
-  padding: 3px 0;
-  border-bottom: 1.5px solid #111;
-  font-size: 10pt;
-  text-align: right;
+  margin: 4px 0 2px;
+  font-size: calc(17px * var(--app-font-scale, 1));
   overflow-wrap: anywhere;
 }
 .a5-half .math-theory-lesson figure { margin-bottom: 2mm; }
