@@ -103,23 +103,36 @@ export const falcContextualLessons: Readonly<Record<string, ContextualLesson | u
     ['Un groupe', 'Vous êtes prêts ?'], ['Une personne te propose de dire « tu »', 'D’accord, on peut se dire « tu ».'],
   ])),
 
-  b2: lesson('Saluer quand on arrive le matin ou le soir', [
-    scene('Le matin, j’arrive', 'À 9 heures, Naïma entre à la boulangerie.', '« {c}Bonjour{/c} ! »',
-      'Dans une boulangerie éclairée par le soleil, une cliente salue le boulanger.', '/lib/images/tcf/co/scenes/grammaire/a1-137-commander-a-la-boulangerie.png'),
+  b2: lesson('Saluer devant l’école ou au restaurant', [
+    scene('Je retrouve un camarade', 'Devant l’école, Maya salue un autre élève sous la pluie.', 'Maya dit « {c}Salut{/c}, ça va ? »',
+      'Devant l’école, deux personnes se serrent la main sous leurs parapluies.', '/lib/images/tcf/co/scenes/ecole/se-saluer-sous-la-pluie.webp'),
     scene('Le soir, j’arrive', 'À 19 heures, Simran entre au restaurant.', '« {c}Bonsoir{/c} ! »',
       'Simran salue le serveur à l’entrée. Dans la rue, les lampes sont allumées et le ciel est sombre.', '/lib/images/grammaire/theorie/saluer-le-soir.webp'),
   ], [
     'Quand tu arrives, dis {c}bonjour{/c} le matin et pendant la journée.',
     'Le soir, tu peux dire {c}bonsoir{/c}. Il n’y a pas d’heure fixe.',
     'Quand tu pars le soir, tu peux dire « Au revoir » ou « Bonne soirée ».',
-  ], 'Complète avec « bonjour », « bonsoir » ou « bonne soirée ».', [
-    exercise('Tu arrives à la pharmacie le matin. « ___ ! »', 'Bonjour', 'Tu arrives pendant la journée.'),
-    exercise('Tu arrives chez tes voisins le soir. « ___ ! »', 'Bonsoir', 'Tu arrives le soir.'),
-    exercise('Tu quittes le restaurant le soir. « Au revoir et ___ ! »', 'bonne soirée', 'Tu pars. Tu souhaites une bonne soirée.'),
-  ], reference('D’autres mots pour saluer', ['Quand tu arrives', 'Quand tu pars'], [
-    ['Bonjour ! pendant la journée', 'Au revoir ! à tout moment'], ['Bonsoir ! le soir', 'Bonne journée ! pendant la journée'],
-    ['Salut ! avec des proches', 'Bonne soirée ! le soir'], ['Bonjour et bonsoir conviennent avec tu et vous.', 'Salut ! avec des proches. À bientôt ! si tu penses revoir la personne.'],
-  ])),
+  ], 'Complète chaque formule d’après la situation. Les lettres déjà écrites t’aident.', [
+    exercise('Tu arrives le matin. B·nj·ur → ___', 'Bonjour', 'Tu arrives pendant la journée. « Bonjour » s’écrit en un mot.'),
+    exercise('Tu arrives le soir. B·ns·ir → ___', 'Bonsoir', 'Tu arrives le soir. « Bonsoir » s’écrit en un mot.'),
+    exercise('Tu pars le soir. Au r·v·ir et bonne s·ir·e → ___', 'Au revoir et bonne soirée', '« Au revoir » et « bonne soirée » s’écrivent chacun en deux mots.'),
+  ], [
+    ...reference('Saluer à l’arrivée et au départ', ['Quand tu arrives', 'Quand tu pars'], [
+      ['Bonjour ! pendant la journée', 'Au revoir ! à tout moment'],
+      ['Bonsoir ! le soir', 'Bonne soirée ! le soir'],
+      ['Salut ! ou Coucou ! avec des proches', 'Salut ! ou Ciao ! avec des proches'],
+      ['Bonjour et bonsoir conviennent avec tu et vous.', 'Bonne journée ! pendant la journée. À bientôt ! si tu penses revoir la personne.'],
+    ]),
+    { kind: 'heading', sub: true, text: 'Exemple de dialogue' },
+    { kind: 'examples', items: [
+      'Maya : Salut, ça va ?',
+      'Amir : Oui, ça va bien, merci. Et toi ?',
+      'Maya : Très bien. Au fait, je m’appelle Maya. Et toi ?',
+      'Amir : Moi, c’est Amir. Enchanté !',
+      'Maya : Enchantée ! Je dois y aller. Bonne journée !',
+      'Amir : Merci, à bientôt !',
+    ] },
+  ]),
 
   b3: lesson('Remercier et répondre dans la même scène', [
     scene('Je remercie', 'Les cahiers de Ravi tombent. Lila les ramasse et les lui donne.', 'Ravi dit « {c}Merci{/c} ! »',
