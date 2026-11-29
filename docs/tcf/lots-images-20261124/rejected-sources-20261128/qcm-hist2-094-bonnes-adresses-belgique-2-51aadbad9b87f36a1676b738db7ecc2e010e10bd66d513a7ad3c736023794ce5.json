@@ -1,0 +1,110 @@
+{
+  "id": "qcm-hist2-094-bonnes-adresses-belgique-2",
+  "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-1.png"
+  ],
+  "packet": "docs/tcf/lots-images-20261124/historique-lot02-preparation.json",
+  "job_spec": {
+    "id": "qcm-hist2-094-bonnes-adresses-belgique-2",
+    "desc": "La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur.",
+    "type": "Scène",
+    "seed": "qcm-hist2-094-bonnes-adresses-belgique-1",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-2.png",
+    "refs": [
+      "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même touriste de taille moyenne, peau claire avec taches de rousseur, cheveux châtains bouclés et vêtement safran. Un seul support est utilisé par variante, l’information reste schématique et neutre. La touriste cherche les bonnes adresses dans un manuel scolaire ouvert à une page de géographie, carte et reliure de manuel, aucun ordinateur. Supprimer entièrement l’ordinateur portable, le téléphone, tous les écrans et tout site Internet de l’image de référence. Seul le document papier demandé dans ce choix est consulté ; aucun appareil numérique sur la table ou en arrière-plan.",
+    "status": "pending_generation",
+    "question_key": "tcf-ss-a2-s21-co-2#8",
+    "choice": 2
+  },
+  "question_context": {
+    "key": "tcf-ss-a2-s21-co-2#8",
+    "bank": "/workspace/doc-prof/src/tcf/content/a1-a2/co.json",
+    "exercise": "tcf-ss-a2-s21-co-2",
+    "question": 8,
+    "level": "A1-A2",
+    "source": "Vous avez envie de partir en vacances quelques jours ? Allez en Belgique ! Eh oui, le petit royaume reçoit beaucoup de visiteurs toute l'année. Ils viennent surtout d'Europe, par exemple la France ou l'Allemagne. Nous avons interrogé quelques touristes au centre de Bruxelles. Tout le monde pense que la population est sympathique. À Bruxelles, la capitale du Royaume, vous pouvez aussi visiter beaucoup de musées intéressants. Les amateurs de BD peuvent aller dans un musée un peu particulier, le centre belge de la bande dessinée. N'oublions pas la gastronomie. Les 7 millions de touristes qui viennent chaque année veulent aussi manger les fameuses frites belges. Pour les bonnes adresses, Utilisez Internet. Vous trouverez beaucoup d'informations.",
+    "source_sha256": "15ca737e4f43f689713e855efb480295e63a9d9c6ae831aca49756013ac40242",
+    "semantic_sha256": "ed34c2a86891f9ac5cc3cce49e6f31ba265de8171795ea07fa32ca20f4316ed2",
+    "audio": "/lib/audio/tcf/co/loisirs/mutee-saint-denis-jeune-2.mp3",
+    "audio_sha256": "dc4721e5c3833a3aa0655f1e7667fe13cce1004b2e10aa9aad6e1f45db6c1dca",
+    "question_snapshot": {
+      "enonce": "Où est-il conseillé de chercher de bonnes adresses ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "Sur Internet",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Dans un manuel scolaire"
+        },
+        {
+          "id": "c",
+          "texte": "Sur un billet de train"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "Sur Internet"
+        }
+      }
+    },
+    "prior_context_review": {
+      "key": "tcf-ss-a2-s21-co-2#8",
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "tcf-ss-a2-s21-co-2",
+      "question": 8,
+      "enonce": "Où est-il conseillé de chercher de bonnes adresses ?",
+      "labels": [
+        "Sur Internet",
+        "Dans un manuel scolaire",
+        "Sur un billet de train"
+      ],
+      "status": "artwork_needed_contextual_locations",
+      "source_sha256": "15ca737e4f43f689713e855efb480295e63a9d9c6ae831aca49756013ac40242",
+      "audio": "/lib/audio/tcf/co/loisirs/mutee-saint-denis-jeune-2.mp3",
+      "review_index": 604,
+      "semantic_sha256": "ed34c2a86891f9ac5cc3cce49e6f31ba265de8171795ea07fa32ca20f4316ed2",
+      "reviewed": true,
+      "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
+      "reason": "Le lieu, la position et les éventuels objets repères doivent être représentés ensemble. Une image du seul meuble ou du seul bâtiment ne suffit pas pour une relation spatiale.",
+      "brief": {
+        "context_question": "Où est-il conseillé de chercher de bonnes adresses ?",
+        "choices_to_illustrate": [
+          "Sur Internet",
+          "Dans un manuel scolaire",
+          "Sur un billet de train"
+        ],
+        "source_bank": "src/tcf/content/a1-a2/co.json",
+        "source_exercise": "tcf-ss-a2-s21-co-2",
+        "source_question": 8,
+        "source_sha256": "15ca737e4f43f689713e855efb480295e63a9d9c6ae831aca49756013ac40242",
+        "constraints": [
+          "Relire la source complète liée avant génération et identifier précisément le sujet/objet du récit.",
+          "Trois illustrations distinctes ; mêmes objets et repères quand la relation spatiale change.",
+          "Style peint semi-réaliste validé, contours fins, paysage 4:3 exact, sujets entiers.",
+          "Réutiliser les images existantes seulement si le sens entier correspond ; aucune activation partielle.",
+          "Pas de prix, dates, jours ou mois ; pas de propriété privée ou de lien familial déduit de l’apparence.",
+          "Revue visuelle et corrigé synchronisé avant toute activation."
+        ]
+      }
+    }
+  },
+  "source_sha256": "51aadbad9b87f36a1676b738db7ecc2e010e10bd66d513a7ad3c736023794ce5",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "rejected",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Le livre ouvert ne rend pas assez explicite le manuel scolaire : il ressemble à un guide touristique. Refaire le choix avec un manuel scolaire identifié et des exercices visibles."
+}

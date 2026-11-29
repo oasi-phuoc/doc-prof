@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-11-29T06:09:27.196686+00:00",
+  "packets": {
+    "2": {
+      "target_trios": 100,
+      "prepared_trios": 96,
+      "activated_trios": 0,
+      "planned_trios": 100,
+      "planned_new_images": 265,
+      "published_images": 259,
+      "images_still_to_finalize": 6,
+      "existing_distinct_reuses": 32
+    },
+    "3": {
+      "target_trios": 61,
+      "prepared_trios": 10,
+      "activated_trios": 0,
+      "planned_trios": 61,
+      "planned_new_images": 138,
+      "published_images": 14,
+      "images_still_to_finalize": 124,
+      "existing_distinct_reuses": 43
+    }
+  },
+  "total_trios": 161,
+  "prepared_trios": 106,
+  "activated_trios": 0,
+  "incomplete_trios": 55,
+  "images_still_to_finalize": 130,
+  "published_packet_images": 273,
+  "native_format": [
+    1448,
+    1086
+  ],
+  "one_individual_file_per_choice": true,
+  "human_audio_listening_performed": false,
+  "source_text_answers_and_audio_unchanged": true
+}

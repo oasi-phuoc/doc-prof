@@ -29391,6 +29391,294 @@
       ],
       "sha256": "4337af313c9f0109c1146bbd503a1643c764962b34b6e1dacde7bdaaed9a2419",
       "review_note": "Même autocar bleu et gris entier que le parent, stationné devant la façade de gare avec quais et train en arrière-plan. Aucun bâtiment scolaire dans ce choix ; roues et places de stationnement cohérentes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-002-centre-evasion-gare-1.png",
+      "label": "Centre de jeux en face de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "af27bf16415a603cb85537ebc8d0b3163cb75cf0c0aba07b407b9c1824934e0c",
+      "review_note": "Revue visuelle : la gare avec son train et son enseigne GARE se trouve sur le trottoir opposé au centre signalé par une clé. Rue et façades en vis-à-vis lisibles ; aucune mairie. Style peint mat et format individuel 4:3 conformes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-013-moto-pres-velos-1.png",
+      "label": "Moto garée près des vélos",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "15d99df5c2093be352016303c76ce5dd1ee9613dc36ec67c2d7e5b9381d5400f",
+      "review_note": "Revue visuelle : moto bleu nuit complète sur sa béquille à côté des vélos et de leur râtelier, roues et guidon cohérents. Aucune plaque lisible ; le voisinage des vélos constitue le repère principal. Style et 4:3 conformes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-015-pique-nique-parc-fleurs-1.png",
+      "label": "Pique-nique au parc des Fleurs",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "8c83c711f59780e976e3a962952d234961b20f21b0debff59206a7a768a0f21f",
+      "review_note": "Revue visuelle : familles variées discutant aux tables avec paniers-repas, sandwiches et salades dans un parc fleuri identifié Parc des Fleurs. Personnages assis sur des bancs, aucune rive ni place de marché. Style peint et 4:3 conformes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-2.png",
+      "label": "Un aspirateur vendu sur un marché",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "3d855c80f65b0d3ed9e1072c9ee42cd118e92d02049a42a886807f500b63b98d",
+      "review_note": "Même aspirateur traîneau bleu avec tube et tuyau, seul produit cible sur un stand sous un auvent de marché. Aucun ordinateur, écran, site de vente ou achat en ligne dans le cadre."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-078-achat-aspirateur-3.png",
+      "label": "Un aspirateur vendu dans une brocante",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "7f2895d299b1b518617f4974cd5b8c25f89dbdc2c543693bef5b81d1388fed68",
+      "review_note": "Même aspirateur bleu présenté physiquement parmi meubles et objets anciens, sur un support stable. Aucun ordinateur, téléphone ou bouton de commande Internet."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-2.png",
+      "label": "Un pantalon bleu en vente au marché",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "164de0dc915a45b810e03a586484d577186dca17fb0ff70e7ee7fdc3d75d233e",
+      "review_note": "Le pantalon bleu à coupe droite est entier sur le portant sous un auvent de marché. Une cliente le regarde, autres étals à l’arrière ; aucun escalator, galerie commerciale ou prix."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-080-achat-pantalon-3.png",
+      "label": "Un pantalon bleu dans une brocante",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "6dcea6f374c0f2a36a90f52cad5906b4e4a3c5dce4ce1c2c003a43e56ff85d14",
+      "review_note": "Même pantalon bleu, portant et cliente de la variante de marché. Meubles, vieilles valises, vaisselle et vêtements d’occasion identifient la brocante. Aucun prix ou montant de soldes."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-089-parking-autocar-scolaire-3.png",
+      "label": "L’autocar à côté de la mairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a8197f3cd65b72d0cbf983b8ba5734b1dbf200e83528d3beb538b046940f4260",
+      "review_note": "Même autocar bleu et gris, stationné à côté d’une façade portant MAIRIE. Aucun bâtiment scolaire ou train ; roues et stationnement stables, véhicule entier."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-2.png",
+      "label": "Réserver au guichet de la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "835fba212ee4cf4c9075572f00618dce2b1d4aca6c1ac1d77610e4190b33b633",
+      "review_note": "Même cliente et même agente que le parent à un guichet ; voie, train et quai visibles de l’autre côté des vitres. Les rayonnages de bibliothèque ont disparu, les deux personnes se regardent."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-091-reservation-bibliotheque-3.png",
+      "label": "Réserver dans une librairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "50765737392688e2731cee16d68bc1fee442700b0d06515ea14db946aa0facd2",
+      "review_note": "Même cliente au manteau moutarde et même employée aux cheveux gris que la scène validée ; elles se regardent et échangent au comptoir. Enseigne LIBRAIRIE et livres en vente, sans prix ni bibliothèque publique. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-2.png",
+      "label": "Affaires posées sur le siège voisin du manège",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1117449286630362b6de71b021998a9c55109d323df14bb5c700bf6650b1d15b",
+      "review_note": "Une paire de lunettes, un collier et un appareil photo sont posés ensemble sur le siège voisin d’un vrai train de montagnes russes rouge. Aucun sac ni deuxième emplacement concurrent. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-092-affaires-train-rapide-3.png",
+      "label": "Affaires posées sur le quai du manège",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "cd0ade5eeb221c2762a947fe3cadccfb1209b96975f68e42d9d56095ef8b8920",
+      "review_note": "Les mêmes lunettes, collier et appareil photo sont visibles sur la plate-forme au bord du train de montagnes russes rouge. Aucun sac et aucun objet laissé sur un siège. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-2.png",
+      "label": "Photo de manège à l’entrée principale du parc",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9a46d1af478325ce2bd46032dd84f6e09359cbe6fa8d1c758b718bd35c45321b",
+      "review_note": "Même photo de deux passagers dans le wagon rouge, exposée à un stand devant le grand portail d’entrée. Ni quai de sortie ni pictogramme de sortie d’attraction. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-093-achat-photo-attraction-3.png",
+      "label": "Photo de manège dans le restaurant du parc",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "be3991caba46f769912623afa2508b556c7662a9440638dcaebcf8b9c5102ec2",
+      "review_note": "Même photo illustrée de deux passagers dans le manège rouge, exposée à un stand situé dans le restaurant, avec tables et buffet. Pas de sortie de manège. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-094-bonnes-adresses-belgique-3.png",
+      "label": "Chercher sur un billet de train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e39ea923ea8de780b311ef8acf3758f30912298a3e930e952b6841db5a5dc235",
+      "review_note": "Même voyageuse aux cheveux gris, veste bleue et foulard, lisant un billet papier près de la gare. Aucun ordinateur, téléphone, écran Internet, montant ni date. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-2.png",
+      "label": "Nourriture du chat dans la salle de bain",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e9fc838a3e04fc9bc0a937ef462da299774119f1c3e15d053706310d194cf0f6",
+      "review_note": "Même sachet de croquettes et mêmes boîtes de pâtée identifiés par des chats ; ils sont uniquement près du lavabo dans la salle de bain. Aucun placard d’entrée ni lait. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-095-emplacement-nourriture-animal-3.png",
+      "label": "Nourriture du chat sur le balcon",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "5e9749af263a327c3024068a660556c1b5fb82da5ea37d6a8b65764fe6c1d79c",
+      "review_note": "Même sachet de croquettes et mêmes boîtes de pâtée, uniquement sur une étagère du balcon avec garde-corps et extérieur visibles. Aucune nourriture dans un autre lieu. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-2.png",
+      "label": "Téléphoner dans la cafétéria du train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e3431e2b2786d66980a3bb54a63ddd6d56c048f1e11582b309426e4e18104f05",
+      "review_note": "Même homme aux cheveux courts, lunettes, manteau bleu-vert et sac brun que le couloir de référence. Appel à côté du comptoir et des tables de la cafétéria du train. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-097-telephone-dans-train-3.png",
+      "label": "Téléphoner à sa place dans le wagon",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "bc3a072d7278fd5b403fe8b70a0dc4de85db387c6608299950a5838ff080c7a0",
+      "review_note": "Même homme, même tenue et même sac ; il téléphone assis dans un siège de voyageurs, sans comptoir de cafétéria ni couloir séparé. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-2.png",
+      "label": "Consulter un site de recettes",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "edff2aa6f02c84643053a98c639ba7c295b6d98734978d691a93c403188ad0e2",
+      "review_note": "Même téléphone et même décor, mais page entièrement consacrée aux recettes avec plats et ingrédients. L’ancien train, son en-tête et ses horaires ont disparu. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-098-horaires-sur-site-3.png",
+      "label": "Consulter le site d’un musée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9fb0f1732c625d10fcc0cc714b1b4c2349ea9e894625b233a8077052917d53b6",
+      "review_note": "Même téléphone et même décor ; page de musée avec façade à colonnes et collections. Aucune SNCF ni horaire de train conservé. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-2.png",
+      "label": "Sacs à dos dans la soute de l’autocar",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "70a9060533809e2327d013d4d9e0b862c5c637420162612c0c861feda5baaf3b",
+      "review_note": "Même garçon à la peau brune et pull jaune et même fille rousse au haut bleu-vert. Leurs sacs violet et vert sont tous deux dans la soute ouverte ; aucun aux places. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-099-sacs-dos-dans-autocar-3.png",
+      "label": "Sacs à dos remis au chauffeur",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "abe691776a4c91d9dd5771584225bfd5d9862b69dc94df15f7cdf499337d27b1",
+      "review_note": "Mêmes enfants et mêmes sacs violet et vert, remis à un chauffeur masculin à l’avant de l’autocar arrêté. Les interlocuteurs se regardent ; sacs absents des places et de la soute. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist2-100-gros-sacs-autocar-2.png",
+      "label": "Gros sacs à une place de l’autocar",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f433cf9f18af85c4fd70ea320cdf6f7441f2427a0a771ec3f8037b2e084c5a03",
+      "review_note": "Les mêmes gros sacs saumon et bleu marine sont placés au niveau des sièges de voyageurs et sous le siège, distinctement de la plate-forme d’accueil du chauffeur. Les personnes se regardent et le véhicule est arrêté. Illustration individuelle 4:3, rendu peint mat cohérent avec la référence."
     }
   ],
   "replacements": [
