@@ -452,7 +452,7 @@ test('les photos réutilisées conservent une illustration distincte et la défi
   assert.equal(replacements, 17)
 })
 
-test('les nouvelles photos de distribution figurent dans le glossaire et les deux versions du cours', () => {
+test('les nouvelles photos de distribution et d’inventaire figurent dans le glossaire et les deux versions du cours', () => {
   const historical = 'logistique-transport-combine-illustre-v051'
   for (const [module, count, diplomas, revision] of [
     ['611', 9, ['AFP', 'CFC'], 'logistique-preparation-tournees-illustrees-v052'],
@@ -461,6 +461,7 @@ test('les nouvelles photos de distribution figurent dans le glossaire et les deu
     ['614', 10, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
     ['615', 7, ['AFP', 'CFC'], 'logistique-tri-distribution-illustres-v054'],
     ['616', 9, ['AFP', 'CFC'], 'logistique-tri-distribution-illustres-v054'],
+    ['701', 9, ['AFP', 'CFC'], 'logistique-inventaire-illustre-v056'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
     const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
