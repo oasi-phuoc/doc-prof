@@ -542,6 +542,10 @@ export function GeneratorPage({
   function setVerbGroup(next: PhraseVerbGroup) {
     const current = activeBlock.verbGroup ?? 'er'
     if (current === next) return
+    if (activeProfile === 'syntaxe-gattegno' && activeBlock.libreItems?.length) {
+      updatePage({ verbGroup: next })
+      return
+    }
     if (next === 'libre') {
       const block = activeSheet?.blocks[safeBlockIndex]
       updatePage({
@@ -1063,6 +1067,8 @@ export function GeneratorPage({
                 logic={activeProfile === 'logique-visuelle' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 phraseOrder={activeProfile === 'mots-dans-l-ordre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 alphaQuestions={activeProfile === 'questions-alphabetisation' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
+                gattegnoContent={activeProfile === 'syntaxe-gattegno' || activeProfile === 'tableau-gattegno'
+                  ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 syllableContent={activeProfile === 'syllabes-audio' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 listenContent={activeProfile === 'ecoute-de-mots' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 syllableMatchContent={activeProfile === 'syllabes-a-relier' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

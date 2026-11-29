@@ -14,7 +14,7 @@ export function interrogativePrefix(tokens:readonly PhraseToken[]):string {
 export function phraseSentence(tokens:PhraseToken[],question=false,materialized=false):string {
   if(!question)return joinPhrase(tokens)
   if(materialized)return joinPhrase(tokens).replace(/\.$/,' ?')
-  const words=tokens.map((token,index)=>index===0&&token.category!=='nom'?{...token,text:token.text[0]!.toLowerCase()+token.text.slice(1)}:{...token})
+  const words=tokens.map((token,index)=>index===0&&token.category!=='nom'&&token.text?{...token,text:token.text[0]!.toLowerCase()+token.text.slice(1)}:{...token})
   return interrogativePrefix(tokens)+joinPhrase(words).replace(/\.$/,' ?')
 }
 

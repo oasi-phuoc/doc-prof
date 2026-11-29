@@ -2449,6 +2449,15 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
   border:2.5px solid var(--gec-prep);border-top-color:var(--gec-det);
   background:#fff;box-sizing:border-box
 }
+.gattegno-libre-cells{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;align-items:start
+}
+.gattegno-cell-visibility{display:flex;align-items:center;gap:6px;min-height:36px;font-size:.85em}
+.gattegno-cell-fields{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 8px
+}
+.gattegno-cell-fields input[type="color"]{width:4.25rem;height:40px;cursor:pointer}
+.phrase-libre-token>.libre-field-error{grid-column:1 / -1;margin:0}
 /* 10 × le padding actuel (2 px) entre le tableau Gattegno et le pied de page */
 .sheet-body:has(.layout-gattegno-chart){
   padding-bottom:20px

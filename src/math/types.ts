@@ -750,6 +750,7 @@ export type MathItem = {
   /** Present when the interrogative words are already included in tokens. */
   phraseQuestionForm?: import('@/francais/phrase-interrogatives').PhraseQuestionForm
   phraseSyntaxRoles?: import('@/francais/phrase-forms').PhraseSyntaxRole[]
+  showPhraseComplements?: boolean
   /** Images lexicales et mots de liaison ; le modèle reste dans responseAnswer. */
   phraseImages?: PhraseImageClue[]
   phraseImageLabels?: boolean
@@ -760,7 +761,8 @@ export type MathItem = {
   /** Nombre de lignes d’écriture (type 4). */
   writeLines?: number
   /** Variante du tableau Gattegno. */
-  chartMode?: 'labels' | 'words' | 'outline'
+  chartMode?: import('@/francais/gattegno-chart').GattegnoChartMode
+  chartCells?: import('@/francais/gattegno-chart').GattegnoChartCells
   /** Tableau de mots à apprendre (image + libellé + audio QR). */
   vocabEntries?: Array<{ id: string; label: string; imageSrc?: string; audioSrc?: string }>
   vocabRows?: number

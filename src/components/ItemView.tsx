@@ -429,7 +429,7 @@ export function ItemView({
         {item.layout === 'phrase-build' && <PhraseBuildBlock item={item} mode={mode} />}
         {item.layout === 'phrase-write' && <PhraseWriteBlock item={item} mode={mode} />}
         {item.layout === 'phrase-images' && <PhraseImagesBlock item={item} mode={mode} />}
-        {item.layout === 'gattegno-chart' && <GattegnoChart mode={item.chartMode ?? 'labels'} />}
+        {item.layout === 'gattegno-chart' && <GattegnoChart mode={item.chartMode} cells={item.chartCells} />}
         {item.layout === 'vocab-table' && <VocabTable item={item} />}
         {item.layout === 'vocab-match' && <VocabMatch item={item} mode={mode} />}
         {item.layout === 'vocab-write' && <VocabWrite item={item} mode={mode} />}

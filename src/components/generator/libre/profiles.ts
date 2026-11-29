@@ -1,6 +1,7 @@
 import { isCalligraphieType } from '@/calligraphie/generate'
 import { isJeuxType } from '@/jeux/templates'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
+import { parsePhraseType } from '@/francais/phrase'
 import { isGrammarTheoryType } from '@/francais/grammar-theory'
 import { isTpfFamilyDomain, tcfSlotByTypeId } from '@/tcf/catalog'
 import { isAlphaEditableQuestionKind, parseAlphaType } from '@/alphabetisation/kinds'
@@ -102,7 +103,11 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   }
   if (wordKind === 'mots') return 'mots-illustres'
   if (wordKind === 'completer') return 'mot-a-trou'
-  if (domain === 'gattegno' && isPhraseLibreEditable(exerciseType)) return 'phrase'
+  if (domain === 'gattegno') {
+    if (parsePhraseType(exerciseType)?.kind === 'svc') return 'syntaxe-gattegno'
+    if (/^phrase-tableau-(categories|mots|vide)$/.test(exerciseType)) return 'tableau-gattegno'
+    if (isPhraseLibreEditable(exerciseType)) return 'phrase'
+  }
   if (domain === 'tpm' && (NUMERIC_ORDER_TYPES.has(exerciseType) || exerciseType === 'tpm-comparer' || exerciseType === 'tpm-ranger') ||
     domain === 'tcm-csc' && ['tcm-csc-ex06', 'tcm-csc-ex07', 'tcm-csc-ex25'].includes(exerciseType) ||
     domain === 'tcm-cfr' && (exerciseType === 'tcm-cfr-ex03' || exerciseType === 'tcm-cfr-ex04')) return 'ordre-numerique'
@@ -134,7 +139,8 @@ export function isFigureMeasureProfile(profile: LiveEditorProfile): boolean {
 
 export function hasFlatRegeneration(profile: LiveEditorProfile): boolean {
   return isCalculationProfile(profile) || profile === 'logique-visuelle' || profile === 'question-simple' ||
-    profile === 'mots-dans-l-ordre' || profile === 'questions-alphabetisation' || isFigureMeasureProfile(profile)
+    profile === 'mots-dans-l-ordre' || profile === 'questions-alphabetisation' || profile === 'syntaxe-gattegno' ||
+    isFigureMeasureProfile(profile)
 }
 
 export function usesIndependentHalves(profile: LiveEditorProfile): boolean {
@@ -145,7 +151,8 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
   return isTcfLiveProfile(profile) || hasFlatRegeneration(profile) || profile === 'calligraphie' || profile === 'cartes' || profile === 'phrase' ||
     profile === 'mots-illustres' || profile === 'mot-a-trou' || profile === 'theorie' ||
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
-    isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' || profile === 'points-de-reperage'
+    isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
+    profile === 'points-de-reperage' || profile === 'tableau-gattegno'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {

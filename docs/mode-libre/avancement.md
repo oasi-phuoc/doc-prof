@@ -1,6 +1,6 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 28 novembre 2026**
+**Mise à jour le 29 novembre 2026**
 
 Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
 
@@ -30,7 +30,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L1 — Générateur et contrats d’état | En cours | Panneau unique, géométrie, listes identifiées et verrous vérifiés sur l’Algèbre. Historique et reprise locale par compte et par fiche. Étendre les preuves aux autres profils et aux droits individuels. |
 | L2 — Pilotes | En cours | Calcul en ligne, CE avec support commun et CO 1 avec QCM illustrés. Édition et correction testées sur les trois pilotes. Étendre les preuves de reprise et de verrouillage par forme. |
 | L3 — Mathématiques et tests | En cours | Calculs en ligne, opérations posées, conversions, repérage, comparaison, tri, leçons et glossaires de mathématiques, choix dans la banque de Logique. Raccorder les autres familles mathématiques et les activités restantes des évaluations TPM / TCM. |
-| L4 — Autres profils imprimables | En cours | Les 707 contextes d’Alphabétisation et les contextes générables de Soutien FR sont raccordés en A4, ainsi que la calligraphie, les cartes et une partie de Gattegno. Dix contextes de Gattegno restent à raccorder. |
+| L4 — Autres profils imprimables | En cours | Les 707 contextes d’Alphabétisation, les 45 contextes de Gattegno et les contextes générables de Soutien FR sont raccordés en A4, ainsi que la calligraphie et les cartes. Poursuivre les vérifications par profil et par format papier. |
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Édition des références structurées et questions simples en A4. Conservation des références modifiées au passage en double A5. Poursuivre les formats structurés, les activités mixtes et la mesure papier sur les autres modules. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
@@ -89,6 +89,12 @@ Le parcours Chromium couvre une grille de mots-outils, une ancienne grille de sy
 Le panneau Libre recalcule l’ordre des lettres, la lettre suivante, le mot formé et le nombre de syllabes. Il permet de modifier l’exemple pour une initiale, les choix proposés et la catégorie de classement. Une saisie invalide conserve la dernière valeur imprimable. Les questions verrouillées sont conservées lors d’un nouveau tirage.
 
 Le scénario `tests/mode-libre/structured-browser.mjs` vérifie les cinq types, dont la reprise d’anciennes recettes, le corrigé imprimable, le changement de quantité, l’annulation et la régénération ciblée. L’inventaire raccorde les 15 derniers contextes d’Alphabétisation. Les tirages de référence des 707 contextes d’Alphabétisation gardent le même contenu. Il reste 607 raccordements A4 sur 4 836 contextes recensés dans tous les domaines, sans erreur de génération.
+
+### Syntaxe et tableaux de Gattegno en A4
+
+Le panneau Libre permet de modifier les mots et leurs fonctions dans les sept variantes de syntaxe. Le corrigé identifie les sujets et verbes et peut marquer les compléments. Les filtres s’appliquent au prochain tirage quand des phrases ont déjà été personnalisées. Les trois tableaux permettent de modifier les couleurs et les cases affichées. Les libellés et les mots sont éditables dans les tableaux qui les affichent.
+
+`tests/mode-libre/structured-browser.mjs` couvre les dix types, l’ouverture d’une ancienne fiche de syntaxe, la saisie invalide, le verrou et le nouveau tirage. Il vérifie aussi les cases sur la fiche imprimable, le rétablissement des réglages et la réouverture d’un tableau de mots enregistré. L’inventaire rapproche les 45 tirages de référence de Gattegno et recense dix nouveaux raccordements. Il reste 603 raccordements A4 sur 4 842 contextes recensés, sans erreur de génération.
 
 ### Symétries axiales et centrales en A4
 

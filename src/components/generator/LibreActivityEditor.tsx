@@ -33,6 +33,7 @@ import { FigureMeasureEditor } from '@/components/generator/libre/FigureMeasureE
 import { LetterGridEditor } from '@/components/generator/libre/LetterGridEditor'
 import { LogicEditor } from '@/components/generator/libre/LogicEditor'
 import { AlphaQuestionsEditor } from '@/components/generator/libre/AlphaQuestionsEditor'
+import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreEditor'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
 import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
@@ -64,6 +65,7 @@ type LibreActivityEditorProps = {
   logic: SheetBlockItems | null
   phraseOrder: SheetBlockItems | null
   alphaQuestions: SheetBlockItems | null
+  gattegnoContent: SheetBlockItems | null
   syllableContent: SheetBlockItems | null
   listenContent: SheetBlockItems | null
   syllableMatchContent: SheetBlockItems | null
@@ -126,6 +128,7 @@ export function LibreActivityEditor({
   logic,
   phraseOrder,
   alphaQuestions,
+  gattegnoContent,
   syllableContent,
   listenContent,
   syllableMatchContent,
@@ -295,6 +298,12 @@ export function LibreActivityEditor({
         <AlphaQuestionsEditor key={`${editedActivityId}:${activeBlock.exerciseType}`} type={activeBlock.exerciseType} instruction={alphaQuestions.instruction}
           items={identifyItems(alphaQuestions.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
           onChange={editActivityItems} onRegenerate={(id) => onRegenerateBlock?.(safeBlockIndex, undefined, id)} />
+      ) : null}
+      {gattegnoContent?.items.length ? (
+        <GattegnoLibreEditor key={`${editedActivityId}:${activeBlock.exerciseType}`} instruction={gattegnoContent.instruction}
+          items={identifyItems(gattegnoContent.items, editedActivityId)} fields={transientFields} writeField={onTransientField}
+          onChange={editActivityItems} onRegenerate={gattegnoContent.items.some(({ layout }) => layout === 'phrase-svc')
+            ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined} />
       ) : null}
       {syllables && syllableBank && syllables.items.map((item, index) => (
         <SyllableEditor key={`${editedActivityId}:${index}`} item={item} bank={syllableBank}

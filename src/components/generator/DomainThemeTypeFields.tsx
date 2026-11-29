@@ -196,6 +196,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const grammarOrderBank=activeBlock.grammarLevel?grammarBankFor(activeBlock.exerciseType,activeBlock.grammarLevel):undefined
   const isGrammarOrder = isGrammaireDomain && activeBlock.grammarPresentation==='order' && (!grammarOrderBank||grammarOrderHasSentenceFilters(grammarOrderBank.units))
   const showPhraseParameters = (isPhraseDomain && !isPhraseChart) || isGrammarOrder
+  const keepSyntax = isPhraseDomain && activeBlock.exerciseType.endsWith('-svc') && Boolean(activeBlock.libreItems?.length)
   const showGrammarCoLevel = grammarCoTheme && (activeBlock.exerciseType.endsWith('-co-theme') || hasGrammarCoTheme(grammarCoTheme.id))
   const grammarCoLevel = activeBlock.grammarCoLevel ?? (grammarCoTheme ? defaultGrammarCoLevel(grammarCoTheme.id) : 'A1')
   const grammarCoAudios = grammarCoTheme ? grammarCoEntries(grammarCoTheme.id,grammarCoLevel) : []
@@ -354,7 +355,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               ) : null}
               {isPhraseDomain && !isPhraseChart ? (
                 <div className="mode-toggle-block">
-                  <b>Verbes</b>
+                  <b>{keepSyntax ? 'Verbes du prochain tirage' : 'Verbes'}</b>
                   <div className="mode-toggle is-4" role="group" aria-label="Groupe de verbes">
                     <button
                       type="button"
@@ -397,7 +398,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                       ? grammarEligibleCount({...activeBlock,phrasePolarity})
                       : activeBlock.count
                     updatePage({
-                      ...clearLibreContentFreeze(),
+                      ...(keepSyntax ? {} : clearLibreContentFreeze()),
                       phrasePolarity,
                       ...(activeBlock.grammarLevel?{grammarSnapshot:undefined}:{}),
                       count: isGrammarOrder ? Math.max(1, Math.min(activeBlock.count, countCap)) : activeBlock.count,
@@ -406,7 +407,18 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   }}
                 />
               ) : null}
-              {isPhraseDomain&&!isPhraseChart&&<PhraseFormControls sentenceType={activeBlock.phraseSentenceType??'declarative'} voice={activeBlock.phraseVoice??'active'} onSentenceType={phraseSentenceType=>updatePage({...clearLibreContentFreeze(),phraseSentenceType,verbGroup:activeBlock.verbGroup==='libre'?'er':activeBlock.verbGroup,phraseItems:undefined,phraseInstruction:undefined})} onVoice={phraseVoice=>updatePage({...clearLibreContentFreeze(),phraseVoice,verbGroup:activeBlock.verbGroup==='libre'?'er':activeBlock.verbGroup,phraseItems:undefined,phraseInstruction:undefined})}/>}
+              {isPhraseDomain && !isPhraseChart && <PhraseFormControls
+                sentenceType={activeBlock.phraseSentenceType ?? 'declarative'} voice={activeBlock.phraseVoice ?? 'active'}
+                onSentenceType={(phraseSentenceType) => updatePage(keepSyntax ? { phraseSentenceType } : {
+                  ...clearLibreContentFreeze(), phraseSentenceType,
+                  verbGroup: activeBlock.verbGroup === 'libre' ? 'er' : activeBlock.verbGroup,
+                  phraseItems: undefined, phraseInstruction: undefined,
+                })}
+                onVoice={(phraseVoice) => updatePage(keepSyntax ? { phraseVoice } : {
+                  ...clearLibreContentFreeze(), phraseVoice,
+                  verbGroup: activeBlock.verbGroup === 'libre' ? 'er' : activeBlock.verbGroup,
+                  phraseItems: undefined, phraseInstruction: undefined,
+                })} />}
               {showPhraseParameters ? (
                 <PhraseCategoryControls
                   value={activeBlock.phraseCategories}
@@ -418,10 +430,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                         ? grammarEligibleCount({...activeBlock,phraseCategories})
                         : activeBlock.count
                     updatePage({
-                      ...clearLibreContentFreeze(),
+                      ...(keepSyntax ? {} : clearLibreContentFreeze()),
                       phraseCategories,
                       ...(activeBlock.grammarLevel?{grammarSnapshot:undefined}:{}),
-                      count: Math.max(1, Math.min(activeBlock.count, cap)),
+                      ...(keepSyntax ? {} : { count: Math.max(1, Math.min(activeBlock.count, cap)) }),
                       ...(isPhraseDomain ? { phraseItems: undefined, phraseInstruction: undefined } : {}),
                     })
                   }}

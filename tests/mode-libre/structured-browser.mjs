@@ -682,6 +682,125 @@ async function alphaEditableQuestions(context) {
   }
 }
 
+async function gattegnoLibre(context) {
+  const syntaxTopics = [
+    'phrase-simple', 'phrase-determinants', 'phrase-pronominaux', 'phrase-adjectif',
+    'phrase-preposition', 'phrase-adverbe', 'phrase-conjonctions',
+  ]
+  for (const topic of syntaxTopics) {
+    const page = await context.newPage()
+    await openFiche(page, theoryRecipe({ domain: 'gattegno', topic, exerciseType: `${topic}-svc` }), false)
+    const phrase = page.locator('#activity-editor').getByRole('group', { name: 'Phrase 1', exact: true })
+    await phrase.getByRole('combobox', { name: 'Fonction du mot 1', exact: true }).waitFor()
+    assert.match(await worksheet(page).locator('.phrase-svc-block').first().textContent(), /[.!?]$/)
+    await page.close()
+  }
+
+  const page = await context.newPage()
+  const data = theoryRecipe({
+    domain: 'gattegno', topic: 'phrase-simple', exerciseType: 'phrase-simple-svc', count: 1,
+    libreItems: [{
+      layout: 'phrase-svc', answer: 'Sujet à entourer : Nos amis. Verbe à souligner : préparent.',
+      tokens: [
+        { text: 'Nos', category: 'determinant' }, { text: 'amis', category: 'nom' },
+        { text: 'préparent', category: 'verbe' }, { text: 'le', category: 'determinant' },
+        { text: 'repas', category: 'nom' },
+      ],
+    }],
+  })
+  data.printCorrections = true
+  await openFiche(page, data, false)
+  const panel = page.locator('#activity-editor')
+  const first = panel.getByRole('group', { name: 'Phrase 1', exact: true })
+  const correction = page.locator('.print-only-sheets .worksheet-sheet').last().locator('.phrase-svc-block').first()
+  const word = first.getByRole('textbox', { name: 'Mot 2 de la phrase 1', exact: true })
+  assert.equal(await correction.locator('.phrase-svc-sujet').textContent(), 'Nos amis')
+  await word.fill('élèves')
+  assert.match(await worksheet(page).locator('.phrase-svc-block').first().textContent(), /Nos élèves préparent le repas/)
+  await word.fill('')
+  assert.equal(await word.getAttribute('aria-invalid'), 'true')
+  assert.equal(await correction.locator('.phrase-svc-sujet').textContent(), 'Nos élèves')
+  await word.fill('élèves')
+  await first.getByRole('checkbox', { name: 'Marquer les compléments dans le corrigé' }).check()
+  assert.equal(await correction.locator('.phrase-svc-complement').textContent(), 'le repas')
+  assert.equal(await worksheet(page).locator('.phrase-svc-complement').count(), 0)
+  await first.getByRole('combobox', { name: 'Fonction du mot 2', exact: true }).selectOption('')
+  assert.equal(await correction.locator('.phrase-svc-sujet').textContent(), 'Nos')
+  await button(page, 'Annuler').click()
+  assert.equal(await correction.locator('.phrase-svc-sujet').textContent(), 'Nos élèves')
+  await first.getByRole('textbox', { name: 'Nouveau mot', exact: true }).fill('ensemble')
+  await button(first, 'Ajouter le mot').click()
+  assert.match(await correction.textContent(), /repas ensemble/)
+  await button(first, 'Monter le mot 6').click()
+  assert.match(await correction.textContent(), /le ensemble repas/)
+  await button(first, 'Retirer le mot 5').click()
+  assert.match(await correction.textContent(), /le repas/)
+  await button(first, 'Verrou de la phrase 1').click()
+  await panel.getByRole('spinbutton', { name: 'Nombre de questions', exact: true }).fill('2')
+  await panel.getByRole('group', { name: 'Phrase 2', exact: true }).waitFor()
+  await button(panel.getByRole('group', { name: 'Groupe de verbes', exact: true }), '2e').click()
+  const before = await worksheet(page).locator('.phrase-svc-block').allTextContents()
+  assert.match(before[0], /Nos élèves/)
+  await button(panel, 'Régénérer les phrases déverrouillées').click()
+  const after = await worksheet(page).locator('.phrase-svc-block').allTextContents()
+  assert.equal(after[0], before[0])
+  assert.notEqual(after[1], before[1])
+  await page.close()
+
+  for (const [type, input, newText] of [
+    ['categories', 'Libellé de la case', 'Les groupes nominaux'],
+    ['mots', 'Mots de la case', 'rivage, lumière, falaise'],
+    ['vide', null, null],
+  ]) {
+    const chartPage = await context.newPage()
+    const chartData = theoryRecipe({
+      domain: 'gattegno', topic: 'phrase-tableaux', exerciseType: `phrase-tableau-${type}`,
+    })
+    let saved
+    if (type === 'mots') await chartPage.route('**/fiches/fixture', async (route) => {
+      assert.equal(route.request().method(), 'PUT')
+      const { name, recipe: updated } = route.request().postDataJSON()
+      saved = updated
+      await route.fulfill({ json: { fiche: { id: 'fixture', name, domains: ['gattegno'],
+        createdAt: '2026-11-29T07:00:00Z', updatedAt: '2026-11-29T07:00:00Z', recipe: updated } } })
+    })
+    await openFiche(chartPage, chartData, false)
+    const cell = chartPage.locator('.print-only-sheets .gattegno-chart [data-chart-cell="nom"]').first()
+    const settings = chartPage.locator('#activity-editor').getByRole('group', { name: 'Cases du tableau' })
+    const details = settings.locator('details').filter({ has: chartPage.getByText('NOMS', { exact: true }) })
+    await details.locator('summary').click()
+    const originalText = await cell.textContent()
+    if (input) {
+      await details.getByRole('textbox', { name: input, exact: true }).fill(newText)
+      assert.equal(await cell.textContent(), newText)
+    } else {
+      assert.equal(originalText.trim(), '')
+      assert.equal(await details.getByRole('textbox', { name: /^(Mots|Libellé) de la case$/ }).count(), 0)
+      assert.equal(await chartPage.locator('#activity-editor').getByRole('spinbutton', { name: 'Nombre de questions' }).count(), 0)
+    }
+    await details.locator('input[type="color"]').fill('#2255aa')
+    assert.equal(await cell.evaluate((node) => getComputedStyle(node).borderTopColor), 'rgb(34, 85, 170)')
+    await details.getByRole('checkbox', { name: 'Afficher cette case', exact: true }).uncheck()
+    assert.equal(await cell.count(), 0)
+    await button(chartPage, 'Annuler').click()
+    assert.equal(await cell.evaluate((node) => getComputedStyle(node).borderTopColor), 'rgb(34, 85, 170)')
+    if (type === 'mots') {
+      await button(chartPage, 'Enregistrer').click()
+      const save = chartPage.getByRole('dialog', { name: 'Enregistrer la fiche' })
+      await save.getByRole('textbox', { name: 'Enregistré par', exact: true }).fill('Enseignant Témoin')
+      await button(save, 'Mettre à jour').click()
+      await save.waitFor({ state: 'detached' })
+      assert.deepEqual(saved.pages[0].libreItems[0].chartCells.nom, { text: newText, color: '#2255aa' })
+      await chartPage.reload()
+      assert.equal(await cell.textContent(), newText)
+    } else {
+      await button(details, 'Rétablir cette case').click()
+      assert.equal(await cell.textContent(), originalText)
+    }
+    await chartPage.close()
+  }
+}
+
 try {
   await server?.listen()
   const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:' + server.httpServer.address().port
@@ -710,8 +829,9 @@ try {
   await alphaSentenceOrder(context)
   await alphaWordGrids(context)
   await alphaEditableQuestions(context)
+  await gattegnoLibre(context)
   await context.close()
-  console.log('Documents, audio, formulaires, théorie et activités d’alphabétisation vérifiés, dont Former, Classer et Alphabet.')
+  console.log('Documents, audio, théorie, alphabétisation, syntaxe et tableaux Gattegno vérifiés.')
 } finally {
   await browser?.close()
   await server?.close()
