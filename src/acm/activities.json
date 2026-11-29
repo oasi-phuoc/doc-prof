@@ -6254,28 +6254,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Disque rond de 6 cm et bouchon posé à côté."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-feuille/etape-4-modeler-la-forme.webp",
+        "alt": "Le disque et le bouchon ont la même largeur. Le bouchon sert de gabarit."
       },
       {
-        "brief": "Nervures imprimées sur le disque, feuille soulevée et intacte."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-feuille/etape-5-marquer-la-pate.webp",
+        "alt": "La feuille est soulevée par sa tige. Ses nervures sont imprimées dans la pâte."
       },
       {
-        "brief": "Disque avec empreinte et trou net à distance du bord."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-feuille/etape-6-finir-le-modelage.webp",
+        "alt": "Le disque porte l’empreinte et un trou rond. La paille est à côté."
       },
       {
-        "brief": "La pièce « Médaillon à empreinte de feuille » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-feuille/etape-7-faire-secher.webp",
+        "alt": "Le médaillon sèche sur le papier cuisson. Il est encore sans peinture."
       },
       {
-        "brief": "Photo finale de « Médaillon à empreinte de feuille » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-empreinte-feuille/etape-8-realisation-terminee.webp",
+        "alt": "Le médaillon vert sec porte une empreinte de feuille et un trou près du bord."
       }
     ]
   },
@@ -6309,28 +6317,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Trois rectangles allongés à angles arrondis, posés en rangée."
+        "src": "/lib/images/acm/pate-a-sel-etiquette-plante/etape-4-modeler-la-forme.webp",
+        "alt": "Trois rectangles de pâte aux coins arrondis sont alignés. Le carton de découpe est à côté."
       },
       {
-        "brief": "Cure-dent traçant une petite feuille sur une étiquette, les deux autres à côté."
+        "src": "/lib/images/acm/pate-a-sel-etiquette-plante/etape-5-marquer-la-pate.webp",
+        "alt": "Une feuille, une fleur et une brindille sont tracées en creux, sans traverser la pâte."
       },
       {
-        "brief": "Trou rond près de l’extrémité, suffisamment espacé du bord."
+        "src": "/lib/images/acm/pate-a-sel-etiquette-plante/etape-6-finir-le-modelage.webp",
+        "alt": "Un petit trou est percé à une extrémité de chaque étiquette. Les trois motifs restent visibles."
       },
       {
-        "brief": "La pièce « Étiquettes pour les plantes » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-etiquette-plante/etape-7-faire-secher.webp",
+        "alt": "Les trois étiquettes sèchent sur le papier cuisson avant l’ajout des couleurs."
       },
       {
-        "brief": "Photo finale de « Étiquettes pour les plantes » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-etiquette-plante/etape-8-realisation-terminee.webp",
+        "alt": "Les trois étiquettes sèches portent une feuille, une fleur et une brindille peintes dans des couleurs différentes."
       }
     ]
   },
@@ -6419,28 +6435,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Lettre tracée sur le brouillon, deux colombins de diamètre régulier."
+        "src": "/lib/images/acm/pate-a-sel-lettre/etape-4-modeler-la-forme.webp",
+        "alt": "Le modèle de la lettre A est dessiné. La pâte est roulée en deux longs cordons et un plus court."
       },
       {
-        "brief": "Colombins alignés avec les traits de la lettre. Extrémités nettes."
+        "src": "/lib/images/acm/pate-a-sel-lettre/etape-5-marquer-la-pate.webp",
+        "alt": "Les trois cordons sont ajustés sur le modèle de la lettre A avant l’assemblage."
       },
       {
-        "brief": "Lettre entière, jonctions nettes et lissées sur le support de séchage."
+        "src": "/lib/images/acm/pate-a-sel-lettre/etape-6-finir-le-modelage.webp",
+        "alt": "Un doigt lisse la jonction entre la barre centrale et l’une des branches du A."
       },
       {
-        "brief": "La pièce « Lettre en colombins » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-lettre/etape-7-faire-secher.webp",
+        "alt": "La lettre A en pâte à sel sèche sur le papier cuisson avant d’être peinte."
       },
       {
-        "brief": "Photo finale de « Lettre en colombins » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-lettre/etape-8-realisation-terminee.webp",
+        "alt": "La lettre A en pâte à sel a une branche bleue, une branche verte et une barre orange."
       }
     ]
   },
