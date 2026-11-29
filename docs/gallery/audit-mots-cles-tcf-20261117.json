@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9645,
-    "visually_reviewed": 6094,
+    "total": 9661,
+    "visually_reviewed": 6110,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5840,
+      "TCF": 5856,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -168324,6 +168324,313 @@
       ],
       "review_note": "Deux femmes debout en entier échangent à un arrêt identifiable par le poteau, l’abri et le bus en arrière-plan. La femme âgée, appelée madame dans le dialogue, indique l’affichage muet et regarde son interlocutrice. Le décor est urbain, distinct de la place de la mairie ; aucun numéro, horaire ni destination lisible.",
       "visual_review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-002-fenetre-train.png",
+      "sha256": "6596ba75f4bf8e550778eb1891b51c2958cce7dbfebe109c84a05047928533db",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une fenêtre dans un wagon de train",
+      "previous_keywords": "fenêtre, train, wagon, passagère",
+      "current_label": "Une fenêtre dans un wagon de train",
+      "current_keywords": "fenêtre, train, wagon, passagère",
+      "visual_label": "Une fenêtre dans un wagon de train",
+      "visual_keywords": [
+        "fenêtre",
+        "train",
+        "wagon",
+        "passagère"
+      ],
+      "review_note": "Une passagère est assise près d’une fenêtre à cadre ferroviaire arrondi, avec siège et porte-bagages de wagon. Le leurre montre un équipement de transport, sans fenêtre domestique ni bar ou radio.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-004-tgv-ivoire.png",
+      "sha256": "b80a7f6e9bde74ef68e95272196d3b3842aab6d12f8eda890e667099cd0a6e46",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un train à grande vitesse sur fond ivoire",
+      "previous_keywords": "train à grande vitesse, TGV, véhicule, fond ivoire",
+      "current_label": "Un train à grande vitesse sur fond ivoire",
+      "current_keywords": "train à grande vitesse, TGV, véhicule, fond ivoire",
+      "visual_label": "Un train à grande vitesse sur fond ivoire",
+      "visual_keywords": [
+        "train à grande vitesse",
+        "TGV",
+        "véhicule",
+        "fond ivoire"
+      ],
+      "review_note": "Rame complète orange et grise à nez long profilé, avant et arrière dans le cadre, pantographe et roues cohérents. Aucun rail, paysage, inscription, logo ou chiffre ; fond ivoire mesuré dans la tolérance.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-004-fret-ivoire.png",
+      "sha256": "cba6cb39aec19854afd1b5a6426fca1e82bb2756c534d1f25a701da8132b6d5d",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un train de marchandises sur fond ivoire",
+      "previous_keywords": "train de marchandises, fret, locomotive, wagons",
+      "current_label": "Un train de marchandises sur fond ivoire",
+      "current_keywords": "train de marchandises, fret, locomotive, wagons",
+      "visual_label": "Un train de marchandises sur fond ivoire",
+      "visual_keywords": [
+        "train de marchandises",
+        "fret",
+        "locomotive",
+        "wagons"
+      ],
+      "review_note": "Locomotive verte et trois wagons distincts, dont wagon couvert, chargement gris et conteneur rouge. Convoi entier, raccords et roues lisibles ; aucun wagon de voyageurs ni paysage ou rail, fond ivoire conforme.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png",
+      "sha256": "bba6851977932060883d69fce394295b6b75eccf36d3c2b9a2f59da8ca6e6008",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un coiffeur coupe les cheveux d’une cliente",
+      "previous_keywords": "coiffeur, cliente, coupe de cheveux, salon",
+      "current_label": "Un coiffeur coupe les cheveux d’une cliente",
+      "current_keywords": "coiffeur, cliente, coupe de cheveux, salon",
+      "visual_label": "Un coiffeur coupe les cheveux d’une cliente",
+      "visual_keywords": [
+        "coiffeur",
+        "cliente",
+        "coupe de cheveux",
+        "salon"
+      ],
+      "review_note": "La scène conserve le coiffeur et la cliente rousse, le fauteuil et le geste aux ciseaux. Le bandeau SALON DE LA COIFFURE a disparu ; aucun titre ou prix lisible, pieds et appuis cohérents.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png",
+      "sha256": "1b15ce8dcfe6121d3f5d1b72d6e8acc946c5fc99165467073df16ec509ca174b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Le jeune homme fait du ski",
+      "previous_keywords": "jeune homme, ski, skis, casque",
+      "current_label": "Le jeune homme fait du ski",
+      "current_keywords": "jeune homme, ski, skis, casque",
+      "visual_label": "Le jeune homme fait du ski",
+      "visual_keywords": [
+        "jeune homme",
+        "ski",
+        "skis",
+        "casque"
+      ],
+      "review_note": "Version reprise en cadrage large : jeune homme à la peau noire, tenue rouge et anthracite, casque et bâtons. Les deux skis, leurs spatules, les chaussures et le corps sont dans le cadre avec marge. Apparence masculine cohérente avec le joueur de football de référence.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-sous-marin.png",
+      "sha256": "1b2d486c2bb46516f7e0efca483a8ea53acae9535d0b83e6e668070483bd2acd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Trois participants dans un sous-marin",
+      "previous_keywords": "sous-marin, jeu d’évasion, participants, hublot",
+      "current_label": "Trois participants dans un sous-marin",
+      "current_keywords": "sous-marin, jeu d’évasion, participants, hublot",
+      "visual_label": "Trois participants dans un sous-marin",
+      "visual_keywords": [
+        "sous-marin",
+        "jeu d’évasion",
+        "participants",
+        "hublot"
+      ],
+      "review_note": "Trois jeunes adultes fictifs, deux femmes et un homme roux, explorent ensemble les commandes. Coque courbe, vannes, porte étanche et eau au hublot identifient le sous-marin ; corps entiers, pas d’uniforme ni autre personnage, aucun chiffre lisible.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-concert.png",
+      "sha256": "559556f26f95755ad55355d45c25371bcc69b5e50796250a4dfc39a3b7ad1e10",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux adolescents se rencontrent à un concert",
+      "previous_keywords": "adolescents, rencontre, concert, musiciens",
+      "current_label": "Deux adolescents se rencontrent à un concert",
+      "current_keywords": "adolescents, rencontre, concert, musiciens",
+      "visual_label": "Deux adolescents se rencontrent à un concert",
+      "visual_keywords": [
+        "adolescents",
+        "rencontre",
+        "concert",
+        "musiciens"
+      ],
+      "review_note": "Deux adolescents fictifs en sweat bordeaux et veste menthe se parlent et se regardent dans le public. Musiciens et scène à l’arrière-plan, corps entiers avec appuis plausibles ; aucun parent, classe ou wagon. Ces mêmes apparences servent aux variantes école et train.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-metro.png",
+      "sha256": "5b45241a308b7cb3ce49809d3972a7f35d9f0ac003cc5d48c8c44aba66da42de",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Des voyageurs dans une station de métro",
+      "previous_keywords": "métro, station, quai, voyageurs, circulation",
+      "current_label": "Des voyageurs dans une station de métro",
+      "current_keywords": "métro, station, quai, voyageurs, circulation",
+      "visual_label": "Des voyageurs dans une station de métro",
+      "visual_keywords": [
+        "métro",
+        "station",
+        "quai",
+        "voyageurs",
+        "circulation"
+      ],
+      "review_note": "Vue de station souterraine avec rame à quai, portes ouvertes et flux de voyageurs. Le lieu et le réseau sont montrés en contexte, avec attente et montée à bord ; aucun horaire, slogan de grève ou pourcentage inventé.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-train-tramway.png",
+      "sha256": "de2af5d5a7a14d8ddf6f5e9468c3a76d4bb38e8c270a473ae7bdb63e1dc80421",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un train régional et un tramway sur fond ivoire",
+      "previous_keywords": "train régional, tramway, transports, fond ivoire",
+      "current_label": "Un train régional et un tramway sur fond ivoire",
+      "current_keywords": "train régional, tramway, transports, fond ivoire",
+      "visual_label": "Un train régional et un tramway sur fond ivoire",
+      "visual_keywords": [
+        "train régional",
+        "tramway",
+        "transports",
+        "fond ivoire"
+      ],
+      "review_note": "Les deux véhicules sont entiers et distincts : train bleu et blanc, tramway urbain vert à pantographe. Aucun paysage, voie, ciel ou vignette ; fond ivoire mesuré dans la tolérance.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-taxi-bateau.png",
+      "sha256": "585519b7ce1214cb2b12134305cf8d628f04b7786e9067473cdc241e6507de53",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un taxi et un bateau sur fond ivoire",
+      "previous_keywords": "taxi, bateau, transports, fond ivoire",
+      "current_label": "Un taxi et un bateau sur fond ivoire",
+      "current_keywords": "taxi, bateau, transports, fond ivoire",
+      "visual_label": "Un taxi et un bateau sur fond ivoire",
+      "visual_keywords": [
+        "taxi",
+        "bateau",
+        "transports",
+        "fond ivoire"
+      ],
+      "review_note": "Taxi jaune avec lumineux muet et bateau de passagers bleu et blanc, entièrement visibles dans un seul groupe sans séparation. Aucun mot TAXI, eau, route, paysage ou numéro ; fond ivoire conforme.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-velo.png",
+      "sha256": "1203feb0eaa9adca47ae2e36fd81844b77ebb82cc5311999ef8e035e928f93f2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Le jeune homme fait du vélo",
+      "previous_keywords": "jeune homme, vélo, casque, parc",
+      "current_label": "Le jeune homme fait du vélo",
+      "current_keywords": "jeune homme, vélo, casque, parc",
+      "visual_label": "Le jeune homme fait du vélo",
+      "visual_keywords": [
+        "jeune homme",
+        "vélo",
+        "casque",
+        "parc"
+      ],
+      "review_note": "Le jeune homme à la peau noire reprend le visage et les couleurs du footballeur de référence. Vélo entier, casque, mains au guidon et chaussures sur les pédales ; aucun personnage féminin utilisé pour le protagoniste.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-008-ski-grande-roue.png",
+      "sha256": "85b2a664b95e50069d7692f241f49815bbf7018d486840107fb62d6afb19f7d2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux adolescents font du ski devant une grande roue",
+      "previous_keywords": "ski, grande roue, adolescents, place urbaine",
+      "current_label": "Deux adolescents font du ski devant une grande roue",
+      "current_keywords": "ski, grande roue, adolescents, place urbaine",
+      "visual_label": "Deux adolescents font du ski devant une grande roue",
+      "visual_keywords": [
+        "ski",
+        "grande roue",
+        "adolescents",
+        "place urbaine"
+      ],
+      "review_note": "Deux adolescents de silhouettes différentes font du ski sur une piste enneigée aménagée en ville. La grande roue domine la place et reste un repère net ; skis, bâtons, corps et chaussures sont visibles, aucun décor de station de montagne.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-mairie.png",
+      "sha256": "b62799ce9b1455337a8c494592895836586a889f6cc95c034ba8f06dbfb4a4a8",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Consulter un programme musical à la mairie",
+      "previous_keywords": "mairie, programme musical, consultation, panneau",
+      "current_label": "Consulter un programme musical à la mairie",
+      "current_keywords": "mairie, programme musical, consultation, panneau",
+      "visual_label": "Consulter un programme musical à la mairie",
+      "visual_keywords": [
+        "mairie",
+        "programme musical",
+        "consultation",
+        "panneau"
+      ],
+      "review_note": "Une personne consulte un panneau physique illustré de musique dans le hall marqué MAIRIE. Le programme comporte des lignes muettes, aucune date, heure, somme ou adresse de site ; aucun train ou écran utilisé par la personne.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-dans-train.png",
+      "sha256": "8a0586f08408482a7d7407d6d1d183ec383de5b0d1962a359c8941f08fccc68e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Consulter un programme musical dans un train",
+      "previous_keywords": "train, wagon, programme musical, brochure",
+      "current_label": "Consulter un programme musical dans un train",
+      "current_keywords": "train, wagon, programme musical, brochure",
+      "visual_label": "Consulter un programme musical dans un train",
+      "visual_keywords": [
+        "train",
+        "wagon",
+        "programme musical",
+        "brochure"
+      ],
+      "review_note": "Une passagère lit une brochure musicale muette à bord d’un wagon avec sièges et fenêtres ferroviaires. Mains et papier cohérents ; aucun train vu de l’extérieur, mairie, prix, date ou horaire.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-013-laverie-sans-titre.png",
+      "sha256": "e9ff16582b28c88c5974beea9fc6f79e6a82cc6eac69949fcb79b59666444df7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un employé plie le linge dans une laverie",
+      "previous_keywords": "linge, pliage, laverie, machines à laver, repassage",
+      "current_label": "Un employé plie le linge dans une laverie",
+      "current_keywords": "linge, pliage, laverie, machines à laver, repassage",
+      "visual_label": "Un employé plie le linge dans une laverie",
+      "visual_keywords": [
+        "linge",
+        "pliage",
+        "laverie",
+        "machines à laver",
+        "repassage"
+      ],
+      "review_note": "Le mot LAVERIE a disparu du mur. Le service reste visible par le pliage, les machines à laver et le fer à repasser ; aucun titre, chiffre ou prix, geste et mains plausibles.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-014-course-ski-materiel.png",
+      "sha256": "14b8276bd450dd9503b538870400f1a05484f4e82372c13cf2f87ca83e55f482",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Du matériel de course et de ski sur fond ivoire",
+      "previous_keywords": "course à pied, ski, chaussures de course, skis, bâtons",
+      "current_label": "Du matériel de course et de ski sur fond ivoire",
+      "current_keywords": "course à pied, ski, chaussures de course, skis, bâtons",
+      "visual_label": "Du matériel de course et de ski sur fond ivoire",
+      "visual_keywords": [
+        "course à pied",
+        "ski",
+        "chaussures de course",
+        "skis",
+        "bâtons"
+      ],
+      "review_note": "Une paire de chaussures de course, deux skis alpins et deux bâtons, tous entiers et regroupés sur le même fond ivoire mesuré. Aucun décor, personnage, texte ou panneau séparé.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
     }
   ]
 }
