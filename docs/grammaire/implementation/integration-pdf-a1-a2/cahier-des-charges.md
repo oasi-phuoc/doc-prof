@@ -5,6 +5,7 @@
 L’audit part de `dde0d88db`. Les références ci-dessous utilisent la pagination imprimée. Pour ouvrir une page dans le lecteur, retrancher 4 dans la [partie 1](sources/Grammaire%20A1%20A2%20partie%201.pdf) (p. 5–104), ou 104 dans la [partie 2](sources/Grammaire%20A1%20A2%20partie%202.pdf) (p. 105–215). Le sommaire est aux p. 5–6, les tableaux aux p. 199–204 et les corrigés aux p. 205–215. La reconnaissance de texte aide à repérer les propositions dans les pages illustrées. La page originale prime pour les mots, les images et l’ordre des consignes.
 
 Le [programme de refonte illustrée](programme-refonte.md) détaille les concepts, le scénario visuel et les exercices à vérifier sur chaque plage de pages.
+Le [lot Déterminer et décrire](determiner-decrire.md) détaille les écarts des banques et les décisions d’adaptation pour les articles, les possessifs, les démonstratifs, les métiers et la description.
 
 ## Correspondances à vérifier par lot
 

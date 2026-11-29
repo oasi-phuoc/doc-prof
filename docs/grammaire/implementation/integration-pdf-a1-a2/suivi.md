@@ -7,7 +7,7 @@ P1 désigne les lots prioritaires de théorie en situation. Chaque lot passe suc
 | 0. Sources et périmètre | 5–215 | P1 | Ajouter les PDF, cartographier et fixer les critères | Synchronisation `origin/main` | Préparé | Pagination, correspondances initiales, identité des fichiers | `e4b53b421` |
 | 1. [Entrer en contact](contact.md) | 7–11 | P1 | Refaire tu / vous, salutations et remerciements à partir du PDF | Lot 0 | Refonte des trois fiches | Contact, théorie A4/A5 et pagination | Commit de la refonte du contact |
 | 2. [Se présenter et poser des questions](presentation-questions.md) | 12–19, 38–42 | P1 | Présentation, mots interrogatifs et réponses modèles | Lot 1 | Révisé, métiers à poursuivre au lot 3 | Présentation, théorie A4/A5, contrats | Commit du lot présentation et questions |
-| 3. Déterminer et décrire | 20–37, 43–56 | P1 | Articles, possessifs, démonstratifs, accords, être/avoir et c’est | Lot 2 | À comparer | Décrire, adjectifs, présent | — |
+| 3. [Déterminer et décrire](determiner-decrire.md) | 20–37, 41–56 | P1 | Articles, possessifs, démonstratifs, métiers, accords, être/avoir et c’est | Lot 2 | Comparaison et critères documentés | Décrire, adjectifs, présent, pagination | Commit du cahier des charges du lot 3 |
 | 4. Se situer dans l’espace | 57–60, 99–102 | P1 | Positions, trajets, destinations | Lot 3 | À comparer | Espace, aller, PDF | — |
 | 5. Conjuguer au présent | 61–87, 109–110, 116–117 | P2 | Groupes, radicaux, bilan | Lot 4 | À comparer | Présent, groupes, formes irrégulières | — |
 | 6. Inviter et exprimer une règle | 88–98 | P1 | Modalité, dialogues et consignes | Lot 5 | À comparer | Modaux, demander, conseiller | — |
