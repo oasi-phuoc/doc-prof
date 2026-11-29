@@ -169,6 +169,7 @@ function height(item: MathItem, a5: boolean, scale: number): number {
   const visual = item.logistiqueVisualExercise
   if (visual) {
     const prompt = 24 * lineCount(item.prompt ?? '', width * 1.2) * scale
+    if (visual.presentation === 'qcm-photos') return prompt + (a5 ? 106 : 146)
     if (a5) return 112 + prompt + visual.targets.reduce((sum, { text }) => sum + 6 + 20 * lineCount(text, width * .92) * scale, 0)
     const target = Math.max(...visual.targets.map(({ text }) => 20 * lineCount(text, width * .42) * scale))
     return 22 + prompt + visual.photos.length * (8 + Math.max(84, target))

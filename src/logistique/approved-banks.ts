@@ -296,6 +296,7 @@ import { illustratedWarehouseSafety } from './banks/module-405-theorie-illustree
 import { illustratedWarehouseOrganisation } from './banks/module-408-theorie-illustree-v044'
 import { reviewLogistiqueProcessWording } from './banks/flux-formulations-v045'
 import { illustrateAirTransportGlossary, illustratedAirTransport } from './banks/module-608-fret-illustre-v046'
+import { logistiquePhotoChoices } from './banks/qcm-photos-v047'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -838,6 +839,11 @@ const illustratedAirTransportPublication: LogistiquePublication = {
   }),
 }
 
+const photoChoicesPublication: LogistiquePublication = {
+  revision: 'logistique-qcm-photos-v047',
+  units: [...illustratedAirTransportPublication.units, ...logistiquePhotoChoices],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -964,6 +970,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedWarehouseOrganisationPublication,
   clearProcessWordingPublication,
   illustratedAirTransportPublication,
+  photoChoicesPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

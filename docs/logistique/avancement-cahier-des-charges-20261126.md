@@ -6,14 +6,14 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-fret-aerien-illustre-v046`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-qcm-photos-v047`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 913 notions sur 1 170 illustrées par une photo. Les thèmes 100 à 500 et les modules 601 à 608 sont complets. | Reprendre au 609. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les modules 105, 405, 408 et 608 proposent des tableaux de photos pour les notions comparables. | Relire les 124 listes des 42 autres cours repérés. Reprendre chaque groupe de puces qui se prête à une illustration. [Organisation de l’entrepôt](#théorie-illustrée-du-408--organisation-de-lentrepôt) |
-| Français clair des exercices | 6 645 énoncés existent en Normal et FALC en CFC, dont 5 201 utilisables en AFP. Il reste 1 974 énoncés distincts à relire, soit 762 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
-| Activités visuelles et évaluations | Les trois formats d’association ou de classement sont actifs, dont les trois exercices SGH du 105. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Enrichir les formats encore ouverts, notamment les QCM à choix illustrés. Étendre la couverture des trames et la sélection mixte d’une même activité. [Lots L1c à L1f](#avancement-par-lot). |
+| Français clair des exercices | 6 650 énoncés existent en Normal et FALC en CFC, dont 5 206 utilisables en AFP. Il reste 1 974 énoncés distincts à relire, soit 762 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Poursuivre les derniers calculs des dossiers v005 liés au cours (112). Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
+| Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre la banque de QCM illustrés et les trames d’histoire suivie. Ajouter la sélection mixte et les autres formats encore ouverts. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 
 Les compteurs se recalculent avec `node scripts/prepare-logistique-glossaire.mjs --audit` et `node scripts/report-logistique-exercise-coverage.mjs --wording`. Ajouter un thème ou des codes de module à la deuxième commande pour cibler un lot, par exemple `--wording 102 103`. Exécuter `npm run test:logistique` et contrôler dans Chromium les fiches concernées en A4 et en double A5. Reporter le résultat, la prochaine reprise et la révision dans ce suivi lors de chaque publication sur `origin/main`.
@@ -44,7 +44,7 @@ Appliquer la migration `0004_logistique_sessions.sql` avant de déployer l’API
 | L0 — Existant et inventaire | Réalisé | Les 9 thèmes et 80 modules CFC, les 7 thèmes et 63 modules AFP et les 715 types sont générés depuis la référence EPCAS. 540 déclarations source archivées, parmi lesquelles 149 références historiques exclues. L’[inventaire](inventaire-epcas.generated.json) repère 16 types sans déclaration en CFC et 7 en AFP. |
 | L1 — Générateur commun | Pilote actif | Sélecteurs communs, feuille, activités, élève, corrigé, grille, titres, impression, Libre générique et recettes versionnées. Les contrôles de catalogue empêchent les recettes incompatibles avec le diplôme ou mélangeant les diplômes. |
 | L1b — Sélection en Évaluation et Libre | Sélection active | Plusieurs sous-thèmes peuvent alimenter une activité en Évaluation. Le panneau Libre permet de rechercher des questions, consulter leurs corrigés, ajouter une sélection ou un lot et remplacer une question indépendante en conservant sa position et son barème. |
-| L1c et L1d — Édition et formats | Partiel | Libre édite les textes à trous, les tableaux, les lignes, les QCM, les vrai/faux, les associations textuelles, les frises, les décisions, les cas mixtes, les processus, les graphiques et les questions sur photo. Les associations photo–terme, photo–définition et le classement de photos sont actifs en vérification. Les modules 303, 406, 601 et 701 proposent des cas de lecture de document ou de correction d’erreurs. Le QCM à choix illustrés, les autres activités visuelles et les imports privés restent à couvrir. |
+| L1c et L1d — Édition et formats | Partiel | Libre édite les textes à trous, les tableaux, les lignes, les QCM, les vrai/faux, les associations textuelles, les frises, les décisions, les cas mixtes, les processus, les graphiques et les questions sur photo. Les associations photo–terme, photo–définition, les classements et les QCM à choix illustrés sont actifs en vérification. Les modules 303, 406, 601 et 701 proposent des lectures de document ou des corrections d’erreurs. Les autres activités visuelles et les imports privés restent à couvrir. |
 | L1e — Pagination et titres | A4 et double A5 vérifiés | Enchaînement des questions dans l’espace disponible, numérotation continue et sauts manuels. En double A5, les tableaux et listes longs se poursuivent ligne par ligne. Étendre la mesure aux réglages et aux contenus libres atypiques. |
 | V2.12 — Objectifs, aperçu et cours illustrés | Révision `logistique-references-v002` | 17 modules actifs préparés, avec 31 nouveaux schémas originaux en complément des 17 déjà publiés. Les anciens types et versions de banque restent accessibles aux recettes historiques. [Registre des figures et des introductions](preparation/references-illustrees-v002.json). |
 | L1f — Évaluation | Trois trames CFC et AFP | Réception et préparation avec les 303, 312 et 601. Inventaire, FIFO et préparation avec les 701, 406 et 601. Emballage et expédition avec les 602, 603 et 605. Les trames, barèmes, bilans, modèles et brouillons passent par les panneaux existants. L’extension des trames et la sélection mixte dans une activité restent à couvrir. |
@@ -300,6 +300,12 @@ La révision `logistique-glossaires-supports-manutention-v002` ajoute 54 défini
 
 ## Enrichissement des exercices
 
+### QCM à choix illustrés
+
+La révision `logistique-qcm-photos-v047` ajoute cinq questions aux deux diplômes. Les élèves repèrent le pictogramme de corrosion, le détecteur de fumée, le stockage en épis, la pesée d’un colis et son contrôle de sûreté. Le générateur propose trois images et mélange leur ordre. Le corrigé coche une seule réponse. Le mode Libre permet de remplacer les images, de corriger leur description et de choisir la bonne photo. Les fiches enregistrées conservent l’ordre des images et le corrigé. Les questions existent en Normal et FALC. [Questions et supports](../../src/logistique/banks/qcm-photos-v047.ts)
+
+Les 16 exports PDF passent en A4 et en double A5. La recette vérifie les exercices CFC et les évaluations AFP, ainsi que la mise à jour du corrigé en mode Libre. Les 67 tests de génération passent.
+
 ### Fondations — 100 à 110
 
 La révision `logistique-exercices-fondations-v003` ajoute 154 exercices corrigés, dont 55 calculs, 55 vérifications et 44 situations. Le CFC peut tirer les 154 unités. L’AFP en partage 132. Les énoncés prennent en compte les situations du cours, dont le transbordement, les propriétés des marchandises, la remise des déchets et les données de stock. [Banque Fondations](../../src/logistique/banks/fondations-exercices-v003.ts).
@@ -525,7 +531,9 @@ La révision `logistique-objectifs-formulations-v041` termine la double formulat
 
 La révision `logistique-flux-formulations-v045` termine le module 104, « Chaîne de processus ». Elle ajoute une formulation FALC à 35 exercices, dont 31 utilisables en AFP. Les 11 calculs, 13 vérifications et 11 mises en situation conservent leur énoncé normal, leurs données et leur corrigé. Les formulations FALC clarifient notamment le prix d’achat, les étapes de la chaîne, les opérations TTS et la séparation des flux. [Formulations du module 104](../../src/logistique/banks/flux-formulations-v045.ts)
 
-Le total atteint 6 645 exercices à deux formulations en CFC et 5 201 en AFP. La relecture des 1 974 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+Les 18 PDF élève et corrigé du module 104 passent en AFP et CFC, en A4 et en double A5. La marge minimale avant le pied de page est de 29,92 px.
+
+Avec les cinq QCM illustrés, le total atteint 6 650 exercices à deux formulations en CFC et 5 206 en AFP. La relecture des 1 974 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 

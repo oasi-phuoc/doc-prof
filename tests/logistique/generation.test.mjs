@@ -48,6 +48,7 @@ const { splitLogistiquePages } = load(root + '/src/logistique/pagination.ts')
 const { blockItemsForConfig } = load(root + '/src/components/generator/sheet-items.ts')
 const { pageForA5Half } = load(root + '/src/components/generator/sheet-format.ts')
 const { applyLogistiqueWording } = load(root + '/src/logistique/wording.ts')
+const { LOGISTIQUE_CORRECT_PHOTO, LOGISTIQUE_DISTRACTOR_PHOTO } = load(root + '/src/logistique/visual-exercises.ts')
 const { logistiqueArchiveImageAlias, logistiqueRasterImagePath } = load(root + '/src/logistique/archive-images.ts')
 
 function config(diploma, module, kind) {
@@ -1070,7 +1071,7 @@ test('les questions sur photo imposent un support élève et conservent leur pr�
 })
 
 test('les associations et classements gardent les paires en changeant de tirage et de formulation', () => {
-  const units = currentLogistiquePublication.units.filter((unit) => unit.visualExercise)
+  const units = currentLogistiquePublication.units.filter((unit) => unit.visualExercise && unit.visualExercise.presentation !== 'qcm-photos')
   assert.equal(new Set(units.map(({ visualExercise }) => visualExercise.presentation)).size, 3)
   for (const unit of units) {
     const { presentation, photos } = unit.visualExercise
@@ -1120,6 +1121,33 @@ test('les trois activités du 105 reprennent une fois chacun des neuf pictogramm
     }
     assert.equal(uses.length, 9)
     assert.deepEqual(uses.sort(), symbols.sort())
+  }
+})
+
+test('le QCM illustré mélange trois choix et garde une seule bonne photo après enregistrement', () => {
+  for (const diploma of ['CFC', 'AFP']) for (const module of ['105', '405', '408', '608']) {
+    for (const domain of [`logistique-${diploma.toLowerCase()}`, 'logistique-eva']) {
+      const page = { ...config(diploma, module, 'verification'), domain, logistiquePresentation: 'qcm-photos' }
+      const positions = new Set()
+      for (let seed = 1; seed <= 16; seed++) {
+        const [item] = generateLogistique(page, seed * 104729).items
+        const { photos } = item.logistiqueVisualExercise
+        assert.equal(photos.length, 3)
+        assert.equal(new Set(photos.map(({ src }) => src)).size, 3)
+        assert(photos.every(({ src, alt }) => alt && existsSync(root + '/public' + src)))
+        const correct = photos.findIndex(({ target }) => target === LOGISTIQUE_CORRECT_PHOTO)
+        positions.add(correct)
+        assert.equal(item.answer, `Photo ${'ABC'[correct]}`)
+        assert.equal(photos.filter(({ target }) => target === LOGISTIQUE_DISTRACTOR_PHOTO).length, 2)
+        const [saved] = freezeLogistiquePages([{ ...page, libreItems: [item] }], true)
+        assert(validLogistiquePages([saved]))
+        assert.deepEqual(buildPage(saved, 27).items, [item])
+        const invalid = { ...item, logistiqueVisualExercise: { ...item.logistiqueVisualExercise,
+          photos: photos.map((photo) => ({ ...photo, target: LOGISTIQUE_CORRECT_PHOTO })) } }
+        assert(!validLogistiquePages([{ ...saved, libreItems: [invalid] }]))
+      }
+      assert.equal(positions.size, 3)
+    }
   }
 })
 

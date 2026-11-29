@@ -254,7 +254,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     ...(logistics.kind === 'verification' ? [
       'qcm', 'qcm-multiple', 'vrai-faux', 'associer-textes',
       'lignes-simples', 'lignes-numerotees', 'sans-liste', 'avec-liste', 'identifier-photo', 'decrire-photo',
-      'associer-photos-termes', 'associer-photos-definitions', 'classer-photos',
+      'associer-photos-termes', 'associer-photos-definitions', 'classer-photos', 'qcm-photos',
     ] as const : []),
     'tableau-donnees', 'tableau-dates',
     ...(logistics.kind !== 'maths' ? [

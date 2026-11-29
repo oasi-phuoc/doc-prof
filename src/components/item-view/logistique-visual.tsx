@@ -1,5 +1,5 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
-import type { LogistiqueVisualExercise } from '@/logistique/visual-exercises'
+import { LOGISTIQUE_CORRECT_PHOTO, type LogistiqueVisualExercise } from '@/logistique/visual-exercises'
 import type { PreviewMode } from '@/math/types'
 
 export function LogistiqueVisualExerciseView({ exercise, mode }: {
@@ -8,6 +8,26 @@ export function LogistiqueVisualExerciseView({ exercise, mode }: {
 }) {
   const classification = exercise.presentation === 'classer-photos'
   const letters = 'ABC'
+  if (exercise.presentation === 'qcm-photos') {
+    return (
+      <ol className="logistique-photo-choices" aria-label="Choix illustrés">
+        {exercise.photos.map(({ src, alt, target }, index) => {
+          const correct = mode === 'answers' && target === LOGISTIQUE_CORRECT_PHOTO
+          return (
+            <li key={src}>
+              <WorksheetImage src={import.meta.env.BASE_URL + src.slice(1)} alt={alt} editable={false} applyOverrides={false} />
+              <span className="logistique-photo-choice-label">
+                <strong>{letters[index]}.</strong>
+                <span className={`oral-qcm-box${correct ? ' checked' : ''}`} aria-label={correct ? 'Bonne réponse' : undefined}>
+                  {correct ? '✓' : null}
+                </span>
+              </span>
+            </li>
+          )
+        })}
+      </ol>
+    )
+  }
   return (
     <div className={`logistique-visual-grid${classification ? ' is-classification' : ''}`}>
       <ol className="logistique-visual-photos" aria-label="Photos numérotées">

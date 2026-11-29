@@ -167,6 +167,7 @@ export const logistiquePresentationLabels = {
   'associer-photos-termes': 'Association de photos et de termes',
   'associer-photos-definitions': 'Association de photos et de définitions',
   'classer-photos': 'Classement de photos',
+  'qcm-photos': 'QCM à choix illustrés',
   'cas-mixte': 'Cas mixte',
 } as const satisfies Record<LogistiquePresentation, string>
 
