@@ -11031,28 +11031,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Contour très fin d’une goutte posée, petite réserve claire en haut à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-2.webp",
+        "alt": "Contour pâle d’une goutte allongée, avec une zone blanche réservée en haut à gauche."
       },
       {
-        "brief": "Contour de « Goutte et éclat de lumière » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-3.webp",
+        "alt": "Le contour du côté éclairé est atténué. Une gomme est posée à gauche de la goutte."
       },
       {
-        "brief": "Bord supérieur un peu sombre et reflet ponctuel blanc, bas presque transparent."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-4.webp",
+        "alt": "Le bord intérieur du haut est grisé, autour d’un reflet blanc. Le bas est clair."
       },
       {
-        "brief": "Goutte avec un reflet franc en haut et une zone douce réfléchie en bas."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-5.webp",
+        "alt": "Contour plus foncé à droite. Un reflet blanc en haut et un reflet diffus dans le bas."
       },
       {
-        "brief": "Goutte avec ombre minuscule et reflet blanc, bien posée sur la surface."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-6.webp",
+        "alt": "Une courte ombre floue s’étend vers la droite. Un fin bord blanc reste visible en bas."
       },
       {
-        "brief": "Photo rapprochée de « Goutte et éclat de lumière », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-7.webp",
+        "alt": "Le gris est plus fort au contact du sol. Le brouillon des trois valeurs sert de repère."
       },
       {
-        "brief": "Photo finale de « Goutte et éclat de lumière », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-goutte/etape-8.webp",
+        "alt": "Goutte dessinée au crayon avec un reflet clair en haut à gauche et une courte ombre à droite."
       }
     ]
   },
@@ -11082,28 +11090,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Palette avec pigment bleu sur un côté et quatre petites flaques claires."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-1.webp",
+        "alt": "Palette avec pigment bleu sur un côté et quatre petites flaques claires."
       },
       {
-        "brief": "Quatre mélanges du bleu pâle au bleu soutenu sur la même palette."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-2.webp",
+        "alt": "Quatre mélanges du bleu pâle au bleu soutenu sur la même palette."
       },
       {
-        "brief": "Quatre essais séchés côte à côte avec des différences de valeur bien lisibles."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-3.webp",
+        "alt": "Quatre essais séchés côte à côte avec des différences de valeur bien lisibles."
       },
       {
-        "brief": "Première colline pâle, sans aucune autre crête."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-4.webp",
+        "alt": "Première colline pâle, sans aucune autre crête."
       },
       {
-        "brief": "Deux crêtes nettement visibles, deuxième un peu plus bleue."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-5.webp",
+        "alt": "Deux crêtes nettement visibles, deuxième un peu plus bleue."
       },
       {
-        "brief": "Trois formes superposées aux contours secs, même gamme bleue."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-6.webp",
+        "alt": "Trois formes superposées aux contours secs, même gamme bleue."
       },
       {
-        "brief": "Quatrième colline bleue foncée limitée au premier plan."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-7.webp",
+        "alt": "Quatrième colline bleue foncée limitée au premier plan."
       },
       {
-        "brief": "Lavis sec, feuille entière et quatre collines bleues qui s’éclaircissent vers le fond."
+        "src": "/lib/images/acm/peinture-lavis-colline/etape-8.webp",
+        "alt": "Lavis sec, feuille entière et quatre collines bleues qui s’éclaircissent vers le fond."
       }
     ]
   },
@@ -11132,28 +11148,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Assiette avec flaque rose, flaque verte et zone d’eau sans pigment."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-1.webp",
+        "alt": "Assiette avec flaque rose, flaque verte et zone d’eau sans pigment."
       },
       {
-        "brief": "Cercle d’eau qui brille sur la feuille mate, pinceau retiré."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-2.webp",
+        "alt": "Une zone d’eau ronde brille sur le papier. Le reste de la feuille est sec."
       },
       {
-        "brief": "Rose qui se diffuse depuis le centre à l’intérieur du cercle humide."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-3.webp",
+        "alt": "Rose qui se diffuse depuis le centre à l’intérieur du cercle humide."
       },
       {
-        "brief": "Fleur ronde avec côté droit plus pigmenté et bord gauche doux."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-4.webp",
+        "alt": "Fleur ronde avec côté droit plus pigmenté et bord gauche doux."
       },
       {
-        "brief": "Trois fleurs séparées, chacune avec une auréole légère différente."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-5.webp",
+        "alt": "Trois fleurs séparées, chacune avec une auréole légère différente."
       },
       {
-        "brief": "Papier sec avec trois ronds roses et pinceau vert au bord, sans tige encore."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-6.webp",
+        "alt": "Papier sec avec trois ronds roses et pinceau vert au bord, sans tige encore."
       },
       {
-        "brief": "Trois tiges et deux feuilles nettes contrastent avec les contours diffus des fleurs."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-7.webp",
+        "alt": "Trois tiges et deux feuilles nettes contrastent avec les contours diffus des fleurs."
       },
       {
-        "brief": "Bouquet final sec, contours diffus en rose et tiges fines en vert."
+        "src": "/lib/images/acm/peinture-fleurs-humide/etape-8.webp",
+        "alt": "Bouquet final sec, contours diffus en rose et tiges fines en vert."
       }
     ]
   },
@@ -11183,28 +11207,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Deux feuilles et un seul essai de coup horizontal bleu sur le brouillon."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-1.webp",
+        "alt": "Deux feuilles et un seul essai de coup horizontal bleu sur le brouillon."
       },
       {
-        "brief": "Deux flaques bleues séparées et nettement différentes."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-2.webp",
+        "alt": "Deux flaques bleues séparées et nettement différentes."
       },
       {
-        "brief": "Première bande foncée au bas de la feuille, brillant humide encore visible."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-3.webp",
+        "alt": "Première bande foncée au bas de la feuille, brillant humide encore visible."
       },
       {
-        "brief": "Deux bandes humides se joignent et leur jonction commence à se fondre."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-4.webp",
+        "alt": "Deux bandes humides se joignent et leur jonction commence à se fondre."
       },
       {
-        "brief": "Dégradé continu de trois passages, partie supérieure presque blanche."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-5.webp",
+        "alt": "Dégradé continu de trois passages, partie supérieure presque blanche."
       },
       {
-        "brief": "Lavis sec continu, pinceau et petite flaque foncée prête à côté."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-6.webp",
+        "alt": "Lavis sec continu, pinceau et petite flaque foncée prête à côté."
       },
       {
-        "brief": "Trois reflets courts et nets au premier plan, lignes interrompues."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-7.webp",
+        "alt": "Trois reflets courts et nets au premier plan, lignes interrompues."
       },
       {
-        "brief": "Rivière sèche avec dégradé et reflets au premier plan, feuille entière."
+        "src": "/lib/images/acm/peinture-degrade-bleu-eau/etape-8.webp",
+        "alt": "Rivière sèche avec dégradé et reflets au premier plan, feuille entière."
       }
     ]
   },
@@ -11234,28 +11266,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Court échantillon bleu sur un coin de brouillon."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-1.webp",
+        "alt": "Court échantillon bleu sur un coin de brouillon."
       },
       {
-        "brief": "Morceau de papier froissé, un bout large et un bout pointu."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-2.webp",
+        "alt": "Morceau de papier froissé, un bout large et un bout pointu."
       },
       {
-        "brief": "Lavis régulier dans les deux tiers supérieurs, partie basse blanche."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-3.webp",
+        "alt": "Lavis régulier dans les deux tiers supérieurs, partie basse blanche."
       },
       {
-        "brief": "Premier nuage clair avec bord doux, papier déjà teinté au doigt."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-4.webp",
+        "alt": "Premier nuage clair à gauche dans le lavis bleu. Le papier absorbant est posé à côté."
       },
       {
-        "brief": "Deux nuages de tailles distinctes avec zones plus claires soulevées."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-5.webp",
+        "alt": "Deux nuages de tailles distinctes avec zones plus claires soulevées."
       },
       {
-        "brief": "Ciel nuageux sec, ligne de côte ajoutée à l’horizon."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-6.webp",
+        "alt": "Ciel nuageux sec, ligne de côte ajoutée à l’horizon."
       },
       {
-        "brief": "Mer bleue indépendante, petit filet de lumière horizontal."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-7.webp",
+        "alt": "Mer bleue indépendante, petit filet de lumière horizontal."
       },
       {
-        "brief": "Ciel et mer finis, nuages sans peinture blanche, texture d’aquarelle naturelle."
+        "src": "/lib/images/acm/peinture-reserves-eau/etape-8.webp",
+        "alt": "Ciel et mer finis, nuages sans peinture blanche, texture d’aquarelle naturelle."
       }
     ]
   },
@@ -11285,28 +11325,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Trois silhouettes de maisons légères, pas de couleur pour l’instant."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-1.webp",
+        "alt": "Trois silhouettes de maisons légères, pas de couleur pour l’instant."
       },
       {
-        "brief": "Assiette avec trois doses de bleu et une réserve de blanc."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-2.webp",
+        "alt": "Assiette avec trois doses de bleu et une réserve de blanc."
       },
       {
-        "brief": "Trois tons bleu foncé, moyen, clair et reste de blanc à part."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-3.webp",
+        "alt": "Trois tons bleu foncé, moyen, clair et reste de blanc à part."
       },
       {
-        "brief": "Grande façade bleue opaque, deux autres au crayon."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-4.webp",
+        "alt": "Grande façade bleue opaque, deux autres au crayon."
       },
       {
-        "brief": "Deux maisons peintes avec écart blanc, troisième en contours."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-5.webp",
+        "alt": "Deux maisons peintes avec écart blanc, troisième en contours."
       },
       {
-        "brief": "Trois façades opaques, du clair au foncé, espace entre chacune."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-6.webp",
+        "alt": "Trois façades opaques, du clair au foncé, espace entre chacune."
       },
       {
-        "brief": "Trois paires de fenêtres claires sur le bleu mat."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-7.webp",
+        "alt": "Trois paires de fenêtres claires sur le bleu mat."
       },
       {
-        "brief": "Tableau fini avec trois façades mates et fenêtres blanches régulières."
+        "src": "/lib/images/acm/peinture-gouache-tons/etape-8.webp",
+        "alt": "Trois maisons de trois bleus, séparées par du papier blanc. Chacune a deux fenêtres claires."
       }
     ]
   },
@@ -11337,28 +11385,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Pomme rouge éclairée à gauche et feuille vierge à droite sur la même table."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-1.webp",
+        "alt": "Pomme rouge éclairée à gauche et feuille vierge à droite sur la même table."
       },
       {
-        "brief": "Dessin léger d’une pomme, silhouette entière et tige sans couleur."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-2.webp",
+        "alt": "Dessin léger d’une pomme, silhouette entière et tige sans couleur."
       },
       {
-        "brief": "Trois mélanges bien séparés : rouge foncé, rouge moyen et orangé clair."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-3.webp",
+        "alt": "Trois mélanges bien séparés : rouge foncé, rouge moyen et orangé clair."
       },
       {
-        "brief": "Pomme uniformément rouge, tige au crayon."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-4.webp",
+        "alt": "Pomme uniformément rouge, tige au crayon."
       },
       {
-        "brief": "Rouge brun à droite, transitions visibles mais non dures."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-5.webp",
+        "alt": "Rouge brun à droite, transitions visibles mais non dures."
       },
       {
-        "brief": "Trois valeurs distinctes, lumière en haut à gauche."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-6.webp",
+        "alt": "Trois valeurs distinctes, lumière en haut à gauche."
       },
       {
-        "brief": "Tige brune et petite ombre au sol côté opposé à la lumière."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-7.webp",
+        "alt": "Tige brune et petite ombre au sol côté opposé à la lumière."
       },
       {
-        "brief": "Pomme finie avec reflet court, quatre transitions de valeur et ombre portée."
+        "src": "/lib/images/acm/peinture-pomme-couleurs/etape-8.webp",
+        "alt": "Pomme finie avec reflet court, quatre transitions de valeur et ombre portée."
       }
     ]
   },
@@ -11388,28 +11444,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Deux mélanges verts distincts sur palette, pinceau à côté."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-1.webp",
+        "alt": "Deux mélanges verts distincts sur palette, pinceau à côté."
       },
       {
-        "brief": "Feuille blanche et bande de sol vert clair sans herbes."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-2.webp",
+        "alt": "Feuille blanche et bande de sol vert clair sans herbes."
       },
       {
-        "brief": "Main essuyant les soies, petite charge verte seulement à leur bout."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-3.webp",
+        "alt": "Les soies du pinceau essuyé touchent le brouillon. Seule leur pointe est verte."
       },
       {
-        "brief": "Trois essais dont le dernier présente de fines traces discontinues."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-4.webp",
+        "alt": "Trois essais dont le dernier présente de fines traces discontinues."
       },
       {
-        "brief": "Premier rang d’herbes fines avec extrémités pointues."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-5.webp",
+        "alt": "Premier rang d’herbes fines avec extrémités pointues."
       },
       {
-        "brief": "Deux hautes touffes et des zones de papier restées libres."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-6.webp",
+        "alt": "Deux hautes touffes et des zones de papier restées libres."
       },
       {
-        "brief": "Reflets clairs discrets sur les herbes, traits foncés encore visibles."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-7.webp",
+        "alt": "Reflets clairs discrets sur les herbes, traits foncés encore visibles."
       },
       {
-        "brief": "Herbes finies sur papier mat, texture des soies visible au premier plan."
+        "src": "/lib/images/acm/peinture-traits-secs-herbes/etape-8.webp",
+        "alt": "Herbes finies sur papier mat, texture des soies visible au premier plan."
       }
     ]
   },
@@ -11439,28 +11503,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille-guide visible à travers une seule pochette plastique propre."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-1.webp",
+        "alt": "Feuille-guide visible à travers une seule pochette plastique propre."
       },
       {
-        "brief": "Trois traits verts humides sur la pochette, aucune fleur."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-2.webp",
+        "alt": "Trois traits verts humides sur la pochette, aucune fleur."
       },
       {
-        "brief": "Jardin peint sur plastique, petites formes espacées."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-3.webp",
+        "alt": "Jardin peint sur plastique, petites formes espacées."
       },
       {
-        "brief": "Un bord du papier repose, l’autre est tenu au-dessus de la matrice."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-4.webp",
+        "alt": "Le bord bas de la feuille repose sur la pochette peinte. Le bord opposé est encore levé."
       },
       {
-        "brief": "Paume à plat sur le papier, bords alignés sur le rectangle peint."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-5.webp",
+        "alt": "Paume à plat sur le papier, bords alignés sur le rectangle peint."
       },
       {
-        "brief": "Impression en train de se détacher, motif inversé par rapport au plastique."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-6.webp",
+        "alt": "La feuille soulevée montre trois fleurs imprimées en miroir. La peinture restante apparaît sur la pochette."
       },
       {
-        "brief": "Impression à plat d’un côté, pochette nettoyée de l’autre."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-7.webp",
+        "alt": "Impression à plat d’un côté, pochette nettoyée de l’autre."
       },
       {
-        "brief": "Monotype sec avec trois fleurs et variations naturelles de transfert."
+        "src": "/lib/images/acm/peinture-monotype-pochette/etape-8.webp",
+        "alt": "Monotype sec avec trois fleurs et variations naturelles de transfert."
       }
     ]
   },
@@ -11490,28 +11562,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Trois tampons de carton marqués par leur longueur relative, bords droits."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-1.webp",
+        "alt": "Trois tampons de carton marqués par leur longueur relative, bords droits."
       },
       {
-        "brief": "Bord du carton bleu sur sa tranche uniquement, faces propres."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-2.webp",
+        "alt": "Bord du carton bleu sur sa tranche uniquement, faces propres."
       },
       {
-        "brief": "Premier essai de ligne et un deuxième plus net à côté."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-3.webp",
+        "alt": "Premier essai de ligne et un deuxième plus net à côté."
       },
       {
-        "brief": "Deux longs traits verticaux parallèles et hauts, espace vide au milieu."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-4.webp",
+        "alt": "Deux longs traits verticaux parallèles et hauts, espace vide au milieu."
       },
       {
-        "brief": "Une façade haute fermée en haut et deux silhouettes plus basses."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-5.webp",
+        "alt": "Une façade haute fermée en haut et deux silhouettes plus basses."
       },
       {
-        "brief": "Trois maisons aux traits bleus imprimés, toits simples."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-6.webp",
+        "alt": "Trois maisons aux traits bleus imprimés, toits simples."
       },
       {
-        "brief": "Trait jaune net à l’intérieur d’une maison sèche, carton tenu par le haut."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-7.webp",
+        "alt": "De premiers traits jaunes figurent les fenêtres. La tranche du carton utilisée est jaune."
       },
       {
-        "brief": "Ville terminée, lignes bleues et fenêtres jaunes imprimées, sans tracé au crayon."
+        "src": "/lib/images/acm/peinture-tampon-carton-lignes/etape-8.webp",
+        "alt": "Ville terminée, lignes bleues et fenêtres jaunes imprimées, sans tracé au crayon."
       }
     ]
   },
@@ -11543,28 +11623,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Rouleau vu de côté et trois bandelettes identiques mesurées."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-1.webp",
+        "alt": "Rouleau vu de côté et trois bandelettes identiques mesurées."
       },
       {
-        "brief": "Première bague collée en relief autour du tube."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-2.webp",
+        "alt": "Première bague collée en relief autour du tube."
       },
       {
-        "brief": "Trois bagues équidistantes en relief sur le tube sec, raccords presque invisibles."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-3.webp",
+        "alt": "Trois bagues équidistantes en relief sur le tube sec, raccords presque invisibles."
       },
       {
-        "brief": "Tranches externes des trois bagues colorées, reste du tube sec."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-4.webp",
+        "alt": "Tranches externes des trois bagues colorées, reste du tube sec."
       },
       {
-        "brief": "Trois lignes parallèles testées, pas d’aplat entre elles."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-5.webp",
+        "alt": "Trois lignes parallèles testées, pas d’aplat entre elles."
       },
       {
-        "brief": "Frise de trois traits commençant au bord gauche, tube en cours de roulement."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-6.webp",
+        "alt": "Trois lignes imprimées à gauche. Le tube est montré au bout des lignes, perpendiculaire à la frise."
       },
       {
-        "brief": "Deux segments de frise alignés avec une courte pause blanche."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-7.webp",
+        "alt": "Deux segments de frise alignés avec une courte pause blanche."
       },
       {
-        "brief": "Frise sèche avec texture d’impression, rouleau fabriqué à côté en entier."
+        "src": "/lib/images/acm/peinture-tampon-rouleau/etape-8.webp",
+        "alt": "Frise sèche avec texture d’impression, rouleau fabriqué à côté en entier."
       }
     ]
   },
@@ -11594,34 +11682,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier saumon pâle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier saumon pâle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier saumon pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-3.webp",
+        "alt": "Morceaux de papier saumon pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Dunes au lever du soleil », montrer une dune de papier beige clair avec une bosse basse à gauche par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une dune beige qui monte un peu à gauche."
       },
       {
-        "brief": "Montage à sec avec une dune ocre large de 15 cm, plus haute à droite au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-5.webp",
+        "alt": "Le plan du milieu montre une dune ocre plus haute à droite. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une bande brune plus foncée au bord du bas, aux bords arrondis au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-6.webp",
+        "alt": "Au premier plan, une bande brune aux courbes basses. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Dunes au lever du soleil » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Dunes au lever du soleil ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Dunes au lever du soleil ». Même papier, mêmes positions et mêmes couleurs. Déchire un petit rond orange et colle-le sur le ciel juste au-dessus de la première dune. Ajoute trois petites touffes brunes sur la dune proche."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-9.webp",
+        "alt": "Détail ajouté au paysage : un soleil orange et trois touffes brunes."
       },
       {
-        "brief": "Paysage « Dunes au lever du soleil » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-dunes/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec un soleil orange et trois touffes brunes."
       }
     ]
   },
@@ -11651,34 +11749,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier gris bleuté clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier gris bleuté clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier gris bleuté clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-3.webp",
+        "alt": "Morceaux de papier gris bleuté clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Lac bleu sous les sommets », montrer une chaîne grise aux trois sommets pointus par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une chaîne grise à trois sommets."
       },
       {
-        "brief": "Montage à sec avec une bande de lac bleu moyen presque horizontale, avec bords déchirés en longues lignes au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-5.webp",
+        "alt": "Le plan du milieu montre une bande bleue presque horizontale. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une rive vert foncé qui couvre le bas et remonte sur le côté droit au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-6.webp",
+        "alt": "Au premier plan, une rive vert foncé qui remonte à droite. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Lac bleu sous les sommets » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Lac bleu sous les sommets ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Lac bleu sous les sommets ». Même papier, mêmes positions et mêmes couleurs. Déchire deux minces bandes bleu pâle. Place-les horizontalement dans le lac pour les reflets."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-9.webp",
+        "alt": "Détail ajouté au paysage : deux reflets en papier bleu pâle."
       },
       {
-        "brief": "Paysage « Lac bleu sous les sommets » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-lac-montagne/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec deux reflets en papier bleu pâle."
       }
     ]
   },
@@ -11708,34 +11816,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier bleu très clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier bleu très clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier bleu très clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-3.webp",
+        "alt": "Morceaux de papier bleu très clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Cascade entre deux rochers », montrer deux crêtes grises de tailles différentes avec un passage au milieu par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, deux crêtes grises qui laissent un passage."
       },
       {
-        "brief": "Montage à sec avec une bande blanche verticale de 3 cm qui traverse le passage et s’élargit en bas au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-5.webp",
+        "alt": "Le plan du milieu montre une bande blanche verticale qui s’élargit dans le bassin. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer deux gros rochers gris foncé qui encadrent le pied de la cascade au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-6.webp",
+        "alt": "Au premier plan, deux rochers gris foncé. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Cascade entre deux rochers » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Cascade entre deux rochers ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Cascade entre deux rochers ». Même papier, mêmes positions et mêmes couleurs. Ajoute trois petits éclats de blanc dans le bassin du bas. Laisse la chute blanche continue en haut."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-9.webp",
+        "alt": "Détail ajouté au paysage : trois éclats de papier blanc dans le bassin."
       },
       {
-        "brief": "Paysage « Cascade entre deux rochers » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-cascade/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec trois éclats de papier blanc dans le bassin."
       }
     ]
   },
@@ -11765,34 +11883,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier lilas clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier lilas clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier lilas clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-3.webp",
+        "alt": "Morceaux de papier lilas clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Banquise et morceaux de glace », montrer deux triangles bleu pâle irréguliers au-dessus d’une bande d’eau sombre par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, deux triangles bleu pâle derrière une eau sombre."
       },
       {
-        "brief": "Montage à sec avec une bande bleu moyen occupant le milieu de l’image au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-5.webp",
+        "alt": "Le plan du milieu montre une bande de papier bleu moyen. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer trois plaques blanches inégales, une grande près du bas et deux petites plus haut au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-6.webp",
+        "alt": "Au premier plan, trois morceaux de glace blancs de tailles différentes. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Banquise et morceaux de glace » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Banquise et morceaux de glace ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Banquise et morceaux de glace ». Même papier, mêmes positions et mêmes couleurs. Arrache deux morceaux bleu clair aux bords anguleux. Colle-les près des petits glaçons sans les recouvrir entièrement."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-9.webp",
+        "alt": "Détail ajouté au paysage : deux petits morceaux bleu clair au bord des glaces."
       },
       {
-        "brief": "Paysage « Banquise et morceaux de glace » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-banquise/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec deux petits morceaux bleu clair au bord des glaces."
       }
     ]
   },
@@ -11822,34 +11950,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier bleu pâle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier bleu pâle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier bleu pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-3.webp",
+        "alt": "Morceaux de papier bleu pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Prairie de hautes herbes », montrer un patchwork de deux champs verts clairs au loin, en bandes horizontales par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, deux champs de papier vert clair."
       },
       {
-        "brief": "Montage à sec avec deux collines de papier vert moyen au bord ondulé au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-5.webp",
+        "alt": "Le plan du milieu montre deux collines vertes. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une bande vert foncé frangée par petites déchirures verticales, plus haute près des bords au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-6.webp",
+        "alt": "Au premier plan, une frange de hautes herbes vert foncé. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Prairie de hautes herbes » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Prairie de hautes herbes ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Prairie de hautes herbes ». Même papier, mêmes positions et mêmes couleurs. Déchire cinq petits points jaunes et pose-les parmi les franges au premier plan."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-9.webp",
+        "alt": "Détail ajouté au paysage : cinq petites fleurs jaunes dans les herbes."
       },
       {
-        "brief": "Paysage « Prairie de hautes herbes » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-hautes-herbes/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec cinq petites fleurs jaunes dans les herbes."
       }
     ]
   },
@@ -11879,34 +12017,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier gris perle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier gris perle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier gris perle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-3.webp",
+        "alt": "Morceaux de papier gris perle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Falaise sur la mer », montrer une bande bleue unie sous un horizon presque droit par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une bande de mer bleue sous l’horizon."
       },
       {
-        "brief": "Montage à sec avec une grande pente ocre qui descend depuis la gauche vers la mer au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-5.webp",
+        "alt": "Le plan du milieu montre une falaise ocre à gauche. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une bande de papier brun foncé qui remonte le long du bord gauche et dessine la roche proche au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-6.webp",
+        "alt": "Au premier plan, une couche brune qui remonte à gauche. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Falaise sur la mer » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Falaise sur la mer ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Falaise sur la mer ». Même papier, mêmes positions et mêmes couleurs. Glisse deux filets blancs le long du pied de la falaise pour l’écume."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-9.webp",
+        "alt": "Détail ajouté au paysage : deux filets blancs au pied de la falaise."
       },
       {
-        "brief": "Paysage « Falaise sur la mer » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-cote-falaise/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec deux filets blancs au pied de la falaise."
       }
     ]
   },
@@ -11936,34 +12084,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier pêche clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier pêche clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier pêche clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-3.webp",
+        "alt": "Morceaux de papier pêche clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Volcan et coulée rouge », montrer un relief gris pâle et bas qui relie les deux côtés par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, un relief bas de papier gris."
       },
       {
-        "brief": "Montage à sec avec un cône gris foncé déchiré en deux pentes et ouvert en haut au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-5.webp",
+        "alt": "Le plan du milieu montre un cône foncé ouvert au sommet. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une longue coulée rouge sombre irrégulière, en partant du sommet vers le milieu bas au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-6.webp",
+        "alt": "Au premier plan, une longue coulée rouge sombre. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Volcan et coulée rouge » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Volcan et coulée rouge ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Volcan et coulée rouge ». Même papier, mêmes positions et mêmes couleurs. Déchire de petits éclats orange. Pose-les au centre de la coulée avec quelques intervalles."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-9.webp",
+        "alt": "Détail ajouté au paysage : de petits éclats orange dans la coulée."
       },
       {
-        "brief": "Paysage « Volcan et coulée rouge » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-volcan/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec de petits éclats orange dans la coulée."
       }
     ]
   },
@@ -11993,34 +12151,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier bleu très pâle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier bleu très pâle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier bleu très pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-3.webp",
+        "alt": "Morceaux de papier bleu très pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Delta et bras d’eau », montrer une bande de mer bleu vif au tiers supérieur par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une bande de mer bleue."
       },
       {
-        "brief": "Montage à sec avec un grand papier sable qui monte vers la mer et forme trois pointes au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-5.webp",
+        "alt": "Le plan du milieu montre un papier sable à trois pointes. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer deux bras d’eau bleus en Y qui traversent le sable et s’élargissent vers la mer au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-6.webp",
+        "alt": "Au premier plan, deux bras d’eau bleus qui forment un Y. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Delta et bras d’eau » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Delta et bras d’eau ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Delta et bras d’eau ». Même papier, mêmes positions et mêmes couleurs. Déchire de petites îles de couleur sable entre les deux bras. Donne plus de largeur aux îles proches."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-9.webp",
+        "alt": "Détail ajouté au paysage : des îlots de sable entre les bras d’eau."
       },
       {
-        "brief": "Paysage « Delta et bras d’eau » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-delta/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec des îlots de sable entre les bras d’eau."
       }
     ]
   },
@@ -12050,34 +12218,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier bleu gris clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier bleu gris clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier bleu gris clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-3.webp",
+        "alt": "Morceaux de papier bleu gris clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Pâturages et haies », montrer trois bandes de pré claires au bord légèrement incliné par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, trois bandes de pré claires."
       },
       {
-        "brief": "Montage à sec avec une pente verte moyenne qui cache une partie des prés hauts au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-5.webp",
+        "alt": "Le plan du milieu montre une pente de papier vert moyen. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer deux bandes vert sombre assez irrégulières pour les haies en bas au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-6.webp",
+        "alt": "Au premier plan, deux bandes vert foncé pour les haies. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Pâturages et haies » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Pâturages et haies ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Pâturages et haies ». Même papier, mêmes positions et mêmes couleurs. Déchire trois morceaux crème très petits pour des moutons lointains. Colle-les dans un pré clair."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-9.webp",
+        "alt": "Détail ajouté au paysage : trois petits moutons crème dans le pré clair."
       },
       {
-        "brief": "Paysage « Pâturages et haies » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-paturage/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec trois petits moutons crème dans le pré clair."
       }
     ]
   },
@@ -12107,34 +12285,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier mauve pâle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier mauve pâle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier mauve pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-3.webp",
+        "alt": "Morceaux de papier mauve pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Marais aux roseaux déchirés », montrer une bande grise étroite pour la rive éloignée par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une rive grise étroite."
       },
       {
-        "brief": "Montage à sec avec un marais de deux papiers bleu et vert qui se chevauchent horizontalement au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-5.webp",
+        "alt": "Le plan du milieu montre deux bandes bleue et verte qui se chevauchent. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une frange de hautes herbes déchirées dans du papier vert foncé au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-6.webp",
+        "alt": "Au premier plan, des roseaux de papier vert foncé. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Marais aux roseaux déchirés » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Marais aux roseaux déchirés ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Marais aux roseaux déchirés ». Même papier, mêmes positions et mêmes couleurs. Ajoute trois petits rectangles bruns au haut des tiges pour les épis."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-9.webp",
+        "alt": "Détail ajouté au paysage : trois épis bruns au sommet des tiges."
       },
       {
-        "brief": "Paysage « Marais aux roseaux déchirés » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-marais/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec trois épis bruns au sommet des tiges."
       }
     ]
   },
@@ -12164,34 +12352,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier crème légèrement rosé est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier crème légèrement rosé est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier crème légèrement rosé aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-3.webp",
+        "alt": "Morceaux de papier crème légèrement rosé aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Verger en trois distances », montrer une mince bande vert clair avec de petites bosses de feuillage par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une mince bande de feuillage vert clair."
       },
       {
-        "brief": "Montage à sec avec deux arbres de papier vert moyen d’environ 5 cm de hauteur, décalés l’un par rapport à l’autre au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-5.webp",
+        "alt": "Le plan du milieu montre deux arbres moyens, décalés. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer un grand tronc brun à gauche, coiffé d’une cime de papier vert foncé au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-6.webp",
+        "alt": "Au premier plan, un grand arbre au tronc brun à gauche. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Verger en trois distances » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Verger en trois distances ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Verger en trois distances ». Même papier, mêmes positions et mêmes couleurs. Déchire cinq petits disques rouges. Colle-les uniquement sur l’arbre proche."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-9.webp",
+        "alt": "Détail ajouté au paysage : cinq pommes rouges sur le grand arbre."
       },
       {
-        "brief": "Paysage « Verger en trois distances » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-pommier/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec cinq pommes rouges sur le grand arbre."
       }
     ]
   },
@@ -12221,34 +12419,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier gris mauve est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier gris mauve est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier gris mauve aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-3.webp",
+        "alt": "Morceaux de papier gris mauve aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Pentes après la pluie », montrer une colline verte pâle qui cache le bord bas du ciel par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une colline vert pâle."
       },
       {
-        "brief": "Montage à sec avec deux pentes plus bleues, montées l’une derrière l’autre au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-5.webp",
+        "alt": "Le plan du milieu montre deux pentes bleu-vert superposées. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une mare bleu foncé et une bordure de terre brune en bas au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-6.webp",
+        "alt": "Au premier plan, de la terre brune et une mare bleue. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Pentes après la pluie » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Pentes après la pluie ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Pentes après la pluie ». Même papier, mêmes positions et mêmes couleurs. Déchire trois courtes bandes colorées en arc. Colle-les au-dessus des pentes et arrête leurs extrémités au bord de la colline."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-9.webp",
+        "alt": "Détail ajouté au paysage : trois arcs colorés au-dessus des pentes."
       },
       {
-        "brief": "Paysage « Pentes après la pluie » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-arc-en-ciel/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec trois arcs colorés au-dessus des pentes."
       }
     ]
   },
@@ -12278,34 +12486,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier violet très pâle est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier violet très pâle est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier violet très pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-3.webp",
+        "alt": "Morceaux de papier violet très pâle aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Toits d’une ville lointaine », montrer une bande gris mauve découpée par déchirures en huit petites marches par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une bande gris mauve en marches."
       },
       {
-        "brief": "Montage à sec avec trois morceaux bleu nuit en forme de toits triangulaires et bas droits au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-5.webp",
+        "alt": "Le plan du milieu montre trois toits triangulaires bleu nuit. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer deux grands toits bruns avec bords déchirés qui cachent le bas des toits du milieu au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-6.webp",
+        "alt": "Au premier plan, deux grands toits bruns. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Toits d’une ville lointaine » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Toits d’une ville lointaine ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Toits d’une ville lointaine ». Même papier, mêmes positions et mêmes couleurs. Déchire quatre petits rectangles crème. Colle-les sur les grands toits pour suggérer des fenêtres éclairées."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-9.webp",
+        "alt": "Détail ajouté au paysage : quatre petites fenêtres crème."
       },
       {
-        "brief": "Paysage « Toits d’une ville lointaine » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-ville-toits/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec quatre petites fenêtres crème."
       }
     ]
   },
@@ -12335,34 +12553,44 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille A4 et chutes classées par plan. Le fond en papier bleu clair est posé à part et le support reste vierge."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-1.webp",
+        "alt": "Feuille A4 et chutes classées par plan. Le fond en papier bleu clair est posé à part et le support reste vierge."
       },
       {
-        "brief": "Gros plan des doigts qui tirent une bande, une courbe d’essai à côté. Les fibres des bords sont visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-gestes/etape-2-dechirer-le-papier.webp",
+        "alt": "Deux mains tirent une bande de papier blanc près du bord. Une déchirure courbe est posée à côté."
       },
       {
-        "brief": "Morceaux de papier bleu clair aux bords irréguliers couvrant le haut du support, encore sans colle."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-3.webp",
+        "alt": "Morceaux de papier bleu clair aux bords irréguliers couvrant le haut du support, encore sans colle."
       },
       {
-        "brief": "Dans le haut du support de « Baie et plage vue d’en haut », montrer une zone de bleu plus foncé en haut pour la mer profonde par-dessus le bas du ciel."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-4.webp",
+        "alt": "Au-dessus du bord bas du ciel, une bande bleu foncé pour la mer profonde."
       },
       {
-        "brief": "Montage à sec avec une grande courbe turquoise qui s’élargit le long de la côte au milieu. Le bord du fond reste visible derrière."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-5.webp",
+        "alt": "Le plan du milieu montre une courbe turquoise. Une partie du fond reste visible."
       },
       {
-        "brief": "Montage à sec avant les détails. Montrer une plage ocre clair de forme arrondie qui recouvre le bas du turquoise au bas du support, avec les autres plans visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-6.webp",
+        "alt": "Au premier plan, une plage ocre arrondie. Les autres couches sont toujours visibles."
       },
       {
-        "brief": "Les deux couches du fond de « Baie et plage vue d’en haut » collées. Les morceaux du milieu et du devant sont en attente sur la table."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-7.webp",
+        "alt": "Le ciel et le fond sont collés. Les morceaux des plans suivants attendent près de la colle."
       },
       {
-        "brief": "Vue de trois quarts, une main fixe le bord inférieur de « Baie et plage vue d’en haut ». Les bords déchirés des couches restent visibles."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-8.webp",
+        "alt": "Une main appuie le bas du papier collé. Les bords des couches déchirées restent visibles."
       },
       {
-        "brief": "Gros plan de la dernière intervention sur « Baie et plage vue d’en haut ». Même papier, mêmes positions et mêmes couleurs. Déchire un filet blanc irrégulier. Pose-le par fragments entre le sable et le turquoise."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-9.webp",
+        "alt": "Détail ajouté au paysage : un filet blanc par fragments au bord de l’eau."
       },
       {
-        "brief": "Paysage « Baie et plage vue d’en haut » terminé, photographié bien à plat. Les bords irréguliers et les couches sont visibles, sans objets superflus."
+        "src": "/lib/images/acm/paysage-papier-dechire-sable-mer/etape-10.webp",
+        "alt": "Paysage terminé en papier déchiré, avec un filet blanc par fragments au bord de l’eau."
       }
     ]
   },
