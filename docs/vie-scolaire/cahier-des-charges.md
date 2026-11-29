@@ -74,7 +74,7 @@ Les démarches de l’école et de l’université se travaillent avec des dossi
 
 ### Audios
 
-**230 pistes de compréhension orale** ont été repérées dans TCF et Grammaire. Commencer par 19 pistes pilotes. Étendre ensuite le choix par thème, situation et niveau source. Chaque piste retenue renvoie à son support et à son exercice source. Six annonces scolaires restent à préparer à partir d’une série existante. Une piste peut servir aux deux formats de CO sans copie du fichier. Garder la transcription dans le corrigé et prévoir la lecture par l’enseignant. Si un extrait est nécessaire, isoler un segment complet et garder le lien avec sa source. Contrôler l’écoute, le bouton, la lecture mobile et le lien ou QR à l’impression. [Pistes pilotes](audios.md) · [Inventaire des 230 pistes](inventaire-audios.md) · [Lexique audio](lexique-audio.md)
+**230 pistes de compréhension orale** ont été repérées dans TCF et Grammaire. Commencer par 19 pistes pilotes. Étendre ensuite le choix par thème, situation et niveau source. Chaque piste retenue renvoie à son support et à son exercice source. Les six annonces scolaires de la série TCF sont disponibles en pistes séparées. Une piste peut servir aux deux formats de CO sans copie du fichier. Garder la transcription dans le corrigé et prévoir la lecture par l’enseignant. Si un extrait est nécessaire, isoler un segment complet et garder le lien avec sa source. Contrôler l’écoute, le bouton, la lecture mobile et le lien ou QR à l’impression. [Pistes pilotes](audios.md) · [Inventaire des 230 pistes](inventaire-audios.md) · [Lexique audio](lexique-audio.md)
 
 ### Visuels
 

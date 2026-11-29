@@ -50,4 +50,19 @@ Les pistes pilotes B1 viennent de supports A1–A2. La banque étendue inclut au
 | S’inscrire à l’école ou à l’université | Où récupère-t-on la carte ? Au guichet 210 / 320 / 520 → 320. | « Il faut apporter une photo. » → Vrai. |
 | Examens et résultats | Dans quelle salle a lieu l’examen ? 110 / 112 / 212 → 112. | « L’examen commence à 8 h. » → Faux. Il commence à 10 h. |
 
+## Six annonces scolaires
+
+Ces pistes s’ajoutent aux 57 pistes déjà proposées dans le générateur. Le QCM et le tableau Vrai ou faux utilisent le même MP3. Le corrigé reprend le texte et les phrases de l’enregistrement qui permettent de vérifier les réponses.
+
+| Annonce | Piste dans les fiches | Fichier d’origine | Numéro dans la série | Durée |
+|---|---|---|---:|---:|
+| Fermeture du bâtiment C | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-fermeture-du-batiment-c.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/39-%C3%A9cole-fermeture-du-b%C3%A2timent-C.mp3) | 1 | 13,2 s |
+| Concours de dessin à l’école | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-concours-de-dessin.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/40-%C3%A9cole-concours-dessine-ton-%C3%A9cole.mp3) | 2 | 17,0 s |
+| Visite d’un écrivain au collège | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-visite-d-un-ecrivain.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/41-%C3%A9cole-accueil-d-un-auteur.mp3) | 3 | 14,9 s |
+| Simulation d’évacuation à l’école | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-simulation-d-evacuation.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/42-%C3%A9cole-alerte-au-feu.mp3) | 4 | 14,3 s |
+| L’examen d’italien est maintenu | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-maintien-de-l-examen-d-italien.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/43-%C3%A9cole-absence-professeur-italien.mp3) | 5 | 17,5 s |
+| La vente de livres à l’école | [MP3](../../public/lib/audio/tcf/co/ecole/annonce-vente-de-livres-a-l-ecole.mp3) | [Source](../../public/lib/audio/tcf/co/ecole/44-%C3%A9cole-vente-de-livres.mp3) | 6 | 14,9 s |
+
+[Série TCF](../../public/lib/audio/tcf/co/ecole/ecole-4.mp3) · [Banque de Vie scolaire](../../src/vie-scolaire/audios.json)
+
 [Cahier des charges](cahier-des-charges.md) · [Inventaire des pistes](inventaire-audios.md) · [Suivi](avancement.md)

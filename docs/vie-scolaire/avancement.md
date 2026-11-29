@@ -2,7 +2,7 @@
 
 ## État au 29 novembre 2026
 
-Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension orale, dont 224 associées à une transcription dans les banques et six annonces à préparer. Les 19 pistes pilotes ont un exemple de QCM et de vrai ou faux. Le générateur propose les 19 thèmes A1–B1, avec 133 activités et 57 pistes réutilisées. Chaque piste a deux présentations, QCM à trois choix et tableau Vrai ou faux.
+Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension orale, chacune associée à une transcription. Les 19 pistes pilotes ont un exemple de QCM et de vrai ou faux. Le générateur propose les 19 thèmes A1–B1, avec 133 activités et 63 pistes réutilisées. Chaque piste a deux présentations, QCM à trois choix et tableau Vrai ou faux.
 
 | Lot | Contenu | État |
 |---|---|---|
@@ -19,23 +19,23 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 
 | Niveau | Thème | Programme | Banque de la piste pilote | Pistes repérées | Scènes illustrées | Générateur |
 |---|---|---|---|---:|---:|---|
-| A1 | Règlement de l’école | Rédigé | TCF | 8 | 8 / 8 | 7 activités, 3 pistes |
+| A1 | Règlement de l’école | Rédigé | TCF | 8 | 8 / 8 | 7 activités, 4 pistes |
 | A1 | Consignes de classe | Rédigé | TCF | 8 | 8 / 8 | 7 activités, 3 pistes |
 | A1 | Matériel scolaire | Rédigé | TCF | 9 | 3 / 3 | 7 activités, 3 pistes |
 | A1 | Lire et dire l’heure | Rédigé | TCF | 8 | 2 / 2 | 7 activités, 3 pistes |
-| A1 | Horaires de l’école | Rédigé | TCF | 21 | 4 / 4 | 7 activités, 3 pistes |
-| A1 | Se repérer dans l’école | Rédigé | TCF | 31 | 3 / 3 | 7 activités, 3 pistes |
+| A1 | Horaires de l’école | Rédigé | TCF | 21 | 4 / 4 | 7 activités, 4 pistes |
+| A1 | Se repérer dans l’école | Rédigé | TCF | 31 | 3 / 3 | 7 activités, 4 pistes |
 | A1 | Une journée à la maison | Rédigé | TCF | 6 | 3 / 3 | 7 activités, 3 pistes |
 | A2 | Les devoirs et les révisions | Rédigé | TCF | 22 | 3 / 3 | 7 activités, 3 pistes |
 | A2 | S’inscrire à l’école ou à l’université | Rédigé | TCF | 17 | 3 / 3 | 7 activités, 3 pistes |
 | A2 | À la papeterie | Rédigé | TCF | 4 | 3 / 3 | 7 activités, 3 pistes |
 | A2 | Les tâches domestiques | Rédigé | TCF | 5 | 3 / 3 | 7 activités, 3 pistes |
 | A2 | Règlement de l’immeuble | Rédigé | Grammaire | 6 | 4 / 4 | 7 activités, 3 pistes |
-| A2 | Après l’école et les activités extrascolaires | Rédigé | Grammaire | 21 | 3 / 3 | 7 activités, 3 pistes |
+| A2 | Après l’école et les activités extrascolaires | Rédigé | Grammaire | 21 | 3 / 3 | 7 activités, 5 pistes |
 | A2 | Faire du sport | Rédigé | TCF | 12 | 4 / 4 | 7 activités, 3 pistes |
 | A2 | Raconter son week-end | Rédigé | Grammaire | 6 | 4 / 4 | 7 activités, 3 pistes |
 | A2 | Les vacances | Rédigé | Grammaire | 8 | 4 / 4 | 7 activités, 3 pistes |
-| B1 | Examens et résultats | Rédigé | TCF | 15 | 3 / 3 | 7 activités, 3 pistes |
+| B1 | Examens et résultats | Rédigé | TCF | 15 | 3 / 3 | 7 activités, 4 pistes |
 | B1 | Mieux vivre ensemble en classe | Rédigé | Grammaire | 9 | 3 / 3 | 7 activités, 3 pistes |
 | B1 | Organiser une sortie | Rédigé | TCF | 14 | 4 / 4 | 7 activités, 3 pistes |
 
@@ -53,7 +53,9 @@ Les 18 cartes B1 sont illustrées. Les 14 compléments associent 13 schémas et 
 
 Douze fiches de théorie A1–B1 utilisent aussi 24 visuels du lexique. Les légendes expliquent le repère utile en français simple. En double A5, les exemples illustrés restent ensemble et le tableau ou l’exercice qui suit passe à la demi-feuille suivante. La pagination du vocabulaire répartit les cartes sur plusieurs feuilles quand le nombre de lignes dépasse la place prévue. [Exemples illustrés](images-a-produire.md#exemples-illustrés-dans-la-théorie)
 
-Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
+Le contrôle du générateur couvre les 133 activités, les deux formats des 63 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 premiers liens audio ont été vérifiés sur le site. Les six annonces ont été lues jusqu’au bout avec le lecteur audio de Chromium en local.
+
+Les six annonces de la série TCF ont chacune été converties en MP3 et comparées à la transcription source avec Whisper large-v3 en français. Elles couvrent le règlement, les horaires, le repérage dans l’école, les activités extrascolaires et les examens. Elles ajoutent 18 QCM et 18 affirmations de Vrai ou faux. [Registre des annonces](audios.md#six-annonces-scolaires)
 
 Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)
 

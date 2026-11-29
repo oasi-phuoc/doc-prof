@@ -2,7 +2,7 @@
 
 **230 pistes de compréhension orale** sont recensées pour les 19 thèmes, dont 63 dans les dossiers TCF École et Grammaire Université-école. Les autres pistes ont été retrouvées par les transcriptions et les scènes des banques, notamment dans Vie quotidienne, Maison, Bibliothèque et DELF.
 
-Chaque ligne renvoie à un fichier présent dans le dépôt et à l’exercice source. 224 pistes ont une transcription rattachée au fichier dans une banque. Pour les six pistes signalées « À préparer », les passages correspondants ont été retrouvés dans une série : il faut vérifier l’écoute, le segment et le format avant l’intégration.
+Chaque ligne renvoie à un fichier présent dans le dépôt et à son exercice source. Les 230 pistes ont une transcription associée. Six annonces de la série TCF sont disponibles en MP3 séparés dans le générateur de Vie scolaire.
 
 | Niveau | Thème | Pistes |
 |:---:|---|---:|
@@ -43,7 +43,7 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 | Comprendre l’annonce d’un atelier de sécurité à l’école | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-26.mp3) | `tcf-ss-a2-s14-co-3` | A1-A2 |
 | Entrer en classe en silence et préparer une présentation | [TCF](../../public/lib/audio/tcf/co/delf-actif-a1/a1-031-04.mp3) | `tcf-delf-actif-a1-031-04` | A0-A1 |
 | Repérer une règle de sortie dans la cour | [TCF](../../public/lib/audio/tcf/co/delf-actif-a1/a1-032-01.mp3) | `tcf-delf-actif-a1-032-01` | A0-A1 |
-| Règles pendant une simulation d’évacuation · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/42-%C3%A9cole-alerte-au-feu.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
+| Règles pendant une simulation d’évacuation | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-simulation-d-evacuation.mp3) | `tcf-ss-a2-s7-co-2`, annonce 4 | A1-A2 |
 
 ### A1 · Les consignes de classe
 
@@ -109,7 +109,7 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 | Retrouver le jour et la salle d’une réunion | [TCF](../../public/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_68-2.mp3) | `delf-a1-2022-co-ex4-68`, piste 2 | A0-A1 |
 | Repérer un moyen de transport et sa durée | [TCF](../../public/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_70-3.mp3) | `delf-a1-2022-co-ex4-70`, piste 3 | A0-A1 |
 | Identifier la période de fermeture d’un établissement | [TCF](../../public/lib/audio/tcf/co/travail/moyen-a2__annonce-4.6.mp3) | `tcf-ssx-a2-annonce-4-6-co-2` | A1-A2 |
-| Fermeture du bâtiment C et salles de remplacement · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/39-%C3%A9cole-fermeture-du-b%C3%A2timent-C.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
+| Fermeture du bâtiment C et salles de remplacement | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-fermeture-du-batiment-c.mp3) | `tcf-ss-a2-s7-co-2`, annonce 1 | A1-A2 |
 
 ### A1 · Se repérer dans l’école
 
@@ -145,7 +145,7 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 | Accueillir une élève le premier jour | [TCF](../../public/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_70-4.mp3) | `delf-a1-2022-co-ex4-70`, piste 4 | A0-A1 |
 | Repérer qui est la nouvelle professeure | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/excusez-moi-essaie-retirer-1-1.mp3) | `tcf-ss-a1-s47-co-2`, piste 1 | A0-A1 |
 | Comprendre l’arrivée d’un nouvel élève au lycée | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/presenter-conversation-1.mp3) | `tcf-ss-b1-s11-co-3` | A2-B1 |
-| Lieu et horaire de la vente de livres à l’école · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/44-%C3%A9cole-vente-de-livres.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
+| Repérer la date et la salle de la vente de livres à l’école | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-vente-de-livres-a-l-ecole.mp3) | `tcf-ss-a2-s7-co-2`, annonce 6 | A1-A2 |
 
 ### A1 · Une journée à la maison
 
@@ -260,8 +260,8 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 | Comprendre l’invitation au concert d’école | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/salut-c-est-lea.mp3) | `tcf-ss-a1-s13-co-2` | A0-A1 |
 | Comprendre la demande d’aide pour une fête d’école | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/vie-quotidienne-21-2.mp3) | `tcf-ss-a2-s48-co-3`, piste 2 | A1-A2 |
 | Retrouver où s’inscrire à un club et quand s’entraîner | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/athletic-nouveau-club-sportif-1.mp3) | `tcf-ss-a1-s27-co-1` | A0-A1 |
-| Inscription au concours de dessin · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/40-%C3%A9cole-concours-dessine-ton-%C3%A9cole.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
-| Annonce de la visite d’un auteur au collège · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/41-%C3%A9cole-accueil-d-un-auteur.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
+| Inscription au concours de dessin | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-concours-de-dessin.mp3) | `tcf-ss-a2-s7-co-2`, annonce 2 | A1-A2 |
+| Annonce de la visite d’un auteur au collège | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-visite-d-un-ecrivain.mp3) | `tcf-ss-a2-s7-co-2`, annonce 3 | A1-A2 |
 
 ### A2 · Faire du sport
 
@@ -322,7 +322,7 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 | Comprendre l’échange avant un examen | [TCF](../../public/lib/audio/tcf/co/temporaire/delf_a1_2022_piste_44-1.mp3) | `delf-a1-2022-co-ex4-44`, piste 1 | A0-A1 |
 | Comparer deux résultats sur un bulletin | [TCF](../../public/lib/audio/tcf/co/transports/aujourd-hui-cours-portera.mp3) | `tcf-ss-b1-s13-co-2` | A2-B1 |
 | Vérifier le jour et l’heure d’un examen | [TCF](../../public/lib/audio/tcf/co/vie-quotidienne/excuse-moi-eric-ai-1.mp3) | `tcf-ss-a2-s15-co-1`, piste 1 | A1-A2 |
-| Absence du professeur et maintien de l’examen · À préparer | [TCF](../../public/lib/audio/tcf/co/ecole/43-%C3%A9cole-absence-professeur-italien.mp3) | `tcf-ss-a2-s7-co-2`, série | A1-A2 |
+| Absence du professeur et maintien de l’examen | [TCF](../../public/lib/audio/tcf/co/ecole/annonce-maintien-de-l-examen-d-italien.mp3) | `tcf-ss-a2-s7-co-2`, annonce 5 | A1-A2 |
 
 ### B1 · Mieux vivre ensemble en classe
 
@@ -359,7 +359,7 @@ Total par banque : 189 TCF et 41 Grammaire. Les pistes du lexique et des consi
 
 ## Séries, doublons et provenance
 
-- La transcription de la série TCF « Six annonces scolaires » contient les six passages des fichiers 39 à 44. Le signal de chaque fichier correspond à un passage de la série. Les fichiers séparés ont un conteneur AAC/MP4 malgré l’extension `.mp3`. Préparer une piste compatible avec le lecteur et vérifier la coupure pour chaque document. [Série source](../../public/lib/audio/tcf/co/ecole/ecole-4.mp3)
+- La série TCF « Six annonces scolaires » contient les passages des fichiers 39 à 44. Les six pistes isolées à l’origine en AAC/MP4 ont été converties en MP3 pour le lecteur. Le registre relie chaque MP3 à sa source et indique son numéro dans la série. [Registre des annonces](audios.md#six-annonces-scolaires) [Série source](../../public/lib/audio/tcf/co/ecole/ecole-4.mp3)
 - Les fichiers 33 à 38 correspondent aux annonces déjà disponibles sous les noms `ecole-5-1` à `ecole-5-6`. Les six références de la banque sont retenues. Les deux versions du dialogue de Catherine et les références repérées à la même scène ont également été rapprochées. [Exercice source](../../src/tcf/content/a1-a2/co.json)
 - Le répertoire TCF École contient aussi des pistes dont le dialogue porte sur le téléphone, un chien ou un autre sujet. Le contenu parlé a servi à retenir les situations utiles aux fiches.
 - Les durées peuvent inclure des introductions ou des temps de pause. Les questions s’appuient sur le propos entendu. Conserver le fichier source et son identifiant avant tout découpage, et préserver les banques des autres domaines.

@@ -122,6 +122,62 @@
           "evidence": "« Non, ce n’est pas possible. »"
         }
       ]
+    },
+    {
+      "id": "reglement-4",
+      "label": "Simulation d’évacuation à l’école",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-simulation-d-evacuation.mp3",
+      "transcript": "Ceci est une simulation d’alerte au feu. Nous vous demandons de sortir du bâtiment dans le calme. Merci de laisser vos affaires dans la classe et de ne pas courir. Nous allons tous nous retrouver dans la cour.",
+      "questions": [
+        {
+          "prompt": "Comment faut-il sortir ?",
+          "answer": "Dans le calme",
+          "options": [
+            "En courant",
+            "Dans le calme",
+            "En parlant fort"
+          ]
+        },
+        {
+          "prompt": "Où faut-il laisser ses affaires ?",
+          "answer": "Dans la classe",
+          "options": [
+            "Dans le couloir",
+            "Dans la classe",
+            "Dans la cour"
+          ]
+        },
+        {
+          "prompt": "Où le groupe doit-il se retrouver ?",
+          "answer": "Dans la cour",
+          "options": [
+            "Dans le gymnase",
+            "Dans la cour",
+            "Dans la classe"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "reglement-4-1",
+          "text": "C’est un exercice d’évacuation.",
+          "correct": true,
+          "evidence": "« Ceci est une simulation d’alerte au feu. »"
+        },
+        {
+          "id": "reglement-4-2",
+          "text": "Il faut emporter ses affaires.",
+          "correct": false,
+          "evidence": "« Merci de laisser vos affaires dans la classe »"
+        },
+        {
+          "id": "reglement-4-3",
+          "text": "Le groupe se retrouve dans la cour.",
+          "correct": true,
+          "evidence": "« Nous allons tous nous retrouver dans la cour. »"
+        }
+      ]
     }
   ],
   "consignes": [
@@ -631,6 +687,62 @@
           "evidence": "« En salle 4 pour un cours de chant. »"
         }
       ]
+    },
+    {
+      "id": "horaires-4",
+      "label": "Fermeture du bâtiment C",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-fermeture-du-batiment-c.mp3",
+      "transcript": "Le bâtiment C de l’école est fermé du 14 au 26 janvier pour travaux. Vos nouvelles salles de classe pendant cette période sont indiquées sur le tableau d’information à l’entrée.",
+      "questions": [
+        {
+          "prompt": "Quel bâtiment est fermé ?",
+          "answer": "Le bâtiment C",
+          "options": [
+            "Le bâtiment A",
+            "Le bâtiment C",
+            "Le bâtiment B"
+          ]
+        },
+        {
+          "prompt": "Quand le bâtiment est-il fermé ?",
+          "answer": "Du 14 au 26 janvier",
+          "options": [
+            "Du 12 au 14 janvier",
+            "Du 14 au 26 janvier",
+            "Du 23 au 26 janvier"
+          ]
+        },
+        {
+          "prompt": "Où peut-on trouver les nouvelles salles ?",
+          "answer": "Sur le tableau à l’entrée",
+          "options": [
+            "Sur la porte du bâtiment C",
+            "Sur le tableau à l’entrée",
+            "À la bibliothèque"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "horaires-4-1",
+          "text": "Le bâtiment C ferme pour des travaux.",
+          "correct": true,
+          "evidence": "« Le bâtiment C de l’école est fermé du 14 au 26 janvier pour travaux. »"
+        },
+        {
+          "id": "horaires-4-2",
+          "text": "Le bâtiment reste fermé jusqu’au 14 janvier.",
+          "correct": false,
+          "evidence": "« Du 14 au 26 janvier »"
+        },
+        {
+          "id": "horaires-4-3",
+          "text": "Les nouvelles salles sont indiquées à l’entrée.",
+          "correct": true,
+          "evidence": "« Sur le tableau d’information à l’entrée. »"
+        }
+      ]
     }
   ],
   "lieux": [
@@ -754,6 +866,62 @@
           "text": "Le rendez-vous est avec le professeur d’histoire.",
           "correct": false,
           "evidence": "« Le professeur de français de ma fille. »"
+        }
+      ]
+    },
+    {
+      "id": "lieux-4",
+      "label": "La vente de livres à l’école",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-vente-de-livres-a-l-ecole.mp3",
+      "transcript": "Une vente de livres est organisée mardi 22 mai par les élèves de 4e B dans la salle B 116. L’argent de la vente est pour l’association Sourire d’enfants, qui aide les enfants malades à l’hôpital.",
+      "questions": [
+        {
+          "prompt": "Dans quelle salle a lieu la vente ?",
+          "answer": "En salle B 116",
+          "options": [
+            "En salle B 106",
+            "En salle B 116",
+            "En salle A 116"
+          ]
+        },
+        {
+          "prompt": "Quel jour est la vente ?",
+          "answer": "Mardi 22 mai",
+          "options": [
+            "Lundi 22 mai",
+            "Mardi 22 mai",
+            "Mardi 22 mars"
+          ]
+        },
+        {
+          "prompt": "Qui reçoit l’argent de la vente ?",
+          "answer": "Une association qui aide des enfants malades",
+          "options": [
+            "Un club de sport",
+            "Une association qui aide des enfants malades",
+            "Les élèves de la classe"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "lieux-4-1",
+          "text": "La vente a lieu dans la salle B 116.",
+          "correct": true,
+          "evidence": "« Dans la salle B 116. »"
+        },
+        {
+          "id": "lieux-4-2",
+          "text": "La vente a lieu un mercredi.",
+          "correct": false,
+          "evidence": "« Mardi 22 mai »"
+        },
+        {
+          "id": "lieux-4-3",
+          "text": "L’argent aide des enfants malades.",
+          "correct": true,
+          "evidence": "« Qui aide les enfants malades à l’hôpital. »"
         }
       ]
     }
@@ -1775,6 +1943,118 @@
           "evidence": "« Un cours de gym le mardi soir. »"
         }
       ]
+    },
+    {
+      "id": "clubs-4",
+      "label": "Concours de dessin à l’école",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-concours-de-dessin.mp3",
+      "transcript": "L’association des parents d’élèves organise le concours « Dessine ton école idéale ». Pour participer, vous devez envoyer votre dessin avant le 12 mars à l’adresse parents@lycee.fr.",
+      "questions": [
+        {
+          "prompt": "Qui organise le concours ?",
+          "answer": "L’association des parents d’élèves",
+          "options": [
+            "La classe de dessin",
+            "L’association des parents d’élèves",
+            "La direction du musée"
+          ]
+        },
+        {
+          "prompt": "Que faut-il envoyer ?",
+          "answer": "Un dessin",
+          "options": [
+            "Une photo",
+            "Un dessin",
+            "Un texte"
+          ]
+        },
+        {
+          "prompt": "Avant quelle date faut-il envoyer son travail ?",
+          "answer": "Le 12 mars",
+          "options": [
+            "Le 12 mai",
+            "Le 12 mars",
+            "Le 20 mars"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "clubs-4-1",
+          "text": "Le concours porte sur l’école idéale.",
+          "correct": true,
+          "evidence": "« Dessine ton école idéale »"
+        },
+        {
+          "id": "clubs-4-2",
+          "text": "Il faut envoyer le dessin avant le 12 mars.",
+          "correct": true,
+          "evidence": "« Vous devez envoyer votre dessin avant le 12 mars »"
+        },
+        {
+          "id": "clubs-4-3",
+          "text": "Les élèves envoient un texte pour participer.",
+          "correct": false,
+          "evidence": "« Vous devez envoyer votre dessin »"
+        }
+      ]
+    },
+    {
+      "id": "clubs-5",
+      "label": "Visite d’un écrivain au collège",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-visite-d-un-ecrivain.mp3",
+      "transcript": "Chers élèves, lundi 23 avril, nous avons la chance d’accueillir l’auteur Bernard Werber dans l’auditorium du collège. Il donnera une conférence sur son métier à l’occasion de la Journée internationale du livre.",
+      "questions": [
+        {
+          "prompt": "Qui vient au collège ?",
+          "answer": "Un auteur",
+          "options": [
+            "Un médecin",
+            "Un auteur",
+            "Un musicien"
+          ]
+        },
+        {
+          "prompt": "Où parle-t-il aux élèves ?",
+          "answer": "Dans l’auditorium",
+          "options": [
+            "À la cantine",
+            "Dans l’auditorium",
+            "Dans le gymnase"
+          ]
+        },
+        {
+          "prompt": "De quoi parle-t-il ?",
+          "answer": "De son métier",
+          "options": [
+            "De ses vacances",
+            "De son métier",
+            "Du règlement du collège"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "clubs-5-1",
+          "text": "La visite a lieu un lundi.",
+          "correct": true,
+          "evidence": "« Lundi 23 avril »"
+        },
+        {
+          "id": "clubs-5-2",
+          "text": "L’auteur vient pour la Journée internationale du livre.",
+          "correct": true,
+          "evidence": "« À l’occasion de la Journée internationale du livre. »"
+        },
+        {
+          "id": "clubs-5-3",
+          "text": "La conférence a lieu dans le gymnase.",
+          "correct": false,
+          "evidence": "« Dans l’auditorium du collège. »"
+        }
+      ]
     }
   ],
   "sport": [
@@ -2408,6 +2688,62 @@
           "text": "Les deux personnes sont d’accord sur la sortie.",
           "correct": false,
           "evidence": "« Tu ne peux pas sortir. […] Mais non. »"
+        }
+      ]
+    },
+    {
+      "id": "examens-4",
+      "label": "L’examen d’italien est maintenu",
+      "bankId": "tcf-ss-a2-s7-co-2",
+      "src": "/lib/audio/tcf/co/ecole/annonce-maintien-de-l-examen-d-italien.mp3",
+      "transcript": "Votre professeur d’italien, monsieur Damiani, est absent cette semaine. Il est remplacé à partir de mercredi par monsieur Biancardi. L’examen d’italien a bien lieu vendredi. Il est surveillé par madame Blanchard.",
+      "questions": [
+        {
+          "prompt": "Quel cours est concerné par l’absence du professeur ?",
+          "answer": "Le cours d’italien",
+          "options": [
+            "Le cours d’anglais",
+            "Le cours d’italien",
+            "Le cours de français"
+          ]
+        },
+        {
+          "prompt": "À partir de quand un autre professeur assure-t-il le cours ?",
+          "answer": "Mercredi",
+          "options": [
+            "Mardi",
+            "Mercredi",
+            "Vendredi"
+          ]
+        },
+        {
+          "prompt": "Quel jour l’examen a-t-il lieu ?",
+          "answer": "Vendredi",
+          "options": [
+            "Mercredi",
+            "Vendredi",
+            "Lundi"
+          ]
+        }
+      ],
+      "statements": [
+        {
+          "id": "examens-4-1",
+          "text": "Le professeur d’italien est absent cette semaine.",
+          "correct": true,
+          "evidence": "« Votre professeur d’italien, monsieur Damiani, est absent cette semaine. »"
+        },
+        {
+          "id": "examens-4-2",
+          "text": "L’examen d’italien est annulé.",
+          "correct": false,
+          "evidence": "« L’examen d’italien a bien lieu vendredi. »"
+        },
+        {
+          "id": "examens-4-3",
+          "text": "Madame Blanchard surveille l’examen.",
+          "correct": true,
+          "evidence": "« Il est surveillé par madame Blanchard. »"
         }
       ]
     }
