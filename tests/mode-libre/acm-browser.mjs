@@ -8,6 +8,7 @@ const server = process.env.BASE_URL ? null : await createServer({
 })
 const button = (scope, name) => scope.getByRole('button', { name, exact: true })
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGPU9r7DgA0wYRUdtBIAC9IBYkd6Sd0AAAAASUVORK5CYII=', 'base64')
+const [exerciseType = 'acm-origami-chien', topic = 'acm-origami'] = process.argv.slice(2)
 let browser
 try {
   await server?.listen()
@@ -17,17 +18,17 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   const page = await context.newPage()
   page.setDefaultTimeout(12000)
-  await page.addInitScript(() => {
+  await page.addInitScript(({ exerciseType, topic }) => {
     localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
     if (history.state?.clairfleFiche) return
     history.replaceState({ ...history.state, clairfleFiche: {
       id: 'fixture', name: 'Atelier témoin',
       recipe: { version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
         libreSnapshot: null, printCorrections: false,
-        pages: [{ domain: 'acm', topic: 'acm-origami', exerciseType: 'acm-origami-chien', difficulty: 'facile', count: 1, columns: 1 }],
+        pages: [{ domain: 'acm', topic, exerciseType, difficulty: 'facile', count: 1, columns: 1 }],
       },
     } }, '')
-  })
+  }, { exerciseType, topic })
   let saved
   await page.route('**/lib/images/acm/**', (route) => route.fulfill({ contentType: 'image/png', body: png }))
   await page.route('**/fiches/fixture', async (route) => {

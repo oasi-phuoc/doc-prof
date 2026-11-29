@@ -12,7 +12,7 @@ test('les fiches ACM raccordées conservent toutes les étapes personnalisées e
       server.ssrLoadModule('/src/components/generator/libre/profiles.ts'),
     ])
     const linked = catalogue.ACM_EXERCISE_TYPES.filter(({ id }) => editor.liveEditorProfile('acm', id, 'a4-portrait') === 'activite-manuelle')
-    assert.equal(linked.length, 100)
+    assert.equal(linked.length, 200)
     assert.equal(catalogue.ACM_EXERCISE_TYPES.filter(({ id }) => editor.liveEditorProfile('acm', id, 'a5-double-landscape')).length, 0)
     for (const { id, topic } of linked) {
       const activity = catalogue.getAcmActivity(id)

@@ -43,7 +43,10 @@ const NUMBER_NOTATION_TYPES = new Set([
   'nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-pair',
 ])
 
-const ACM_LIBRE_THEMES = new Set(['origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up'])
+const ACM_LIBRE_THEMES = new Set([
+  'origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up',
+  'pate-a-sel', 'creations-saisonnieres', 'perspective-espace', 'ombrage-volume-lumiere', 'paysage-papier-dechire',
+])
 
 export function isInlineArithmetic(domain: Domain, exerciseType: string): boolean {
   return (domain === 'algèbre' || domain === 'tpm') && INLINE_TYPES.has(exerciseType)

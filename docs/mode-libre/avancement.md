@@ -102,6 +102,8 @@ L’éditeur commun couvre Origami, Peinture, Collage, Quilling, Paper layering 
 
 `tests/mode-libre/acm.test.mjs` vérifie la génération et la relecture du contenu personnalisé dans les 100 contextes. `tests/mode-libre/acm-browser.mjs` vérifie une fiche multipage, l’import d’une image, son déplacement avec l’étape, l’annulation et la réouverture après enregistrement. Le catalogue élargi recense 5 096 contextes. Le lot passe de 657 à 557 raccordements A4 à réaliser, sans erreur de génération.
 
+Le deuxième lot étend le même éditeur à 100 fiches de Pâte à sel, Créations saisonnières, Perspective et espace, Ombrage et Paysage en papier déchiré. La vérification des 200 recettes passe, avec un essai Chromium sur l’empreinte de feuille en pâte à sel. L’inventaire compte 457 raccordements A4 restants.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.
