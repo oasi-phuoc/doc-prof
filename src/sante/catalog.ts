@@ -69,6 +69,11 @@ export function isSanteTheoryType(typeId: string): boolean {
   return /-theorie-(?:a1|a2|b1)$/.test(typeId) && santeActivityByType.has(typeId)
 }
 
+export function isSanteExerciseType(typeId: string): boolean {
+  const activity = santeActivityByType.get(typeId)
+  return Boolean(activity?.exercise || activity?.sourceId)
+}
+
 export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByType, ([id, activity]) => ({
   id,
   topic: `sante-${activity.topic}`,

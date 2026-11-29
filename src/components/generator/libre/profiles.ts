@@ -13,7 +13,7 @@ import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curr
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
 import { isSocieteTheoryType, isSocieteType } from '@/societe/types'
-import { isSanteTheoryType } from '@/sante/catalog'
+import { isSanteExerciseType, isSanteTheoryType } from '@/sante/catalog'
 import { isLogiqueType } from '@/logique/types'
 import { isReperageCadrans, isReperageConstruire, isReperageDroites, isReperageFormes } from '@/math/coord-reperage'
 import { isTransformationExercise } from '@/math/coord-transformations'
@@ -45,7 +45,7 @@ const NUMBER_NOTATION_TYPES = new Set([
 
 const ACM_LIBRE_THEMES = new Set([
   'origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up',
-  'pate-a-sel', 'creations-saisonnieres', 'perspective-espace', 'ombrage-volume-lumiere', 'paysage-papier-dechire',
+  'pate-a-sel', 'creations-saisonnieres', 'perspective-espace', 'ombrage-volume-lumiere', 'paysage-papier-dechire', 'dessin',
 ])
 
 export function isInlineArithmetic(domain: Domain, exerciseType: string): boolean {
@@ -54,6 +54,7 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && ACM_LIBRE_THEMES.has(getAcmActivity(exerciseType)?.theme ?? '')) return 'activite-manuelle'
+  if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
   const geometry = domain === 'géométrie' || domain === 'tpm'
   if (geometry && isPerimeterExercise(exerciseType)) return 'perimetre'
   if (geometry && isAreaExercise(exerciseType)) return 'aire'
@@ -132,7 +133,7 @@ type LiveEditorProfile = ReturnType<typeof liveEditorProfile>
 
 export function isTcfLiveProfile(profile: LiveEditorProfile): boolean {
   return profile === 'document' || profile === 'audio-qcm' || profile === 'audio-grammaire' ||
-    profile === 'production-ecrite' || profile === 'production-orale'
+    profile === 'production-ecrite' || profile === 'production-orale' || profile === 'activite-sante'
 }
 
 export function isCalculationProfile(profile: LiveEditorProfile): boolean {

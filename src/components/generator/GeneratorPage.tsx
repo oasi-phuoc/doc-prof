@@ -1062,6 +1062,7 @@ export function GeneratorPage({
                 evalMode={evalMode}
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
+                liveSante={activeProfile === 'activite-sante'}
                 theory={activeProfile === 'theorie' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 measuredFigures={isFigureMeasureProfile(activeProfile) ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 textExercise={activeProfile === 'question-simple' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

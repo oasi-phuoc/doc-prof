@@ -1189,13 +1189,15 @@ export function TcfExerciseEditor({
   questionCount?: number
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
-  variant?: 'tcf' | 'grammaire'
+  variant?: 'tcf' | 'grammaire' | 'santé'
   live?: boolean
   scored?: boolean
   onChange: (patch: EditorPatch) => void
   onReroll?: () => void
 }) {
   const isGrammaire = variant === 'grammaire'
+  const isSante = variant === 'santé'
+  const hasNativeSource = isGrammaire || isSante
   const slot = tcfSlotByTypeId[typeId]
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
@@ -1209,9 +1211,10 @@ export function TcfExerciseEditor({
         : TCF_TYPES.filter((t) => t.competence === slot?.competence),
     [slot, isGrammaire],
   )
-  const edited = isGrammaire
-    ? edits != null
-    : edits != null && slot != null && edits.competence === slot.competence
+  const edited = edits != null && (isGrammaire || (isSante
+    ? edits.id === fallbackExercise?.id && edits.competence === fallbackExercise.competence &&
+      edits.type_exercice === fallbackExercise.type_exercice
+    : slot != null && edits.competence === slot.competence))
   const bankSource = useMemo(() => {
     if (placement || isGrammaire || !slot || slot.competence !== 'CE') return undefined
     return [tcfExerciseById(bankId), tcfExerciseById(shownId), bank[0]].find(
@@ -1219,7 +1222,7 @@ export function TcfExerciseEditor({
     )
   }, [placement, isGrammaire, slot, bankId, shownId, bank])
   const fallback = useMemo(() => {
-    if (isGrammaire) return fallbackExercise ? structuredClone(fallbackExercise) : undefined
+    if (hasNativeSource) return fallbackExercise ? structuredClone(fallbackExercise) : undefined
     if (placement) {
       return fallbackExercise ? structuredClone(fallbackExercise)
         : drawTpfPlacementExercise(typeId, createRng(0), bankId ?? shownId)
@@ -1234,7 +1237,7 @@ export function TcfExerciseEditor({
     }
     const first = TCF_TYPES.find((t) => t.competence === slot.competence)!
     return emptyTcfExercise(niveau, slot.competence, first.typeExercice, tcfExerciseId(niveau, slot.competence, 1))
-  }, [placement, typeId, slot, bankId, shownId, bank, niveau, isGrammaire, fallbackExercise, questionCount])
+  }, [placement, typeId, slot, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
   const selected = edited ? edits : fallback
   const current = useMemo(
     () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
@@ -1269,15 +1272,15 @@ export function TcfExerciseEditor({
     () =>
       current
         ? validateTcfExercise(current, {
-            allowVariableAudioCount: current.type_exercice === 'six_courts' && edited,
+            allowVariableAudioCount: current.type_exercice === 'six_courts' && (edited || isSante),
             scenarioAudioPaths:
               current.type_exercice === 'association_images' ? scenarioAudioPaths : undefined,
           })
         : null,
-    [current, scenarioAudioPaths, edited],
+    [current, scenarioAudioPaths, edited, isSante],
   )
 
-  if (!current || (!isGrammaire && !slot)) return null
+  if (!current || (!hasNativeSource && !slot)) return null
 
   function set(next: TcfExercise) {
     if (live) {
@@ -1351,8 +1354,8 @@ export function TcfExerciseEditor({
   return (
     <div className={`quad-libre-block tcf-editor${isSixCourts ? ' is-six-courts' : ''}`}>
       <div className="libre-item-num-col" style={{ alignItems: 'flex-start', marginBottom: 8 }}>
-        <b>{isGrammaire ? 'Mode libre' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
-        <button
+        <b>{isGrammaire ? 'Mode libre' : isSante ? 'Contenu de l’activité' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
+        {!isSante && <button
           type="button"
           className="libre-item-reroll no-print"
           aria-label="Autre série au hasard"
@@ -1377,15 +1380,15 @@ export function TcfExerciseEditor({
           }}
         >
           <RefreshIcon />
-        </button>
+        </button>}
       </div>
-      {!isSixCourts ? (
+      {!isSixCourts || isSante ? (
         <>
           <div className="tcf-row">
             <button type="button" className="tcf-btn" disabled={!edited || (live && hasTcfLockedQuestions(exercise))} onClick={() => onChange({ tcfExercise: undefined })}>
               Revenir à la banque
             </button>
-            {!placement ? (
+            {!placement && !isSante ? (
               <button type="button" className="tcf-btn" onClick={() => startBlank(exercise.type_exercice)}>
                 Nouvel exercice vide
               </button>
@@ -1401,7 +1404,7 @@ export function TcfExerciseEditor({
         </>
       ) : null}
       <>
-          {!placement ? (<>
+          {!placement && !isSante ? (<>
           {(!live || selectableTypes.length > 1) && <SelectBox
             label="Type d’exercice"
             value={exercise.type_exercice}

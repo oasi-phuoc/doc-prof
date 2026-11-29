@@ -36,6 +36,7 @@ import { AlphaQuestionsEditor } from '@/components/generator/libre/AlphaQuestion
 import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreEditor'
 import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
+import { santeExerciseForType } from '@/sante/generate'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
 import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
@@ -61,6 +62,7 @@ type LibreActivityEditorProps = {
   evalMode: boolean
   livePhrase: boolean
   liveAcm: boolean
+  liveSante: boolean
   theory: SheetBlockItems | null
   measuredFigures: SheetBlockItems | null
   textExercise: SheetBlockItems | null
@@ -125,6 +127,7 @@ export function LibreActivityEditor({
   evalMode,
   livePhrase,
   liveAcm,
+  liveSante,
   theory,
   measuredFigures,
   textExercise,
@@ -227,6 +230,7 @@ export function LibreActivityEditor({
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
+  const sante = liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
   function editActivityItems(items: MathItem[], instruction: string, keepCount = false) {
     if (rightHalf) {
       updatePage({ a5RightLibre: { id: editedActivityId, items, instruction } })
@@ -547,6 +551,9 @@ export function LibreActivityEditor({
           onChange={(patch) => updatePage(patch)}
         />
       ) : null}
+      {sante && <TcfExerciseEditor variant="santé" live scored={evalMode} niveau={sante.niveau}
+        typeId={activeBlock.exerciseType} exercise={activeBlock.tcfExercise} fallbackExercise={sante}
+        onChange={(patch) => updatePage({ ...patch, libreItems: undefined, libreInstruction: undefined })} />}
       {grammarSelection ? (
         <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId}
           fields={transientFields} writeField={onTransientField}
@@ -572,6 +579,7 @@ export function LibreActivityEditor({
       !isNumberLibreDomain &&
       !isPhraseDomain &&
       !liveAcm &&
+      !liveSante &&
       !isCalliDomain &&
       !isJeuxDomain &&
       !isTcf &&
