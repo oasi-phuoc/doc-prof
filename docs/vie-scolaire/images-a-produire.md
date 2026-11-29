@@ -219,4 +219,23 @@ Chaque image correspond à une carte de vocabulaire. Les horaires et les durées
 | reporter | [schéma](../../public/lib/images/vie-scolaire/lexique/reporter.webp) | L’ancienne date du 12 juin est barrée. La nouvelle date est le 19 juin. |
 | justifier | [schéma](../../public/lib/images/vie-scolaire/lexique/justifier.webp) | À côté d’un dessin de bus, une personne explique qu’elle choisit le bus car il coûte moins cher. |
 
+## Exemples illustrés dans la théorie
+
+Les 24 visuels ci-dessous apparaissent aussi sur les fiches de théorie. Chaque légende met en mots le repère utile.
+
+| Niveau | Fiche | Visuels expliqués par leur légende |
+|---|---|---|
+| A1 | Lire et dire l’heure | Un quart d’heure et une demi-heure |
+| A1 | Horaires de l’école | Début et fin du même cours sur une frise |
+| A1 | Se repérer dans l’école | L’entrée et le premier étage |
+| A1 | Une journée à la maison | S’habiller, faire ses devoirs et se coucher |
+| A2 | Les devoirs et les révisions | Une consigne et la date limite |
+| A2 | S’inscrire à l’école ou à l’université | Un justificatif de paiement et un message de confirmation |
+| A2 | À la papeterie | Deux feuilles aux formats A4 et A5 |
+| A2 | Règlement de l’immeuble | La buanderie commune et la régie |
+| A2 | Après l’école et les activités extrascolaires | Un premier exercice de dessin et un atelier gratuit |
+| B1 | Examens et résultats | Une note sur 6 et un exemple de rattrapage |
+| B1 | Mieux vivre ensemble en classe | Un fait que l’on peut vérifier et un avis sur la même situation |
+| B1 | Organiser une sortie | Le chemin vers le musée et un accord écrit |
+
 [Suivi](avancement.md) · [Programme détaillé](programme.md)

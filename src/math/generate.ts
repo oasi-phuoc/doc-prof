@@ -55,7 +55,7 @@ import { tryGenerateSanteBlock } from '@/sante/generate'
 import { paginateSanteWorksheet } from '@/sante/pagination'
 import { tryGenerateSocieteBlock } from '@/societe/generate'
 import { isSocieteTheoryType } from '@/societe/types'
-import { schoolA5Breaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
+import { schoolPageBreaks, tryGenerateVieScolaireBlock } from '@/vie-scolaire/generate'
 import { isVieScolaireTheoryType } from '@/vie-scolaire/types'
 import { isTcmCfrConsignesType, TCM_CFR_MAX_SCORE } from '@/tcm-cfr/test'
 import { tryGenerateTcmCscBlock } from '@/tcm-csc/generate'
@@ -560,8 +560,8 @@ export function buildPage(
     const placementReadingBreaks = tpfPlacementTask(block.exerciseType)?.competence === 'CE' && items.length > 4
       ? items.map((_, index) => index === 3)
       : undefined
-    const schoolBreaks = page.worksheetPaper === 'a5' && page.domain === 'vie-scolaire'
-      ? schoolA5Breaks(block.exerciseType, items.length, block.columns)
+    const schoolBreaks = page.domain === 'vie-scolaire'
+      ? schoolPageBreaks(block.exerciseType, items.length, block.columns, page.worksheetPaper === 'a5')
       : undefined
     const tcfPageBreakAfter =
       block.tcfPageBreakAfter ??

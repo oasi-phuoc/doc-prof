@@ -28,6 +28,7 @@ export type SchoolLesson = {
   pictures: readonly SchoolPicture[]
   steps: readonly string[]
   example: string | Extract<GrammarTheoryBlock, { kind: 'table' }>
+  examplePictures?: readonly SchoolPicture[]
   practice: { prompt: string; answer: string; explanation: string }
   words: readonly SchoolWord[]
   completion: readonly CompletionFiche[]

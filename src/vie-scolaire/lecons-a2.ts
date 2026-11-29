@@ -67,6 +67,12 @@ export const SCHOOL_A2_LESSONS: readonly SchoolLesson[] = [
       kind: 'table', headers: ['Matière', 'Travail', 'Pour quand ?'],
       rows: [['Maths', 'Ex. 4, p. 18', 'Mercredi'], ['Français', 'Lire les pages 6 à 8', 'Jeudi']],
     },
+    examplePictures: [
+      picture('lexique/consigne', 'La consigne dit ce que je dois faire.',
+        'La feuille demande de cocher la bonne réponse. La case Oui est cochée pour 2 + 2 = 4.'),
+      picture('lexique/date-limite', 'Ici, le dernier jour pour rendre le travail est le 14 mai.',
+        'Le calendrier indique le 14 mai sous la mention « À rendre ».'),
+    ],
     practice: { prompt: 'Que dois-tu faire en maths pour mercredi ?', answer: 'L’exercice 4, page 18.', explanation: 'La ligne de maths donne le numéro et la page.' },
     words: [
       { label: 'un agenda', clue: 'Un carnet pour noter le travail et les rendez-vous.', image: '/lib/images/vocabulaire/ecole-bureau/agenda.webp' },
@@ -109,6 +115,12 @@ export const SCHOOL_A2_LESSONS: readonly SchoolLesson[] = [
       'Après l’envoi, je cherche le message de confirmation.',
     ],
     example: 'J’ai mon formulaire et ma pièce d’identité. Il me manque une photo. Je demande quand je peux l’apporter.',
+    examplePictures: [
+      picture('lexique/justificatif', 'Ce justificatif prouve un paiement de 40 CHF.',
+        'Le document porte les mots « Paiement reçu » et le montant de 40 CHF.'),
+      picture('lexique/confirmation', 'La confirmation dit que ma demande est acceptée.',
+        'Une enveloppe accompagne le message « Ta demande est acceptée. »'),
+    ],
     practice: { prompt: 'Ton dossier est envoyé. Quel message attends-tu ?', answer: 'Le message de confirmation.', explanation: 'Il t’indique si le secrétariat a accepté ton dossier ou s’il manque une pièce.' },
     words: [
       word('un formulaire', 'Les cases à remplir pour faire une demande.', inscription[0], true),
@@ -156,6 +168,10 @@ export const SCHOOL_A2_LESSONS: readonly SchoolLesson[] = [
       kind: 'table', headers: ['Article', 'Quantité', 'Prix à l’unité', 'Total'],
       rows: [['Cahier A4', '2', '3,50 CHF', '7 CHF'], ['Colle', '1', '2 CHF', '2 CHF'], ['Total', '', '', '9 CHF']],
     },
+    examplePictures: [
+      picture('lexique/format-a4-a5', 'Une feuille A4 est plus grande qu’une feuille A5.',
+        'Deux feuilles de tailles différentes sont posées côte à côte.'),
+    ],
     practice: { prompt: 'Le ticket affiche un seul cahier. Que demandes-tu ?', answer: 'Pouvez-vous vérifier la quantité ? J’ai pris deux cahiers A4.', explanation: 'Tu peux montrer les articles et la ligne du ticket.' },
     words: [
       { label: 'un cahier', clue: 'Un objet avec des pages pour écrire.', image: '/lib/images/vocabulaire/ecole-bureau/cahier.webp' },
@@ -245,6 +261,12 @@ export const SCHOOL_A2_LESSONS: readonly SchoolLesson[] = [
       'Je décris le lieu et je propose une solution calme.',
     ],
     example: '« Un vélo bloque le passage devant l’escalier. Est-ce qu’on peut le ranger dans le local à vélos ? »',
+    examplePictures: [
+      picture('lexique/espace-commun', 'Les personnes de l’immeuble peuvent utiliser la même buanderie.',
+        'Deux voisins utilisent les machines et la table de la buanderie.'),
+      picture('lexique/regie', 'Je contacte la régie si un robinet fuit.',
+        'Une personne montre le dessin d’un robinet qui fuit dans un bureau.'),
+    ],
     practice: { prompt: 'Un carton bloque l’escalier. Que peux-tu dire ?', answer: 'Le carton bloque l’escalier. Peut-on le déplacer ?', explanation: 'La phrase dit ce qui gêne et propose une action.' },
     words: [
       word('le hall', 'L’espace à l’entrée d’un bâtiment.', immeuble[0], true),
@@ -292,6 +314,12 @@ export const SCHOOL_A2_LESSONS: readonly SchoolLesson[] = [
       kind: 'table', headers: ['Atelier', 'Jour et heure', 'Niveau', 'Inscription'],
       rows: [['Dessin', 'Mercredi à 16 h', 'Débutant', 'Essai gratuit'], ['Théâtre', 'Jeudi à 17 h', 'Tous niveaux', 'Sur inscription']],
     },
+    examplePictures: [
+      picture('lexique/debutant', 'Je commence le dessin. Je suis débutant.',
+        'Une personne trace un cercle. La formatrice lui montre comment dessiner une pomme.'),
+      picture('lexique/gratuit', 'Cet atelier est gratuit. Je paie 0 CHF.',
+        'Le billet de l’atelier indique un prix de 0 CHF.'),
+    ],
     practice: { prompt: 'Tu débutes et tu es libre seulement mercredi. Quelle offre choisis-tu ?', answer: 'L’atelier de dessin.', explanation: 'Le dessin accepte les débutants et a lieu le mercredi.' },
     words: [
       word('un atelier', 'Un moment où un groupe pratique une activité.', clubs[0], true),

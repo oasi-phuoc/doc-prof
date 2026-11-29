@@ -20,12 +20,14 @@ export function vieScolaireAudiosForType(typeId: string): readonly SchoolAudio[]
   return isSchoolKind(typeId, 'co') ? audios[typeId.slice('vie-scolaire-'.length, -'-co'.length)] ?? [] : []
 }
 
-export function schoolA5Breaks(typeId: string, count: number, columns: number): boolean[] | undefined {
-  if (isSchoolKind(typeId, 'ce')) return count > 4 ? [true, false, true] : [true]
+export function schoolPageBreaks(typeId: string, count: number, columns: number, a5: boolean): boolean[] | undefined {
   if (isSchoolKind(typeId, 'lexique')) {
-    const cardsPerPage = Math.max(1, columns) * 2
+    const rowsPerPage = !a5 && columns === 1 ? 3 : 2
+    const cardsPerPage = Math.max(1, columns) * rowsPerPage
     if (count > cardsPerPage) return Array.from({ length: count }, (_, index) => (index + 1) % cardsPerPage === 0)
   }
+  if (!a5) return
+  if (isSchoolKind(typeId, 'ce')) return count > 4 ? [true, false, true] : [true]
   if (isSchoolKind(typeId, 'pratique') && count > 3) return [false, true]
 }
 
@@ -54,6 +56,7 @@ function theoryItems(lesson: SchoolLesson, a5: boolean): MathItem[] {
     theory({ kind: 'heading', text: `${lesson.title} · Un exemple`, sub: true }),
     ...pictureRows(lesson.pictures.slice(pictures), a5),
     theory({ kind: 'examples', label: 'Je retiens', marker: 'puces', items: [...lesson.steps.slice(descriptions)] }),
+    ...pictureRows(lesson.examplePictures ?? [], a5),
     theory(typeof lesson.example === 'string'
       ? { kind: 'examples', label: 'Je regarde l’exemple', marker: 'border', items: [lesson.example] }
       : lesson.example),

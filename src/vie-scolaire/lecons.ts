@@ -213,6 +213,12 @@ const a1Lessons: readonly SchoolLesson[] = [
       'Midi, c’est 12 h. Minuit, c’est 0 h. 8 h le matin et 20 h le soir se ressemblent sur le cadran.',
     ],
     example: 'La petite aiguille est entre le 8 et le 9. La grande aiguille montre le 6. Il est 8 h 30.',
+    examplePictures: [
+      picture('lexique/quart-d-heure', 'Un quart d’heure dure 15 minutes.',
+        'Le cadran montre un secteur de 90 degrés.'),
+      picture('lexique/demi-heure', 'Une demi-heure dure 30 minutes.',
+        'Le cadran montre un demi-cercle.'),
+    ],
     practice: { prompt: 'Il est dix heures et quart. Écris l’heure en chiffres.', answer: '10 h 15.', explanation: 'Un quart d’heure correspond à 15 minutes.' },
     words: [
       { label: 'une horloge', clue: 'Elle indique l’heure au mur.', image: '/lib/images/vocabulaire/heure-horloge/horloge.webp' },
@@ -258,6 +264,12 @@ const a1Lessons: readonly SchoolLesson[] = [
       headers: ['Lundi', 'Début', 'Fin'],
       rows: [['Français', '8 h 30', '10 h'], ['Pause', '10 h', '10 h 15'], ['Maths', '10 h 15', '11 h 45']],
     },
+    examplePictures: [
+      picture('lexique/debut-du-cours', 'Le cours de français commence à 8 h 30.',
+        'La flèche pointe à gauche sur 8 h 30, au début de la frise.'),
+      picture('lexique/fin-du-cours', 'Le cours de français se termine à 10 h.',
+        'La flèche pointe à droite sur 10 h, à la fin de la frise.'),
+    ],
     practice: { prompt: 'La pause finit à 10 h 15. À quelle heure faut-il revenir ?', answer: 'À 10 h 15.', explanation: 'L’heure de fin de la pause indique quand le cours reprend.' },
     words: [
       word('un emploi du temps', 'Un tableau avec les jours, heures et cours.', Horaires[0], true),
@@ -300,6 +312,12 @@ const a1Lessons: readonly SchoolLesson[] = [
       'Je note l’étage, le numéro et un repère. Le repère peut être l’escalier ou la bibliothèque.',
     ],
     example: 'La salle 12 est au premier étage. Après l’escalier, tourne à droite. La salle est près de la bibliothèque.',
+    examplePictures: [
+      picture('lexique/rez-de-chaussee', 'J’entre au niveau 0. C’est le rez-de-chaussée.',
+        'La flèche indique le niveau de la porte.'),
+      picture('lexique/premier-etage', 'Je monte au niveau 1. C’est le premier étage.',
+        'La flèche indique le niveau au-dessus de la porte.'),
+    ],
     practice: { prompt: 'La salle est près de la bibliothèque. Quel lieu t’aide à la trouver ?', answer: 'La bibliothèque.', explanation: 'La bibliothèque sert de repère pour trouver la salle.' },
     words: [
       illustratedWord('le rez-de-chaussée', 'Le niveau de l’entrée.', 'vie-scolaire/lexique/rez-de-chaussee.webp',
@@ -342,6 +360,14 @@ const a1Lessons: readonly SchoolLesson[] = [
       'Pour raconter dans l’ordre, je peux dire « d’abord », « puis » et « enfin ».',
     ],
     example: 'D’abord, je me lève. Puis, je m’habille. Enfin, je prends mon petit déjeuner.',
+    examplePictures: [
+      picture('lexique/shabiller', 'Le matin, je m’habille.',
+        'Un élève passe le bras dans la manche de son gilet vert.'),
+      picture('lexique/faire-ses-devoirs', 'Après l’école, je fais mes devoirs.',
+        'Une personne écrit dans son cahier à la table de la cuisine.'),
+      picture('lexique/se-coucher', 'Le soir, je me couche.',
+        'Une personne en pyjama soulève sa couverture. La lune est visible.'),
+    ],
     practice: { prompt: 'Qu’est-ce que tu peux préparer le soir pour l’école ?', answer: 'Mon sac et mes affaires.', explanation: 'Le lendemain matin, mes affaires sont déjà prêtes.' },
     words: [
       word('se lever', 'Sortir du lit après le réveil.', Routine[0], true),

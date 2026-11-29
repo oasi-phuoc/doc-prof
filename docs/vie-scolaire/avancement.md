@@ -51,6 +51,8 @@ Les 54 cartes A2 sont illustrées. Les 25 compléments associent 15 schémas, 4 
 
 Les 18 cartes B1 sont illustrées. Les 14 compléments associent 13 schémas et un visuel réutilisé. Les 126 cartes A1–B1 sont illustrées en mode découverte. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique B1](images-a-produire.md#lexique-illustré-b1)
 
+Douze fiches de théorie A1–B1 utilisent aussi 24 visuels du lexique. Les légendes expliquent le repère utile en français simple. En double A5, les exemples illustrés restent ensemble et le tableau ou l’exercice qui suit passe à la demi-feuille suivante. La pagination du vocabulaire répartit les cartes sur plusieurs feuilles quand le nombre de lignes dépasse la place prévue. [Exemples illustrés](images-a-produire.md#exemples-illustrés-dans-la-théorie)
+
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 
 Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)
@@ -58,6 +60,8 @@ Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large
 Les transcriptions des fiches écartent les indications de page, de leçon et d’exercice de quinze extraits. Le QCM sur les consignes du baccalauréat détaille où ranger le téléphone et où déposer le sac.
 
 Les PDF de fiches A1 à B1 ont été contrôlés en A4 et en double A5 avec les réglages standard. Le contrôle de débordement en double A5 couvre les 19 thèmes et les 57 pistes dans les deux formats. Les fiches plus longues répartissent la théorie, les questions ou les cartes de vocabulaire sur plusieurs feuillets. Les annexes de correction conservent le format A4 portrait utilisé par le générateur.
+
+La mise en page des 19 théories en mode élève et des 19 thèmes du lexique à deux colonnes a été vérifiée en A4 et en double A5. Sept théories avec les nouveaux visuels ont aussi été vérifiées en corrigé dans les deux formats. La fiche de vocabulaire des vacances a été contrôlée en A4 à une colonne. Les PDF d’exemple sur les durées et sur la distinction entre fait et avis ont été relus en niveaux de gris.
 
 Un essai de génération a couvert la théorie, le vocabulaire et les quatre compétences, en fiche élève et en corrigé. Les 12 QR codes de deux enregistrements ont été lus à 150 et 300 ppp sur les PDF convertis en niveaux de gris puis en noir et blanc. Les liens décodés correspondent aux pistes de l’activité, y compris pour le fichier dont le nom contient un accent.
 

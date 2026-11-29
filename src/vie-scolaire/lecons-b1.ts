@@ -34,6 +34,12 @@ export const SCHOOL_B1_LESSONS: readonly SchoolLesson[] = [
       kind: 'table', headers: ['Document', 'Ce que je repère'],
       rows: [['Convocation', 'Écrit mardi, 9 h, salle 4'], ['Dernier avis', 'L’oral de jeudi se déroule en salle 12. L’heure reste la même.'], ['Résultat', 'Rattrapage proposé. Contacter le secrétariat avant lundi.']],
     },
+    examplePictures: [
+      picture('lexique/note', 'La note est un résultat chiffré. Ici, le résultat est 5 sur 6.',
+        'La mention 5 sur 6 est encadrée sur le test corrigé.'),
+      picture('lexique/rattrapage', 'Le rattrapage permet de passer une autre épreuve.',
+        'L’épreuve manquée est le lundi. La nouvelle épreuve est le vendredi.'),
+    ],
     practice: { prompt: 'Le résultat propose un rattrapage. Que vérifies-tu en premier ?', answer: 'La démarche d’inscription et son délai.', explanation: 'Le dernier jour pour s’inscrire peut être différent du jour de l’épreuve.' },
     words: [
       word('une convocation', 'Un document qui demande de venir à une épreuve.', examens[0], true),
@@ -85,6 +91,12 @@ export const SCHOOL_B1_LESSONS: readonly SchoolLesson[] = [
       'Si des moqueries se répètent, je peux en parler à une personne de confiance.',
     ],
     example: '« Je comprends que Léa a besoin de silence. Je propose un coin calme et une table pour le travail oral. »',
+    examplePictures: [
+      picture('lexique/fait', 'Un fait se vérifie. On peut compter les trois chaises.',
+        'La phrase « Il y a 3 chaises. » correspond au dessin.'),
+      picture('lexique/avis', 'Un avis dit ce que je pense. « Je trouve ces chaises belles. »',
+        'Une bulle exprime ce qu’une personne pense des chaises.'),
+    ],
     practice: { prompt: 'Les personnes qui travaillent à l’oral gênent la lecture. Que proposes-tu ?', answer: 'Les personnes qui lisent gardent le coin calme. Les échanges à voix basse se font à l’autre table.', explanation: 'La règle donne une place aux deux activités.' },
     words: [
       illustratedWord('un fait', 'Ce qui s’est passé et peut être vérifié.',
@@ -140,6 +152,12 @@ export const SCHOOL_B1_LESSONS: readonly SchoolLesson[] = [
       kind: 'table', headers: ['Critère', 'Balade', 'Musée'],
       rows: [['Coût par personne', '4 CHF', '8 CHF'], ['Par forte pluie', 'À reporter', 'Visite maintenue'], ['Accès', 'Chemin avec une montée', 'Entrée sans escalier'], ['Démarche', 'Aucune réservation', 'Réservation avant jeudi']],
     },
+    examplePictures: [
+      picture('lexique/trajet', 'Le trajet indique comment aller de l’école au musée.',
+        'Sur le plan, le chemin tracé relie l’école et le musée.'),
+      picture('lexique/autorisation', 'Une autorisation signée donne l’accord pour la sortie.',
+        'Un document signé porte la phrase « J’accepte la sortie. »'),
+    ],
     practice: { prompt: 'Il peut pleuvoir et le budget est de 9 CHF. Que choisis-tu ?', answer: 'Le musée. Il coûte 8 CHF et la visite peut avoir lieu quand il pleut.', explanation: 'Deux conditions sont remplies : le prix et la météo.' },
     words: [
       illustratedWord('un budget', 'La somme qu’on peut dépenser.',
