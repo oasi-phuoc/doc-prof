@@ -22,6 +22,8 @@ import { isReperageCadrans, isReperageConstruire, isReperageDroites, isReperageF
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from '@/math/mesures'
 import { isMathReferenceType } from '@/math/theory-lessons'
+import { hasNumericExerciseFields } from '@/math/libre-numeric-exercises'
+import { isConstructionExercise } from '@/math/libre-constructions'
 import { isGuidedColumnType } from '@/math/guided-practice'
 import type { Domain } from '@/math/types'
 import type { SheetFormat } from '../sheet-format'
@@ -62,6 +64,13 @@ function structuredMathProfile(domain: Domain, type: string) {
   if ((domain === 'algèbre' || domain === 'tpm') && isGuidedColumnType(type) || isTestColumnType(type)) return 'calcul-en-colonnes'
   if (domain === 'tpm' && (type === 'tpm-operations' || type === 'tpm-quatre-ops')) return 'calcul-en-ligne'
   if (domain === 'tpm' && type === 'tpm-conversions-mixte') return 'conversion'
+  if ((domain === 'algèbre' || domain === 'géométrie' || domain === 'tpm' || domain === 'tcm-cfr') &&
+    hasNumericExerciseFields(type) ||
+    (domain === 'géométrie' || domain === 'tpm') && (isConstructionExercise(type) ||
+      ['figures-reproduire', 'figures-agrandir', 'transformations-symetrie-quadrillage', 'transformations-quart-tour'].includes(type)) ||
+    domain === 'tpm' && ['tpm-ops-decimales', 'tpm-puissances-mixte', 'tpm-relatifs-ops', 'tpm-fractions-mixte'].includes(type) ||
+    domain === 'tcm-csc' && /^tcm-csc-ex(?:0[1-3]|09|1[235-79]|20)$/.test(type) ||
+    domain === 'tcm-cfr' && /^tcm-cfr-ex(?:0[126]|11|18|20|27|28)$/.test(type)) return 'calcul-structure'
   if ((domain === 'algèbre' || domain === 'tpm') && (
     /^(addition|soustraction)-(tableau(?:-entetes|-melange)?|decompose)$/.test(type) ||
     ['nombres-compter-formes', 'fractions-colorier', 'fractions-lire-figure'].includes(type)) ||

@@ -116,6 +116,12 @@ Le quatrième lot raccorde 30 activités de Grammaire, la fiche de vocabulaire d
 
 `tests/mode-libre/grammar-math.test.mjs` vérifie les 11 parcours, les 17 banques de vocabulaire et six calculs en colonnes. `tests/mode-libre/grammar-math-browser.mjs` vérifie les étapes du parcours, les cartes verrouillées, les retenues et le changement de figure sur la fiche imprimable. L’audit compte 257 raccordements A4 restants sur 5 096 contextes, avec les mêmes tirages de référence.
 
+### Calculs en ligne, comparaisons, dictées et tracés — 100 raccordements
+
+Le cinquième lot rend éditables les opérandes des calculs en ligne, les termes à comparer et les données des tracés. Les éditeurs existants de dictée, de figures sur quadrillage et de plan de métro s’ouvrent directement dans le panneau Libre. Le repérage CSC permet de choisir le sens des axes et de déplacer les formes dans le tableau.
+
+`tests/mode-libre/numeric-constructions.test.mjs` vérifie les formes générées, le recalcul et les tirages de dictées. `tests/mode-libre/numeric-constructions-browser.mjs` vérifie le calcul des fractions, une construction et les coordonnées CSC dans Chromium. L’audit compte 157 raccordements A4 restants sur 5 096 contextes et les tirages de référence restent identiques.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.

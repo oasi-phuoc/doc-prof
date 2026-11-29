@@ -89,10 +89,12 @@ export function rerollFlatActivity(
     : buildPage(template, pageSeed + newSeed, 1, seed).items
   const signature = ({
     layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
-    logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments,
+    logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments, coordScene,
+    symmetryFigure, gridRotation, cscTask, audioSrc, audioParts, metroMap, metroQuestions,
   }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
     logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
-    segments?.map(({ mm, unit }) => [mm, unit])])
+    segments?.map(({ mm, unit }) => [mm, unit]), coordScene, symmetryFigure, gridRotation, cscTask,
+    audioSrc, audioParts, metroMap?.id, metroQuestions])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||

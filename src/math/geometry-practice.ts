@@ -63,6 +63,10 @@ function generateTranslation(rng: Rng): MathItem {
     { x: startX + int(rng, 2, 3), y: startY },
     { x: startX + int(rng, 0, 1), y: startY + int(rng, 2, 3) },
   ]
+  return buildTranslationConstruction(points, dx, dy)
+}
+
+export function buildTranslationConstruction(points: { x: number; y: number }[], dx: number, dy: number): MathItem {
   const image = points.map(({ x, y }) => ({ x: x + dx, y: y + dy }))
   const paths: CoordPath[] = [
     { id: 'source', kind: 'polygon', points, reveal: 'always' },

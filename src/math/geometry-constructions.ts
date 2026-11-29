@@ -59,11 +59,14 @@ function itinerary(rng: Rng, index: number): MathItem {
   )
 }
 
-function drawLine(rng: Rng, index: number): MathItem {
-  const [a, b] = pick(rng, [[0, 1], [1, 0], [1, 1], [1, -2]] as const)
-  const p = point(int(rng, -2, 2), int(rng, -2, 2))
-  const c = -(a * p.x + b * p.y) + pick(rng, [-2, 2])
-  const parallel = index % 2 === 0
+export const constructionLineDirections = [
+  { a: 0, b: 1, label: 'Horizontale' },
+  { a: 1, b: 0, label: 'Verticale' },
+  { a: 1, b: 1, label: 'Oblique descendante' },
+  { a: 1, b: -2, label: 'Oblique montante' },
+] as const
+
+export function buildLineConstruction(p: Point, a: number, b: number, c: number, parallel: boolean): MathItem {
   const [u, v] = parallel ? [a, b] : [-b, a]
   return construction(
     `Tracez une droite qui passe par P. Elle doit être ${parallel ? 'parallèle' : 'perpendiculaire'} à la droite donnée. Utilisez une règle et une équerre.`,
@@ -76,6 +79,14 @@ function drawLine(rng: Rng, index: number): MathItem {
   )
 }
 
+function drawLine(rng: Rng, index: number): MathItem {
+  const { a, b } = pick(rng, constructionLineDirections)
+  const p = point(int(rng, -2, 2), int(rng, -2, 2))
+  const c = -(a * p.x + b * p.y) + pick(rng, [-2, 2])
+  return buildLineConstruction(p, a, b, c, index % 2 === 0)
+}
+
+export const constructionSymmetryLabels = ['Carré', 'Rectangle', 'Triangle isocèle', 'Triangle quelconque']
 const symmetryFigures = [
   { vertices: [point(-2, -2), point(2, -2), point(2, 2), point(-2, 2)], axes: [[1, 0], [0, 1], [1, 1], [1, -1]] },
   { vertices: [point(-3, -2), point(3, -2), point(3, 2), point(-3, 2)], axes: [[1, 0], [0, 1]] },
@@ -83,10 +94,9 @@ const symmetryFigures = [
   { vertices: [point(-3, -2), point(3, -2), point(-1, 2)], axes: [] },
 ]
 
-function symmetry(rng: Rng, index: number): MathItem {
+export function buildSymmetryConstruction(index: number, rotate: boolean, centerX: number): MathItem {
   const figure = symmetryFigures[index % symmetryFigures.length]!
-  const rotate = rng() < 0.5
-  const center = point(int(rng, -1, 1), 0)
+  const center = point(centerX, 0)
   const vertices = figure.vertices.map(({ x, y }) => rotate ? point(center.x - y, x) : point(center.x + x, y))
   const axes = figure.axes.map(([a, b], i): CoordPath => {
     const [u, v] = rotate ? [-b!, a!] : [a!, b!]
@@ -98,6 +108,10 @@ function symmetry(rng: Rng, index: number): MathItem {
     [{ id: 'shape', kind: 'polygon', points: vertices, reveal: 'always' }, ...axes], [],
     { prompt: 'Combien d’axes ?', reply: 'text' },
   )
+}
+
+function symmetry(rng: Rng, index: number): MathItem {
+  return buildSymmetryConstruction(index, rng() < 0.5, int(rng, -1, 1))
 }
 
 export function tryGenerateGeometryConstructions(typeId: string, rng: Rng, count: number): MathItem[] | undefined {

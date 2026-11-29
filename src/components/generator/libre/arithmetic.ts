@@ -5,6 +5,7 @@ export type InlineCalculation = { a: number; b: number; result: number; op: Arit
 export function updateInlineCalculation(
   current: InlineCalculation,
   change: Partial<InlineCalculation>,
+  decimalPlaces = 0,
 ): { calculation: InlineCalculation } | { error: string } {
   const next = { ...current, ...change }
   const changingHole = change.missing !== undefined && Object.keys(change).length === 1
@@ -31,7 +32,12 @@ export function updateInlineCalculation(
   if (next.op === '×' && ((next.missing === 'a' && next.b === 0) || (next.missing === 'b' && next.a === 0))) {
     return { error: 'Un facteur nul ne permet pas de retrouver un seul nombre.' }
   }
-  if (![next.a, next.b, next.result].every(Number.isSafeInteger)) {
+  const values = [next.a, next.b, next.result]
+  if (decimalPlaces && !values.every((value) => Number.isFinite(value) &&
+    Math.abs(value - Number(value.toFixed(decimalPlaces))) < 1e-8)) {
+    return { error: 'Choisissez des valeurs qui donnent un résultat exact avec au plus six décimales.' }
+  }
+  if (!decimalPlaces && !values.every(Number.isSafeInteger)) {
     return { error: 'Choisissez des valeurs qui donnent un calcul exact avec des nombres entiers.' }
   }
   return { calculation: next }

@@ -16,8 +16,15 @@ function NumberList({ label, values, change }: { label: string; values: number[]
   const [draft, setDraft] = useState(values.join(' '))
   return <label>{label}<textarea aria-label={label} rows={3} value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => change(draft.trim().split(/[\s,;]+/).filter(Boolean).map(Number))} /></label>
 }
-export function TcmCscFields({ item, typeId, change: onChange }: { item: MathItem; typeId: string; change: (item: MathItem) => void }) {
-  const change = (next: MathItem) => onChange(recalculateCsc(next, typeId) ?? next)
+export function TcmCscFields({ item, typeId, live = false, change: onChange }: {
+  item: MathItem; typeId: string; live?: boolean; change: (item: MathItem) => void
+}) {
+  const [error, setError] = useState<string>()
+  const change = (next: MathItem) => {
+    const applied = recalculateCsc(next, typeId) ?? next
+    setError(live ? applied.libreError : undefined)
+    if (!live || !applied.libreError) onChange({ ...applied, libreId: item.libreId, libreLocked: item.libreLocked })
+  }
   const task = item.cscTask
   const number = (label: string, value: number, commit: (n: number) => void, min = 0, max = 100) => <NumberField key={`${label}:${value}`} label={label} value={value} change={commit} min={min} max={max} />
   let fields
@@ -49,5 +56,5 @@ export function TcmCscFields({ item, typeId, change: onChange }: { item: MathIte
     const update = (a: number, delta: number) => change({ ...item, sequence: Array.from({ length }, (_, i) => String(a + i * delta)) })
     fields = <div className="csc-free-columns">{number('Premier nombre de la suite', start, (n) => update(n, step))}{number('Pas de la suite', step, (n) => update(start, n), -25, 25)}</div>
   }
-  return <div className="csc-free-fields" data-csc-exercise={typeId}>{fields}{item.libreError && <p role="alert">{item.libreError}</p>}<label>Corrigé<output>{item.answer || 'À vérifier'}</output></label></div>
+  return <div className="csc-free-fields" data-csc-exercise={typeId}>{fields}{(error ?? item.libreError) && <p role="alert">{error ?? item.libreError}</p>}<label>Corrigé<output>{item.answer || 'À vérifier'}</output></label></div>
 }

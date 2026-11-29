@@ -51,6 +51,9 @@ import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
 import { schoolFigureChoices } from '@/math/figures-school'
+import { numericExerciseFields } from '@/math/libre-numeric-exercises'
+import { constructionEditor } from '@/math/libre-constructions'
+import { COORD_SHAPE_LABEL, COORD_SHAPES, formatCellCoord } from '@/math/coord-reperage'
 import {
   CONVERT_FAMILY_OPTIONS,
   convertValue,
@@ -892,6 +895,65 @@ function renderFields(
   fixedTest = false,
 ) {
   const notation = liveArithmetic ? numberQuestion(item, exerciseType) : undefined
+  const numeric = liveArithmetic ? numericExerciseFields(item, exerciseType) : undefined
+  if (numeric) {
+    return (
+      <>
+        <div className="libre-inline-triple">
+          {numeric.fields.map(({ label, value }, position) => (
+            <Field key={label} label={label}>
+              <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+                transient={transientInput(transient, item, 'valeur-' + position)}
+                validate={(number) => {
+                  const next = numeric.change(position, number)
+                  return 'error' in next ? next.error : undefined
+                }}
+                onCommit={(raw) => {
+                  const value = parseFrNumber(raw)
+                  if (value == null) return
+                  const next = numeric.change(position, value)
+                  if ('item' in next) patch(index, next.item)
+                }} />
+            </Field>
+          ))}
+        </div>
+        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
+  const construction = liveArithmetic ? constructionEditor(item, exerciseType) : undefined
+  if (construction) {
+    return (
+      <>
+        <div className="libre-inline-triple">
+          {construction.controls.map(({ label, value, options }, position) => (
+            <Field key={label} label={label}>
+              {options ? <LineSelect value={String(value)} ariaLabel={label}
+                options={options.map((label, i) => ({ label, value: String(i) }))}
+                onChange={(selected) => {
+                  const next = construction.change(position, Number(selected))
+                  if (typeof next !== 'string') patch(index, next)
+                }} /> : (
+                <NumInput compact value={fmt(value)} ariaLabel={label} applyWhileTyping
+                  transient={transientInput(transient, item, 'tracé-' + position)}
+                  validate={(number) => {
+                    const next = construction.change(position, number)
+                    return typeof next === 'string' ? next : undefined
+                  }}
+                  onCommit={(raw) => {
+                    const number = parseFrNumber(raw)
+                    if (number == null) return
+                    const next = construction.change(position, number)
+                    if (typeof next !== 'string') patch(index, next)
+                  }} />
+              )}
+            </Field>
+          ))}
+        </div>
+        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
   if (notation) {
     const input = transientInput(transient, item, 'nombre')
     const applied = parseFrNumber(notation.value)
@@ -954,7 +1016,20 @@ function renderFields(
       </Field>
     </>
   }
-  if (hasCscFields(item, exerciseType)) return <TcmCscFields item={item} typeId={exerciseType} change={(next) => patch(index, next)} />
+  if (hasCscFields(item, exerciseType)) return <TcmCscFields item={item} typeId={exerciseType} live={liveArithmetic} change={(next) => patch(index, next)} />
+  if (liveArithmetic && exerciseType === 'tcm-cfr-ex06') {
+    const names: Record<ArithOp, string> = { '+': 'plus', '−': 'moins', '×': 'fois', '÷': 'diviser' }
+    return (
+      <>
+        <Field label="Signe">
+          <LineSelect value={item.op ?? '+'} ariaLabel={'Signe ' + (index + 1)}
+            options={OPS.map((op) => ({ value: op, label: op }))}
+            onChange={(op) => patch(index, { ...item, op: op as ArithOp, prompt: op, answer: names[op as ArithOp] })} />
+        </Field>
+        <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={'Corrigé ' + (index + 1)} /></Field>
+      </>
+    )
+  }
   if (item.decompose) {
     const calc = item.decompose
     const applyNums = (a: number, b: number) => {
@@ -1743,6 +1818,7 @@ function renderFields(
   }
 
   if (isInlineOperation(item, exerciseType)) {
+    const decimalPlaces = exerciseType === 'tpm-ops-decimales' ? 6 : 0
     const op = (item.op ?? '+') as ArithOp
     const missing = (item.missing ?? 'result') as MissingPos
     const a = item.a
@@ -1794,7 +1870,7 @@ function renderFields(
 
     function applyOp(next: Partial<InlineCalculation>) {
       if (liveArithmetic) {
-        const calculated = updateInlineCalculation({ a, b, result, op, missing }, next)
+        const calculated = updateInlineCalculation({ a, b, result, op, missing }, next, decimalPlaces)
         if ('error' in calculated) {
           window.alert(calculated.error)
           return
@@ -1863,8 +1939,8 @@ function renderFields(
             ariaLabel={isMissing ? `Corrigé ${label}` : label}
             applyWhileTyping={liveArithmetic}
             validate={liveArithmetic ? (number) => {
-              if (!Number.isSafeInteger(number)) return 'Saisissez un nombre entier.'
-              const candidate = updateInlineCalculation({ a, b, result, op, missing }, { [key]: number })
+              if (!decimalPlaces && !Number.isSafeInteger(number)) return 'Saisissez un nombre entier.'
+              const candidate = updateInlineCalculation({ a, b, result, op, missing }, { [key]: number }, decimalPlaces)
               return 'error' in candidate ? candidate.error : undefined
             } : undefined}
             transient={transient && id ? {
@@ -2293,11 +2369,23 @@ function renderFields(
       patch(index, {
         ...item,
         symmetryFigure: next,
-        answer: next.id,
+        answer: liveArithmetic && (item.gridRotation || item.cscTask?.kind === 'copy' || !exerciseType.startsWith('tcm-cfr')) ? item.answer : next.id,
       })
     }
     return (
       <>
+        {liveArithmetic && item.gridRotation && <Field label="Sens du quart de tour">
+          <LineSelect value={item.gridRotation} ariaLabel="Sens du quart de tour"
+            options={[{ value: 'clockwise', label: 'Horaire' }, { value: 'counterclockwise', label: 'Antihoraire' }]}
+            onChange={(value) => {
+              const clockwise = value === 'clockwise'
+              patch(index, {
+                ...item, gridRotation: clockwise ? 'clockwise' : 'counterclockwise',
+                prompt: clockwise ? 'Tournez de 90° dans le sens des aiguilles d’une montre.' : 'Tournez de 90° dans le sens inverse des aiguilles d’une montre.',
+                answer: clockwise ? 'Silhouette tournée de 90° dans le sens horaire.' : 'Silhouette tournée de 90° dans le sens antihoraire.',
+              })
+            }} />
+        </Field>}
         <Field label="Figure">
           <LineSelect
             value={baseId}
@@ -2633,7 +2721,8 @@ function renderFields(
     const family: ConvertFamily =
       item.convert.family ?? inferConvertFamily(item.convert.from, item.convert.to)
     // Toutes les unités de la famille (poids : tonne…mg ; longueur : km…mm ; etc.).
-    const unitOpts = unitSelectOptions(family)
+    const fixedLengthUnits = exerciseType === 'tcm-cfr-ex20' ? ['m', 'dm', 'cm', 'mm'] : undefined
+    const unitOpts = unitSelectOptions(family).filter(({ value }) => !fixedLengthUnits || fixedLengthUnits.includes(value))
     const applyConvert = (next: {
       value?: string
       from?: string
@@ -2641,7 +2730,7 @@ function renderFields(
       family?: ConvertFamily
     }) => {
       const nextFamily = next.family ?? family
-      const units = unitsForFamily(nextFamily)
+      const units = fixedLengthUnits ?? unitsForFamily(nextFamily)
       let from = next.from ?? item.convert!.from
       let to = next.to ?? item.convert!.to
       if (!units.includes(from)) from = units[Math.min(3, units.length - 1)] ?? units[0]!
@@ -2657,7 +2746,10 @@ function renderFields(
           family: nextFamily,
         },
       }
-      patch(index, liveArithmetic ? recalcTpmLibreItem(changed, exerciseType) : changed)
+      const recalculated = liveArithmetic ? recalcTpmLibreItem(changed, exerciseType) : changed
+      patch(index, fixedLengthUnits && liveArithmetic
+        ? { ...recalculated, answer: recalculated.answer.replace(' ' + to, ''), prompt: recalculated.prompt + ' □ ' + to }
+        : recalculated)
     }
     return (
       <div className="libre-frac-stack" role="group" aria-label={`Conversion ${index + 1}`}>
@@ -3106,8 +3198,72 @@ function renderFields(
   if (item.layout === 'coord' && item.coordScene) {
     const scene = item.coordScene
     const cscAxes=item.cscTask?.kind==='coordinates-left'?item.cscTask:undefined
+    if (liveArithmetic && cscAxes && scene.variant === 'cells') {
+      const applyMarks = (marks: typeof scene.marks) => {
+        const coordQuestions = marks.map((mark) => ({
+          prompt: COORD_SHAPE_LABEL[mark.kind], answer: formatCellCoord(mark.x, mark.y, scene.axis),
+          kind: mark.kind, reply: 'pair' as const,
+        }))
+        patch(index, { ...item, coordScene: { ...scene, marks }, coordQuestions,
+          answer: coordQuestions.map(({ prompt, answer }) => prompt + ' : ' + answer).join(' · ') })
+      }
+      const axis = (horizontal: boolean) => (
+        <Field label={horizontal ? 'Sens horizontal' : 'Sens vertical'}>
+          <LineSelect ariaLabel={horizontal ? 'Sens horizontal' : 'Sens vertical'}
+            value={horizontal ? cscAxes.xDirection ?? 'left-to-right' : cscAxes.yDirection ?? 'bottom-to-top'}
+            options={horizontal ? [
+              { value: 'left-to-right', label: 'A à gauche' }, { value: 'right-to-left', label: 'A à droite' },
+            ] : [
+              { value: 'bottom-to-top', label: '1 en bas' }, { value: 'top-to-bottom', label: '1 en haut' },
+            ]}
+            onChange={(value) => patch(index, { ...item, cscTask: { ...cscAxes,
+              ...(horizontal ? { xDirection: value as 'left-to-right' | 'right-to-left' } :
+                { yDirection: value as 'bottom-to-top' | 'top-to-bottom' }),
+            } })} />
+        </Field>
+      )
+      return (
+        <>
+          <div className="libre-inline-triple">{axis(true)}{axis(false)}</div>
+          {scene.marks.map((mark, position) => (
+            <div key={position} className="libre-inline-triple">
+              <Field label={'Forme ' + (position + 1)}>
+                <LineSelect ariaLabel={'Forme ' + (position + 1)} value={mark.kind}
+                  options={COORD_SHAPES.filter((kind) => kind === mark.kind ||
+                    !scene.marks.some((other) => other.kind === kind)).map((value) => ({ value, label: COORD_SHAPE_LABEL[value] }))}
+                  onChange={(kind) => applyMarks(scene.marks.map((other, i) =>
+                    i === position ? { ...mark, kind: kind as typeof mark.kind } : other))} />
+              </Field>
+              {(['x', 'y'] as const).map((coordinate) => {
+                const label = coordinate === 'x' ? 'Colonne' : 'Ligne'
+                const validate = (value: number) => {
+                  const max = coordinate === 'x' ? scene.cols : scene.rows
+                  if (!Number.isInteger(value) || value < 1 || value > max) return 'Choisissez une case du tableau.'
+                  const changed = { ...mark, [coordinate]: value }
+                  if (scene.marks.some((other, i) => i !== position && changed.x === other.x && changed.y === other.y)) {
+                    return 'Cette case contient déjà une forme.'
+                  }
+                }
+                return (
+                  <Field key={coordinate} label={label}>
+                    <NumInput compact value={String(mark[coordinate])} ariaLabel={label + ' ' + (position + 1)}
+                      applyWhileTyping validate={validate} transient={transientInput(transient, item, coordinate + position)}
+                      onCommit={(raw) => {
+                        const value = parseFrNumber(raw)
+                        if (value != null) applyMarks(scene.marks.map((other, i) =>
+                          i === position ? { ...mark, [coordinate]: value } : other))
+                      }} />
+                  </Field>
+                )
+              })}
+            </div>
+          ))}
+          <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel="Corrigé du repérage" /></Field>
+        </>
+      )
+    }
     const unitSquares = scene.unitSquares === 2 ? 2 : 1
-    const positiveCells = 24
+    const positiveCells = liveArithmetic && exerciseType === 'tcm-cfr-ex27' ? scene.cols - (scene.originCol ?? 2) : 24
     const maxUnit = positiveCells / unitSquares
     const step = unitSquares === 2 ? 0.5 : 1
     const clampAxis = (n: number) => {
@@ -3166,10 +3322,10 @@ function renderFields(
               const nextMarks = marks.map((p) => ({ ...p, x: snap(p.x), y: snap(p.y) }))
               syncFromMarks(nextMarks, {
                 unitSquares: us,
-                labelStep: us === 1 ? 2 : 1,
+                labelStep: liveArithmetic ? 1 : us === 1 ? 2 : 1,
                 step: nextStep,
-                rangeX: nextMax + 1,
-                rangeY: nextMax + 1,
+                rangeX: nextMax + (liveArithmetic ? 0 : 1),
+                rangeY: nextMax + (liveArithmetic ? 0 : 1),
               })
             }}
           />
@@ -3847,6 +4003,7 @@ function renderFields(
     const b = typeof item.b === 'number' ? item.b : (parsed?.b ?? -10)
     const fmtR = (n: number) => (n >= 0 ? `(+${fmt(n)})` : `(−${fmt(Math.abs(n))})`)
     const applyRel = (na: number, nop: ArithOp, nb: number) => {
+      if (liveArithmetic && nop === '÷' && nb === 0) return
       const r =
         nop === '+'
           ? na + nb

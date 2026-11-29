@@ -502,7 +502,7 @@ function genEx20(rng: Rng, count: number): MathItem[] {
   const factors: Record<(typeof units)[number], number> = { m: 1000, dm: 100, cm: 10, mm: 1 }
   const items: MathItem[] = []
   const usedPairs = new Set<string>()
-  while (items.length < count) {
+  while (items.length < Math.min(count, units.length * (units.length - 1))) {
     const from = pick(rng, [...units])
     let to = pick(rng, [...units])
     while (to === from) to = pick(rng, [...units])

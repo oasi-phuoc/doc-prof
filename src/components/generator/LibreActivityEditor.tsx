@@ -221,7 +221,8 @@ export function LibreActivityEditor({
         .find((entry) => entry.logistiqueSource?.id === source.id)
     },
   } : undefined
-  const activeItems = activeBlock.libreItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
+  const activeItems = activeBlock.libreItems ?? activeSheet?.blocks.find((block, position) =>
+    (block.sourceBlockIndex ?? position) === safeBlockIndex)?.items ?? []
   const phraseItems = activeBlock.phraseItems ?? activeSheet?.blocks[safeBlockIndex]?.items ?? []
   const rightHalf = halfEditor?.value === 'right'
   const editedActivityId = halfEditor?.id ?? arithmeticId
