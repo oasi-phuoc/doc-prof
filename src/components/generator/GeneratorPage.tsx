@@ -88,7 +88,8 @@ import { isPhraseThemeId } from '@/francais/phrase-themes'
 import type { VocabWordEntry } from '@/francais/vocab-learn'
 import { createFiche, storeSyncPassword, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
-import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory } from '@/fiches/recipe'
+import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation } from '@/fiches/recipe'
+import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { buildWorksheets } from '@/math/generate'
 import {
@@ -134,6 +135,8 @@ export function GeneratorPage({
       : DEFAULT_INSTITUTIONAL,
   )
   const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
+  const mathAssessment = useMemo(() => mathAssessmentFormat(pages, evalMode), [pages, evalMode])
+  const fixedMathAssessment = mathAssessment?.custom === false
   const [pointsPerQuestion, setPointsPerQuestion] = useState(
     () => openedFiche?.recipe.pointsPerQuestion ?? 1,
   )
@@ -186,6 +189,7 @@ export function GeneratorPage({
     openedFiche?.id ? { id: openedFiche.id, name: openedFiche.name } : null,
   )
   const [saveOpen, setSaveOpen] = useState(false)
+  const copyingAssessment = useRef(false)
   const [transientFields, setTransientFields] = useState<Record<string, string>>({})
   function writeTransientField(key: string, text: string | null) {
     setTransientFields((current) => {
@@ -426,6 +430,8 @@ export function GeneratorPage({
     inlineArithmetic: arithmetic,
     doubleA5: isA5DoubleFormat(sheetFormat),
     editorProfile: activeProfile,
+    fixedMathAssessment,
+    resizeMathAssessment: mathAssessment?.custom === true,
     spacingForType,
     isPhraseDomain: ctx.isPhraseDomain,
     isCalliDomain: ctx.isCalliDomain,
@@ -590,7 +596,7 @@ export function GeneratorPage({
     updatePage({ calliText: joinCalliLines(ctx.calliFields.filter((_, i) => i !== index)) })
   }
 
-  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer', studentOnly = false) {
+  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', studentOnly = false) {
     const field = document.querySelector<HTMLInputElement>('#activity-editor input[data-applied-value][aria-invalid="true"]')
     const hasInvalidInput = Boolean(field) || Object.keys(transientFields).length > 0
     if (!hasInvalidInput && !studentOnly) return true
@@ -689,10 +695,53 @@ export function GeneratorPage({
     await libreDraft.finishSave(next, revision)
   }
 
+  async function copyMathAssessment() {
+    if (!mathAssessment || mathAssessment.custom || !libreMode || copyingAssessment.current || !confirmAppliedOutput('copier')) return
+    copyingAssessment.current = true
+    try {
+      const original = buildFicheRecipe({ ...revision, libreMode })
+      const name = ficheRef?.name ?? openedFiche?.name ?? mathAssessment.title
+      await libreDraft.flush()
+      if (!readStagedFiche()) rememberFicheOnHistory({ id: null, name, recipe: original })
+      const recipe = { ...original, pages: markMathAssessmentCopy(original.pages),
+        libreSnapshot: original.libreSnapshot ? markMathAssessmentCopy(original.libreSnapshot) : null }
+      stageFicheNavigation({ id: null, name: `${name.slice(0, 56).trimEnd()} — copie personnalisée`, recipe })
+      window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
+    } catch (error) {
+      copyingAssessment.current = false
+      window.alert(error instanceof GrammarCurriculumError ? error.message : 'La copie n’a pas pu être ouverte. Réessayez depuis l’évaluation.')
+    }
+  }
+
+  function moveAssessmentPage(delta: -1 | 1) {
+    const to = pageIndex + delta
+    const next = moveMathAssessmentPage(pages, seed, pageIndex, to)
+    if (next === pages) return
+    setPages(next)
+    setLibreSnapshot(next)
+    if (delta === -1) {
+      setSheetIndex(worksheets.findIndex((sheet) => sheet.configIndex === to))
+    } else {
+      const start = worksheets.findIndex((sheet) => sheet.configIndex === pageIndex)
+      setSheetIndex(start + worksheets.filter((sheet) => sheet.configIndex === to).length)
+    }
+  }
+
+  function moveAssessmentBlock(delta: -1 | 1) {
+    const moved = moveMathAssessmentBlock(pages, seed, pageIndex, safeBlockIndex, delta)
+    if (!moved) return
+    setPages(moved.pages)
+    setLibreSnapshot(moved.pages)
+    setBlockIndex(moved.blockIndex)
+    setSheetIndex(worksheets.findIndex((sheet) => sheet.configIndex === pageIndex))
+  }
+
   const automaticLogistiqueTitle = isLogistiqueDomain(pages[0]?.domain ?? activePage.domain)
     ? logistiqueDocumentTitle(previewSource ?? pages, evalMode, evalMode)
     : undefined
-  const printInstitutional = automaticLogistiqueTitle && !institutional.documentTitle.trim()
+  const printInstitutional = mathAssessment?.custom ? {
+    ...institutional, documentTitle: `${institutional.documentTitle.trim() || mathAssessment.title} · Évaluation personnalisée`,
+  } : automaticLogistiqueTitle && !institutional.documentTitle.trim()
     ? { ...institutional, documentTitle: automaticLogistiqueTitle }
     : institutional
   const chromeProps = {
@@ -714,6 +763,8 @@ export function GeneratorPage({
   } as const
 
   const settingsPanelProps = {
+    mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
+    onCopyMathAssessment: fixedMathAssessment && libreMode ? copyMathAssessment : undefined,
     liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
     supportsBlockSpacing: libreMode && (arithmetic || isFigureMeasureProfile(activeProfile)) && !isA5DoubleFormat(sheetFormat),
     spacingPreferenceKey: spacingKey,
@@ -778,6 +829,9 @@ export function GeneratorPage({
     setAllTpmDraftGrids,
     setAllDraftGrids,
   }
+
+  const assessmentGroups = mathAssessment?.custom && libreMode ? mathAssessmentBlockGroups(activePage) : []
+  const assessmentGroup = assessmentGroups.findIndex((group) => group.includes(safeBlockIndex))
 
   const footerFields = {
     institutional,
@@ -1001,6 +1055,14 @@ export function GeneratorPage({
             header={libreMode && <LibrePanelHeader history={libreHistory} onClose={closeLibre} />}
             presentation={libreMode ? (
               <>
+                {mathAssessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">
+                  <button type="button" className="button small secondary" disabled={pageIndex <= 1} onClick={() => moveAssessmentPage(-1)}>Monter la page</button>
+                  <button type="button" className="button small secondary" disabled={pageIndex >= pages.length - 1} onClick={() => moveAssessmentPage(1)}>Descendre la page</button>
+                  {assessmentGroups.length > 1 && <>
+                    <button type="button" className="button small secondary" disabled={assessmentGroup <= 0} onClick={() => moveAssessmentBlock(-1)}>Monter l’exercice</button>
+                    <button type="button" className="button small secondary" disabled={assessmentGroup >= assessmentGroups.length - 1} onClick={() => moveAssessmentBlock(1)}>Descendre l’exercice</button>
+                  </>}
+                </div>}
                 <details className="libre-theory-block worksheet-settings">
                   <summary>Présentation du contenu</summary>
                   <div className="worksheet-settings-list" ref={setWorksheetSettingsTarget} />
@@ -1108,6 +1170,8 @@ export function GeneratorPage({
                 isTcf={ctx.isTcf}
                 isGrammaireExercise={ctx.isGrammaireExercise}
                 isTpmLike={ctx.isTpmLike}
+                mathAssessment={settingsPanelProps.mathAssessment}
+                assessmentDefaultPoints={mathAssessment?.custom ? pointsPerQuestion : undefined}
                 isDroites={ctx.isDroites}
                 isConstruire={ctx.isConstruire}
                 soutienKind={ctx.soutienKind}

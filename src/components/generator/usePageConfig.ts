@@ -26,6 +26,7 @@ import {
 } from '@/components/generator/libre/soutien-phrase-rows'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
 import { blockItemsForConfig } from '@/components/generator/sheet-items'
+import { scoredPointWeights } from '@/tpm/test'
 import { defaultCoordQuestionReply } from '@/components/generator/WorksheetSheet'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import {
@@ -85,6 +86,8 @@ export type UsePageConfigParams = {
   inlineArithmetic: boolean
   doubleA5: boolean
   editorProfile: ReturnType<typeof liveEditorProfile>
+  fixedMathAssessment?: boolean
+  resizeMathAssessment?: boolean
   spacingForType: (type: string) => SpacingPreferences
   isPhraseDomain: boolean
   isCalliDomain: boolean
@@ -105,6 +108,8 @@ export function usePageConfig({
   inlineArithmetic,
   doubleA5,
   editorProfile,
+  fixedMathAssessment = false,
+  resizeMathAssessment = false,
   spacingForType,
   isPhraseDomain,
   isCalliDomain,
@@ -112,6 +117,20 @@ export function usePageConfig({
   isTcf,
 }: UsePageConfigParams) {
   const updatePage = (change: Partial<PageConfig>) => {
+    if (fixedMathAssessment && (Object.hasOwn(change, 'pointsPerQuestion') ||
+        change.count != null && change.count !== activeBlock.count)) return
+    if (fixedMathAssessment && change.libreItems) {
+      const existing = blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items
+      if (existing) {
+        const originalWeights = scoredPointWeights(existing)
+        const newWeights = scoredPointWeights(change.libreItems)
+        if (existing.length !== change.libreItems.length || originalWeights.length !== newWeights.length ||
+            originalWeights.some((weight, index) => weight !== newWeights[index])) {
+          window.alert('Pour modifier le nombre de questions ou le barème, créez une copie personnalisée.')
+          return
+        }
+      }
+    }
     let patch = writesNativePayload(editorProfile, change)
       ? { ...change, libreItems: undefined, libreInstruction: undefined }
       : change
@@ -298,7 +317,8 @@ export function usePageConfig({
     const glossaryBank = mathGlossaryBank(activeBlock.exerciseType)
     const resizesAppliedItems = glossaryBank || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
-      editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre'
+      editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre' ||
+      resizeMathAssessment && activeBlock.libreItems?.length === activeBlock.count
     if (resizesAppliedItems && count != null && patch.libreItems === undefined) {
       const lists = [activeBlock.libreItems ?? [], (doubleA5 ? activeBlock.a5RightLibre?.items : undefined) ?? []]
       const locked = Math.max(...lists.map((items) => items.filter(({ libreLocked }) => libreLocked).length))

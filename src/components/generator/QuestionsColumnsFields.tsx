@@ -149,6 +149,7 @@ export type QuestionsColumnsFieldsProps = {
   isSoutienMots: boolean
   isSoutienMotsMeles: boolean
   isTpmLike: boolean
+  mathAssessment?: 'standard' | 'custom' | null
   evalMode: boolean
   activeSheet: WorksheetPage | undefined
   safeBlockIndex: number
@@ -195,6 +196,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     isSoutienMots,
     isSoutienMotsMeles,
     isTpmLike,
+    mathAssessment,
     evalMode,
     activeSheet,
     safeBlockIndex,
@@ -344,7 +346,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="normal">Normal</option>
                 <option value="falc">FALC</option>
               </SelectBox>}
-              {!supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
+              {mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               activeBlock.grammarPresentation==='document-set' || grammarAudioOnly || isPhraseChart ||
               isVocabLearn ||
               isGramTheory ||
@@ -479,7 +481,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 ) : null}
               </label>
               )}
-              {isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
+              {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
+              (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&
               !(
                 isTpmConsignesType(activeBlock.exerciseType) ||
                 isTcmCfrConsignesType(activeBlock.exerciseType) ||

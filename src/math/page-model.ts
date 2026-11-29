@@ -193,8 +193,11 @@ export function removePageBlock(
 ): PageConfig {
   const blocks = numbers ? pageBlocks(stampExerciseNumbers(page, numbers)) : pageBlocks(page)
   if (blocks.length <= 1 || blockIndex < 0 || blockIndex >= blocks.length) return page
-  const remaining = blocks.filter((_, index) => index !== blockIndex)
-  const [first, ...extra] = remaining
+  return replacePageBlocks(page, blocks.filter((_, index) => index !== blockIndex))
+}
+
+export function replacePageBlocks(page: PageConfig, blocks: ExerciseBlock[]): PageConfig {
+  const [first, ...extra] = blocks
   if (!first) return page
   const next: PageConfig = {
     ...page,
@@ -202,7 +205,7 @@ export function removePageBlock(
     domain: page.domain,
     extraBlocks: extra.length ? extra : undefined,
   }
-  // Ne pas laisser les réglages de l’exercice retiré (mode libre, etc.) sur celui qui prend sa place.
+  // Le premier bloc de la page porte ses propres réglages et données libres.
   const owned = blockFromPage(page)
   for (const key of Object.keys(owned) as (keyof ExerciseBlock)[]) {
     if (first[key] === undefined) delete next[key]

@@ -45,6 +45,8 @@ export type SettingsPanelProps = {
   activeSheet: WorksheetPage | undefined
   firstExerciseNo: number
   isTpmLike: boolean
+  mathAssessment: 'standard' | 'custom' | null
+  onCopyMathAssessment?: () => void
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
@@ -183,6 +185,12 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
   return (
     <>
       {p.recovery}
+      {p.mathAssessment && <p className="muted" role="status">
+        {p.mathAssessment === 'custom' ? `Évaluation personnalisée · ${p.sheetTotalPoints.toLocaleString('fr-CH')} pts` : 'Évaluation standard'}
+      </p>}
+      {p.onCopyMathAssessment && <button type="button" className="button small secondary" onClick={p.onCopyMathAssessment}>
+        Créer une copie personnalisée
+      </button>}
       <PageStructureTabs
         worksheets={p.worksheets}
         pages={p.pages}
@@ -215,6 +223,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           worksheets={p.worksheets}
           pageIndex={p.pageIndex}
           isTpmLike={p.isTpmLike}
+          mathAssessment={p.mathAssessment}
           activePage={p.activePage}
           changeDomain={p.changeDomain}
           allowedDomains={p.allowedDomains}
@@ -311,6 +320,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           isSoutienMots={p.isSoutienMots}
           isSoutienMotsMeles={p.isSoutienMotsMeles}
           isTpmLike={p.isTpmLike}
+          mathAssessment={p.mathAssessment}
           evalMode={p.evalMode}
           activeSheet={p.activeSheet}
           safeBlockIndex={p.safeBlockIndex}

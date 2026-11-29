@@ -609,6 +609,7 @@ export function TpmLibreEditor({
   exerciseType,
   liveArithmetic = false,
   fixedTest = false,
+  assessmentPoints,
   onRegenerate,
   maxQuestions,
   transient,
@@ -621,6 +622,7 @@ export function TpmLibreEditor({
   exerciseType: string
   liveArithmetic?: boolean
   fixedTest?: boolean
+  assessmentPoints?: number
   onRegenerate?: (target?: string | readonly string[]) => void
   maxQuestions?: number
   transient?: TransientArithmeticInputs
@@ -835,6 +837,18 @@ export function TpmLibreEditor({
             </div>
             <div className="libre-item-body">
               {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
+              {assessmentPoints !== undefined && assessmentPoints > 0 && !item.noPoints && item.layout !== 'theory' && (
+                <label className="libre-field">
+                  <span>Points de la question {index + 1}</span>
+                  <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
+                    value={item.points ?? assessmentPoints} onChange={(event) => {
+                      const value = Number(event.target.value)
+                      if (event.target.value && Number.isFinite(value)) {
+                        patch(index, { ...item, points: Math.round(Math.max(0, Math.min(100, value)) * 2) / 2 })
+                      }
+                    }} />
+                </label>
+              )}
               {liveArithmetic && (
                 <div className="libre-unit-actions">
                   <button

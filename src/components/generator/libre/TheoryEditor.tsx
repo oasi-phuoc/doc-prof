@@ -225,10 +225,11 @@ function MathTheoryFields({ lesson, update, removable }: {
   )
 }
 
-export function TheoryEditor({ exerciseType, items, onChange }: {
+export function TheoryEditor({ exerciseType, items, onChange, fixedAssessmentSummary = false }: {
   exerciseType: string
   items: MathItem[]
   onChange: (items: MathItem[], removedIndex?: number) => void
+  fixedAssessmentSummary?: boolean
 }) {
   const removable = Boolean(mathTheoryTopic(exerciseType)) || isGrammarTheoryType(exerciseType) ||
     isSocieteTheoryType(exerciseType) || isVieScolaireTheoryType(exerciseType) || isSanteTheoryType(exerciseType) || logistiqueType(exerciseType)?.kind === 'theorie'
@@ -243,6 +244,7 @@ export function TheoryEditor({ exerciseType, items, onChange }: {
     <div className="quad-libre-block" aria-label={heading}>
       <b>{heading}</b>
       {items.map((item, index) => {
+        if (fixedAssessmentSummary && (item.prompt === 'consigne-0' || item.prompt === 'consigne-1' || item.prompt === 'evaluation-personnalisee')) return null
         const remove = removable && items.length > 1 ? () => onChange(withoutAt(items, index), index) : undefined
         if (item.mathTheory) {
           const lesson = item.mathTheory

@@ -133,8 +133,13 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     const items = block.libreItems
     return Array.isArray(items) ? validItems(items, block.libreId) : block.libreId === undefined || items === undefined
   }
-  return pages.every((page) =>
+  const mathCovers: Record<string, string> = { tpm: 'tpm-consignes', 'tcm-csc': 'tcm-csc-consignes', 'tcm-cfr': 'tcm-cfr-consignes' }
+  return pages.every((page, index) =>
     validActivity(page) && record(page) &&
-    (page.extraBlocks == null || (Array.isArray(page.extraBlocks) && page.extraBlocks.every(validActivity))),
+    (page.customMathAssessment === undefined || (index === 0 && page.customMathAssessment === true &&
+      typeof page.domain === 'string' && Object.hasOwn(mathCovers, page.domain) && page.exerciseType === mathCovers[page.domain] &&
+      pages.length > 1 && pages.every((candidate) => record(candidate) && candidate.domain === page.domain))) &&
+    (page.extraBlocks == null || (Array.isArray(page.extraBlocks) && page.extraBlocks.every((block) =>
+      record(block) && block.customMathAssessment === undefined && validActivity(block)))),
   )
 }

@@ -41,7 +41,7 @@ import { tryGenerateCalligraphieBatch } from '@/calligraphie/generate'
 import { tryGenerateJeuxBatch } from '@/jeux/generate'
 import { pageAsConfig, pageBlocks } from './page-model'
 import { isTpmDomain, TPM_MAX_SCORE } from '@/tpm/test'
-import { generateTpmInformations } from '@/tpm/informations'
+import { generateTpmInformations, isTpmFamilyConsignesType, withCustomMathAssessmentTotals } from '@/tpm/informations'
 import { resolveTcfExercise, tryGenerateTcfBlock } from '@/tcf/generate'
 import { isTcfAudioDomain, isTcfConsignesType, isTpfFamilyDomain } from '@/tcf/catalog'
 import { splitMultiDocumentAnnonce } from '@/tcf/split-documents'
@@ -1029,5 +1029,8 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
     }
   })
 
+  if (pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)) {
+    return withCustomMathAssessmentTotals(out, defaultPoints)
+  }
   return withTcfInformationTotals(out, defaultPoints)
 }

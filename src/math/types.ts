@@ -1330,6 +1330,8 @@ export type ExerciseBlock = {
 
 export type PageConfig = ExerciseBlock & {
   domain: Domain
+  /** Indique que la page de consignes ouvre une copie personnalisée du TPM ou du TCM. */
+  customMathAssessment?: true
   /** Format transmis à la génération des deux exemplaires A5. */
   worksheetPaper?: 'a5'
   /** Types d’exercices supplémentaires sur la même feuille A4. */

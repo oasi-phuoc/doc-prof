@@ -106,6 +106,8 @@ type LibreActivityEditorProps = {
   isTcf: boolean
   isGrammaireExercise: boolean
   isTpmLike: boolean
+  mathAssessment?: 'standard' | 'custom' | null
+  assessmentDefaultPoints?: number
   isDroites: boolean
   isConstruire: boolean
   soutienKind: string | undefined
@@ -178,6 +180,8 @@ export function LibreActivityEditor({
   isTcf,
   isGrammaireExercise,
   isTpmLike,
+  mathAssessment,
+  assessmentDefaultPoints,
   isDroites,
   isConstruire,
   soutienKind,
@@ -278,7 +282,8 @@ export function LibreActivityEditor({
     updatePage({
       libreId: editedActivityId, libreItems: items, libreInstruction: instruction,
       ...(breaks ? { tcfPageBreakAfter: items.map(({ libreId }) => breaks.has(libreId)) } : {}),
-      ...(!halfEditor && !isTpmLike && !keepCount && count !== activeBlock.count ? { count } : {}),
+      ...(!halfEditor && (!isTpmLike || mathAssessment === 'custom' && arithmeticItems.length === activeBlock.count) &&
+        !keepCount && count !== activeBlock.count ? { count } : {}),
     })
   }
   const renderedWords = liveWords ? activeItems.find((item) => item.layout === 'vocab-table')?.vocabEntries
@@ -306,7 +311,7 @@ export function LibreActivityEditor({
         </div>
       )}
       {theory ? (
-        <TheoryEditor exerciseType={activeBlock.exerciseType} items={theory.items} onChange={(libreItems, removedIndex) => {
+        <TheoryEditor exerciseType={activeBlock.exerciseType} items={theory.items} fixedAssessmentSummary={Boolean(mathAssessment)} onChange={(libreItems, removedIndex) => {
           const breaks = activeBlock.tcfPageBreakAfter
           updatePage({
             libreItems,
@@ -444,7 +449,8 @@ export function LibreActivityEditor({
         <TpmLibreEditor
           key={editedActivityId}
           liveArithmetic={liveArithmetic}
-          fixedTest={isTpmLike}
+          fixedTest={isTpmLike && mathAssessment !== 'custom'}
+          assessmentPoints={mathAssessment === 'custom' ? activeBlock.pointsPerQuestion ?? assessmentDefaultPoints : undefined}
           exerciseType={activeBlock.exerciseType}
           instruction={arithmeticInstruction}
           items={arithmeticItems}

@@ -2,10 +2,10 @@
  * Page 1 « Consignes » partagée par TPM, TCM CFR et TCM CSC.
  * Le nombre d’exercices suit la recette. Le score annoncé CSC reste fixé à 100.
  */
-import type { MathItem } from '@/math/types'
+import type { MathItem, WorksheetPage } from '@/math/types'
 import { TCM_CSC_STEPS } from '@/tcm-csc/pages'
 import { TCM_CFR_STEPS } from '@/tcm-cfr/test'
-import { TPM_STEPS } from '@/tpm/test'
+import { blockPointsTotal, TPM_STEPS } from '@/tpm/test'
 
 export type TpmInfoVariant = 'tpm' | 'tcm-cfr' | 'tcm-csc'
 
@@ -83,4 +83,32 @@ export function isTpmFamilyConsignesType(exerciseType: string | undefined): bool
     exerciseType === 'tcm-cfr-consignes' ||
     exerciseType === 'tcm-csc-consignes'
   )
+}
+
+export function withCustomMathAssessmentTotals(sheets: WorksheetPage[], defaultPoints: number): WorksheetPage[] {
+  const exerciseNumbers = new Set<number>()
+  let score = 0
+  for (const { blocks } of sheets) {
+    for (const block of blocks) {
+      if (block.exerciseIndex > 0) exerciseNumbers.add(block.exerciseIndex)
+      score += blockPointsTotal(block.items, block.pointsPerQuestion ?? defaultPoints)
+    }
+  }
+  const count = exerciseNumbers.size
+  const statements: Record<string, string> = {
+    'consigne-0': count === 1 ? 'Il y a 1 exercice.' : `Il y a ${count} exercices.`,
+    'consigne-1': `Le score maximum est de ${scoreLabel(score)} ${score === 1 ? 'point' : 'points'}.`,
+  }
+  return sheets.map((sheet) => {
+    if (!isTpmFamilyConsignesType(sheet.exerciseType)) return sheet
+    const blocks = sheet.blocks.map((block) => ({ ...block, items: block.items.flatMap((item) => {
+      if (item.prompt === 'evaluation-personnalisee') return []
+      const text = item.prompt && Object.hasOwn(statements, item.prompt) ? statements[item.prompt] : undefined
+      const updated = text && item.theoryBlock?.kind === 'paragraph'
+        ? { ...item, theoryBlock: { ...item.theoryBlock, text } } : item
+      if (item.prompt !== 'Consignes') return [updated]
+      return [line('evaluation-personnalisee', 'Évaluation personnalisée'), updated]
+    }) }))
+    return { ...sheet, blocks, items: blocks.flatMap((block) => block.items) }
+  })
 }

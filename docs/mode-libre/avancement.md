@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM. Les vérifications par profil et les barèmes standard restent à poursuivre. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM et copies des tests de mathématiques. Les évaluations standard de français et les essais en conditions formateur restent à vérifier. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -159,6 +159,14 @@ Les 60 activités de compréhension ou de production donnent accès à leur supp
 `node --test tests/mode-libre/societe.test.mjs` vérifie la génération des types du catalogue, y compris l’atlas, et la conservation des supports personnalisés sur les 60 activités de communication. `BASE_URL=http://127.0.0.1:3174 node tests/mode-libre/societe-browser.mjs` vérifie les quatre compétences, les deux présentations de compréhension orale, l’annulation et la réouverture des recettes.
 
 L’audit renouvelé compte 100 contextes de Société générables. Sur les 5 096 contextes recensés dans tous les domaines, les 5 056 contextes générables ont un profil A4 et la génération ne relève aucune erreur. Les 14 recettes témoins se rouvrent.
+
+### Copies personnalisées des tests de mathématiques
+
+Les sujets TPM, TCM CSC et TCM CFR se reconnaissent à leur page de consignes suivie des activités du même test. En mode Libre, **Créer une copie personnalisée** ouvre une fiche distincte. Son premier enregistrement crée un nouvel identifiant. Les recettes historiques qui ouvrent un exercice isolé gardent leurs réglages.
+
+Les sujets standard gardent les quantités et pondérations de leur recette. Le TPM conserve ses 36 exercices, le TCM CSC l’ordre du catalogue et la mention de 100 points dans ses consignes, et le TCM CFR ses regroupements et pondérations par étape. Dans la copie, l’ordre des pages et des exercices d’une page, la quantité des questions compatibles et les points deviennent modifiables. Les sous-parties d’un même exercice se déplacent ensemble. Les consignes de la copie indiquent le nombre d’exercices et le total calculés. La mention « Évaluation personnalisée » apparaît dans le panneau, sur la fiche imprimable et dans la bibliothèque.
+
+`node --test tests/mode-libre/math-assessment.test.mjs` compare les trois tests et vérifie la stabilité des tirages après déplacement. Le parcours `tests/mode-libre/math-assessment-browser.mjs` vérifie sur un TPM que la copie garde son total après enregistrement et que la fiche standard se rouvre avec sa recette initiale. Les requêtes d’enregistrement sont simulées dans Chromium.
 
 ### Symétries axiales et centrales en A4
 

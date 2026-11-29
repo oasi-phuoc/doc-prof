@@ -76,6 +76,7 @@ export type DomainThemeTypeFieldsProps = {
   worksheets: WorksheetPage[]
   pageIndex: number
   isTpmLike: boolean
+  mathAssessment?: 'standard' | 'custom' | null
   activePage: PageConfig
   changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
@@ -127,6 +128,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     worksheets,
     pageIndex,
     isTpmLike,
+    mathAssessment,
     activePage,
     changeDomain,
     allowedDomains,
@@ -212,7 +214,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const selectedGrammarCoAudio = grammarCoAudios.find(entry => entry.exercise.id === activeBlock.grammarCoAudioId) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
-  const showModeSwitch = !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
+  const showModeSwitch = !mathAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
   return (
     <>
               {(showModeSwitch || (logisticsDomain && showDocumentPoints)) && (
