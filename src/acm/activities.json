@@ -6727,28 +6727,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Demi-lune à sommet arrondi, base pincée au centre."
+        "src": "/lib/images/acm/pate-a-sel-coquille/etape-4-modeler-la-forme.webp",
+        "alt": "La demi-lune est découpée. Le bas est légèrement pincé pour former le pied de la coquille."
       },
       {
-        "brief": "Pression légère de la fourchette et cinq stries en éventail."
+        "src": "/lib/images/acm/pate-a-sel-coquille/etape-5-marquer-la-pate.webp",
+        "alt": "Cinq stries sont tracées du pied vers le bord arrondi. La fourchette est posée près d’une strie."
       },
       {
-        "brief": "Bord en festons, toute la coquille vue de dessus."
+        "src": "/lib/images/acm/pate-a-sel-coquille/etape-6-finir-le-modelage.webp",
+        "alt": "Un doigt presse le bord entre deux stries pour former une ondulation."
       },
       {
-        "brief": "La pièce « Coquille gravée » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-coquille/etape-7-faire-secher.webp",
+        "alt": "La coquille sèche à plat. Les cinq stries et le bord ondulé restent visibles."
       },
       {
-        "brief": "Photo finale de « Coquille gravée » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-coquille/etape-8-realisation-terminee.webp",
+        "alt": "Une coquille rose clair a cinq stries rose foncé et un bord ondulé."
       }
     ]
   },
@@ -6782,28 +6790,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Pâton pétri, surface régulière, prêt à modeler."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-garder-le-paton-en-boule.webp",
+        "alt": "Après le pétrissage, le pâton garde sa forme de boule pour le modelage."
       },
       {
-        "brief": "Galette bombée avec une base plane, vue à hauteur de la table."
+        "src": "/lib/images/acm/pate-a-sel-galet-coccinelle/etape-4-modeler-la-forme.webp",
+        "alt": "Le petit ovale est bombé sur le dessus et plat dessous pour rester stable."
       },
       {
-        "brief": "Dessus avec la ligne de séparation des ailes et la tête. Le cure-dent effleure la pâte."
+        "src": "/lib/images/acm/pate-a-sel-galet-coccinelle/etape-5-marquer-la-pate.webp",
+        "alt": "Une courbe délimite la tête et une ligne droite sépare les deux ailes."
       },
       {
-        "brief": "Six creux ronds répartis par paires."
+        "src": "/lib/images/acm/pate-a-sel-galet-coccinelle/etape-6-finir-le-modelage.webp",
+        "alt": "Trois petits points sont imprimés de chaque côté de la ligne du dos."
       },
       {
-        "brief": "La pièce « Coccinelle sur un galet de pâte » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-galet-coccinelle/etape-7-faire-secher.webp",
+        "alt": "Le galet sèche sur le papier cuisson. La tête et les six points restent visibles."
       },
       {
-        "brief": "Photo finale de « Coccinelle sur un galet de pâte » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-galet-coccinelle/etape-8-realisation-terminee.webp",
+        "alt": "La tête est noire. Chacune des deux ailes rouges porte trois points noirs."
       }
     ]
   },
@@ -6837,28 +6853,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Silhouette simple de maison détachée de l’abaisse, toit triangulaire."
+        "src": "/lib/images/acm/pate-a-sel-maison-toit/etape-4-modeler-la-forme.webp",
+        "alt": "Le contour de la façade forme un rectangle surmonté d’un triangle."
       },
       {
-        "brief": "Façade avec deux fenêtres et une porte gravées, avant décor."
+        "src": "/lib/images/acm/pate-a-sel-maison-toit/etape-5-marquer-la-pate.webp",
+        "alt": "Une porte et deux fenêtres sont tracées dans la pâte, sans la traverser."
       },
       {
-        "brief": "Toit strié et bords arrondis, pas de séparation du toit et du mur."
+        "src": "/lib/images/acm/pate-a-sel-maison-toit/etape-6-finir-le-modelage.webp",
+        "alt": "Des lignes horizontales sont creusées dans le toit. Les coins sont lissés."
       },
       {
-        "brief": "La pièce « Façade de petite maison » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-maison-toit/etape-7-faire-secher.webp",
+        "alt": "La façade sèche à plat avant l’ajout des couleurs."
       },
       {
-        "brief": "Photo finale de « Façade de petite maison » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-maison-toit/etape-8-realisation-terminee.webp",
+        "alt": "Le mur de la maison est ocre, le toit brun rouge et les volets bleus."
       }
     ]
   },
@@ -6893,28 +6917,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Six grosses perles en forme de petits disques épais, encore sans trou."
+        "src": "/lib/images/acm/pate-a-sel-perles/etape-4-modeler-la-forme.webp",
+        "alt": "Six morceaux de pâte de même taille sont roulés. Leurs faces sont légèrement aplaties."
       },
       {
-        "brief": "Vue de côté d’un gros trou propre traversant une perle."
+        "src": "/lib/images/acm/pate-a-sel-perles/etape-5-marquer-la-pate.webp",
+        "alt": "La paille traverse une première perle. Les cinq autres restent pleines."
       },
       {
-        "brief": "Six perles percées, trois avec bord strié et trois lisses."
+        "src": "/lib/images/acm/pate-a-sel-perles/etape-6-finir-le-modelage.webp",
+        "alt": "Les six perles sont percées. Le bord de trois d’entre elles est pressé à la fourchette."
       },
       {
-        "brief": "La pièce « Grosses perles texturées » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-perles/etape-7-faire-secher.webp",
+        "alt": "Les six perles sèchent séparément. Les trous restent libres."
       },
       {
-        "brief": "Photo finale de « Grosses perles texturées » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-perles/etape-8-realisation-terminee.webp",
+        "alt": "Six perles peintes sont enfilées. Trois ont un bord strié et trois un bord lisse."
       }
     ]
   },
@@ -7067,28 +7099,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Pâton pétri, surface régulière, prêt à modeler."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-garder-le-paton-en-boule.webp",
+        "alt": "Après le pétrissage, le pâton garde sa forme de boule pour le modelage."
       },
       {
-        "brief": "Pouce au milieu de la boule, fond encore épais et sain."
+        "src": "/lib/images/acm/pate-a-sel-vide-poche/etape-4-modeler-la-forme.webp",
+        "alt": "Le pouce creuse le centre d’une boule de pâte encore épaisse."
       },
       {
-        "brief": "Deux doigts pincent un côté d’un bol bas, parois régulières."
+        "src": "/lib/images/acm/pate-a-sel-vide-poche/etape-5-marquer-la-pate.webp",
+        "alt": "Un pouce à l’intérieur et un doigt à l’extérieur amincissent la paroi par petites pressions."
       },
       {
-        "brief": "Coupelle basse stable, intérieur arrondi et bord régulier."
+        "src": "/lib/images/acm/pate-a-sel-vide-poche/etape-6-finir-le-modelage.webp",
+        "alt": "L’ouverture est élargie. Un doigt lisse le bord pendant que le fond repose à plat."
       },
       {
-        "brief": "La pièce « Petit vide-poche pincé » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-vide-poche/etape-7-faire-secher.webp",
+        "alt": "La coupelle sèche sur le papier cuisson. Son intérieur est encore sans peinture."
       },
       {
-        "brief": "Photo finale de « Petit vide-poche pincé » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-vide-poche/etape-8-realisation-terminee.webp",
+        "alt": "La petite coupelle tient à plat. Une fleur bleue est peinte à l’intérieur."
       }
     ]
   },
@@ -7242,28 +7282,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Étoile à cinq branches avec pointes encore nettes."
+        "src": "/lib/images/acm/pate-a-sel-etoile/etape-4-modeler-la-forme.webp",
+        "alt": "L’étoile à cinq pointes est découpée. Le carton qui sert à couper est posé à côté."
       },
       {
-        "brief": "Main arrondissant doucement une pointe. Quatre autres sont déjà lissées."
+        "src": "/lib/images/acm/pate-a-sel-etoile/etape-5-marquer-la-pate.webp",
+        "alt": "Deux doigts adoucissent une pointe en gardant la pâte à la même épaisseur."
       },
       {
-        "brief": "Trou à l’intérieur de la branche du haut, étoile à plat sur le papier cuisson."
+        "src": "/lib/images/acm/pate-a-sel-etoile/etape-6-finir-le-modelage.webp",
+        "alt": "Un seul trou est percé dans la pointe du haut. L’étoile est posée à plat."
       },
       {
-        "brief": "La pièce « Étoile à suspendre » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-etoile/etape-7-faire-secher.webp",
+        "alt": "L’étoile sèche sur le papier cuisson, avec le trou dégagé."
       },
       {
-        "brief": "Photo finale de « Étoile à suspendre » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-etoile/etape-8-realisation-terminee.webp",
+        "alt": "L’étoile bleu clair est percée à la pointe du haut. Une ficelle passe dans le trou."
       }
     ]
   },
@@ -7354,28 +7402,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Nuage à quatre bosses, détaché de la plaque de pâte."
+        "src": "/lib/images/acm/pate-a-sel-nuage/etape-4-modeler-la-forme.webp",
+        "alt": "Le nuage découpé a quatre bosses en haut et un bord droit en bas."
       },
       {
-        "brief": "Quatre arcs assez près du bord, contour régulier."
+        "src": "/lib/images/acm/pate-a-sel-nuage/etape-5-marquer-la-pate.webp",
+        "alt": "Un arc peu profond est imprimé dans chacune des quatre bosses."
       },
       {
-        "brief": "Gouttes gravées dans la moitié basse du nuage."
+        "src": "/lib/images/acm/pate-a-sel-nuage/etape-6-finir-le-modelage.webp",
+        "alt": "Cinq gouttes sont gravées sous les arcs, à l’intérieur de la forme du nuage."
       },
       {
-        "brief": "La pièce « Nuage avec empreintes de pluie » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-nuage/etape-7-faire-secher.webp",
+        "alt": "Le nuage sèche à plat. Les cinq gouttes gravées sont encore sans peinture."
       },
       {
-        "brief": "Photo finale de « Nuage avec empreintes de pluie » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-nuage/etape-8-realisation-terminee.webp",
+        "alt": "Le nuage blanc a quatre bosses et cinq gouttes bleues gravées sous les arcs."
       }
     ]
   },
@@ -7410,28 +7466,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Dix disques uniformes, rangés en deux séries de cinq."
+        "src": "/lib/images/acm/pate-a-sel-jeu-trois/etape-4-modeler-la-forme.webp",
+        "alt": "Dix disques de pâte identiques sont espacés en deux rangées de cinq."
       },
       {
-        "brief": "Cinq pions marqués d’une croix, cinq encore lisses."
+        "src": "/lib/images/acm/pate-a-sel-jeu-trois/etape-5-marquer-la-pate.webp",
+        "alt": "Cinq disques portent une croix peu profonde. Les cinq disques du bas sont encore lisses."
       },
       {
-        "brief": "Deux séries distinctes, cinq pions à croix et cinq à anneau."
+        "src": "/lib/images/acm/pate-a-sel-jeu-trois/etape-6-finir-le-modelage.webp",
+        "alt": "Cinq anneaux sont imprimés sur les cinq autres disques."
       },
       {
-        "brief": "La pièce « Pions de jeu en deux motifs » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-jeu-trois/etape-7-faire-secher.webp",
+        "alt": "Les dix pions sèchent à plat, cinq avec une croix et cinq avec un anneau."
       },
       {
-        "brief": "Photo finale de « Pions de jeu en deux motifs » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-jeu-trois/etape-8-realisation-terminee.webp",
+        "alt": "Les dix pions sont en deux rangées. Cinq portent une croix bleue et cinq un anneau rouge."
       }
     ]
   },
@@ -7465,28 +7529,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Abaisse de pâte sur papier cuisson, 6 mm d’épaisseur visibles sur la tranche, verre à côté."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-aplatir-la-pate.webp",
+        "alt": "La pâte est aplatie sur le papier cuisson. On voit son épaisseur et le verre à fond plat."
       },
       {
-        "brief": "Cadre carré plat, ouverture centrale et chute à côté."
+        "src": "/lib/images/acm/pate-a-sel-cadre/etape-4-modeler-la-forme.webp",
+        "alt": "Le carré du milieu est retiré. Il reste quatre côtés autour de l’ouverture."
       },
       {
-        "brief": "Gros plan sur un angle intérieur arrondi et un rebord large."
+        "src": "/lib/images/acm/pate-a-sel-cadre/etape-5-marquer-la-pate.webp",
+        "alt": "Un doigt régularise les côtés et lisse un angle à l’intérieur de l’ouverture."
       },
       {
-        "brief": "Cadre décoré d’une suite de points enfoncés."
+        "src": "/lib/images/acm/pate-a-sel-cadre/etape-6-finir-le-modelage.webp",
+        "alt": "Des points sont imprimés à intervalles réguliers le long des quatre côtés."
       },
       {
-        "brief": "La pièce « Cadre à motif de points » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-cadre/etape-7-faire-secher.webp",
+        "alt": "Le cadre sèche sur le papier cuisson. L’ouverture reste libre."
       },
       {
-        "brief": "Photo finale de « Cadre à motif de points » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-cadre/etape-8-realisation-terminee.webp",
+        "alt": "Un petit dessin de fleur apparaît derrière l’ouverture du cadre bleu vert à bord pointillé."
       }
     ]
   },
@@ -7520,28 +7592,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Bol avec pâte encore en morceaux, petite quantité d’eau ajoutée à la cuillère, farine et sel déjà mélangés."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-1-melanger-farine-sel-et-eau.webp",
+        "alt": "Une cuillère ajoute un peu d’eau au mélange de farine et de sel."
       },
       {
-        "brief": "Deux mains pressent une pâte souple qui se tient sans s’effriter."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-2-rassembler-la-pate.webp",
+        "alt": "Deux mains pressent la pâte souple. Le pâton reste entier."
       },
       {
-        "brief": "Pâton pétri, surface régulière, prêt à modeler."
+        "src": "/lib/images/acm/pate-a-sel-gestes/etape-3-garder-le-paton-en-boule.webp",
+        "alt": "Après le pétrissage, le pâton garde sa forme de boule pour le modelage."
       },
       {
-        "brief": "Ovale bombé et museau pointu dégagé à droite."
+        "src": "/lib/images/acm/pate-a-sel-herisson/etape-4-modeler-la-forme.webp",
+        "alt": "Un côté de l’ovale est pincé pour former le museau. La base est légèrement aplatie."
       },
       {
-        "brief": "Museau et œil visibles, ligne de séparation du dos marquée."
+        "src": "/lib/images/acm/pate-a-sel-herisson/etape-5-marquer-la-pate.webp",
+        "alt": "Un œil et une ligne courbe sont gravés. La courbe sépare la tête du dos."
       },
       {
-        "brief": "Rangées de V gravés sur le dos, pas de piquants qui dépassent."
+        "src": "/lib/images/acm/pate-a-sel-herisson/etape-6-finir-le-modelage.webp",
+        "alt": "Les piquants sont formés par de petits V gravés dans le dos. La tête reste lisse."
       },
       {
-        "brief": "La pièce « Hérisson à piquants gravés » déjà modelée reste non peinte sur du papier cuisson. Elle est retournée lorsque sa forme tient."
+        "src": "/lib/images/acm/pate-a-sel-herisson/etape-7-faire-secher.webp",
+        "alt": "Le hérisson sèche à plat. Les petits V restent visibles sur le dos."
       },
       {
-        "brief": "Photo finale de « Hérisson à piquants gravés » avec sa peinture sèche. Montrer le relief, les bords et les marques du modelage."
+        "src": "/lib/images/acm/pate-a-sel-herisson/etape-8-realisation-terminee.webp",
+        "alt": "Les petites pointes gravées sont orientées vers l’arrière. Le museau porte un seul point noir."
       }
     ]
   },
@@ -7958,25 +8038,32 @@
     ],
     "stepImages": [
       {
-        "brief": "Deux cercles concentriques au crayon, mesures reconnaissables."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-1-preparer-la-base.webp",
+        "alt": "Deux cercles sont tracés sur la feuille jaune, avec le même centre."
       },
       {
-        "brief": "Soleil jaune entier avec huit rayons, rond intérieur encore plein."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-2-former-les-pieces.webp",
+        "alt": "Le contour est découpé autour des huit rayons. Le rond intérieur est encore en place."
       },
       {
-        "brief": "Anneau en forme de soleil et disque intérieur retiré."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-3-poursuivre-la-decoupe.webp",
+        "alt": "Le disque du milieu est retiré. Il reste un anneau jaune à huit rayons."
       },
       {
-        "brief": "Papier orange derrière la fenêtre, trait de découpe visible à l’extérieur du trou."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-4-preparer-les-details.webp",
+        "alt": "Le cercle tracé sur le papier orange dépasse l’ouverture d’environ 1 cm tout autour."
       },
       {
-        "brief": "Disque orange à plat, bord fin avec colle, centre intact."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-5-assembler.webp",
+        "alt": "Le disque orange est découpé. La colle est déposée seulement sur son bord."
       },
       {
-        "brief": "Vue arrière du soleil, bord du papier orange collé tout autour."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-6-fixer-les-details.webp",
+        "alt": "Le disque orange est collé au dos. Un doigt le lisse du centre vers l’extérieur."
       },
       {
-        "brief": "Soleil entier posé sur une vitre avec lumière naturelle traversant son centre."
+        "src": "/lib/images/acm/creations-saisonnieres-roue-soleil-ete/etape-7-realisation-terminee.webp",
+        "alt": "Le disque orange laisse passer la lumière de la fenêtre. Huit rayons jaunes entourent l’ouverture."
       }
     ]
   },
