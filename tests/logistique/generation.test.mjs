@@ -486,6 +486,36 @@ test('les nouvelles photos de distribution figurent dans le glossaire et les deu
   assert.deepEqual(generateLogistique(config('AFP', '612', 'glossaire'), 9).items, [])
 })
 
+test('les listes du cours Distribution ont un tableau illustré dans leur section', () => {
+  const historical = logistiquePublications.find(({ revision }) => revision === 'logistique-tri-distribution-illustres-v054')
+  const illustrated = logistiquePublications.find(({ revision }) => revision === 'logistique-distribution-tableaux-illustres-v055')
+  let lists = 0
+  for (const unit of illustrated.units.filter((item) => item.kind === 'theorie' && item.module.startsWith('6'))) {
+    const previous = historical.units.find(({ id }) => id === unit.id)
+    for (const field of ['blocks', 'summaryBlocks']) {
+      const nonTable = (block) => block.kind !== 'image-row'
+      assert.deepEqual(unit[field].filter(nonTable), previous[field].filter(nonTable), `${unit.module} ${field}`)
+    }
+    let heading = ''
+    const illustratedSections = new Set()
+    const listSections = []
+    for (const block of unit.blocks) {
+      if (block.kind === 'heading') heading = block.text
+      if (block.kind === 'list') listSections.push(heading)
+      if (block.kind === 'image-row') {
+        illustratedSections.add(heading)
+        assert(block.cells.length >= 1 && block.cells.length <= 3)
+        for (const { src, alt, description } of block.cells) {
+          assert(alt && description && existsSync(root + '/public' + src), src)
+        }
+      }
+    }
+    lists += listSections.length
+    for (const section of listSections) assert(illustratedSections.has(section), `${unit.module} ${section}`)
+  }
+  assert.equal(lists, 14)
+})
+
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {
   const page = { ...config('AFP', '616', 'maths'), count: 6 }
   const historical = { ...page, logistiqueBankRevision: 'logistique-614-615-616-v001' }

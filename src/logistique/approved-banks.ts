@@ -305,6 +305,7 @@ import { illustrateLogistiqueModules } from './banks/module-photos'
 import { preparationAndRoutePhotos } from './banks/module-611-612-photos-v052'
 import { serviceAndDepositPhotos } from './banks/module-613-614-photos-v053'
 import { sortingAndDistributionPhotos } from './banks/module-615-616-photos-v054'
+import { illustrateLogistiqueDistributionLists } from './banks/distribution-listes-illustrees-v055'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -897,6 +898,11 @@ const illustratedSortingAndDistributionPublication: LogistiquePublication = {
   units: illustrateLogistiqueModules(illustratedServiceAndDepositPublication.units, sortingAndDistributionPhotos),
 }
 
+const illustratedDistributionListsPublication: LogistiquePublication = {
+  revision: 'logistique-distribution-tableaux-illustres-v055',
+  units: illustrateLogistiqueDistributionLists(illustratedSortingAndDistributionPublication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1031,6 +1037,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedPreparationAndRoutePublication,
   illustratedServiceAndDepositPublication,
   illustratedSortingAndDistributionPublication,
+  illustratedDistributionListsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

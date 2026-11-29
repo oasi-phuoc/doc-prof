@@ -3,6 +3,7 @@ import type { LogistiqueUnit } from '../approved-banks'
 
 type Block = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 type PhotoRow = readonly [heading: string, caption: string, ...photos: string[]]
+export type TheoryPhotoTable = readonly [heading: string, label: string, ...cells: TheoryImageCell[]]
 
 export type ModulePhotoSet = {
   module: string
@@ -11,6 +12,13 @@ export type ModulePhotoSet = {
   photos: Record<string, readonly [term: string, alt: string, description: string]>
   course: readonly PhotoRow[]
   summary: readonly PhotoRow[]
+}
+
+export function addLogistiqueTheoryPhotoRows(blocks: readonly Block[], tables: readonly TheoryPhotoTable[]): Block[] {
+  return blocks.flatMap<Block>((block) => block.kind === 'heading' ? [block,
+    ...tables.filter(([heading]) => heading === block.text)
+      .map(([, label, ...cells]) => ({ kind: 'image-row' as const, label, caption: label, cells })),
+  ] : [block])
 }
 
 export function illustrateLogistiqueModules(units: readonly LogistiqueUnit[], sets: readonly ModulePhotoSet[]): LogistiqueUnit[] {
@@ -33,13 +41,9 @@ export function illustrateLogistiqueModules(units: readonly LogistiqueUnit[], se
     if (unit.kind !== 'theorie') return unit
 
     function addRows(blocks: readonly Block[], rows: readonly PhotoRow[]): Block[] {
-      return blocks.flatMap<Block>((block) => {
-        if (block.kind !== 'heading') return [block]
-        const added = rows.filter(([heading]) => heading === block.text).map(([, label, ...slugs]) => ({
-          kind: 'image-row' as const, label, caption: label, cells: slugs.map((slug) => photos.get(slug)!),
-        }))
-        return [block, ...added]
-      })
+      const tables = rows.map(([heading, label, ...slugs]): TheoryPhotoTable =>
+        [heading, label, ...slugs.map((slug) => photos.get(slug)!)])
+      return addLogistiqueTheoryPhotoRows(blocks, tables)
     }
 
     return { ...unit, revision: `${unit.module}-v004`, blocks: addRows(unit.blocks, set.course),

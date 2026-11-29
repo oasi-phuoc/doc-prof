@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-tri-distribution-illustres-v054`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-distribution-tableaux-illustres-v055`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 1 005 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 600 sont complets. | Reprendre au 701. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
-| Théorie illustrée par chapitre | Les modules 105, 405, 408, 608 et 609 proposent des tableaux de photos pour les notions comparables. | Relire les 124 listes des 42 autres cours repérés. Reprendre chaque groupe de puces qui se prête à une illustration. [Organisation de l’entrepôt](#théorie-illustrée-du-408--organisation-de-lentrepôt) |
+| Théorie illustrée par chapitre | Les 14 listes repérées dans les cours du thème 600 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) |
 | Français clair des exercices | 6 665 énoncés existent en Normal et FALC en CFC, dont 5 221 utilisables en AFP. Il reste 1 959 énoncés distincts à relire, soit 747 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Reprendre au 702 les 97 derniers calculs des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -305,7 +305,11 @@ Les 18 PDF des 611 et 612 couvrent Complet, Résumé et Glossaire en A4 et en do
 
 La révision `logistique-service-depots-illustres-v053` complète les glossaires, les cours complets et les résumés des 613 et 614 en AFP et CFC. Les 27 photos montrent la qualité de service, les coûts et la marge, les catégories de prestations postales, les remises au guichet, les automates, l’enlèvement et la levée. [Registre du 613](preparation/613-illustrations-v004.md) et [registre du 614](preparation/614-illustrations-v004.md).
 
+Les 24 rendus d’impression des 613 et 614 et leurs 12 exports PDF de contrôle couvrent les deux diplômes et les deux formats. La réserve minimale mesurée est de 29,08 px.
+
 La révision `logistique-tri-distribution-illustres-v054` complète les 615 et 616 en AFP et CFC. Les seize photos expliquent notamment le format de tri, les contenants collectifs, l’identification des supports, le contrôle de sortie, le routage, le tri séquentiel et le vidéocodage. Les seize modules du thème 600 ont maintenant une photo par notion dans le glossaire. [Registre du 615](preparation/615-illustrations-v004.md) et [registre du 616](preparation/616-illustrations-v004.md).
+
+La révision `logistique-distribution-tableaux-illustres-v055` relie chacune des 14 listes du cours Distribution à un tableau photographique dans sa section. Huit scènes inédites et des réemplois illustrent les modes de prélèvement, les emballages, les contraintes mécaniques, les points de transfert et la chaîne de tri. Les résumés montrent les mêmes notions avec des tableaux adaptés à leurs sections. [Registre des photos complémentaires](preparation/600-tableaux-illustres-v055.md)
 
 Il reste 165 notions à illustrer. Le thème 700 en compte 47, le 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
