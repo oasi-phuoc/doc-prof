@@ -454,11 +454,14 @@ test('les photos réutilisées conservent une illustration distincte et la défi
 
 test('les nouvelles photos de distribution figurent dans le glossaire et les deux versions du cours', () => {
   const historical = 'logistique-transport-combine-illustre-v051'
-  for (const [module, count, diplomas] of [
-    ['611', 9, ['AFP', 'CFC']], ['612', 7, ['CFC']],
+  for (const [module, count, diplomas, revision] of [
+    ['611', 9, ['AFP', 'CFC'], 'logistique-preparation-tournees-illustrees-v052'],
+    ['612', 7, ['CFC'], 'logistique-preparation-tournees-illustrees-v052'],
+    ['613', 17, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
+    ['614', 10, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
-    const getItems = (page) => generateLogistique(page, 9).items
+    const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
     const getOldItems = (page) => getItems({ ...page, logistiqueBankRevision: historical })
     const before = getOldItems(glossary)
     const after = getItems(glossary)
