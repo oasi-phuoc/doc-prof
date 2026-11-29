@@ -150,6 +150,7 @@ export type QuestionsColumnsFieldsProps = {
   isSoutienMotsMeles: boolean
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
+  frenchAssessment?: boolean
   evalMode: boolean
   activeSheet: WorksheetPage | undefined
   safeBlockIndex: number
@@ -197,6 +198,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     isSoutienMotsMeles,
     isTpmLike,
     mathAssessment,
+    frenchAssessment,
     evalMode,
     activeSheet,
     safeBlockIndex,
@@ -622,7 +624,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   ))}
                 </>
               ) : null}
-              {isTcf &&
+              {isTcf && !frenchAssessment &&
               evalMode &&
               !isTcfConsignesType(activeBlock.exerciseType) &&
               tcfIsPeTaggedSlot(activeBlock.exerciseType) ? (
@@ -668,7 +670,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   </small>
                 </div>
               ) : null}
-              {isTcf &&
+              {isTcf && !frenchAssessment &&
               evalMode &&
               !isTcfConsignesType(activeBlock.exerciseType) &&
               !tcfIsPeTaggedSlot(activeBlock.exerciseType) &&
@@ -816,7 +818,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   })()}
                 </div>
               ) : null}
-              {isTcf &&
+              {isTcf && !frenchAssessment &&
               evalMode &&
               !isTcfConsignesType(activeBlock.exerciseType) &&
               tcfCoAudioSlotCount(activeBlock.exerciseType) == null &&

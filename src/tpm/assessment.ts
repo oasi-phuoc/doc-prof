@@ -49,16 +49,21 @@ function renumber(pages: PageConfig[]): PageConfig[] {
 }
 
 export function moveMathAssessmentPage(pages: PageConfig[], seed: number, from: number, to: number): PageConfig[] {
+  const next = moveAssessmentPages(pages, seed, from, to)
+  return next === pages ? pages : renumber(next)
+}
+
+export function moveAssessmentPages(pages: PageConfig[], seed: number, from: number, to: number): PageConfig[] {
   if (from < 1 || to < 1 || from >= pages.length || to >= pages.length || from === to) return pages
   const reserved = worksheetActivityIds(pages)
   const order = pages.map((_, index) => index)
   order.splice(to, 0, order.splice(from, 1)[0]!)
-  return renumber(order.map((previous, next) => {
+  return order.map((previous, next) => {
     const page = pages[previous]!
     if (previous === next) return page
     return pageBlocks(page).reduce<PageConfig>((result, block, index) => setPageBlock(result, index,
       movedBlock(block, previous, next, 7919, arithmeticActivityId(block, seed, previous, index, reserved))), page)
-  }))
+  })
 }
 
 export function mathAssessmentBlockGroups(page: PageConfig): number[][] {

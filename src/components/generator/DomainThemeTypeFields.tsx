@@ -77,6 +77,7 @@ export type DomainThemeTypeFieldsProps = {
   pageIndex: number
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
+  frenchAssessment?: boolean
   activePage: PageConfig
   changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
@@ -129,6 +130,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     pageIndex,
     isTpmLike,
     mathAssessment,
+    frenchAssessment,
     activePage,
     changeDomain,
     allowedDomains,
@@ -214,7 +216,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const selectedGrammarCoAudio = grammarCoAudios.find(entry => entry.exercise.id === activeBlock.grammarCoAudioId) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
-  const showModeSwitch = !mathAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
+  const showModeSwitch = !mathAssessment && !frenchAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
   return (
     <>
               {(showModeSwitch || (logisticsDomain && showDocumentPoints)) && (
@@ -283,7 +285,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <LogistiqueEvaluationFields key={logisticsType.id} type={logisticsType}
                   themes={available} activeBlock={activeBlock} updatePage={updatePage} defaultPoints={pointsPerQuestion}
                   items={blockItemsForConfig(worksheets, pageIndex, safeBlockIndex)?.items ?? []} />
-              ) : isTpmLike || available.length < 2 ? null : (
+              ) : isTpmLike || frenchAssessment || available.length < 2 ? null : (
                 <SelectBox
                   label={isTcf ? 'Compétence' : 'Thème'}
                   value={soutienSelection?.theme.id ?? activeBlock.topic}
@@ -451,7 +453,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {santeLevels.map((level) => <option key={level} value={level}>{level}</option>)}
                 </SelectBox>
               ) : null}
-              {isTpmLike || visibleTypeChoices.length <= 1 ? null : (
+              {isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 ? null : (
               <SelectBox
                 label={activePage.domain === 'acm' ? 'Activité' : isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={activeBlock.exerciseType}
@@ -602,7 +604,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />
               ) : null}
-              {isTcf && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
+              {isTcf && !frenchAssessment && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
@@ -613,7 +615,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={(patch) => updatePage(patch)}
                 />
               ) : null}
-              {isTcf && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
+              {isTcf && !frenchAssessment && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
                 <TcfTaggedExercisePicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
@@ -623,7 +625,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   onChange={(patch) => updatePage(patch)}
                 />
               ) : null}
-              {isTcf && !placementTask &&
+              {isTcf && !frenchAssessment && !placementTask &&
               tcfCoAudioSlotCount(activeBlock.exerciseType) == null &&
               tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null ? (
                 <TcfBankPicker

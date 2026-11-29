@@ -89,3 +89,34 @@ export function tcfCoConsigneForType(typeExercice: TcfTypeExercice): string | un
       return undefined
   }
 }
+
+/** Accompagne les quantités modifiées dans une recette, en gardant les consignes saisies. */
+export function tcfCoConsigneForExercise(ex: TcfExercise): string | undefined {
+  if (ex.type_exercice === 'association_images') {
+    const count = ex.support.nb_dialogues
+    if (count === 4 && ex.situations.length === 6) return TCF_CO_CONSIGNE_SCENARIO
+    return [
+      `Vous allez écouter [[em]]${count} document${count === 1 ? '' : 's'} audio[[/em]]. Il y a 2 écoutes.`,
+      'Avant chaque écoute, vous entendez le son suivant [[bell]].',
+      '[[em]]1.[[/em]] Regardez les images.',
+      '[[em]]2.[[/em]] Écoutez les documents audio.',
+      '[[em]]3.[[/em]] Notez sous chaque image le numéro du document correspondant.',
+      ...(ex.situations.length > count ? ['Certaines images ne correspondent à aucun document.'] : []),
+    ].join('\n')
+  }
+  if (ex.type_exercice !== 'six_courts' && ex.type_exercice !== 'trois_moyens') return tcfCoConsigneForType(ex.type_exercice)
+  const count = ex.support.audios.length
+  const questions = ex.type_exercice === 'six_courts' ? 1 : 2
+  const uniform = ex.support.audios.every((_, index) => ex.questions.filter((question, position) =>
+    (question.audio ?? position + 1) === index + 1).length === questions)
+  if (uniform && count === (questions === 1 ? 6 : 3)) return tcfCoConsigneForType(ex.type_exercice)
+  const documents = count === 1 ? '1 document audio[[/em]] différent' : `${count} documents audio[[/em]] différents`
+  return [
+    `Vous allez écouter [[em]]${documents}. Il y a 2 écoutes.`,
+    'Avant chaque écoute, vous entendez le son suivant [[bell]].',
+    '[[em]]1.[[/em]] Lisez les questions.',
+    count === 1 ? '[[em]]2.[[/em]] Écoutez le document audio.' : '[[em]]2.[[/em]] Écoutez les documents audio.',
+    '[[em]]3.[[/em]] Répondez aux questions.',
+    ...(uniform && count > 1 ? [`Il y a ${questions} question${questions === 1 ? '' : 's'} par document audio.`] : []),
+  ].join('\n')
+}

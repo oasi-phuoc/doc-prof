@@ -107,6 +107,7 @@ type LibreActivityEditorProps = {
   isGrammaireExercise: boolean
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
+  frenchAssessment?: 'standard' | 'custom' | null
   assessmentDefaultPoints?: number
   isDroites: boolean
   isConstruire: boolean
@@ -181,6 +182,7 @@ export function LibreActivityEditor({
   isGrammaireExercise,
   isTpmLike,
   mathAssessment,
+  frenchAssessment,
   assessmentDefaultPoints,
   isDroites,
   isConstruire,
@@ -599,9 +601,20 @@ export function LibreActivityEditor({
           bankId={activeBlock.tcfBankId}
           shownId={activeSheet?.blocks[safeBlockIndex]?.items.find((item) => item.tcfExerciseId)?.tcfExerciseId}
           questionCount={activeBlock.tcfQuestionCount}
+          assessment={frenchAssessment ?? undefined}
+          assessmentFormModes={activeBlock.tcfFormModes}
+          assessmentPageBreakAfter={activeBlock.tcfPageBreakAfter}
+          assessmentQuestionPageBreakBefore={activeBlock.tcfQuestionPageBreakBefore}
           fallbackExercise={renderedExercise ?? tcfSupportExercise(activeSheet?.blocks[safeBlockIndex]?.items)}
           onReroll={() => onRegenerateBlock?.(safeBlockIndex)}
-          onChange={(patch) => updatePage(patch)}
+          onChange={(patch) => {
+            const exercise = patch.tcfExercise
+            updatePage(frenchAssessment === 'custom' && exercise ? {
+              ...patch,
+              tcfQuestionPoints: undefined,
+              ...(exercise.competence === 'PE' ? { pointsPerQuestion: exercise.points } : {}),
+            } : patch)
+          }}
         />
       ) : null}
       {communication && <TcfExerciseEditor variant="activité" live scored={evalMode} niveau={communication.niveau}

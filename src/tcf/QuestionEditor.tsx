@@ -22,6 +22,9 @@ export function QuestionEditor({
   hideQuestionImage = false,
   hideFormsHint = false,
   hideQuestionRemove = false,
+  fixedStructure = false,
+  exactPoints = false,
+  moveQuestion,
   live = false,
   scored = true,
   onChange: updateQuestion,
@@ -38,6 +41,9 @@ export function QuestionEditor({
   hideFormsHint?: boolean
   /** Pour garder une question obligatoire par audio. */
   hideQuestionRemove?: boolean
+  fixedStructure?: boolean
+  exactPoints?: boolean
+  moveQuestion?: { up?: () => void; down?: () => void }
   live?: boolean
   scored?: boolean
   onChange: (next: TcfQuestion) => void
@@ -66,6 +72,10 @@ export function QuestionEditor({
             </button>
           ) : null}
         </span>
+        {moveQuestion && <span className="libre-unit-actions">
+          <button type="button" className="tcf-btn" disabled={!moveQuestion.up} onClick={moveQuestion.up} aria-label={`Monter la question ${index + 1}`}>↑</button>
+          <button type="button" className="tcf-btn" disabled={!moveQuestion.down} onClick={moveQuestion.down} aria-label={`Descendre la question ${index + 1}`}>↓</button>
+        </span>}
         {live && (
           <button
             type="button"
@@ -76,7 +86,7 @@ export function QuestionEditor({
             {q.libreLocked ? 'Question verrouillée' : 'Verrouiller la question'}
           </button>
         )}
-        <div className="mode-toggle is-3" role="group" aria-label="Type de réponse">
+        {!fixedStructure && <div className="mode-toggle is-3" role="group" aria-label="Type de réponse">
           {TCF_REPONSES.filter((r) => reponses.includes(r.id)).map((r) => (
             <button
               key={r.id}
@@ -93,7 +103,7 @@ export function QuestionEditor({
               {filled.includes(r.id) && r.id !== q.type_reponse ? ' ·' : ''}
             </button>
           ))}
-        </div>
+        </div>}
       </legend>
       {!hideFormsHint && !live ? (
         <p className="muted" style={{ margin: 0, fontSize: 'calc(11px * var(--app-font-scale, 1))' }}>
@@ -128,13 +138,13 @@ export function QuestionEditor({
       ) : null}
       <TextField label="Énoncé" value={q.enonce} multiline rows={2} onChange={(enonce) => onChange({ ...q, enonce })} />
       <div className="tcf-row">
-        {(!live || scored) && <NumberField
-          label="Points (0 = page)"
+        {(!live || scored) && !fixedStructure && <NumberField
+          label={exactPoints ? 'Points de la question' : 'Points (0 = page)'}
           value={q.points ?? 0}
           min={0}
           max={20}
           step={0.5}
-          onChange={(points) => onChange({ ...q, points: points > 0 ? points : undefined })}
+          onChange={(points) => onChange({ ...q, points: exactPoints || points > 0 ? points : undefined })}
         />}
         {!hideQuestionImage && live && q.images?.length ? (
           q.images.map((image, position) => (

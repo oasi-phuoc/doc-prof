@@ -25,7 +25,7 @@ import { threeThemeImageSrc } from './three-themes-images'
 import { limitTcfCeQuestions } from './ce-questions'
 import { drawTpfPlacementExercise } from './tpf-content'
 import { TPF_PLACEMENT_TASKS, tpfPlacementTask } from './tpf-placement'
-import { tcfCoConsigneForSlot, tcfCoConsigneForType, tcfPeConsigne } from './consignes'
+import { tcfCoConsigneForExercise, tcfCoConsigneForSlot, tcfCoConsigneForType, tcfPeConsigne } from './consignes'
 import {
   drawAssociationCompose,
   drawObjetsCompose,
@@ -282,7 +282,9 @@ function audioCadreItems(
       )
     })
     const answer = inner.map((q) => q.answer).filter(Boolean).join(' · ')
-    const points = inner.reduce((sum, q) => sum + (q.points ?? 0), 0) || undefined
+    const points = inner.length && (inner.every((q) => q.points != null) || inner.some((q) => q.points))
+      ? inner.reduce((sum, q) => sum + (q.points ?? 0), 0)
+      : undefined
     const audioSrc = coFrameAudioSrc(ex, group.audio)
     return tcfItem(
       {
@@ -316,6 +318,30 @@ function groupQuestionsByAudio(questions: readonly TcfQuestion[]): Array<{
     }
   }
   return groups
+}
+
+/** Fige les valeurs réellement comptées avant d’éditer le barème d’une copie. */
+export function withEditableTcfPoints(exercise: TcfExercise, blockPoints: number | undefined, defaultPoints = 1): TcfExercise {
+  const fallback = blockPoints ?? defaultPoints
+  if (exercise.competence === 'PE') return {
+    ...exercise, points: blockPoints ?? exercise.points ?? (exercise.type_exercice === 'formulaire' ? 5 : 10),
+  }
+  if (exercise.type_exercice === 'complet' || exercise.type_exercice === 'trois_moyens') {
+    const groups = exercise.type_exercice === 'complet' &&
+      (exercise.support.audios ?? []).filter((audio) => audio.trim()).length <= 1
+      ? [{ questions: exercise.questions }]
+      : groupQuestionsByAudio(exercise.questions)
+    const points = new Map(groups.flatMap(({ questions }) => {
+      const totalDefined = questions.every((question) => question.points != null) || questions.some((question) => question.points)
+      return questions.map((question, index) => [question, totalDefined ? question.points ?? 0 : index === 0 ? fallback : 0] as const)
+    }))
+    return { ...exercise, questions: exercise.questions.map((question) => ({ ...question, points: points.get(question) })) }
+  }
+  return {
+    ...exercise,
+    points: exercise.points ?? fallback,
+    questions: exercise.questions.map((question) => ({ ...question, points: question.points ?? fallback })),
+  }
 }
 
 /** Exercice → items de la fiche (support puis questions / zones de réponse). */
@@ -722,13 +748,16 @@ export function tryGenerateTcfBlock(
     }
   }
   // Consignes CO liées au type / emplacement — jamais appliquées aux CE / PE / PO.
+  const defaultCoConsigne = ex.competence === 'CO' ? tcfCoConsigneForType(ex.type_exercice) : undefined
   const typeConsigne =
     slot?.competence === 'CO' || (!slot && ex.competence === 'CO')
-      ? tcfCoConsigneForType(ex.type_exercice) ||
+      ? (config.tcfExercise ? tcfCoConsigneForExercise(ex) : defaultCoConsigne) ||
         (slot?.competence === 'CO' ? tcfCoConsigneForSlot(slot.numero) : undefined)
       : undefined
-  const customConsigne = config.tcfExercise != null || tpfPlacementTask(config.exerciseType) || (ex.competence === 'PO' && ex.niveau === 'A2-B1')
-    ? ex.consigne?.trim()
+  const savedConsigne = ex.consigne?.trim()
+  const customConsigne = savedConsigne !== defaultCoConsigne &&
+    (config.tcfExercise != null || tpfPlacementTask(config.exerciseType) || (ex.competence === 'PO' && ex.niveau === 'A2-B1'))
+    ? savedConsigne
     : undefined
   // PE : la situation (« Vous allez en vacances… ») est le texte élève, pas la grille.
   const peConsigne = tcfPeConsigne(ex)

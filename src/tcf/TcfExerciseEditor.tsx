@@ -5,6 +5,10 @@ import { markMotATrouver, resetMotsATrouver } from './texte-images-editing'
 import { useMemo, useRef, useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { RefreshIcon } from '@/components/generator/WorksheetSheet'
+import type { ExerciseBlock } from '@/math/types'
+import { keepTcfQuestionSettings, moveSixCourtsAudio, moveTcfQuestion, standardTcfStructure } from './assessment'
+import { tcfCoConsigneForExercise, tcfCoConsigneForType } from './consignes'
+import { isAssociationAnnonce } from './association-documents'
 import {
   applyAssociationDialogueSlot,
   applyAudioSlotFromEntry,
@@ -49,7 +53,8 @@ import type {
   TcfTypeExercice,
 } from './types'
 
-type EditorPatch = { tcfExercise?: TcfExercise; tcfBankId?: string; tcfScenario?: string }
+type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfFormModes' |
+  'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore'>
 
 /** Remplace le support en gardant le type exact de l’exercice. */
 function withSupport<E extends TcfExercise>(ex: E, patch: Partial<E['support']>): E {
@@ -244,18 +249,21 @@ function SupportEditor({
   audioEntries,
   live = false,
   scored = true,
+  assessment,
 }: {
   ex: TcfExercise
   set: (next: TcfExercise) => void
   live?: boolean
   scored?: boolean
+  assessment?: 'standard' | 'custom'
   /** Audios CO de la banque : choix → recharge questions + transcription. */
   audioEntries?: readonly TcfAudioEntry[]
 }) {
   const pickAudio = (entry: TcfAudioEntry) => set(applyExerciseFromAudioBank(ex, entry.exercise))
   const pickSlot = (slotIndex: number) => (entry: TcfAudioEntry) =>
     set(applyAudioSlotFromEntry(ex, entry, slotIndex))
-  const audioBank = audioEntries && audioEntries.length > 0 ? audioEntries : undefined
+  const fixedStructure = assessment === 'standard'
+  const audioBank = !fixedStructure && audioEntries?.length ? audioEntries : undefined
 
   switch (ex.type_exercice) {
     case 'sms':
@@ -355,7 +363,7 @@ function SupportEditor({
               />
               Mélanger les images
             </label>
-            <label className="tcf-field is-number">
+            {!fixedStructure && <label className="tcf-field is-number">
               <span>Notation</span>
               <select
                 className="pill-input"
@@ -367,7 +375,7 @@ function SupportEditor({
                 <option value="par_image">Par image (sur 5)</option>
                 <option value="tout_ou_rien">Tout ou rien</option>
               </select>
-            </label>
+            </label>}
           </div>
         </>
       )
@@ -429,7 +437,13 @@ function SupportEditor({
                     set(applyAudioSlotFromEntry({ ...ex, questions }, entry, audioIndex))
                   }
                 />
-                {ex.support.audios.length > 1 ? (
+                {assessment === 'custom' && <div className="libre-unit-actions">
+                  <button type="button" className="tcf-btn" disabled={audioIndex === 0}
+                    onClick={() => set(moveSixCourtsAudio(ex, audioIndex, -1))} aria-label={`Monter l’audio ${audioNumber}`}>↑</button>
+                  <button type="button" className="tcf-btn" disabled={audioIndex === ex.support.audios.length - 1}
+                    onClick={() => set(moveSixCourtsAudio(ex, audioIndex, 1))} aria-label={`Descendre l’audio ${audioNumber}`}>↓</button>
+                </div>}
+                {!fixedStructure && ex.support.audios.length > 1 ? (
                   <button
                     type="button"
                     className="tcf-six-courts-remove"
@@ -444,6 +458,8 @@ function SupportEditor({
                     key={question.libreId ?? questionIndex}
                     live={live}
                     scored={scored}
+                    fixedStructure={fixedStructure}
+                    exactPoints={assessment === 'custom'}
                     index={questionIndex}
                     question={question}
                     reponses={reponses}
@@ -461,9 +477,9 @@ function SupportEditor({
               </fieldset>
             )
           })}
-          <button type="button" className="tcf-btn tcf-six-courts-add" onClick={addAudio}>
+          {!fixedStructure && <button type="button" className="tcf-btn tcf-six-courts-add" onClick={addAudio}>
             + ajouter un audio et sa question
-          </button>
+          </button>}
         </div>
       )
     }
@@ -602,7 +618,7 @@ function SupportEditor({
               onPickFromBank={pickScenarioSlot(i)}
             />
           ))}
-          <NumberField
+          {!fixedStructure && <NumberField
             label="Nombre de dialogues"
             value={n}
             min={1}
@@ -616,7 +632,7 @@ function SupportEditor({
                 situations: ex.situations.map((s) => s.dialogue != null && s.dialogue > nextN ? { ...s, dialogue: null } : s),
               })
             }}
-          />
+          />}
           {slotAudios.map((_, i) => {
             const trs = Array.isArray(ex.support.transcription)
               ? ex.support.transcription
@@ -675,7 +691,7 @@ function SupportEditor({
                   type="button"
                   className="calli-field-remove"
                   aria-label={`Supprimer la situation ${i + 1}`}
-                  disabled={ex.situations.length <= 2}
+                  disabled={fixedStructure || ex.situations.length <= 2}
                   onClick={() => set({ ...ex, situations: ex.situations.filter((_, k) => k !== i) })}
                 >
                   ×
@@ -686,6 +702,7 @@ function SupportEditor({
           <button
             type="button"
             className="tcf-btn"
+            disabled={fixedStructure}
             onClick={() =>
               set({
                 ...ex,
@@ -719,7 +736,7 @@ function SupportEditor({
                   type="button"
                   className="calli-field-remove"
                   aria-label={`Supprimer le champ ${i + 1}`}
-                  disabled={champs.length <= 1}
+                  disabled={fixedStructure || champs.length <= 1}
                   onClick={() => setChamps(champs.filter((_, k) => k !== i))}
                 >
                   ×
@@ -756,9 +773,9 @@ function SupportEditor({
               />
             </fieldset>
           ))}
-          <button type="button" className="tcf-btn" onClick={() => setChamps([...champs, { label: '', type: 'texte', corrige: '' }])}>
+          {!fixedStructure && <button type="button" className="tcf-btn" onClick={() => setChamps([...champs, { label: '', type: 'texte', corrige: '' }])}>
             + ajouter un champ
-          </button>
+          </button>}
         </>
       )
     }
@@ -972,13 +989,13 @@ function SupportEditor({
                 set(withSupport(ex, { grille: criteres.some((c) => c.trim()) ? { points: grille?.points ?? 1, criteres } : undefined }))
               }
             />
-            <NumberField
+            {!fixedStructure && <NumberField
               label="Points de la grille"
               value={grille?.points}
               min={0}
               max={50}
               onChange={(points) => (grille ? set(withSupport(ex, { grille: { ...grille, points: points ?? 0 } })) : undefined)}
-            />
+            />}
           </div>
           <RepliquesFields repliques={repliques} autreLabel="Examinateur·trice" onChange={setRepliques} />
         </>
@@ -1178,6 +1195,10 @@ export function TcfExerciseEditor({
   variant = 'tcf',
   live = false,
   scored = true,
+  assessment,
+  assessmentFormModes,
+  assessmentPageBreakAfter,
+  assessmentQuestionPageBreakBefore,
   onChange,
   onReroll,
 }: {
@@ -1196,13 +1217,18 @@ export function TcfExerciseEditor({
   variant?: 'tcf' | 'grammaire' | 'activité'
   live?: boolean
   scored?: boolean
+  assessment?: 'standard' | 'custom'
+  assessmentFormModes?: ExerciseBlock['tcfFormModes']
+  assessmentPageBreakAfter?: ExerciseBlock['tcfPageBreakAfter']
+  assessmentQuestionPageBreakBefore?: ExerciseBlock['tcfQuestionPageBreakBefore']
   onChange: (patch: EditorPatch) => void
   onReroll?: () => void
 }) {
   const isGrammaire = variant === 'grammaire'
   const isActivity = variant === 'activité'
   const hasNativeSource = isGrammaire || isActivity
-  const restrictSource = isActivity || fixedSource
+  const fixedStructure = assessment === 'standard'
+  const restrictSource = isActivity || fixedSource || Boolean(assessment)
   const slot = tcfSlotByTypeId[typeId]
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
@@ -1243,12 +1269,12 @@ export function TcfExerciseEditor({
     const first = TCF_TYPES.find((t) => t.competence === slot.competence)!
     return emptyTcfExercise(niveau, slot.competence, first.typeExercice, tcfExerciseId(niveau, slot.competence, 1))
   }, [placement, typeId, slot, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
-  const selected = edited ? edits : fallback
+  const selected = assessment ? fallbackExercise : edited ? edits : fallback
   const current = useMemo(
     () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
     [selected, live, bankSource],
   )
-  const isCeBankPicker = !isGrammaire && slot?.competence === 'CE' && Boolean(bankSource)
+  const isCeBankPicker = !assessment && !isGrammaire && slot?.competence === 'CE' && Boolean(bankSource)
   /** Tous les audios CO, tous niveaux : choisir un audio recharge questions + transcription. */
   const coAudioEntries = useMemo(
     () =>
@@ -1285,7 +1311,7 @@ export function TcfExerciseEditor({
     [current, scenarioAudioPaths, edited, isActivity],
   )
 
-  if (!current || (!hasNativeSource && !slot)) return null
+  if (!current || (!hasNativeSource && !slot && !assessment)) return null
 
   function set(next: TcfExercise) {
     if (live) {
@@ -1293,7 +1319,16 @@ export function TcfExerciseEditor({
       if (current?.questions.some(({ libreId, libreLocked }) => libreLocked && !remaining.has(libreId)) &&
         !window.confirm('Remplacer les questions verrouillées liées à ce support ?')) return
       const identified = identifyTcfQuestions(next, bankSource)
-      onChange({ tcfExercise: current ? checkTcfSupport(current, identified) : identified })
+      if (fixedStructure && current && standardTcfStructure(current) !== standardTcfStructure(identified)) {
+        window.alert('Pour modifier la structure ou le barème, créez une copie personnalisée.')
+        return
+      }
+      const metadata = assessment === 'custom' && current ? keepTcfQuestionSettings(current, identified, {
+        tcfFormModes: assessmentFormModes,
+        tcfPageBreakAfter: assessmentPageBreakAfter,
+        tcfQuestionPageBreakBefore: assessmentQuestionPageBreakBefore,
+      }) : {}
+      onChange({ ...metadata, tcfExercise: current ? checkTcfSupport(current, identified) : identified })
       return
     }
     onChange({ tcfExercise: { ...next, niveau: next.niveau ?? niveau } })
@@ -1339,11 +1374,16 @@ export function TcfExerciseEditor({
   }
 
   const exercise = current
+  const defaultCoConsigne = assessment && exercise.competence === 'CO' ? tcfCoConsigneForType(exercise.type_exercice) : undefined
+  const savedConsigne = exercise.consigne?.trim() === defaultCoConsigne ? '' : exercise.consigne ?? ''
+  const consignePlaceholder = (defaultCoConsigne ? tcfCoConsigneForExercise(exercise) : undefined) ??
+    meta?.instruction ?? slot?.instruction ?? 'Consigne liée au type d’exercice'
   const selectableTypes = live && isGrammaire ? types.filter(({ typeExercice }) => exercise.type_exercice === typeExercice)
     : live && bank.length
     ? types.filter((type) => type.typeExercice === exercise.type_exercice || bank.some((entry) => entry.type_exercice === type.typeExercice))
     : types
   const usesQuestions = (meta?.reponses.length ?? 0) > 0
+  const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
   const audioCount =
     exercise.type_exercice === 'six_courts' || exercise.type_exercice === 'trois_moyens'
@@ -1387,7 +1427,7 @@ export function TcfExerciseEditor({
           <RefreshIcon />
         </button>}
       </div>
-      {!isSixCourts || restrictSource ? (
+      {!assessment && (!isSixCourts || restrictSource) ? (
         <>
           <div className="tcf-row">
             <button type="button" className="tcf-btn" disabled={!edited || (live && hasTcfLockedQuestions(exercise))} onClick={() => onChange({ tcfExercise: undefined })}>
@@ -1440,39 +1480,35 @@ export function TcfExerciseEditor({
               <div className="tcf-six-courts-consigne">
                 <TextField
                   label="Consigne (sinon consigne du type)"
-                  value={exercise.consigne ?? ''}
+                  value={savedConsigne}
                   multiline
                   rows={2}
-                  placeholder={
-                    meta?.instruction ?? slot?.instruction ?? 'Consigne liée au type d’exercice'
-                  }
+                  placeholder={consignePlaceholder}
                   onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
                 />
               </div>
             ) : (
               <TextField
                 label="Consigne (sinon consigne du type)"
-                value={exercise.consigne ?? ''}
-                placeholder={
-                  meta?.instruction ?? slot?.instruction ?? 'Consigne liée au type d’exercice'
-                }
+                value={savedConsigne}
+                placeholder={consignePlaceholder}
                 onChange={(consigne) => set({ ...exercise, consigne: consigne || undefined })}
               />
             )
           ) : null}
 
-          {!usesQuestions && (!live || scored) ? (
+          {(!usesQuestions || scoresAssociation) && (!live || scored) && !fixedStructure ? (
             <NumberField
-              label="Points de l’exercice (0 = page)"
+              label={assessment ? 'Points de l’exercice' : 'Points de l’exercice (0 = page)'}
               value={exercise.points ?? 0}
               min={0}
               max={50}
               step={0.5}
-              onChange={(points) => set({ ...exercise, points: points > 0 ? points : undefined })}
+              onChange={(points) => set({ ...exercise, points: assessment || points > 0 ? points : undefined })}
             />
           ) : null}
 
-          <SupportEditor ex={exercise} set={set} audioEntries={coAudioEntries} live={live} scored={scored} />
+          <SupportEditor ex={exercise} set={set} audioEntries={coAudioEntries} live={live} scored={scored && !fixedStructure} assessment={assessment} />
           {live && exercise.libreSupportReview && (
             <div className="libre-unit-actions">
               <span>Corrigé du support à vérifier</span>
@@ -1576,20 +1612,31 @@ export function TcfExerciseEditor({
           {!hideQuestions && usesQuestions && (live || !isCeBankPicker) && !isSixCourts ? (
             <>
               <b>Questions ({exercise.questions.length})</b>
-              {exercise.questions.map((q, i) => (
-                <QuestionEditor
-                  key={q.libreId ?? i}
-                  live={live}
-                  scored={scored}
-                  index={i}
-                  question={q}
-                  reponses={questionReponses}
-                  audioCount={audioCount}
-                  onChange={(next) => set({ ...exercise, questions: exercise.questions.map((x, k) => (k === i ? next : x)) })}
-                  onRemove={() => set({ ...exercise, questions: exercise.questions.filter((_, k) => k !== i) })}
-                />
-              ))}
-              <button
+              {exercise.questions.map((q, i) => {
+                const move = (direction: -1 | 1) => {
+                  const reordered = moveTcfQuestion(exercise.questions, i, direction)
+                  return reordered === exercise.questions ? undefined : () => set({ ...exercise, questions: reordered })
+                }
+                const lastInGroup = assessment === 'custom' && !exercise.questions.some((question, index) => index !== i && question.audio === q.audio)
+                return (
+                  <QuestionEditor
+                    key={q.libreId ?? i}
+                    live={live}
+                    scored={scored && !scoresAssociation}
+                    index={i}
+                    question={q}
+                    reponses={questionReponses}
+                    audioCount={assessment ? undefined : audioCount}
+                    fixedStructure={fixedStructure}
+                    exactPoints={assessment === 'custom'}
+                    hideQuestionRemove={fixedStructure || lastInGroup || scoresAssociation}
+                    moveQuestion={assessment === 'custom' && !scoresAssociation ? { up: move(-1), down: move(1) } : undefined}
+                    onChange={(next) => set({ ...exercise, questions: exercise.questions.map((x, k) => (k === i ? next : x)) })}
+                    onRemove={() => set({ ...exercise, questions: exercise.questions.filter((_, k) => k !== i) })}
+                  />
+                )
+              })}
+              {!fixedStructure && !scoresAssociation && <button
                 type="button"
                 className="tcf-btn"
                 onClick={() => {
@@ -1598,11 +1645,15 @@ export function TcfExerciseEditor({
                     last?.type_reponse ??
                       (meta ? tcfDefaultTypeReponse(meta.competence) : 'qcm_texte'),
                   )
-                  set({ ...exercise, questions: [...exercise.questions, audioCount ? { ...next, audio: last?.audio ?? 1 } : next] })
+                  set({ ...exercise, questions: [...exercise.questions, {
+                    ...next,
+                    ...(audioCount ? { audio: last?.audio ?? 1 } : {}),
+                    ...(assessment === 'custom' ? { points: 1 } : {}),
+                  }] })
                 }}
               >
                 + ajouter une question
-              </button>
+              </button>}
             </>
           ) : null}
 

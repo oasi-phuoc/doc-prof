@@ -89,7 +89,9 @@ import type { VocabWordEntry } from '@/francais/vocab-learn'
 import { createFiche, storeSyncPassword, updateFiche } from '@/fiches/api'
 import { readSessionUser } from '@/fiches/session'
 import { buildFicheRecipe, readStagedFiche, rememberFicheOnHistory, stageFicheNavigation } from '@/fiches/recipe'
-import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
+import { markMathAssessmentCopy, mathAssessmentBlockGroups, mathAssessmentFormat, moveAssessmentPages, moveMathAssessmentBlock, moveMathAssessmentPage } from '@/tpm/assessment'
+import { frenchAssessmentFormat, markFrenchAssessmentCopy } from '@/tcf/assessment'
+import { resolveTcfExercise, withEditableTcfPoints } from '@/tcf/generate'
 import { BookStudio, type BookRequest } from '@/livres/BookStudio'
 import { buildWorksheets } from '@/math/generate'
 import {
@@ -99,7 +101,7 @@ import {
   pageBlocks,
   replacePageBlock,
 } from '@/math/page-model'
-import { randomSeed } from '@/math/rng'
+import { createRng, randomSeed } from '@/math/rng'
 import type {
   CoordShape,
   MathItem,
@@ -137,6 +139,9 @@ export function GeneratorPage({
   const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
   const mathAssessment = useMemo(() => mathAssessmentFormat(pages, evalMode), [pages, evalMode])
   const fixedMathAssessment = mathAssessment?.custom === false
+  const frenchAssessment = useMemo(() => frenchAssessmentFormat(pages, evalMode), [pages, evalMode])
+  const assessment = mathAssessment ?? frenchAssessment
+  const frenchAssessmentStatus: 'custom' | 'standard' | null = frenchAssessment ? frenchAssessment.custom ? 'custom' : 'standard' : null
   const [pointsPerQuestion, setPointsPerQuestion] = useState(
     () => openedFiche?.recipe.pointsPerQuestion ?? 1,
   )
@@ -431,6 +436,8 @@ export function GeneratorPage({
     doubleA5: isA5DoubleFormat(sheetFormat),
     editorProfile: activeProfile,
     fixedMathAssessment,
+    fixedFrenchAssessment: frenchAssessmentStatus === 'standard',
+    preserveTcfFormModes: Boolean(frenchAssessment),
     resizeMathAssessment: mathAssessment?.custom === true,
     spacingForType,
     isPhraseDomain: ctx.isPhraseDomain,
@@ -440,6 +447,11 @@ export function GeneratorPage({
   })
 
   const activeAsPage = pageAsConfig(activePage, activeBlock)
+  const assessmentExercise = libreMode && frenchAssessment ? resolveTcfExercise(activeAsPage,
+    createRng(seed + pageIndex * 7919 + safeBlockIndex * 10007 + (activeBlock.contentSeed ?? 0))) : undefined
+  const editableAssessmentExercise = assessmentExercise && frenchAssessment?.custom
+    ? withEditableTcfPoints(assessmentExercise, activeBlock.pointsPerQuestion, pointsPerQuestion)
+    : assessmentExercise
   const grammarSelection = (() => {
     if (!libreMode || activeProfile !== 'grammaire-graduee') return null
     try {
@@ -695,16 +707,17 @@ export function GeneratorPage({
     await libreDraft.finishSave(next, revision)
   }
 
-  async function copyMathAssessment() {
-    if (!mathAssessment || mathAssessment.custom || !libreMode || copyingAssessment.current || !confirmAppliedOutput('copier')) return
+  async function copyAssessment() {
+    if (!assessment || assessment.custom || !libreMode || copyingAssessment.current || !confirmAppliedOutput('copier')) return
     copyingAssessment.current = true
     try {
       const original = buildFicheRecipe({ ...revision, libreMode })
-      const name = ficheRef?.name ?? openedFiche?.name ?? mathAssessment.title
+      const name = ficheRef?.name ?? openedFiche?.name ?? assessment.title
       await libreDraft.flush()
       if (!readStagedFiche()) rememberFicheOnHistory({ id: null, name, recipe: original })
-      const recipe = { ...original, pages: markMathAssessmentCopy(original.pages),
-        libreSnapshot: original.libreSnapshot ? markMathAssessmentCopy(original.libreSnapshot) : null }
+      const markCopy = mathAssessment ? markMathAssessmentCopy : markFrenchAssessmentCopy
+      const recipe = { ...original, pages: markCopy(original.pages),
+        libreSnapshot: original.libreSnapshot ? markCopy(original.libreSnapshot) : null }
       stageFicheNavigation({ id: null, name: `${name.slice(0, 56).trimEnd()} — copie personnalisée`, recipe })
       window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
     } catch (error) {
@@ -715,7 +728,8 @@ export function GeneratorPage({
 
   function moveAssessmentPage(delta: -1 | 1) {
     const to = pageIndex + delta
-    const next = moveMathAssessmentPage(pages, seed, pageIndex, to)
+    const movePage = mathAssessment ? moveMathAssessmentPage : moveAssessmentPages
+    const next = movePage(pages, seed, pageIndex, to)
     if (next === pages) return
     setPages(next)
     setLibreSnapshot(next)
@@ -759,12 +773,13 @@ export function GeneratorPage({
     hideChrome,
     onRegenerateBlock: regenerateBlock,
     // En mode libre : refresh sous la numérotation du panneau (pas sur le titre Exercice).
-    showExerciseRefresh: !libreMode,
+    showExerciseRefresh: !libreMode && !frenchAssessment,
   } as const
 
   const settingsPanelProps = {
     mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
-    onCopyMathAssessment: fixedMathAssessment && libreMode ? copyMathAssessment : undefined,
+    frenchAssessment: frenchAssessmentStatus,
+    onCopyAssessment: assessment && !assessment.custom && libreMode ? copyAssessment : undefined,
     liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
     supportsBlockSpacing: libreMode && (arithmetic || isFigureMeasureProfile(activeProfile)) && !isA5DoubleFormat(sheetFormat),
     spacingPreferenceKey: spacingKey,
@@ -883,7 +898,7 @@ export function GeneratorPage({
     downloadActiveSoutienEcouterAudio: audio.downloadActiveSoutienEcouterAudio,
     downloadActiveSoutienMotsAudio: audio.downloadActiveSoutienMotsAudio,
     downloadActiveSoutienPhrases: audio.downloadActiveSoutienPhrases,
-    drawTcfTest,
+    drawTcfTest: frenchAssessment?.custom ? undefined : drawTcfTest,
     drawSoutienSeries,
     drawAlphaSeries,
     generate,
@@ -912,8 +927,8 @@ export function GeneratorPage({
     activeBlock,
     toggleDraftGrid,
     cycleOralAnswerMode,
-    selectTcfForm,
-    selectTcfFormForExercise,
+    selectTcfForm: frenchAssessmentStatus === 'standard' ? undefined : selectTcfForm,
+    selectTcfFormForExercise: frenchAssessmentStatus === 'standard' ? undefined : selectTcfFormForExercise,
     toggleFormulaireLetterGrid,
     toggleTcfPageBreak,
     coordTool,
@@ -1055,7 +1070,7 @@ export function GeneratorPage({
             header={libreMode && <LibrePanelHeader history={libreHistory} onClose={closeLibre} />}
             presentation={libreMode ? (
               <>
-                {mathAssessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">
+                {assessment?.custom && pageIndex > 0 && <div className="page-structure-actions" role="group" aria-label="Ordre de l’évaluation">
                   <button type="button" className="button small secondary" disabled={pageIndex <= 1} onClick={() => moveAssessmentPage(-1)}>Monter la page</button>
                   <button type="button" className="button small secondary" disabled={pageIndex >= pages.length - 1} onClick={() => moveAssessmentPage(1)}>Descendre la page</button>
                   {assessmentGroups.length > 1 && <>
@@ -1171,6 +1186,7 @@ export function GeneratorPage({
                 isGrammaireExercise={ctx.isGrammaireExercise}
                 isTpmLike={ctx.isTpmLike}
                 mathAssessment={settingsPanelProps.mathAssessment}
+                frenchAssessment={frenchAssessmentStatus}
                 assessmentDefaultPoints={mathAssessment?.custom ? pointsPerQuestion : undefined}
                 isDroites={ctx.isDroites}
                 isConstruire={ctx.isConstruire}
@@ -1190,7 +1206,7 @@ export function GeneratorPage({
                 jeuxTemplate={ctx.jeuxTemplate}
                 jeuxText={ctx.jeuxText}
                 tcfNiveau={ctx.tcfNiveau}
-                renderedExercise={tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex)}
+                renderedExercise={frenchAssessment ? editableAssessmentExercise : tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex)}
                 updatePage={updatePage}
                 onRegenerateBlock={regenerateBlock}
               />

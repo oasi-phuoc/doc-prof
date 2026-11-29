@@ -338,7 +338,7 @@ export function SavedFichesPage({
                 <li key={fiche.id} className="fiches-row">
                   <div className="fiches-row-text">
                     <strong>{fiche.name}</strong>
-                    {fiche.recipe.pages[0]?.customMathAssessment && <span>Évaluation personnalisée</span>}
+                    {(fiche.recipe.pages[0]?.customMathAssessment || fiche.recipe.pages[0]?.customFrenchAssessment) && <span>Évaluation personnalisée</span>}
                     {fiche.recipe.savedBy && <span>Enregistré par {fiche.recipe.savedBy}</span>}
                     <span>
                       {fiche.domains.map(domainLabel).join(' · ')}

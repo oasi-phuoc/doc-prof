@@ -1032,5 +1032,5 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
   if (pages[0]?.customMathAssessment && isTpmFamilyConsignesType(pages[0].exerciseType)) {
     return withCustomMathAssessmentTotals(out, defaultPoints)
   }
-  return withTcfInformationTotals(out, defaultPoints)
+  return withTcfInformationTotals(out, defaultPoints, pages[0]?.customFrenchAssessment ? pages : undefined)
 }

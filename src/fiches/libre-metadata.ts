@@ -134,12 +134,16 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     return Array.isArray(items) ? validItems(items, block.libreId) : block.libreId === undefined || items === undefined
   }
   const mathCovers: Record<string, string> = { tpm: 'tpm-consignes', 'tcm-csc': 'tcm-csc-consignes', 'tcm-cfr': 'tcm-cfr-consignes' }
+  const frenchDomains = ['tpf', 'tcf-csc', 'tcf-cfr', 'tcf-b1']
   return pages.every((page, index) =>
     validActivity(page) && record(page) &&
     (page.customMathAssessment === undefined || (index === 0 && page.customMathAssessment === true &&
       typeof page.domain === 'string' && Object.hasOwn(mathCovers, page.domain) && page.exerciseType === mathCovers[page.domain] &&
       pages.length > 1 && pages.every((candidate) => record(candidate) && candidate.domain === page.domain))) &&
+    (page.customFrenchAssessment === undefined || (index === 0 && page.customFrenchAssessment === true &&
+      typeof page.domain === 'string' && frenchDomains.includes(page.domain) && page.exerciseType === 'tcf-consignes' &&
+      pages.length > 1 && pages.every((candidate) => record(candidate) && candidate.domain === page.domain))) &&
     (page.extraBlocks == null || (Array.isArray(page.extraBlocks) && page.extraBlocks.every((block) =>
-      record(block) && block.customMathAssessment === undefined && validActivity(block)))),
+      record(block) && block.customMathAssessment === undefined && block.customFrenchAssessment === undefined && validActivity(block)))),
   )
 }

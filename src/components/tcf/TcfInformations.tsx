@@ -41,19 +41,23 @@ function exercicesLabel(n: number): string {
 }
 
 /** Page 1 du TPF / TCF : les quatre parties du test. */
-export function TcfInformations({ niveau, placement, pointsByCompetence, descriptions }: {
+export function TcfInformations({ niveau, placement, pointsByCompetence, descriptions, customParts }: {
   niveau: TcfNiveau
   placement?: boolean
   pointsByCompetence?: Record<TcfCompetence, number>
   descriptions?: Partial<Record<TcfCompetence, string>>
+  customParts?: Array<{ id: TcfCompetence; count: number }>
 }) {
   const parts = tcfInformationParts
-  const parties = placement ? [parts[1]!, parts[0]!, parts[2]!, parts[3]!] : parts
+  const parties = customParts ? customParts.map(({ id }) => parts.find((part) => part.id === id)!)
+    : placement ? [parts[1]!, parts[0]!, parts[2]!, parts[3]!] : parts
   return (
     <div className="tcf-info">
+      {customParts && <p className="tcf-info-partie-title">Évaluation personnalisée</p>}
       <ul className="tcf-info-parties">
         {parties.map((p, i) => {
-          const n = placement ? TPF_PLACEMENT_TASKS.filter((task) => task.competence === p.id).length : p.exercices(niveau)
+          const n = customParts?.[i]?.count ??
+            (placement ? TPF_PLACEMENT_TASKS.filter((task) => task.competence === p.id).length : p.exercices(niveau))
           return (
             <li key={p.id} className="tcf-info-partie">
               <span className="tcf-info-num" aria-hidden="true">

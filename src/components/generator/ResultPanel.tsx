@@ -53,7 +53,7 @@ export type ResultPanelProps = {
   downloadActiveSoutienEcouterAudio: () => void | Promise<void>
   downloadActiveSoutienMotsAudio: () => void | Promise<void>
   downloadActiveSoutienPhrases: () => void
-  drawTcfTest: () => void
+  drawTcfTest?: () => void
   drawSoutienSeries: () => void
   drawAlphaSeries: () => void
   generate: () => void
@@ -90,8 +90,8 @@ export type ResultPanelProps = {
   activeBlock: ExerciseBlock
   toggleDraftGrid: (itemIndex: number, targetBlock?: number) => void
   cycleOralAnswerMode: (itemIndex: number, targetBlock?: number, sheetIndex?: number) => void
-  selectTcfForm: (itemIndex: number, form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
-  selectTcfFormForExercise: (form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
+  selectTcfForm?: (itemIndex: number, form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
+  selectTcfFormForExercise?: (form: TcfTypeReponse, targetBlock?: number, renderedSheet?: WorksheetPage) => void
   toggleFormulaireLetterGrid: (targetBlock?: number) => void
   toggleTcfPageBreak: (itemIndex: number, targetBlock?: number, sheetIndex?: number, questionModeIndex?: number, renderedSheet?: WorksheetPage) => void
   isFormes: boolean
@@ -491,7 +491,7 @@ export function ResultPanel({
                     </svg>
                   </button>
                 ) : null}
-                {libreMode || acmOnly ? null : (
+                {libreMode || acmOnly || isTcf && !drawTcfTest ? null : (
                   <button
                     className="print-chip is-icon is-generate"
                     type="button"

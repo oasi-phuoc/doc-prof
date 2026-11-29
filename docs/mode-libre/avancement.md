@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM et copies des tests de mathématiques. Les évaluations standard de français et les essais en conditions formateur restent à vérifier. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, médias des QCM et copies des tests de mathématiques et de français. Les essais en conditions formateur restent à mener. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -167,6 +167,14 @@ Les sujets TPM, TCM CSC et TCM CFR se reconnaissent à leur page de consignes su
 Les sujets standard gardent les quantités et pondérations de leur recette. Le TPM conserve ses 36 exercices, le TCM CSC l’ordre du catalogue et la mention de 100 points dans ses consignes, et le TCM CFR ses regroupements et pondérations par étape. Dans la copie, l’ordre des pages et des exercices d’une page, la quantité des questions compatibles et les points deviennent modifiables. Les sous-parties d’un même exercice se déplacent ensemble. Les consignes de la copie indiquent le nombre d’exercices et le total calculés. La mention « Évaluation personnalisée » apparaît dans le panneau, sur la fiche imprimable et dans la bibliothèque.
 
 `node --test tests/mode-libre/math-assessment.test.mjs` compare les trois tests et vérifie la stabilité des tirages après déplacement. Le parcours `tests/mode-libre/math-assessment-browser.mjs` vérifie sur un TPM que la copie garde son total après enregistrement et que la fiche standard se rouvre avec sa recette initiale. Les requêtes d’enregistrement sont simulées dans Chromium.
+
+### Copies personnalisées des tests de français
+
+Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de production du catalogue. Les TCF CSC, CFR et B1 suivent chacun le déroulé et les barèmes du niveau de leur banque. Les contrôles d’ordre, de quantité et de notation sont accessibles via **Créer une copie personnalisée** dans le panneau Libre.
+
+La copie permet de déplacer les pages après les consignes, de modifier les quantités et les points des unités proposées par chaque éditeur, et de déplacer les questions d’un même audio. Pour les audios courts, la piste et sa question se déplacent ensemble. La dernière question d’une piste reste requise. Pour un cadre audio qui portait un total sans détail, la copie affecte ce total à la première question jusqu’à la modification des points. La page d’informations recalcule les totaux par compétence et affiche les compétences dans leur ordre de première apparition. La copie est identifiée dans le panneau Libre, la bibliothèque et le PDF.
+
+`node --test tests/mode-libre/french-assessment.test.mjs` compare les quatre tests, le tirage après déplacement et les barèmes par compétence. Le parcours `tests/mode-libre/french-assessment-browser.mjs` vérifie le TCF CSC dans Chromium avec un enregistrement API simulé, le PDF et la réouverture de la copie et de l’original.
 
 ### Symétries axiales et centrales en A4
 

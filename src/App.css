@@ -5065,6 +5065,7 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .sheet-body:has(.tcf-info) .exercise-grid{flex:1 1 auto;display:flex;flex-direction:column;grid-auto-rows:unset}
 .sheet-body:has(.tcf-info) .exercise-item.layout-tcf{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .tcf-info{display:flex;flex-direction:column;gap:0;flex:1;min-height:0;width:100%}
+.tcf-info:has(>p){gap:3mm}
 .tcf-info-parties{
   list-style:none;margin:0;padding:0;flex:1;min-height:0;
   display:flex;flex-direction:column;gap:4mm

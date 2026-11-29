@@ -512,4 +512,5 @@ export type TcfSheetItem =
     }
   | { kind: 'vide'; message: string }
   | { kind: 'informations'; niveau: TcfNiveau; placement?: boolean; pointsByCompetence?: Record<TcfCompetence, number>
+      customParts?: Array<{ id: TcfCompetence; count: number }>
       descriptions?: Partial<Record<TcfCompetence, string>> }

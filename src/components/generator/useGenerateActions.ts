@@ -188,6 +188,7 @@ export function useGenerateActions({
     const nextSeed = randomSeed()
     setSeed(nextSeed)
     setMode('student')
+    setEvalMode(true)
     setSheetIndex(0)
     setBlockIndex(0)
     const domain = pages[pageIndex]?.domain ?? pages[0]?.domain ?? 'tpf'

@@ -87,6 +87,8 @@ export type UsePageConfigParams = {
   doubleA5: boolean
   editorProfile: ReturnType<typeof liveEditorProfile>
   fixedMathAssessment?: boolean
+  fixedFrenchAssessment?: boolean
+  preserveTcfFormModes?: boolean
   resizeMathAssessment?: boolean
   spacingForType: (type: string) => SpacingPreferences
   isPhraseDomain: boolean
@@ -109,6 +111,8 @@ export function usePageConfig({
   doubleA5,
   editorProfile,
   fixedMathAssessment = false,
+  fixedFrenchAssessment = false,
+  preserveTcfFormModes = false,
   resizeMathAssessment = false,
   spacingForType,
   isPhraseDomain,
@@ -117,6 +121,8 @@ export function usePageConfig({
   isTcf,
 }: UsePageConfigParams) {
   const updatePage = (change: Partial<PageConfig>) => {
+    if (fixedFrenchAssessment && ['pointsPerQuestion', 'tcfQuestionPoints', 'tcfQuestionCount', 'tcfBankId',
+      'tcfAudioSlots', 'exerciseType', 'tcfFormModes'].some((key) => Object.hasOwn(change, key))) return
     if (fixedMathAssessment && (Object.hasOwn(change, 'pointsPerQuestion') ||
         change.count != null && change.count !== activeBlock.count)) return
     if (fixedMathAssessment && change.libreItems) {
@@ -340,13 +346,9 @@ export function usePageConfig({
         if (patch.exerciseGapPx !== undefined && Object.keys(patch).length === 1) {
           return { ...page, exerciseGapPx: patch.exerciseGapPx, extraBlocks: page.extraBlocks?.map((block) => ({ ...block, exerciseGapPx: undefined })) }
         }
-        const mergedBlock = setPageBlock(
-          page,
-          safeBlockIndex,
-          patch.tcfExercise != null ? { ...patch, tcfFormModes: undefined } : patch,
-        )
-        const merged =
-          patch.tcfExercise != null ? { ...mergedBlock, tcfFormModes: undefined } : mergedBlock
+        const clearFormModes = patch.tcfExercise != null && !preserveTcfFormModes
+        const mergedBlock = setPageBlock(page, safeBlockIndex, clearFormModes ? { ...patch, tcfFormModes: undefined } : patch)
+        const merged = clearFormModes ? { ...mergedBlock, tcfFormModes: undefined } : mergedBlock
         const nextBlock = pageBlocks(merged)[safeBlockIndex] ?? blockFromPage(merged)
         let fixed = nextBlock
         if (

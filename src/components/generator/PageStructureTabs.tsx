@@ -18,6 +18,7 @@ export type PageStructureTabsProps = {
   activeSheet: WorksheetPage | undefined
   firstExerciseNo: number
   isTpmLike: boolean
+  fixedAssessmentStructure?: boolean
   libreMode: boolean
   addPage: () => void
   addExerciseOnPage: () => void
@@ -37,12 +38,14 @@ export function PageStructureTabs({
   activeSheet,
   firstExerciseNo,
   isTpmLike,
+  fixedAssessmentStructure = false,
   libreMode,
   addPage,
   addExerciseOnPage,
   removePage,
 }: PageStructureTabsProps) {
   const placement = pages[pageIndex]?.domain === 'tpf' && pages.some((page) => tpfPlacementTask(page.exerciseType))
+  const fixedStructure = isTpmLike || placement || fixedAssessmentStructure
   return (
     <>
             {!libreMode && <div className="panel-title">
@@ -75,7 +78,7 @@ export function PageStructureTabs({
                   aria-label={isJeux && cue ? cue : `Page ${config + 1}`}
                 >
                   <span className="tab-number">{tabLabel}</span>
-                  {!isTpmLike && !placement &&
+                  {!fixedStructure &&
                   pages.length > 1 &&
                   (isJeux ? safeSheetIndex === index : config === pageIndex) ? (
                     <TabRemoveButton
@@ -87,7 +90,7 @@ export function PageStructureTabs({
                 )
               })}
             </div>
-            {isTpmLike || placement ? null : (
+            {fixedStructure ? null : (
               <div className="page-structure-actions">
                 <button className="button secondary" type="button" onClick={addPage}>
                   + Page
@@ -114,7 +117,7 @@ export function PageStructureTabs({
                     aria-label={`Exercice ${tabNo}`}
                   >
                     <span className="tab-number">{tabNo}</span>
-                    {!isTpmLike && pageExerciseBlocks.length > 1 && index === safeBlockIndex ? (
+                    {!isTpmLike && !fixedAssessmentStructure && pageExerciseBlocks.length > 1 && index === safeBlockIndex ? (
                       <TabRemoveButton
                         label="Retirer cet exercice"
                         onRemove={() => {

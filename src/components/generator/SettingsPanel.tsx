@@ -46,7 +46,8 @@ export type SettingsPanelProps = {
   firstExerciseNo: number
   isTpmLike: boolean
   mathAssessment: 'standard' | 'custom' | null
-  onCopyMathAssessment?: () => void
+  frenchAssessment: 'standard' | 'custom' | null
+  onCopyAssessment?: () => void
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
@@ -185,10 +186,10 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
   return (
     <>
       {p.recovery}
-      {p.mathAssessment && <p className="muted" role="status">
-        {p.mathAssessment === 'custom' ? `Évaluation personnalisée · ${p.sheetTotalPoints.toLocaleString('fr-CH')} pts` : 'Évaluation standard'}
+      {(p.mathAssessment || p.frenchAssessment) && <p className="muted" role="status">
+        {(p.mathAssessment ?? p.frenchAssessment) === 'custom' ? `Évaluation personnalisée · ${p.sheetTotalPoints.toLocaleString('fr-CH')} pts` : 'Évaluation standard'}
       </p>}
-      {p.onCopyMathAssessment && <button type="button" className="button small secondary" onClick={p.onCopyMathAssessment}>
+      {p.onCopyAssessment && <button type="button" className="button small secondary" onClick={p.onCopyAssessment}>
         Créer une copie personnalisée
       </button>}
       <PageStructureTabs
@@ -204,6 +205,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
         activeSheet={p.activeSheet}
         firstExerciseNo={p.firstExerciseNo}
         isTpmLike={p.isTpmLike}
+        fixedAssessmentStructure={Boolean(p.frenchAssessment)}
         libreMode={libre}
         addPage={p.addPage}
         addExerciseOnPage={p.addExerciseOnPage}
@@ -224,6 +226,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           pageIndex={p.pageIndex}
           isTpmLike={p.isTpmLike}
           mathAssessment={p.mathAssessment}
+          frenchAssessment={Boolean(p.frenchAssessment)}
           activePage={p.activePage}
           changeDomain={p.changeDomain}
           allowedDomains={p.allowedDomains}
@@ -321,6 +324,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           isSoutienMotsMeles={p.isSoutienMotsMeles}
           isTpmLike={p.isTpmLike}
           mathAssessment={p.mathAssessment}
+          frenchAssessment={Boolean(p.frenchAssessment)}
           evalMode={p.evalMode}
           activeSheet={p.activeSheet}
           safeBlockIndex={p.safeBlockIndex}
