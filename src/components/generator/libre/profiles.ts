@@ -9,6 +9,9 @@ import { isAlphaEditableQuestionKind, parseAlphaType } from '@/alphabetisation/k
 import { parseSoutienType } from '@/francais/soutien/kinds'
 import { audioOrderKind } from '@/francais/soutien/audio-order'
 import { isGrammaireExerciseType, isGrammaireTheoryType } from '@/grammaire/types'
+import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
+import { isGrammarOralVisualType } from '@/grammaire/exercises/communication'
+import { isWordVocabType } from '@/grammaire/exercises/word-vocab'
 import { isProtectedGrammarCo, type GrammarPresentation } from '@/grammaire/curriculum/types'
 import { isLogistiqueReferenceType, logistiqueTypeForDomain } from '@/logistique/catalog'
 import { isVieScolaireTheoryType, isVieScolaireType } from '@/vie-scolaire/types'
@@ -19,6 +22,7 @@ import { isReperageCadrans, isReperageConstruire, isReperageDroites, isReperageF
 import { isTransformationExercise } from '@/math/coord-transformations'
 import { isAreaExercise, isPerimeterExercise, isVolumeExercise } from '@/math/mesures'
 import { isMathReferenceType } from '@/math/theory-lessons'
+import { isGuidedColumnType } from '@/math/guided-practice'
 import type { Domain } from '@/math/types'
 import type { SheetFormat } from '../sheet-format'
 
@@ -42,6 +46,32 @@ const NUMBER_NOTATION_TYPES = new Set([
   'nombres-chiffres', 'nombres-lettres', 'nombres-position', 'nombres-decompose',
   'nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-pair',
 ])
+const TPM_COLUMN_TYPES = new Set([
+  'tpm-add-sub-col-3', 'tpm-add-sub-col-4', 'tpm-mul-div-col', 'tpm-dec-add-sub', 'tpm-mul-mixte', 'tpm-div-mixte',
+])
+const TPM_STRUCTURED_TYPES = new Set([
+  'tpm-frac-color', 'tpm-frac-read',
+  'tpm-rect-peri-aire', 'tpm-para-peri-aire', 'tpm-tri-peri-aire', 'tpm-rhombus-peri-aire', 'tpm-trap-peri-aire', 'tpm-circle-peri-aire',
+])
+
+export function isTestColumnType(exerciseType: string): boolean {
+  return TPM_COLUMN_TYPES.has(exerciseType) || /^tcm-(?:csc-ex1[01]|cfr-ex(?:0[7-9]|10))$/.test(exerciseType)
+}
+
+function structuredMathProfile(domain: Domain, type: string) {
+  if ((domain === 'algèbre' || domain === 'tpm') && isGuidedColumnType(type) || isTestColumnType(type)) return 'calcul-en-colonnes'
+  if (domain === 'tpm' && (type === 'tpm-operations' || type === 'tpm-quatre-ops')) return 'calcul-en-ligne'
+  if (domain === 'tpm' && type === 'tpm-conversions-mixte') return 'conversion'
+  if ((domain === 'algèbre' || domain === 'tpm') && (
+    /^(addition|soustraction)-(tableau(?:-entetes|-melange)?|decompose)$/.test(type) ||
+    ['nombres-compter-formes', 'fractions-colorier', 'fractions-lire-figure'].includes(type)) ||
+    (domain === 'géométrie' || domain === 'tpm') &&
+    ['mesures-segments', 'figures-nommer', 'figures-proprietes'].includes(type) ||
+    domain === 'tpm' && TPM_STRUCTURED_TYPES.has(type) ||
+    domain === 'tcm-csc' && /^tcm-csc-ex(?:08|14|18)$/.test(type) ||
+    domain === 'tcm-cfr' && /^tcm-cfr-ex(?:05|12|13|16|17|19|2[2-6])$/.test(type)) return 'calcul-structure'
+  return null
+}
 
 const ACM_LIBRE_THEMES = new Set([
   'origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up',
@@ -55,6 +85,15 @@ export function isInlineArithmetic(domain: Domain, exerciseType: string): boolea
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
   if (domain === 'acm' && format === 'a4-portrait' && ACM_LIBRE_THEMES.has(getAcmActivity(exerciseType)?.theme ?? '')) return 'activite-manuelle'
   if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
+  if (format === 'a4-portrait' && domain === 'grammaire') {
+    if (grammarScenarioFor(exerciseType)) return 'parcours-grammaire'
+    if (isGrammarOralVisualType(exerciseType)) return 'oral-grammaire'
+    if (isWordVocabType(exerciseType)) return 'vocabulaire-illustre'
+  }
+  if (format === 'a4-portrait') {
+    const structured = structuredMathProfile(domain, exerciseType)
+    if (structured) return structured
+  }
   const geometry = domain === 'géométrie' || domain === 'tpm'
   if (geometry && isPerimeterExercise(exerciseType)) return 'perimetre'
   if (geometry && isAreaExercise(exerciseType)) return 'aire'
@@ -71,7 +110,7 @@ export function liveEditorProfile(domain: Domain, exerciseType: string, format: 
   const logistics = logistiqueTypeForDomain(exerciseType, domain)
   if (domain === 'grammaire' && isGrammaireTheoryType(exerciseType) ||
     domain === 'français' && isGrammarTheoryType(exerciseType) ||
-    domain === 'santé' && isSanteTheoryType(exerciseType) ||
+    domain === 'santé' && (isSanteTheoryType(exerciseType) || exerciseType === 'sante-soins-vocabulaire-a1' && format === 'a4-portrait') ||
     (domain === 'algèbre' || geometry) && isMathReferenceType(exerciseType) ||
     domain === 'société' && isSocieteTheoryType(exerciseType) ||
     domain === 'vie-scolaire' && isVieScolaireTheoryType(exerciseType) ||
@@ -133,12 +172,12 @@ type LiveEditorProfile = ReturnType<typeof liveEditorProfile>
 
 export function isTcfLiveProfile(profile: LiveEditorProfile): boolean {
   return profile === 'document' || profile === 'audio-qcm' || profile === 'audio-grammaire' ||
-    profile === 'production-ecrite' || profile === 'production-orale' || profile === 'activite-sante'
+    profile === 'production-ecrite' || profile === 'production-orale' || profile === 'activite-sante' || profile === 'oral-grammaire'
 }
 
 export function isCalculationProfile(profile: LiveEditorProfile): boolean {
   return profile === 'calcul-en-ligne' || profile === 'calcul-en-colonnes' || profile === 'conversion' ||
-    profile === 'ordre-numerique' || profile === 'notation-numerique' || profile === 'suite-numerique'
+    profile === 'ordre-numerique' || profile === 'notation-numerique' || profile === 'suite-numerique' || profile === 'calcul-structure'
 }
 
 export function isFigureMeasureProfile(profile: LiveEditorProfile): boolean {
@@ -148,7 +187,7 @@ export function isFigureMeasureProfile(profile: LiveEditorProfile): boolean {
 export function hasFlatRegeneration(profile: LiveEditorProfile): boolean {
   return isCalculationProfile(profile) || profile === 'logique-visuelle' || profile === 'question-simple' ||
     profile === 'mots-dans-l-ordre' || profile === 'questions-alphabetisation' || profile === 'syntaxe-gattegno' ||
-    isFigureMeasureProfile(profile)
+    profile === 'vocabulaire-illustre' || isFigureMeasureProfile(profile)
 }
 
 export function usesIndependentHalves(profile: LiveEditorProfile): boolean {
@@ -160,7 +199,7 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
     profile === 'mots-illustres' || profile === 'mot-a-trou' || profile === 'theorie' ||
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
     isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
-    profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle'
+    profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle' || profile === 'parcours-grammaire'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {
@@ -179,6 +218,7 @@ export function isIndependentListProfile(profile: LiveEditorProfile): boolean {
 }
 
 export function writesNativePayload(profile: LiveEditorProfile, patch: object): boolean {
+  if (profile === 'parcours-grammaire') return Object.hasOwn(patch, 'grammarScenarioExercises')
   if (isTcfLiveProfile(profile)) return Object.hasOwn(patch, 'tcfExercise')
   if (profile === 'calligraphie') return Object.hasOwn(patch, 'calliText')
   if (profile === 'cartes') return Object.hasOwn(patch, 'gameEntries') || Object.hasOwn(patch, 'gameText') ||

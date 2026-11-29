@@ -1063,6 +1063,15 @@ export function GeneratorPage({
                 livePhrase={activeProfile === 'phrase'}
                 liveAcm={activeProfile === 'activite-manuelle'}
                 liveSante={activeProfile === 'activite-sante'}
+                grammarWordVocab={activeProfile === 'vocabulaire-illustre' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
+                liveGrammarScenario={activeProfile === 'parcours-grammaire'}
+                onGrammarStage={(stage) => {
+                  const index = worksheets.findIndex((sheet, i) => (sheet.configIndex ?? i) === pageIndex &&
+                    sheet.blocks.some((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex &&
+                      block.items[0]?.grammarScenarioStage === stage))
+                  if (index >= 0) setSheetIndex(index)
+                }}
+                fixedGrammarOral={activeProfile === 'oral-grammaire'}
                 theory={activeProfile === 'theorie' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 measuredFigures={isFigureMeasureProfile(activeProfile) ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}
                 textExercise={activeProfile === 'question-simple' ? blockItemsForConfig(worksheets, pageIndex, safeBlockIndex) : null}

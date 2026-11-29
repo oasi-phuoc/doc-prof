@@ -1274,6 +1274,7 @@ export type ExerciseBlock = {
   calliSize?: string
   /** TCF : exercice saisi par l’admin (remplace le tirage dans la banque). */
   tcfExercise?: import('@/tcf/types').TcfExercise
+  grammarScenarioExercises?: Record<string, import('@/tcf/types').TcfExercise>
   /** TCF : exercice choisi dans la banque (sinon tirage selon la graine). */
   tcfBankId?: string
   /** TCF CSC CE : présentation du document à lire. */

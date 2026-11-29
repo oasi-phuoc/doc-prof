@@ -29,7 +29,7 @@ export function tryGenerateGrammaireBlock(
   const vocabulary = buildWordVocab(config, seed)
   if (vocabulary) return vocabulary
   const scenario = grammarScenarioFor(typeId)
-  if (scenario) return buildGrammarScenario(scenario, seed)
+  if (scenario) return buildGrammarScenario(scenario, seed, config.grammarScenarioExercises)
   try {
     const graded=generateGradedGrammarBlock(config,seed)
     if (graded) return graded

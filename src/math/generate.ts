@@ -517,6 +517,10 @@ export function buildPage(
     const alphaKind = page.domain === 'alphabetisation' ? parseAlphaType(block.exerciseType)?.kind : undefined
     const items = rawItems.map((item) => {
       const sanitized = sanitizeItemNumberNoise(item as Record<string, unknown>) as MathItem
+      if (sanitized.grammarWordVocab) {
+        const recall = block.grammarVocabRecall === true
+        return { ...sanitized, hideItemNumber: !recall, grammarWordVocab: { ...sanitized.grammarWordVocab, recall } }
+      }
       const clean = sanitized.logistiqueNarrative && single.logistiqueEvaluation?.mode !== 'histoire'
         ? { ...sanitized, logistiqueNarrative: undefined } : sanitized
       if (clean.mathTheory) {
@@ -752,7 +756,7 @@ export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints
         }
         const scenario = grammarScenarioFor(block.exerciseType)
         if (scenario) {
-          const stages = paginateGrammarScenario(block, scenario)
+          const stages = paginateGrammarScenario(block, scenario, pageBlocks(page)[sourceBlockIndex]?.grammarScenarioExercises)
           for (const stage of stages.length ? stages : [block]) append([{ ...stage, sourceBlockIndex }])
           return
         }

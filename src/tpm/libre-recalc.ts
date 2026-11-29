@@ -872,18 +872,19 @@ function recalcSegments(item: MathItem): MathItem {
     const display = s.unit === 'cm' ? fmt(mm / 10) : String(mm)
     return { ...s, mm, display }
   })
-  const letters = ['a', 'b', 'c'] as const
+  const upperCase = item.cscTask?.kind === 'length-table'
+  const letter = (index: number) => String.fromCharCode((upperCase ? 65 : 97) + index)
   const longest = next.reduce((best, s, i) => (s.mm > next[best]!.mm ? i : best), 0)
   const shortest = next.reduce((best, s, i) => (s.mm < next[best]!.mm ? i : best), 0)
   const opts = item.options ?? []
-  const longFirst = (opts[0] ?? '').includes('long')
+  const longFirst = !opts.length || opts[0]!.includes('long')
   return {
     ...item,
     segments: next,
     labels: next.map((s) => `${s.display} ${s.unit}`),
     answer: longFirst
-      ? `${letters[longest]} ; ${letters[shortest]}`
-      : `${letters[shortest]} ; ${letters[longest]}`,
+      ? `${letter(longest)} ; ${letter(shortest)}`
+      : `${letter(shortest)} ; ${letter(longest)}`,
   }
 }
 
@@ -1424,7 +1425,7 @@ export function recalcTpmLibreItem(item: MathItem, exerciseType: string): MathIt
     const withProps = (next.propertyLines?.length ?? 0) > 1
     return applyNamedFigure(next, namedFigureKey(next), withProps)
   }
-  if (next.layout === 'geo' && next.geoDualPads && (exerciseType.includes('ex22') || exerciseType.includes('ex23') || exerciseType.includes('ex24') || next.propertyLines?.some((l) => /Périmètre/i.test(l.label)))) {
+  if (next.layout === 'geo' && next.geoDualPads) {
     if (
       exerciseType.includes('ex25') ||
       exerciseType.includes('ex26') ||

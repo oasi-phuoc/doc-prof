@@ -1,4 +1,4 @@
-import { isWordVocabType } from '@/grammaire/exercises/word-vocab'
+import { isWordVocabType, wordVocabInstruction } from '@/grammaire/exercises/word-vocab'
 import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { hasSocieteAtlasQuestions } from '@/societe/atlas'
 import { isSocieteCoType, isSocieteVocabType } from '@/societe/types'
@@ -564,7 +564,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) ||
                 isSocieteVocabType(activeBlock.exerciseType) || isSchoolKind(activeBlock.exerciseType, 'lexique') ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarVocabRecall ? 'recall' : 'learn'}
-                  onChange={(value) => updatePage({ ...clearLibreContentFreeze(), grammarVocabRecall: value === 'recall' })}>
+                  onChange={(value) => {
+                    const recall = value === 'recall'
+                    if (isGrammaireDomain && isWordVocabType(activeBlock.exerciseType)) {
+                      const current = activeBlock.libreInstruction
+                      const usesDefault = current === wordVocabInstruction(Boolean(activeBlock.grammarVocabRecall))
+                      updatePage({ grammarVocabRecall: recall, ...(usesDefault ? { libreInstruction: undefined } : {}) })
+                    } else updatePage({ ...clearLibreContentFreeze(), grammarVocabRecall: recall })
+                  }}>
                   <option value="learn">Lire les mots</option>
                   <option value="recall">Retrouver les mots</option>
                 </SelectBox>

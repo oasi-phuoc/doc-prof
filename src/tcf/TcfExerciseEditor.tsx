@@ -1173,6 +1173,7 @@ export function TcfExerciseEditor({
   shownId,
   questionCount,
   fallbackExercise,
+  fixedSource = false,
   variant = 'tcf',
   live = false,
   scored = true,
@@ -1189,6 +1190,7 @@ export function TcfExerciseEditor({
   questionCount?: number
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
+  fixedSource?: boolean
   variant?: 'tcf' | 'grammaire' | 'santé'
   live?: boolean
   scored?: boolean
@@ -1198,6 +1200,7 @@ export function TcfExerciseEditor({
   const isGrammaire = variant === 'grammaire'
   const isSante = variant === 'santé'
   const hasNativeSource = isGrammaire || isSante
+  const restrictSource = isSante || fixedSource
   const slot = tcfSlotByTypeId[typeId]
   const placement = Boolean(tpfPlacementTask(typeId))
   const bank = useMemo(
@@ -1354,8 +1357,8 @@ export function TcfExerciseEditor({
   return (
     <div className={`quad-libre-block tcf-editor${isSixCourts ? ' is-six-courts' : ''}`}>
       <div className="libre-item-num-col" style={{ alignItems: 'flex-start', marginBottom: 8 }}>
-        <b>{isGrammaire ? 'Mode libre' : isSante ? 'Contenu de l’activité' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
-        {!isSante && <button
+        <b>{restrictSource ? 'Contenu de l’activité' : isGrammaire ? 'Mode libre' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
+        {!restrictSource && <button
           type="button"
           className="libre-item-reroll no-print"
           aria-label="Autre série au hasard"
@@ -1382,13 +1385,13 @@ export function TcfExerciseEditor({
           <RefreshIcon />
         </button>}
       </div>
-      {!isSixCourts || isSante ? (
+      {!isSixCourts || restrictSource ? (
         <>
           <div className="tcf-row">
             <button type="button" className="tcf-btn" disabled={!edited || (live && hasTcfLockedQuestions(exercise))} onClick={() => onChange({ tcfExercise: undefined })}>
               Revenir à la banque
             </button>
-            {!placement && !isSante ? (
+            {!placement && !restrictSource ? (
               <button type="button" className="tcf-btn" onClick={() => startBlank(exercise.type_exercice)}>
                 Nouvel exercice vide
               </button>
@@ -1404,7 +1407,7 @@ export function TcfExerciseEditor({
         </>
       ) : null}
       <>
-          {!placement && !isSante ? (<>
+          {!placement && !restrictSource ? (<>
           {(!live || selectableTypes.length > 1) && <SelectBox
             label="Type d’exercice"
             value={exercise.type_exercice}

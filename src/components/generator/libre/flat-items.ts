@@ -1,4 +1,6 @@
-import { hasFlatRegeneration, liveEditorProfile } from './profiles'
+import { hasFlatRegeneration, isTestColumnType, liveEditorProfile } from './profiles'
+import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
+import { isGuidedColumnType } from '@/math/guided-practice'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
 import { buildPage } from '@/math/generate'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
@@ -37,7 +39,8 @@ export function identifyItems(items: MathItem[], activityId: string): MathItem[]
 export function hasLockedItems(block: ExerciseBlock): boolean {
   return Boolean(block.libreItems?.some(({ libreLocked }) => libreLocked) ||
     block.a5RightLibre?.items.some(({ libreLocked }) => libreLocked) ||
-    block.grammarSnapshot?.libreLockedQuestionIds?.length) || hasTcfLockedQuestions(block.tcfExercise)
+    block.grammarSnapshot?.libreLockedQuestionIds?.length) || hasTcfLockedQuestions(block.tcfExercise) ||
+    Object.values(block.grammarScenarioExercises ?? {}).some(hasTcfLockedQuestions)
 }
 
 export function trimUnlockedItems(items: MathItem[], count: number): MathItem[] {
@@ -60,7 +63,9 @@ export function rerollFlatActivity(
   half?: 'left' | 'right',
 ): PageConfig {
   const block = pageBlocks(page)[blockIndex]
-  if (!block || !hasFlatRegeneration(liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait'))) return page
+  if (!block) return page
+  const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait')
+  if (!hasFlatRegeneration(profile)) return page
   const right = half === 'right'
   const rightLibre = right ? block.a5RightLibre : undefined
   const activityId = arithmeticActivityId(block, seed, pageIndex, blockIndex, reserved, half)
@@ -77,21 +82,42 @@ export function rerollFlatActivity(
   if (!items.some(eligible)) return page
 
   const template = pageAsConfig(page, {
-    ...block, count: Math.max(items.length * 2, 4), libreItems: undefined, libreInstruction: undefined,
+    ...block, count: Math.max(items.length * 2, 6), libreItems: undefined, libreInstruction: undefined,
   })
-  const generated = buildPage(template, pageSeed + newSeed, 1, seed).items
-  const signature = ({ layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer, logique, figure, dims }: MathItem) =>
-    JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer, logique?.id, figure, dims])
+  const generated = profile === 'vocabulaire-illustre'
+    ? wordVocabCandidates(block.exerciseType, pageSeed + newSeed, Boolean(block.grammarVocabRecall))
+    : buildPage(template, pageSeed + newSeed, 1, seed).items
+  const signature = ({
+    layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
+    logique, figure, dims, grammarWordVocab, fracShape, opTable, countIcons, segments,
+  }: MathItem) => JSON.stringify([layout, op, a, b, missing, convert, prompt, left, right, sequence, responseAnswer,
+    logique?.id, figure, dims, grammarWordVocab?.id, fracShape, opTable, countIcons,
+    segments?.map(({ mm, unit }) => [mm, unit])])
   const signatures = new Set(items.map(signature))
   const sources = new Set(items.flatMap((item) => item.logistiqueSource ? [item.logistiqueSource.id] : []))
   const alreadyPresent = (item: MathItem) => signatures.has(signature(item)) ||
     Boolean(item.logistiqueSource && sources.has(item.logistiqueSource.id))
   const fixedSeries = ['tpm-suite', 'tpm-grandes-suites', 'tpm-suites-6'].includes(block.exerciseType)
-  let cursor = 0
+  const fixedColumns = isTestColumnType(block.exerciseType)
+  const guided = isGuidedColumnType(block.exerciseType)
+  const mixedOperations = ['tpm-operations', 'tpm-quatre-ops'].includes(block.exerciseType)
+  const mixedConversions = block.exerciseType === 'tpm-conversions-mixte'
+  const matchingExercise = (item: MathItem, candidate: MathItem) => {
+    if (guided) return candidate.additionCarryPractice === item.additionCarryPractice &&
+      candidate.subtractionExchange?.guided === item.subtractionExchange?.guided
+    if (fixedColumns) return candidate.layout === item.layout && candidate.op === item.op &&
+      Number.isInteger(candidate.a) === Number.isInteger(item.a)
+    if (mixedOperations) return candidate.op === item.op &&
+      (block.exerciseType !== 'tpm-operations' || candidate.missing === item.missing)
+    if (mixedConversions) return candidate.convert?.family === item.convert?.family ||
+      !['poids', 'litre', 'temps'].includes(item.convert?.family ?? '') &&
+      !['poids', 'litre', 'temps'].includes(candidate.convert?.family ?? '')
+    return true
+  }
   const next = items.map((item, index) => {
     if (!eligible(item)) return item
-    while (!fixedSeries && cursor < generated.length && alreadyPresent(generated[cursor]!)) cursor += 1
-    const replacement = fixedSeries ? generated[index] : generated[cursor++]
+    const replacement = fixedSeries ? generated[index]
+      : generated.find((candidate) => !alreadyPresent(candidate) && matchingExercise(item, candidate))
     if (!replacement || alreadyPresent(replacement)) return item
     signatures.add(signature(replacement))
     if (replacement.logistiqueSource) sources.add(replacement.logistiqueSource.id)

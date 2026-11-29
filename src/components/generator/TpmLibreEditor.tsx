@@ -50,6 +50,7 @@ import { rebuildShortProblem } from '@/math/short-problems'
 import { opTableAnswer, opTableCell, opTableError } from '@/math/op-table'
 import { mulAudioParts, numberAudioParts } from '@/tcm-cfr/audio-nombres'
 import { clampFracShapeCfr } from '@/math/fraction-shapes'
+import { schoolFigureChoices } from '@/math/figures-school'
 import {
   CONVERT_FAMILY_OPTIONS,
   convertValue,
@@ -636,6 +637,15 @@ export function TpmLibreEditor({
       : item))
   }
   const patch = (index: number, next: MathItem) => {
+    if (liveArithmetic && next.geoDualPads && next.dims !== items[index]?.dims) {
+      const recalculated = recalcTpmLibreItem(next, exerciseType)
+      const invalidDims = Object.values(next.dims ?? {}).some((value) => typeof value === 'number' && value <= 0)
+      if (invalidDims || recalculated.propertyLines?.some(({ answer }) => /^(?:[-−]|0(?:[,.]0+)?\s)/.test(answer))) {
+        window.alert('Vérifiez que toutes les dimensions et les mesures calculées sont positives.')
+        return
+      }
+      next = recalculated
+    }
     onChangeItems(items.map((item, i) => (i === index ? next : item)))
   }
 
@@ -1885,12 +1895,12 @@ function renderFields(
     return (
       <div className="libre-inline-triple is-op is-eq-line" role="group" aria-label={`Calcul ${index + 1}`}>
         {slot('a', '1ʳᵉ', a, (n) => applyOp({ a: n }))}
-        <LineSelect
+        {liveArithmetic && fixedTest ? <span>{op}</span> : <LineSelect
           value={op}
           ariaLabel={`Opération ${index + 1}`}
           options={OPS.map((o) => ({ value: o, label: o }))}
           onChange={(nextOp) => applyOp({ op: nextOp as ArithOp })}
-        />
+        />}
         {slot('b', '2ᵉ', b, (n) => applyOp({ b: n }))}
         <span className="libre-mul-sign" aria-hidden>
           =
@@ -2002,6 +2012,23 @@ function renderFields(
   }
 
   if (item.layout === 'place-value') {
+    if (liveArithmetic) {
+      const apply = (prompt: string) => recalcTpmLibreItem({ ...item, prompt }, exerciseType)
+      return (
+        <>
+          <Field label="Nombre">
+            <NumInput value={item.prompt ?? ''} ariaLabel={`Nombre ${index + 1}`}
+              transient={transientInput(transient, item, 'nombre')} applyWhileTyping
+              validate={(number) => !Number.isInteger(number) || number < 11 || number > 9999
+                ? 'Choisissez un entier entre 11 et 9 999.' : undefined}
+              onCommit={(prompt) => patch(index, apply(prompt))} />
+          </Field>
+          <Field label="Corrigé">
+            <CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} />
+          </Field>
+        </>
+      )
+    }
     return (
       <>
         <Field label="Nombre">
@@ -2418,11 +2445,9 @@ function renderFields(
         </Field>
         {(item.propertyLines ?? []).map((line, li) => (
           <Field key={`prop-${li}`} label={line.label}>
-            <LineInput
-              answer
+            <CorrigeBox
               value={line.answer}
               ariaLabel={`${line.label} ${index + 1}`}
-              onChange={() => {}}
             />
           </Field>
         ))}
@@ -2431,6 +2456,41 @@ function renderFields(
   }
 
   if (item.layout === 'segment-measure' && item.segments) {
+    if (liveArithmetic) {
+      const segments = item.segments
+      const apply = (position: number, mm: number, unit: 'cm' | 'mm') => {
+        const changed = segments.map((seg, i) => i === position
+          ? { ...seg, mm, unit, display: fmt(unit === 'cm' ? mm / 10 : mm) } : seg)
+        patch(index, recalcTpmLibreItem({ ...item, segments: changed }, exerciseType))
+      }
+      return (
+        <>
+          {segments.map((seg, position) => (
+            <div key={position} className="libre-inline-triple">
+              <Field label={`Segment ${String.fromCharCode(65 + position)}`}>
+                <NumInput value={seg.display} ariaLabel={`Longueur ${position + 1}`} applyWhileTyping
+                  transient={transientInput(transient, item, `longueur-${position}`)}
+                  validate={(value) => {
+                    const mm = Math.round(seg.unit === 'cm' ? value * 10 : value)
+                    if (mm < 10 || mm > 160) return 'Choisissez une longueur de 10 à 160 mm.'
+                    if (segments.some((other, i) => i !== position && other.mm === mm)) return 'Choisissez une longueur différente des autres.'
+                  }}
+                  onCommit={(raw) => {
+                    const value = parseFrNumber(raw)
+                    if (value != null) apply(position, Math.round(seg.unit === 'cm' ? value * 10 : value), seg.unit)
+                  }} />
+              </Field>
+              <Field label="Unité">
+                <LineSelect value={seg.unit} ariaLabel={`Unité ${position + 1}`}
+                  options={[{ value: 'mm', label: 'mm' }, { value: 'cm', label: 'cm' }]}
+                  onChange={(unit) => apply(position, seg.mm, unit as 'mm' | 'cm')} />
+              </Field>
+            </div>
+          ))}
+          <Field label="Corrigé"><CorrigeBox value={item.answer} ariaLabel={`Corrigé ${index + 1}`} /></Field>
+        </>
+      )
+    }
     return (
       <>
         {item.segments.map((seg, si) => (
@@ -2730,6 +2790,24 @@ function renderFields(
   }
 
   if (item.layout === 'geo' && item.figure && !item.geoDualPads && !item.geoNameCard) {
+    const choices = liveArithmetic ? schoolFigureChoices(exerciseType) : []
+    if (choices.length) {
+      const choice = choices.find(({ item: option }) => option.answer === item.answer)
+      return (
+        <>
+          <Field label="Forme">
+            <LineSelect value={choice?.label ?? ''} ariaLabel={`Forme ${index + 1}`}
+              options={choices.map(({ label }) => ({ value: label, label }))}
+              onChange={(label) => {
+                const next = choices.find((option) => option.label === label)
+                if (next) patch(index, { ...item, ...next.item, propertyLines: next.item.propertyLines })
+              }} />
+          </Field>
+          {(item.propertyLines ?? [{ label: 'Corrigé', answer: item.answer }]).map(({ label, answer }) =>
+            <Field label={label} key={label}><CorrigeBox value={answer} ariaLabel={`${label} ${index + 1}`} /></Field>)}
+        </>
+      )
+    }
     return (
       <>
         <Field label="Forme">

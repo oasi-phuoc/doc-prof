@@ -80,6 +80,7 @@ export function clearLibreContentFreeze(): Partial<ExerciseBlock> {
     a5RightLibre: undefined,
     libreInstruction: undefined,
     tcfExercise: undefined,
+    grammarScenarioExercises: undefined,
     tcfBankId: undefined,
     tcfAudioSlots: undefined,
     tcfQuestionCount: undefined,

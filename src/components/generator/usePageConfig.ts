@@ -11,6 +11,7 @@ import {
   resizeOralAnswerModes,
 } from '@/components/generator/page-helpers'
 import { isAlphaWordGridProfile, isFigureMeasureProfile, isInlineArithmetic, isIndependentListProfile, liveEditorProfile, opensWithoutOverlay, writesNativePayload } from '@/components/generator/libre/profiles'
+import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { hasLockedItems, identifyItems, trimUnlockedItems } from '@/components/generator/libre/flat-items'
 import { gridCells, withGridCells } from '@/components/generator/libre/word-list'
 import { listenRows, replaceListenRows, resizeListenRows } from '@/components/generator/libre/listen-rows'
@@ -294,7 +295,7 @@ export function usePageConfig({
     const glossaryBank = mathGlossaryBank(activeBlock.exerciseType)
     const resizesAppliedItems = glossaryBank || inlineArithmetic || editorProfile === 'question-simple' || isFigureMeasureProfile(editorProfile) ||
       isAlphaWordGridProfile(editorProfile) || editorProfile === 'logique-visuelle' || editorProfile === 'mots-dans-l-ordre' ||
-      editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno'
+      editorProfile === 'questions-alphabetisation' || editorProfile === 'syntaxe-gattegno' || editorProfile === 'vocabulaire-illustre'
     if (resizesAppliedItems && count != null && patch.libreItems === undefined) {
       const lists = [activeBlock.libreItems ?? [], (doubleA5 ? activeBlock.a5RightLibre?.items : undefined) ?? []]
       const locked = Math.max(...lists.map((items) => items.filter(({ libreLocked }) => libreLocked).length))
@@ -388,6 +389,10 @@ export function usePageConfig({
                   glossaryBank.find(({ term }) => term === glossary?.term)?.id))
                 const generated = buildPage({ ...config, count: glossaryBank.length }, baseSeed + localSeed, 1, seed).items
                 kept.push(...generated.filter(({ glossary }) => !sourceIds.has(glossary?.sourceId)).slice(0, fixed.count - kept.length))
+              } else if (editorProfile === 'vocabulaire-illustre') {
+                const sourceIds = new Set(kept.map(({ grammarWordVocab }) => grammarWordVocab?.id))
+                const cards = wordVocabCandidates(fixed.exerciseType, baseSeed + localSeed, Boolean(fixed.grammarVocabRecall))
+                kept.push(...cards.filter(({ grammarWordVocab }) => !sourceIds.has(grammarWordVocab?.id)).slice(0, fixed.count - kept.length))
               } else {
                 const generated = buildPage(config, baseSeed + localSeed, 1, seed).items
                 kept.push(...generated.slice(kept.length, fixed.count))

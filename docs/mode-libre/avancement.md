@@ -110,6 +110,12 @@ Le troisième lot raccorde les dix fiches de Dessin qui terminent les 210 activi
 
 `tests/mode-libre/sante.test.mjs` vérifie les 90 recettes. `tests/mode-libre/sante-browser.mjs` couvre les quatre compétences, l’aperçu imprimable, l’annulation et la réouverture. Le parcours ACM vérifie aussi un dessin. L’inventaire compte 357 raccordements A4 restants.
 
+### Grammaire, vocabulaire et exercices mathématiques — 100 raccordements
+
+Le quatrième lot raccorde 30 activités de Grammaire, la fiche de vocabulaire des soins et 69 contextes de mathématiques. Chaque étape d’un parcours de grammaire a sa propre version éditable. Les cartes de vocabulaire gardent les personnalisations au passage en mode « Retrouver les mots ». Le panneau des exercices mathématiques conserve les grilles de calcul, les étapes guidées, les figures et le corrigé correspondant aux valeurs saisies.
+
+`tests/mode-libre/grammar-math.test.mjs` vérifie les 11 parcours, les 17 banques de vocabulaire et six calculs en colonnes. `tests/mode-libre/grammar-math-browser.mjs` vérifie les étapes du parcours, les cartes verrouillées, les retenues et le changement de figure sur la fiche imprimable. L’audit compte 257 raccordements A4 restants sur 5 096 contextes, avec les mêmes tirages de référence.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.

@@ -107,11 +107,20 @@ export function grammarScenarioFor(typeId: string) {
   return grammarScenarios.find(scenario => scenario.type.id === typeId)
 }
 
-export function buildGrammarScenario(scenario: GrammarScenario, seed: number) {
+export function grammarScenarioExercise(
+  original: TcfExercise, edits: Record<string, TcfExercise> | undefined,
+): TcfExercise {
+  const edited = edits?.[original.id]
+  return edited?.id === original.id && edited.competence === original.competence &&
+    edited.type_exercice === original.type_exercice ? edited : original
+}
+
+export function buildGrammarScenario(scenario: GrammarScenario, seed: number, edits?: Record<string, TcfExercise>) {
   return {
     instruction: scenario.type.instruction,
-    items: scenario.stages.flatMap(({ exercise, audioLabel }, stageIndex) =>
-      grammarExerciseItems(exercise, createRng(seed + stageIndex)).map((item): MathItem => {
+    items: scenario.stages.flatMap(({ exercise: original, audioLabel }, stageIndex) => {
+      const exercise = grammarScenarioExercise(original, edits)
+      return grammarExerciseItems(exercise, createRng(seed + stageIndex)).map((item): MathItem => {
         const staged = { ...item, grammarScenarioStage: stageIndex }
         if (exercise.type_exercice !== 'complet') return staged
         const tcf = item.tcf
@@ -122,11 +131,14 @@ export function buildGrammarScenario(scenario: GrammarScenario, seed: number) {
           return { ...staged, tcf: { ...tcf, audioSrc: undefined, audioLabel: audioLabel ?? 'Enregistrement' } }
         }
         return staged
-      })),
+      })
+    }),
   }
 }
 
-export function paginateGrammarScenario(block: WorksheetBlock, scenario: GrammarScenario): WorksheetBlock[] {
+export function paginateGrammarScenario(
+  block: WorksheetBlock, scenario: GrammarScenario, edits?: Record<string, TcfExercise>,
+): WorksheetBlock[] {
   let itemOffset = 0
   return scenario.stages.flatMap(({ title, exercise }, stageIndex) => {
     const items = block.items.filter(item => item.grammarScenarioStage === stageIndex)
@@ -135,7 +147,7 @@ export function paginateGrammarScenario(block: WorksheetBlock, scenario: Grammar
       ...block,
       items,
       title,
-      instruction: exercise.consigne ?? '',
+      instruction: grammarScenarioExercise(exercise, edits).consigne ?? '',
       columns: 1,
       itemOffset,
       corrigeAudios: collectCorrigeAudioSrcs(items),

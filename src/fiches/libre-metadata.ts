@@ -75,6 +75,8 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
     const ids = new Set<string>()
     return items.every((item: unknown) => {
       if (!record(item)) return false
+      const image = record(item.grammarWordVocab) ? item.grammarWordVocab.image : undefined
+      if (typeof image === 'string' && /^\s*(blob:|data:)/i.test(image) && !validLibreRaster(image)) return false
       if (item.libreId !== undefined) {
         if (!validId(item.libreId) || ids.has(item.libreId)) return false
         ids.add(item.libreId)
@@ -92,6 +94,10 @@ export function validLibreMetadata(pages: readonly unknown[]): boolean {
   }
   function validActivity(block: unknown) {
     if (!record(block) || !validTcfMetadata(block.tcfExercise)) return false
+    if (block.grammarScenarioExercises !== undefined &&
+      (!record(block.grammarScenarioExercises) || Object.entries(block.grammarScenarioExercises).some(([id, value]) =>
+        !validId(id) || !record(value) || value.id !== id || !record(value.support) ||
+        !Array.isArray(value.questions) || !validTcfMetadata(value)))) return false
     for (const gap of [block.questionGapPx, block.columnGapPx]) {
       if (gap !== undefined && (typeof gap !== 'number' || !Number.isInteger(gap) || gap < 0 || gap > 32)) return false
     }

@@ -174,3 +174,12 @@ export function tryGenerateFigure(typeId: string, index: number): MathItem | nul
   }
   return null
 }
+
+export function schoolFigureChoices(typeId: string): { label: string; item: MathItem }[] {
+  const names = typeId === 'figures-nommer'
+  if (!names && typeId !== 'figures-proprietes') return []
+  return (names ? NAMES : PROPERTIES).map((_, index) => {
+    const item = tryGenerateFigure(typeId, index)!
+    return { label: item.propertyLines?.[0]?.answer ?? item.answer, item }
+  })
+}

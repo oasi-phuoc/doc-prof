@@ -37,6 +37,10 @@ import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreE
 import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
 import { getAcmActivity } from '@/acm/catalog'
 import { santeExerciseForType } from '@/sante/generate'
+import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
+import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
+import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
+import { SelectBox } from './SelectBox'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
 import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
@@ -63,6 +67,10 @@ type LibreActivityEditorProps = {
   livePhrase: boolean
   liveAcm: boolean
   liveSante: boolean
+  liveGrammarScenario: boolean
+  onGrammarStage: (stage: number) => void
+  fixedGrammarOral: boolean
+  grammarWordVocab: SheetBlockItems | null
   theory: SheetBlockItems | null
   measuredFigures: SheetBlockItems | null
   textExercise: SheetBlockItems | null
@@ -128,6 +136,10 @@ export function LibreActivityEditor({
   livePhrase,
   liveAcm,
   liveSante,
+  liveGrammarScenario,
+  onGrammarStage,
+  fixedGrammarOral,
+  grammarWordVocab,
   theory,
   measuredFigures,
   textExercise,
@@ -231,6 +243,10 @@ export function LibreActivityEditor({
   const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
   const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
   const sante = liveSante ? renderedExercise ?? santeExerciseForType(activeBlock.exerciseType) : undefined
+  const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
+  const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
+    ?.items[0]?.grammarScenarioStage ?? 0
+  const stage = scenario?.stages[stageIndex]
   function editActivityItems(items: MathItem[], instruction: string, keepCount = false) {
     if (rightHalf) {
       updatePage({ a5RightLibre: { id: editedActivityId, items, instruction } })
@@ -554,14 +570,42 @@ export function LibreActivityEditor({
       {sante && <TcfExerciseEditor variant="santé" live scored={evalMode} niveau={sante.niveau}
         typeId={activeBlock.exerciseType} exercise={activeBlock.tcfExercise} fallbackExercise={sante}
         onChange={(patch) => updatePage({ ...patch, libreItems: undefined, libreInstruction: undefined })} />}
+      {scenario && stage && (
+        <section aria-label={stage.title}>
+          <SelectBox label="Étape du parcours" value={String(stageIndex)} onChange={(value) => onGrammarStage(Number(value))}>
+            {scenario.stages.map(({ title }, index) => <option value={index} key={title}>{title}</option>)}
+          </SelectBox>
+          <TcfExerciseEditor key={stage.exercise.id} variant="grammaire" fixedSource live scored={evalMode}
+            niveau={stage.exercise.niveau} typeId={activeBlock.exerciseType}
+            fallbackExercise={stage.exercise} exercise={activeBlock.grammarScenarioExercises?.[stage.exercise.id]}
+            onChange={({ tcfExercise }) => {
+              const edits = { ...activeBlock.grammarScenarioExercises }
+              if (tcfExercise) edits[stage.exercise.id] = tcfExercise
+              else delete edits[stage.exercise.id]
+              updatePage({ grammarScenarioExercises: Object.keys(edits).length ? edits : undefined })
+            }} />
+        </section>
+      )}
+      {grammarWordVocab && (
+        <GrammarWordVocabEditor
+          key={editedActivityId}
+          items={identifyItems(grammarWordVocab.items, editedActivityId)}
+          instruction={grammarWordVocab.instruction}
+          onChange={editActivityItems}
+          onRegenerate={onRegenerateBlock && wordVocabCandidates(activeBlock.exerciseType, 0, false).some(({ grammarWordVocab: card }) =>
+            grammarWordVocab.items.every((item) => item.grammarWordVocab?.id !== card?.id))
+            ? (id) => onRegenerateBlock(safeBlockIndex, undefined, id) : undefined}
+          onReset={activeBlock.libreItems ? () => updatePage({ libreItems: undefined, libreInstruction: undefined }) : undefined} />
+      )}
       {grammarSelection ? (
         <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId}
           fields={transientFields} writeField={onTransientField}
           onRegenerate={grammarCanRegenerate ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined}
           onChange={(grammarSnapshot) => updatePage({ grammarSnapshot, libreItems: undefined, libreInstruction: undefined })} />
-      ) : isGrammaireExercise ? (
+      ) : isGrammaireExercise && !grammarWordVocab && !scenario ? (
         <TcfExerciseEditor
           variant="grammaire"
+          fixedSource={fixedGrammarOral}
           live={liveTcf}
           scored={evalMode}
           niveau={tcfNiveau}
@@ -580,6 +624,8 @@ export function LibreActivityEditor({
       !isPhraseDomain &&
       !liveAcm &&
       !liveSante &&
+      !liveGrammarScenario &&
+      !grammarWordVocab &&
       !isCalliDomain &&
       !isJeuxDomain &&
       !isTcf &&

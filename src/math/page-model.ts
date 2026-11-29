@@ -107,6 +107,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     calliFont: page.calliFont,
     calliSize: page.calliSize,
     tcfExercise: page.tcfExercise,
+    grammarScenarioExercises: page.grammarScenarioExercises,
     tcfBankId: page.tcfBankId,
     tcfCeFormat: page.tcfCeFormat,
     tcfCeTextFont: page.tcfCeTextFont,
@@ -136,6 +137,7 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     grammarLevel:block.grammarLevel,grammarActivityId:block.grammarActivityId,grammarPresentation:block.grammarPresentation,
     grammarBankRevision:block.grammarBankRevision,grammarSnapshot:block.grammarSnapshot,grammarPreview:block.grammarPreview,
     grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
+    grammarScenarioExercises: block.grammarScenarioExercises,
     realMapId: block.realMapId, realMapColumns: block.realMapColumns, realMapRows: block.realMapRows,
     realMapNotation: block.realMapNotation, realMapQuestionCount: block.realMapQuestionCount,
     mathTheoryStepNumbering: block.mathTheoryStepNumbering, extraBlocks:undefined }

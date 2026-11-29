@@ -32,6 +32,10 @@ export function wordVocabImage(id: string): string | undefined {
 
 type WordCard = Omit<NonNullable<MathItem['grammarWordVocab']>, 'recall'>
 
+export function wordVocabInstruction(recall: boolean): string {
+  return recall ? 'Écrivez le mot ou l’expression sous chaque image.' : 'Regardez les images et lisez les mots ou les expressions.'
+}
+
 export function grammarWordCards(entries: readonly WordCard[], recall: boolean): MathItem[] {
   return entries.map((entry) => ({
     layout: 'text', hideItemNumber: !recall, answer: entry.label,
@@ -40,15 +44,19 @@ export function grammarWordCards(entries: readonly WordCard[], recall: boolean):
 }
 
 export function buildWordVocab(config: PageConfig, seed: number) {
-  const bank = data.find(({ subId }) => wordVocabTypeId(subId) === config.exerciseType)
-  if (!bank) return null
   const recall = config.grammarVocabRecall === true
-  const selected = shuffle(createRng(seed), bank.entries).slice(0, Math.max(1, Math.min(config.count, 9)))
+  const cards = wordVocabCandidates(config.exerciseType, seed, recall)
+  if (!cards.length) return null
   return {
-    instruction: recall ? 'Écrivez le mot ou l’expression sous chaque image.' : 'Regardez les images et lisez les mots ou les expressions.',
-    items: grammarWordCards(selected, recall),
-    bankQuestionCap: Math.min(bank.entries.length, 9),
+    instruction: wordVocabInstruction(recall),
+    items: cards.slice(0, Math.max(1, Math.min(config.count, 9))),
+    bankQuestionCap: Math.min(cards.length, 9),
   }
+}
+
+export function wordVocabCandidates(typeId: string, seed: number, recall: boolean): MathItem[] {
+  const bank = data.find(({ subId }) => wordVocabTypeId(subId) === typeId)
+  return bank ? grammarWordCards(shuffle(createRng(seed), bank.entries), recall) : []
 }
 
 export function isWordVocabType(typeId: string) {
