@@ -34,7 +34,9 @@ Les correspondances ci-dessous désignent les banques à ouvrir lors de la véri
 
 ## Critères pour les illustrations
 
-Utiliser les [références TCF validées](../../../tcf/style-images.md), notamment `co834-club-photo-dessine.webp` et `co834-club-musique-dessine.webp`. Pour une image de théorie, donner autant de soin au décor qu’aux personnages. Dans une paire, reprendre le cadrage et laisser l’objet clé visible. Pour une image d’exercice, contrôler aussi ce que l’illustration permet de déduire. Éviter qu’elle révèle une forme écrite ou un indice accidentel. Indiquer le sens de chaque image dans le registre, sa source, son texte alternatif et son emplacement.
+**Théorie.** Un dessin sans fond, un objet isolé, un geste, des mots ou un petit schéma peuvent suffire. Ajouter un élément de décor s’il explique le lieu, la position ou le registre. Pour une comparaison, garder les mêmes personnages ou objets et rendre le changement facile à repérer. Une bulle peut montrer qui parle et attirer l’attention sur le mot étudié. Par exemple, montrer une main qui désigne une tasse et ajouter « cette tasse ». Préférer des bulles et des légendes éditables. Vérifier la lisibilité en A4, en double A5 et en noir et blanc.
+
+**Exercices.** Utiliser les [références TCF validées](../../../tcf/style-images.md) pour les supports illustrés. Contrôler ce que le dessin permet de déduire et éviter les indices involontaires. Indiquer le sens de chaque illustration, sa source, son texte alternatif et son emplacement.
 
 ## Validation d’un lot
 
