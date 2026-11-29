@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "status": "passed",
+  "register": "docs/tcf/corrections-transports-20261129.json",
+  "source_bank_revision": "d3f543552bf9e3431579bc59e7147568e533cbdb",
+  "human_audio_listening_performed": false,
+  "checks": [
+    {
+      "command": "GIT_NO_LAZY_FETCH=1 python scripts/check-tcf-image-batch-20261124.py docs/tcf/corrections-transports-20261129.json",
+      "exit_code": 0,
+      "checked_trios": 19,
+      "checked_new_images": 35,
+      "raw_editorial_fragments_preserved": true,
+      "source_audio_and_answers_unchanged": true
+    },
+    {
+      "command": "GIT_NO_LAZY_FETCH=1 node scripts/check-tcf-bank.mjs",
+      "exit_code": 0,
+      "exercises": 1410,
+      "audios": 1418,
+      "pools": 1418
+    },
+    {
+      "command": "GIT_NO_LAZY_FETCH=1 node scripts/check-tcf-qcm-images.mjs",
+      "exit_code": 0,
+      "shuffle_regressions": 12,
+      "bank_variants": 3151
+    },
+    {
+      "command": "GIT_NO_LAZY_FETCH=1 node scripts/check-tcf-added-scenes.mjs",
+      "exit_code": 0,
+      "checked_sources": 11,
+      "checked_native_images": 11,
+      "selectable_at_all_levels": 33,
+      "mixed_scenario_draws": 600,
+      "total_scenario_sources": 128,
+      "bank_unchanged": true
+    },
+    {
+      "check": "Inverse exact des 19 fragments QCM image puis SHA-256 de chaque banque avant activation",
+      "raw_bank_roundtrip": true,
+      "checked_banks": 6,
+      "edited_banks": 3,
+      "only_image_forms_changed": 19
+    },
+    {
+      "check": "Galerie : ajout ciblé, maintien de toutes les entrées antérieures",
+      "catalog_images": 13170,
+      "checked_packet_images": 46,
+      "scenario_images": 11,
+      "reviewed_tcf_images": 6129
+    }
+  ],
+  "legacy_baseline_check": {
+    "status": "superseded_by_current_scope_check",
+    "baseline": "7ec645c5afc21ca39cd3a4e78b44182a8ad2ae31",
+    "reason": "Le contrôle combiné des anciens lots refuse les trois supports B1 scolaire ajoutés indépendamment sur main après son instantané. Le contrôle du lot actuel utilise les empreintes exactes des six banques avant cette activation, y compris ces ajouts ; il passe sans exclure ni modifier ces supports."
+  },
+  "door_corrections": {
+    "approved": [
+      "qcm-corr19-003-service-taxi",
+      "qcm-corr19-018-eleve-prend-taxi",
+      "qcm-corr19-019-preference-prendre-taxi"
+    ],
+    "review": "Portière avant articulée à l’avant, porte arrière fermée, voiture et personnages entiers ; anciennes ouvertures écartées et archivées.",
+    "rejected_variants": 7
+  }
+}

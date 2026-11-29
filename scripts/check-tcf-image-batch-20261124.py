@@ -1,7 +1,7 @@
 """Check completed batches against their immutable source and image receipts.
 
-Pass later activation receipts too when their image forms postdate the baseline.
-Pass image corrections with --revisions to check their before and after forms.
+Pass activation receipts or a standalone image-correction receipt.
+Pass later corrections with --revisions to check their before and after forms.
 """
 import argparse
 from collections import defaultdict
@@ -29,26 +29,32 @@ def main():
                         help='Register of later image or audio editorial corrections')
     args = parser.parse_args()
     receipts = [json.loads(path.read_text()) for path in args.receipts]
-    baseline = receipts[0]['baseline_commit']
+    baseline = receipts[0].get('source_bank_revision', receipts[0]['baseline_commit'])
     manifest = {r['path']: r for r in json.loads((ROOT / 'docs/tcf/images-generees.json').read_text())['images']}
     audit = {r['path']: r for r in json.loads((ROOT / 'docs/gallery/audit-mots-cles-tcf-20261117.json').read_text())['images']}
     proofs = {}
     new_images = {}
+    correction_receipts = []
+    added_keys = set()
     for receipt in receipts:
         packet = json.loads((ROOT / receipt['preparation_register']).read_text())
         assert packet['status'] == 'completed'
-        assert receipt['summary']['added_trios'] == len(receipt['trios']) == packet['summary']['activated_trios']
         assert not packet['remaining_asset_ids']
+        if 'corrected_trios' in receipt['summary']:
+            assert receipt['summary']['corrected_trios'] == len(receipt['trios']) == packet['summary']['activated_trios']
+            correction_receipts.append(receipt)
+            continue
+        assert receipt['summary']['added_trios'] == len(receipt['trios']) == packet['summary']['activated_trios']
         for proof in receipt['trios']:
             assert proof['key'] not in proofs
             assert proof['visual_review'] and proof['change_kind'] == 'added_image_form'
             proofs[proof['key']] = proof
+            added_keys.add(proof['key'])
         for row in receipt['new_images']:
             new_images[row['path']] = row
     revisions = {}
     editorial_edits = defaultdict(list)
-    for path in args.revisions:
-        revision = json.loads(path.read_text())
+    for revision in correction_receipts + [json.loads(path.read_text()) for path in args.revisions]:
         if 'editorial_edits' in revision:
             for edit in revision['editorial_edits']:
                 editorial_edits[edit['bank']].extend(edit['replacements'])
@@ -66,7 +72,6 @@ def main():
             new_images[row['path']] = row
     checked = set()
     raw_banks_preserved = True
-    added_keys = {proof['key'] for receipt in receipts for proof in receipt['trios']}
     assert set(editorial_edits) <= {str(bank.relative_to(ROOT)) for bank in BANKS}
     for bank in BANKS:
         relative = str(bank.relative_to(ROOT))

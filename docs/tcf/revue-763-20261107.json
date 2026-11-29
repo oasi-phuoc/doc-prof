@@ -23624,6 +23624,20 @@
       "visual_review": {
         "register": "docs/tcf/revue-trios-aliments-paysages-20261116.json",
         "note": "Navigateur avec articles de festivals, mairie et train. Le site illustré traite de musique, sans calendrier de réservation ni courriel ; aucun nom d’artiste, date ou événement réel n’est ajouté à l’écran."
+      },
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-a1-site-festivals.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-mairie.png",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-010-programme-dans-train.png"
+        ],
+        "image_sha256": [
+          "11257ad69626089696b93710df7e49ef5b69e7292ad8cf110abcda82d691b1bd",
+          "b62799ce9b1455337a8c494592895836586a889f6cc95c034ba8f06dbfb4a4a8",
+          "8a0586f08408482a7d7407d6d1d183ec383de5b0d1962a359c8941f08fccc68e"
+        ],
+        "note": "Le courriel invite à consulter la programmation sur le site Internet du festival. Le bon choix garde le site musical sur ordinateur. Les leurres montrent maintenant une consultation effective d’un programme physique dans une mairie et dans un wagon, avec guitare, scène et lignes muettes. Les deux lieux sont identifiables ; le mot MAIRIE est un repère, aucune date, heure ou somme ne figure sur le programme. Les images illustrent les supports et lieux proposés, sans affirmer leur exclusivité dans le monde réel."
       }
     },
     {
@@ -30899,7 +30913,21 @@
       "semantic_sha256": "3fe48d05a5870df989f3fec04e0af43765940b8515a3dc36fdf3655da80270c8",
       "reviewed": true,
       "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
-      "reason": "Trois illustrations contrôlées visuellement, distinctes et fidèles aux catégories, couleurs ou quantités demandées. Source et corrigé conservés."
+      "reason": "Trois illustrations contrôlées visuellement, distinctes et fidèles aux catégories, couleurs ou quantités demandées. Source et corrigé conservés.",
+      "latest_visual_correction": {
+        "register": "docs/tcf/corrections-transports-20261129.json",
+        "image_paths": [
+          "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-metro.png",
+          "/lib/images/tcf/qcm-audit/co306-autoroutes-dessine.webp",
+          "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-aeroport.png"
+        ],
+        "image_sha256": [
+          "5b45241a308b7cb3ce49809d3972a7f35d9f0ac003cc5d48c8c44aba66da42de",
+          "2d327b14aff22e4a991ff897348f7e41c09ac88b21761b5f55aa7a9d082895bb",
+          "97255ecd8b4639ef880436479ffe38d3d2aa26db29f2651f7a0ab1eb01d9a020"
+        ],
+        "note": "Métro, autoroute et aéroport présentent chacun un contexte de circulation, non un mélange de scène et d’objet isolé. L’aéroport montre aussi des avions au sol ; le métro reste l’endroit explicitement indiqué par la source."
+      }
     },
     {
       "key": "tcf-ssx-a2-radio-17-2-co-3#2",

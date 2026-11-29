@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9661,
-    "visually_reviewed": 6110,
+    "total": 9680,
+    "visually_reviewed": 6129,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5856,
+      "TCF": 5875,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -168630,6 +168630,356 @@
         "bâtons"
       ],
       "review_note": "Une paire de chaussures de course, deux skis alpins et deux bâtons, tous entiers et regroupés sur le même fond ivoire mesuré. Aucun décor, personnage, texte ou panneau séparé.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-ecole.png",
+      "sha256": "90501f30014bb10fb57419d8e0043e049ebca8258a885aebecf0d90944f5f898",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux adolescents se rencontrent à l’école",
+      "previous_keywords": "adolescents, école, rencontre, discussion",
+      "current_label": "Deux adolescents se rencontrent à l’école",
+      "current_keywords": "adolescents, école, rencontre, discussion",
+      "visual_label": "Deux adolescents se rencontrent à l’école",
+      "visual_keywords": [
+        "adolescents",
+        "école",
+        "rencontre",
+        "discussion"
+      ],
+      "review_note": "Même duo fictif et mêmes tenues bordeaux et menthe que le concert. Cour et salles de classe identifiables ; les deux adolescents sont entiers, se parlent et se regardent, aucun concert ou parent.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-009-rencontre-train.png",
+      "sha256": "2d5df29458eed35ee3646716cfba716411beb80e15638e50fd22aef393fba5ea",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Deux adolescents se rencontrent dans un train",
+      "previous_keywords": "adolescents, train, wagon, rencontre",
+      "current_label": "Deux adolescents se rencontrent dans un train",
+      "current_keywords": "adolescents, train, wagon, rencontre",
+      "visual_label": "Deux adolescents se rencontrent dans un train",
+      "visual_keywords": [
+        "adolescents",
+        "train",
+        "wagon",
+        "rencontre"
+      ],
+      "review_note": "Même duo, mêmes vêtements et sacs que les deux autres lieux. Rencontre à l’intérieur d’un wagon avec sièges et porte d’intercirculation ; corps entiers et regards réciproques, aucun extérieur de train ni décor de concert.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-001-metro-bus.png",
+      "sha256": "e76be04b8aac35a47cc1db075e31c37ad72c0a90a3d6412226a2b6eb15773a7f",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Métro et autobus",
+      "previous_keywords": "métro, autobus, transport, duo",
+      "current_label": "Métro et autobus",
+      "current_keywords": "métro, autobus, transport, duo",
+      "visual_label": "Métro et autobus",
+      "visual_keywords": [
+        "métro",
+        "autobus",
+        "transport",
+        "duo"
+      ],
+      "review_note": "Vu : rame de métro urbaine à nombreuses portes et autobus à deux portes, deux véhicules entiers de même traitement sur ivoire, sans collage ni texte ; les quatre coins sont à delta 2 de la teinte cible.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-002-autoradio-voiture.png",
+      "sha256": "871f17d751576ebf82fef606fb09c4aee7fd3a1823896c7f3d703341c32d2d40",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Autoradio dans une voiture",
+      "previous_keywords": "autoradio, voiture, covoiturage",
+      "current_label": "Autoradio dans une voiture",
+      "current_keywords": "autoradio, voiture, covoiturage",
+      "visual_label": "Autoradio dans une voiture",
+      "visual_keywords": [
+        "autoradio",
+        "voiture",
+        "covoiturage"
+      ],
+      "review_note": "Vu : autoradio fixé dans la console centrale d’une voiture, conductrice et passager face à face ; aucun poste portable ni voiture-bar.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png",
+      "sha256": "4fd5dcc7a918fb3405a5c84184ab223465e08c2f8687ead8d9cae0310e32ca75",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Cliente prenant un taxi",
+      "previous_keywords": "taxi, cliente, transport, portière",
+      "current_label": "Cliente prenant un taxi",
+      "current_keywords": "taxi, cliente, transport, portière",
+      "visual_label": "Cliente prenant un taxi",
+      "visual_keywords": [
+        "taxi",
+        "cliente",
+        "transport",
+        "portière"
+      ],
+      "review_note": "Vu après reprise : taxi entier orienté vers la gauche ; portière avant articulée à son bord avant derrière la roue avant, bord arrière ouvert vers le trottoir ; portière arrière fermée. La cliente et le conducteur se regardent, cliente et valise entières, passage vers le siège avant plausible.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-005-location-velos-sans-horaires.png",
+      "sha256": "707408a4866911613bc99346d8b870bf05361708f82a9ecfbedf639108562498",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Location de vélos",
+      "previous_keywords": "location, vélo, service",
+      "current_label": "Location de vélos",
+      "current_keywords": "location, vélo, service",
+      "visual_label": "Location de vélos",
+      "visual_keywords": [
+        "location",
+        "vélo",
+        "service"
+      ],
+      "review_note": "Vu : deux clients échangent avec un loueur devant plusieurs vélos et casques ; pictogramme vélo, aucun horaire, montant ou texte donnant la réponse.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-avion.png",
+      "sha256": "04203a386d2c89ab43410b0a5654a25f4cc4e649acc750fb55556d2c7a4585b5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Participants dans un avion",
+      "previous_keywords": "avion, participants, jeu, cabine",
+      "current_label": "Participants dans un avion",
+      "current_keywords": "avion, participants, jeu, cabine",
+      "visual_label": "Participants dans un avion",
+      "visual_keywords": [
+        "avion",
+        "participants",
+        "jeu",
+        "cabine"
+      ],
+      "review_note": "Vu : même groupe fictif de trois participants que dans le sous-marin, mêmes visages et tenues, assis dans une cabine avec rangées de sièges et hublots ovales. Aucune personne ajoutée modifiant le groupe.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-007-groupe-fusee.png",
+      "sha256": "ef30d905be39b966c9dd791e20c685c78c8d471a64772ce6042aa1d252ac25c4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Participants dans une fusée",
+      "previous_keywords": "fusée, participants, jeu, espace",
+      "current_label": "Participants dans une fusée",
+      "current_keywords": "fusée, participants, jeu, espace",
+      "visual_label": "Participants dans une fusée",
+      "visual_keywords": [
+        "fusée",
+        "participants",
+        "jeu",
+        "espace"
+      ],
+      "review_note": "Vu : même trio en vêtements civils, assis dans une cabine de jeu spatial avec commandes et vue de l’espace ; leurs mêmes visages, cheveux et couleurs de vêtements sont conservés. L’occlusion des jambes par la console est naturelle.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-008-patin-grande-roue.png",
+      "sha256": "7e936dfa1525191de75aeeeb387057e6ba89fc5d58eaefa88375149df6438d9c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Patiner devant la grande roue",
+      "previous_keywords": "patinage, grande roue, hiver",
+      "current_label": "Patiner devant la grande roue",
+      "current_keywords": "patinage, grande roue, hiver",
+      "visual_label": "Patiner devant la grande roue",
+      "visual_keywords": [
+        "patinage",
+        "grande roue",
+        "hiver"
+      ],
+      "review_note": "Vu : même garçon en veste rouge et même fille en veste violette, en patins à lames sur une patinoire, corps et patins entiers ; grande roue et place d’hiver reconnaissables.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-008-velo-grande-roue.png",
+      "sha256": "4952d479b35b614728ceaa53c80ce332b0b6c158712b763c61f6f761dd7b9fc3",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Faire du vélo devant la grande roue",
+      "previous_keywords": "vélo, grande roue, hiver",
+      "current_label": "Faire du vélo devant la grande roue",
+      "current_keywords": "vélo, grande roue, hiver",
+      "visual_label": "Faire du vélo devant la grande roue",
+      "visual_keywords": [
+        "vélo",
+        "grande roue",
+        "hiver"
+      ],
+      "review_note": "Vu : mêmes deux adolescents, mêmes vêtements et casques ajoutés ; vélos entiers, pieds sur les pédales, sur un pavage dégagé et sec. Neige sur les bords, grande roue et place conservées.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-bus.png",
+      "sha256": "afcdcd81d7f8538c036bd49be4e5d920434ba12d587b3f320e7d7b1a33509168",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Rencontre dans le bus",
+      "previous_keywords": "bus, rencontre, dialogue",
+      "current_label": "Rencontre dans le bus",
+      "current_keywords": "bus, rencontre, dialogue",
+      "visual_label": "Rencontre dans le bus",
+      "visual_keywords": [
+        "bus",
+        "rencontre",
+        "dialogue"
+      ],
+      "review_note": "Vu : même duo que dans le train réutilisé, veste menthe et sweat bordeaux avec sacs identiques, debout en conversation dans un autobus avec barres jaunes et portes routières. Corps et chaussures entiers.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-012-rencontre-dans-metro.png",
+      "sha256": "974200f509df1dae71bbcf92f43f1c45e065db17b29115f51f9d9acf8a64423b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Rencontre dans le métro",
+      "previous_keywords": "métro, rencontre, dialogue",
+      "current_label": "Rencontre dans le métro",
+      "current_keywords": "métro, rencontre, dialogue",
+      "visual_label": "Rencontre dans le métro",
+      "visual_keywords": [
+        "métro",
+        "rencontre",
+        "dialogue"
+      ],
+      "review_note": "Vu : même duo, mêmes tenues et sacs, face à face dans une rame à banquettes longitudinales et portes d’intercirculation, quai de métro carrelé par les fenêtres ; corps et chaussures entiers.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-015-circulation-aeroport.png",
+      "sha256": "97255ecd8b4639ef880436479ffe38d3d2aa26db29f2651f7a0ab1eb01d9a020",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Circulation des avions à l’aéroport",
+      "previous_keywords": "aéroport, avion, circulation",
+      "current_label": "Circulation des avions à l’aéroport",
+      "current_keywords": "aéroport, avion, circulation",
+      "visual_label": "Circulation des avions à l’aéroport",
+      "visual_keywords": [
+        "aéroport",
+        "avion",
+        "circulation"
+      ],
+      "review_note": "Vu : zone aéroportuaire lisible derrière de grandes baies, deux avions espacés sur les voies de circulation, tour et véhicules de service. Couple discutant dans l’aérogare ; aucun titre ou montant.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-016-fete-ville-sans-titre.png",
+      "sha256": "ae8ac324890e322431519a05722a08036a423db1372a49dd17d07013759407f7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Fête de la ville",
+      "previous_keywords": "fête, ville, concert, famille",
+      "current_label": "Fête de la ville",
+      "current_keywords": "fête, ville, concert, famille",
+      "visual_label": "Fête de la ville",
+      "visual_keywords": [
+        "fête",
+        "ville",
+        "concert",
+        "famille"
+      ],
+      "review_note": "Vu : fête urbaine avec concert, jeux, stands et fanions ; groupe de quatre personnes d’âges et d’apparences variés se parlant, corps entiers ; aucune banderole écrite donnant la réponse.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-poste.png",
+      "sha256": "7c915a13f65d62e4c4355ccd72f72287109dde34f591e4538e4c22cfc6ca9684",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Acheter un billet à la poste",
+      "previous_keywords": "billet, poste, achat",
+      "current_label": "Acheter un billet à la poste",
+      "current_keywords": "billet, poste, achat",
+      "visual_label": "Acheter un billet à la poste",
+      "visual_keywords": [
+        "billet",
+        "poste",
+        "achat"
+      ],
+      "review_note": "Vu : même cliente en pull mauve, pantalon kaki et chignon noir ; guichet postal identifié par boîte aux lettres et colis, agente remettant un billet pendant le paiement par carte. Pas de montant ou date.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-017-achat-billet-dans-train.png",
+      "sha256": "ad04c52657ce53d6a2dc4d5b45fd6aad7776ed02eebc434f406cf1e64000e0d5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Acheter un billet dans le train",
+      "previous_keywords": "billet, train, achat",
+      "current_label": "Acheter un billet dans le train",
+      "current_keywords": "billet, train, achat",
+      "visual_label": "Acheter un billet dans le train",
+      "visual_keywords": [
+        "billet",
+        "train",
+        "achat"
+      ],
+      "review_note": "Vu : même cliente assise dans une vraie voiture voyageurs ; agent en uniforme lui vend un billet avec terminal de paiement et ticket papier. Regard réciproque et mains plausibles, pas de prix ou date.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-faire-velo.png",
+      "sha256": "dd8e4758b35e07cc73138b8f1d005f09b6e0f83d6cf679c5cfe2317595cb38e4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Homme faisant du vélo",
+      "previous_keywords": "vélo, préférence, déplacement",
+      "current_label": "Homme faisant du vélo",
+      "current_keywords": "vélo, préférence, déplacement",
+      "visual_label": "Homme faisant du vélo",
+      "visual_keywords": [
+        "vélo",
+        "préférence",
+        "déplacement"
+      ],
+      "review_note": "Vu : même homme à peau brune, barbe, chemise moutarde, jean et sac olive que la marche conservée ; casque, vélo complet, deux pieds sur les pédales et même rue arborée.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-018-eleve-prend-taxi.png",
+      "sha256": "b1878f7a632302b516f7c134c30556c49361906e627c53b2080ae8d2a77280e5",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Élève prenant un taxi devant la gare",
+      "previous_keywords": "taxi, gare, lycée, déplacement",
+      "current_label": "Élève prenant un taxi devant la gare",
+      "current_keywords": "taxi, gare, lycée, déplacement",
+      "visual_label": "Élève prenant un taxi devant la gare",
+      "visual_keywords": [
+        "taxi",
+        "gare",
+        "lycée",
+        "déplacement"
+      ],
+      "review_note": "Vu après reprise : même homme à lunettes et chemise à carreaux que la marche et le vélo ; voiture entière, portière AVANT articulée sur son bord AVANT derrière la roue avant, porte arrière fermée ; siège accessible et deux pieds au sol, échange de regards avec le conducteur.",
+      "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-corr19-019-preference-prendre-taxi.png",
+      "sha256": "30242425fe295830cf79c5cfb4d198772b51186487727bfc7d9ca790f965aa09",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Homme prenant un taxi",
+      "previous_keywords": "taxi, préférence, déplacement",
+      "current_label": "Homme prenant un taxi",
+      "current_keywords": "taxi, préférence, déplacement",
+      "visual_label": "Homme prenant un taxi",
+      "visual_keywords": [
+        "taxi",
+        "préférence",
+        "déplacement"
+      ],
+      "review_note": "Vu après reprise : même homme à chemise moutarde et sac olive que les variantes marche/vélo ; voiture et corps entiers, portière avant ouverte avec charnières à son bord avant, portière arrière fermée ; regard et parole échangés avec le conducteur, passage libre sans corps traversant la porte.",
       "visual_review_register": "docs/tcf/corrections-transports-20261129-preparation.json"
     }
   ]

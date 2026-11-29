@@ -28113,11 +28113,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Le métro ou le bus" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-metro-bus-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-train-tramway-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-taxi-bateau-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-metro-bus.png"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-train-tramway.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-001-taxi-bateau.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -32577,11 +32590,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Une voiture-bar" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-fenetre.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co57-radio.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co57-voiture-bar.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-002-fenetre-train.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-002-autoradio-voiture.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -46555,11 +46581,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Le restaurant" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp" },
-              { "id": "b", "image": "/lib/images/tcf/co/bg/hotel.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-taxi-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "correct": true,
+                "image": "/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp"
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/co/bg/hotel.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-003-service-taxi.png"
+              }
+            ]
+          }
         }
       }
     ],
@@ -56400,11 +56439,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un TGV" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-20261120-train-tgv.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-train-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/qcm-20261120-train-marchandises.png" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-004-tgv-ivoire.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-vehicule-train-ivoire.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-004-fret-ivoire.png"
+              }
+            ]
+          }
         }
       },
       {
@@ -57003,11 +57055,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Un service de restauration" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-restauration.png", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-salon-coiffure.webp" },
-              { "id": "c", "image": "/lib/images/tcf/co/scenes/scenes-courtes/23-loisirs-location-de-velos.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-a1-lot20-restauration.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-005-coiffure-sans-titre.png"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-005-location-velos-sans-horaires.png"
+              }
+            ]
+          }
         }
       }
     ]
@@ -62410,11 +62475,24 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "Du vélo" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "image": "/lib/images/tcf/qcm-audit/co306-faire-velo-dessine.webp", "correct": true },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co834-football-dessine.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-ski-dessine.webp" }
-            ] }
+          "qcm_image": {
+            "melanger": true,
+            "choix": [
+              {
+                "id": "a",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-velo.png",
+                "correct": true
+              },
+              {
+                "id": "b",
+                "image": "/lib/images/tcf/qcm-audit/co834-football-dessine.webp"
+              },
+              {
+                "id": "c",
+                "image": "/lib/images/tcf/qcm-audit/qcm-corr19-006-jeune-homme-ski.png"
+              }
+            ]
+          }
         }
       },
       {
