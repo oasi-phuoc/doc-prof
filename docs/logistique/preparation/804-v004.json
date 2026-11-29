@@ -1,0 +1,184 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-804-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-804-ent-acces-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-acces-capture-v004.webp",
+      "sha256": "84b1fdc1aac3b7f444f811599e96f8a4e5717982f321f2a17980cf725e45d79d",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 Utilisation — accéder à l'ENT",
+      "alt": "Page d’accueil de l’ENT avec le bouton de connexion.",
+      "caption": "ENT · Connexion",
+      "logistiquePlacement": "gauche",
+      "prose": "L’{g}ENT{/g} est l’Environnement numérique de travail. C’est la porte d’entrée vers les outils de l’école. Ouvre ton navigateur. Va sur ent.vs.ch. Choisis le français si nécessaire. Clique sur Connexion."
+    },
+    {
+      "file": "log-804-ent-identification-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-identification-capture-v004.webp",
+      "sha256": "511a270edb994f2520b9fd17549c0ba98288f76d8741fe3a4f7d27a0d3d6ebf0",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 Utilisation — accéder à l'ENT",
+      "alt": "Formulaire du portail avec les champs compte et mot de passe.",
+      "caption": "ENT · Compte de l’école",
+      "logistiquePlacement": "droite",
+      "prose": "Entre ton compte de l’école, par exemple prenom.nom@edu.vs.ch. Saisis ton mot de passe et clique sur Connexion. Suis la vérification demandée par ton établissement. Sur un ordinateur partagé, ferme la session quand tu as terminé."
+    },
+    {
+      "file": "log-804-ent-mot-de-passe-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-mot-de-passe-capture-v004.webp",
+      "sha256": "e40bb7c3555afda3f2406c55586100014cf183a2123879d24ef0c4cd459e85a2",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 Utilisation — accéder à l'ENT",
+      "alt": "Formulaire de modification avec trois champs masqués.",
+      "caption": "ENT · Mot de passe",
+      "logistiquePlacement": "gauche",
+      "prose": "Si l’ENT demande un changement, entre d’abord le mot de passe actuel. Choisis ton nouveau mot de passe. Écris-le une seconde fois pour le confirmer, puis clique sur Modifier mon mot de passe.\n\nSuis les règles affichées sur l’ENT. Le guide décrit un mot de passe de 10 à 50 signes, avec une majuscule, une minuscule, un chiffre et un signe spécial. Évite ton nom et ton prénom. Garde ce mot de passe pour toi."
+    },
+    {
+      "file": "log-804-ent-tableau-de-bord-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-tableau-de-bord-capture-v004.webp",
+      "sha256": "ada0b40d552dd3f6d593a008a927370b4b38d742f020a5543353b46f06b15ee6",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 Utilisation — accéder à l'ENT",
+      "alt": "Tuiles des outils de l’école sur le tableau de bord.",
+      "caption": "ENT · Tableau de bord",
+      "logistiquePlacement": "droite",
+      "prose": "Le {g}tableau de bord{/g} affiche une case par outil. Clique sur Accès pour ouvrir Word, Excel ou PowerPoint. Choisis Teams pour la classe et les devoirs, Outlook pour le courriel, OneDrive pour les fichiers ou OneNote pour tes notes."
+    },
+    {
+      "file": "log-804-teams-fichiers-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-teams-fichiers-capture-v004.webp",
+      "sha256": "d5f9ddf1fc102c312529500a3cb4a9edd99c93724f88dbdbf08e668a2c9a7dab",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "Canaux et documents",
+      "alt": "Un canal Teams avec ses dossiers et un cours PDF.",
+      "caption": "Teams · Fichiers du canal",
+      "logistiquePlacement": "gauche",
+      "prose": "Dans Teams, ouvre ta classe et choisis le {g}canal{/g} du cours. Ouvre Fichiers ou Partagé, selon la version. Choisis le document. Si tu le télécharges, retrouve-le dans Téléchargements, puis range-le dans le dossier du module."
+    },
+    {
+      "file": "log-804-teams-remettre-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-teams-remettre-capture-v004.webp",
+      "sha256": "86b90b460cbad6b977fc3096b75dcc708593187df7f3948c5d790dc07e98aed3",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "Remettre un devoir",
+      "alt": "Détail de la page d’un devoir et de sa commande de remise.",
+      "caption": "Teams · Remettre le devoir",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre Affectations ou Devoirs. Vérifie le nom et l’échéance du travail. Clique sur Joindre et choisis ton fichier sur l’ordinateur ou dans OneDrive. Clique ensuite sur Remettre. Vérifie que le statut indique que le travail a été remis."
+    },
+    {
+      "file": "log-804-microsoft-installer-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-microsoft-installer-capture-v004.webp",
+      "sha256": "c5796ebbf737bdfb7cb5a9730718420d59ae61d1b465c85d02645df036622fdb",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.3 Utilisation — Microsoft 365",
+      "alt": "Page du compte avec la commande Installer Office.",
+      "caption": "Microsoft 365 · Installer les applications",
+      "logistiquePlacement": "gauche",
+      "prose": "Dans l’ENT, ouvre Microsoft 365. Choisis Word pour écrire en ligne. Pour la version de bureau, clique sur Installer Office si ton compte et ton appareil le permettent.\n\nOuvre le fichier reçu depuis Téléchargements. Garde internet pendant l’installation. Quand elle est terminée, cherche Word dans Démarrer. Sur un poste de l’école, demande l’aide prévue si l’installation est gérée par le service informatique."
+    },
+    {
+      "file": "log-804-onedrive-charger-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-onedrive-charger-capture-v004.webp",
+      "sha256": "ec24ce090ad411a758a44e15bd26c0d63dae520c6e4bb44b1d51f70ecf812886",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.4 Utilisation — OneDrive",
+      "alt": "Le menu Charger propose un fichier ou un dossier.",
+      "caption": "OneDrive · Charger un fichier",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre OneDrive depuis l’ENT. Utilise Nouveau pour créer un dossier, puis ouvre-le. Clique sur Charger et choisis ton fichier. Vérifie qu’il apparaît et qu’il s’ouvre. Si tu supprimes un fichier par erreur, ouvre la Corbeille, sélectionne-le et clique sur Restaurer.",
+      "replaces": "log-803-erp-photo-v002.webp"
+    },
+    {
+      "file": "log-804-outlook-courriel-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-outlook-courriel-capture-v004.webp",
+      "sha256": "e8e278cc3875d79bc2d6f9abbe25786a8273b66a1943a3d490d79fc7f6c87438",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.5 Utilisation — Outlook",
+      "alt": "Exemple anonymisé de courriel avec destinataire et bouton Envoyer.",
+      "caption": "Outlook · Nouveau courriel",
+      "logistiquePlacement": "gauche",
+      "prose": "Ouvre Outlook depuis l’ENT. Pour un nouveau courriel, choisis le destinataire et écris un objet clair. Explique ta demande avec des phrases courtes. Vérifie la pièce jointe, puis clique sur Envoyer. Retrouve la trace dans Éléments envoyés.",
+      "replaces": "log-206-communication-photo-v002.webp"
+    },
+    {
+      "file": "log-804-dossiers-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-dossiers-capture-v004.webp",
+      "sha256": "028fead84c860d0c9891a5a7537b76d70a557ddd82bf3c42f9bfce14c9ecfe4a",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "4.4 Créer / nommer un dossier",
+      "alt": "Menu Nouveau puis Dossier dans l’explorateur.",
+      "caption": "Explorateur · Créer un dossier",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre l’Explorateur de fichiers et choisis le bon emplacement. Fais un clic droit dans un espace vide. Choisis Nouveau, puis Dossier. Écris par exemple Logistique, puis Entrée. Dans ce dossier, crée un dossier 804 et donne au fichier un nom qui indique son contenu."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-804-ent-acces-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-acces-capture-v004.webp",
+      "sha256": "84b1fdc1aac3b7f444f811599e96f8a4e5717982f321f2a17980cf725e45d79d",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 à 0.3 Accès, Teams et Microsoft 365",
+      "alt": "Page d’accueil de l’ENT avec le bouton de connexion.",
+      "caption": "ENT · Connexion",
+      "logistiquePlacement": "gauche",
+      "prose": "L’{g}ENT{/g} rassemble les outils de l’école. Ouvre ent.vs.ch. Clique sur Connexion. Entre le compte de l’école et ton mot de passe. Au premier accès, suis les étapes affichées."
+    },
+    {
+      "file": "log-804-ent-tableau-de-bord-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-ent-tableau-de-bord-capture-v004.webp",
+      "sha256": "ada0b40d552dd3f6d593a008a927370b4b38d742f020a5543353b46f06b15ee6",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.1 à 0.3 Accès, Teams et Microsoft 365",
+      "alt": "Tuiles des outils de l’école sur le tableau de bord.",
+      "caption": "ENT · Tableau de bord",
+      "logistiquePlacement": "droite",
+      "prose": "Dans le tableau de bord, clique sur Accès pour ouvrir un outil. Dans Teams, ouvre le canal du cours ou les devoirs. Clique sur Remettre après avoir joint ton fichier. Dans Microsoft 365, tu peux ouvrir Word en ligne ou installer l’application si ton compte le permet."
+    },
+    {
+      "file": "log-804-onedrive-charger-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-onedrive-charger-capture-v004.webp",
+      "sha256": "ec24ce090ad411a758a44e15bd26c0d63dae520c6e4bb44b1d51f70ecf812886",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.4 Utilisation — OneDrive",
+      "alt": "Le menu Charger propose un fichier ou un dossier.",
+      "caption": "OneDrive · Charger un fichier",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre OneDrive depuis l’ENT. Utilise Nouveau pour créer un dossier, puis ouvre-le. Clique sur Charger et choisis ton fichier. Vérifie qu’il apparaît et qu’il s’ouvre. Si tu supprimes un fichier par erreur, ouvre la Corbeille, sélectionne-le et clique sur Restaurer.",
+      "replaces": "log-803-erp-photo-v002.webp"
+    },
+    {
+      "file": "log-804-outlook-courriel-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-outlook-courriel-capture-v004.webp",
+      "sha256": "e8e278cc3875d79bc2d6f9abbe25786a8273b66a1943a3d490d79fc7f6c87438",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "0.5 Utilisation — Outlook",
+      "alt": "Exemple anonymisé de courriel avec destinataire et bouton Envoyer.",
+      "caption": "Outlook · Nouveau courriel",
+      "logistiquePlacement": "gauche",
+      "prose": "Ouvre Outlook depuis l’ENT. Pour un nouveau courriel, choisis le destinataire et écris un objet clair. Explique ta demande avec des phrases courtes. Vérifie la pièce jointe, puis clique sur Envoyer. Retrouve la trace dans Éléments envoyés.",
+      "replaces": "log-206-communication-photo-v002.webp"
+    },
+    {
+      "file": "log-804-dossiers-capture-v004.webp",
+      "path": "assets/logistique/800/804/commun/log-804-dossiers-capture-v004.webp",
+      "sha256": "028fead84c860d0c9891a5a7537b76d70a557ddd82bf3c42f9bfce14c9ecfe4a",
+      "origin": "Capture pédagogique extraite du Guide_numerique_FALC.docx transmis par le responsable.",
+      "anchor": "4.1 à 4.7 Session et fichiers",
+      "alt": "Menu Nouveau puis Dossier dans l’explorateur.",
+      "caption": "Explorateur · Créer un dossier",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre l’Explorateur de fichiers et choisis le bon emplacement. Fais un clic droit dans un espace vide. Choisis Nouveau, puis Dossier. Écris par exemple Logistique, puis Entrée. Dans ce dossier, crée un dossier 804 et donne au fichier un nom qui indique son contenu.",
+      "replaces": "log-109-badge-photo-v002.webp"
+    }
+  ]
+}

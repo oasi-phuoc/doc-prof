@@ -78,7 +78,9 @@ export function insertLogistiqueFigures(blocks, figures, publicDirectory, direct
         ...(placement ? { logistiquePlacement: placement } : {}) }
     }
     const additions = [block]
-    if (figure.prose?.trim()) additions.push({ kind: 'paragraph', text: figure.prose.trim() })
+    if (figure.prose?.trim()) {
+      additions.push(...figure.prose.trim().split(/\n\s*\n/).map((text) => ({ kind: 'paragraph', text })))
+    }
     if (figure.replaces || figure.endOfSection) {
       const nextHeading = inserted.findIndex((entry, index) => index >= start && entry.kind === 'heading')
       const end = nextHeading < 0 ? inserted.length : nextHeading

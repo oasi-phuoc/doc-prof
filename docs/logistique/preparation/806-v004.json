@@ -1,0 +1,37 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-806-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-806-excel-controle-photo-v004.webp",
+      "path": "assets/logistique/800/806/cfc/log-806-excel-controle-photo-v004.webp",
+      "sha256": "b512424d60c0184f87b23876ce44b2891373fb36500dbe9d73ae3d67c826b33b",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "6.2 Saisir des données",
+      "alt": "Une apprentie compare un bon et un tableau de quantités.",
+      "caption": "Excel · Contrôler une réception",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre Excel depuis Microsoft 365 et crée un {g}classeur{/g}. En ligne 1, écris Article, Prévu, Reçu et Écart. Chaque ligne décrit un article. Saisis les quantités comme des nombres.\n\nDans la cellule D2, écris =C2-B2. La formule compare la quantité reçue à la quantité prévue. Recopie-la pour les autres lignes. Vérifie un résultat avec le bon, puis enregistre le classeur.",
+      "replaces": "log-803-erp-photo-v002.webp"
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-806-excel-controle-photo-v004.webp",
+      "path": "assets/logistique/800/806/cfc/log-806-excel-controle-photo-v004.webp",
+      "sha256": "b512424d60c0184f87b23876ce44b2891373fb36500dbe9d73ae3d67c826b33b",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "6.1 et 6.2 Le classeur",
+      "alt": "Une apprentie compare un bon et un tableau de quantités.",
+      "caption": "Excel · Contrôler une réception",
+      "logistiquePlacement": "droite",
+      "prose": "Ouvre Excel depuis Microsoft 365 et crée un {g}classeur{/g}. En ligne 1, écris Article, Prévu, Reçu et Écart. Chaque ligne décrit un article. Saisis les quantités comme des nombres.\n\nDans la cellule D2, écris =C2-B2. La formule compare la quantité reçue à la quantité prévue. Recopie-la pour les autres lignes. Vérifie un résultat avec le bon, puis enregistre le classeur.",
+      "replaces": "log-803-erp-photo-v002.webp"
+    }
+  ]
+}

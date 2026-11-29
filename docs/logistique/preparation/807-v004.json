@@ -1,0 +1,35 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-807-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-807-powerpoint-expose-photo-v004.webp",
+      "path": "assets/logistique/800/807/cfc/log-807-powerpoint-expose-photo-v004.webp",
+      "sha256": "1fdff528d0c79907ac65331db970f2220127585e4c45c3ad4e6a07a2d80746a0",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "7.4 Créer une présentation",
+      "alt": "Un apprenti montre une diapositive sur la réception.",
+      "caption": "PowerPoint · Expliquer une étape",
+      "logistiquePlacement": "gauche",
+      "prose": "Crée une présentation dans PowerPoint. Donne-lui un titre. Prépare une diapositive pour la réception, une pour le rangement et une pour l’expédition. Ajoute une photo utile et quelques mots par diapositive. Lance le {g}diaporama{/g} pour vérifier ce que la classe pourra lire."
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-807-powerpoint-expose-photo-v004.webp",
+      "path": "assets/logistique/800/807/cfc/log-807-powerpoint-expose-photo-v004.webp",
+      "sha256": "1fdff528d0c79907ac65331db970f2220127585e4c45c3ad4e6a07a2d80746a0",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "7.1 à 7.6 Créer une présentation",
+      "alt": "Un apprenti montre une diapositive sur la réception.",
+      "caption": "PowerPoint · Expliquer une étape",
+      "logistiquePlacement": "gauche",
+      "prose": "Crée une présentation dans PowerPoint. Donne-lui un titre. Prépare une diapositive pour la réception, une pour le rangement et une pour l’expédition. Ajoute une photo utile et quelques mots par diapositive. Lance le {g}diaporama{/g} pour vérifier ce que la classe pourra lire."
+    }
+  ]
+}

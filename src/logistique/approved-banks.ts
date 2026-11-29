@@ -289,6 +289,12 @@ import { module604 as photoDistribution604 } from './banks/module-604-v004.gener
 import { module605 as photoDistribution605 } from './banks/module-605-v004.generated.ts'
 import { module105 as hazardPictograms105 } from './banks/module-105-v004.generated.ts'
 import { module405 as hazardPictograms405 } from './banks/module-405-v005.generated.ts'
+import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
+import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
+import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
+import { module807 as guidedDigital807 } from './banks/module-807-v004.generated.ts'
+import { module808 as guidedDigital808 } from './banks/module-808-v004.generated.ts'
+import { module809 as guidedDigital809 } from './banks/module-809-v004.generated.ts'
 import { logistiquePhotoExercises } from './banks/questions-photo-v023'
 import { logistiqueVisualExercises } from './banks/associations-photos-v031'
 import { module306 as independentPalletPhotos306 } from './banks/module-306-v006.generated.ts'
@@ -769,6 +775,10 @@ const postalIllustrationsPublication = reviewedIllustrationPublication(visualExe
   'logistique-envoi-postal-illustre-v032', photoDistribution605)
 const illustratedHazardsPublication = reviewedIllustrationPublication(postalIllustrationsPublication,
   'logistique-pictogrammes-sgh-v033', [...hazardPictograms105, ...hazardPictograms405])
+const guidedDigitalPublication = reviewedIllustrationPublication(illustratedHazardsPublication,
+  'logistique-guide-numerique-v034', [
+    ...guidedDigital804, ...guidedDigital805, ...guidedDigital806, ...guidedDigital807, ...guidedDigital808, ...guidedDigital809,
+  ])
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
@@ -884,6 +894,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   visualExercisesPublication,
   postalIllustrationsPublication,
   illustratedHazardsPublication,
+  guidedDigitalPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

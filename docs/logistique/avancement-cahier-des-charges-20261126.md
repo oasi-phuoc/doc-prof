@@ -175,6 +175,14 @@ La révision `logistique-pictogrammes-sgh-v033` ajoute les neuf pictogrammes nor
 
 Le placement d’une figure encadrée peut être défini à gauche ou à droite dans la préparation d’un cours. Le paragraphe commence à côté de la figure et s’étend sur toute la largeur en dessous. Le saut manuel prévaut et les passages trop courts ou trop étroits gardent une composition verticale.
 
+### Guide numérique et gestes pas à pas
+
+La révision `logistique-guide-numerique-v034` intègre au 804 les parcours du guide numérique transmis par le responsable. Dix captures illustrent la connexion à l’ENT, le changement de mot de passe, le tableau de bord, les fichiers et devoirs dans Teams, l’accès à Microsoft 365, OneDrive, Outlook et la création de dossiers. L’accès à Word depuis le 804 est commun au CFC et à l’AFP. [Préparation du 804](preparation/804-v004.json).
+
+Les modules 805 à 809 appliquent cette présentation à des tâches logistiques. Le 805 fait préparer et illustrer un rapport de réception dans Word. Le 806 fait comparer les quantités prévues et reçues dans Excel. Le 807 fait construire et relire un diaporama. Le 808 fait organiser les notes d’une réception dans OneNote. Le 809 fait vérifier puis transmettre un écart au poste de contrôle. Cinq photos individuelles en 4:3 montrent ces gestes. Chaque nouveau visuel est encadré avec une légende courte dans le cours et le résumé. [Word](preparation/805-v004.json) · [Excel](preparation/806-v004.json) · [PowerPoint](preparation/807-v004.json) · [OneNote](preparation/808-v004.json) · [poste de contrôle](preparation/809-v004.json).
+
+Les 36 PDF en A4 et en double A5 ont contrôlé 88 placements des nouveaux visuels. Les lignes restent à côté du cadre, à gauche ou à droite selon la figure, puis reprennent toute la largeur en dessous lorsque le paragraphe se poursuit. La réserve minimale est de 51,77 px.
+
 ## Glossaires illustrés
 
 La révision `logistique-glossaires-tableaux-v006` couvre les 1 170 entrées des 80 modules CFC et des 63 modules AFP qui en partagent le contenu. La fiche présente les colonnes Image, Notion et Explication / définition. Chaque notion dispose d’un fichier d’image distinct dans son glossaire, avec un texte alternatif. Le lot publie 967 schémas en couleur et neuf reconstitutions photographiques individuelles, dont cinq pour les supports du 306. Les définitions et leur ordre proviennent de la révision enregistrée. Les en-têtes sont répétés après chaque saut en A4 et en double A5. [Registre des visuels](../../src/logistique/banks/glossaires-visuels-v006.json).

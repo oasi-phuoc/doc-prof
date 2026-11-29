@@ -23,6 +23,8 @@ const illustratedRevisions = new Map([
   ['603', require('../../docs/logistique/preparation/603-v004.json')],
   ['604', require('../../docs/logistique/preparation/604-v004.json')],
   ['605', require('../../docs/logistique/preparation/605-v004.json')],
+  ...['804', '805', '806', '807', '808', '809'].map((code) =>
+    [code, require(`../../docs/logistique/preparation/${code}-v004.json`)]),
 ])
 const { load, root } = require('../../scripts/gattegno-loader.cjs')
 const catalog = load(root + '/src/logistique/catalog.ts')
@@ -179,9 +181,14 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
               ? block.kind === 'image-row' && block.label === addition.label
               : block.kind === 'image' && block.src.endsWith(addition.file))
             assert(position > 0, `${diploma} ${code} ${addition.file ?? addition.label}`)
-            if (addition.prose) assert.equal(version[position + 1].text, addition.prose)
+            if (addition.prose) {
+              const paragraphs = addition.prose.split(/\n\s*\n/)
+              assert.deepEqual(version.slice(position + 1, position + 1 + paragraphs.length).map(({ text }) => text), paragraphs)
+            }
+            if (addition.logistiquePlacement) assert.equal(version[position].logistiquePlacement, addition.logistiquePlacement)
           }
-          const originalText = textBlocks(version).filter((block) => !additions.some(({ prose }) => prose && block.text === prose))
+          const insertedText = new Set(additions.flatMap(({ prose }) => prose?.split(/\n\s*\n/) ?? []))
+          const originalText = textBlocks(version).filter((block) => !insertedText.has(block.text))
           assert.deepEqual(originalText, textBlocks(previous), `${diploma} ${code}`)
         }
       }

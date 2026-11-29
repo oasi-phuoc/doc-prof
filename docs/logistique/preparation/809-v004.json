@@ -1,0 +1,38 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-809-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-809-poste-controle-photo-v004.webp",
+      "path": "assets/logistique/800/809/commun/log-809-poste-controle-photo-v004.webp",
+      "sha256": "f6830863cb4bfba329a2973d819852e0bc29924a097593272df2bc4a99f08a9e",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "9.2 Le poste de contrôle",
+      "alt": "Un apprenti vérifie le statut d’un envoi.",
+      "caption": "Poste de contrôle · Vérifier un écart",
+      "logistiquePlacement": "gauche",
+      "prose": "Au {g}poste de contrôle{/g}, compare le relevé du système et le constat au quai. Par exemple, une livraison est annoncée mais son reçu manque. Vérifie l’identifiant et l’heure du dernier mouvement. Informe le responsable et note la suite à donner.",
+      "replaces": "log-809-poste-photo-v002.webp"
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-809-poste-controle-photo-v004.webp",
+      "path": "assets/logistique/800/809/commun/log-809-poste-controle-photo-v004.webp",
+      "sha256": "f6830863cb4bfba329a2973d819852e0bc29924a097593272df2bc4a99f08a9e",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "9.2 Le poste de contrôle",
+      "alt": "Un apprenti vérifie le statut d’un envoi.",
+      "caption": "Poste de contrôle · Vérifier un écart",
+      "logistiquePlacement": "gauche",
+      "prose": "Au {g}poste de contrôle{/g}, compare le relevé du système et le constat au quai. Par exemple, une livraison est annoncée mais son reçu manque. Vérifie l’identifiant et l’heure du dernier mouvement. Informe le responsable et note la suite à donner.",
+      "replaces": "log-809-poste-photo-v002.webp"
+    }
+  ]
+}

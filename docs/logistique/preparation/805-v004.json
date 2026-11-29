@@ -1,0 +1,37 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-805-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-805-word-rapport-photo-v004.webp",
+      "path": "assets/logistique/800/805/cfc/log-805-word-rapport-photo-v004.webp",
+      "sha256": "28f691692febcfc1500ade33ee66a472fff2d693e2f90f3aeb595a5788ce31ea",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "5.4 Illustrations",
+      "alt": "Un rapport comporte une photo entourée de texte.",
+      "caption": "Rapport de réception avec image encadrée",
+      "logistiquePlacement": "gauche",
+      "prose": "Dans Word, prépare un court rapport de réception. Donne-lui un titre, puis explique le contrôle du lot. Applique le style {g}Titre 1{/g} pour repérer le début de chaque partie.\n\nPour ajouter une photo, utilise Insertion, puis Images. Clique sur la photo. Ouvre les options de disposition ou Habillage du texte et choisis {g}Encadré{/g}. Place la photo à gauche ou à droite. Fais glisser un coin pour conserver ses proportions.\n\nRelis le paragraphe. Il doit se lire à côté de la photo et reprendre toute la largeur en dessous. Ajoute une légende courte et un texte de remplacement qui indique ce que la photo montre. Vérifie le résultat dans l’aperçu avant impression.",
+      "replaces": "log-307-dommage-photo-v002.webp"
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-805-word-rapport-photo-v004.webp",
+      "path": "assets/logistique/800/805/cfc/log-805-word-rapport-photo-v004.webp",
+      "sha256": "28f691692febcfc1500ade33ee66a472fff2d693e2f90f3aeb595a5788ce31ea",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "5.4 Illustrations",
+      "alt": "Un rapport comporte une photo entourée de texte.",
+      "caption": "Rapport de réception avec image encadrée",
+      "logistiquePlacement": "gauche",
+      "prose": "Avec Word, écris un rapport court. Utilise les styles pour les titres. Ajoute une photo dans Insertion, puis Images. Pour placer le texte à côté, sélectionne la photo et choisis l’habillage {g}Encadré{/g}.\n\nPlace l’image à gauche ou à droite, puis vérifie où le paragraphe se poursuit. Une courte légende indique ce que montre la scène. Relis le rapport dans l’aperçu avant de l’imprimer.",
+      "replaces": "log-307-dommage-photo-v002.webp"
+    }
+  ]
+}

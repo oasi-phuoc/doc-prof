@@ -1,0 +1,38 @@
+{
+  "theoryOnly": true,
+  "baseTheory": "module-808-v003",
+  "keepBaseFigures": true,
+  "diplomas": [
+    "CFC",
+    "AFP"
+  ],
+  "replacements": [],
+  "visuals": [
+    {
+      "file": "log-808-onenote-carnet-photo-v004.webp",
+      "path": "assets/logistique/800/808/commun/log-808-onenote-carnet-photo-v004.webp",
+      "sha256": "2f4d1c89bf0e7d7f077840e882d2c02b2d8251e055cd6b68f3de2cabb3f82cf6",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "8.5 Prise de notes",
+      "alt": "Une apprentie note le déroulement d’une réception.",
+      "caption": "OneNote · Le carnet de réception",
+      "logistiquePlacement": "droite",
+      "prose": "Dans OneNote, crée un {g}bloc-notes{/g} pour le cours de logistique. Ajoute la section Réception, puis une page pour la date du jour. Note le contrôle du bon et l’écart constaté. Tu peux ajouter une photo autorisée, puis retrouver la page avec Rechercher.",
+      "replaces": "log-808-notes-photo-v002.webp"
+    }
+  ],
+  "summaryVisuals": [
+    {
+      "file": "log-808-onenote-carnet-photo-v004.webp",
+      "path": "assets/logistique/800/808/commun/log-808-onenote-carnet-photo-v004.webp",
+      "sha256": "2f4d1c89bf0e7d7f077840e882d2c02b2d8251e055cd6b68f3de2cabb3f82cf6",
+      "origin": "Reconstitution photographique individuelle en couleur, format 4:3 natif, pour Doc-Prof.",
+      "anchor": "8.5 Prise de notes",
+      "alt": "Une apprentie note le déroulement d’une réception.",
+      "caption": "OneNote · Le carnet de réception",
+      "logistiquePlacement": "droite",
+      "prose": "Dans OneNote, crée un {g}bloc-notes{/g} pour le cours de logistique. Ajoute la section Réception, puis une page pour la date du jour. Note le contrôle du bon et l’écart constaté. Tu peux ajouter une photo autorisée, puis retrouver la page avec Rechercher.",
+      "replaces": "log-808-notes-photo-v002.webp"
+    }
+  ]
+}
