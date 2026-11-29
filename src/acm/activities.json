@@ -3516,7 +3516,7 @@
       },
       {
         "src": "/lib/images/acm/quilling-vague/etape-4-former-les-pieces.webp",
-        "alt": "Cinq bandes en S sont séparées. Les deux bouts de chaque bande sont enroulés en sens opposés."
+        "alt": "Les trois grands S bleu foncé et les deux petits S turquoise sont séparés sur la table."
       },
       {
         "src": "/lib/images/acm/quilling-vague/etape-5-placer-les-pieces.webp",
@@ -3877,31 +3877,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une chaîne grise pâle de 17 cm de large sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande chaîne gris pâle à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une crête lavande de 13 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande chaîne gris pâle, puis la crête lavande."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une pente bleue foncée de 15 cm."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande chaîne gris pâle, la crête lavande et la pente bleu foncé."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Montagnes découpées en relief », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Montagnes découpées en relief » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Montagnes découpées en relief » : une petite forme blanche qui épouse la pointe d’un sommet du milieu."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-8-ajouter-le-detail.webp",
+        "alt": "Une petite découpe blanche suit la pointe d’un sommet lavande."
       },
       {
-        "brief": "Photo finale à trois quarts de « Montagnes découpées en relief », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-montagnes/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4063,31 +4072,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec trois rectangles lilas de 4 à 6 cm de haut sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-ville/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit les trois petits immeubles lilas à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre deux rectangles bleus de 7 cm avec toit plat. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-ville/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit les trois petits immeubles lilas, puis les deux immeubles bleus à toit plat."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une maison étroite de 9 cm avec toit triangulaire."
+        "src": "/lib/images/acm/paper-layering-ville/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit les trois petits immeubles lilas, les deux immeubles bleus à toit plat et la maison étroite à toit triangulaire."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Immeubles et toits en profondeur », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-ville/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-ville/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-ville/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Immeubles et toits en profondeur » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-ville/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Immeubles et toits en profondeur » : des fenêtres claires seulement sur les deux couches proches."
+        "src": "/lib/images/acm/paper-layering-ville/etape-8-ajouter-le-detail.webp",
+        "alt": "Les fenêtres claires se trouvent sur les immeubles bleus et la maison du devant."
       },
       {
-        "brief": "Photo finale à trois quarts de « Immeubles et toits en profondeur », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-ville/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4249,31 +4267,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un losange bleu de 13 × 9 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le grand losange bleu à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre un losange vert de 10 × 7 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le grand losange bleu, puis le losange vert moyen."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit un losange orange de 6 × 4 cm."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le grand losange bleu, le losange vert moyen et le petit losange orange."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Cerf-volant à losanges décalés », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Cerf-volant à losanges décalés » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Cerf-volant à losanges décalés » : une ficelle de papier au coin du bas et deux petits nœuds découpés."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-8-ajouter-le-detail.webp",
+        "alt": "Une ficelle de papier et deux petits nœuds partent de la pointe du bas."
       },
       {
-        "brief": "Photo finale à trois quarts de « Cerf-volant à losanges décalés », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-cerf-volant/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4305,31 +4332,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une forme ovale bleue de 15 cm de long sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-ile/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le grand ovale bleu de l’eau à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une île ocre irrégulière de 10 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-ile/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le grand ovale bleu de l’eau, puis la forme irrégulière ocre de l’île."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit deux rochers gris et un palmier en papier vert."
+        "src": "/lib/images/acm/paper-layering-ile/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le grand ovale bleu de l’eau, la forme irrégulière ocre de l’île et les deux rochers gris et le palmier vert."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Île et rochers en relief », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-ile/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-ile/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-ile/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Île et rochers en relief » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-ile/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Île et rochers en relief » : Découpe trois tirets blancs et pose-les sur l’eau devant la rive."
+        "src": "/lib/images/acm/paper-layering-ile/etape-8-ajouter-le-detail.webp",
+        "alt": "Trois petits tirets blancs sont collés sur l’eau devant la rive."
       },
       {
-        "brief": "Photo finale à trois quarts de « Île et rochers en relief », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-ile/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4426,31 +4462,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une grande feuille vert foncé de 13 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande feuille vert foncé à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une feuille vert clair de 9 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande feuille vert foncé, puis la feuille vert clair."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une forme jaune-vert de 5 cm pour le cœur de la feuille."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande feuille vert foncé, la feuille vert clair et la petite feuille jaune-vert."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Feuille avec nervures en relief », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Feuille avec nervures en relief » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Feuille avec nervures en relief » : une fine bande de tige, puis trois courtes nervures de chaque côté."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-8-ajouter-le-detail.webp",
+        "alt": "Une fine bande centrale et trois petites nervures de chaque côté sont ajoutées."
       },
       {
-        "brief": "Photo finale à trois quarts de « Feuille avec nervures en relief », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-feuille/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4612,31 +4657,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un pied ivoire de 7 cm et un chapeau rouge de 11 cm de large sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le pied ivoire et le chapeau rouge à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une demi-forme rose de 8 cm qui suit le bord du chapeau. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le pied ivoire et le chapeau rouge, puis la pièce rose qui suit la courbe du chapeau."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit cinq disques blancs de 1 à 2 cm."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le pied ivoire et le chapeau rouge, la pièce rose qui suit la courbe du chapeau et les cinq petits disques blancs."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Champignon aux taches rehaussées », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Champignon aux taches rehaussées » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Champignon aux taches rehaussées » : Répartis les cinq disques sur le chapeau en laissant deux couleurs apparentes."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-8-ajouter-le-detail.webp",
+        "alt": "Les cinq petits disques blancs sont répartis sur le chapeau, qui reste rose et rouge."
       },
       {
-        "brief": "Photo finale à trois quarts de « Champignon aux taches rehaussées », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-champignon/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4668,31 +4722,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une bande grise de 17 cm pour les rails sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-train/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la longue bande grise du rail à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre trois rectangles colorés de 4 × 3 cm pour la locomotive et les wagons. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-train/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la longue bande grise du rail, puis les trois rectangles colorés de la locomotive et des wagons."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit six ronds noirs de 15 mm et trois rectangles clairs de 1 cm."
+        "src": "/lib/images/acm/paper-layering-train/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la longue bande grise du rail, les trois rectangles colorés de la locomotive et des wagons et les six roues noires et les trois petites fenêtres claires."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Train en bandes de papier », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-train/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-train/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-train/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Train en bandes de papier » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-train/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Train en bandes de papier » : Place une fenêtre claire par véhicule et une cheminée sur la locomotive."
+        "src": "/lib/images/acm/paper-layering-train/etape-8-ajouter-le-detail.webp",
+        "alt": "Chaque véhicule a une fenêtre claire. La petite cheminée est sur la locomotive."
       },
       {
-        "brief": "Photo finale à trois quarts de « Train en bandes de papier », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-train/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4724,31 +4787,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un disque jaune pâle de 8 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit le disque jaune pâle de la lune à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre un nuage gris clair de 10 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit le disque jaune pâle de la lune, puis le nuage gris clair."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit un nuage blanc de 8 cm."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit le disque jaune pâle de la lune, le nuage gris clair et le nuage blanc."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Lune derrière des nuages en relief », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Lune derrière des nuages en relief » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Lune derrière des nuages en relief » : deux petites étoiles à l’écart du groupe de couches."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-8-ajouter-le-detail.webp",
+        "alt": "Deux petites étoiles sont placées à droite de la lune et des nuages."
       },
       {
-        "brief": "Photo finale à trois quarts de « Lune derrière des nuages en relief », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-balade-lune/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
