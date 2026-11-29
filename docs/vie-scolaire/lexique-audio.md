@@ -1,6 +1,6 @@
 # Vie scolaire · lexique à écouter
 
-Le bouton **Écouter** accompagne 54 cartes illustrées dans les 19 thèmes. Il est disponible à l’écran en découverte et dans le corrigé. Les 53 clips réutilisés ont été comparés aux mots des cartes avec Whisper large-v3. Certains clips prononcent le mot seul ou avec l’article de l’enregistrement d’origine. [Association des cartes aux fichiers](../../src/vie-scolaire/vocabulaire-audio.json)
+Le bouton **Écouter** accompagne les 126 cartes illustrées des 19 thèmes. Il est disponible à l’écran en découverte et dans le corrigé. Les 54 premières cartes utilisent 53 clips existants. Certains prononcent le mot seul ou avec l’article de l’enregistrement d’origine. Les 72 autres cartes utilisent 67 nouveaux MP3 avec la voix Denise Neural (`fr-FR-DeniseNeural`), ralentie de 25 %, à 96 kbit/s. Chaque nouvel enregistrement prononce le libellé complet une fois. Les cartes qui présentent le même mot ou la même expression utilisent le même enregistrement. Les enregistrements ont été comparés aux libellés avec Whisper large-v3. [Association des cartes aux fichiers](../../src/vie-scolaire/vocabulaire-audio.json)
 
 Les consignes enregistrées ci-dessous servent à présenter une activité. Les dialogues et annonces figurent dans le registre de compréhension orale. [Inventaire des pistes](inventaire-audios.md)
 

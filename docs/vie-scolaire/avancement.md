@@ -1,6 +1,6 @@
 # Vie scolaire · suivi
 
-## État au 29 novembre 2026
+## Réalisation clôturée le 29 novembre 2026
 
 Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension orale, chacune associée à une transcription. Les 19 pistes pilotes ont un exemple de QCM et de vrai ou faux. Le générateur propose les 19 thèmes A1–B1, avec 133 activités et 63 pistes réutilisées. Chaque piste a deux présentations, QCM à trois choix et tableau Vrai ou faux.
 
@@ -14,6 +14,7 @@ Le programme couvre 19 thèmes. Le registre recense 230 pistes de compréhension
 | 6 | Examens, vie de classe et sortie au B1 | Intégré. 21 activités et 9 pistes. |
 | 7 | Illustrations définitives | Les 72 scènes et les 12 schémas sont disponibles. |
 | 8 | Réception en classe et vérification des impressions | PDF A4 et double A5 contrôlés en niveaux de gris. L’essai papier et la réception en classe restent à faire. |
+| 9 | Prononciation du vocabulaire | Les 126 cartes disposent d’un bouton Écouter. |
 
 ## Détail par thème
 
@@ -51,7 +52,7 @@ Les 54 cartes A2 sont illustrées. Les 25 compléments associent 15 schémas, 4 
 
 Les 18 cartes B1 sont illustrées. Les 14 compléments associent 13 schémas et un visuel réutilisé. Les 126 cartes A1–B1 sont illustrées en mode découverte. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique B1](images-a-produire.md#lexique-illustré-b1)
 
-Un bouton Écouter est disponible pour 54 cartes dans les 19 thèmes. La lecture utilise 53 enregistrements existants du catalogue. Elle est proposée à l’écran en découverte et dans le corrigé des cartes de rappel. [Lexique à écouter](lexique-audio.md)
+Les 126 cartes des 19 thèmes ont un bouton Écouter. Les 54 premières utilisent 53 enregistrements existants et les 72 suivantes utilisent 67 nouveaux MP3 Denise Neural. La lecture est proposée à l’écran en découverte et dans le corrigé des cartes de rappel. Chromium a lu jusqu’au bout une nouvelle piste en découverte (A4) et une nouvelle piste dans le corrigé (double A5). Les boutons restent masqués sur les fiches imprimées. [Lexique à écouter](lexique-audio.md)
 
 Douze fiches de théorie A1–B1 utilisent aussi 24 visuels du lexique. Les légendes expliquent le repère utile en français simple. En double A5, les exemples illustrés restent ensemble et le tableau ou l’exercice qui suit passe à la demi-feuille suivante. La pagination du vocabulaire répartit les cartes sur plusieurs feuilles quand le nombre de lignes dépasse la place prévue. [Exemples illustrés](images-a-produire.md#exemples-illustrés-dans-la-théorie)
 
