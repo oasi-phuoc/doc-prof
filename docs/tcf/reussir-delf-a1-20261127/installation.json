@@ -426,8 +426,11 @@
           "scenario_review": {
             "category": "transports",
             "category_label": "Les transports",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/horaire-train-rennes-20261129.png",
+            "image_sha256": "fae31b5ccff2320a49263e2493548b0ec06571b683d98cd6d870304abd4a110b",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -478,8 +481,11 @@
           "scenario_review": {
             "category": "magasins",
             "category_label": "Les magasins",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/paiement-monnaie-boutique-20261129.png",
+            "image_sha256": "56e41312e05e5f13c42690bfbf15b1c87066c3ee23a0ad8f506ab286dc8f29db",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -566,8 +572,11 @@
           "scenario_review": {
             "category": "magasins",
             "category_label": "Les magasins",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/fraises-pommes-prix-20261129.png",
+            "image_sha256": "5d55cb81e6edb3da6b35624257d9ce12e4c0a3afaf9f5e2f2f527161db9bf6be",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -618,8 +627,11 @@
           "scenario_review": {
             "category": "transports",
             "category_label": "Les transports",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/billet-train-bordeaux-20261129.png",
+            "image_sha256": "7c8e1af6180539ca1c958603779b3b3202d2fb84d8ce63e955ada6e9425fe84e",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "corrige",
@@ -690,8 +702,11 @@
           "scenario_review": {
             "category": "magasins",
             "category_label": "Les magasins",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/pommes-de-terre-marche-20261129.png",
+            "image_sha256": "4ad8fff37c2af124e0d63a6d3446a8e8ed1454649cf1d2b8f6a5f82b95933350",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -760,8 +775,11 @@
           "scenario_review": {
             "category": "magasins",
             "category_label": "Les magasins",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/choisir-chaussettes-20261129.png",
+            "image_sha256": "52edb9884b343bceb4318df1d563e03018c8c4f7dbf94246fd769bde45ae430c",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -812,8 +830,11 @@
           "scenario_review": {
             "category": "lieux-publics",
             "category_label": "Les lieux publics",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/verifier-addition-restaurant-20261129.png",
+            "image_sha256": "6eb3143605bdae393ee76ddfff70cbe853a9006c0241198d1b3b2be5e62d12c5",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -954,8 +975,11 @@
           "scenario_review": {
             "category": "sante",
             "category_label": "La santé",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/noter-rendez-vous-dentiste-20261129.png",
+            "image_sha256": "1bdfc9ef8b693c469b98e7854ed62a09e7166053e83af96e510ed6b4d9d3e6f1",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -1200,8 +1224,11 @@
           "scenario_review": {
             "category": "loisirs",
             "category_label": "Les loisirs",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/carte-identite-cinema-20261129.png",
+            "image_sha256": "f208e908ab18c8fbae4eb8d8b0a75a458f7614d5cdad97258a33cf97cc6af0c9",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -1451,8 +1478,11 @@
           "scenario_review": {
             "category": "transports",
             "category_label": "Les transports",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-halles-20261129.png",
+            "image_sha256": "4cd5442709655f176db02a036695ddac0c224b6c9fbe1fdb94bcb378f930fdc3",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -3022,8 +3052,11 @@
           "scenario_review": {
             "category": "transports",
             "category_label": "Les transports",
-            "status": "a_illustrer",
-            "reason": "Échange situé et distinct, proposé pour une scène dédiée."
+            "status": "illustration_active",
+            "reason": "Image individuelle native 4:3 produite, revue avec la transcription et liée au scénario actif ; réserves de voix conservées sans blocage.",
+            "image": "/lib/images/tcf/co/scenes/reussir-delf-a1/bus-place-mairie-20261129.png",
+            "image_sha256": "6dd86d64c3c60cfc14e3c0fdcd9d9eabbefc409977d02923a8f1a249aabb8802",
+            "review_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
           },
           "transcription_review": {
             "status": "verifie",
@@ -3320,11 +3353,13 @@
     "transcript_convention": "Les répétitions fragmentaires dues au signal sont omises. Une amorce non confirmée est signalée entre crochets.",
     "scene_review": {
       "category_corrections": 2,
-      "planned": 11,
+      "planned": 0,
       "ambiguous": 9,
       "other_oral_support": 24,
-      "image_associations_added": 0,
-      "common_style": "Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène."
+      "image_associations_added": 11,
+      "common_style": "Dessin peint semi-réaliste TCF, paysage exact 4:3 et décor quotidien. Corps, sièges et aides à la mobilité entiers lorsque visibles. Anatomie, appuis, mains et espace sous les tables plausibles. Casting et silhouettes propres à chaque scène.",
+      "illustrated": 11,
+      "activation_register": "docs/tcf/reussir-delf-a1-20261127/scenes-20261129-activation.json"
     }
   },
   "supplement_questions": {

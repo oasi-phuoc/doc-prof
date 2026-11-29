@@ -1,0 +1,16 @@
+{
+  "verified_at": "2026-11-29T11:50:49.002393+00:00",
+  "command": "node scripts/check-tcf-added-scenes.mjs",
+  "checked_sources": 11,
+  "checked_native_images": 11,
+  "selectable_at_all_levels": 33,
+  "mixed_scenario_draws": 600,
+  "total_scenario_sources": 128,
+  "bank_unchanged": true,
+  "human_audio_listening_performed": false,
+  "one_individual_png_per_scene": true,
+  "native_dimensions": [
+    1448,
+    1086
+  ]
+}
