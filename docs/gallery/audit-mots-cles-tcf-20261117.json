@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9606,
-    "visually_reviewed": 6055,
+    "total": 9634,
+    "visually_reviewed": 6083,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -14,7 +14,7 @@
       "Grammaire": 176,
       "Jeux et interactif": 106,
       "Logique": 952,
-      "TCF": 5801,
+      "TCF": 5829,
       "Vocabulaire": 2226,
       "Vie scolaire": 108
     }
@@ -167581,6 +167581,530 @@
         "robots"
       ],
       "review_note": "Vaste hall industriel avec chaîne de montage, carrosseries inachevées, bras robotisés et convoyeur. Aucune cuisine, petit garage domestique, mairie, personnage ou donnée personnelle inventés. Revue du fichier individuel 4:3 et du rendu peint.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-042-reparation-telephones-2.png",
+      "sha256": "7fe1e978e87ab866d011227b11409a3a8cb8e262ab1a6e0bd512eadaf9502aba",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Réparer un téléphone dans une école",
+      "previous_keywords": "technicienne, téléphone, école",
+      "current_label": "Réparer un téléphone dans une école",
+      "current_keywords": "technicienne, téléphone, école",
+      "visual_label": "Réparer un téléphone dans une école",
+      "visual_keywords": [
+        "technicienne",
+        "téléphone",
+        "école"
+      ],
+      "review_note": "Même technicienne à mèche grise, tenue bleu foncé, même smartphone et outillage, dans une classe avec tableau et tables d’élèves. Les cloisons de l’entreprise sont retirées. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-042-reparation-telephones-3.png",
+      "sha256": "5f8a409d439cf68083d05ff7ffac6607ae37704f6f6c58e071d8cfcd65dc5dcd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Réparer un téléphone dans un hôpital",
+      "previous_keywords": "technicienne, téléphone, hôpital",
+      "current_label": "Réparer un téléphone dans un hôpital",
+      "current_keywords": "technicienne, téléphone, hôpital",
+      "visual_label": "Réparer un téléphone dans un hôpital",
+      "visual_keywords": [
+        "technicienne",
+        "téléphone",
+        "hôpital"
+      ],
+      "review_note": "Même femme, même tenue et activité de réparation, avec lits médicaux, soignants et signal H dans le fond hospitalier. Pas de bureaux d’entreprise. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-2.png",
+      "sha256": "ecfcd8a0fe5bb065c12aeb578767ee75861ff203d5bc4a4c150a499cda680a04",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Tomates provenant du supermarché",
+      "previous_keywords": "tomates, supermarché, vendeur",
+      "current_label": "Tomates provenant du supermarché",
+      "current_keywords": "tomates, supermarché, vendeur",
+      "visual_label": "Tomates provenant du supermarché",
+      "visual_keywords": [
+        "tomates",
+        "supermarché",
+        "vendeur"
+      ],
+      "review_note": "Même vendeur fictif masculin à peau foncée, chapeau de paille et tablier vert, prenant des tomates au rayon d’un supermarché avec chariots. Aucun potager ni plants tuteurés. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-043-provenance-tomates-3.png",
+      "sha256": "75da5efc661425efe33edb5c04bbc74f69fe2693404ba1e2783dbbaef93c40bb",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Tomates provenant d’un pays lointain",
+      "previous_keywords": "tomates, cargo, port, importation",
+      "current_label": "Tomates provenant d’un pays lointain",
+      "current_keywords": "tomates, cargo, port, importation",
+      "visual_label": "Tomates provenant d’un pays lointain",
+      "visual_keywords": [
+        "tomates",
+        "cargo",
+        "port",
+        "importation"
+      ],
+      "review_note": "Même vendeur et mêmes tomates dans des caisses de fret près d’un cargo et des conteneurs, globe sur une étiquette. Aucun pays, prix, date ou origine de la personne affirmés. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-2.png",
+      "sha256": "fa5e68d53c2cd884df1e35f74c2093d8c22bc3ed260aad4b6c9e206a53925fd7",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Mère dans une librairie à Paris",
+      "previous_keywords": "mère, enfants, librairie, Paris",
+      "current_label": "Mère dans une librairie à Paris",
+      "current_keywords": "mère, enfants, librairie, Paris",
+      "visual_label": "Mère dans une librairie à Paris",
+      "visual_keywords": [
+        "mère",
+        "enfants",
+        "librairie",
+        "Paris"
+      ],
+      "review_note": "Même mère en veste verte et mêmes trois enfants, dans une librairie avec vue de la tour Eiffel. Aucun sentier ni orage de montagne ; la scène illustre le leurre de lieu. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-045-mere-recherche-montagne-3.png",
+      "sha256": "608abf9714b144ac324eede533fa8b1264c1ff981d1a5a29277ce89b22a5a04e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Mère dans un train pour Lille",
+      "previous_keywords": "mère, enfants, train, Lille",
+      "current_label": "Mère dans un train pour Lille",
+      "current_keywords": "mère, enfants, train, Lille",
+      "visual_label": "Mère dans un train pour Lille",
+      "visual_keywords": [
+        "mère",
+        "enfants",
+        "train",
+        "Lille"
+      ],
+      "review_note": "Même mère et mêmes enfants assis autour d’une table de train, panneau Lille visible par la fenêtre. Les sacs sont posés, pas de décor de montagne concurrent. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-2.png",
+      "sha256": "84468532e7e8319e7e31ab8f79a5d016e882b7384cf914ea308635dd83d5e199",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Dédicaces à la mairie",
+      "previous_keywords": "dédicaces, mairie, bande dessinée",
+      "current_label": "Dédicaces à la mairie",
+      "current_keywords": "dédicaces, mairie, bande dessinée",
+      "visual_label": "Dédicaces à la mairie",
+      "visual_keywords": [
+        "dédicaces",
+        "mairie",
+        "bande dessinée"
+      ],
+      "review_note": "Même auteur en gilet brun et autrice en veste verte, mêmes albums et tables de signature, dans un hall identifié Mairie. La pancarte Salon Obélix a disparu. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-1.png",
+      "sha256": "9fe747fe092954f28d33fe2537f01eb6cfe99e4fe0645c4bc3de343913552ef2",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Déposer les vêtements usés dans une borne textile",
+      "previous_keywords": "vêtements usés, collecte, borne, textiles",
+      "current_label": "Déposer les vêtements usés dans une borne textile",
+      "current_keywords": "vêtements usés, collecte, borne, textiles",
+      "visual_label": "Déposer les vêtements usés dans une borne textile",
+      "visual_keywords": [
+        "vêtements usés",
+        "collecte",
+        "borne",
+        "textiles"
+      ],
+      "review_note": "Femme âgée fictive à peau brune, cheveux blancs bouclés, cardigan rose et jupe brune, déposant un sac beige dans une borne à pictogramme de vêtement. Pull bleu troué et effiloché visible ; corps et appuis naturels. Image individuelle 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-2.png",
+      "sha256": "618cd001749bb76174fa374847825159b5ba51f0da270acd124e30a7a3c128fd",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un ticket de repas",
+      "previous_keywords": "ticket, repas, document",
+      "current_label": "Un ticket de repas",
+      "current_keywords": "ticket, repas, document",
+      "visual_label": "Un ticket de repas",
+      "visual_keywords": [
+        "ticket",
+        "repas",
+        "document"
+      ],
+      "review_note": "Un seul ticket à talon perforé, titre Repas et pictogramme assiette/couverts, sans montant, numéro ou date. Fond ivoire contrôlé, écart maximal trois niveaux par canal. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-025-etiquettes-bagages-3.png",
+      "sha256": "d37cbe7e0fc74cdd4787f2133c367c7e99432c0b9d846ad0d65caa852865cd10",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un plan de métro",
+      "previous_keywords": "plan, métro, document",
+      "current_label": "Un plan de métro",
+      "current_keywords": "plan, métro, document",
+      "visual_label": "Un plan de métro",
+      "visual_keywords": [
+        "plan",
+        "métro",
+        "document"
+      ],
+      "review_note": "Un seul plan plié avec lignes de couleurs, stations rondes et symbole M, sans nom de station, chiffre, date ni prix. Fond ivoire dans la tolérance. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-2.png",
+      "sha256": "3002ddb23d8b20320cf8f0dfedcee2807f571fd026c293341d9fcd0f9c234c1c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Une adolescente pratique le ballet",
+      "previous_keywords": "ballet, danse, adolescente",
+      "current_label": "Une adolescente pratique le ballet",
+      "current_keywords": "ballet, danse, adolescente",
+      "visual_label": "Une adolescente pratique le ballet",
+      "visual_keywords": [
+        "ballet",
+        "danse",
+        "adolescente"
+      ],
+      "review_note": "Adolescente fictive à peau brune et cheveux bouclés, tenue et pointes de ballet adaptées, dans une salle avec barre et miroir. Posture d’équilibre lisible, sans matériel ni appui renversé de gymnastique. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-046-dedicaces-salon-bd-3.png",
+      "sha256": "e8c4c57695fb6461371d29a343e8d4a61578ad9ca5b16f523721c3fc64778fcf",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Dédicaces au cinéma",
+      "previous_keywords": "dédicaces, cinéma, bande dessinée",
+      "current_label": "Dédicaces au cinéma",
+      "current_keywords": "dédicaces, cinéma, bande dessinée",
+      "visual_label": "Dédicaces au cinéma",
+      "visual_keywords": [
+        "dédicaces",
+        "cinéma",
+        "bande dessinée"
+      ],
+      "review_note": "Même auteur en gilet brun et autrice en veste verte aux mêmes tables, dans un hall explicitement identifié Cinéma. Salon Obélix retiré, couvertures et affiches fictives sans date ou prix. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-3.png",
+      "sha256": "9f9675c4650d3245577ccb7daf04ae08980c432c0704f4ce7e64d7630be8ea72",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Un éditeur travaille les maquettes de livres",
+      "previous_keywords": "éditeur, édition, livres, maquettes",
+      "current_label": "Un éditeur travaille les maquettes de livres",
+      "current_keywords": "éditeur, édition, livres, maquettes",
+      "visual_label": "Un éditeur travaille les maquettes de livres",
+      "visual_keywords": [
+        "éditeur",
+        "édition",
+        "livres",
+        "maquettes"
+      ],
+      "review_note": "Homme fictif mûr aux cheveux gris et lunettes travaillant les maquettes avec une collègue, repère Éditions et manuscrits visibles. Aucune pizza, toque, cuisine ou portrait réel. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-2.png",
+      "sha256": "c571535d07617e3f12332f790cf848faca500246a52f5c39f3117e651f788e89",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Code matière sur le couvercle",
+      "previous_keywords": "boîte, plastique, couvercle, code matière",
+      "current_label": "Code matière sur le couvercle",
+      "current_keywords": "boîte, plastique, couvercle, code matière",
+      "visual_label": "Code matière sur le couvercle",
+      "visual_keywords": [
+        "boîte",
+        "plastique",
+        "couvercle",
+        "code matière"
+      ],
+      "review_note": "Même boîte ronde et notice, unique triangle 5 sur la face du couvercle. Aucun autre code visible sur le corps ou le papier ; fond ivoire et un seul récipient contrôlés. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-3.png",
+      "sha256": "6d23aecc436f19629fa62a7f38999814f029c36abdb7ad016991024ed31f905e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Interview de la styliste dans une gare",
+      "previous_keywords": "styliste, interview, gare",
+      "current_label": "Interview de la styliste dans une gare",
+      "current_keywords": "styliste, interview, gare",
+      "visual_label": "Interview de la styliste dans une gare",
+      "visual_keywords": [
+        "styliste",
+        "interview",
+        "gare"
+      ],
+      "review_note": "Même styliste féminine en crème et noir avec mètre jaune et même journaliste masculin en veste aubergine et lunettes. Ils se regardent et parlent au micro dans un hall avec train et quais ; atelier et mannequins retirés. Fichier individuel 4:3 et style peint TCF vérifiés.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-3.png",
+      "sha256": "f611eacae66e217d715e69a5ed3b15f637e09460da3e9a02ec2229de95f6a96c",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Lunettes dans une cuisine",
+      "previous_keywords": "lunettes, cuisine, plan de travail",
+      "current_label": "Lunettes dans une cuisine",
+      "current_keywords": "lunettes, cuisine, plan de travail",
+      "visual_label": "Lunettes dans une cuisine",
+      "visual_keywords": [
+        "lunettes",
+        "cuisine",
+        "plan de travail"
+      ],
+      "review_note": "Une seule paire de lunettes bleues sur le plan de travail d’une cuisine domestique avec évier, cuisinière et placards verts. Le décor de restaurant a été retiré ; aucun sac ni voiture.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-3.png",
+      "sha256": "85eb9e88f7447b7045459b28f684550d915b592d37ff3e4687c32249ba001aaa",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Adolescente jouant au tennis",
+      "previous_keywords": "adolescente, tennis, raquette, court",
+      "current_label": "Adolescente jouant au tennis",
+      "current_keywords": "adolescente, tennis, raquette, court",
+      "visual_label": "Adolescente jouant au tennis",
+      "visual_keywords": [
+        "adolescente",
+        "tennis",
+        "raquette",
+        "court"
+      ],
+      "review_note": "L’adolescente fictive aux cheveux bouclés tient sa raquette sur un court, avec balle et tenue de tennis. Pose et appuis cohérents ; ni tutu de ballet ni matériel de gymnastique.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-3.png",
+      "sha256": "40806cdfdd7ea181d27288506f4298b8561f249252186300559105710b811e55",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Code de matière dans une notice",
+      "previous_keywords": "boîte plastique, notice, code de matière, triangle 5",
+      "current_label": "Code de matière dans une notice",
+      "current_keywords": "boîte plastique, notice, code de matière, triangle 5",
+      "visual_label": "Code de matière dans une notice",
+      "visual_keywords": [
+        "boîte plastique",
+        "notice",
+        "code de matière",
+        "triangle 5"
+      ],
+      "review_note": "Boîte ronde et couvercle sans inscription ; le seul triangle avec le code 5 se trouve sur la notice en papier. Aucun second marquage sur les récipients, fond ivoire libre aux coins.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-2.png",
+      "sha256": "c306e25b6e0256fe773c0821ead75b473adae9624a5578c5b8c0a73849bf3d43",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Élevage de grillons en bacs",
+      "previous_keywords": "grillons, élevage, bacs, insectes",
+      "current_label": "Élevage de grillons en bacs",
+      "current_keywords": "grillons, élevage, bacs, insectes",
+      "visual_label": "Élevage de grillons en bacs",
+      "visual_keywords": [
+        "grillons",
+        "élevage",
+        "bacs",
+        "insectes"
+      ],
+      "review_note": "Bacs d’élevage répétés sur des étagères à l’intérieur, avec grillons bruns et fournitures d’élevage visibles au premier plan. Aucun milieu sauvage ni équipement de laboratoire.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-3.png",
+      "sha256": "037a17a2734d6bedbfef9f2a2d10fbc4154d2f6d2393c72054a38392c22ee19b",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Grillons dans un laboratoire",
+      "previous_keywords": "grillons, laboratoire, microscope, insectes",
+      "current_label": "Grillons dans un laboratoire",
+      "current_keywords": "grillons, laboratoire, microscope, insectes",
+      "visual_label": "Grillons dans un laboratoire",
+      "visual_keywords": [
+        "grillons",
+        "laboratoire",
+        "microscope",
+        "insectes"
+      ],
+      "review_note": "Version reprise : laboratoire sans personnages, avec microscope, verrerie et pipette ; les grillons bruns sont dans une enceinte transparente. Aucun visage caricatural ni décor de prairie.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-2.png",
+      "sha256": "8841a76237d14a7f65c766d45aa5f9740737b8a1baaf4eabb1679307aba6a521",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Site d’une compagnie aérienne",
+      "previous_keywords": "téléphone, site Internet, compagnie aérienne, avion",
+      "current_label": "Site d’une compagnie aérienne",
+      "current_keywords": "téléphone, site Internet, compagnie aérienne, avion",
+      "visual_label": "Site d’une compagnie aérienne",
+      "visual_keywords": [
+        "téléphone",
+        "site Internet",
+        "compagnie aérienne",
+        "avion"
+      ],
+      "review_note": "Même téléphone et mains au café ; toute l’interface affiche la compagnie aérienne avec avion et recherche de vol schématique. Aucun film ni enseigne de cinéma, prix ou date.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-3.png",
+      "sha256": "f512e5e80af9bf107162cbf08b48e645a4e59560085a17772ce826b0651b9545",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Menu physique de restaurant",
+      "previous_keywords": "menu, restaurant, entrées, plats",
+      "current_label": "Menu physique de restaurant",
+      "current_keywords": "menu, restaurant, entrées, plats",
+      "visual_label": "Menu physique de restaurant",
+      "visual_keywords": [
+        "menu",
+        "restaurant",
+        "entrées",
+        "plats"
+      ],
+      "review_note": "Menu ouvert sur la table du café, avec illustrations de plats, rubriques Entrées et Plats et lignes de texte sans prix. Le téléphone et les éléments de cinéma ont entièrement disparu.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-055-metier-pere-lucy-2.png",
+      "sha256": "be552da44723ef2999a8eaeabee473ca2e958e188f8ef2bc3de2eda51cd4a562",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Professeur de musique avec ses élèves",
+      "previous_keywords": "professeur de musique, homme, élèves, guitare, flûte",
+      "current_label": "Professeur de musique avec ses élèves",
+      "current_keywords": "professeur de musique, homme, élèves, guitare, flûte",
+      "visual_label": "Professeur de musique avec ses élèves",
+      "visual_keywords": [
+        "professeur de musique",
+        "homme",
+        "élèves",
+        "guitare",
+        "flûte"
+      ],
+      "review_note": "Un professeur masculin aux longues tresses enseigne à deux élèves avec guitare, flûte, tableau musical et piano. L’interaction pédagogique est claire ; aucun concert de rap.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-055-metier-pere-lucy-3.png",
+      "sha256": "24c97cb3c65cb7dd365d8a121629eb99d0b27666caa47ebd4ef9118a3993ef28",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Directeur de lycée dans son bureau",
+      "previous_keywords": "directeur de lycée, homme, direction, bureau",
+      "current_label": "Directeur de lycée dans son bureau",
+      "current_keywords": "directeur de lycée, homme, direction, bureau",
+      "visual_label": "Directeur de lycée dans son bureau",
+      "visual_keywords": [
+        "directeur de lycée",
+        "homme",
+        "direction",
+        "bureau"
+      ],
+      "review_note": "Un directeur masculin reçoit un visiteur dans un bureau marqué Direction avec dossiers. Le contexte administratif scolaire est distinct d’un cours de musique ou d’une scène de concert.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-3.png",
+      "sha256": "5034284b4b51fdea229cbabfdf42f4c0dda99396b321483cdf3d321834f1aef4",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Affiche de film au cinéma",
+      "previous_keywords": "affiche, cinéma, film, hall",
+      "current_label": "Affiche de film au cinéma",
+      "current_keywords": "affiche, cinéma, film, hall",
+      "visual_label": "Affiche de film au cinéma",
+      "visual_keywords": [
+        "affiche",
+        "cinéma",
+        "film",
+        "hall"
+      ],
+      "review_note": "Affiche encadrée dans un hall de cinéma, avec dessin d’aventure fictif et repère CINÉMA. Aucun ordinateur ni pièce de monnaie, aucun titre de film réel, date ou prix.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-2.png",
+      "sha256": "91a9dde3b84b516ca6295bfe1a22418ee59cf0376cb115566ae08b3572cc3d8e",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Interview d’une styliste en studio de télévision",
+      "previous_keywords": "styliste, journaliste, interview, studio de télévision",
+      "current_label": "Interview d’une styliste en studio de télévision",
+      "current_keywords": "styliste, journaliste, interview, studio de télévision",
+      "visual_label": "Interview d’une styliste en studio de télévision",
+      "visual_keywords": [
+        "styliste",
+        "journaliste",
+        "interview",
+        "studio de télévision"
+      ],
+      "review_note": "Même femme styliste en blouse crème et pantalon sombre, même journaliste masculin à lunettes et veste prune. Ils se regardent et parlent au micro dans un studio avec caméras et projecteurs ; aucun tissu, mannequin ou machine à coudre.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-2.png",
+      "sha256": "0371df1594ff8998c271d3d85160a3380de1131d356bcb28d02b1c144f61f2ab",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Sac de vêtements à la boulangerie",
+      "previous_keywords": "vêtements usés, sac, boulangerie, comptoir",
+      "current_label": "Sac de vêtements à la boulangerie",
+      "current_keywords": "vêtements usés, sac, boulangerie, comptoir",
+      "visual_label": "Sac de vêtements à la boulangerie",
+      "visual_keywords": [
+        "vêtements usés",
+        "sac",
+        "boulangerie",
+        "comptoir"
+      ],
+      "review_note": "La même femme âgée aux cheveux blancs, cardigan rose et jupe brune, remet le sac beige avec le vêtement bleu usé à l’employée derrière le comptoir de pains. Aucun vêtement remplacé par du pain, aucune borne de collecte.",
+      "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-061-vetements-collecte-3.png",
+      "sha256": "608b7e58e2bcd6ca3748cba62b2c6c855ff554417de671144188a8c816c13027",
+      "collection": "TCF",
+      "status": "visually_reviewed",
+      "previous_label": "Sac de vêtements au bureau de poste",
+      "previous_keywords": "vêtements usés, sac, poste, courrier, colis",
+      "current_label": "Sac de vêtements au bureau de poste",
+      "current_keywords": "vêtements usés, sac, poste, courrier, colis",
+      "visual_label": "Sac de vêtements au bureau de poste",
+      "visual_keywords": [
+        "vêtements usés",
+        "sac",
+        "poste",
+        "courrier",
+        "colis"
+      ],
+      "review_note": "La même femme âgée en cardigan rose remet son sac beige et son vêtement bleu usé à une employée au comptoir d’un bureau avec courrier et colis. Les deux femmes se regardent ; aucune borne de collecte, les vêtements restent visibles.",
       "visual_review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
     }
   ]

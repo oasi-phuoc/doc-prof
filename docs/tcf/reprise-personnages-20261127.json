@@ -7838,7 +7838,8 @@
           "replacement_sha256": "c049832db13bfb3dc2ba79ca4be8167e905602a2fa2e96bd35f7cda9f57343f9"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -7870,7 +7871,8 @@
           "replacement_sha256": "e642ba42f751e80bf7da85b4e29f3c3dc4f4f45b66fd6ee5ba9d83a3f46701c6"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -7910,7 +7912,8 @@
           "replacement_sha256": "b011857a5fc455e03dc55601b4f3c4bc1e4d2167199f3b2239f464e22533bdb2"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -7934,7 +7937,8 @@
           "replacement_sha256": "e9c4a50275c897268dc0a1e109d4006c92ec4736f4b5559085ed0c53af076e77"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -7974,7 +7978,8 @@
           "replacement_sha256": "2aa3c2ee0b5537fa38a6adc56d3ff5404fe76d7f7700b92f772ee26d27fcda01"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8014,7 +8019,8 @@
           "replacement_sha256": "9f295f5d70726f3dbe8f453413f52d1c99fbaeee3ef5408a2446151209b7e221"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8054,7 +8060,8 @@
           "replacement_sha256": "fe22162bc1d05ba1ca7f352644525c392cc551ca50761fbcc15769dd51e0edd9"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8086,7 +8093,8 @@
           "replacement_sha256": "37b3f4432f4810ac948825a0c1f9c63bc09e45a2d4d6bb91fd4edf0ec3b96715"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8110,7 +8118,8 @@
           "replacement_sha256": "35d6e95b7bd187f60e12738572112043288e9a90b69ad912fa1a3ca73baa77a6"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8150,7 +8159,8 @@
           "replacement_sha256": "be75756ea85162e53dee30314396fed0327d9963567114c33542dd89de8255e1"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8190,7 +8200,8 @@
           "replacement_sha256": "9afedffd9dc2aaecfcf27e30fc419e0135f1e7ed9607344564b46d446b818da3"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8214,7 +8225,8 @@
           "replacement_sha256": "c50b4e3771e268ae97ab532e8ecfa4a5c7b045b229aa73d103b254330ef2327c"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8254,7 +8266,8 @@
           "replacement_sha256": "765d39edf2df3a5d691259cd122927febf05af2ed574463cbd8b19c2c8e81cfc"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8278,7 +8291,8 @@
           "replacement_sha256": "7c5c5b7df6233d9957f052d13a865fe0d2899fe2555e681529fa5de2bfd591b1"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8302,7 +8316,8 @@
           "replacement_sha256": "c1d1373a9d5a25f4d3307f92e8e05772968133095a661a375297a7735718e4b2"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8326,7 +8341,8 @@
           "replacement_sha256": "2e38f324a92d38e037e2d00ef0564063949ce772dbac698dc52dec732fa25375"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8358,7 +8374,8 @@
           "replacement_sha256": "26f156f82162a1677c7978beef895be9f679a66e68f679f49cde20de917a3135"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8398,7 +8415,8 @@
           "replacement_sha256": "61b93adbf8be157544025ad2f3217ab0a3b1ed52240e960bd3bdcfe8dfa262c6"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8438,7 +8456,8 @@
           "replacement_sha256": "ff2f339585bf5b96c6de35b8dd3f1bcab076b99f1e25b530414936d3981ac3a6"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8478,7 +8497,8 @@
           "replacement_sha256": "c844d0ed797a3f5adef4a645b7931a4e89e689ad767253dc35962a5d281d3b18"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8518,7 +8538,8 @@
           "replacement_sha256": "025f386de7ee5c3e03b7f0b2bcfe121df769f3f701073d397b1260d112bc58be"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8550,7 +8571,8 @@
           "replacement_sha256": "cfa41f47982cf1141f196e7253b3f43348e7af7f451adda748b286b951e799e2"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8590,7 +8612,8 @@
           "replacement_sha256": "aec5288a81b4f0eee0dce4dea166c2f181835cef284c25d85d446ea091436a01"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8614,7 +8637,8 @@
           "replacement_sha256": "c75d71a883e88b70d261e34a1275eb60239cc3ed6716619bbba28e2cfaf8126d"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8638,7 +8662,8 @@
           "replacement_sha256": "c2e47ed06b9011998158e753b61a0ac40817ccef85baa259243127775276104d"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8662,7 +8687,8 @@
           "replacement_sha256": "198023dbc7200409a05bb450340f7e1e3075534334ef4e3d00aa2d77207ed8f2"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8702,7 +8728,8 @@
           "replacement_sha256": "c68ad18fa2b604c49fb11e2dcde21aae93602e12f70c0f3a0b6fd8359de06eee"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8742,7 +8769,8 @@
           "replacement_sha256": "fe48f7635daf3a411869aeecff6c7eb1b43c1a64126965e628d65e284cf02ac5"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8766,7 +8794,8 @@
           "replacement_sha256": "fcf2972890801e98d6e90cfdf84609c074be4d73f9e21b85662763923780f344"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8790,7 +8819,8 @@
           "replacement_sha256": "6fd2b4e63ec9f53971835aeabdfe8f70161b5786e599a6bbfd87ec1d19888953"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8814,7 +8844,8 @@
           "replacement_sha256": "79a0bbdc9ea4e9c48ed884b490f349c0c6fcf877ac979a4f99a74ce8ecf5241a"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8838,7 +8869,8 @@
           "replacement_sha256": "002d4ffde8013d13636fc26011950df801cdba7f3c9cf7c2e1da90da9e33ac4b"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8862,7 +8894,8 @@
           "replacement_sha256": "791c0a78272a848ed850f5be9c13b930ae347d7602d410d867c2b1764b48e4a3"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8894,7 +8927,8 @@
           "replacement_sha256": "c024dbc0367c9d7845a6e7f04c31a45e01592313aa528c0e09fdd487e25345ec"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8918,7 +8952,8 @@
           "replacement_sha256": "004ca6b9ce7ec0ad8cceec5429dd46fecd770aac4336702418b3fb0b80066fac"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8942,7 +8977,8 @@
           "replacement_sha256": "97a5ca08811b536f4ac555718c90abcffd4c12fb3c51b44111c45d97065ed17b"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "hist",
@@ -8966,7 +9002,8 @@
           "replacement_sha256": "99af96672414e59833c6421269c28b0d299baf7123741d98c5f41a44b864e8fc"
         }
       ],
-      "status": "prepared_not_activated"
+      "status": "corrected_active_trio",
+      "activation_register": "docs/tcf/lots-images-20261124/historique-lot01-activation.json"
     },
     {
       "lot": "routes",
@@ -15531,7 +15568,8 @@
     "hist": {
       "review_required": 37,
       "visually_reviewed_images": 71,
-      "prepared_not_activated": 37
+      "prepared_not_activated": 0,
+      "corrected_active_trio": 37
     },
     "routes": {
       "review_required": 13,
@@ -21527,5 +21565,49 @@
       1448,
       1086
     ]
+  },
+  "historical_activation_verification": {
+    "verified_at": "2026-11-29T07:32:27.091227+00:00",
+    "verified_active_trios": 37,
+    "question_keys": [
+      "tcf-a1j-s1-ce-1#8",
+      "tcf-a1j-s3-ce-2#2",
+      "tcf-a1-s1-ce-1#6",
+      "delf-a1v-ce-018#4",
+      "delf-a1v-ce-022#5",
+      "delf-a1v-ce-025#4",
+      "delf-a1v-ce-025#6",
+      "delf-a1v-ce-032#3",
+      "delf-a1v-ce-060#3",
+      "delf-a1v-ce-060#6",
+      "delf-a1s-ce-011#9",
+      "delf-a1s-ce-012#7",
+      "delf-a1s-ce-013#4",
+      "delf-a1s-ce-021#8",
+      "delf-a1s-ce-039#8",
+      "delf-a1s-ce-050#5",
+      "delf-a1s-ce-050#7",
+      "delf-a1-2022-ce-ex4-voisins#5",
+      "tcf-a1-s2-co-3#3",
+      "tcf-a1-tpb-co-4#3",
+      "tcf-ss-a1-s3-co-4#3",
+      "tcf-ss-a1-s5-co-1#2",
+      "tcf-ss-a1-s9-co-1#6",
+      "tcf-ss-a1-s16-co-1#1",
+      "tcf-ss-a1-s28-co-3#9",
+      "tcf-ss-a1-s34-co-2#1",
+      "tcf-ss-a1-s34-co-2#2",
+      "tcf-ss-a1-s36-co-2#6",
+      "tcf-ss-a1-s36-co-4#2",
+      "tcf-ss-a1-s37-co-4#8",
+      "tcf-ss-a1-s39-co-2#2",
+      "tcf-ss-a1-s42-co-1#3",
+      "tcf-ss-a1-s42-co-1#10",
+      "tcf-ss-a1-s44-co-3#8",
+      "tcf-ss-a1-s44-co-3#10",
+      "tcf-ss-a1-s45-co-1#6",
+      "tcf-ss-a1-s49-co-2#5"
+    ],
+    "method": "Les trois choix actifs ont été rapprochés des chemins de remplacement et des registres d’activation historiques ; aucun fichier, texte, réponse ou MP3 changé."
   }
 }

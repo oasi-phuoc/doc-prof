@@ -6,16 +6,14 @@ Demande : terminer les **21 candidats DELF Actif**, puis les **261 trios histori
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [DELF — reliquat final](delf-final21-preparation.json) | 21 | 21 | 21 | 21 | 50 | 0 |
 | [Historique — lot 1](historique-lot01-preparation.json) | 100 | 100 | 100 | 100 | 345 | 0 |
-| [Historique — lot 2](historique-lot02-preparation.json) | 100 | 0 | 59 | 100 | 182 | 87 |
-| [Historique — lot 3](historique-lot03-preparation.json) | 61 | 0 | 0 | 61 | 4 | 176 |
+| [Historique — lot 2](historique-lot02-preparation.json) | 100 | 100 | 100 | 100 | 265 | 0 |
+| [Historique — lot 3](historique-lot03-preparation.json) | 61 | 61 | 61 | 61 | 131 | 0 |
 
-**Reste : 0 candidat DELF et 161 trios historiques.** Les briefs et les images publiées d’un lot incomplet ne sont pas comptés comme des trios activés.
+**Tous les lots sont terminés et activés : zéro candidat DELF et zéro trio historique restant.** Chaque choix dispose de son fichier image individuel ; les trois réponses ne sont jamais regroupées dans un panneau. Les deux derniers lots ont passé le contrôle de 161 questions et de 396 PNG natifs 1448 × 1086. [Vérification finale](verification-finale-20261129.json).
 
 **Reprise prioritaire — question 39.** Les trois nouvelles scènes du rayon frais ont été comparées. Les portes, les caisses et la profondeur du magasin permettent de distinguer les emplacements. Les frigos sont intégrés aux rayons et les passages restent dégagés. Le trio est actif dans le premier lot. [Preuves de la reprise](reprise-question39.json).
 
-**Reprise des personnages et du comptoir.** Le comptoir de l’office du tourisme masque les chaussures de l’employé. La comparaison de 10 lots a signalé 97 trios. 60 trios actifs utilisent les nouvelles versions et 37 trios historiques redessinés sont prêts. 178 illustrations ont été redessinées et contrôlées. Les 4 scènes de table corrigées ont été vérifiées dans le catalogue audio. [Questions et versions](../reprise-personnages-20261127.json).
-
-**Génération suspendue par le quota du service.** Réouverture annoncée le 28/11/2026 à 21 h 37 min 40 s, heure suisse. [Réponse du service et demandes concernées](generation-blocker-20261128.json). Les revues déjà terminées sont conservées ; aucun lot incomplet n’est activé.
+**Reprise des personnages et du comptoir.** Le comptoir de l’office du tourisme masque les chaussures de l’employé. La comparaison de 10 lots a signalé 97 trios. Les nouvelles versions sont actives dans les 97 trios concernés. 178 illustrations ont été redessinées et contrôlées. Les 4 scènes de table corrigées ont été vérifiées dans le catalogue audio. [Questions et versions](../reprise-personnages-20261127.json).
 
 Les 21 derniers DELF ont été activés avec 50 nouveaux PNG natifs 1448 × 1086 et 13 images réutilisées. Les objets ont un fond ivoire contrôlé par mesure. Les variantes relationnelles partagent leur sujet et leur cadrage. Les propositions trop photographiques ont été reprises et leurs sources conservées dans le dossier de preuves.
 
