@@ -151,4 +151,19 @@ Ces supports portent une information exacte. Les produire avec du texte affiché
 
 Pour les cadrans, la grande aiguille avance de 6° par minute et la petite de 30° par heure, plus 0,5° par minute. À 8 h 30, la petite aiguille est à mi-chemin entre 8 et 9. À 15 h 45, elle est proche du 4 et la grande est sur le 9. Midi et minuit ont le même cadran à douze heures. Leur écriture et le contexte les distinguent.
 
+## Lexique illustré A1
+
+Chaque image correspond à une carte de vocabulaire. Les horaires et les durées restent lisibles à l’impression. Les fichiers ci-dessous sont individuels en 4:3.
+
+| Mot ou expression | Fichier | Repère visible |
+|---|---|---|
+| une aiguille | `lexique/aiguille.webp` | La flèche pointe vers la grande aiguille du cadran. |
+| un quart d’heure | `lexique/quart-d-heure.webp` | Un secteur de 90° représente 15 minutes. |
+| une demi-heure | `lexique/demi-heure.webp` | Un demi-cercle représente 30 minutes. |
+| le début | `lexique/debut-du-cours.webp` | La flèche marque le premier horaire, à 8 h 30. |
+| la fin | `lexique/fin-du-cours.webp` | La flèche marque le deuxième horaire, à 10 h. |
+| un retard | `lexique/retard.webp` | Deux cases comparent l’heure prévue et l’heure d’arrivée. |
+| le rez-de-chaussée | `lexique/rez-de-chaussee.webp` | La flèche désigne le niveau 0, avec la porte qui donne sur l’extérieur. |
+| le premier étage | `lexique/premier-etage.webp` | La flèche désigne le niveau 1, au-dessus de l’entrée. |
+
 [Suivi](avancement.md) · [Programme détaillé](programme.md)

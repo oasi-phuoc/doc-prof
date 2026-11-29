@@ -121,6 +121,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
         .map((word) => ({
           id: `${id}-${word.label}`, label: word.label, clue: word.clue,
           image: recall && word.pending ? undefined : word.image,
+          imageAlt: word.imageAlt,
         }))
       return { instruction: recall ? 'Retrouvez chaque mot à l’aide de l’image ou de sa définition.' : instruction, items: grammarWordCards(entries, recall) }
     }

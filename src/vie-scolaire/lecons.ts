@@ -9,6 +9,9 @@ function clock(time: string, caption: string, description: string) {
 function object(label: string, clue: string, path: string): SchoolWord {
   return { label, clue, image: `/lib/images/vocabulaire/ecole-bureau/${path}.webp` }
 }
+function illustratedWord(label: string, clue: string, path: string, imageAlt: string): SchoolWord {
+  return { label, clue, image: `/lib/images/vie-scolaire/lexique/${path}.webp`, imageAlt }
+}
 const Regles = [
   picture('reglement/attendre-son-tour', 'Je lève la main et j’attends.'),
   picture('reglement/ecouter-un-camarade', 'J’écoute la personne qui parle.'),
@@ -216,11 +219,14 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'Il est dix heures et quart. Écris l’heure en chiffres.', answer: '10 h 15.', explanation: 'Un quart d’heure correspond à 15 minutes.' },
     words: [
       { label: 'une horloge', clue: 'Elle indique l’heure au mur.', image: '/lib/images/vocabulaire/heure-horloge/horloge.webp' },
-      word('une aiguille', 'Une tige qui tourne sur le cadran.'),
+      illustratedWord('une aiguille', 'Une tige qui tourne sur le cadran.', 'aiguille',
+        'Une flèche montre la tige longue du cadran.'),
       word('midi', 'Le milieu de la journée.', Heures[5]),
       word('minuit', 'Le moment où commence une nouvelle journée.', Heures[6]),
-      word('un quart d’heure', 'Une durée de 15 minutes.'),
-      word('une demi-heure', 'Une durée de 30 minutes.'),
+      illustratedWord('un quart d’heure', 'Une durée de 15 minutes.', 'quart-d-heure',
+        'La zone entre le haut et la droite du cadran est colorée. Elle couvre 15 minutes.'),
+      illustratedWord('une demi-heure', 'Une durée de 30 minutes.', 'demi-heure',
+        'Tout le côté droit du cadran est coloré. Il couvre 30 minutes.'),
     ],
     completion: [
       blank('La grande aiguille indique les ___.', 'minutes', 'jours', 'étages', 'La grande aiguille montre les minutes passées après l’heure.'),
@@ -258,10 +264,13 @@ const a1Lessons: readonly SchoolLesson[] = [
     practice: { prompt: 'La pause finit à 10 h 15. À quelle heure faut-il revenir ?', answer: 'À 10 h 15.', explanation: 'L’heure de fin de la pause indique quand le cours reprend.' },
     words: [
       word('un emploi du temps', 'Un tableau avec les jours, heures et cours.', Horaires[0], true),
-      word('le début', 'Le moment où le cours commence.'),
-      word('la fin', 'Le moment où le cours se termine.'),
+      illustratedWord('le début', 'Le moment où le cours commence.', 'debut-du-cours',
+        'Le cours dure de 8 h 30 à 10 h. La flèche indique 8 h 30.'),
+      illustratedWord('la fin', 'Le moment où le cours se termine.', 'fin-du-cours',
+        'Le cours dure de 8 h 30 à 10 h. La flèche indique 10 h.'),
       word('la pause', 'Un moment court sans cours.', Horaires[2], true),
-      word('un retard', 'Une arrivée après l’heure prévue.'),
+      illustratedWord('un retard', 'Une arrivée après l’heure prévue.', 'retard',
+        'L’heure prévue est 8 h 30. La personne arrive à 8 h 45.'),
       word('prévenir', 'Donner une information à quelqu’un avant ou dès que possible.', Horaires[3], true),
     ],
     completion: [
@@ -296,8 +305,10 @@ const a1Lessons: readonly SchoolLesson[] = [
     example: 'La salle 12 est au premier étage. Après l’escalier, tourne à droite. La salle est près de la bibliothèque.',
     practice: { prompt: 'La salle est près de la bibliothèque. Quel lieu t’aide à la trouver ?', answer: 'La bibliothèque.', explanation: 'La bibliothèque sert de repère pour trouver la salle.' },
     words: [
-      word('le rez-de-chaussée', 'Le niveau de l’entrée.'),
-      word('le premier étage', 'Le niveau juste au-dessus de l’entrée.'),
+      illustratedWord('le rez-de-chaussée', 'Le niveau de l’entrée.', 'rez-de-chaussee',
+        'La flèche montre le niveau 0. La porte d’entrée donne directement sur ce niveau.'),
+      illustratedWord('le premier étage', 'Le niveau juste au-dessus de l’entrée.', 'premier-etage',
+        'La flèche montre le niveau 1. L’escalier monte à ce niveau depuis l’entrée.'),
       word('le secrétariat', 'Le bureau où je peux demander des informations.', Lieux[1], true),
       word('une salle', 'Une pièce où un groupe suit un cours.', Lieux[0], true),
       word('la bibliothèque', 'Le lieu où lire ou emprunter un livre.', Lieux[2], true),

@@ -45,6 +45,8 @@ Dix scènes ont été reprises après relecture des mains, des bras et de leurs 
 
 Les 35 scènes réutilisées ont été relues. 15 ont été remplacées par des illustrations propres aux fiches pour montrer le matériel, les lieux et les gestes attendus. Les mains, les bras et les appuis ont été contrôlés en grand format.
 
+Le lexique A1 dispose de 8 nouveaux visuels, avec 8 schémas. Les illustrations des gestes du quotidien sont en cours de production. Les cartes ajoutées disposent d’un texte alternatif descriptif. [Inventaire des visuels](images-a-produire.md#lexique-illustré-a1)
+
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 
 Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)

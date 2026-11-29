@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9443,
-    "visually_reviewed": 5892,
+    "total": 9451,
+    "visually_reviewed": 5900,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 64,
+      "Vie scolaire": 72,
       "Vocabulaire": 2226
     }
   },
@@ -164487,6 +164487,173 @@
         "classe"
       ],
       "review_note": "Scène créée pour la fiche de Vie scolaire et comparée aux références ClairFLE validées. Action, anatomie et appuis vérifiés en grand format. Original individuel 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/aiguille.webp",
+      "sha256": "d5e1cb361e68ab94bc55cee6df5f4999bb6caf3f49287fe0a3c42e89742f79de",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche désigne une aiguille sur un cadran",
+      "current_keywords": "cadran aiguille horloge flèche graduations chiffres",
+      "visual_label": "Une flèche désigne une aiguille sur un cadran",
+      "visual_keywords": [
+        "cadran",
+        "aiguille",
+        "horloge",
+        "flèche",
+        "graduations",
+        "chiffres"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/quart-d-heure.webp",
+      "sha256": "64bc43acb2e1d78601be231e7d7b5f09a63cc1420981bf9292c4854a80b7237e",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un secteur de 15 minutes sur un cadran",
+      "current_keywords": "cadran durée temps minutes secteur 15 minutes quart d’heure",
+      "visual_label": "Un secteur de 15 minutes sur un cadran",
+      "visual_keywords": [
+        "cadran",
+        "durée",
+        "temps",
+        "minutes",
+        "secteur",
+        "15 minutes",
+        "quart d’heure"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/demi-heure.webp",
+      "sha256": "c35fe320ec482b9728b429a812f55cd5bb4037cb80c6b3d2420a818839e9134f",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un secteur de 30 minutes sur un cadran",
+      "current_keywords": "cadran durée temps minutes secteur 30 minutes demi-heure",
+      "visual_label": "Un secteur de 30 minutes sur un cadran",
+      "visual_keywords": [
+        "cadran",
+        "durée",
+        "temps",
+        "minutes",
+        "secteur",
+        "30 minutes",
+        "demi-heure"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/debut-du-cours.webp",
+      "sha256": "dd43ad2f38bf72fa8bae3ffec5611460a8a52a124d687db5a51983026e2d198a",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche marque le début d’un cours sur une frise",
+      "current_keywords": "cours frise horaire heure flèche début 8 h 30",
+      "visual_label": "Une flèche marque le début d’un cours sur une frise",
+      "visual_keywords": [
+        "cours",
+        "frise",
+        "horaire",
+        "heure",
+        "flèche",
+        "début",
+        "8 h 30"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/fin-du-cours.webp",
+      "sha256": "d970f89e993ba1cb46a8d406f9c8a5c12f9672300a028e669395c4ac51af3f84",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche marque la fin d’un cours sur une frise",
+      "current_keywords": "cours frise horaire heure flèche fin 10 h",
+      "visual_label": "Une flèche marque la fin d’un cours sur une frise",
+      "visual_keywords": [
+        "cours",
+        "frise",
+        "horaire",
+        "heure",
+        "flèche",
+        "fin",
+        "10 h"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/retard.webp",
+      "sha256": "5dbf22347a00f7e6011feee81e1ac123c1a21b5da2da06221b983bef14decbab",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Heure prévue à 8 h 30 et arrivée à 8 h 45",
+      "current_keywords": "heure prévue arrivée horaire retard flèche 8 h 30 8 h 45",
+      "visual_label": "Heure prévue à 8 h 30 et arrivée à 8 h 45",
+      "visual_keywords": [
+        "heure prévue",
+        "arrivée",
+        "horaire",
+        "retard",
+        "flèche",
+        "8 h 30",
+        "8 h 45"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/rez-de-chaussee.webp",
+      "sha256": "07be29b2c2cabaff309f030cfee1ca09f707f9a80dc4fe6e03870edaf31ea3d7",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche désigne le niveau de la porte d’entrée",
+      "current_keywords": "bâtiment rez-de-chaussée étage porte niveau flèche escalier",
+      "visual_label": "Une flèche désigne le niveau de la porte d’entrée",
+      "visual_keywords": [
+        "bâtiment",
+        "rez-de-chaussée",
+        "étage",
+        "porte",
+        "niveau",
+        "flèche",
+        "escalier"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/premier-etage.webp",
+      "sha256": "1f6336f9230af9717987663832f6816c12b642c8bd15556f93180928cea73b1e",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une flèche désigne l’étage au-dessus de la porte",
+      "current_keywords": "bâtiment étage premier étage porte escalier niveau flèche",
+      "visual_label": "Une flèche désigne l’étage au-dessus de la porte",
+      "visual_keywords": [
+        "bâtiment",
+        "étage",
+        "premier étage",
+        "porte",
+        "escalier",
+        "niveau",
+        "flèche"
+      ],
+      "review_note": "Lexique A1 de Vie scolaire. Géométrie, valeurs et contraste du schéma contrôlés. Image individuelle 4:3, WebP sans perte."
     }
   ]
 }
