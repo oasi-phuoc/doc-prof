@@ -4,8 +4,8 @@
   "scope": "Toutes les images de la galerie. La revue est en cours pour le TCF et les nouveaux visuels de Vie scolaire.",
   "policy": "Décrire uniquement ce qui est visible. Exclure les questions, distracteurs, transcriptions, identifiants et thèmes pédagogiques de réemploi.",
   "progress": {
-    "total": 9474,
-    "visually_reviewed": 5923,
+    "total": 9487,
+    "visually_reviewed": 5936,
     "pending": 0,
     "not_started": 3551,
     "by_collection": {
@@ -15,7 +15,7 @@
       "Jeux et interactif": 106,
       "Logique": 952,
       "TCF": 5682,
-      "Vie scolaire": 95,
+      "Vie scolaire": 108,
       "Vocabulaire": 2226
     }
   },
@@ -165133,6 +165133,267 @@
         "prévision"
       ],
       "review_note": "Lexique A2 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/note.webp",
+      "sha256": "a96fbe7663d26e227ddaad32abcdf380fb6263981c709329d13e3e92c7621a3c",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un test corrigé porte le résultat 5 sur 6",
+      "current_keywords": "test résultat note 5 sur 6 correction coche",
+      "visual_label": "Un test corrigé porte le résultat 5 sur 6",
+      "visual_keywords": [
+        "test",
+        "résultat",
+        "note",
+        "5 sur 6",
+        "correction",
+        "coche"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/rattrapage.webp",
+      "sha256": "4b61d629e7d2965e068679d696314431648aa7d5295dc51a3a486d57f34b4453",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une seconde épreuve apparaît après une épreuve manquée",
+      "current_keywords": "épreuve lundi vendredi seconde chance examen flèche",
+      "visual_label": "Une seconde épreuve apparaît après une épreuve manquée",
+      "visual_keywords": [
+        "épreuve",
+        "lundi",
+        "vendredi",
+        "seconde chance",
+        "examen",
+        "flèche"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/delai.webp",
+      "sha256": "08e740d9fb8bdff5acd5715dc9a931dca4eea7a78a4e0a1ffc410d6c72685f18",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Sept jours entre la demande et la réponse attendue",
+      "current_keywords": "dates 10 juin 17 juin sept jours demande réponse",
+      "visual_label": "Sept jours entre la demande et la réponse attendue",
+      "visual_keywords": [
+        "dates",
+        "10 juin",
+        "17 juin",
+        "sept jours",
+        "demande",
+        "réponse"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/fait.webp",
+      "sha256": "029f3b5f9f80e3c05d248a44d7ab927e734308529540ea903ecb3b9e393ad516",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Trois chaises à compter avec une phrase vérifiable",
+      "current_keywords": "chaises compter trois phrase nombre 3",
+      "visual_label": "Trois chaises à compter avec une phrase vérifiable",
+      "visual_keywords": [
+        "chaises",
+        "compter",
+        "trois",
+        "phrase",
+        "nombre",
+        "3"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/avis.webp",
+      "sha256": "2a5938a95804da073f8fb4776b64bb1e19b2be1d867491465c35448eeaa3e916",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne dit ce qu’elle pense de trois chaises",
+      "current_keywords": "chaises phrase bulle opinion beau trois",
+      "visual_label": "Une personne dit ce qu’elle pense de trois chaises",
+      "visual_keywords": [
+        "chaises",
+        "phrase",
+        "bulle",
+        "opinion",
+        "beau",
+        "trois"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/besoin.webp",
+      "sha256": "33bdce47e67c275a1aa7a548358deb2de7dc24ad21da78da65ded247d0c9c917",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une phrase explique pourquoi les lunettes sont nécessaires",
+      "current_keywords": "lunettes lire tableau vision phrase bulle",
+      "visual_label": "Une phrase explique pourquoi les lunettes sont nécessaires",
+      "visual_keywords": [
+        "lunettes",
+        "lire",
+        "tableau",
+        "vision",
+        "phrase",
+        "bulle"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/raison.webp",
+      "sha256": "93574fa4e60e44f0e54a611f37f505e5b26b37c55950842dc877e0b08d832929",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Le froid explique pourquoi une personne ferme la fenêtre",
+      "current_keywords": "fenêtre fermer froid pourquoi explication phrases",
+      "visual_label": "Le froid explique pourquoi une personne ferme la fenêtre",
+      "visual_keywords": [
+        "fenêtre",
+        "fermer",
+        "froid",
+        "pourquoi",
+        "explication",
+        "phrases"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/reformuler.webp",
+      "sha256": "f2434ad9766e75ee1cce650484915166e7072a13ae4e5efe5b2d1de2bedd90ee",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La même annulation de cours expliquée en deux phrases",
+      "current_keywords": "cours annulation aujourd’hui flèche bulles phrases",
+      "visual_label": "La même annulation de cours expliquée en deux phrases",
+      "visual_keywords": [
+        "cours",
+        "annulation",
+        "aujourd’hui",
+        "flèche",
+        "bulles",
+        "phrases"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/budget.webp",
+      "sha256": "2ec2ef574892428284cf2082ee73a036e59dd162d3613aec766741ea26797d25",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un portefeuille avec une somme disponible de 30 CHF",
+      "current_keywords": "portefeuille argent 30 CHF somme disponible francs montant",
+      "visual_label": "Un portefeuille avec une somme disponible de 30 CHF",
+      "visual_keywords": [
+        "portefeuille",
+        "argent",
+        "30 CHF",
+        "somme disponible",
+        "francs",
+        "montant"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/trajet.webp",
+      "sha256": "752b63d63e47ff46e604cfe054fa394db4a986d3ab4a6db5aca96d340a55d677",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un plan montre le chemin entre l’école et le musée",
+      "current_keywords": "plan école musée chemin direction rues flèche",
+      "visual_label": "Un plan montre le chemin entre l’école et le musée",
+      "visual_keywords": [
+        "plan",
+        "école",
+        "musée",
+        "chemin",
+        "direction",
+        "rues",
+        "flèche"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/autorisation.webp",
+      "sha256": "2c3ddece26aeecf834908f1a52d6644a17ec28cfbd96e08bb8d39ecbedf66e89",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Un accord écrit pour la sortie avec une signature",
+      "current_keywords": "document sortie accord signature coche papier",
+      "visual_label": "Un accord écrit pour la sortie avec une signature",
+      "visual_keywords": [
+        "document",
+        "sortie",
+        "accord",
+        "signature",
+        "coche",
+        "papier"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/reporter.webp",
+      "sha256": "dc63e1fe0de5c5ab2aa4096150acf4c027673296697b6b3ea4fff014c8513fc5",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "La date du 12 juin est remplacée par le 19 juin",
+      "current_keywords": "calendrier date 12 juin 19 juin date barrée flèche",
+      "visual_label": "La date du 12 juin est remplacée par le 19 juin",
+      "visual_keywords": [
+        "calendrier",
+        "date",
+        "12 juin",
+        "19 juin",
+        "date barrée",
+        "flèche"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
+    },
+    {
+      "path": "/lib/images/vie-scolaire/lexique/justifier.webp",
+      "sha256": "a885f55df9c75a7eba10171f48051c17551b6e1a33980bd322d65d85f85f8536",
+      "collection": "Vie scolaire",
+      "status": "visually_reviewed",
+      "previous_label": "",
+      "previous_keywords": "",
+      "current_label": "Une personne explique que le bus coûte moins cher",
+      "current_keywords": "bus choix prix moins cher bulle raison",
+      "visual_label": "Une personne explique que le bus coûte moins cher",
+      "visual_keywords": [
+        "bus",
+        "choix",
+        "prix",
+        "moins cher",
+        "bulle",
+        "raison"
+      ],
+      "review_note": "Lexique B1 de Vie scolaire. Données, français simple et contraste contrôlés. Image individuelle 4:3, WebP sans perte."
     }
   ]
 }

@@ -49,6 +49,8 @@ Le lexique A1 dispose de 12 nouveaux visuels, avec 8 schémas et 4 illustrations
 
 Les 54 cartes A2 sont illustrées. Les 25 compléments associent 15 schémas, 4 scènes peintes et 6 visuels réutilisés. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique A2](images-a-produire.md#lexique-illustré-a2)
 
+Les 18 cartes B1 sont illustrées. Les 14 compléments associent 13 schémas et un visuel réutilisé. Les 126 cartes A1–B1 sont illustrées en mode découverte. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique B1](images-a-produire.md#lexique-illustré-b1)
+
 Le contrôle du générateur couvre les 133 activités, les deux formats des 57 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 liens audio ont été vérifiés sur le site.
 
 Les 57 enregistrements, soit 29 min 20 s, ont été analysés avec Whisper large-v3 en français. Le texte reconnu a été comparé aux transcriptions des fiches et aux réponses des 144 QCM et 130 affirmations de Vrai ou faux. Les passages sautés par la reconnaissance ont été analysés à nouveau à partir du son après l’annonce. L’écoute en classe reste à faire. [Banque CO](../../src/vie-scolaire/audios.json)

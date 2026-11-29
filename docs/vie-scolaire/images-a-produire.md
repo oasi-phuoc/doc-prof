@@ -200,4 +200,23 @@ Chaque image correspond à une carte de vocabulaire. Les horaires et les durées
 | réserver | [Catalogue](../../public/lib/images/tcf/qcm-audit/qcm-delf100-reservation-en-ligne.png) | Une personne utilise son ordinateur. Le curseur est sur un bouton avec un billet, sous le dessin d’un livre. |
 | la météo | [schéma](../../public/lib/images/vie-scolaire/lexique/meteo.webp) | À Sion, un soleil indique du beau temps pour demain. La température annoncée est de 18 degrés. |
 
+## Lexique illustré B1
+
+| Mot ou expression | Visuel | Repère sur l’image |
+|---|---|---|
+| une épreuve | [Catalogue](../../public/lib/images/tcf/qcm-audit/vocab-examen.webp) | Des élèves écrivent chacun sur une feuille à leur place. Une surveillante est debout dans la salle. |
+| une note | [schéma](../../public/lib/images/vie-scolaire/lexique/note.webp) | Sur une feuille de test, un cadre met en évidence le résultat 5 sur 6. |
+| un rattrapage | [schéma](../../public/lib/images/vie-scolaire/lexique/rattrapage.webp) | Une épreuve manquée le lundi est suivie d’une nouvelle épreuve le vendredi. |
+| un délai | [schéma](../../public/lib/images/vie-scolaire/lexique/delai.webp) | La demande est reçue le 10 juin. La réponse est attendue le 17 juin. Il y a sept jours entre les deux dates. |
+| un fait | [schéma](../../public/lib/images/vie-scolaire/lexique/fait.webp) | On voit exactement trois chaises. La phrase dit « Il y a 3 chaises. » |
+| un avis | [schéma](../../public/lib/images/vie-scolaire/lexique/avis.webp) | Une personne dit « Je trouve ces chaises belles. » Trois chaises sont dessinées au-dessus. |
+| un besoin | [schéma](../../public/lib/images/vie-scolaire/lexique/besoin.webp) | Une paire de lunettes accompagne la phrase « Sans lunettes, je ne lis pas le tableau. » |
+| une raison | [schéma](../../public/lib/images/vie-scolaire/lexique/raison.webp) | À la question « Pourquoi je ferme la fenêtre ? », la réponse est « Il fait froid. » |
+| reformuler | [schéma](../../public/lib/images/vie-scolaire/lexique/reformuler.webp) | Les phrases « Le cours d’aujourd’hui est annulé. » et « Aujourd’hui, il n’y a pas de cours. » disent la même chose. |
+| un budget | [schéma](../../public/lib/images/vie-scolaire/lexique/budget.webp) | Un portefeuille accompagne la mention « Somme disponible » et le montant de 30 CHF. |
+| le trajet | [schéma](../../public/lib/images/vie-scolaire/lexique/trajet.webp) | Un trait part de l’école, tourne deux fois et arrive devant le musée. |
+| une autorisation | [schéma](../../public/lib/images/vie-scolaire/lexique/autorisation.webp) | Un document signé porte la phrase « J’accepte la sortie. » |
+| reporter | [schéma](../../public/lib/images/vie-scolaire/lexique/reporter.webp) | L’ancienne date du 12 juin est barrée. La nouvelle date est le 19 juin. |
+| justifier | [schéma](../../public/lib/images/vie-scolaire/lexique/justifier.webp) | À côté d’un dessin de bus, une personne explique qu’elle choisit le bus car il coûte moins cher. |
+
 [Suivi](avancement.md) · [Programme détaillé](programme.md)
