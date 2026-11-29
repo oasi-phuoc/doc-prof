@@ -5575,40 +5575,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Livre qui s’ouvre dans la carte » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-carnet/etape-9-preparer-les-decoupes.webp",
+        "alt": "Le rectangle beige est plié en deux pour former les pages."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Livre qui s’ouvre dans la carte » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-carnet/etape-10-fixer-le-motif.webp",
+        "alt": "Les deux moitiés beiges recouvrent les côtés du pont. Les plis du milieu coïncident."
       },
       {
-        "brief": "Fin du décor de « Livre qui s’ouvre dans la carte ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-carnet/etape-11-ajouter-le-detail.webp",
+        "alt": "Trois petits traits sont dessinés sur chaque page, sans toucher le pli."
       },
       {
-        "brief": "Même carte « Livre qui s’ouvre dans la carte » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-carnet/etape-12-realisation-terminee.webp",
+        "alt": "La carte ouverte déplie le petit livre beige. Les traits de crayon restent de part et d’autre du pli."
       }
     ]
   },
@@ -5721,40 +5733,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Chalet à toit qui monte » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-toit/etape-9-preparer-les-decoupes.webp",
+        "alt": "Le rectangle rouge et les deux triangles bruns sont préparés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Chalet à toit qui monte » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-toit/etape-10-fixer-le-motif.webp",
+        "alt": "Le toit rouge est plié au sommet du pont. Ses deux pans couvrent les deux côtés."
       },
       {
-        "brief": "Fin du décor de « Chalet à toit qui monte ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-toit/etape-11-ajouter-le-detail.webp",
+        "alt": "Les deux triangles bruns restent à plat au pied du toit."
       },
       {
-        "brief": "Même carte « Chalet à toit qui monte » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-toit/etape-12-realisation-terminee.webp",
+        "alt": "Le toit rouge se soulève au milieu de la carte. Ses deux pans sont visibles."
       }
     ]
   },
