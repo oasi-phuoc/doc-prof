@@ -1,0 +1,112 @@
+{
+  "id": "qcm-hist3-026-journaliste-hotel-1",
+  "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même journaliste masculin fictif à la peau claire, silhouette ronde et petite, coupe courte argentée sur une tempe et manteau bordeaux. Micro de reportage anonyme, quelques personnes attendent près du bâtiment. Journaliste devant le porche de l’hôtel. Porte tournante ou réception et chariot à bagages visibles derrière l’entrée. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+  ],
+  "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
+  "job_spec": {
+    "id": "qcm-hist3-026-journaliste-hotel-1",
+    "desc": "Journaliste devant le porche de l’hôtel. Porte tournante ou réception et chariot à bagages visibles derrière l’entrée.",
+    "type": "Scène",
+    "seed": null,
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-026-journaliste-hotel-1.png",
+    "refs": [
+      "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même journaliste masculin fictif à la peau claire, silhouette ronde et petite, coupe courte argentée sur une tempe et manteau bordeaux. Micro de reportage anonyme, quelques personnes attendent près du bâtiment. Journaliste devant le porche de l’hôtel. Porte tournante ou réception et chariot à bagages visibles derrière l’entrée.",
+    "status": "pending_generation",
+    "question_key": "delf-a2-2021-co-ex2-09#5",
+    "choice": 1
+  },
+  "question_context": {
+    "key": "delf-a2-2021-co-ex2-09#5",
+    "bank": "src/tcf/content/a1-a2/co.json",
+    "exercise": "delf-a2-2021-co-ex2-09",
+    "question": 5,
+    "level": "A1-A2",
+    "source": "Je me trouve maintenant à l’entrée de l’hôtel. Beaucoup de gens sont venus attendre la star. Certains sont là depuis 5 h du matin, comme Michel et son frère.",
+    "source_sha256": "fd241e65f3d7b8f4d344116b83c9dc7b143b781f6760419d71a081cf493f1fc7",
+    "semantic_sha256": "ccb70cb8478d8f00dd5d4739180488e55e229a9bb1871ff9bedd59ee08e1b6a3",
+    "audio": "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_09-2.mp3",
+    "audio_sha256": "6c1b28705436fef6a97fecbfbc21d3fa2ad24bc5c10e06570cc55761ae30c828",
+    "question_snapshot": {
+      "enonce": "Où se trouve le journaliste ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "À l'entrée de l'hôtel",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "À la sortie du théâtre"
+        },
+        {
+          "id": "c",
+          "texte": "Devant la mairie"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "À l'entrée de l'hôtel"
+        }
+      },
+      "audio": 2
+    },
+    "prior_context_review": {
+      "key": "delf-a2-2021-co-ex2-09#5",
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "delf-a2-2021-co-ex2-09",
+      "question": 5,
+      "enonce": "Où se trouve le journaliste ?",
+      "labels": [
+        "À l'entrée de l'hôtel",
+        "À la sortie du théâtre",
+        "Devant la mairie"
+      ],
+      "status": "artwork_needed_contextual_locations",
+      "source_sha256": "fd241e65f3d7b8f4d344116b83c9dc7b143b781f6760419d71a081cf493f1fc7",
+      "audio": "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_09-2.mp3",
+      "review_index": 682,
+      "semantic_sha256": "ccb70cb8478d8f00dd5d4739180488e55e229a9bb1871ff9bedd59ee08e1b6a3",
+      "reviewed": true,
+      "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
+      "reason": "Le lieu, la position et les éventuels objets repères doivent être représentés ensemble. Une image du seul meuble ou du seul bâtiment ne suffit pas pour une relation spatiale.",
+      "brief": {
+        "context_question": "Où se trouve le journaliste ?",
+        "choices_to_illustrate": [
+          "À l'entrée de l'hôtel",
+          "À la sortie du théâtre",
+          "Devant la mairie"
+        ],
+        "source_bank": "src/tcf/content/a1-a2/co.json",
+        "source_exercise": "delf-a2-2021-co-ex2-09",
+        "source_question": 5,
+        "source_sha256": "fd241e65f3d7b8f4d344116b83c9dc7b143b781f6760419d71a081cf493f1fc7",
+        "constraints": [
+          "Relire la source complète liée avant génération et identifier précisément le sujet/objet du récit.",
+          "Trois illustrations distinctes ; mêmes objets et repères quand la relation spatiale change.",
+          "Style peint semi-réaliste validé, contours fins, paysage 4:3 exact, sujets entiers.",
+          "Réutiliser les images existantes seulement si le sens entier correspond ; aucune activation partielle.",
+          "Pas de prix, dates, jours ou mois ; pas de propriété privée ou de lien familial déduit de l’apparence.",
+          "Revue visuelle et corrigé synchronisé avant toute activation."
+        ]
+      }
+    }
+  },
+  "source_sha256": "d5e9c5ab2b71474ba5093215312dc27d0cfe16bdef79d6d4530736616cad75f7",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "rejected",
+  "original_bytes_preserved": true,
+  "rejection_reason": "Le décor ressemble à une mairie et ne rend pas explicite l’entrée d’un hôtel ; reprendre avec façade d’hôtel identifiable, réception et bagages."
+}
