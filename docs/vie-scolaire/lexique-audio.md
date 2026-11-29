@@ -1,6 +1,8 @@
 # Vie scolaire · lexique à écouter
 
-Ces mots peuvent accompagner les images du lexique, la répétition et la reconnaissance orale. Les enregistrements de consigne donnent une action à faire avant l’exercice. Les dialogues et annonces sont dans le registre de compréhension orale. [Inventaire des pistes](inventaire-audios.md)
+Le bouton **Écouter** accompagne 54 cartes illustrées dans les 19 thèmes. Il est disponible à l’écran en découverte et dans le corrigé. Les 53 clips réutilisés ont été comparés aux mots des cartes avec Whisper large-v3. Certains clips prononcent le mot seul ou avec l’article de l’enregistrement d’origine. [Association des cartes aux fichiers](../../src/vie-scolaire/vocabulaire-audio.json)
+
+Les consignes enregistrées ci-dessous servent à présenter une activité. Les dialogues et annonces figurent dans le registre de compréhension orale. [Inventaire des pistes](inventaire-audios.md)
 
 ## À l’école
 

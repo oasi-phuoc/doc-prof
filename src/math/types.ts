@@ -709,7 +709,7 @@ export type MathItem = {
   menuPrices?: { label: string; cents: number }[]
   areaFigures?: RectangleGrid[]
   solidViews?: SolidViews
-  grammarWordVocab?: { id: string; label: string; image?: string; imageAlt?: string; clue?: string; recall: boolean }
+  grammarWordVocab?: { id: string; label: string; image?: string; imageAlt?: string; clue?: string; audioSrc?: string; recall: boolean }
   grammarCoTrueFalse?: GrammarCoStatement[]
   spatial?: SpatialPractice
   measureScale?: { kind: 'mass' | 'capacity' | 'duration'; unit: string; step: number; tick: number }

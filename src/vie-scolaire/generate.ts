@@ -9,12 +9,14 @@ import audioBank from './audios.json'
 import { SCHOOL_KINDS, isSchoolKind } from './catalog'
 import { SCHOOL_LESSONS } from './lecons'
 import { isVieScolaireType, type SchoolAudio, type SchoolLesson, type SchoolLevel, type SchoolPicture } from './types'
+import vocabularyAudio from './vocabulaire-audio.json'
 
 const lessonSources = { A1: 'lecons.ts', A2: 'lecons-a2.ts', B1: 'lecons-b1.ts' }
 const levels: Record<SchoolLevel, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1: 'A2-B1' }
 const writingLines: Record<SchoolLevel, number> = { A1: 4, A2: 6, B1: 9 }
 const lessons = new Map(SCHOOL_LESSONS.map((lesson) => [lesson.id, lesson]))
 const audios: Record<string, readonly SchoolAudio[]> = audioBank
+const pronunciation: Readonly<Record<string, string>> = vocabularyAudio
 
 export function vieScolaireAudiosForType(typeId: string): readonly SchoolAudio[] {
   return isSchoolKind(typeId, 'co') ? audios[typeId.slice('vie-scolaire-'.length, -'-co'.length)] ?? [] : []
@@ -125,6 +127,7 @@ export function tryGenerateVieScolaireBlock(config: PageConfig, rng: Rng) {
           id: `${id}-${word.label}`, label: word.label, clue: word.clue,
           image: recall && word.pending ? undefined : word.image,
           imageAlt: word.imageAlt,
+          audioSrc: pronunciation[word.label],
         }))
       return { instruction: recall ? 'Retrouvez chaque mot à l’aide de l’image ou de sa définition.' : instruction, items: grammarWordCards(entries, recall) }
     }

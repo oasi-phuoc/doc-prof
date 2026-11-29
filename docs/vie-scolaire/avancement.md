@@ -51,6 +51,8 @@ Les 54 cartes A2 sont illustrées. Les 25 compléments associent 15 schémas, 4 
 
 Les 18 cartes B1 sont illustrées. Les 14 compléments associent 13 schémas et un visuel réutilisé. Les 126 cartes A1–B1 sont illustrées en mode découverte. Les nouveaux supports disposent d’un texte alternatif descriptif. [Inventaire du lexique B1](images-a-produire.md#lexique-illustré-b1)
 
+Un bouton Écouter est disponible pour 54 cartes dans les 19 thèmes. La lecture utilise 53 enregistrements existants du catalogue. Elle est proposée à l’écran en découverte et dans le corrigé des cartes de rappel. [Lexique à écouter](lexique-audio.md)
+
 Douze fiches de théorie A1–B1 utilisent aussi 24 visuels du lexique. Les légendes expliquent le repère utile en français simple. En double A5, les exemples illustrés restent ensemble et le tableau ou l’exercice qui suit passe à la demi-feuille suivante. La pagination du vocabulaire répartit les cartes sur plusieurs feuilles quand le nombre de lignes dépasse la place prévue. [Exemples illustrés](images-a-produire.md#exemples-illustrés-dans-la-théorie)
 
 Le contrôle du générateur couvre les 133 activités, les deux formats des 63 pistes, les corrigés et la relecture d’une recette enregistrée. Les 57 premiers liens audio ont été vérifiés sur le site. Les six annonces ont été lues jusqu’au bout avec le lecteur audio de Chromium en local.
