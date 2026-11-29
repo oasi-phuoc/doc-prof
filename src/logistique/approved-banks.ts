@@ -304,6 +304,7 @@ import { module403 as independentStoragePhotos403 } from './banks/module-403-v00
 import { module404 as independentStoragePhotos404 } from './banks/module-404-v006.generated.ts'
 import { logistiqueMathsWordingRules } from './banks/calculs-formulations-v026'
 import { logistiqueCapacityWordingRules } from './banks/capacites-formulations-v029'
+import { reviewLogistiqueSupplyChainWording } from './banks/chaine-formulations-v040'
 import { reviewLogistiqueFoundationWording } from './banks/fondations-formulations-v028'
 import { reviewLogistiqueMathsWording, reviewLogistiqueWording } from './banks/formulations-v025'
 import { reviewLogistiqueVerificationWording } from './banks/verification-formulations-v027'
@@ -796,6 +797,11 @@ const hazardPictogramExercisesPublication: LogistiquePublication = {
   units: [...clearTransportDigitalWordingPublication.units, ...logistiqueHazardPictogramExercises],
 }
 
+const clearSupplyChainWordingPublication: LogistiquePublication = {
+  revision: 'logistique-chaine-formulations-v040',
+  units: reviewLogistiqueSupplyChainWording(hazardPictogramExercisesPublication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -915,6 +921,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedRailTransportPublication,
   clearTransportDigitalWordingPublication,
   hazardPictogramExercisesPublication,
+  clearSupplyChainWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
