@@ -617,13 +617,13 @@ export function buildPage(
   const isTpmConsignesPage = isInfoPageType(config.exerciseType)
   return {
     ...config,
-    title: isLogistiqueDomain(config.domain) ? logistiqueDocumentTitle([config], false, logistiqueEvaluation) : isTpmConsignesPage
+    title: first?.items[0]?.acm?.title ?? (isLogistiqueDomain(config.domain) ? logistiqueDocumentTitle([config], false, logistiqueEvaluation) : isTpmConsignesPage
       ? 'Informations'
       : isTheoryPage
         ? (first?.title ?? type?.label ?? 'Théorie')
         : built.length > 1
           ? (topic?.label ?? 'Exercices')
-          : (type?.label ?? topic?.label ?? 'Exercices'),
+          : (type?.label ?? topic?.label ?? 'Exercices')),
     instruction: first?.instruction ?? type?.instruction ?? 'Complétez.',
     items: built.flatMap((block) => block.items),
     blocks: built,

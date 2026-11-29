@@ -1,4 +1,5 @@
 import { isCalligraphieType } from '@/calligraphie/generate'
+import { getAcmActivity } from '@/acm/catalog'
 import { isJeuxType } from '@/jeux/templates'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
 import { parsePhraseType } from '@/francais/phrase'
@@ -42,11 +43,14 @@ const NUMBER_NOTATION_TYPES = new Set([
   'nombres-encadrer-10', 'nombres-encadrer-100', 'nombres-pair',
 ])
 
+const ACM_LIBRE_THEMES = new Set(['origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up'])
+
 export function isInlineArithmetic(domain: Domain, exerciseType: string): boolean {
   return (domain === 'algèbre' || domain === 'tpm') && INLINE_TYPES.has(exerciseType)
 }
 
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
+  if (domain === 'acm' && format === 'a4-portrait' && ACM_LIBRE_THEMES.has(getAcmActivity(exerciseType)?.theme ?? '')) return 'activite-manuelle'
   const geometry = domain === 'géométrie' || domain === 'tpm'
   if (geometry && isPerimeterExercise(exerciseType)) return 'perimetre'
   if (geometry && isAreaExercise(exerciseType)) return 'aire'
@@ -152,7 +156,7 @@ export function opensWithoutOverlay(profile: LiveEditorProfile): boolean {
     profile === 'mots-illustres' || profile === 'mot-a-trou' || profile === 'theorie' ||
     profile === 'question-simple' || profile === 'grammaire-graduee' || profile === 'questions-de-reperage' || profile === 'mots-dans-l-ordre' ||
     isIndependentListProfile(profile) || profile === 'association-audio' || profile === 'symetrie' ||
-    profile === 'points-de-reperage' || profile === 'tableau-gattegno'
+    profile === 'points-de-reperage' || profile === 'tableau-gattegno' || profile === 'activite-manuelle'
 }
 
 export function isWordListProfile(profile: LiveEditorProfile): boolean {

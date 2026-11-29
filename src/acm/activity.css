@@ -171,3 +171,9 @@
 .a5-half .acm-materials { padding-block: 6px; }
 .a5-half .acm-steps { margin-top: 8px; }
 .a5-half .acm-step-text { padding-block: 6px 8px; }
+.acm-libre-identification{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,9rem);gap:10px}
+.acm-libre-entries{display:grid;gap:8px}
+.acm-libre-material{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.acm-add-entry{align-items:end}
+.acm-add-entry>.libre-field{flex:1 1 180px;max-width:40rem;min-width:0}
+.acm-libre-entries>details>*+*{margin-top:8px}

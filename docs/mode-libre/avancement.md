@@ -96,6 +96,12 @@ Le panneau Libre permet de modifier les mots et leurs fonctions dans les sept va
 
 `tests/mode-libre/structured-browser.mjs` couvre les dix types, l’ouverture d’une ancienne fiche de syntaxe, la saisie invalide, le verrou et le nouveau tirage. Il vérifie aussi les cases sur la fiche imprimable, le rétablissement des réglages et la réouverture d’un tableau de mots enregistré. L’inventaire rapproche les 45 tirages de référence de Gattegno et recense dix nouveaux raccordements. Il reste 603 raccordements A4 sur 4 842 contextes recensés, sans erreur de génération.
 
+### Activités créatrices et manuelles en A4 — 100 fiches
+
+L’éditeur commun couvre Origami, Peinture, Collage, Quilling, Paper layering et Cartes pop-up. Le titre, la présentation, la durée, le matériel et les étapes sont éditables. Les photos restent liées à leur étape et la pagination conserve la numérotation. L’éditeur permet aussi d’importer une image et d’en modifier le texte alternatif.
+
+`tests/mode-libre/acm.test.mjs` vérifie la génération et la relecture du contenu personnalisé dans les 100 contextes. `tests/mode-libre/acm-browser.mjs` vérifie une fiche multipage, l’import d’une image, son déplacement avec l’étape, l’annulation et la réouverture après enregistrement. Le catalogue élargi recense 5 096 contextes. Le lot passe de 657 à 557 raccordements A4 à réaliser, sans erreur de génération.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.

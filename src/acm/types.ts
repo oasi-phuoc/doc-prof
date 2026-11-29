@@ -30,7 +30,7 @@ export type AcmActivity = {
   minutes: number
   materials: string[]
   steps: string[]
-  stepImages?: AcmStepImage[]
+  stepImages?: Array<AcmStepImage | null>
 }
 
 export function isAcmType(typeId: string): boolean {

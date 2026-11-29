@@ -34,6 +34,8 @@ import { LetterGridEditor } from '@/components/generator/libre/LetterGridEditor'
 import { LogicEditor } from '@/components/generator/libre/LogicEditor'
 import { AlphaQuestionsEditor } from '@/components/generator/libre/AlphaQuestionsEditor'
 import { GattegnoLibreEditor } from '@/components/generator/libre/GattegnoLibreEditor'
+import { AcmLibreEditor } from '@/acm/AcmLibreEditor'
+import { getAcmActivity } from '@/acm/catalog'
 import { SyllableEditor } from '@/components/generator/libre/SyllableEditor'
 import { ListenCheckEditor } from '@/components/generator/libre/ListenCheckEditor'
 import { SyllableMatchEditor } from '@/components/generator/libre/SyllableMatchEditor'
@@ -58,6 +60,7 @@ type LibreActivityEditorProps = {
   liveTcf: boolean
   evalMode: boolean
   livePhrase: boolean
+  liveAcm: boolean
   theory: SheetBlockItems | null
   measuredFigures: SheetBlockItems | null
   textExercise: SheetBlockItems | null
@@ -121,6 +124,7 @@ export function LibreActivityEditor({
   liveTcf,
   evalMode,
   livePhrase,
+  liveAcm,
   theory,
   measuredFigures,
   textExercise,
@@ -221,6 +225,8 @@ export function LibreActivityEditor({
   const audioSeries = audioOrderContent && (halfEditor?.content ?? audioOrderContent)
   const arithmeticInstruction = halfEditor?.content?.instruction ?? activeBlock.libreInstruction ??
     activeSheet?.blocks[safeBlockIndex]?.instruction ?? ''
+  const savedAcm = activeBlock.libreItems?.find((item) => item.acm && item.acmStepOffset === undefined)
+  const acm = liveAcm ? savedAcm?.acm ?? getAcmActivity(activeBlock.exerciseType) : undefined
   function editActivityItems(items: MathItem[], instruction: string, keepCount = false) {
     if (rightHalf) {
       updatePage({ a5RightLibre: { id: editedActivityId, items, instruction } })
@@ -245,6 +251,12 @@ export function LibreActivityEditor({
     })) : undefined
   return (
     <>
+      {acm && <AcmLibreEditor key={`${editedActivityId}:${acm.id}`} activity={{
+        ...acm, description: activeBlock.libreInstruction ?? acm.description,
+      }} id={`${editedActivityId}:${acm.id}`} fields={transientFields} writeField={onTransientField}
+        onChange={(activity) => editActivityItems([{
+          ...savedAcm, layout: 'acm', acm: activity, answer: '', hideItemNumber: true, noPoints: true,
+        }], activity.description)} />}
       {halfEditor && (
         <div className="mode-toggle is-2" role="group" aria-label="Demi-feuille à modifier">
           {(['left', 'right'] as const).map((half) => (
@@ -559,6 +571,7 @@ export function LibreActivityEditor({
       {!isTpmLike &&
       !isNumberLibreDomain &&
       !isPhraseDomain &&
+      !liveAcm &&
       !isCalliDomain &&
       !isJeuxDomain &&
       !isTcf &&
