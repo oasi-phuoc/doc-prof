@@ -9606,28 +9606,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Table dessinée sans objets, arrière repéré."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-2.webp",
+        "alt": "Table dessinée sans objets, arrière repéré."
       },
       {
-        "brief": "Petit pot en arrière, ouverture elliptique."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-3.webp",
+        "alt": "Petit pot en arrière, ouverture elliptique."
       },
       {
-        "brief": "Deux pots décalés, bord du petit pot masqué par une grande forme."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-4.webp",
+        "alt": "Deux pots décalés, bord du petit pot masqué par une grande forme."
       },
       {
-        "brief": "Grand pot, petit pot, cuillère proche et coupelle sur la même table."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-5.webp",
+        "alt": "Grand pot, petit pot, cuillère proche et coupelle sur la même table."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Pots qui se cachent sur une table », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Nature morte finie, superpositions propres, ombres cohérentes vers la droite."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-7.webp",
+        "alt": "Nature morte finie, superpositions propres, ombres cohérentes vers la droite."
       },
       {
-        "brief": "Photo finale du dessin « Pots qui se cachent sur une table » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-cuisine/etape-8.webp",
+        "alt": "Dessin final « Pots qui se cachent sur une table » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9655,28 +9663,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Chemin sinueux délimité par deux lignes espacées en bas et proches au fond."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-2.webp",
+        "alt": "Chemin sinueux délimité par deux lignes espacées en bas et proches au fond."
       },
       {
-        "brief": "Petit banc à peu de détails au bout du chemin."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-3.webp",
+        "alt": "Petit banc à peu de détails au bout du chemin."
       },
       {
-        "brief": "Deux bancs placés à deux distances, espaces entre eux."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-4.webp",
+        "alt": "Deux bancs placés à deux distances, espaces entre eux."
       },
       {
-        "brief": "Grand banc détaillé au premier plan, deux bancs plus simples derrière."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-5.webp",
+        "alt": "Grand banc détaillé au premier plan, deux bancs plus simples derrière."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Parc avec trois bancs », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Parc fini avec trois bancs de tailles différentes et chemin continu."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-7.webp",
+        "alt": "Parc fini avec trois bancs de tailles différentes et chemin continu."
       },
       {
-        "brief": "Photo finale du dessin « Parc avec trois bancs » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-parc/etape-8.webp",
+        "alt": "Dessin final « Parc avec trois bancs » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9704,28 +9720,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Horizon droit et silhouette lointaine de côte."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-2.webp",
+        "alt": "Horizon droit et silhouette lointaine de côte."
       },
       {
-        "brief": "Petite maison lointaine à peine marquée."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-3.webp",
+        "alt": "Petite maison lointaine à peine marquée."
       },
       {
-        "brief": "Falaise du milieu en travers du bas du dessin, mer derrière."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-4.webp",
+        "alt": "Falaise du milieu en travers du bas du dessin, mer derrière."
       },
       {
-        "brief": "Route en premier plan, plus large en bas, deux parties paraissent se rejoindre derrière la falaise."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-5.webp",
+        "alt": "Route en premier plan, plus large en bas, deux parties paraissent se rejoindre derrière la falaise."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Route côtière en trois plans », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Côte terminée, falaise proche sombre et mer lointaine claire."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-7.webp",
+        "alt": "Côte terminée, falaise proche sombre et mer lointaine claire."
       },
       {
-        "brief": "Photo finale du dessin « Route côtière en trois plans » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-baie/etape-8.webp",
+        "alt": "Dessin final « Route côtière en trois plans » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9753,28 +9777,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Silhouette lointaine peu contrastée sur page blanche."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-2.webp",
+        "alt": "Silhouette lointaine peu contrastée sur page blanche."
       },
       {
-        "brief": "Deux crêtes superposées, intersection propre sans trait traversant."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-3.webp",
+        "alt": "Deux crêtes superposées, intersection propre sans trait traversant."
       },
       {
-        "brief": "Plan moyen en graphite doux, fond en traits fins."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-4.webp",
+        "alt": "Plan moyen en graphite doux, fond en traits fins."
       },
       {
-        "brief": "Pente proche occupant le bas de la page et grand arbre au premier plan."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-5.webp",
+        "alt": "Pente proche occupant le bas de la page et grand arbre au premier plan."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Collines qui se chevauchent », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Trois collines lisibles en valeurs décroissantes, herbes détaillées uniquement au premier plan."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-7.webp",
+        "alt": "Trois collines lisibles en valeurs décroissantes, herbes détaillées uniquement au premier plan."
       },
       {
-        "brief": "Photo finale du dessin « Collines qui se chevauchent » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-collines/etape-8.webp",
+        "alt": "Dessin final « Collines qui se chevauchent » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9802,28 +9834,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Horizon à mi-hauteur et trois axes clairs indépendants."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-2.webp",
+        "alt": "Horizon à mi-hauteur et trois axes clairs indépendants."
       },
       {
-        "brief": "Ellipse ouverte très en dessous de la ligne d’œil, axe central traversant."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-3.webp",
+        "alt": "Ellipse ouverte très en dessous de la ligne d’œil, axe central traversant."
       },
       {
-        "brief": "Première ellipse ronde et deuxième aplatie en comparaison directe."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-4.webp",
+        "alt": "Première ellipse ronde et deuxième aplatie en comparaison directe."
       },
       {
-        "brief": "Troisième bord presque plat, au-dessus de l’œil, intérieur de ce pot non visible."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-5.webp",
+        "alt": "Troisième bord presque plat, au-dessus de l’œil, intérieur de ce pot non visible."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Ellipses de pots à différentes hauteurs », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Trois pots en lecture comparative ; ouverture visible pour les pots sous l’œil, bord du haut fermé pour le dernier."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-7.webp",
+        "alt": "Trois pots en lecture comparative ; ouverture visible pour les pots sous l’œil, bord du haut fermé pour le dernier."
       },
       {
-        "brief": "Photo finale du dessin « Ellipses de pots à différentes hauteurs » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-pots-hauteurs/etape-8.webp",
+        "alt": "Dessin final « Ellipses de pots à différentes hauteurs » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9851,28 +9891,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille horizontale cadrée entière, les mains posent la règle près d’un bord."
+        "src": "/lib/images/acm/perspective-espace-gestes/feuille-en-paysage.webp",
+        "alt": "La feuille est placée à l’horizontale. La règle est posée près du bord."
       },
       {
-        "brief": "Trois marques de base en diagonale, de plus proche en bas à plus loin en haut."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-2.webp",
+        "alt": "Trois marques de base en diagonale, de plus proche en bas à plus loin en haut."
       },
       {
-        "brief": "Petite bouteille à la marque de base la plus lointaine."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-3.webp",
+        "alt": "Petite bouteille à la marque de base la plus lointaine."
       },
       {
-        "brief": "Deux bouteilles de différentes tailles, contours séparés par leur chevauchement."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-4.webp",
+        "alt": "Deux bouteilles de différentes tailles, contours séparés par leur chevauchement."
       },
       {
-        "brief": "Bouteille proche avec goulot plus grand, autres bouteilles partiellement derrière."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-5.webp",
+        "alt": "Bouteille proche avec goulot plus grand, autres bouteilles partiellement derrière."
       },
       {
-        "brief": "Gomme posée près d’un chevauchement de « Bouteilles en trois tailles », premier plan intact."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-6.webp",
+        "alt": "La gomme est posée près du dessin. Les traits cachés derrière les formes du premier plan sont effacés."
       },
       {
-        "brief": "Trois bouteilles finies et lisibles, tailles et contrastes gradués."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-7.webp",
+        "alt": "Trois bouteilles finies et lisibles, tailles et contrastes gradués."
       },
       {
-        "brief": "Photo finale du dessin « Bouteilles en trois tailles » à plat, lecture du premier plan et du fond visible sur l’ensemble."
+        "src": "/lib/images/acm/perspective-espace-bouteille-profondeur/etape-8.webp",
+        "alt": "Dessin final « Bouteilles en trois tailles » à plat, lecture du premier plan et du fond visible sur l’ensemble."
       }
     ]
   },
@@ -9900,28 +9948,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Cube tracé montrant le dessus, la face avant et le côté droit."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-2.webp",
+        "alt": "Cube tracé montrant le dessus, la face avant et le côté droit."
       },
       {
-        "brief": "Contour de « Cube à trois valeurs » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Dessus préservé et face avant claire, côté droit encore blanc."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-4.webp",
+        "alt": "Dessus préservé et face avant claire, côté droit encore blanc."
       },
       {
-        "brief": "Trois faces de valeurs bien distinctes, sombre sur le côté droit."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-5.webp",
+        "alt": "Trois faces de valeurs bien distinctes, sombre sur le côté droit."
       },
       {
-        "brief": "Ombre portée angulaire au sol vers la droite, liée aux coins bas."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-6.webp",
+        "alt": "Ombre portée angulaire au sol vers la droite, liée aux coins bas."
       },
       {
-        "brief": "Photo rapprochée de « Cube à trois valeurs », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Cube à trois valeurs », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cube/etape-8.webp",
+        "alt": "Dessin final de « Cube à trois valeurs », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -9949,28 +10005,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Cylindre droit, sommet elliptique, base incurvée et bords verticaux."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-2.webp",
+        "alt": "Cylindre droit, sommet elliptique, base incurvée et bords verticaux."
       },
       {
-        "brief": "Contour de « Cylindre en bande de lumière » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Un cylindre gris clair avec bande de lumière verticale à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-4.webp",
+        "alt": "Un cylindre gris clair avec bande de lumière verticale à gauche."
       },
       {
-        "brief": "Dégradé rond sans ligne dure, petite bande réfléchie sombre mais distincte."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-5.webp",
+        "alt": "Dégradé rond sans ligne dure, petite bande réfléchie sombre mais distincte."
       },
       {
-        "brief": "Cylindre fixé sur un sol par une ombre douce allongée à droite."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-6.webp",
+        "alt": "Cylindre fixé sur un sol par une ombre douce allongée à droite."
       },
       {
-        "brief": "Photo rapprochée de « Cylindre en bande de lumière », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Cylindre en bande de lumière », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cylindre/etape-8.webp",
+        "alt": "Dessin final de « Cylindre en bande de lumière », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -9998,28 +10062,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Cône complet, pointe haute et courbe inférieure visible."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-2.webp",
+        "alt": "Cône complet, pointe haute et courbe inférieure visible."
       },
       {
-        "brief": "Contour de « Cône et ombre pointue » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Zone claire à gauche qui s’affine vers la pointe, un premier voile gris."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-4.webp",
+        "alt": "Zone claire à gauche qui s’affine vers la pointe, un premier voile gris."
       },
       {
-        "brief": "Hachures rayonnantes plus foncées sur la droite et plus écartées près de la lumière."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-5.webp",
+        "alt": "Hachures rayonnantes plus foncées sur la droite et plus écartées près de la lumière."
       },
       {
-        "brief": "Ombre triangulaire liée au pied du cône."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-6.webp",
+        "alt": "Ombre triangulaire liée au pied du cône."
       },
       {
-        "brief": "Photo rapprochée de « Cône et ombre pointue », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Cône et ombre pointue », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-cone/etape-8.webp",
+        "alt": "Dessin final de « Cône et ombre pointue », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10047,28 +10119,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Œuf tracé en contour très léger de hauteur 8 cm."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-2.webp",
+        "alt": "Œuf tracé en contour très léger de hauteur 8 cm."
       },
       {
-        "brief": "Contour de « Œuf clair avec ombre douce » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Léger voile gris, centre haut gauche lumineux, bas plus nuancé."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-4.webp",
+        "alt": "Léger voile gris, centre haut gauche lumineux, bas plus nuancé."
       },
       {
-        "brief": "Transition douce entre le côté sombre et la lumière, contour peu visible à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-5.webp",
+        "alt": "Transition douce entre le côté sombre et la lumière, contour peu visible à gauche."
       },
       {
-        "brief": "Œuf clair sur sa propre ombre plus sombre, ombre élargie à droite."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-6.webp",
+        "alt": "Œuf clair sur sa propre ombre plus sombre, ombre élargie à droite."
       },
       {
-        "brief": "Photo rapprochée de « Œuf clair avec ombre douce », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Œuf clair avec ombre douce », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oeuf/etape-8.webp",
+        "alt": "Dessin final de « Œuf clair avec ombre douce », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10096,28 +10176,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Pomme au contour léger, tige et petit ovale de reflet au crayon à peine visible."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-2.webp",
+        "alt": "Pomme au contour léger, tige et petit ovale de reflet au crayon à peine visible."
       },
       {
-        "brief": "Contour de « Pomme et reflet brillant » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Couches grises courbes entourant un petit reflet laissé blanc."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-4.webp",
+        "alt": "Couches grises courbes entourant un petit reflet laissé blanc."
       },
       {
-        "brief": "Creux et bord droit plus sombres, reflet ponctuel net en haut à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-5.webp",
+        "alt": "Creux et bord droit plus sombres, reflet ponctuel net en haut à gauche."
       },
       {
-        "brief": "Pomme brillante posée sur un sol, ombre et tige lisibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-6.webp",
+        "alt": "Pomme brillante posée sur un sol, ombre et tige lisibles."
       },
       {
-        "brief": "Photo rapprochée de « Pomme et reflet brillant », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Pomme et reflet brillant », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pomme/etape-8.webp",
+        "alt": "Dessin final de « Pomme et reflet brillant », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10145,28 +10233,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Rocher angulaire partagé en faces irrégulières lisibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-2.webp",
+        "alt": "Rocher angulaire partagé en faces irrégulières lisibles."
       },
       {
-        "brief": "Contour de « Rocher facetté » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Rocher avec deux valeurs moyennes et une face supérieure claire."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-4.webp",
+        "alt": "Rocher avec deux valeurs moyennes et une face supérieure claire."
       },
       {
-        "brief": "Quatre faces lisibles, pierre mate et quelques irrégularités de surface."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-5.webp",
+        "alt": "Quatre faces lisibles, pierre mate et quelques irrégularités de surface."
       },
       {
-        "brief": "Ombre projetée de forme irrégulière, graphite léger en bordure."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-6.webp",
+        "alt": "Ombre projetée de forme irrégulière, graphite léger en bordure."
       },
       {
-        "brief": "Photo rapprochée de « Rocher facetté », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Rocher facetté », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-petit-rocher/etape-8.webp",
+        "alt": "Dessin final de « Rocher facetté », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10194,28 +10290,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Ruban de largeur régulière qui se tord une fois au milieu."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-2.webp",
+        "alt": "Ruban de largeur régulière qui se tord une fois au milieu."
       },
       {
-        "brief": "Contour de « Ruban qui se retourne » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Dessus plus clair, revers gris et point de retournement visible."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-4.webp",
+        "alt": "Dessus plus clair, revers gris et point de retournement visible."
       },
       {
-        "brief": "Ruban formé par un dégradé sur le revers et une petite zone foncée au croisement."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-5.webp",
+        "alt": "Ruban formé par un dégradé sur le revers et une petite zone foncée au croisement."
       },
       {
-        "brief": "Ruban légèrement soulevé, ombre détachée sous le pan suspendu."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-6.webp",
+        "alt": "Ruban légèrement soulevé, ombre détachée sous le pan suspendu."
       },
       {
-        "brief": "Photo rapprochée de « Ruban qui se retourne », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Ruban qui se retourne », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-ruban/etape-8.webp",
+        "alt": "Dessin final de « Ruban qui se retourne », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10243,28 +10347,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Feuille rectangulaire avec un coin retourné bien délimité."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-2.webp",
+        "alt": "Feuille rectangulaire avec un coin retourné bien délimité."
       },
       {
-        "brief": "Contour de « Coin de feuille relevé » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Grand pan clair, dessous du coin ombré près de son pli."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-4.webp",
+        "alt": "Grand pan clair, dessous du coin ombré près de son pli."
       },
       {
-        "brief": "Courbure lisible avec bord adouci côté lumière."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-5.webp",
+        "alt": "Courbure lisible avec bord adouci côté lumière."
       },
       {
-        "brief": "Ombre au sol sous le coin relevé, le reste de la feuille repose à plat."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-6.webp",
+        "alt": "Ombre au sol sous le coin relevé, le reste de la feuille repose à plat."
       },
       {
-        "brief": "Photo rapprochée de « Coin de feuille relevé », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Coin de feuille relevé », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-papier-courbe/etape-8.webp",
+        "alt": "Dessin final de « Coin de feuille relevé », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10292,28 +10404,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Drap dessiné avec trois creux, bord du bas festonné."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-2.webp",
+        "alt": "Drap dessiné avec trois creux, bord du bas festonné."
       },
       {
-        "brief": "Contour de « Drap avec trois plis » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Pans clairs et trois tons moyens orientés de haut en bas."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-4.webp",
+        "alt": "Pans clairs et trois tons moyens orientés de haut en bas."
       },
       {
-        "brief": "Trois plis profonds qui s’adoucissent en descendant, bosses lumineuses."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-5.webp",
+        "alt": "Trois plis profonds qui s’adoucissent en descendant, bosses lumineuses."
       },
       {
-        "brief": "Drap fini avec ombre reliée par endroits et séparée sous des bosses."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-6.webp",
+        "alt": "Drap fini avec ombre reliée par endroits et séparée sous des bosses."
       },
       {
-        "brief": "Photo rapprochée de « Drap avec trois plis », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Drap avec trois plis », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-drap/etape-8.webp",
+        "alt": "Dessin final de « Drap avec trois plis », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10341,28 +10461,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Un verre aux deux ellipses et deux bandes de reflet réservées."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-2.webp",
+        "alt": "Un verre aux deux ellipses et deux bandes de reflet réservées."
       },
       {
-        "brief": "Contour de « Verre transparent et reflets » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Verre presque blanc, ligne derrière visible avec léger décalage à travers l’intérieur."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-4.webp",
+        "alt": "Verre presque blanc, ligne derrière visible avec léger décalage à travers l’intérieur."
       },
       {
-        "brief": "Bords du verre un peu plus sombres, reflets blancs continus."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-5.webp",
+        "alt": "Bords du verre un peu plus sombres, reflets blancs continus."
       },
       {
-        "brief": "Ombre d’objet transparent, lumière renvoyée dans une zone plus claire au sol."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-6.webp",
+        "alt": "Ombre d’objet transparent, lumière renvoyée dans une zone plus claire au sol."
       },
       {
-        "brief": "Photo rapprochée de « Verre transparent et reflets », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Verre transparent et reflets », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-verre/etape-8.webp",
+        "alt": "Dessin final de « Verre transparent et reflets », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10390,28 +10518,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Galet tracé, forme basse aux bords arrondis."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-2.webp",
+        "alt": "Galet tracé, forme basse aux bords arrondis."
       },
       {
-        "brief": "Contour de « Galet ombré au pointillé » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Points légèrement espacés dans la valeur moyenne."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-4.webp",
+        "alt": "Points légèrement espacés dans la valeur moyenne."
       },
       {
-        "brief": "Densité graduée, pas de contour intermédiaire à la transition."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-5.webp",
+        "alt": "Densité graduée, pas de contour intermédiaire à la transition."
       },
       {
-        "brief": "Ombre portée faite de points, densité maximale près de la base."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-6.webp",
+        "alt": "Ombre portée faite de points, densité maximale près de la base."
       },
       {
-        "brief": "Photo rapprochée de « Galet ombré au pointillé », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Galet ombré au pointillé », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-galet-pointille/etape-8.webp",
+        "alt": "Dessin final de « Galet ombré au pointillé », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10439,28 +10575,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Vase à ventre large, axe clair et ouverture elliptique."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-2.webp",
+        "alt": "Vase à ventre large, axe clair et ouverture elliptique."
       },
       {
-        "brief": "Contour de « Vase aux hachures courbes » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Hachures courbes de ton moyen qui s’arrêtent sur la lumière à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-4.webp",
+        "alt": "Hachures courbes de ton moyen qui s’arrêtent sur la lumière à gauche."
       },
       {
-        "brief": "Vase dont le col et le flanc droit ressortent par hachures croisées."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-5.webp",
+        "alt": "Vase dont le col et le flanc droit ressortent par hachures croisées."
       },
       {
-        "brief": "Vase appuyé au sol, ombre ovale et hachures lisibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-6.webp",
+        "alt": "Vase appuyé au sol, ombre ovale et hachures lisibles."
       },
       {
-        "brief": "Photo rapprochée de « Vase aux hachures courbes », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Vase aux hachures courbes », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-vase-hachures/etape-8.webp",
+        "alt": "Dessin final de « Vase aux hachures courbes », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10488,28 +10632,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Bloc rectangulaire sans angle vif, sommet et côtés visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-2.webp",
+        "alt": "Bloc rectangulaire sans angle vif, sommet et côtés visibles."
       },
       {
-        "brief": "Contour de « Savon aux arêtes arrondies » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Trois valeurs principales et un petit liseré clair sur la transition."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-4.webp",
+        "alt": "Trois valeurs principales et un petit liseré clair sur la transition."
       },
       {
-        "brief": "Arrondi du savon sans rupture trop forte, surface mate."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-5.webp",
+        "alt": "Arrondi du savon sans rupture trop forte, surface mate."
       },
       {
-        "brief": "Savon et ombre courte vers la droite, objet posé à plat."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-6.webp",
+        "alt": "Savon et ombre courte vers la droite, objet posé à plat."
       },
       {
-        "brief": "Photo rapprochée de « Savon aux arêtes arrondies », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Savon aux arêtes arrondies », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-morceau-savon/etape-8.webp",
+        "alt": "Dessin final de « Savon aux arêtes arrondies », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10537,28 +10689,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Gomme blanche schématique à trois surfaces, traits droits."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-2.webp",
+        "alt": "Gomme blanche schématique à trois surfaces, traits droits."
       },
       {
-        "brief": "Contour de « Petite gomme et contact au sol » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Objet clair, différences très légères entre ses faces."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-4.webp",
+        "alt": "Objet clair, différences très légères entre ses faces."
       },
       {
-        "brief": "Contact très foncé et très fin, faces claires lisibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-5.webp",
+        "alt": "Contact très foncé et très fin, faces claires lisibles."
       },
       {
-        "brief": "Gomme bien posée, ombre diffuse avec bord dur au contact seulement."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-6.webp",
+        "alt": "Gomme bien posée, ombre diffuse avec bord dur au contact seulement."
       },
       {
-        "brief": "Photo rapprochée de « Petite gomme et contact au sol », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Petite gomme et contact au sol », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gomme-rectangle/etape-8.webp",
+        "alt": "Dessin final de « Petite gomme et contact au sol », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10586,28 +10746,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Oignon entier, large base et fine tige en haut."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-2.webp",
+        "alt": "Oignon entier, large base et fine tige en haut."
       },
       {
-        "brief": "Contour de « Oignon dont les stries suivent le volume » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Stries qui épousent le ventre, espacées vers le milieu."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-4.webp",
+        "alt": "Stries qui épousent le ventre, espacées vers le milieu."
       },
       {
-        "brief": "Relief des stries et zone claire continue sur le ventre gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-5.webp",
+        "alt": "Relief des stries et zone claire continue sur le ventre gauche."
       },
       {
-        "brief": "Oignon fini avec stries graduées et racine séparée du sol par un léger contraste."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-6.webp",
+        "alt": "Oignon fini avec stries graduées et racine séparée du sol par un léger contraste."
       },
       {
-        "brief": "Photo rapprochée de « Oignon dont les stries suivent le volume », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Oignon dont les stries suivent le volume », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-oignon/etape-8.webp",
+        "alt": "Dessin final de « Oignon dont les stries suivent le volume », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10635,28 +10803,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Contour végétal qui finit en petite boucle, une face intérieure visible."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-2.webp",
+        "alt": "Contour végétal qui finit en petite boucle, une face intérieure visible."
       },
       {
-        "brief": "Contour de « Feuille enroulée et ombre intérieure » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Revers gris doux et nervure extérieure au trait."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-4.webp",
+        "alt": "Revers gris doux et nervure extérieure au trait."
       },
       {
-        "brief": "Creux sombre de la boucle, bord éclairé et ouverture lisible."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-5.webp",
+        "alt": "Creux sombre de la boucle, bord éclairé et ouverture lisible."
       },
       {
-        "brief": "Feuille partiellement relevée, ombre modulée sous la boucle."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-6.webp",
+        "alt": "Feuille partiellement relevée, ombre modulée sous la boucle."
       },
       {
-        "brief": "Photo rapprochée de « Feuille enroulée et ombre intérieure », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Feuille enroulée et ombre intérieure », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-feuille-enroulee/etape-8.webp",
+        "alt": "Dessin final de « Feuille enroulée et ombre intérieure », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10684,28 +10860,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Branche courte posée en diagonale douce, contour entier."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-2.webp",
+        "alt": "Branche courte posée en diagonale douce, contour entier."
       },
       {
-        "brief": "Contour de « Branche éclairée et écorce texturée » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Bande claire qui suit la branche, demi-cylindre ombré en bas."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-4.webp",
+        "alt": "Bande claire qui suit la branche, demi-cylindre ombré en bas."
       },
       {
-        "brief": "Écorce composée de fentes courbes, bord sombre d’un seul côté."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-5.webp",
+        "alt": "Écorce composée de fentes courbes, bord sombre d’un seul côté."
       },
       {
-        "brief": "Branche texturée, contact sous le gros bout et ombre séparée de la pointe."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-6.webp",
+        "alt": "Branche texturée, contact sous le gros bout et ombre séparée de la pointe."
       },
       {
-        "brief": "Photo rapprochée de « Branche éclairée et écorce texturée », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Branche éclairée et écorce texturée », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-bois/etape-8.webp",
+        "alt": "Dessin final de « Branche éclairée et écorce texturée », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10733,28 +10917,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Arcade en plein cintre avec un arc intérieur et une épaisseur côté droit."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-2.webp",
+        "alt": "Arcade en plein cintre avec un arc intérieur et une épaisseur côté droit."
       },
       {
-        "brief": "Contour de « Arcade éclairée de côté » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Arche claire de face et gris moyen sur son épaisseur."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-4.webp",
+        "alt": "Arche claire de face et gris moyen sur son épaisseur."
       },
       {
-        "brief": "Creux plus foncé que la façade, trois niveaux lisibles autour de l’arc."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-5.webp",
+        "alt": "Creux plus foncé que la façade, trois niveaux lisibles autour de l’arc."
       },
       {
-        "brief": "Arcade complète, ombre côté droit et ouverture lumineuse au fond."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-6.webp",
+        "alt": "Arcade complète, ombre côté droit et ouverture lumineuse au fond."
       },
       {
-        "brief": "Photo rapprochée de « Arcade éclairée de côté », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Arcade éclairée de côté », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-tunnel-lampe/etape-8.webp",
+        "alt": "Dessin final de « Arcade éclairée de côté », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
@@ -10782,28 +10974,36 @@
     ],
     "stepImages": [
       {
-        "brief": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-gestes/etape-1-valeurs-de-graphite.webp",
+        "alt": "Feuille blanche et brouillon sur la même table. Trois valeurs de graphite, lumière diffuse à gauche."
       },
       {
-        "brief": "Deux galets côte à côte dont un chevauche un bout du second."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-2.webp",
+        "alt": "Deux galets côte à côte dont un chevauche un bout du second."
       },
       {
-        "brief": "Contour de « Galets avec ombres croisées » toujours léger. Gomme posée près de la zone éclairée à gauche."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-3.webp",
+        "alt": "Le contour est allégé du côté éclairé, en haut à gauche. La gomme est posée à côté."
       },
       {
-        "brief": "Éclairage constant, gris en bas à droite sur les deux galets."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-4.webp",
+        "alt": "Éclairage constant, gris en bas à droite sur les deux galets."
       },
       {
-        "brief": "Galets clairement séparés par un triangle sombre et un fin liseré clair."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-5.webp",
+        "alt": "Galets clairement séparés par un triangle sombre et un fin liseré clair."
       },
       {
-        "brief": "Ombre au sol commune et contact sombre entre les deux galets."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-6.webp",
+        "alt": "Ombre au sol commune et contact sombre entre les deux galets."
       },
       {
-        "brief": "Photo rapprochée de « Galets avec ombres croisées », graphite le plus fort au contact, trois types de valeurs visibles."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-7.webp",
+        "alt": "Le gris est renforcé au point de contact. Les trois valeurs du brouillon servent de repère."
       },
       {
-        "brief": "Photo finale de « Galets avec ombres croisées », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
+        "src": "/lib/images/acm/ombrage-volume-lumiere-pierre-et-galet/etape-8.webp",
+        "alt": "Dessin final de « Galets avec ombres croisées », dessin au crayon sur la même feuille mate, lumière et ombre dans le même sens."
       }
     ]
   },
