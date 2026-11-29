@@ -3682,31 +3682,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une bande verte pâle avec trois sapins de 4 cm sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-foret/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la bande vert pâle à trois petits sapins à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre un groupe vert moyen de deux sapins de 6 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-foret/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la bande vert pâle à trois petits sapins, puis la découpe vert moyen à deux sapins plus grands."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit un grand sapin vert foncé de 9 cm."
+        "src": "/lib/images/acm/paper-layering-foret/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la bande vert pâle à trois petits sapins, la découpe vert moyen à deux sapins plus grands et le grand sapin vert foncé."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Forêt en trois épaisseurs », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-foret/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-foret/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-foret/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Forêt en trois épaisseurs » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-foret/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Forêt en trois épaisseurs » : un oiseau découpé dans une chute claire au-dessus des petits sapins."
+        "src": "/lib/images/acm/paper-layering-foret/etape-8-ajouter-le-detail.webp",
+        "alt": "Un petit oiseau clair est placé au-dessus des petits sapins."
       },
       {
-        "brief": "Photo finale à trois quarts de « Forêt en trois épaisseurs », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-foret/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -3738,31 +3747,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une corolle bordeaux de 10 cm de diamètre sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la grande corolle bordeaux à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre une corolle rose de 7 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la grande corolle bordeaux, puis la corolle rose de taille moyenne."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit une corolle rose pâle de 4 cm."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la grande corolle bordeaux, la corolle rose de taille moyenne et la petite corolle rose pâle."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Fleur en couches de pétales », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Fleur en couches de pétales » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Fleur en couches de pétales » : Découpe un rond jaune de 15 mm et colle-le au centre."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-8-ajouter-le-detail.webp",
+        "alt": "Un petit rond jaune est placé au centre de la fleur."
       },
       {
-        "brief": "Photo finale à trois quarts de « Fleur en couches de pétales », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-fleur/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -3794,31 +3812,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec une silhouette bleu sombre avec deux rochers hauts sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la silhouette bleu sombre aux deux grands rochers à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre un duo d’algues vertes de 7 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la silhouette bleu sombre aux deux grands rochers, puis la découpe verte des deux algues."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit un poisson orange de 6 cm."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la silhouette bleu sombre aux deux grands rochers, la découpe verte des deux algues et le petit poisson orange."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Hublot au fond de la mer », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Hublot au fond de la mer » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Hublot au fond de la mer » : trois ronds clairs qui montent depuis la bouche du poisson."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-8-ajouter-le-detail.webp",
+        "alt": "Trois ronds clairs montent depuis la bouche du poisson."
       },
       {
-        "brief": "Photo finale à trois quarts de « Hublot au fond de la mer », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-sous-marin/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
@@ -4298,31 +4325,40 @@
     ],
     "stepImages": [
       {
-        "brief": "Photo du premier découpage avec un corps bleu foncé de 11 cm de la tête à la queue sur le fond A5 et les contours au crayon sur la chute."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-1-decouper-le-fond.webp",
+        "alt": "Le plan du fond est découpé. On voit la silhouette du corps bleu foncé à côté du carton de fond."
       },
       {
-        "brief": "Le plan du milieu montre trois plumes longues turquoise de 7 cm. Garder la découpe du fond intacte à gauche du support."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-2-decouper-le-milieu.webp",
+        "alt": "Sur la table, on voit la silhouette du corps bleu foncé, puis les trois longues plumes turquoise."
       },
       {
-        "brief": "Les trois groupes découpés sont alignés du fond vers le devant, où l’on voit trois plumes courtes crème de 4 cm."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-3-decouper-le-devant.webp",
+        "alt": "Les pièces des trois plans sont encore séparées. On voit la silhouette du corps bleu foncé, les trois longues plumes turquoise et les trois petites plumes crème."
       },
       {
-        "brief": "Vue verticale du montage à sec de « Oiseau aux plumes étagées », trois couches décalées laissant les contours visibles."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-4-essayer-les-couches.webp",
+        "alt": "Les trois plans sont posés à sec sur le carton de fond. Les bords de chaque couche restent visibles."
       },
       {
-        "brief": "Petites cales de carton près des découpes. La règle montre 7 mm. Aucune cale n’est encore collée."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-5-decouper-les-cales.webp",
+        "alt": "De petites cales carrées sont découpées dans le carton mince. Les ciseaux sont posés à côté."
       },
       {
-        "brief": "Vue oblique : le fond touche le support. La main abaisse la deuxième couche sur ses cales cachées."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-6-coller-le-milieu.webp",
+        "alt": "Le plan du fond est à plat. Une main montre le verso d’une pièce du milieu, avec ses petites cales en carton."
       },
       {
-        "brief": "Plan rapproché du devant de « Oiseau aux plumes étagées » placé en relief. Deux niveaux d’ombres sont visibles, pas les cales."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-7-fixer-le-devant.webp",
+        "alt": "Le plan du milieu est en place. Une main maintient une pièce du devant au-dessus de lui."
       },
       {
-        "brief": "Détail de finition bien visible sur le montage « Oiseau aux plumes étagées » : un petit bec orange et un rond noir pour l’œil."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-8-ajouter-le-detail.webp",
+        "alt": "Un petit bec orange et un rond noir complètent la tête."
       },
       {
-        "brief": "Photo finale à trois quarts de « Oiseau aux plumes étagées », même support A5 et mêmes couleurs. Montrer la faible épaisseur entre les plans."
+        "src": "/lib/images/acm/paper-layering-oiseau/etape-9-realisation-terminee.webp",
+        "alt": "Les bords et les petites ombres montrent les trois couches du motif terminé."
       }
     ]
   },
