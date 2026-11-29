@@ -30615,6 +30615,210 @@
       ],
       "sha256": "1d8802435c09b5bddb3297bab12de56a0adb018cdb5bed435bc784ea49662055",
       "review_note": "Mêmes clés et badge sur la table de réunion entourée de sièges de bureau, sans machine à café ni autre exemplaire des objets. Format individuel 4:3 et style peint TCF contrôlés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-044-myriam-sport-1.png",
+      "label": "Gymnastique acrobatique dans un gymnase",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1b06524e2a3606103f93de4b80d822c2c04d9ef3d927ed4f5ed9de8cb6a06b58",
+      "review_note": "Les quatre mêmes adolescentes, mêmes vêtements et pose au sol anatomiquement stable, sont désormais dans un vrai gymnase avec tapis, espaliers et fenêtres hautes. La cuisine et les tables de restaurant sont retirées. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-048-metier-henri-pick-1.png",
+      "label": "Un pizzaiolo prépare une pizza",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "05ce7934193e8ff92e0448fe7a21b6354bfa1304b0d4f02032e17e8ad02d5ae1",
+      "review_note": "Homme fictif aux cheveux gris et lunettes préparant une pizza, tablier et four de pizzeria visibles. Aucune ressemblance recherchée avec un acteur ou scène du film ; le métier est illustré. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-050-appareil-photos-insta-2.png",
+      "label": "Appareil photo jetable",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "25b6c96f9311065f1d5aaee4813a870519644668580e4b9ea3102b0ecde6095e",
+      "review_note": "Un seul appareil photo jetable plastique noir et jaune, objectif fixe, viseur et flash, entier, sans marque ni nombre. Fonds des quatre coins dans la tolérance ivoire, écart maximal de trois canaux. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-051-numeros-boites-plastique-1.png",
+      "label": "Code matière sous une boîte alimentaire",
+      "types": [
+        "Objet"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "58b72039ec23fb41f2bbfabebcf534fa7b706d86d533e7ea28a2ff9ea14e677c",
+      "review_note": "Une seule boîte inclinée montrant son fond avec triangle et chiffre 5 sous le récipient ; couvercle et notice à côté sans marquage. Fond ivoire contrôlé dans les quatre coins. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-052-origine-insectes-consommes-1.png",
+      "label": "Grillons à l’état sauvage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "75603f022b7d48d66100ee7d29e74f721d98d2879a77f11a1aaabd45c61dbb90",
+      "review_note": "Deux grillons dans l’herbe et la terre d’un champ bordé d’arbres, sans boîte d’élevage ni laboratoire. Habitats et silhouettes des insectes lisibles, style doux. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-053-horaires-resumes-films-1.png",
+      "label": "Horaires et résumés sur le site du cinéma",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e7a91fcb4ebd60a48a984c17cf729f1f3639e1aaa941694cb9dba3898091c513",
+      "review_note": "Page CINÉMA sur un téléphone, affiches fictives, petits résumés et boutons Horaires. Aucune date, somme, marque ou calendrier, pas de menu de cuisine dans la page. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-056-lieu-travail-pere-sarah-1.png",
+      "label": "Façade d’une ambassade",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a17bf813a803c7cf48a9dde758f5b6b91471b42b454c18d02d7cb3a0fca96631",
+      "review_note": "Bâtiment explicitement identifié AMBASSADE, entrée et accueil visibles, sans pays, drapeau, fonction précise du père ou portrait inventés. Le mot Mairie de la référence est retiré. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-057-informations-numismatique-1.png",
+      "label": "Portail de numismatique",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "91f4fb2e2ca4371ff7c3b019fbdefb0a0153abbfaf5315ed636f591792647eb2",
+      "review_note": "Écran NUMISMATIQUE présentant une grille de pièces fictives de collection, uniquement à motifs géométriques. Aucune valeur faciale, date, année ou prix sur les pièces. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-058-interview-styliste-1.png",
+      "label": "Interview d’une styliste dans son atelier",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "332392a5b86b00818654e9f7a11293aea0fc0539b1c1a4bf1fb3a168a9e5a90c",
+      "review_note": "Styliste fictive féminine avec mètre de couturière et journaliste fictif masculin au micro, se regardant et échangeant. Tissus, esquisses, machine à coudre et mannequins inanimés définissent l’atelier. Sièges et appuis cohérents. Image individuelle 4:3 ; style peint TCF vérifié."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-3.png",
+      "label": "Se rendre au restaurant",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "c7d1f7c47a315577808e933dfcf99b246ed85d40e8e7b79ab9d09d991fbb3eba",
+      "review_note": "Même visiteur aux cheveux gris, veste beige et pantalon brun, au seuil d’un restaurant avec tables dressées. Aucune porte Direction ni comptoir Accueil. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-2.png",
+      "label": "Dégustation à l’entrée du parking",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "ce3977a9a6ad2bc206c560e21520ee11deabf97c188bc7bc7b97458d0c65983c",
+      "review_note": "Même pâtissier et mêmes gâteaux sur le présentoir, près de l’entrée piétonne d’un parking avec places, voitures et passage marqué. Aucun étal de fruits et légumes. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-3.png",
+      "label": "Dégustation devant les caisses",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "dc982c78ecd47dc056619ee04de72e6112cfb6499aba64f7af2e9e2416932bb7",
+      "review_note": "Même pâtissier en blanc et tablier brun, mêmes gâteaux et portions, avec la rangée de caisses derrière lui. Le rayon fruits/légumes est retiré. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-2.png",
+      "label": "Billet sur le site de la mairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "e3ab0ce36fd4922b23909387d38045294bb0c0afab2e2bf0bbfb82aaf8d25ee9",
+      "review_note": "Même visiteuse âgée en sari consultant une page municipale, pictogramme de bâtiment public, peinture et bouton de ticket. Pas de prix ni date ni nom de domaine. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-040-chercher-lunettes-2.png",
+      "label": "Chercher les lunettes dans la voiture",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "90d235f96d84e1dd89614b5a2bd32fd2121e5fbb6041b2c5c2b429157a5bd0bb",
+      "review_note": "Une seule paire de lunettes de vue bleues dans le rangement près du levier d’une automobile. Ni sac ni restaurant ; hypothèse de lieu où chercher, pas récit d’une découverte confirmée. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-2.png",
+      "label": "Bureau au premier étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "ba6a26cc6d25bcb37400946332ccec11faa377c99175b56f938d2c87fcfe2ca8",
+      "review_note": "Même bâtiment RDC/1/2 ; seul bureau et sa plaque au niveau 1. Ancien bureau du niveau 2 remplacé par salle de danse sans autre bureau. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-041-bureau-deuxieme-etage-3.png",
+      "label": "Bureau au rez-de-chaussée",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "dc966b8a699792b085b5d312d4a6e7788e8ab6f3ce754001c911374ce02bf913",
+      "review_note": "Même bâtiment et repères ; bureau unique au RDC aligné sur l’entrée depuis la rue. Aucun bureau dans les étages supérieurs. Revue du fichier individuel 4:3 et du rendu peint."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-059-atelier-couturiere-adolescence-2.png",
+      "label": "Usine de fabrication automobile",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "d4a58626c8c6ce90f577bba7737861160aedc0f8004559dfb2b67b50035f0f09",
+      "review_note": "Vaste hall industriel avec chaîne de montage, carrosseries inachevées, bras robotisés et convoyeur. Aucune cuisine, petit garage domestique, mairie, personnage ou donnée personnelle inventés. Revue du fichier individuel 4:3 et du rendu peint."
     }
   ],
   "replacements": [
