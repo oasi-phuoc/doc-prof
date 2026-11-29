@@ -5891,40 +5891,52 @@
     ],
     "stepImages": [
       {
-        "brief": "Demi-feuille épaisse pliée à gauche. Les coins se touchent et le pli reste à gauche."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/plain/etape-1-plier-la-carte.webp",
+        "alt": "La feuille est fermée. Le pli reste à gauche et les coins des deux épaisseurs se touchent."
       },
       {
-        "brief": "Bande rectangulaire à plat, trois traits transversaux à 1, 5 et 9 cm."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-2-tracer-les-reperes.webp",
+        "alt": "Une bande de 10 × 3 cm porte un repère au milieu et un repère à 1 cm de chaque bout."
       },
       {
-        "brief": "La bande est pliée au milieu. Les deux extrémités se touchent et les traits à 1 cm sont visibles."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-3-plier-la-bande.webp",
+        "alt": "La bande est pliée au milieu. Ses deux extrémités sont l’une sur l’autre."
       },
       {
-        "brief": "Vue de côté, premier pied de 1 cm tourné vers la gauche, bout droit encore droit."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-4-plier-le-pied-gauche.webp",
+        "alt": "Le premier pied est plié vers l’extérieur. Le bout droit n’est pas encore plié."
       },
       {
-        "brief": "Bande en forme de toit avec ses deux pieds plats tournés vers l’extérieur, support entier."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-5-plier-le-pied-droit.webp",
+        "alt": "Les deux petits pieds sont pliés vers l’extérieur. Ils reposent à la même hauteur."
       },
       {
-        "brief": "Carte ouverte, deux traits courts en miroir de part et d’autre du pli."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-6-reperer-les-emplacements.webp",
+        "alt": "Les deux repères sont en face l’un de l’autre, à 3 cm du pli central."
       },
       {
-        "brief": "Pied gauche collé sur le trait, pied droit encore libre, milieu du pont aligné au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-7-coller-le-pied-gauche.webp",
+        "alt": "Un doigt presse le pied gauche sur le trait. Le pied droit reste libre."
       },
       {
-        "brief": "Carte entrouverte, deux pieds collés en miroir et bande levée au-dessus de la charnière."
+        "src": "/lib/images/acm/cartes-pop-up-gestes/v/etape-8-fixer-les-deux-pieds.webp",
+        "alt": "Les deux pieds sont collés en miroir. Le pli de la bande est au-dessus du pli de la carte."
       },
       {
-        "brief": "Pièces découpées de « Nuage suspendu sur un pont » à côté du mécanisme, mêmes dimensions et couleurs que dans la consigne."
+        "src": "/lib/images/acm/cartes-pop-up-pluie/etape-9-preparer-les-decoupes.webp",
+        "alt": "Le nuage blanc et les quatre gouttes bleues sont découpés."
       },
       {
-        "brief": "Vue rapprochée des pièces principales de « Nuage suspendu sur un pont » fixées au mécanisme. Les plis et les zones libres restent visibles."
+        "src": "/lib/images/acm/cartes-pop-up-pluie/etape-10-fixer-le-motif.webp",
+        "alt": "Le nuage tient sur un côté du pont, au-dessus de quatre gouttes posées à plat."
       },
       {
-        "brief": "Fin du décor de « Nuage suspendu sur un pont ». Gros plan sur le détail ajouté, mécanisme déjà en place."
+        "src": "/lib/images/acm/cartes-pop-up-pluie/etape-11-ajouter-le-detail.webp",
+        "alt": "Un petit parapluie rouge est ajouté à distance du pont."
       },
       {
-        "brief": "Même carte « Nuage suspendu sur un pont » ouverte à 100 degrés. Centrer la carte entière et montrer le mécanisme de trois quarts. Fond transparent possible."
+        "src": "/lib/images/acm/cartes-pop-up-pluie/etape-12-realisation-terminee.webp",
+        "alt": "Le nuage se soulève. Les quatre gouttes et le parapluie restent à plat."
       }
     ]
   },
