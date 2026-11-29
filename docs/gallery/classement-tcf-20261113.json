@@ -29895,6 +29895,222 @@
       ],
       "sha256": "b7e66ad27e05477160a17a66bd87a26becdd49932f759bd78057d3cf84bf468b",
       "review_note": "Un seul boîtier compact avec grille de haut-parleur et pictogrammes musique/Wi-Fi. Aucun autre appareil ni marque. Fond ivoire uni contrôlé dans les quatre coins : RGB médian 252,241,224, dans la tolérance. Fichier individuel 4:3 et style peint de la banque vérifiés."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-001-rendez-vous-concert-2.png",
+      "label": "Rendez-vous à la gare",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "a7bd89146153c8349f0ff05605708191c39b9cd712a1f446aaefa92ee18e3b69",
+      "review_note": "Même duo et mêmes vêtements que devant la salle, se regardant dans un hall ferroviaire. Le concert n’est plus présent dans le décor. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-001-rendez-vous-concert-3.png",
+      "label": "Rendez-vous dans un café",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "750fc0619de0c9e25d907d1958d4d27541a982b1e697805a21b0afd2d9c94544",
+      "review_note": "Même duo et mêmes vêtements, se regardant et se rejoignant dans un café avec comptoir. Aucun repère de salle de concert. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-003-regarder-train-2.png",
+      "label": "Regarder dans la cabine du train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9bf2d9edb708e16530049ed8921648e910e5d25b3542b457550e8f924fcc050a",
+      "review_note": "Même personne aux cheveux courts bouclés et au manteau olive ; elle regarde dans la cabine depuis sa porte, pieds sur le sol. Ni objet retrouvé inventé ni recherche sous un siège simultanée. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-003-regarder-train-3.png",
+      "label": "Regarder sur le toit du train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "29fb691720d2eb7e8551b19f7a19c2a59d3334972277d4bcfa82f607bccea9cb",
+      "review_note": "Toit ferroviaire entièrement visible en vue surélevée ; même personne au manteau olive sur le quai regardant vers le haut. Personne n’est sur le toit. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-006-caisses-automatiques-2.png",
+      "label": "Client à l’accueil du magasin",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9f301bf8ff79dbafd2bdc4380a225873f38844ad0c92e5041a7433e004672d94",
+      "review_note": "Même client aux cheveux gris, lunettes, pull marine et pantalon beige avec chariot, face à l’agente au comptoir clairement marqué Accueil. Aucun passage en caisse automatique. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-006-caisses-automatiques-3.png",
+      "label": "Client devant un autre magasin",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "386bb74a41f5aa8ba14988e5af2ddbf2233cf88c22baeb81ec65a15c171e7bcf",
+      "review_note": "Même client, mêmes lunettes, pantalon et chariot, portant une veste extérieure sur son pull marine ; la vitrine d’un magasin d’outillage matérialise un autre commerce. Aucune caisse automatique conservée. Revue du style peint, du fichier individuel 4:3 et des appuis."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-1.png",
+      "label": "Journaliste en haut de l’avenue",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1ed919d389c4c401b8a2ec48a13716a833128516242d5e6fb353f4a0f05a26a1",
+      "review_note": "Journaliste masculin fictif en veste bleu ardoise avec micro, au sommet d’une longue avenue en pente remplie de voitures arrêtées. Ni place centrale ni quai. Il ne représente pas nécessairement Gérard, l’interlocuteur nommé à distance. Revue du style peint TCF et du fichier individuel 4:3 effectuée."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png",
+      "label": "Se rendre chez le directeur",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "097de309ab5591c6e983ea29c8dd8f7d7f8b5c200c10d9e443f48fcc61b0377f",
+      "review_note": "Homme aux cheveux gris au seuil d’une porte Direction, regardant le directeur installé à son bureau. Deux interlocuteurs visibles et appuis naturels ; lieu distinct d’un accueil ou d’un restaurant. Revue du style peint TCF et du fichier individuel 4:3 effectuée."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png",
+      "label": "Dégustation de gâteaux près des fruits et légumes",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "024c194e87e16af9ef876103fb27e4b2853de6cf854f6223a26595fcff349464",
+      "review_note": "Pâtissier masculin fictif à la peau foncée, cheveux poivre et sel, derrière un présentoir portant plusieurs vrais gâteaux et portions. Les fruits et légumes sont le rayon voisin, pas les aliments à goûter. Revue du style peint TCF et du fichier individuel 4:3 effectuée."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-1.png",
+      "label": "Festival du livre ancien sur le site de la mairie",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "1170f0521b4c247434d5322461ad1fb985b15c1f4989541853fb0bb0ef2c98d0",
+      "review_note": "Écran d’ordinateur avec titre Mairie, façade municipale et rubrique Festival du livre ancien, livre relié illustré. Aucune date, somme ou domaine Internet réel. Revue du style peint TCF et du fichier individuel 4:3 effectuée."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png",
+      "label": "Acheter son billet à l’entrée du festival de peinture",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "c36c611143c8eac400c7ad3e8074de07f349743246add87616a717a76784948f",
+      "review_note": "Une visiteuse âgée fictive en sari et une agente se regardent en échangeant un billet au guichet du seuil de la grande tente. Peintures exposées à l’intérieur, ticket sans montant ni date. Revue du style peint TCF et du fichier individuel 4:3 effectuée."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-007-alimentaire-etages-2.png",
+      "label": "Alimentaire au deuxième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "75fc93e266029651952b2e094a544b1d33276b81d1c0ff1f907cd60532d759c5",
+      "review_note": "Même magasin à quatre niveaux ; seuls les étals alimentaires sont déplacés au niveau 2, repère aligné sur leur plancher. Aucun aliment au premier étage du parent. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-007-alimentaire-etages-3.png",
+      "label": "Alimentaire au troisième étage",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "273c6c4fd4c621ea86c227849658719beda2328cee4d2c86e13e5e5354dab2d9",
+      "review_note": "Même bâtiment et mêmes étals, uniquement au niveau 3. Les trois autres niveaux ne présentent pas de rayon alimentaire. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-009-bibliotheque-personnelle-2.png",
+      "label": "Nombreux livres dans la voiture",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "9e22cec686e6e873b8d8af390608e04c94495d5007cf8b7bda5761956e773b08",
+      "review_note": "Même femme rousse, cardigan terracotta et pantalon vert, avec de nombreux livres dans les bacs du coffre ouvert d’une voiture arrêtée. Aucun salon concurrent. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-010-dernier-appel-embarquement-2.png",
+      "label": "Passagers au guichet d’enregistrement",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "12aa4378caa23284dc2a4ddc3d7618c693b6ecca2e94dbc1682683b6b65a7772",
+      "review_note": "Même duo, femme au foulard corail et valise corail, homme au manteau olive et valise bleu-gris, face à l’agente au guichet avec balance. Pas de passerelle d’embarquement. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-010-dernier-appel-embarquement-3.png",
+      "label": "Passagers au tapis à bagages",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "2b7511d11e1a69c1cb519b209c198d8968088c309cefaaee287fbeee1e57d56d",
+      "review_note": "Mêmes personnes, vêtements et valises ; destination marquée par le tapis tournant à bagages et son pictogramme de valise. Aucune porte d’embarquement concurrente. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-011-portefeuille-train-2.png",
+      "label": "Portefeuille sur un siège du train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "3b7a9d92429e85cb71158064ad0be2fcda21575b5c85558055ccfdce11118627",
+      "review_note": "Un seul portefeuille brun sur l’assise verte du wagon, fenêtre et allée ferroviaires visibles. Ni toilettes ni automobile. Format individuel 4:3 et rendu peint mat comparés à la référence."
+    },
+    {
+      "path": "/lib/images/tcf/qcm-audit/qcm-hist3-011-portefeuille-train-3.png",
+      "label": "Portefeuille au bar du train",
+      "types": [
+        "Scène"
+      ],
+      "themes": [
+        "Style TCF validé"
+      ],
+      "sha256": "f9adcaa649911dc6cd8b087831b89d2b2c62ebe2d5386e1ae14c49186f44e526",
+      "review_note": "Même portefeuille brun posé au comptoir du wagon-restaurant. Fenêtres, mobilier et vue en longueur matérialisent le train ; une seule position de l’objet. Format individuel 4:3 et rendu peint mat comparés à la référence."
     }
   ],
   "replacements": [

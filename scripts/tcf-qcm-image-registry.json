@@ -26972,5 +26972,203 @@
     "kind": "object",
     "source_batch": "historique-lot03-preparation",
     "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-001-rendez-vous-concert-2",
+    "aliases": [
+      "Rendez-vous à la gare"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Deux amis attendent debout et se reconnaissent après la tombée du jour. L’une est trapue, cheveux noirs coupés court, l’autre élancé, cheveux châtains ondulés et veste en jean. Les visages et les tenues restent les mêmes. Ils se retrouvent dans le hall d’une gare, devant les quais et un grand tableau de départs stylisé. Les deux mêmes amis sont visibles ensemble, se regardent et échangent. Supprimer complètement le repère du lieu d’origine pour ne montrer que le nouveau lieu demandé. Aucun horaire, montant, affiche datée ni panneau Jean-Jaurès si le lieu n’est pas la station. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-001-rendez-vous-concert-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-001-rendez-vous-concert-3",
+    "aliases": [
+      "Rendez-vous dans un café"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Deux amis attendent debout et se reconnaissent après la tombée du jour. L’une est trapue, cheveux noirs coupés court, l’autre élancé, cheveux châtains ondulés et veste en jean. Les visages et les tenues restent les mêmes. Ils se retrouvent à l’intérieur d’un café de quartier, près du comptoir et des chaises. Les deux mêmes amis sont visibles ensemble, se regardent et échangent. Supprimer complètement le repère du lieu d’origine pour ne montrer que le nouveau lieu demandé. Aucun horaire, montant, affiche datée ni panneau Jean-Jaurès si le lieu n’est pas la station. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-001-rendez-vous-concert-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-003-regarder-train-2",
+    "aliases": [
+      "Regarder dans la cabine du train"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Conserver la livrée brique et crème et le même wagon. Une voyageuse d’origine maghrébine avec coupe courte et manteau sauge, solide, est présente en voiture quand c’est pertinent. Représenter un emplacement à vérifier. La cabine du conducteur et son pupitre sont visibles depuis le seuil, train à l’arrêt. La zone à examiner est à l’intérieur du poste de conduite. Montrer le voyageur examinant la cabine depuis sa porte ouverte, à l’arrêt, sans s’asseoir à la place du conducteur ni montrer une autre recherche sous un siège. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-003-regarder-train-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-003-regarder-train-3",
+    "aliases": [
+      "Regarder sur le toit du train"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Conserver la livrée brique et crème et le même wagon. Une voyageuse d’origine maghrébine avec coupe courte et manteau sauge, solide, est présente en voiture quand c’est pertinent. Représenter un emplacement à vérifier. Vue extérieure légèrement haute du wagon à quai montrant le toit du train en entier. Aucune personne sur le toit. Le toit du train est bien visible en vue surélevée. Aucune personne n’est montée ni assise sur le toit. Le voyageur peut rester sur le quai et regarder vers le toit. Aucun autre emplacement de recherche visible. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-003-regarder-train-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-006-caisses-automatiques-2",
+    "aliases": [
+      "Client à l’accueil du magasin"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Un père de famille d’origine vietnamienne, petit et trapu, porte une veste grise et pousse un panier de courses à roulettes. Même personne et mêmes achats dans les trois possibilités. Il se dirige vers le comptoir d’accueil du supermarché marqué « Accueil », avec une employée et un présentoir de prospectus. Même homme gris aux lunettes, pull bleu marine, pantalon beige et chariot. Ne pas montrer de caisses automatiques ailleurs en arrière-plan : seul le lieu demandé doit être reconnaissable. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-006-caisses-automatiques-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-006-caisses-automatiques-3",
+    "aliases": [
+      "Client devant un autre magasin"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Un père de famille d’origine vietnamienne, petit et trapu, porte une veste grise et pousse un panier de courses à roulettes. Même personne et mêmes achats dans les trois possibilités. Il arrive dans un autre commerce avec entrée, vitrine et rayonnages de quincaillerie, dans une galerie commerciale. Même homme gris aux lunettes, pull bleu marine, pantalon beige et chariot. Ne pas montrer de caisses automatiques ailleurs en arrière-plan : seul le lieu demandé doit être reconnaissable. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-006-caisses-automatiques-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-029-journaliste-avenue-1",
+    "aliases": [
+      "Journaliste en haut de l’avenue"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même journaliste masculin fictif à la peau brune d’une quarantaine d’années, grand et athlétique, veste bleu ardoise, micro simple. Quelques véhicules sont arrêtés dans la voie urbaine pour conserver le contexte. Il se tient en haut d’une longue avenue en pente. On voit l’alignement des voitures descendre derrière elle. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-029-journaliste-avenue-1.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-030-rendez-vous-directeur-1",
+    "aliases": [
+      "Se rendre chez le directeur"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même homme de petite taille aux cheveux gris et à peau mate, veste à poches et mains libres. On le voit arriver devant le lieu indiqué. Il est au seuil du bureau de direction, avec une porte marquée « Direction », un bureau et son interlocuteur au fond. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-030-rendez-vous-directeur-1.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-035-degustation-supermarche-1",
+    "aliases": [
+      "Dégustation de gâteaux près des fruits et légumes"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même pâtissier masculin fictif à la peau foncée, grand, large d’épaules, cheveux poivre et sel, debout derrière le même présentoir de dégustation. Échantillons de gâteaux et petites serviettes. Aucune main ni chaussure ne traverse le présentoir. Le présentoir est près des étals et cagettes du rayon fruits et légumes de la surface de vente. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-035-degustation-supermarche-1.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-036-infos-festival-livre-1",
+    "aliases": [
+      "Festival du livre ancien sur le site de la mairie"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le document est une annonce du festival du livre ancien. Pour chaque site, une vue rapprochée d’un ordinateur dans un bureau sobre, typographie minimale et aucun domaine réel. Le cabinet est une vue physique. Sur l’écran, page de la mairie avec petit titre « Mairie », vignette de façade municipale et rubrique présentant un livre ancien. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-036-infos-festival-livre-1.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-037-billet-festival-peinture-1",
+    "aliases": [
+      "Acheter son billet à l’entrée du festival de peinture"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même billet simple et événement de peinture. Si une personne est utile, garder le même visiteur d’origine sud-asiatique, petit, aux cheveux gris ondulés et à lunettes rectangulaires. Guichet installé directement à l’entrée de la grande tente du festival, quelques toiles visibles à l’intérieur. Le visiteur achète son billet au seuil. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-037-billet-festival-peinture-1.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-007-alimentaire-etages-2",
+    "aliases": [
+      "Alimentaire au deuxième étage"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue architecturale ouverte du même grand magasin sur quatre niveaux complets, dont un rez-de-chaussée aligné sur la rue. Dans chaque image, le seul rayon alimentaire est identifiable par fruits, légumes et épicerie. Montrer tous les niveaux avec repères sobres RDC, 1, 2, 3. Les mêmes étals et rayons sont au deuxième niveau au-dessus de la rue, étage 2. Il n’y a QU’UN rayon alimentaire dans tout l’immeuble, à cet étage. Retirer les fruits, légumes et aliments du premier étage d’origine et de tous les autres niveaux. Conserver exactement quatre niveaux RDC, 1, 2, 3. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-007-alimentaire-etages-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-007-alimentaire-etages-3",
+    "aliases": [
+      "Alimentaire au troisième étage"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Vue architecturale ouverte du même grand magasin sur quatre niveaux complets, dont un rez-de-chaussée aligné sur la rue. Dans chaque image, le seul rayon alimentaire est identifiable par fruits, légumes et épicerie. Montrer tous les niveaux avec repères sobres RDC, 1, 2, 3. Les mêmes étals et rayons sont au troisième niveau au-dessus de la rue, étage 3. Il n’y a QU’UN rayon alimentaire dans tout l’immeuble, à cet étage. Retirer les fruits, légumes et aliments du premier étage d’origine et de tous les autres niveaux. Conserver exactement quatre niveaux RDC, 1, 2, 3. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-007-alimentaire-etages-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-009-bibliotheque-personnelle-2",
+    "aliases": [
+      "Nombreux livres dans la voiture"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même femme blanche d’une cinquantaine d’années, grande, corpulente, aux cheveux roux grisonnants, et même quantité de nombreux livres reconnaissables à leurs tranches colorées. Les livres remplissent des bacs posés dans le coffre ouvert de sa voiture à l’arrêt. Même femme et mêmes vêtements réels de la référence publiée, sans changement d’âge ou de morphologie. Tous les nombreux livres se trouvent dans le nouveau lieu ; aucune bibliothèque de maison conservée dans le décor du leurre. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-009-bibliotheque-personnelle-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-010-dernier-appel-embarquement-2",
+    "aliases": [
+      "Passagers au guichet d’enregistrement"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Dans un aéroport, un voyageur mince noir aux cheveux ras et une voyageuse de petite taille à peau claire et cheveux bruns, avec les mêmes deux bagages à main, s’avancent vers la destination du choix. Ils se présentent au guichet d’enregistrement, face à une agente et à la balance des bagages. La référence publiée prévaut : la femme a un manteau crème, un foulard rouge et une valise rouge ; l’homme une veste olive et une valise bleue. Conserver leurs coiffures réelles. Pas de porte d’embarquement concurrente dans le leurre, uniquement le guichet ou le tapis à bagages demandé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-010-dernier-appel-embarquement-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-010-dernier-appel-embarquement-3",
+    "aliases": [
+      "Passagers au tapis à bagages"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Dans un aéroport, un voyageur mince noir aux cheveux ras et une voyageuse de petite taille à peau claire et cheveux bruns, avec les mêmes deux bagages à main, s’avancent vers la destination du choix. Ils rejoignent le tapis roulant de livraison des bagages sous un symbole de valise. La référence publiée prévaut : la femme a un manteau crème, un foulard rouge et une valise rouge ; l’homme une veste olive et une valise bleue. Conserver leurs coiffures réelles. Pas de porte d’embarquement concurrente dans le leurre, uniquement le guichet ou le tapis à bagages demandé. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-010-dernier-appel-embarquement-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-011-portefeuille-train-2",
+    "aliases": [
+      "Portefeuille sur un siège du train"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même portefeuille brun et le même wagon ferroviaire appartiennent à ce trio. Le portefeuille est nettement situé dans le lieu du choix. Le portefeuille est posé sur l’assise d’un siège de passagers à côté d’une fenêtre. Intérieur de TRAIN avec fenêtre ferroviaire et mobilier du wagon ; aucune voiture automobile. Un seul portefeuille dans le seul lieu demandé, pas de toilettes concurrentes. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-011-portefeuille-train-2.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
+  },
+  {
+    "slug": "qcm-hist3-011-portefeuille-train-3",
+    "aliases": [
+      "Portefeuille au bar du train"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Le même portefeuille brun et le même wagon ferroviaire appartiennent à ce trio. Le portefeuille est nettement situé dans le lieu du choix. Le portefeuille est posé au bar du wagon-restaurant, près du terminal de paiement. Intérieur de TRAIN avec fenêtre ferroviaire et mobilier du wagon ; aucune voiture automobile. Un seul portefeuille dans le seul lieu demandé, pas de toilettes concurrentes. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois. La PREMIÈRE référence est la scène de sujet déjà publiée : conserver son visage, sa coiffure et les vêtements réels du personnage plutôt qu’une description approximative différente dans le brief ; garder les objets demandés et changer leur lieu selon ce seul choix. Aucun emplacement concurrent du parent ne doit rester visible par erreur.",
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-011-portefeuille-train-3.png",
+    "kind": "scene",
+    "source_batch": "historique-lot03-preparation",
+    "review_register": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json"
   }
 ]

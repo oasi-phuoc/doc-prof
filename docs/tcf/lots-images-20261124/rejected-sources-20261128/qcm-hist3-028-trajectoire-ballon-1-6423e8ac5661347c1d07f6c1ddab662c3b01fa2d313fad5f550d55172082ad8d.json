@@ -1,0 +1,112 @@
+{
+  "id": "qcm-hist3-028-trajectoire-ballon-1",
+  "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même stade et même but en entier, ballon bien détaché du fond, même perspective depuis le terrain sur toute la scène. Maillots génériques sans insignes ni joueurs reconnaissables. Le ballon passe juste à l’extérieur du poteau droit, à hauteur du but, au-delà de la ligne verticale du poteau. Un seul ballon dans toute la scène, à côté et nettement en dehors du poteau, aucune deuxième position du ballon ni trajectoire multiple. Une illustration individuelle pour un seul choix. Jamais de planche des trois choix ni de nom du style TCF écrit dans le décor. Les références de style donnent seulement le rendu peint, jamais leurs personnages, instruments, textes ou accessoires. Aucun prix, montant, date, jour ou mois.",
+  "refs": [
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-restaurant-dessine.webp",
+    "/tmp/tcf-work/public/lib/images/tcf/qcm-audit/co306-mairie-dessine.webp"
+  ],
+  "packet": "docs/tcf/lots-images-20261124/historique-lot03-preparation.json",
+  "job_spec": {
+    "id": "qcm-hist3-028-trajectoire-ballon-1",
+    "desc": "Le ballon passe juste à l’extérieur du poteau droit, à hauteur du but, au-delà de la ligne verticale du poteau.",
+    "type": "Scène",
+    "seed": null,
+    "path": "/lib/images/tcf/qcm-audit/qcm-hist3-028-trajectoire-ballon-1.png",
+    "refs": [
+      "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp",
+      "/lib/images/tcf/qcm-audit/co834-club-photo-dessine.webp"
+    ],
+    "prompt": "Une seule illustration complète, PNG natif 1448 × 1086, paysage 4:3 exact. Contours fins et volumes doux du style TCF validé. Sujet entier et composition lisible. Aucun emplacement, personnage, nombre, texte, prix ou marque inventé. Un repère court explicitement prévu dans ce choix peut apparaître. Toute la scène, y compris les meubles, les murs et l’arrière-plan, suit le rendu peint mat et semi-réaliste des références. Les références de style ne fournissent ni personnages ni accessoires. Si une variante reprend une scène du même trio, garder précisément ses personnages, ses objets, leur échelle et leur apparence. Vérifier les pieds, les sièges, les surfaces d’appui et les objets occultés par le mobilier. Même stade et même but en entier, ballon bien détaché du fond, même perspective depuis le terrain sur toute la scène. Maillots génériques sans insignes ni joueurs reconnaissables. Le ballon passe juste à l’extérieur du poteau droit, à hauteur du but, au-delà de la ligne verticale du poteau. Un seul ballon dans toute la scène, à côté et nettement en dehors du poteau, aucune deuxième position du ballon ni trajectoire multiple.",
+    "status": "pending_generation",
+    "question_key": "delf-a2-2021-co-ex2-16#2",
+    "choice": 1
+  },
+  "question_context": {
+    "key": "delf-a2-2021-co-ex2-16#2",
+    "bank": "src/tcf/content/a1-a2/co.json",
+    "exercise": "delf-a2-2021-co-ex2-16",
+    "question": 2,
+    "level": "A1-A2",
+    "source": "Très belle intervention du joueur de Madrid mais oh là là, quel dommage ! La balle passe à côté du but !",
+    "source_sha256": "3ff6476358eee1927606aa38a0cf0aa7663136d3d69d8e934ddc895505fd783d",
+    "semantic_sha256": "88b933aef5c4090882bb60538593dd76d0f42c5ac72186cc75732872e68d4d3d",
+    "audio": "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_16-1.mp3",
+    "audio_sha256": "99ef6d9a9f8d1ca1f5769ce25e1dd23e075bed7d0f3ed05aee55e85392090cc9",
+    "question_snapshot": {
+      "enonce": "Où la balle passe-t-elle ?",
+      "type_reponse": "qcm_texte",
+      "points": 1,
+      "melanger": true,
+      "choix": [
+        {
+          "id": "a",
+          "texte": "À côté du but",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "texte": "Dans le but"
+        },
+        {
+          "id": "c",
+          "texte": "Au-dessus du stade"
+        }
+      ],
+      "formes": {
+        "lignes": {
+          "nb_lignes": 1,
+          "reponse_modele": "À côté du but"
+        }
+      },
+      "audio": 1
+    },
+    "prior_context_review": {
+      "key": "delf-a2-2021-co-ex2-16#2",
+      "bank": "src/tcf/content/a1-a2/co.json",
+      "exercise": "delf-a2-2021-co-ex2-16",
+      "question": 2,
+      "enonce": "Où la balle passe-t-elle ?",
+      "labels": [
+        "À côté du but",
+        "Dans le but",
+        "Au-dessus du stade"
+      ],
+      "status": "artwork_needed_contextual_locations",
+      "source_sha256": "3ff6476358eee1927606aa38a0cf0aa7663136d3d69d8e934ddc895505fd783d",
+      "audio": "/lib/audio/tcf/co/temporaire/DELF_A2_2021_Piste_16-1.mp3",
+      "review_index": 686,
+      "semantic_sha256": "88b933aef5c4090882bb60538593dd76d0f42c5ac72186cc75732872e68d4d3d",
+      "reviewed": true,
+      "review_method": "Énoncé et trois choix relus ; source liée à la revue contextuelle existante, empreinte exacte vérifiée. Sans nouvelle écoute audio.",
+      "reason": "Le lieu, la position et les éventuels objets repères doivent être représentés ensemble. Une image du seul meuble ou du seul bâtiment ne suffit pas pour une relation spatiale.",
+      "brief": {
+        "context_question": "Où la balle passe-t-elle ?",
+        "choices_to_illustrate": [
+          "À côté du but",
+          "Dans le but",
+          "Au-dessus du stade"
+        ],
+        "source_bank": "src/tcf/content/a1-a2/co.json",
+        "source_exercise": "delf-a2-2021-co-ex2-16",
+        "source_question": 2,
+        "source_sha256": "3ff6476358eee1927606aa38a0cf0aa7663136d3d69d8e934ddc895505fd783d",
+        "constraints": [
+          "Relire la source complète liée avant génération et identifier précisément le sujet/objet du récit.",
+          "Trois illustrations distinctes ; mêmes objets et repères quand la relation spatiale change.",
+          "Style peint semi-réaliste validé, contours fins, paysage 4:3 exact, sujets entiers.",
+          "Réutiliser les images existantes seulement si le sens entier correspond ; aucune activation partielle.",
+          "Pas de prix, dates, jours ou mois ; pas de propriété privée ou de lien familial déduit de l’apparence.",
+          "Revue visuelle et corrigé synchronisé avant toute activation."
+        ]
+      }
+    }
+  },
+  "source_sha256": "6423e8ac5661347c1d07f6c1ddab662c3b01fa2d313fad5f550d55172082ad8d",
+  "native_dimensions": [
+    1448,
+    1086
+  ],
+  "visual_review_status": "rejected",
+  "original_bytes_preserved": true,
+  "rejection_reason": "L’arrière-plan recopie une mairie avec enseigne. Il faut un véritable stade avec terrain et tribunes, car les variantes opposent la position du ballon par rapport au but et au stade."
+}
