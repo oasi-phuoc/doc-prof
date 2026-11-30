@@ -92,14 +92,14 @@ Les 40 fiches sont intégrées avec 220 illustrations originales. En niveau simp
 
 ## Marionnettes articulées
 
-Fabriquer un personnage qui change de pose. Garder les attaches visibles dans les images de montage. Pour les modèles avancés, montrer séparément la pose de départ, le geste de commande et la pose obtenue.
+Les 40 fiches sont intégrées avec 222 illustrations. Les premiers projets montrent comment assembler et faire tourner une pièce de carton. Les projets avancés associent plusieurs pivots, des ficelles ou des coulisses. Les vues de dos montrent le passage des fils et la place des guides. [Fiches et illustrations](catalogues/marionnettes-articulees.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
 | Personnage à tête pivotante | Simple · 25 min | Carton de boîte, crayon, ciseaux, une attache parisienne | Tête et corps dessinés en pièces séparées → pièces découpées → points de pivot repérés → attache posée → tête tournée pour contrôler le mouvement. |
 | Marionnette qui salue | Simple · 25 min | Carton récupéré, crayon, ciseaux, une attache parisienne | Silhouette et bras découpés séparément → épaule repérée → bras fixé → bras abaissé → bras levé avec la même fixation. |
 | Animal articulé en trois poses | Avancé · 40 min | Carton de boîte, crayon, ciseaux, attaches parisiennes | Corps et segments des pattes tracés → pièces disposées à plat → première patte assemblée → autres articulations ajoutées → animal en appui → animal accroupi → pose de marche vérifiée. |
-| Oiseau à ailes reliées par une tirette | Avancé · 45 min | Carton de récupération, ciseaux, deux attaches parisiennes, ficelle | Corps et ailes découpés → premier pivot posé → second pivot posé → ficelle reliée aux deux ailes au dos → tirette fixée → ailes au repos → ailes ouvertes quand la tirette est actionnée. |
+| Oiseau à ailes reliées par une tirette | Avancé · 45 min | Carton de récupération, crayon, ciseaux, deux attaches parisiennes, ficelle | Corps et ailes découpés → premier pivot posé → second pivot posé → ficelle reliée aux deux ailes au dos → tirette fixée → ailes au repos → ailes ouvertes quand la tirette est actionnée. |
 
 ## Sculpture en papier mâché
 
