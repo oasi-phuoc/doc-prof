@@ -1,4 +1,5 @@
 import { SelectBox } from '@/components/generator/SelectBox'
+import { FieldHelp } from './FieldHelp'
 import { defaultCalliWordCount } from '@/calligraphie/defaults'
 import {
   CALLI_FONTS,
@@ -52,8 +53,11 @@ export function CalliSettingsPanel({
           ))}
         </div>
       </div>
-      <div className="mode-toggle-block">
-        <b>Taille</b>
+      <div className="mode-toggle-block" data-control-help>
+        <b>Taille {libreMode && <FieldHelp label="la taille d’écriture">{calliIsPhrases
+          ? 'La fiche démarre avec six blocs en Petit, cinq en Moyen et quatre en Grand. Vous pouvez en ajouter.'
+          : `La fiche démarre avec ${defaultCalliWordCount('petit')} mots en Petit, ${defaultCalliWordCount('moyen')} en Moyen et ${defaultCalliWordCount('grand')} en Grand.`}
+        </FieldHelp>}</b>
         <div className="mode-toggle is-3" role="group" aria-label="Taille d’écriture">
           {CALLI_SIZES.map((size) => (
             <button
@@ -79,11 +83,6 @@ export function CalliSettingsPanel({
             </button>
           ))}
         </div>
-        {libreMode && <small className="muted">
-          {calliIsPhrases
-            ? 'Phrases : Petit 6 · Moyen 5 · Grand 4 blocs (vous pouvez en ajouter).'
-            : `Mots : Petit ${defaultCalliWordCount('petit')} · Moyen ${defaultCalliWordCount('moyen')} · Grand ${defaultCalliWordCount('grand')} (hauteur d’une bande 4 lignes).`}
-        </small>}
       </div>
       {calliIsPhrases ? (
         <SelectBox

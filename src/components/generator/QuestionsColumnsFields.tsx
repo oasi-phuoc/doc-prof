@@ -8,6 +8,7 @@ import { isLogistiqueReferenceType, logistiquePresentationFor, logistiquePresent
 import { logistiqueHasSummary, logistiqueHasWording, logistiqueModuleCapacities } from '@/logistique/generate'
 import { applyLogistiqueWording, logistiqueWordingMode } from '@/logistique/wording'
 import { SelectBox } from './SelectBox'
+import { FieldHelp } from './FieldHelp'
 import { supportsActivityQuestionCount } from './activity-settings'
 import { isSocieteType } from '@/societe/types'
 import { isSanteType } from '@/sante/types'
@@ -40,7 +41,7 @@ import {
   tcfIsPeTaggedSlot,
 } from '@/tcf/tagged-picker'
 import { isOralComprehensionExercise } from '@/components/generator/page-helpers'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import type { ExerciseBlock, WorksheetPage } from '@/math/types'
 import { SOUTIEN_LEVEL_FILTERS } from '@/francais/soutien/phrases-data'
 import {
@@ -52,6 +53,18 @@ import {
 } from '@/tcf/inline-blank'
 
 /** Total de formes CSC : la saisie reste libre, la valeur n’est retenue qu’entre 12 et 80. */
+const SOUTIEN_COUNT_HELP: Readonly<Partial<Record<string, string>>> = {
+  lettres: 'Chaque ligne contient huit lettres. Le tableau comporte au plus quinze lignes.',
+  syllabes: 'Chaque ligne contient cinq syllabes en écriture script ou Playwrite.',
+  completer: 'Les mots à compléter sont disposés sur deux colonnes.',
+  'syllabe-son': 'Les cartes utilisent des mots d’au moins deux syllabes. L’audio peut être téléchargé.',
+  determinants: 'La banque fournit des mots de type 5 au singulier et au pluriel.',
+  compter: 'La banque commune propose des phrases où le son revient au moins trois fois.',
+  lire: 'La banque commune propose des phrases où le son revient au moins trois fois.',
+  'associer-audio': 'Chaque série comporte quatre codes QR et quatre mots.',
+  'associer-image': 'Chaque série comporte quatre codes QR et quatre images de type 1.',
+}
+
 function CountIconTotalField({
   value,
   onChange,
@@ -205,6 +218,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     firstExerciseNo,
     sheetTotalPoints,
   } = props
+  const quantityId = useId()
   if (isAcmType(activeBlock.exerciseType) || isSanteType(activeBlock.exerciseType)) return null
   const grammarAudioOnly = isAudioOnlyGrammarCo(activeBlock.exerciseType,activeBlock.grammarCoLevel,activeBlock.grammarCoAudioId)
   const questionMin = isTransform ? 3 : activeBlock.exerciseType === 'tcm-csc-ex14' ? 2 : 1
@@ -215,6 +229,8 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
     : activeBlock.exerciseType === 'tcm-csc-ex19' ? 'Formes dont on écrit les coordonnées.'
     : activeBlock.exerciseType === 'tcm-csc-ex20' ? 'Formes à placer, 1 point chacune.'
     : null
+  const quantityHelp = cscQuestionHint ?? (isSoutienRelier ? 'Les mots proviennent du type 1 de la banque.'
+    : soutienKind && (!isSoutienCompleter || !activeBlock.soutienCompleterLibre) ? SOUTIEN_COUNT_HELP[soutienKind] : undefined)
   const hideTcmCscColumns = activeBlock.exerciseType.startsWith('tcm-csc-') && !['tcm-csc-ex07', 'tcm-csc-ex10', 'tcm-csc-ex11'].includes(activeBlock.exerciseType)
   const grammarSituations=activeBlock.grammarPresentation==='scenario-set'
   const isMathGlossary = Boolean(mathGlossaryBank(activeBlock.exerciseType))
@@ -365,19 +381,24 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               isTcf ||
               isTpmInfoPage ||
               isSoutienMotsMeles ? null : (
-              <label className="select-shell">
-                <span>
-                  {grammarSituations?'SITUATIONS':isTransform
-                    ? 'Sommets'
-                    : isReperage
-                      ? 'Questions'
-                      : isSoutienLignes
-                        ? 'Lignes'
-                        : isSoutienMotsCount
-                          ? 'Mots'
-                          : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS'}
-                </span>
+              <div className="select-shell" data-control-help>
+                <div className="help-field-heading">
+                  <label htmlFor={quantityId}>
+                    {grammarSituations?'SITUATIONS':isTransform
+                      ? 'Sommets'
+                      : isReperage
+                        ? 'Questions'
+                        : isSoutienLignes
+                          ? 'Lignes'
+                          : isSoutienMotsCount
+                            ? 'Mots'
+                            : isMathGlossary ? 'Notions' : isAlphaPhraseOrder ? 'Phrases' : isAlphaWordGrid ? 'Grilles' : 'QUESTIONS'}
+                  </label>
+                  {quantityHelp && <FieldHelp label="la quantité" id={`${quantityId}-help`}>{quantityHelp}</FieldHelp>}
+                </div>
                 <input
+                  id={quantityId}
+                  aria-describedby={quantityHelp ? `${quantityId}-help` : undefined}
                   className={`pill-input${questionsInputOverflow ? ' is-overflow' : ''}`}
                   aria-label={
                     isTransform ? 'Nombre de sommets' : grammarSituations?'Nombre de situations':isSoutienLignes
@@ -408,70 +429,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     updatePage({ count: next })
                   }}
                 />
-                {cscQuestionHint ? <small className="muted">{cscQuestionHint}</small> : null}
-                {soutienKind === 'lettres' ? (
-                  <small className="muted">
-                    Nombre de lignes du tableau (8 lettres par ligne, max. 15 · défaut 5).
-                  </small>
-                ) : null}
-                {soutienKind === 'syllabes' ? (
-                  <small className="muted">
-                    Lignes par bloc (script et Playwrite · 5 syllabes par ligne · défaut 3).
-                  </small>
-                ) : null}
-                {isSoutienRelier ? (
-                  <small className="muted">
-                    Mots du type 1 uniquement (max. 16 · défaut 12 · 2 colonnes).
-                  </small>
-                ) : null}
-                {isSoutienCompleter && !activeBlock.soutienCompleterLibre ? (
-                  <small className="muted">
-                    Nombre de mots à compléter (défaut 12 · 2 colonnes · max. 18).
-                  </small>
-                ) : null}
-                {soutienKind === 'syllabe-son' ? (
-                  <small className="muted">
-                    Cartes (défaut 18 · mots ≥ 2 syllabes · max. 18 · audio téléchargeable).
-                  </small>
-                ) : null}
-                {soutienKind === 'lettres-phrase' ? (
-                  <small className="muted">
-                    Nombre de phrases (défaut 8 · max. 16). Téléchargez le JSON pour corriger.
-                  </small>
-                ) : null}
-                {soutienKind === 'determinants' ? (
-                  <small className="muted">
-                    Nombre de phrases (défaut 8 · max. 16) — mots type 5 dans banque 9+12 ([sing]/[plur], ≥ 5 / ≥ 2).
-                  </small>
-                ) : null}
-                {soutienKind === 'dictee' ? (
-                  <small className="muted">Nombre de mots à écrire (défaut 8 · max. 16).</small>
-                ) : null}
-                {soutienKind === 'compter' ? (
-                  <small className="muted">
-                    Nombre de phrases (défaut 9 · max. 12) — banque commune, ≥ 3 fois le son.
-                  </small>
-                ) : null}
-                {soutienKind === 'ordre' ? (
-                  <small className="muted">
-                    Nombre de phrases à remettre en ordre (défaut 9 · max. 12).
-                  </small>
-                ) : null}
-                {soutienKind === 'lire' ? (
-                  <small className="muted">
-                    Nombre de phrases (défaut 19 · max. 20) — banque commune, ≥ 3 fois le son.
-                  </small>
-                ) : null}
-                {soutienKind === 'associer-audio' ? (
-                  <small className="muted">
-                    Nombre de séries (4 QR + 4 mots cadrés · défaut 2 · max. 3).
-                  </small>
-                ) : null}
-                {soutienKind === 'associer-image' ? (
-                  <small className="muted">
-                    Nombre de séries (4 QR + 4 images type 1 · défaut 2 · max. 3).
-                  </small>
-                ) : null}
                 {bankOverflow ? (
                   <p className="questions-overflow-hint" role="status">
                     La banque ne contient que {bankQuestionCap} question
@@ -483,7 +440,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     saut de page, ou ajoutez une page.
                   </p>
                 ) : null}
-              </label>
+              </div>
               )}
               {mathAssessment !== 'standard' && isTpmLike && evalMode && blockPointsTotal(sheetItems, 1) > 0 &&
               (mathAssessment !== 'custom' || sheetItems.some((item) => !item.noPoints && item.layout !== 'theory' && item.points == null)) &&
@@ -542,12 +499,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       Masquée
                     </button>
                   </div>
-                  <small className="muted">La forme sert d’aide. Vous pouvez la masquer.</small>
                 </div>
               ) : null}
               {activeBlock.exerciseType === 'tcm-csc-ex01' || activeBlock.exerciseType === 'tcm-csc-ex02' || activeBlock.exerciseType === 'tcm-csc-ex03' ? (
                 <div className="mode-toggle-block">
-                  <b>Vitesse de Denise</b>
+                  <b>Vitesse de la consigne</b>
                   <div className="mode-toggle is-3" role="group" aria-label="Vitesse de la consigne">
                     {(['-25%', '-35%', '-50%'] as const).map((rate) => (
                       <button
@@ -561,12 +517,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       </button>
                     ))}
                   </div>
-                  <small className="muted">Vitesse de la consigne et de la lecture des nombres.</small>
                 </div>
               ) : null}
               {activeBlock.exerciseType === 'tcm-csc-ex18' ? (
-                <label className="select-shell">
-                  <span>Taille des formes</span>
+                <div className="select-shell" data-control-help>
+                  <div className="help-field-heading"><span>Taille des formes</span>
+                    <FieldHelp label="la taille des formes">La taille des formes s’applique à l’intérieur du cadre actuel.</FieldHelp>
+                  </div>
                   <select
                     aria-label="Taille des formes"
                     value={String(activeBlock.countShapeScale ?? 2)}
@@ -588,18 +545,18 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     <option value="2">Taille double</option>
                     <option value="3">Taille triple</option>
                   </select>
-                  <small className="muted">Le cadre ne change pas.</small>
-                </label>
+                </div>
               ) : null}
               {activeBlock.exerciseType === 'tcm-csc-ex18' ? (
-                <label className="select-shell">
-                  <span>Formes dans le cadre</span>
+                <div className="select-shell" data-control-help>
+                  <div className="help-field-heading"><span>Formes dans le cadre</span>
+                    <FieldHelp label="le nombre de formes">Saisissez un total de 12 à 80. Un champ vide lance un tirage.</FieldHelp>
+                  </div>
                   <CountIconTotalField
                     value={activeBlock.countIconTotal}
                     onChange={(countIconTotal) => updatePage({ countIconTotal })}
                   />
-                  <small className="muted">Nombre total de formes dessinées dans le cadre, de 12 à 80. Laissez vide pour un tirage.</small>
-                </label>
+                </div>
               ) : null}
               {activeBlock.exerciseType === 'tcm-csc-ex16' ? (
                 <>
@@ -858,8 +815,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               ) : null}
               {isOralComprehensionExercise(activeBlock.exerciseType) ||
               activeBlock.exerciseType.includes('-com-ecrite') ? (
-                <div className="mode-toggle-block">
-                  <b>Saut de page</b>
+                <div className="mode-toggle-block" data-control-help>
+                  <b>Saut de page <FieldHelp label="le saut de page">{isGramTheory
+                    ? 'Un bloc page ajoute une feuille au même bouton de page.'
+                    : 'Suite auto ajoute une feuille au-delà de quatre questions.'}</FieldHelp></b>
                   <div className="mode-toggle" role="group" aria-label="Saut de page pour les questions">
                     <button
                       type="button"
@@ -872,30 +831,20 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       type="button"
                       className={activeBlock.continueOnNextPage ? 'active' : ''}
                       onClick={() => updatePage({ continueOnNextPage: true })}
-                      title={
-                        isGramTheory
-                          ? 'Un bloc page ajoute une feuille sur le même bouton'
-                          : 'Les questions au-delà de 4 passent sur une feuille du même bouton'
-                      }
                     >
                       {isGramTheory ? 'Blocs page' : 'Suite auto'}
                     </button>
                   </div>
-                  {activeBlock.continueOnNextPage ? (
-                    <small className="muted">
-                      {isGramTheory
-                        ? 'La théorie tient sur une feuille. Un bloc page ajoute une feuille sur le même bouton.'
-                        : 'Au-delà de 4 questions, une feuille s’ajoute sur le même bouton de page.'}
-                    </small>
-                  ) : null}
                 </div>
               ) : null}
               {soutienKind === 'lettres-phrase' ||
               soutienKind === 'determinants' ||
               soutienKind === 'compter' ||
               soutienKind === 'lire' ? (
-                <div className="mode-toggle-block">
-                  <b>Niveau des phrases</b>
+                <div className="mode-toggle-block" data-control-help>
+                  <b>Niveau des phrases <FieldHelp label="le niveau des phrases">
+                    Tous mélange les niveaux A1, A2 et B1. Les phrases comptent 5 à 7 mots en A1, 8 à 12 en A2 et 13 à 15 en B1.
+                  </FieldHelp></b>
                   <div className="mode-toggle is-4" role="group" aria-label="Niveau des phrases">
                     {SOUTIEN_LEVEL_FILTERS.map((opt) => (
                       <button
@@ -908,14 +857,11 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       </button>
                     ))}
                   </div>
-                  <small className="muted">
-                    Tous = mélange A1 / A2 / B1 (A1 : 5–7 mots · A2 : 8–12 · B1 : 13–15).
-                  </small>
                 </div>
               ) : null}
               {isSoutienRelier ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
+                <div className="mode-toggle-block activity-columns-field" data-control-help>
+                  <b>Colonnes <FieldHelp label="les colonnes">Chaque colonne mélange ses propres mots.</FieldHelp></b>
                   <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
                     {[1, 2].map((value) => (
                       <button
@@ -928,14 +874,13 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       </button>
                     ))}
                   </div>
-                  <small className="muted">
-                    En 2 colonnes, chaque colonne mélange ses propres mots (sans mélange croisé).
-                  </small>
                 </div>
               ) : null}
               {isAlphaMotsCols ? (
-                <div className="mode-toggle-block activity-columns-field">
-                  <b>Colonnes</b>
+                <div className="mode-toggle-block activity-columns-field" data-control-help>
+                  <b>Colonnes {!activeBlock.soutienMotsLibre && <FieldHelp label="les colonnes">
+                    Trois colonnes donnent neuf mots. Quatre colonnes donnent douze mots.
+                  </FieldHelp>}</b>
                   <div className="mode-toggle is-2" role="group" aria-label="Nombre de colonnes">
                     {[3, 4].map((value) => (
                       <button
@@ -953,9 +898,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       </button>
                     ))}
                   </div>
-                  {!activeBlock.soutienMotsLibre ? (
-                    <small className="muted">3 colonnes = 9 mots · 4 colonnes = 12 mots.</small>
-                  ) : null}
                 </div>
               ) : null}
               {isAlphaSyllabeTableCols ? (
@@ -1061,8 +1003,14 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 </div>
               ) : null}
               {showInlineBlankWidth ? (
-                <label className="select-shell">
-                  <span>Longueur du trait</span>
+                <div className="select-shell" data-control-help>
+                  <div className="help-field-heading"><span>Longueur du trait (px)</span>
+                    <FieldHelp label="la longueur du trait">
+                      Trait dans la phrase, de {INLINE_BLANK_PX_MIN} à {INLINE_BLANK_PX_MAX} px.
+                      Valeur initiale {peMotsClesSlot ? TCF_PE_TEXTE_IMAGES_BLANK_PX : INLINE_BLANK_PX_DEFAULT} px.
+                      En QCM, le blanc est marqué par trois points.
+                    </FieldHelp>
+                  </div>
                   <input
                     className="pill-input"
                     type="number"
@@ -1087,13 +1035,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                       })
                     }}
                   />
-                  <small className="muted">
-                    Traits dans la phrase ({INLINE_BLANK_PX_MIN}–{INLINE_BLANK_PX_MAX} px ·
-                    défaut{' '}
-                    {peMotsClesSlot ? TCF_PE_TEXTE_IMAGES_BLANK_PX : INLINE_BLANK_PX_DEFAULT}
-                    ). En QCM, le blanc reste « . . . ».
-                  </small>
-                </label>
+                </div>
               ) : null}
               {isLogistiqueTheory && (hasSummary || libreMode && theoryView === 'resume') && (
                 <div className="mode-toggle-block">

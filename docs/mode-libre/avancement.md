@@ -46,6 +46,12 @@ En mode simple, une liste à une seule valeur disparaît et les réglages de qua
 
 `tests/mode-libre/layout-browser.mjs` couvre neuf largeurs en A4 et deux en double A5, de 320 à 2 560 px. Le parcours vérifie le maintien du panneau, la visibilité des réglages selon l’activité, l’application des options d’impression et d’en-tête et leur annulation. `tests/mode-libre/structured-browser.mjs` vérifie aussi les sauts de page et l’import d’images initiés dans le panneau.
 
+#### Aide contextuelle des réglages
+
+Les indications de quantité, de taille, de colonnes, de saut et de tirage sont accessibles depuis un bouton d’aide près du réglage concerné. Elles s’ouvrent après 600 ms de survol, dès le focus clavier et au toucher. Échap les ferme en laissant le focus sur le bouton. L’infobulle s’affiche au-dessus ou au-dessous du réglage selon la place disponible. Les totaux, les alertes de débordement et les limites de la banque restent visibles quand ils s’appliquent.
+
+`tests/mode-libre/accessibility-browser.mjs` vérifie le délai, l’absence de déplacement de la mise en page, le retour du focus et l’ouverture tactile à 320 px. Le parcours vérifie aussi l’absence de l’aide dans la zone imprimable et passe sept audits axe-core, dont celui de l’infobulle ouverte.
+
 #### Navigation au clavier et au toucher
 
 Les listes annoncent le champ et sa valeur. Les flèches parcourent les options disponibles, Début et Fin ouvrent l’accès aux extrémités, et Échap ramène le focus au champ. Les boutons de retrait des pages et exercices sont distincts des boutons de sélection. En mode Libre, le défilement de l’aperçu est accessible au clavier. Le retour depuis l’aperçu sur téléphone restaure le dernier champ, et la fermeture du panneau revient au bouton Mode libre.

@@ -17,9 +17,9 @@ try {
   await button(page, '+ Page').click()
   await button(page, '+ Exercice').click()
 
-  async function audit(state) {
-    await page.evaluate(() => document.fonts.ready)
-    const { violations } = await new AxeBuilder({ page })
+  async function audit(state, target = page) {
+    await target.evaluate(() => document.fonts.ready)
+    const { violations } = await new AxeBuilder({ page: target })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
     assert.deepEqual(violations.map(({ id, nodes }) => [id, nodes.map(({ target }) => target)]), [], state)
   }
@@ -85,7 +85,46 @@ try {
   await activePage.and(page.locator(':focus')).waitFor()
   await button(panel, 'Fermer le mode libre').press('Enter')
   await toolbar.and(page.locator(':focus')).waitFor()
-  console.log('Clavier, tactile, états des sélections, focus après retrait et six audits axe-core vérifiés.')
+  const calligraphy = await context.newPage()
+  await calligraphy.addInitScript(() => {
+    const pages = [{ domain: 'calligraphie', topic: 'calli-libre', exerciseType: 'calli-mots',
+      calliText: 'école\nmaison', difficulty: 'facile', count: 2, columns: 1 }]
+    history.replaceState({ clairfleFiche: { id: null, name: 'Calligraphie témoin', recipe: {
+      version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
+      libreMode: false, libreSnapshot: null, printCorrections: false, pages,
+    } } }, '')
+  })
+  await calligraphy.goto('/generateur')
+  await button(calligraphy, 'Mode libre').click()
+  const help = button(calligraphy, 'Aide pour la taille d’écriture')
+  const note = calligraphy.getByRole('tooltip')
+  const size = calligraphy.getByRole('group', { name: 'Taille d’écriture', exact: true })
+  const initial = await size.boundingBox()
+  await note.waitFor({ state: 'hidden' })
+  await help.hover()
+  assert.equal(await note.isVisible(), false)
+  await note.waitFor({ state: 'visible' })
+  assert.deepEqual(await size.boundingBox(), initial)
+  await size.hover()
+  await note.waitFor({ state: 'hidden' })
+  await help.focus()
+  await note.waitFor({ state: 'visible' })
+  assert.equal(await help.getAttribute('aria-describedby'), await note.getAttribute('id'))
+  await help.press('Escape')
+  await note.waitFor({ state: 'hidden' })
+  await help.and(calligraphy.locator(':focus')).waitFor()
+  await calligraphy.setViewportSize({ width: 320, height: 900 })
+  await help.tap()
+  await note.waitFor({ state: 'visible' })
+  const bounds = await note.boundingBox()
+  const control = await size.boundingBox()
+  assert(bounds.x >= 0 && bounds.x + bounds.width <= 320)
+  assert(bounds.y >= control.y + control.height || bounds.y + bounds.height <= control.y)
+  await audit('Aide contextuelle ouverte au toucher à 320 px', calligraphy)
+  assert.equal(await calligraphy.locator('.print-only-sheets').getByText(/La fiche démarre avec/).count(), 0)
+  await calligraphy.close()
+  console.log('Clavier, tactile, aide contextuelle, focus après retrait et sept audits axe-core vérifiés.')
+
 } finally {
   await browser.close()
 }

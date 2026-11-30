@@ -53,6 +53,13 @@ body { font-size: 16px; }
 .page-structure-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .page-structure-actions .button{flex:1;min-height:40px;padding:8px 12px;font-size:calc(13px * var(--app-font-scale, 1))}
 .select-shell{display:flex;flex-direction:column;gap:8px;position:relative}
+.help-field-heading{display:flex;align-items:center;gap:4px;min-width:0}
+.select-shell>.help-field-heading>:is(label,span){color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.field-help-trigger{display:inline-grid;place-items:center;min-width:24px;min-height:24px;margin-inline-start:3px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.field-help-trigger:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.field-help-popover{position:fixed;z-index:2500;box-sizing:border-box;overflow:auto;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);box-shadow:0 4px 16px #28252f22;font-size:calc(12px * var(--app-font-scale, 1));line-height:1.4}
+.field-help-popover[hidden]{display:none}
+
 .select-shell>span,.field-group>label>span{color:var(--muted);font-size:calc(12px * var(--app-font-scale, 1));font-weight:700;text-transform:uppercase;letter-spacing:.08em}
 .select-box{position:relative;width:100%}
 .select-control{
@@ -5127,7 +5134,7 @@ select.phrase-libre-word-fill{appearance:auto;cursor:pointer}
 .tcf-field{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .tcf-editor .select-box.open{z-index:40}
 .side-tool-panel-body:has(.select-box.open){overflow:visible}
-.tcf-field>span{font-size:calc(11px * var(--app-font-scale, 1));font-weight:700;color:var(--muted)}
+.tcf-field>span,.tcf-field>.help-field-heading>span{font-size:calc(11px * var(--app-font-scale, 1));font-weight:700;color:var(--muted)}
 .tcf-field.is-number{flex:0 0 auto}
 .tcf-field.is-number .pill-input{width:6.5em}
 /* Texte long (tous modes libre) : rectangle arrondi comme consignes TPM, pas pastille. */

@@ -3,6 +3,7 @@
  * (listes déroulantes filtrées sur le même tag).
  */
 import { useMemo } from 'react'
+import { FieldHelp } from '@/components/generator/FieldHelp'
 import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { resolveTcfAudioReference } from './audio-replacements'
 import {
@@ -201,8 +202,8 @@ export function TcfCoAudioSlotsPicker({
 
   return (
     <div className="quad-libre-block tcf-editor tcf-co-audio-slots">
-      {!manual && <div className="mode-toggle-block">
-        <b>Exercice</b>
+      {!manual && <div className="mode-toggle-block" data-control-help>
+        <b>Exercice <FieldHelp label="le tirage">La banque propose les audios de la catégorie « {kind} ».</FieldHelp></b>
         <div className="mode-toggle" role="group" aria-label="Tirage des audios : aléatoire ou libre">
           <button
             type="button"
@@ -236,11 +237,6 @@ export function TcfCoAudioSlotsPicker({
             Libre
           </button>
         </div>
-        <small className="muted">
-          {isLibre
-            ? `Choix parmi les audios tagués « ${kind} ».`
-            : `Tirage automatique parmi les audios tagués « ${kind} ».`}
-        </small>
       </div>}
       {isLibre
         ? current.map((value, i) => (
@@ -269,11 +265,14 @@ export function TcfCoAudioSlotsPicker({
           ))
         : null}
       {kind === 'long' && !manual ? (
-        <label className="tcf-field">
-          <span>Nombre de questions</span>
+        <div className="tcf-field" data-control-help>
+          <div className="help-field-heading"><span>Nombre de questions</span>
+            <FieldHelp label="le nombre de questions">Le générateur choisit cinq questions dans la banque de l’audio par défaut.</FieldHelp>
+          </div>
           <input
             className="pill-input"
             type="number"
+            aria-label="Nombre de questions"
             inputMode="numeric"
             min={1}
             max={20}
@@ -291,8 +290,7 @@ export function TcfCoAudioSlotsPicker({
               })
             }}
           />
-          <small className="muted">Défaut {TCF_LONG_DEFAULT_QUESTIONS} ; tirées du pool de l’audio.</small>
-        </label>
+        </div>
       ) : null}
     </div>
   )

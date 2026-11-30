@@ -2,6 +2,7 @@
  * Sélecteur CE / PE : Aléatoire (tag de l’exercice) ou Libre (liste filtrée).
  */
 import { useMemo } from 'react'
+import { FieldHelp } from '@/components/generator/FieldHelp'
 import { TCF_CE_DEFAULT_QUESTIONS } from './ce-questions'
 import {
   tcfCeTagForSlot,
@@ -123,8 +124,8 @@ export function TcfTaggedExercisePicker({
 
   return (
     <div className="quad-libre-block tcf-editor tcf-tagged-picker">
-      {!manual && <div className="mode-toggle-block">
-        <b>Exercice</b>
+      {!manual && <div className="mode-toggle-block" data-control-help>
+        <b>Exercice <FieldHelp label="le tirage">La banque propose les supports de la catégorie « {tagsLabel(kind.tags)} ».</FieldHelp></b>
         <div className="mode-toggle" role="group" aria-label="Tirage : aléatoire ou libre">
           <button
             type="button"
@@ -157,11 +158,6 @@ export function TcfTaggedExercisePicker({
             Libre
           </button>
         </div>
-        <small className="muted">
-          {isLibre
-            ? `Choix parmi les textes tagués « ${tagsLabel(kind.tags)} ».`
-            : `Tirage automatique parmi les textes tagués « ${tagsLabel(kind.tags)} ».`}
-        </small>
       </div>}
       {isLibre ? (
         <label className="tcf-field">
@@ -189,8 +185,10 @@ export function TcfTaggedExercisePicker({
         </label>
       ) : null}
       {kind.competence === 'CE' && bankCap > 0 && !manual ? (
-        <label className="tcf-field">
-          <span>Nombre de questions</span>
+        <div className="tcf-field" data-control-help>
+          <div className="help-field-heading"><span>Nombre de questions</span>
+            <FieldHelp label="le nombre de questions">La fiche utilise jusqu’à cinq questions par défaut. La banque actuelle en propose {bankCap}.</FieldHelp>
+          </div>
           <input
             className="pill-input"
             type="number"
@@ -211,10 +209,7 @@ export function TcfTaggedExercisePicker({
               })
             }}
           />
-          <small className="muted">
-            Défaut : cinq questions au maximum. Vous pouvez en choisir jusqu’à {bankCap}.
-          </small>
-        </label>
+        </div>
       ) : null}
     </div>
   )
