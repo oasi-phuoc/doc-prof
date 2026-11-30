@@ -590,8 +590,14 @@ function SupportEditor({
           : undefined
       const slotAudios = Array.from({ length: n }, (_, i) => ex.support.audios?.[i] ?? '')
       const continuous = live && !ex.support.audios?.length && Boolean(ex.support.audio)
-      const pickScenarioSlot = (slotIndex: number) => (entry: TcfAudioEntry) =>
-        set(applyAssociationDialogueSlot(ex, entry, slotIndex))
+      const pickScenarioSlot = (slotIndex: number) => (entry: TcfAudioEntry) => {
+        const next = applyAssociationDialogueSlot(ex, entry, slotIndex)
+        if (next === ex) {
+          window.alert('Cette piste est incompatible avec les situations actuelles.')
+          return
+        }
+        set(next)
+      }
       return (
         <>
           {!live && <p className="tcf-vocab-picker-theme" style={{ margin: 0 }}>

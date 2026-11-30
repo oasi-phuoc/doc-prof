@@ -63,9 +63,9 @@ import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
 import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
-import { tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
+import { applyAssociationDialogueSlot, tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
 import { isGroupedTcfAudio, replaceTcfAudioTrack } from '@/tcf/co-regeneration'
-import { hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
+import { checkTcfSupport, hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
 import { keepTcfQuestionSettings } from '@/tcf/assessment'
 
 export type DomainThemeTypeFieldsProps = {
@@ -186,8 +186,22 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     updatePage(libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
       tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
   }
-  function changeTcfAudioSlot(entry: TcfAudioEntry, index: number) {
-    if (!isGroupedTcfAudio(shownTcf) || index >= shownTcf.support.audios.length) return false
+  const editableAssociation = shownTcf?.type_exercice === 'association_images' && shownTcf.support.audios?.length ? shownTcf : undefined
+  const replaceableTracks = isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios : editableAssociation?.support.audios
+  function changeTcfAudioSlot(entries: readonly TcfAudioEntry[], index: number) {
+    if (editableAssociation && index < (editableAssociation.support.audios?.length ?? 0)) {
+      for (const entry of entries) {
+        const next = applyAssociationDialogueSlot(editableAssociation, entry, index)
+        if (next === editableAssociation) continue
+        updatePage({ tcfExercise: checkTcfSupport(editableAssociation, next),
+          tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre' })
+        return true
+      }
+      window.alert('Aucune piste compatible avec les situations actuelles.')
+      return true
+    }
+    const entry = entries[0]
+    if (!entry || !isGroupedTcfAudio(shownTcf) || index >= shownTcf.support.audios.length) return false
     if (activeBlock.tcfExercise?.questions.some(({ audio, libreLocked }, position) =>
       audio === index + 1 || (audio == null && shownTcf.type_exercice === 'six_courts' && (position === index || libreLocked))) &&
         !window.confirm('Remplacer cette piste et ses questions modifiées ou verrouillées ?')) return true
@@ -648,10 +662,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
                   typeId={activeBlock.exerciseType}
-                  slots={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios
-                    : shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots}
+                  slots={replaceableTracks ?? (shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots)}
                   manual={libreMode}
-                  replaceableTrackCount={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios.length : 0}
+                  replaceableTrackCount={replaceableTracks?.length ?? 0}
                   onPickAudio={libreMode ? changeTcfAudioSlot : undefined}
                   questionCount={activeBlock.tcfQuestionCount}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}

@@ -7,9 +7,9 @@ const require = createRequire(import.meta.url)
 const { load, root } = require('../../scripts/gattegno-loader.cjs')
 const { tcfSlotByTypeId } = load(root + '/src/tcf/catalog.ts')
 const { tcfSlotBank, tcfBankAllLevels } = load(root + '/src/tcf/loader.ts')
-const { tcfLongAudioEntries, tcfMoyenAudioEntries } = load(root + '/src/tcf/audio-bank.ts')
+const { tcfLongAudioEntries, tcfMoyenAudioEntries, tcfScenarioAudioEntries } = load(root + '/src/tcf/audio-bank.ts')
 const { resolveTcfExercise } = load(root + '/src/tcf/generate.ts')
-const { drawSixCourtsCompose } = load(root + '/src/tcf/draw-series.ts')
+const { drawSixCourtsCompose, drawAssociationCompose } = load(root + '/src/tcf/draw-series.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { grammarBankFor } = load(root + '/src/grammaire/curriculum/registry.ts')
 const { grammarCoEntries, GRAMMAR_CO_BANK } = load(root + '/src/grammaire/exercises/co-bank.ts')
@@ -170,6 +170,57 @@ try {
   assert.equal(defaultSaved.tcfExercise, undefined)
   assert.notEqual(defaultSaved.tcfAudioPickMode, 'libre')
   await defaultDraw.page.close()
+
+  const scenarios = tcfScenarioAudioEntries(tcfBankAllLevels('CO'))
+  const originalAssociation = drawAssociationCompose('A0-A1', createRng(42))
+  assert(originalAssociation)
+  const scores = [1, 2, 3, 4, 5, 6]
+  const customDecoy = originalAssociation.situations.find((situation) => situation.dialogue == null)
+  customDecoy.image = '/lib/images/tcf/co/objets/5-tomates.webp'
+  const association = await open([
+    config('tcf-csc', 'tcf-consignes', 'tcf-info', { customFrenchAssessment: true, pointsPerQuestion: 0 }),
+    config('tcf-csc', 'tcf-co-ex-4', 'tcf-co', { tcfExercise: originalAssociation, tcfQuestionPoints: scores }),
+  ], true)
+  const assocPanel = panel(association.page)
+  const assocSlots = assocPanel.locator('.tcf-co-audio-slots').getByRole('combobox')
+  const oldTracks = await values(assocSlots)
+  const transcription = assocPanel.getByRole('textbox', { name: 'Transcription 2', exact: true })
+  const teacherNote = (await transcription.inputValue()) + ' Précision conservée pour le corrigé.'
+  await transcription.fill(teacherNote)
+  const retainedKeys = new Set(oldTracks.slice(1).map((path) => scenarios.find(({ audio }) => audio === path).scenarioScene.sceneKey))
+  const candidate = scenarios.find(({ audio, scenarioScene }) =>
+    !oldTracks.includes(audio) && !retainedKeys.has(scenarioScene.sceneKey) &&
+    !originalAssociation.situations.some(({ image }) => image === scenarioScene.image))
+  assert(candidate)
+  await assocSlots.first().selectOption(candidate.audio)
+  const explicitTracks = [candidate.audio, ...oldTracks.slice(1)]
+  assert.deepEqual(await values(assocSlots), explicitTracks)
+  assert.equal(await transcription.inputValue(), teacherNote)
+  await button(association.page, 'Annuler').click()
+  assert.deepEqual(await values(assocSlots), oldTracks)
+  await button(association.page, 'Rétablir').click()
+  assert.deepEqual(await values(assocSlots), explicitTracks)
+  await assocSlots.nth(2).selectOption({ label: 'Tirer cette piste au hasard' })
+  const drawnTracks = await values(assocSlots)
+  assert.deepEqual([drawnTracks[0], drawnTracks[1], drawnTracks[3]], [explicitTracks[0], explicitTracks[1], explicitTracks[3]])
+  assert(!explicitTracks.includes(drawnTracks[2]))
+  assert.equal(await transcription.inputValue(), teacherNote)
+  const confirm = button(assocPanel, 'Confirmer le corrigé du support')
+  await confirm.click()
+  const savedAssociation = await association.save()
+  assert.deepEqual(savedAssociation.tcfQuestionPoints, scores)
+  assert.equal(savedAssociation.tcfExercise.points, 21)
+  assert.equal(savedAssociation.tcfExercise.libreSupportReview, false)
+  assert.deepEqual(savedAssociation.tcfExercise.support.audios, drawnTracks)
+  assert.equal(savedAssociation.tcfExercise.support.transcription[1], teacherNote)
+  assert.deepEqual(savedAssociation.tcfExercise.situations.filter(({ dialogue }) => dialogue !== 1 && dialogue !== 3),
+    originalAssociation.situations.filter(({ dialogue }) => dialogue !== 1 && dialogue !== 3))
+  assert.deepEqual(savedAssociation.tcfExercise.situations.map(({ id }) => id), originalAssociation.situations.map(({ id }) => id))
+  await association.page.reload()
+  await button(association.page, 'Page 2').click()
+  assert.equal(await transcription.inputValue(), teacherNote)
+  assert.deepEqual(await values(assocSlots), drawnTracks)
+  await association.page.close()
 
   for (const [type, topic, label] of [
     ['tcf-ce-ex-4', 'tcf-ce', 'Texte de la banque'],

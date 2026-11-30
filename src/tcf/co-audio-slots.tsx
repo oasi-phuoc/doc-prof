@@ -3,7 +3,7 @@
  * (listes déroulantes filtrées sur le même tag).
  */
 import { useMemo } from 'react'
-import { createRng, pick, randomSeed } from '@/math/rng'
+import { createRng, randomSeed, shuffle } from '@/math/rng'
 import { resolveTcfAudioReference } from './audio-replacements'
 import {
   tcfCourtAudioEntries,
@@ -145,7 +145,7 @@ export function TcfCoAudioSlotsPicker({
   pickMode?: 'aleatoire' | 'libre'
   manual?: boolean
   replaceableTrackCount?: number
-  onPickAudio?: (entry: TcfAudioEntry, index: number) => boolean
+  onPickAudio?: (entries: readonly TcfAudioEntry[], index: number) => boolean
   onChange: (patch: {
     tcfAudioSlots?: Array<string | undefined>
     tcfQuestionCount?: number
@@ -166,16 +166,28 @@ export function TcfCoAudioSlotsPicker({
 
   const current = Array.from({ length: slotCount }, (_, i) => resolveTcfAudioReference(slots?.[i]) ?? '')
 
+  const byAudio = new Map(pool.map((entry) => [entry.audio, entry]))
+  const currentScenes = kind === 'scenario' ? current.map((path) => byAudio.get(path)?.scenarioScene) : []
+  function isCompatible(entry: TcfAudioEntry, index: number) {
+    return !current.some((path, slot) => {
+      if (slot === index || !path) return false
+      if (path === entry.audio) return true
+      const scene = currentScenes[slot]
+      return Boolean(scene && (scene.image === entry.scenarioScene?.image || scene.sceneKey === entry.scenarioScene?.sceneKey))
+    })
+  }
   const randomCandidates = pool.filter((entry) => !current.includes(entry.audio))
   const setSlot = (index: number, value: string) => {
     if (!value && index < replaceableTrackCount) {
-      const atLevel = randomCandidates.filter(({ exercise }) => exercise.niveau === niveau)
-      const candidates = atLevel.length ? atLevel : randomCandidates
-      if (candidates.length) onPickAudio?.(pick(createRng(randomSeed()), candidates), index)
+      const compatible = randomCandidates.filter((entry) => isCompatible(entry, index))
+      const candidates = shuffle(createRng(randomSeed()), compatible)
+      const atLevel = candidates.filter(({ exercise }) => exercise.niveau === niveau)
+      const otherLevels = candidates.filter(({ exercise }) => exercise.niveau !== niveau)
+      if (candidates.length) onPickAudio?.([...atLevel, ...otherLevels], index)
       return
     }
-    const entry = pool.find(({ audio }) => audio === value)
-    if (entry && onPickAudio?.(entry, index)) return
+    const entry = byAudio.get(value)
+    if (entry && onPickAudio?.([entry], index)) return
     const next = [...current]
     next[index] = value
     onChange({
@@ -240,19 +252,13 @@ export function TcfCoAudioSlotsPicker({
                 value={value}
                 onChange={(event) => setSlot(i, event.target.value)}
               >
-                <option value="" disabled={i < replaceableTrackCount && randomCandidates.length === 0}>
+                <option value="" disabled={i < replaceableTrackCount && !randomCandidates.some((entry) => isCompatible(entry, i))}>
                   {i < replaceableTrackCount ? 'Tirer cette piste au hasard' : 'Tout'}
                 </option>
                 {groups.map((g) => (
                   <optgroup key={g.id} label={g.label}>
                     {g.items.map((entry) => (
-                      <option key={entry.audio} value={entry.audio} disabled={current.some((path, slot) => {
-                        if (slot === i || !path) return false
-                        if (path === entry.audio) return true
-                        if (kind !== 'scenario') return false
-                        const other = pool.find((candidate) => candidate.audio === path)?.scenarioScene
-                        return !!other && (other.image === entry.scenarioScene?.image || other.sceneKey === entry.scenarioScene?.sceneKey)
-                      })}>
+                      <option key={entry.audio} value={entry.audio} disabled={!isCompatible(entry, i)}>
                         {entryOptionLabel(entry)}
                       </option>
                     ))}

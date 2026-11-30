@@ -658,9 +658,12 @@ export function LibreActivityEditor({
           onReroll={() => onRegenerateBlock?.(safeBlockIndex)}
           onChange={(patch) => {
             const exercise = patch.tcfExercise
+            const keepsImagePoints = exercise?.type_exercice === 'association_images' && renderedExercise?.type_exercice === 'association_images' &&
+              exercise.points === renderedExercise.points && exercise.situations.length === renderedExercise.situations.length &&
+              exercise.situations.every(({ id }, index) => id === renderedExercise.situations[index]?.id)
             updatePage(frenchAssessment === 'custom' && exercise ? {
               ...patch,
-              tcfQuestionPoints: undefined,
+              ...(keepsImagePoints ? {} : { tcfQuestionPoints: undefined }),
               ...(exercise.competence === 'PE' ? { pointsPerQuestion: exercise.points } : {}),
             } : patch)
           }}

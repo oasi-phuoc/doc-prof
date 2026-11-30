@@ -323,6 +323,12 @@ Sur les séries à pistes courtes ou moyennes, **Tirer cette piste au hasard** r
 
 Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie un tirage ciblé et un tirage partiel depuis le panneau d’une copie TCF. Il compare l’identifiant, le corrigé et les points du groupe protégé dans la recette enregistrée. Une ancienne fiche à audios courts vérifie aussi la régénération depuis l’aperçu avec une question verrouillée sans numéro d’audio enregistré.
 
+#### Remplacement d’un dialogue dans le CO « Situations »
+
+Le choix d’une piste connue ou **Tirer cette piste au hasard** remplace le dialogue et l’image qui lui correspond. Les autres transcriptions, illustrations et numéros restent associés. Le tirage conserve les leurres compatibles et remplace un leurre de la banque lorsque le nouveau dialogue le rend incompatible. Si les illustrations et transcriptions ont été adaptées, le choix local conserve les leurres et demande de confirmer le corrigé. Un remplacement qui créerait un doublon sans solution conserve le montage en cours.
+
+`tests/mode-libre/tcf-association.test.mjs` vérifie les associations et les leurres sur la banque. Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les deux commandes, la transcription éditée, l’historique, le barème et la réouverture.
+
 #### Compréhension orale de Grammaire en Vrai ou faux
 
 Le panneau Libre propose **Affirmations de la banque** pour les enregistrements thématiques avec une présentation Vrai ou faux. L’enseignant coche les affirmations à imprimer et peut réinitialiser son choix. L’ordre suit la banque de la piste, les corrections accompagnent les affirmations retenues et le barème compte les lignes affichées. Le passage à Questions garde les énoncés déjà personnalisés. Revenir à Vrai ou faux retrouve la sélection de la même piste.

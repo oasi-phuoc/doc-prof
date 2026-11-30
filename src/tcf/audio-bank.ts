@@ -14,7 +14,7 @@ import {
 import { isTcfCoAssociation, tcfAssociationTranscriptions } from './association-audio'
 import { resolveTcfAudioReference } from './audio-replacements'
 import { tcfAudioTitle } from './audio-titles'
-import type { TcfExercise, TcfQuestion } from './types'
+import type { TcfExercise, TcfQuestion, TcfSituation } from './types'
 import audioDurations from './content/audio-durations.json'
 import reviewedPools from './content/co-reviewed-pools.json'
 import { reviewedAssociationScene, associationSceneKey, associationThemedDecoyImages, type ReviewedScenarioScene } from './association-image-themes'
@@ -609,67 +609,78 @@ export function applyAudioSlotFromEntry(
   return applyExerciseFromAudioBank(current, entry.exercise)
 }
 
-/**
- * Place un dialogue scénario découpé dans le créneau `slotIndex` (0-based)
- * d’un exercice association — sans remplacer tout le pack.
- */
+function associationSources(audios: readonly string[], texts: readonly string[], situations: readonly TcfSituation[]) {
+  return audios.flatMap((audio, index) => {
+    const dialogue = index + 1
+    const scene = situations.find((situation) => situation.dialogue === dialogue)
+    const transcription = texts[index]
+    return audio && transcription && scene?.image && !scene.image_pending
+      ? [{ audio, transcription, image: scene.image, dialogue }] : []
+  })
+}
+
+/** Remplace un dialogue et conserve les autres associations et les leurres compatibles. */
 export function applyAssociationDialogueSlot(
   current: TcfExercise,
   entry: TcfAudioEntry,
   slotIndex: number,
 ): TcfExercise {
-  if (!isTcfCoAssociation(current) || !entry.scenarioScene) return current
+  const scene = entry.scenarioScene
+  if (!isTcfCoAssociation(current) || !scene || !Number.isInteger(slotIndex) || slotIndex < 0) return current
   const n = Math.max(current.support.nb_dialogues, slotIndex + 1)
   const audios = Array.from({ length: n }, (_, i) => current.support.audios?.[i] ?? '')
-  const trsSource = Array.isArray(current.support.transcription)
-    ? [...current.support.transcription]
-    : [typeof current.support.transcription === 'string' ? current.support.transcription : '']
-  while (trsSource.length < n) trsSource.push('')
+  if (audios.some((audio, i) => i !== slotIndex && resolveTcfAudioReference(audio) === entry.audio)) return current
+  const originalTexts = current.support.transcription
+  const texts = Array.isArray(originalTexts) ? [...originalTexts] : [originalTexts ?? '']
+  while (texts.length < n) texts.push('')
+  const previousSources = associationSources(audios, texts, current.situations)
+
+  const dialogue = slotIndex + 1
+  const linked = current.situations.findIndex((situation) => situation.dialogue === dialogue)
+  const target = linked >= 0 ? linked : current.situations.findIndex((situation) =>
+    situation.dialogue == null && (!situation.image.trim() || situation.image_pending))
+  if (target < 0 || current.situations.some((situation, i) =>
+    i !== target && situation.dialogue != null && (situation.dialogue === dialogue || situation.image === scene.image)) ||
+    previousSources.some((source) => source.dialogue !== dialogue && associationSceneKey(source) === scene.sceneKey)) return current
+
   audios[slotIndex] = entry.audio
-  const fromEntry = entry.scenarioScene?.transcription ?? tcfObjectTranscription(entry.exercise, entry.audio)
-  trsSource[slotIndex] = fromEntry?.trim() || trsSource[slotIndex] || ''
+  texts[slotIndex] = scene.transcription.trim()
+  const situations = [...current.situations]
+  situations[target] = { ...situations[target]!, image: scene.image, dialogue, image_pending: false }
+  const sources = associationSources(audios, texts, situations)
+  const reviewed = sources.length === audios.length && sources.every((source) => associationSceneKey(source))
+  const eligible = reviewed ? associationThemedDecoyImages(sources) : []
+  const previousEligible = reviewed && current.libreSupportEdited
+    ? new Set(associationThemedDecoyImages(previousSources)) : undefined
 
-  // Image de situation liée au dialogue source, si présente
-  let situations = current.situations.map((s) => ({ ...s }))
-  if (entry.scenarioScene) {
-    const image = entry.scenarioScene.image
-    const targetDial = slotIndex + 1
-    const hit = situations.findIndex((s) => s.dialogue === targetDial)
-    if (hit >= 0) {
-      situations[hit] = { ...situations[hit]!, image, image_pending: false }
-    } else {
-      const empty = situations.findIndex((s) => s.dialogue == null && (!s.image.trim() || s.image_pending))
-      if (empty >= 0) {
-        situations[empty] = { ...situations[empty]!, image, dialogue: targetDial, image_pending: false }
-      }
+  // Réserver les leurres conservés avant de choisir les éventuels remplacements.
+  const used = new Set(situations.filter((situation) => situation.dialogue != null).map(({ image }) => image))
+  const replace: number[] = []
+  situations.forEach((situation, index) => {
+    if (situation.dialogue != null) return
+    if (!situation.image.trim() || situation.image_pending) {
+      if (reviewed && previousSources.length < audios.length) replace.push(index)
+      return
     }
-  }
-
-  const sources = audios.flatMap((audio, i) => {
-    const situation = situations.find((s) => s.dialogue === i + 1)
-    return audio && trsSource[i] && situation?.image ? [{ audio, transcription: trsSource[i]!, image: situation.image, dialogue: i + 1 }] : []
+    const bankDecoy = reviewed && (!current.libreSupportEdited || previousEligible?.has(situation.image))
+    if (used.has(situation.image) || (bankDecoy && !eligible.includes(situation.image))) {
+      replace.push(index)
+    } else used.add(situation.image)
   })
-  const competing = sources.filter((source) => source.dialogue !== slotIndex + 1)
-  if (competing.some((source) => source.image === entry.scenarioScene!.image || associationSceneKey(source) === entry.scenarioScene!.sceneKey)) return current
-  if (sources.length === audios.length) {
-    const available = associationThemedDecoyImages(sources)
-    let index = 0
-    situations = situations.map((s) => {
-      if (s.dialogue != null) return s
-      const image = available[index++] ?? ''
-      return { ...s, image, image_pending: !image }
-    })
+  for (const index of replace) {
+    const image = eligible.find((candidate) => !used.has(candidate))
+    const situation = situations[index]!
+    if (!image) {
+      if (situation.image.trim() && !situation.image_pending) return current
+      continue
+    }
+    situations[index] = { ...situation, image, image_pending: false }
+    used.add(image)
   }
 
   return {
     ...current,
-    support: {
-      ...current.support,
-      audio: undefined,
-      audios,
-      nb_dialogues: n,
-      transcription: trsSource,
-    },
+    support: { ...current.support, audio: undefined, audios, nb_dialogues: n, transcription: texts },
     situations,
   }
 }
