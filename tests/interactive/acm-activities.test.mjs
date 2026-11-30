@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { access, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
@@ -45,8 +46,8 @@ test('ACM exposes at least twenty distinct activities in each expanded theme', (
   }
 })
 
-for (const theme of ['acm-illusions-optiques', 'acm-arts-anciens']) {
-  test(`${theme} offers twenty activities per level with a distinct image per step`, () => {
+for (const theme of ['acm-illusions-optiques', 'acm-arts-anciens', 'acm-arts-contemporains']) {
+  test(`${theme} offers twenty activities per level with a distinct image per step`, async () => {
     const activities = catalog.ACM_EXERCISE_TYPES
       .filter(({ topic }) => topic === theme)
       .map(({ id }) => catalog.getAcmActivity(id))
@@ -60,6 +61,13 @@ for (const theme of ['acm-illusions-optiques', 'acm-arts-anciens']) {
     const images = activities.flatMap(({ stepImages }) => stepImages)
     assert.ok(images.every((image) => 'src' in image))
     assert.equal(new Set(images.map(({ src }) => src)).size, images.length)
+    const sourcesByHash = new Map()
+    for (const { src } of images) {
+      const contents = await readFile(join('public', src))
+      const hash = createHash('sha256').update(contents).digest('hex')
+      assert.ok(!sourcesByHash.has(hash), `${src} duplicates ${sourcesByHash.get(hash)}`)
+      sourcesByHash.set(hash, src)
+    }
   })
 }
 

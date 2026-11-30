@@ -14,6 +14,7 @@ export type AcmTheme =
   | 'illusions-optiques'
   | 'symetrie-a-completer'
   | 'arts-anciens'
+  | 'arts-contemporains'
 
 export type AcmLevel = 'simple' | 'avance'
 

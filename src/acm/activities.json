@@ -18393,5 +18393,1816 @@
         "alt": "Le carreau décoratif terminé montre trois oiseaux bruns et une bordure claire."
       }
     ]
+  },
+  {
+    "id": "acm-arts-contemporains-objet-trois-dispositions",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Un objet, trois dispositions",
+    "description": "Déplace les trois mêmes bouchons pour comparer la ligne, le triangle et les grands espaces.",
+    "minutes": 20,
+    "materials": [
+      "Trois bouchons de même taille",
+      "Deux feuilles usagées",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose trois bouchons de même taille dans un coin de la feuille.",
+      "Place les bouchons en ligne. Laisse des espaces égaux.",
+      "Rapproche les bouchons pour former un triangle.",
+      "Écarte les bouchons. Regarde la place vide entre eux.",
+      "Choisis une disposition. Dessine les trois bouchons comme tu les vois."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-trois-dispositions/etape-01.webp",
+        "alt": "Trois bouchons vert bleu sont regroupés dans le coin gauche du papier."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-trois-dispositions/etape-02.webp",
+        "alt": "Les trois bouchons forment une ligne droite avec le même écart entre eux."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-trois-dispositions/etape-03.webp",
+        "alt": "Les trois mêmes bouchons forment les sommets d’un triangle."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-trois-dispositions/etape-04.webp",
+        "alt": "Les trois bouchons se trouvent très éloignés les uns des autres."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-trois-dispositions/etape-05.webp",
+        "alt": "Le triangle de bouchons est reproduit au crayon sur une deuxième feuille."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-partition-sons",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Partition graphique des sons",
+    "description": "Transforme des sons et des silences en signes. Fais lire ta partition à une autre personne.",
+    "minutes": 25,
+    "materials": [
+      "Deux feuilles de récupération",
+      "Crayon",
+      "Un crayon de couleur"
+    ],
+    "steps": [
+      "Choisis trois sons ordinaires. Invente un signe différent pour chacun.",
+      "Trace une courte suite de signes de gauche à droite.",
+      "Laisse des espaces plus grands aux endroits où il faut faire une pause.",
+      "Colorie le signe que tu veux faire entendre plus fort.",
+      "Écris la correspondance entre les signes et les sons sur une autre feuille. Fais lire ta partition."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-sons/etape-01.webp",
+        "alt": "Trois petits papiers montrent un groupe de points, un arc et un zigzag."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-sons/etape-02.webp",
+        "alt": "Les signes se suivent à intervalles réguliers sur une même ligne."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-sons/etape-03.webp",
+        "alt": "Deux espaces plus larges coupent la suite des signes en groupes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-sons/etape-04.webp",
+        "alt": "Les arcs rouges ressortent au milieu des autres signes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-sons/etape-05.webp",
+        "alt": "La partition est terminée. Au-dessous, une légende séparée indique les trois sons."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-trace-qui-change",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Rangée de traces dont une change",
+    "description": "Répète le même rond neuf fois. Choisis un seul rond à modifier.",
+    "minutes": 20,
+    "materials": [
+      "Feuille de brouillon",
+      "Crayon",
+      "Bouchon",
+      "Crayon de couleur facultatif"
+    ],
+    "steps": [
+      "Sur le papier, marque neuf points. Fais trois rangées de trois points.",
+      "Pose le bouchon sur un point. Trace son contour.",
+      "Trace huit autres ronds avec le même bouchon. Garde des écarts réguliers.",
+      "Choisis un rond et prolonge son contour par un trait qui sort vers l’extérieur.",
+      "Observe la feuille entière. Vérifie qu’on trouve facilement le rond qui change."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-trace-qui-change/etape-01.webp",
+        "alt": "Neuf petits points sont alignés au milieu de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trace-qui-change/etape-02.webp",
+        "alt": "Le premier rond est tracé et le bouchon est visible à côté."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trace-qui-change/etape-03.webp",
+        "alt": "Neuf ronds de même taille se répètent sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trace-qui-change/etape-04.webp",
+        "alt": "Un trait s’échappe du seul rond du milieu."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trace-qui-change/etape-05.webp",
+        "alt": "Le trait coloré révèle l’unique exception dans la grille de ronds."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-carre-mis-en-volume",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Carré de papier transformé en volume",
+    "description": "Courbe un carré de papier, puis ajoute un petit pli pour qu’il garde le volume.",
+    "minutes": 20,
+    "materials": [
+      "Un carré de papier usagé"
+    ],
+    "steps": [
+      "Pose un carré de papier usagé bien à plat devant toi.",
+      "Rapproche deux coins opposés pour faire une courbe. Garde le milieu souple.",
+      "Fais un petit pli près d’un bord. Ce pli servira d’appui.",
+      "Redresse le papier sur ce pli. Ajuste la courbe pour que la forme tienne.",
+      "Observe la forme de biais. Regarde où l’ombre touche la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-carre-mis-en-volume/etape-01.webp",
+        "alt": "Le carré de papier vert repose à plat."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carre-mis-en-volume/etape-02.webp",
+        "alt": "Deux petits points montrent les coins rapprochés tandis que le papier se courbe."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carre-mis-en-volume/etape-03.webp",
+        "alt": "Une bande étroite reste pliée près du bord de la feuille courbée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carre-mis-en-volume/etape-04.webp",
+        "alt": "La feuille courbée s’appuie sur sa petite bande pliée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carre-mis-en-volume/etape-05.webp",
+        "alt": "La courbe du papier, le pli qui la soutient et l’ombre portée sont visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-une-couleur-quatre-textures",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Tableau d’une seule couleur et quatre textures",
+    "description": "Assemble quatre surfaces de même couleur. Observe comment leurs reliefs changent à la lumière.",
+    "minutes": 25,
+    "materials": [
+      "Chutes de même couleur",
+      "Carton",
+      "Colle"
+    ],
+    "steps": [
+      "Rassemble quatre chutes de même couleur avec des surfaces différentes.",
+      "Sur le carton, marque quatre zones pour placer les chutes.",
+      "Colle le premier papier à plat dans le coin du haut.",
+      "Colle les trois autres chutes. Place le froissé et l’ondulé côte à côte.",
+      "Éclaire ton tableau par le côté. Compare les quatre textures."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-une-couleur-quatre-textures/etape-01.webp",
+        "alt": "Quatre morceaux verts montrent du papier mat, lisse, froissé et du carton ondulé."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-une-couleur-quatre-textures/etape-02.webp",
+        "alt": "Deux traits en pointillés répartissent le carton en quatre zones."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-une-couleur-quatre-textures/etape-03.webp",
+        "alt": "La première chute est fixée sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-une-couleur-quatre-textures/etape-04.webp",
+        "alt": "Les deux surfaces lisses sont en haut. Les deux surfaces en relief sont en bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-une-couleur-quatre-textures/etape-05.webp",
+        "alt": "La lumière rase fait ressortir les plis et les rainures des quatre surfaces."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-carton-deux-echelles",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Le même carton à deux échelles",
+    "description": "Dessine la même languette à sa taille de départ, puis deux fois plus grande.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Deux feuilles usagées",
+      "Une bande de papier",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe une languette dans du carton. Trace son contour sur la première feuille.",
+      "Mesure la hauteur du dessin avec une bande de papier. Plie la bande en deux pour marquer son milieu.",
+      "Sur l’autre feuille, reporte deux fois la longueur de la bande pour doubler la hauteur.",
+      "Double aussi les largeurs et les distances entre les angles. Relie les points.",
+      "Place les deux dessins avec leur bord du bas sur la même ligne. Compare-les."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-carton-deux-echelles/etape-01.webp",
+        "alt": "La languette de carton est posée au-dessus du premier contour."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carton-deux-echelles/etape-02.webp",
+        "alt": "Une petite bande pliée est placée à côté du premier dessin."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carton-deux-echelles/etape-03.webp",
+        "alt": "Trois petits traits repèrent le début, la moitié et la fin de la hauteur doublée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carton-deux-echelles/etape-04.webp",
+        "alt": "Un contour de la même forme, deux fois plus haut et plus large, est tracé."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carton-deux-echelles/etape-05.webp",
+        "alt": "Deux contours de tailles différentes partagent une même ligne de base."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-lettre-ombres",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Un mot construit avec des ombres",
+    "description": "Place des bandes de carton pour former un L avec leurs ombres.",
+    "minutes": 25,
+    "materials": [
+      "Trois bandes de carton",
+      "Feuille claire",
+      "Lumière de fenêtre oblique ou lampe de bureau"
+    ],
+    "steps": [
+      "Plie le bas de trois bandes de carton pour faire de petits pieds.",
+      "Redresse la bande haute près de la lumière. Cherche une ombre longue.",
+      "Place une bande basse et plus large pour obtenir une ombre allongée dans l’autre sens.",
+      "Fais glisser les bases jusqu’à ce que les deux ombres se rejoignent.",
+      "Regarde de biais. Est-ce que tu vois le L et les cartons qui produisent les ombres ?"
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-lettre-ombres/etape-01.webp",
+        "alt": "Trois bandes de carton avec un pli au bas sont préparées sur la table."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-lettre-ombres/etape-02.webp",
+        "alt": "Une bande haute projette une ombre longue sur la feuille claire."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-lettre-ombres/etape-03.webp",
+        "alt": "Deux ombres d’orientations différentes se rapprochent."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-lettre-ombres/etape-04.webp",
+        "alt": "Les deux grandes ombres se touchent et forment un angle droit."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-lettre-ombres/etape-05.webp",
+        "alt": "Les cartons pliés et l’ombre qui dessine un L sont visibles sur le même plan de travail."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-empreintes-table",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Empreinte d’une table de travail",
+    "description": "Fais trois frottages pour comparer les textures de trois matériaux récupérés.",
+    "minutes": 25,
+    "materials": [
+      "Papier fin",
+      "Crayon",
+      "Objets plats récupérés"
+    ],
+    "steps": [
+      "Cherche trois surfaces plates qui ont de petits reliefs différents.",
+      "Place le papier sur la première surface. Tiens-le pour éviter qu’il glisse.",
+      "Frotte doucement avec le côté de la mine de ton crayon, tenu à plat.",
+      "Change de support. Fais deux autres frottages à côté du premier.",
+      "Tourne la feuille et choisis le sens où les différences se voient le mieux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-empreintes-table/etape-01.webp",
+        "alt": "Trois chutes de carton et de papier présentent des textures différentes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-empreintes-table/etape-02.webp",
+        "alt": "Une feuille claire est posée sur la première texture."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-empreintes-table/etape-03.webp",
+        "alt": "Le frottage laisse apparaître une suite de lignes parallèles."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-empreintes-table/etape-04.webp",
+        "alt": "Trois textures sont visibles côte à côte sur la même feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-empreintes-table/etape-05.webp",
+        "alt": "Les lignes, les vagues et les petits points sont distingués dans le résultat."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-journee-trois-formes",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Portrait d’une journée par trois formes",
+    "description": "Choisis trois silhouettes pour raconter un début, un milieu et une fin de journée.",
+    "minutes": 25,
+    "materials": [
+      "Feuille usagée",
+      "Crayon",
+      "Chutes de papier",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine un petit croquis pour chacun des trois moments de ta journée.",
+      "Choisis la forme du début. Découpe-la et pose-la à gauche.",
+      "Découpe la forme du milieu dans un papier d’une autre couleur.",
+      "Ajoute la silhouette du dernier moment. Cherche un écart qui te convient entre les trois formes.",
+      "Colle les trois formes dans l’ordre de ta journée."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-journee-trois-formes/etape-01.webp",
+        "alt": "Trois esquisses montrent une tasse, un livre ouvert et un croissant de lune."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-journee-trois-formes/etape-02.webp",
+        "alt": "Une silhouette de tasse est découpée dans du papier ocre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-journee-trois-formes/etape-03.webp",
+        "alt": "Le livre vert contraste avec la tasse ocre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-journee-trois-formes/etape-04.webp",
+        "alt": "Le croissant bleu vient compléter la suite."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-journee-trois-formes/etape-05.webp",
+        "alt": "Les trois silhouettes sont alignées de gauche à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-ligne-autour-du-vide",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Ligne continue autour du vide",
+    "description": "Dessine une seule ligne autour de deux objets. Retire-les pour découvrir les zones restées blanches.",
+    "minutes": 20,
+    "materials": [
+      "Papier de récupération",
+      "Crayon foncé",
+      "Deux petits objets"
+    ],
+    "steps": [
+      "Pose deux petits objets sur la feuille. Laisse un espace entre eux.",
+      "Pars d’un bord de la feuille. Fais tourner la ligne autour du premier objet.",
+      "Continue vers le deuxième objet sans lever le crayon. Termine au bord opposé.",
+      "Retire les deux objets. Regarde les endroits restés blancs.",
+      "Suis le trait du doigt d’un bord à l’autre. Repère le départ et l’arrivée."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-autour-du-vide/etape-01.webp",
+        "alt": "Deux objets ronds sont éloignés l’un de l’autre sur le papier."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-autour-du-vide/etape-02.webp",
+        "alt": "Une ligne continue arrive depuis le bord et contourne le premier objet."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-autour-du-vide/etape-03.webp",
+        "alt": "Le même trait passe près du deuxième objet et atteint l’autre bord."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-autour-du-vide/etape-04.webp",
+        "alt": "Le dessin révèle deux zones de papier vierge à l’intérieur du trajet."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-autour-du-vide/etape-05.webp",
+        "alt": "Deux petits points marquent les extrémités d’une ligne continue entre les deux bords."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-pluie-papiers",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Pluie de papiers avec une règle de placement",
+    "description": "Pose tes morceaux de journal dans le même sens. Resserre les espaces vers le bas.",
+    "minutes": 25,
+    "materials": [
+      "Petits morceaux de journal",
+      "Carton",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Prépare des petits morceaux de journal. Fais deux tas selon leur taille.",
+      "Marque cinq emplacements en haut de la feuille. Laisse un grand espace entre eux.",
+      "Colle la première colonne. Resserre les espaces entre les morceaux en descendant.",
+      "Fais les colonnes suivantes avec la même règle. Garde les morceaux verticaux.",
+      "Laisse sécher. Vérifie à distance que tu vois où les papiers sont plus serrés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-pluie-papiers/etape-01.webp",
+        "alt": "Des bandes courtes et longues sont triées en deux rangées."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-pluie-papiers/etape-02.webp",
+        "alt": "Cinq petits points indiquent le départ de chaque colonne."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-pluie-papiers/etape-03.webp",
+        "alt": "Les morceaux de la première colonne se rapprochent vers le bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-pluie-papiers/etape-04.webp",
+        "alt": "Cinq colonnes montrent un espace plus serré en dessous."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-pluie-papiers/etape-05.webp",
+        "alt": "Le collage sec montre toujours cinq alignements et un changement de densité."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-objet-cadre-decoupe",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Objet ordinaire dans un cadre découpé",
+    "description": "Fabrique un cadre mobile et utilise-le pour choisir un gros plan.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Ciseaux",
+      "Crayon",
+      "Un objet léger"
+    ],
+    "steps": [
+      "Découpe une ouverture rectangulaire au milieu du carton.",
+      "Pose un objet sur la table. Cadre-le en entier avec ta fenêtre.",
+      "Rapproche le cadre de l’objet. Laisse une partie de l’objet sortir du cadre.",
+      "Décale le cadre pour mettre en valeur le détail que tu choisis.",
+      "Dessine ce que tu vois dans le cadre. Garde les quatre côtés comme repères."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-cadre-decoupe/etape-01.webp",
+        "alt": "Une fenêtre rectangulaire est découpée dans un carton brun."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-cadre-decoupe/etape-02.webp",
+        "alt": "Une tasse et son anse tiennent tout entières dans le cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-cadre-decoupe/etape-03.webp",
+        "alt": "Le carton masque les bords d’une partie de la tasse."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-cadre-decoupe/etape-04.webp",
+        "alt": "La petite ouverture permet de voir surtout l’anse et son raccord à la tasse."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-objet-cadre-decoupe/etape-05.webp",
+        "alt": "Un gros plan de l’anse est dessiné à l’intérieur du cadre."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-triangles-dans-angle",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Installation de feuilles qui traversent un angle",
+    "description": "Fais traverser le bord de la table à six triangles en papier.",
+    "minutes": 25,
+    "materials": [
+      "Petites chutes de papier",
+      "Ruban repositionnable"
+    ],
+    "steps": [
+      "Prépare six triangles à partir de petites chutes de papier.",
+      "Pose deux flèches triangulaires sur la table en les dirigeant vers le mur.",
+      "Place le troisième triangle au coin entre la table et le mur. Plie-le si nécessaire.",
+      "Colle les trois derniers triangles au mur avec du ruban repositionnable. Suis le même chemin.",
+      "Regarde ton installation de biais pour voir le chemin sur les deux surfaces."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-triangles-dans-angle/etape-01.webp",
+        "alt": "Six triangles de trois couleurs sont prêts sur le plan de travail."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triangles-dans-angle/etape-02.webp",
+        "alt": "Deux triangles indiquent un chemin qui avance vers le mur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triangles-dans-angle/etape-03.webp",
+        "alt": "Un triangle traverse le pli formé par la table et le mur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triangles-dans-angle/etape-04.webp",
+        "alt": "Trois triangles remontent le mur dans la continuité des deux premiers."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triangles-dans-angle/etape-05.webp",
+        "alt": "Six triangles forment une seule suite, du dessus de la table jusqu’au mur."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-trous-reguliers",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Surface percée par des trous réguliers",
+    "description": "Fais deux rangées de trous. Fais apparaître une couleur sous une seule rangée.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon et règle",
+      "Perforatrice",
+      "Chute de papier coloré",
+      "Colle"
+    ],
+    "steps": [
+      "Marque deux rangées de points au bord du carton. Garde le même écart entre les points.",
+      "Avec la perforatrice, fais un trou au premier point de chaque rangée.",
+      "Continue aux autres points. Garde les trous alignés.",
+      "Colle une bande de couleur derrière la rangée du bas.",
+      "Pose le carton sur un fond clair. Compare les deux rangées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-trous-reguliers/etape-01.webp",
+        "alt": "Deux lignes de points sont espacées de la même façon."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trous-reguliers/etape-02.webp",
+        "alt": "Un trou apparaît dans chaque rangée. Les autres points restent visibles."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trous-reguliers/etape-03.webp",
+        "alt": "Deux rangées de trous ronds traversent le carton fin."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trous-reguliers/etape-04.webp",
+        "alt": "Le papier vert se voit dans les trous du bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-trous-reguliers/etape-05.webp",
+        "alt": "Les trous du haut laissent voir le fond clair, ceux du bas la couleur verte."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-passage-feuilles-superposees",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Empilement de feuilles qui laisse un passage",
+    "description": "Découpe quatre ouvertures un peu décalées. Superpose les feuilles en gardant un passage visible.",
+    "minutes": 25,
+    "materials": [
+      "Quatre feuilles usagées",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine une première ouverture arrondie près du milieu d’une feuille.",
+      "Plie un peu le papier au milieu de l’ovale pour commencer à couper. Découpe l’ouverture.",
+      "Découpe les autres ouvertures. Décale un peu leur emplacement sur chaque feuille.",
+      "Superpose les quatre feuilles. Décale un peu leurs bords.",
+      "Regarde du dessus. Ajuste les feuilles jusqu’à voir le fond à travers tous les trous."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-passage-feuilles-superposees/etape-01.webp",
+        "alt": "Un ovale est tracé sur une feuille verte."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-passage-feuilles-superposees/etape-02.webp",
+        "alt": "La première ouverture est découpée. Le pli de départ reste visible."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-passage-feuilles-superposees/etape-03.webp",
+        "alt": "Les quatre feuilles ont des trous placés à des endroits différents."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-passage-feuilles-superposees/etape-04.webp",
+        "alt": "Les feuilles colorées se recouvrent en laissant voir leurs quatre bords."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-passage-feuilles-superposees/etape-05.webp",
+        "alt": "Les bords des quatre ouvertures sont visibles autour d’un passage central."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-quatre-personnes-contour",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Un contour dessiné par quatre personnes",
+    "description": "À quatre, dessinez un seul contour. Chacune et chacun ajoute un morceau au trait.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Quatre crayons de couleur ou un crayon partagé",
+      "Quatre personnes"
+    ],
+    "steps": [
+      "La première personne trace une courbe et laisse ses deux bouts visibles.",
+      "La deuxième personne part d’un bout et trace vers une autre direction.",
+      "La troisième personne reprend le nouveau bout et trace une autre courbe.",
+      "La quatrième personne prolonge le trait jusqu’au point de départ.",
+      "Marquez les quatre endroits où vous avez changé de personne."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-quatre-personnes-contour/etape-01.webp",
+        "alt": "Un premier trait bleu va de la gauche au haut de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-quatre-personnes-contour/etape-02.webp",
+        "alt": "Un trait rouge prolonge la courbe et descend à droite."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-quatre-personnes-contour/etape-03.webp",
+        "alt": "Un trait vert vient se raccorder au rouge et continue vers le bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-quatre-personnes-contour/etape-04.webp",
+        "alt": "Le dernier trait ferme la forme en rejoignant le premier."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-quatre-personnes-contour/etape-05.webp",
+        "alt": "Quatre petits ronds indiquent les raccords du contour collectif."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-chemin-chevalets",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Chemin fait de feuilles pliées",
+    "description": "Plie six feuilles et dispose-les de façon à faire tourner un chemin de papier.",
+    "minutes": 25,
+    "materials": [
+      "Six feuilles de brouillon",
+      "Ruban repositionnable"
+    ],
+    "steps": [
+      "Plie chaque feuille au milieu. Ouvre les deux côtés comme un petit toit.",
+      "Pose deux chevalets en ligne. Laisse un espace entre eux.",
+      "Tourne le troisième chevalet pour faire changer le chemin de direction.",
+      "Aligne les trois derniers dans cette direction. Fixe les pieds au besoin.",
+      "Regarde à hauteur de table. Vérifie que le tournant est visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-chemin-chevalets/etape-01.webp",
+        "alt": "Six feuilles pliées tiennent en chevalet."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-chemin-chevalets/etape-02.webp",
+        "alt": "La première paire indique le début du chemin."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-chemin-chevalets/etape-03.webp",
+        "alt": "Le troisième petit toit marque un virage."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-chemin-chevalets/etape-04.webp",
+        "alt": "Six chevalets se suivent avec un seul virage au milieu."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-chemin-chevalets/etape-05.webp",
+        "alt": "Une vue basse montre bien les deux directions du chemin."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-disque-deux-fonds",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Séparer un cercle par la couleur du fond",
+    "description": "Reforme un disque avec deux demi-disques identiques, sur deux fonds contrastés.",
+    "minutes": 25,
+    "materials": [
+      "Papier clair",
+      "Papier sombre",
+      "Chute de couleur pour le disque",
+      "Carton",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trace un disque sur un papier coloré. Prépare un fond clair et un fond sombre de même hauteur.",
+      "Découpe le disque. Coupe-le en deux en passant par son centre.",
+      "Pose un demi-disque près du bord du fond clair.",
+      "Place le second demi-disque en face. Aligne les bouts du diamètre.",
+      "Colle les deux morceaux. Recule et regarde si le disque reste facile à reconnaître."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-disque-deux-fonds/etape-01.webp",
+        "alt": "Le dessin indique le disque et la séparation des deux zones de fond."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-disque-deux-fonds/etape-02.webp",
+        "alt": "Deux demi-disques de même taille sont séparés sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-disque-deux-fonds/etape-03.webp",
+        "alt": "Le premier demi-disque touche le bord entre les deux fonds."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-disque-deux-fonds/etape-04.webp",
+        "alt": "Les deux bords droits se rejoignent au milieu."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-disque-deux-fonds/etape-05.webp",
+        "alt": "Le disque entier traverse le fond clair et le fond sombre."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-collection-cases",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Petite collection dans des cases inégales",
+    "description": "Classe quatre objets et dessine pour chacun une case qui laisse le même espace autour.",
+    "minutes": 25,
+    "materials": [
+      "Carton",
+      "Crayon et règle",
+      "Quatre objets légers de récupération"
+    ],
+    "steps": [
+      "Pose quatre objets de récupération à plat. Compare leur largeur.",
+      "Trace une case de la largeur de chaque objet, avec un peu d’espace autour.",
+      "Aligne le bas des quatre cases sur un trait commun.",
+      "Replace chaque objet dans sa case. Garde la même marge sur les côtés.",
+      "Regarde du dessus. Vérifie que le classement par largeur se voit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-collection-cases/etape-01.webp",
+        "alt": "Un petit bouchon, un galet, une chute et une boîte plate sont posés."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-collection-cases/etape-02.webp",
+        "alt": "Quatre contours de tailles différentes encadrent les objets."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-collection-cases/etape-03.webp",
+        "alt": "Les cases sont vides et leur bord du bas suit le même trait."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-collection-cases/etape-04.webp",
+        "alt": "Chaque objet retrouve une place proportionnée à sa taille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-collection-cases/etape-05.webp",
+        "alt": "La collection complète va du plus petit objet à la boîte la plus large."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-meme-fil-deux-positions",
+    "theme": "arts-contemporains",
+    "level": "simple",
+    "title": "Deux positions du même fil sur une feuille",
+    "description": "Réutilise le même fil pour tracer une courbe souple et un trajet avec des angles.",
+    "minutes": 20,
+    "materials": [
+      "Fil de coton",
+      "Deux feuilles de récupération",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose le fil sur la première feuille. Fais-lui prendre une forme courbe.",
+      "Suis le fil au crayon. Retire-le après avoir tracé la courbe.",
+      "Sur la deuxième feuille, plie le même fil en plusieurs petits angles.",
+      "Suis de nouveau le fil avec le crayon.",
+      "Mets les deux feuilles côte à côte. Marque les deux bouts de chaque trajet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-meme-fil-deux-positions/etape-01.webp",
+        "alt": "Un fil brun forme une grande courbe sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-meme-fil-deux-positions/etape-02.webp",
+        "alt": "Le trajet est dessiné et le fil a été déplacé à côté."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-meme-fil-deux-positions/etape-03.webp",
+        "alt": "Le même fil dessine un trajet anguleux sur la deuxième feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-meme-fil-deux-positions/etape-04.webp",
+        "alt": "Un deuxième trajet formé d’angles apparaît."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-meme-fil-deux-positions/etape-05.webp",
+        "alt": "Les deux tracés ont la même longueur de fil. Leurs extrémités sont repérées."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-diptyque-regle-variation",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Diptyque avec une règle et une variation",
+    "description": "Répète un motif sur deux feuilles. Fais changer un seul détail dans la deuxième composition.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles de brouillon",
+      "Règle",
+      "Deux crayons ou marqueurs"
+    ],
+    "steps": [
+      "Prépare deux feuilles de même taille. Pose-les côte à côte.",
+      "Sur la première feuille, essaie un motif en angle. Trace quelques repères pour le répéter.",
+      "Répète le même angle jusqu’à remplir les trois rangées. Garde le même écart.",
+      "Sur la seconde feuille, tourne les angles des deux colonnes de droite. Garde leur place.",
+      "Termine la deuxième feuille en suivant la même variation sur chaque rangée.",
+      "Aligne les bords des deux feuilles. Demande à quelqu’un de repérer ce qui change."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-01.webp",
+        "alt": "Deux rectangles de papier clair ont la même largeur et la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-02.webp",
+        "alt": "Trois angles identiques et les premiers repères forment une règle de départ."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-03.webp",
+        "alt": "La première feuille montre douze angles tournés dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-04.webp",
+        "alt": "Quatre premiers angles montrent le changement d’orientation dans les deux dernières colonnes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-05.webp",
+        "alt": "Toutes les rangées de droite changent d’orientation au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-diptyque-regle-variation/etape-06.webp",
+        "alt": "Le diptyque montre la répétition régulière à gauche et l’inversion à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-installation-ombres-papier",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Installation d’ombres de papier",
+    "description": "Construis deux silhouettes de papier et rapproche leurs ombres jusqu’à créer une seule forme.",
+    "minutes": 45,
+    "materials": [
+      "Papier journal ou papier usagé",
+      "Carton de boîte",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Lumière de fenêtre ou lampe de bureau"
+    ],
+    "steps": [
+      "Découpe deux silhouettes dans du journal ou du papier. Replie le bas pour faire des pieds.",
+      "Pose-les devant une source de lumière. Observe la direction de leurs ombres.",
+      "Approche les silhouettes l’une de l’autre. Garde la lumière à la même place.",
+      "Déplace une silhouette jusqu’à ce que les deux ombres se touchent.",
+      "Fixe les pieds avec un morceau de ruban. Vérifie que les silhouettes tiennent.",
+      "Regarde de biais. Vérifie que tu vois à la fois les silhouettes et leur ombre commune."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-01.webp",
+        "alt": "Deux silhouettes de papier ont des pieds rabattus sur la base."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-02.webp",
+        "alt": "Deux ombres séparées s’allongent dans la même direction."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-03.webp",
+        "alt": "Les ombres se rapprochent quand l’écart entre les silhouettes diminue."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-04.webp",
+        "alt": "Les deux ombres forment maintenant une seule zone sombre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-05.webp",
+        "alt": "Le ruban maintient les deux pieds et l’ombre reste en place."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-installation-ombres-papier/etape-06.webp",
+        "alt": "La vue oblique montre les deux silhouettes et la forme continue de leurs ombres."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-triptyque-espaces",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Triptyque d’un espace qui se resserre",
+    "description": "Fais trois volets de même taille. Change l’endroit où les traits se resserrent.",
+    "minutes": 45,
+    "materials": [
+      "Trois feuilles usagées",
+      "Règle",
+      "Deux crayons de couleur",
+      "Ruban repositionnable facultatif"
+    ],
+    "steps": [
+      "Trace trois rectangles de même taille sur les trois feuilles.",
+      "Sur la première feuille, trace des lignes parallèles à intervalles égaux.",
+      "Sur la deuxième, rapproche les lignes au milieu. Laisse plus d’espace près des bords.",
+      "Sur la troisième, resserre les lignes près des deux bords.",
+      "Approche les trois volets. Compare les zones où les lignes sont serrées.",
+      "Fixe ou pose les volets en laissant le même vide entre eux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-01.webp",
+        "alt": "Trois feuilles ont le même cadre rectangulaire."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-02.webp",
+        "alt": "Les huit lignes du premier volet sont réparties régulièrement."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-03.webp",
+        "alt": "Les lignes serrées se trouvent au centre du deuxième volet."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-04.webp",
+        "alt": "Les deux bords du troisième volet sont plus chargés que son milieu."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-05.webp",
+        "alt": "Les trois variations sont visibles côte à côte."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-triptyque-espaces/etape-06.webp",
+        "alt": "Le triptyque aligné met en évidence trois manières de répartir les traits."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-colonne-emballages",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Colonne d’emballages au centre de gravité visible",
+    "description": "Construis une colonne basse. Utilise une base large et vérifie la stabilité après chaque ajout.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Six petits emballages vides",
+      "Ruban repositionnable"
+    ],
+    "steps": [
+      "Choisis six petits emballages vides. Mets de côté les plus larges et les plus lourds pour la base.",
+      "Pose les deux boîtes les plus larges côte à côte. Relie-les avec du ruban.",
+      "Ajoute un niveau. Tourne les boîtes du milieu sans dépasser trop loin de la base.",
+      "Pose les deux petites boîtes en tournant dans l’autre sens.",
+      "Retire tes mains. Si la colonne bouge, rapproche les boîtes du milieu.",
+      "Regarde la colonne de biais. Compare les débords des boîtes et la largeur de la base."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-01.webp",
+        "alt": "Les grands emballages sont repérés parmi six boîtes de récupération."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-02.webp",
+        "alt": "Deux boîtes reliées forment une base large sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-03.webp",
+        "alt": "Les boîtes du milieu sont légèrement tournées autour du centre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-04.webp",
+        "alt": "La partie du haut est décalée dans le sens opposé."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-05.webp",
+        "alt": "La colonne tient seule entre deux petits repères sur la base."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-colonne-emballages/etape-06.webp",
+        "alt": "Les débords, les ombres et les trois niveaux sont visibles dans la vue de biais."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-geste-dix-secondes-minute",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Traces d’un même geste en dix secondes et une minute",
+    "description": "Répète le même geste pendant deux durées et compare les traces obtenues.",
+    "minutes": 40,
+    "materials": [
+      "Deux grandes feuilles",
+      "Crayon",
+      "Chronomètre"
+    ],
+    "steps": [
+      "Sur les deux feuilles, marque un point de départ et la taille de ta boucle.",
+      "Trace des boucles sans lever le crayon pendant dix secondes.",
+      "Commence sur la deuxième feuille avec le même geste et la même pression.",
+      "Continue jusqu’à une minute. Essaie de garder la même taille de boucle.",
+      "Compare les bords et les endroits où les boucles s’accumulent.",
+      "Aligne les points de départ des feuilles. Compare les deux dessins."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-01.webp",
+        "alt": "Deux feuilles montrent le même contour léger et le même repère."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-02.webp",
+        "alt": "La première feuille contient quelques boucles superposées."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-03.webp",
+        "alt": "Les premières boucles de la deuxième feuille partent du même repère."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-04.webp",
+        "alt": "Beaucoup plus de boucles occupent la deuxième feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-05.webp",
+        "alt": "Des cadres de contrôle de même taille rendent visibles les deux densités."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-geste-dix-secondes-minute/etape-06.webp",
+        "alt": "Le diptyque final permet de voir l’effet de la durée sur les traces."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-carte-trajet-relief",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Carte d’un trajet en relief de chutes",
+    "description": "Représente un trajet avec trois textures de sol et un passage étroit.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Chutes de papier et carton ondulé",
+      "Crayon",
+      "Ciseaux et colle"
+    ],
+    "steps": [
+      "Marque le départ, le virage et l’arrivée sur le carton. Relie-les légèrement.",
+      "Découpe la première texture pour qu’elle suive le début du trajet. Colle-la.",
+      "Au premier tournant, ajoute une texture différente.",
+      "Relève deux bandes de papier sur les côtés du passage étroit.",
+      "Colle une forme en relief à l’arrivée. Repère le départ avec une autre forme.",
+      "Observe la carte de biais. Suis le trajet du doigt depuis le départ."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-01.webp",
+        "alt": "Une ligne de trajet relie trois points de repère sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-02.webp",
+        "alt": "Le premier morceau ondulé occupe le côté du départ."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-03.webp",
+        "alt": "Un papier ocre à petites marques prolonge le chemin en tournant."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-04.webp",
+        "alt": "Deux bords dressés encadrent la dernière partie du chemin."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-05.webp",
+        "alt": "Deux formes colorées distinctes marquent le départ et l’arrivée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-carte-trajet-relief/etape-06.webp",
+        "alt": "Les trois textures et les deux bords relevés permettent de suivre le chemin."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-fleche-trois-supports",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Œuvre qui change selon le point de vue",
+    "description": "Répartis une flèche sur trois cartons. Fais se rejoindre ses morceaux depuis un seul endroit.",
+    "minutes": 45,
+    "materials": [
+      "Trois bandes de carton",
+      "Crayon",
+      "Ruban repositionnable"
+    ],
+    "steps": [
+      "Marque l’endroit où tu vas regarder. Dresse trois supports à des distances différentes devant ce repère.",
+      "Dessine le début du trait sur le support le plus proche.",
+      "Reste au même endroit. Ajoute la suite et la pointe aux hauteurs qui semblent les raccorder.",
+      "Ajuste les bords jusqu’à ce qu’ils paraissent se toucher. Fixe les supports.",
+      "Regarde depuis le point choisi. Vérifie que la flèche se lit entière.",
+      "Déplace-toi sur le côté. Observe l’écart entre les trois cartons."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-01.webp",
+        "alt": "Trois cartons montés à la verticale sont répartis dans la profondeur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-02.webp",
+        "alt": "Le premier carton porte un petit morceau de la flèche."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-03.webp",
+        "alt": "Les trois fragments sont visibles sur trois supports séparés."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-04.webp",
+        "alt": "Deux petits repères signalent les bords du dessin à faire coïncider."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-05.webp",
+        "alt": "Les trois fragments apparaissent comme une seule flèche vue de face."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fleche-trois-supports/etape-06.webp",
+        "alt": "Une vue latérale montre les trois cartons et les fragments séparés."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-ombre-grande-et-petite",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Ombre agrandie à partir d’un petit dessin",
+    "description": "Projette la même silhouette à deux distances d’une petite lampe. Relève les deux contours.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Lampe de bureau ou lampe de poche",
+      "Deux feuilles blanches",
+      "Support vertical"
+    ],
+    "steps": [
+      "Dessine une petite silhouette de papillon, puis découpe-la dans du carton.",
+      "Garde la lampe et une feuille verticale à la même place. Pose la silhouette entre les deux.",
+      "Trace le contour de la première ombre sur la feuille. Marque le milieu.",
+      "Rapproche le papillon de la lampe. Regarde l’ombre grandir.",
+      "Trace le deuxième contour. Marque aussi son milieu.",
+      "Pose les deux contours sur une ligne commune. Compare leur largeur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-01.webp",
+        "alt": "Un papillon de carton découpé se détache du support."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-02.webp",
+        "alt": "La lampe, le papillon et la feuille se trouvent sur une même direction."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-03.webp",
+        "alt": "Le contour de la petite ombre est tracé sur la feuille verticale."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-04.webp",
+        "alt": "L’ombre s’élargit alors que la lampe et l’écran restent en place."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-05.webp",
+        "alt": "Le deuxième papillon est dessiné plus grand sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ombre-grande-et-petite/etape-06.webp",
+        "alt": "Deux papillons de tailles différentes partagent une ligne de référence."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-musee-quatre-cartons",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Petit musée d’une matière",
+    "description": "Transforme quatre morceaux du même carton et présente-les pour comparer les effets.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin récupéré",
+      "Règle et crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe quatre morceaux de carton de même taille.",
+      "Plie le premier morceau pour créer une arête.",
+      "Froisse le deuxième, puis aplatis-le sans faire disparaître les plis.",
+      "Découpe une ouverture dans le troisième. Colle le quatrième sur une autre couche de carton.",
+      "Dispose les quatre morceaux avec assez de place pour voir leur bord.",
+      "Regarde de biais. Montre ce qui permet de reconnaître chaque transformation."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-01.webp",
+        "alt": "Quatre petits rectangles bruns ont les mêmes dimensions."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-02.webp",
+        "alt": "Un pli droit partage le premier morceau en deux surfaces."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-03.webp",
+        "alt": "Le deuxième morceau montre des plis irréguliers."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-04.webp",
+        "alt": "Une fenêtre apparaît dans un morceau. Un autre morceau a deux épaisseurs."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-05.webp",
+        "alt": "Les quatre échantillons sont séparés à la même distance."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-musee-quatre-cartons/etape-06.webp",
+        "alt": "La vue du dessus et de biais fait ressortir le pli, le froissé, les trous et l’épaisseur."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-mur-modules-inverses",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Mur de modules dont la règle se renverse",
+    "description": "Construis un mur de douze carrés. Choisis le point où l’angle du motif se retourne.",
+    "minutes": 40,
+    "materials": [
+      "Douze carrés de papier usagé",
+      "Deux crayons",
+      "Colle"
+    ],
+    "steps": [
+      "Prépare douze carrés de même taille. Dessine un angle sur une petite chute.",
+      "Reporte quatre fois l’angle dans le même sens sur la première rangée.",
+      "Dans la deuxième rangée, tourne le motif après les deux premiers carrés.",
+      "Sur la dernière rangée, garde la nouvelle orientation.",
+      "Vérifie que les bords des carrés sont alignés. Garde les espaces réguliers.",
+      "Colle les carrés. Cherche à quel endroit l’orientation change."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-01.webp",
+        "alt": "Douze carrés et un gabarit d’angle sont préparés."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-02.webp",
+        "alt": "Quatre carrés montrent le même angle orienté vers le haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-03.webp",
+        "alt": "Le changement d’orientation commence au milieu de la deuxième rangée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-04.webp",
+        "alt": "Les quatre angles de la dernière rangée sont tournés dans le nouveau sens."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-05.webp",
+        "alt": "Des repères fins suivent les bords du haut et du bas de la grille."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mur-modules-inverses/etape-06.webp",
+        "alt": "Les douze carrés collés permettent de retrouver le point de bascule."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-partition-six-gestes",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Série de plis lue comme une partition",
+    "description": "Transforme une bande de papier en partition. Alterne des plis sortants, des plis rentrants et une zone plate.",
+    "minutes": 45,
+    "materials": [
+      "Bande de papier usagé",
+      "Crayon et règle",
+      "Deux crayons de couleur"
+    ],
+    "steps": [
+      "Divise la bande en plusieurs espaces égaux. Marque six endroits où faire un geste.",
+      "Marque en rouge les trois plis qui doivent former une crête. Plie vers l’avant.",
+      "Marque deux plis en creux en vert. Laisse une zone sans pli pour faire une pause.",
+      "Ouvre un peu les plis. Ajuste-les pour que la bande tienne.",
+      "Regarde les premiers plis de côté. Retrouve le premier changement de direction.",
+      "Place la bande sous une lumière de biais. Compare ses plis et ses ombres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-01.webp",
+        "alt": "Six traits partagent une bande qui est encore plate."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-02.webp",
+        "alt": "Trois lignes rouges indiquent les crêtes de la future bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-03.webp",
+        "alt": "Deux lignes vertes annoncent un creux. Un repère neutre indique la zone plate."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-04.webp",
+        "alt": "La bande tient debout avec ses crêtes, ses creux et une partie plate."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-05.webp",
+        "alt": "On voit la première crête puis le creux juste après."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-partition-six-gestes/etape-06.webp",
+        "alt": "La bande entière et ses ombres montrent l’alternance et la pause."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-double-portrait-journal",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Double portrait à partir de papiers récupérés",
+    "description": "Assemble deux profils opposés. Fais-leur partager un seul contour entre papiers clairs et sombres.",
+    "minutes": 45,
+    "materials": [
+      "Journal",
+      "Carton",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace une ligne de profil au milieu de la feuille.",
+      "Trie les chutes de journal. Fais un tas clair et un tas sombre.",
+      "Place le papier clair le long du premier profil. Ajuste les morceaux au contour.",
+      "Construis l’autre côté avec les morceaux sombres. Suis exactement le même bord.",
+      "Retire ce qui dépasse sur le contour commun. Colle les morceaux.",
+      "Observe le visage clair. Tourne la feuille d’un demi-tour pour retrouver le profil sombre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-01.webp",
+        "alt": "Une ligne unique fait apparaître le front, le nez et les lèvres."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-02.webp",
+        "alt": "Des morceaux clairs sont séparés des morceaux plus foncés."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-03.webp",
+        "alt": "Les papiers clairs occupent un côté du profil tracé."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-04.webp",
+        "alt": "Les papiers sombres rejoignent le premier profil sur la même ligne."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-05.webp",
+        "alt": "Les bords qui se superposaient sont retirés et le profil est continu."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-double-portrait-journal/etape-06.webp",
+        "alt": "Le même bord se lit de deux façons quand on change la zone que l’on regarde."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-boite-plans-decales",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Boîte d’observation avec décor décalé",
+    "description": "Place deux fenêtres à l’intérieur d’une boîte. Fais apparaître une couleur au fond quand on regarde par l’ouverture.",
+    "minutes": 45,
+    "materials": [
+      "Boîte en carton",
+      "Chutes de papier",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Prépare une ouverture dans le devant de la boîte. Garde le volet ouvert pour monter le décor.",
+      "Découpe deux panneaux. Fais leurs ouvertures à des places différentes.",
+      "Colle une tache de couleur au fond. Fixe le premier panneau près de l’ouverture.",
+      "Déplace le deuxième panneau jusqu’à voir le fond à travers les deux ouvertures. Fixe-le.",
+      "Ferme le volet. Vérifie que l’ouverture laisse entrer ton regard.",
+      "Regarde à travers le trou. Retrouve les deux plans et la couleur du fond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-01.webp",
+        "alt": "Une fenêtre rectangulaire est découpée dans la partie rabattable du carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-02.webp",
+        "alt": "Deux panneaux de papier ont des fenêtres de tailles et de positions différentes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-03.webp",
+        "alt": "Le panneau vert s’ajoute devant le fond coloré."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-04.webp",
+        "alt": "Le panneau ocre s’intercale entre le premier et le fond coloré."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-05.webp",
+        "alt": "La boîte est fermée et le trou d’observation reste dégagé."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-boite-plans-decales/etape-06.webp",
+        "alt": "La vue depuis l’ouverture montre les bords des panneaux et une zone corail."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-mobile-carton-equilibre",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Mobile de chutes aux masses équilibrées",
+    "description": "Suspends trois formes de carton à deux baguettes. Déplace les points d’attache pour les équilibrer.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Fil",
+      "Deux baguettes de papier roulé",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Découpe trois formes de tailles différentes. Fais un petit trou en haut de chaque forme.",
+      "Suspends deux formes aux bouts de la première baguette. Soulève-la par un fil.",
+      "Fais glisser le fil vers la forme la plus lourde jusqu’à mettre la baguette à plat.",
+      "Suspends la deuxième baguette à l’un des bouts. Répartis les deux formes du bas.",
+      "Déplace de nouveau le fil du haut. Ajuste aussi le fil de la deuxième baguette.",
+      "Suspends le mobile. Vérifie que les trois formes peuvent tourner sans se toucher."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-01.webp",
+        "alt": "Trois silhouettes de carton sont percées près de leur bord supérieur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-02.webp",
+        "alt": "Les deux formes penchent avec la baguette du haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-03.webp",
+        "alt": "Le fil est déplacé et la première baguette devient horizontale."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-04.webp",
+        "alt": "Un petit étage se trouve sous une extrémité et la baguette du haut s’incline."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-05.webp",
+        "alt": "Les deux baguettes sont presque horizontales après réglage des attaches."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-mobile-carton-equilibre/etape-06.webp",
+        "alt": "Deux baguettes équilibrées portent trois formes espacées."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-ligne-au-coin-du-mur",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Composition à déployer dans un coin",
+    "description": "Fais se rejoindre deux bandes de papier dans le coin d’une pièce depuis un point de vue choisi.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Règle",
+      "Ruban repositionnable",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Pose un petit papier au sol pour retrouver l’endroit où te placer.",
+      "Fixe un premier fragment au mur gauche avec du ruban repositionnable.",
+      "Regarde depuis le repère. Marque la hauteur où la bande arrive dans l’angle.",
+      "Pose le deuxième fragment sur le mur droit à la hauteur repérée.",
+      "Ajuste le bord de la deuxième bande pour obtenir une ligne continue.",
+      "Reviens au point de vue choisi. Vérifie que le regard suit toute la ligne d’un côté à l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-01.webp",
+        "alt": "Un petit carré ocre indique le point de vue devant le coin."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-02.webp",
+        "alt": "Une large bande verte avance vers l’angle sur le mur de gauche."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-03.webp",
+        "alt": "Deux points signalent le haut et le bas du raccord à travers le coin du mur."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-04.webp",
+        "alt": "La seconde bande est posée près du bout de la première."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-05.webp",
+        "alt": "Les deux morceaux de papier se rejoignent le long de l’arête."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-au-coin-du-mur/etape-06.webp",
+        "alt": "Depuis le repère, on voit une seule forme de papier à cheval sur les deux murs."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-formes-qui-disparaissent",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Une phrase d’images qui perd un élément à chaque passage",
+    "description": "Compose cinq images. Retire une forme à chaque nouvelle image en gardant les autres à leur place.",
+    "minutes": 40,
+    "materials": [
+      "Cinq petites feuilles",
+      "Chutes de papier coloré",
+      "Crayon et règle",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Découpe cinq petites formes. Pose-les dans le premier cadre.",
+      "Trace un cadre de même taille sur la deuxième feuille. Aligne les deux cadres.",
+      "Retire une forme. Reporte les quatre autres au même endroit sur la deuxième feuille.",
+      "Prépare les troisième et quatrième feuilles. Retire une nouvelle forme chaque fois.",
+      "Ne garde qu’une forme sur la dernière feuille. Colle les formes aux endroits choisis.",
+      "Place les cinq feuilles dans l’ordre. Suis les disparitions une à une."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-01.webp",
+        "alt": "Cinq formes de couleur occupent une feuille encadrée."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-02.webp",
+        "alt": "Deux feuilles de même taille partagent une ligne de repère."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-03.webp",
+        "alt": "La deuxième feuille reprend les mêmes places avec une forme de moins."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-04.webp",
+        "alt": "Les quatre premiers cadres contiennent cinq, quatre, trois puis deux formes."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-05.webp",
+        "alt": "Une forme reste seule dans le cinquième cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-formes-qui-disparaissent/etape-06.webp",
+        "alt": "La série complète montre la disparition progressive des formes."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-studio-une-couleur",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Studio d’une couleur selon la lumière",
+    "description": "Utilise trois papiers de même couleur. Change leur forme puis compare ce que la lumière fait ressortir.",
+    "minutes": 45,
+    "materials": [
+      "Trois papiers de même couleur",
+      "Morceau de carton",
+      "Ruban",
+      "Lumière de fenêtre"
+    ],
+    "steps": [
+      "Pose côte à côte trois papiers de la même couleur.",
+      "Fixe la première feuille à plat. Courbe la deuxième et fixe seulement ses bords.",
+      "Froisse la troisième feuille. Ouvre-la en gardant ses plis visibles.",
+      "Place les trois papiers dans la même lumière, à côté d’une fenêtre ou d’une lampe.",
+      "Tourne le support sans changer la position des papiers. Compare les ombres et les reflets.",
+      "Choisis une vue où on distingue clairement les trois surfaces."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-01.webp",
+        "alt": "Trois feuilles vert pâle sont côte à côte et ont le même ton."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-02.webp",
+        "alt": "La première feuille est plate et la deuxième forme un arc."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-03.webp",
+        "alt": "Le dernier papier garde des plis dans plusieurs directions."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-04.webp",
+        "alt": "Un seul éclairage rend visibles le plat, l’arrondi et les plis."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-05.webp",
+        "alt": "La vue change avec l’orientation du support et l’éclairage."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-studio-une-couleur/etape-06.webp",
+        "alt": "La vue retenue montre trois effets de lumière sur un papier de même couleur."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-ligne-sur-quatre-cubes",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Parcours d’une ligne distribuée sur des cubes",
+    "description": "Fais passer une ligne sur quatre boîtes. Cherche les raccords quand les boîtes se touchent.",
+    "minutes": 45,
+    "materials": [
+      "Quatre petites boîtes de récupération",
+      "Papier",
+      "Crayon",
+      "Ruban"
+    ],
+    "steps": [
+      "Recouvre quatre petites boîtes de papier clair.",
+      "Place les boîtes côte à côte. Marque leur place sur le support.",
+      "Trace le début d’une ligne sur la première boîte. Va jusqu’au bord qui touche la suivante.",
+      "Prolonge la ligne sur les autres boîtes. Fais-la rejoindre chaque bord correspondant.",
+      "Écarte les boîtes, puis remets-les sur les marques.",
+      "Regarde le parcours entier avec les boîtes en contact."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-01.webp",
+        "alt": "Quatre boîtes de taille proche sont recouvertes de papier."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-02.webp",
+        "alt": "Les boîtes se touchent. Des traits repèrent leur position."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-03.webp",
+        "alt": "Le premier trait vert atteint le bord de la boîte de gauche."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-04.webp",
+        "alt": "La ligne traverse les faces du dessus et descend sur le côté de la dernière boîte."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-05.webp",
+        "alt": "Les fragments du trait se séparent quand les quatre boîtes sont écartées."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-ligne-sur-quatre-cubes/etape-06.webp",
+        "alt": "Une seule ligne se lit lorsque les quatre bords correspondent."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-fenetre-espaces-vides",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Fenêtre décorative des espaces entre les objets",
+    "description": "Observe les espaces entre les objets. Assemble les formes de ces vides pour créer une fenêtre en carton.",
+    "minutes": 45,
+    "materials": [
+      "Quatre objets plats",
+      "Papier de brouillon",
+      "Crayon",
+      "Carton fin",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Rapproche quatre objets plats. Garde trois espaces ouverts entre eux.",
+      "Trace les bords de chaque espace ouvert. Ferme tes tracés en haut et en bas.",
+      "Découpe les trois gabarits dans du papier.",
+      "Rapproche les gabarits. Oriente les bords pour qu’ils se répondent.",
+      "Reporte l’ensemble et les contours des trois formes sur le carton.",
+      "Découpe le grand contour et les trois fenêtres. Observe les trois vides dans le carton."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-01.webp",
+        "alt": "Quatre formes posées laissent trois zones blanches entre elles."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-02.webp",
+        "alt": "Des pointillés mettent en évidence les trois espaces entre les objets."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-03.webp",
+        "alt": "Les trois formes du vide sont découpées et séparées."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-04.webp",
+        "alt": "Les trois formes sont déplacées et se suivent le long d’un bord."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-05.webp",
+        "alt": "Le carton porte un grand contour et trois ouvertures dessinées."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-fenetre-espaces-vides/etape-06.webp",
+        "alt": "Les trois formes découpées laissent passer la lumière à travers le même carton."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-contemporains-affiche-virgule-repetee",
+    "theme": "arts-contemporains",
+    "level": "avance",
+    "title": "Affiche faite avec un seul mouvement répété",
+    "description": "Répète le même geste de crayon dans un espace qui s’ouvre progressivement.",
+    "minutes": 40,
+    "materials": [
+      "Papier de récupération grand format",
+      "Crayon",
+      "Gomme",
+      "Feutre ou crayon de couleur"
+    ],
+    "steps": [
+      "Trace une grille très légère. Augmente les espaces au fur et à mesure.",
+      "Trace une virgule d’un seul geste pour essayer le mouvement.",
+      "Répète la virgule sur la première ligne. Garde le même geste.",
+      "Ajoute des rangées. Suis les espaces de la grille sans changer la forme.",
+      "Efface les traits de la grille ou rends-les très discrets.",
+      "Observe l’affiche entière. Vérifie que le rythme change quand ton regard avance."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-01.webp",
+        "alt": "Une grille fine montre des repères de plus en plus espacés."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-02.webp",
+        "alt": "Une virgule verte inclinée sert de modèle."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-03.webp",
+        "alt": "La première rangée de virgules suit les repères."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-04.webp",
+        "alt": "Cinq rangées montrent les virgules qui s’éloignent les unes des autres."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-05.webp",
+        "alt": "Les virgules restent visibles, avec des espaces variables."
+      },
+      {
+        "src": "/lib/images/acm/arts-contemporains-affiche-virgule-repetee/etape-06.webp",
+        "alt": "L’affiche terminée laisse lire les espaces et la répétition du même geste."
+      }
+    ]
   }
 ]
