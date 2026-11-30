@@ -1326,10 +1326,11 @@ test('les formulations relues gardent les données, le corrigé et les droits de
   }
 })
 
-test('les formulations des thèmes 700 et 800 couvrent les deux diplômes et gardent les données et corrigés', () => {
+test('les formulations des thèmes 700 à 900 respectent les diplômes et gardent les données et corrigés', () => {
   for (const [theme, beforeRevision, afterRevision, count, afpCount, subquestionCount] of [
     ['7', 'logistique-inventaire-finances-tableaux-v059', 'logistique-inventaire-finances-formulations-v060', 130, 24, 6],
     ['8', 'logistique-informatique-tableaux-v064', 'logistique-informatique-formulations-v065', 168, 102, 0],
+    ['9', 'logistique-informatique-formulations-v065', 'logistique-projets-formulations-v066', 50, 0, 3],
   ]) {
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)

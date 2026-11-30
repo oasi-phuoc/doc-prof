@@ -6,13 +6,13 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-informatique-formulations-v065`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-projets-formulations-v066`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 1 142 notions sur 1 170 sont illustrées, avec 1 077 photos et 65 exemples. Les glossaires des thèmes 100 à 800 sont complets. | Reprendre les 28 notions des modules 901 et 902. Insérer les visuels auprès des passages concernés dans le cours et le résumé. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les 14 listes du thème 600, les huit du thème 700 et les 47 du thème 800 disposent d’un tableau illustré dans leur section. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Revoir les listes des modules 901 et 902. [Tableaux du 600](preparation/600-tableaux-illustres-v055.md), [du 700](preparation/700-tableaux-illustres-v059.md) et [du 800](preparation/800-tableaux-illustres-v064.md) |
-| Français clair des exercices | 6 963 énoncés existent en Normal et FALC en CFC, dont 5 347 utilisables en AFP. Il reste 1 661 énoncés distincts à relire, soit 610 calculs, 617 vérifications et 434 mises en situation. La relecture est complète pour les modules 102 à 104 et pour les thèmes 700 et 800. | Reprendre au 901 les calculs des dossiers v005 liés au cours et les autres énoncés du thème 900. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
+| Français clair des exercices | 7 013 énoncés existent en Normal et FALC en CFC, dont 5 347 utilisables en AFP. Il reste 1 611 énoncés distincts à relire, soit 594 calculs, 598 vérifications et 419 mises en situation. La relecture est complète pour les modules 102 à 104 et pour les thèmes 700 à 900. | Reprendre au module 105 les énoncés des thèmes 100 à 600 encore ouverts. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 | Résumés du cours complet | À reprendre en dernière tâche. | Reprendre chaque paragraphe dans l’ordre, résumer l’idée essentielle et garder les termes techniques exacts, les sigles et les valeurs utiles. Vérifier la correspondance pour chaque module AFP et CFC. [Exigence dans le cahier des charges](cahier-des-charges.md#131-dernière-tâche--refaire-les-résumés-de-théorie) |
@@ -596,7 +596,11 @@ La révision `logistique-informatique-formulations-v065` termine la relecture du
 
 Les 72 tests de génération et les vérifications TypeScript passent. Chromium a contrôlé le français clair par défaut en AFP et le passage de Normal à FALC puis à Normal en CFC. Les neuf modules ont été échantillonnés, avec 18 PDF de fiche élève et de corrigé en A4 et en double A5. La réserve minimale mesurée est de 67,61 px.
 
-Le total atteint 6 963 exercices à deux formulations en CFC et 5 347 en AFP. La relecture des 1 661 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+La révision `logistique-projets-formulations-v066` ajoute le FALC aux 50 derniers énoncés du thème 900 en CFC. Le lot couvre 16 calculs, 19 vérifications, 15 mises en situation et trois sous-questions du cas de décision du 901. Le 901 et le 902 conservent les valeurs, les choix, les tableaux et les corrigés. [Formulations du thème 900](../../src/logistique/banks/projets-formulations-v066.ts)
+
+Chromium a vérifié le passage de Normal à FALC puis à Normal, ainsi que 12 exports avec corrigés en A4 et en double A5. Le cas le plus dense est la comparaison de trois offres de transport du 902. La réserve avant la fin de la zone de contenu mesure 6,39 px au minimum.
+
+Le total atteint 7 013 exercices à deux formulations en CFC et 5 347 en AFP. La relecture des 1 611 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 
