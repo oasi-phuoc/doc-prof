@@ -2,7 +2,7 @@
 
 Dans le générateur, choisir **ACM**, puis un **Thème** et une **Activité**. Le catalogue se trouve dans `activities.json`. Chaque fiche indique le matériel, le temps de travail et les consignes numérotées. Pour la pâte à sel et les activités peintes, prévoir le temps de séchage en plus.
 
-Le catalogue compte **330 activités**. Le sélecteur **Simple / Avancé** filtre les fiches du thème choisi. Les thèmes Illusions optiques, Symétrie à compléter et Arts anciens proposent chacun vingt activités simples et vingt avancées. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
+Le catalogue compte **370 activités**. Le sélecteur **Simple / Avancé** filtre les fiches du thème choisi. Les thèmes Illusions optiques, Symétrie à compléter, Arts anciens et Arts contemporains proposent chacun vingt activités simples et vingt avancées. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
 
 Le [cahier des charges](../../docs/acm/cahier-des-charges.md) fixe le format des images et le comportement du sélecteur Simple / Avancé. Le [catalogue de préparation](../../docs/acm/catalogues/README.md) donne les 20 projets de chaque niveau par thème, avec une demande par image et l’état d’intégration.
 
@@ -10,7 +10,7 @@ Le [cahier des charges](../../docs/acm/cahier-des-charges.md) fixe le format des
 
 Chaque entrée de `stepImages` correspond à la consigne de même position dans `steps`. Les photos déjà intégrées restent en place. Les entrées avec un champ `brief` affichent **Photo à générer** avec la description du geste ou de l’état à photographier. Les pages gardent la numérotation des étapes et la liste du matériel figure sur la première page.
 
-Les **330 fiches du catalogue** sont entièrement illustrées. Les **2'367 étapes** ont chacune un visuel. Les illustrations des illusions optiques et de la symétrie proviennent de tracés originaux à géométrie fixe. Les images des arts anciens montrent des objets et des gestes d’atelier dessinés.
+Les **370 fiches du catalogue** sont entièrement illustrées. Les **2'587 étapes** ont chacune un visuel. Les illustrations des illusions optiques et de la symétrie proviennent de tracés originaux à géométrie fixe. Les images des arts anciens et contemporains montrent des objets et des gestes d’atelier dessinés.
 
 Les fiches qui décrivent le même geste de base peuvent afficher la même photo à cette étape. Les étapes propres à chaque réalisation ont leurs photos dédiées.
 

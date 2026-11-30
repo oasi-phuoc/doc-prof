@@ -1,6 +1,6 @@
 # Cahier des charges ACM · Niveaux et nouveaux thèmes
 
-Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Trois lots sont intégrés dans ClairFLE. **Illusions optiques** compte 40 fiches et 202 images. **Symétrie à compléter** compte 40 fiches, 221 images et 40 modèles élèves A4. **Arts anciens** compte 40 fiches et 221 images. [Catalogue complet et suivi](catalogues/README.md)
+Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Les quatre premiers lots sont intégrés dans ClairFLE, avec 40 fiches illustrées chacun. **Symétrie à compléter** comporte aussi 40 modèles élèves A4. [Catalogue complet et suivi](catalogues/README.md)
 
 ## Inventaire et volume prévu
 
@@ -11,10 +11,11 @@ Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées ch
 | Lot intégré · Illusions optiques | 1 | 20 | 20 | 40 |
 | Lot intégré · Symétrie à compléter | 1 | 20 | 20 | 40 |
 | Lot intégré · Arts anciens | 1 | 20 | 20 | 40 |
-| Huit autres nouveaux thèmes | 8 | 160 | 160 | 320 |
+| Lot intégré · Arts contemporains | 1 | 20 | 20 | 40 |
+| Sept autres nouveaux thèmes | 7 | 140 | 140 | 280 |
 | **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-**330 fiches sont intégrées et illustrées**. **590 fiches restent à réaliser**, dont 190 simples et 400 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
+**370 fiches sont intégrées et illustrées**. **550 fiches restent à réaliser**, dont 170 simples et 380 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)
@@ -57,7 +58,7 @@ Pour l’origami et le carton, une photo du prototype convient si elle permet de
 
 ## Lots de réalisation et réception
 
-1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les lots « Illusions optiques », « Symétrie à compléter » et « Arts anciens » sont intégrés et vérifiés. Le prochain lot est « Arts contemporains ».
+1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les quatre premiers lots sont intégrés et vérifiés. Le prochain lot est « Créations en carton de récupération ».
 2. Vérifier la série complète avant l’intégration de chaque fiche. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Renseigner le commit d’intégration et les vérifications du thème avant de passer au suivant.
 3. Vérifier le filtre sur un même thème et après un changement de thème. Ouvrir une fiche existante enregistrée, une fiche avancée, une fiche personnalisée en mode Libre et un thème sans activité pour le niveau choisi.
 4. Tester la génération avec `tests/interactive/acm-activities.test.mjs` et `tests/mode-libre/acm.test.mjs`, puis dans le navigateur avec `tests/mode-libre/acm-browser.mjs`. Vérifier deux cartes sur la largeur, la description sous la bonne image, les suites de page et la lisibilité en noir et blanc. Ouvrir le modèle de symétrie sans afficher la moitié à reproduire.

@@ -37,7 +37,7 @@ Les quarante fiches sont intégrées avec 221 images d’étape. Chacune présen
 
 ## Arts contemporains
 
-Explorer la série, la règle de composition et l’installation avec des moyens simples. Les élèves fabriquent leurs propres motifs et choisissent ce qui reste identique ou change.
+Les 40 fiches sont intégrées avec 220 images d’étape. Les élèves expérimentent les séries, les règles de composition, les ombres et les changements de point de vue avec du papier, du carton et des objets de récupération. [Fiches et illustrations](catalogues/arts-contemporains.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
