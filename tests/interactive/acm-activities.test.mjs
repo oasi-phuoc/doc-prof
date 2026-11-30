@@ -51,6 +51,7 @@ for (const theme of [
   'acm-arts-anciens',
   'acm-arts-contemporains',
   'acm-carton-recuperation',
+  'acm-animation-sur-papier',
 ]) {
   test(`${theme} offers twenty activities per level with a distinct image per step`, async () => {
     const activities = catalog.ACM_EXERCISE_TYPES

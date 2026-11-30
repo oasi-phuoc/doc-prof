@@ -16,6 +16,7 @@ export type AcmTheme =
   | 'arts-anciens'
   | 'arts-contemporains'
   | 'carton-recuperation'
+  | 'animation-sur-papier'
 
 export type AcmLevel = 'simple' | 'avance'
 

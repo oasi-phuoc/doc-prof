@@ -22090,5 +22090,1841 @@
         "alt": "Les deux grandes cloisons restent dans les guides et la petite les relie."
       }
     ]
+  },
+  {
+    "id": "acm-animation-sur-papier-balle-rebond-deux-images",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Balle qui rebondit sur deux images",
+    "description": "Fais rebondir une balle en alternant deux dessins de la même feuille.",
+    "minutes": 20,
+    "materials": [
+      "Feuille de brouillon",
+      "Crayon",
+      "Crayon rond"
+    ],
+    "steps": [
+      "Plie une feuille en deux. Aligne les bords et trace le sol au même endroit sur les deux volets.",
+      "Sur le volet du dessous, dessine une balle qui touche presque le sol.",
+      "Sur le volet du dessus, dessine la même balle plus haut, au-dessus du même point.",
+      "Enroule le bord libre du volet du dessus autour du crayon rond. Garde le pli immobile.",
+      "Fais avancer et reculer le crayon. Regarde la balle quand les deux dessins apparaissent l’un après l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-balle-rebond-deux-images/etape-01.webp",
+        "alt": "Le pli est à gauche et les deux volets ont le même repère de sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-balle-rebond-deux-images/etape-02.webp",
+        "alt": "La balle jaune est juste au-dessus de la ligne du sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-balle-rebond-deux-images/etape-03.webp",
+        "alt": "La balle a la même taille et se trouve plus haut dans le cadre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-balle-rebond-deux-images/etape-04.webp",
+        "alt": "Le volet du dessus se courbe autour du crayon pendant que l’autre reste posé."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-balle-rebond-deux-images/etape-05.webp",
+        "alt": "Le volet soulevé laisse apparaître la position basse de la balle."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-oiseau-branche-disque",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Oiseau et branche sur un disque tournant",
+    "description": "Fais tourner un disque pour voir un oiseau se poser sur sa branche.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin de récupération",
+      "Crayon",
+      "Ciseaux",
+      "Deux morceaux de ficelle",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Trace et découpe un disque. Fais deux petits trous opposés sur une même ligne.",
+      "Dessine l’oiseau sur une face. Laisse de la place sous ses pattes.",
+      "Retourne le disque autour de la ligne des trous. Dessine la branche à la hauteur des pattes.",
+      "Passe une ficelle dans chaque trou. Fais un nœud pour les tenir.",
+      "Tords les ficelles entre tes doigts, puis tends-les. Regarde où apparaît l’oiseau quand le disque tourne."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oiseau-branche-disque/etape-01.webp",
+        "alt": "Le disque en carton porte deux trous de part et d’autre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oiseau-branche-disque/etape-02.webp",
+        "alt": "L’oiseau est dessiné seul, avec les pattes au-dessus du bord inférieur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oiseau-branche-disque/etape-03.webp",
+        "alt": "La branche se trouve vers le bas sur l’autre face."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oiseau-branche-disque/etape-04.webp",
+        "alt": "Deux ficelles sont nouées de part et d’autre du même disque."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oiseau-branche-disque/etape-05.webp",
+        "alt": "Les ficelles tendues font tourner le disque et l’oiseau semble posé sur la branche."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-oeil-deux-volets",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Œil ouvert et fermé sur deux volets",
+    "description": "Fais cligner un œil en gardant la même tête sur les deux dessins.",
+    "minutes": 20,
+    "materials": [
+      "Deux chutes de papier de même taille",
+      "Crayon",
+      "Crayon rond",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Aligne les deux feuilles. Reporte le même contour du visage à la même place sur chaque feuille.",
+      "Dessine les deux yeux ouverts sur la feuille du dessous.",
+      "Sur la feuille du dessus, ferme l’œil de droite avec un trait courbé. Garde l’autre œil ouvert.",
+      "Attache le bord gauche des feuilles. Enroule le bord libre de la feuille du dessus autour du crayon.",
+      "Fais rouler le crayon dans les deux sens. Vérifie que seul l’œil de droite semble bouger."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oeil-deux-volets/etape-01.webp",
+        "alt": "Les deux feuilles montrent la même tête avec les mêmes repères."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oeil-deux-volets/etape-02.webp",
+        "alt": "Les deux yeux ont une pupille visible."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oeil-deux-volets/etape-03.webp",
+        "alt": "Un œil ouvert et une paupière fermée figurent sur le même visage."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oeil-deux-volets/etape-04.webp",
+        "alt": "Le bord libre est enroulé autour du crayon rond."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-oeil-deux-volets/etape-05.webp",
+        "alt": "Le volet soulevé révèle le visage avec les deux yeux ouverts."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-bonjour-main-deux-dessins",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Bonjour de la main sur deux dessins",
+    "description": "Fais saluer un personnage. Garde son coude au même endroit.",
+    "minutes": 20,
+    "materials": [
+      "Feuille de brouillon",
+      "Crayon",
+      "Crayon rond"
+    ],
+    "steps": [
+      "Plie la feuille en deux. Reporte la ligne des épaules et le coude sur les deux volets.",
+      "Sur le volet du dessous, dessine l’avant-bras levé. Penche la main vers la gauche.",
+      "Sur le volet du dessus, penche la main vers la droite. Le dos, les épaules et le coude restent à la même place.",
+      "Soulève le volet du dessus. Compare les deux dessins en gardant le pli bien en place.",
+      "Enroule le bord autour d’un crayon. Fais-le rouler d’avant en arrière pour tester le salut."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-bonjour-main-deux-dessins/etape-01.webp",
+        "alt": "Le même repère rouge marque le coude sur les deux dessins."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-bonjour-main-deux-dessins/etape-02.webp",
+        "alt": "Le personnage tient la main au-dessus de son coude, inclinée à gauche."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-bonjour-main-deux-dessins/etape-03.webp",
+        "alt": "La nouvelle main est penchée à droite et le coude n’a pas bougé."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-bonjour-main-deux-dessins/etape-04.webp",
+        "alt": "Le volet courbé découvre le coude et la première position de la main."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-bonjour-main-deux-dessins/etape-05.webp",
+        "alt": "Le crayon est en place et une partie du premier dessin réapparaît."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-chat-queue-mobile",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Chat qui bouge la queue",
+    "description": "Fais bouger la queue d’un chat en laissant son corps immobile.",
+    "minutes": 20,
+    "materials": [
+      "Deux chutes de papier identiques",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Dessine un chat assis avec la queue basse. Marque où sa queue rejoint le corps.",
+      "Reporte le sol, le chat et la base de la queue sur la deuxième feuille.",
+      "Sur cette deuxième feuille, dessine la queue levée. Fais-la partir du même point.",
+      "Aligne les feuilles. Fixe le bord gauche avec une pince.",
+      "Soulève et rabaisse la feuille du dessus. Vérifie que le chat reste assis au même endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chat-queue-mobile/etape-01.webp",
+        "alt": "Le chat est assis et la queue suit le sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chat-queue-mobile/etape-02.webp",
+        "alt": "Le corps et le départ de la queue sont à la même place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chat-queue-mobile/etape-03.webp",
+        "alt": "La queue du même chat décrit une courbe vers le haut."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chat-queue-mobile/etape-04.webp",
+        "alt": "La pince garde les deux feuilles ensemble près du bord gauche."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chat-queue-mobile/etape-05.webp",
+        "alt": "La feuille soulevée montre la queue basse sans déplacer le corps."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-sourire-sur-volet",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Sourire qui se forme sur un volet",
+    "description": "Garde le même visage et transforme un trait presque droit en sourire.",
+    "minutes": 20,
+    "materials": [
+      "Feuille usagée",
+      "Règle",
+      "Crayon",
+      "Crayon rond"
+    ],
+    "steps": [
+      "Plie la feuille. Marque la place des yeux, du nez et de la bouche sur les deux volets.",
+      "Sur le volet du dessous, dessine le visage. Fais une bouche presque droite.",
+      "Reporte le même visage au-dessus. Relève les deux coins de la bouche pour dessiner un sourire.",
+      "Soulève un coin. Compare la position des yeux sur les deux images.",
+      "Enroule le bord du dessus autour du crayon. Fais apparaître la bouche droite et le sourire à tour de rôle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-sourire-sur-volet/etape-01.webp",
+        "alt": "Quatre petits repères indiquent la place des éléments du visage."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-sourire-sur-volet/etape-02.webp",
+        "alt": "Le visage du dessous a la bouche presque droite."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-sourire-sur-volet/etape-03.webp",
+        "alt": "Les yeux restent en place et les coins de la bouche remontent."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-sourire-sur-volet/etape-04.webp",
+        "alt": "Le coin se relève et les yeux du dessin du dessous restent au même niveau."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-sourire-sur-volet/etape-05.webp",
+        "alt": "Le crayon tient le volet courbé pour faire alterner les deux visages."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-drapeau-deux-positions",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Drapeau tendu ou détendu",
+    "description": "Dessine le même drapeau avec du vent et sans vent. Garde le mât à la même place.",
+    "minutes": 20,
+    "materials": [
+      "Deux feuilles usagées de même taille",
+      "Pince",
+      "Crayon"
+    ],
+    "steps": [
+      "Reporte le cadre et le mât sur les deux feuilles. Marque le haut et le bas de l’attache du tissu.",
+      "Dessine le drapeau qui s’étend sur le côté. Courbe un peu ses bords.",
+      "Sur la deuxième feuille, laisse le tissu tomber près du mât. Garde les mêmes points d’attache.",
+      "Aligne les bords et les mâts. Pose la pince sur le bord gauche.",
+      "Soulève et rabaisse le bord libre. Vérifie que le tissu change de forme et que le mât reste fixe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-drapeau-deux-positions/etape-01.webp",
+        "alt": "Le mât et ses deux points d’attache sont identiques sur les deux feuilles."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-drapeau-deux-positions/etape-02.webp",
+        "alt": "Le tissu ondulé s’étire loin du mât."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-drapeau-deux-positions/etape-03.webp",
+        "alt": "Le tissu tombe près du mât et dépasse plus bas."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-drapeau-deux-positions/etape-04.webp",
+        "alt": "La pince réunit les deux feuilles et maintient les mâts alignés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-drapeau-deux-positions/etape-05.webp",
+        "alt": "Le volet levé révèle le drapeau tendu sur la feuille du dessous."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-porte-volet-charniere",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Porte avec un volet qui s’ouvre",
+    "description": "Cache un petit dessin derrière une porte en papier qui s’ouvre sur un côté.",
+    "minutes": 25,
+    "materials": [
+      "Feuille de brouillon",
+      "Petit rectangle de papier",
+      "Ruban adhésif",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine un cadre de porte et un trait au sol. Laisse de la place pour un petit dessin dans le cadre.",
+      "Découpe un rectangle de la taille du cadre. Dessine une poignée à droite.",
+      "Dessine un motif dans le cadre. Fixe le volet avec du ruban sur le seul bord gauche.",
+      "Rabats la porte. Vérifie qu’elle cache tout le motif.",
+      "Soulève le bord de la poignée. Laisse le bord gauche en place et regarde ce qui apparaît."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-volet-charniere/etape-01.webp",
+        "alt": "Le cadre de porte et son seuil sont dessinés sur la façade."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-volet-charniere/etape-02.webp",
+        "alt": "Le volet rectangulaire porte une poignée du côté droit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-volet-charniere/etape-03.webp",
+        "alt": "Deux bandes de ruban tiennent le bord gauche pendant que le motif est visible."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-volet-charniere/etape-04.webp",
+        "alt": "Le rectangle fermé couvre le dessin et la poignée reste visible."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-volet-charniere/etape-05.webp",
+        "alt": "La porte ouverte laisse voir le chat et les deux morceaux de ruban tiennent encore."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-soleil-colline-disque",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Soleil au-dessus de la colline sur un disque",
+    "description": "Superpose un soleil et une colline en faisant tourner un disque en carton.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Ciseaux",
+      "Crayon",
+      "Deux morceaux de ficelle",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Découpe un disque en carton. Perce deux trous au même niveau, sur les côtés.",
+      "Dessine une colline sur le bas d’une face. Garde un espace libre au-dessus de la crête.",
+      "Retourne le disque autour de la ligne des trous. Marque la place du soleil dans la partie haute qui te fait face.",
+      "Dessine le soleil autour du repère. Attache une ficelle dans chaque trou.",
+      "Tords les ficelles, puis tends-les pour faire tourner le disque. Vérifie que le soleil apparaît au-dessus de la colline."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-soleil-colline-disque/etape-01.webp",
+        "alt": "Deux trous s’alignent de part et d’autre du disque."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-soleil-colline-disque/etape-02.webp",
+        "alt": "La colline verte occupe le bas du disque."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-soleil-colline-disque/etape-03.webp",
+        "alt": "Le repère du soleil se trouve à la même hauteur au-dessus de la crête après rotation."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-soleil-colline-disque/etape-04.webp",
+        "alt": "Le soleil est seul sur sa face et les deux ficelles sont nouées."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-soleil-colline-disque/etape-05.webp",
+        "alt": "Le disque tournant fait apparaître le soleil au-dessus de la colline."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-poisson-bocal-deux-faces",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Poisson dans son bocal sur deux faces",
+    "description": "Place le poisson et son bocal sur deux faces pour qu’ils se superposent quand le disque tourne.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Deux morceaux de ficelle",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Découpe un disque. Perce deux trous opposés sur une ligne qui passe par le milieu.",
+      "Dessine le contour d’un bocal sur une face. Garde le milieu vide pour le poisson.",
+      "Retourne le disque autour de la ligne des trous. Dessine le poisson au milieu de l’autre face.",
+      "Attache une ficelle de chaque côté. Vérifie que le disque peut tourner sans toucher tes mains.",
+      "Torsade les deux ficelles et tends-les. Regarde le poisson apparaître dans le bocal."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-poisson-bocal-deux-faces/etape-01.webp",
+        "alt": "Le disque a deux trous au même niveau sur son bord."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-poisson-bocal-deux-faces/etape-02.webp",
+        "alt": "Le bocal est dessiné sans poisson."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-poisson-bocal-deux-faces/etape-03.webp",
+        "alt": "Le poisson est seul sur la seconde face avec de la place autour."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-poisson-bocal-deux-faces/etape-04.webp",
+        "alt": "Une ficelle est fixée dans chaque trou."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-poisson-bocal-deux-faces/etape-05.webp",
+        "alt": "Les ficelles torsadées font tourner le disque et le poisson semble être dans l’eau."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-moulin-roue-mobile",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Dessin de moulin avec une roue mobile",
+    "description": "Fais tourner les quatre ailes du moulin autour du même point.",
+    "minutes": 25,
+    "materials": [
+      "Deux papiers",
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Attache parisienne"
+    ],
+    "steps": [
+      "Dessine le moulin sur la feuille. Marque le centre de la roue au-dessus de la porte.",
+      "Découpe un disque. Dessine quatre ailes à la même distance du centre et alterne deux couleurs.",
+      "Fais un petit trou au centre du disque et au point marqué. Relie les deux pièces avec l’attache.",
+      "Tourne la roue jusqu’à ce qu’une aile jaune pointe vers le haut.",
+      "Fais un quart de tour. Vérifie que le centre reste en place et qu’une aile verte arrive en haut."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-moulin-roue-mobile/etape-01.webp",
+        "alt": "Le moulin est dessiné avec le centre de la roue bien visible."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-moulin-roue-mobile/etape-02.webp",
+        "alt": "Le disque séparé porte quatre ailes de deux couleurs."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-moulin-roue-mobile/etape-03.webp",
+        "alt": "L’attache parisienne traverse le centre de la roue et le fond du moulin."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-moulin-roue-mobile/etape-04.webp",
+        "alt": "Une aile jaune se trouve en haut et le pivot reste au milieu."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-moulin-roue-mobile/etape-05.webp",
+        "alt": "Une aile verte s’aligne en haut après la rotation de quatre-vingt-dix degrés."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-fleche-deux-rails",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Flèche qui glisse dans deux rails",
+    "description": "Fais glisser la flèche d’un repère à l’autre en la gardant dans les rails.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Bande de papier",
+      "Ruban adhésif",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace deux repères sur le fond. Plie deux bandes de carton et fixe-les le long du passage.",
+      "Dessine une flèche sur une longue bande de papier. Vérifie que la bande rentre entre les rails.",
+      "Glisse la bande dans les rails. Place la pointe de la flèche sous le premier repère.",
+      "Tire la bande doucement jusqu’à ce que la pointe atteigne le deuxième repère.",
+      "Fais revenir la flèche. Vérifie qu’elle avance droit et que les deux bords restent dans les rails."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleche-deux-rails/etape-01.webp",
+        "alt": "Deux bandes parallèles encadrent le passage sous les repères."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleche-deux-rails/etape-02.webp",
+        "alt": "La flèche occupe le début d’une bande séparée."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleche-deux-rails/etape-03.webp",
+        "alt": "La pointe arrive juste sous la marque de départ."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleche-deux-rails/etape-04.webp",
+        "alt": "La flèche se trouve sous le second repère, dans le même passage."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleche-deux-rails/etape-05.webp",
+        "alt": "La bande est entre les deux repères et ses bords restent guidés."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-nuage-derriere-toit",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Nuage derrière un toit",
+    "description": "Fais passer un nuage au-dessus du même toit sur trois dessins.",
+    "minutes": 20,
+    "materials": [
+      "Trois feuilles de même taille",
+      "Règle",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Dessine un toit. Reporte-le à la même hauteur sur les trois feuilles.",
+      "Dessine un nuage à gauche sur la première feuille.",
+      "Dessine le même nuage au-dessus du toit sur la deuxième feuille.",
+      "Sur la troisième feuille, dessine le nuage à droite du toit.",
+      "Aligne les trois toits. Attache le bord gauche et feuillette dans l’ordre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-nuage-derriere-toit/etape-01.webp",
+        "alt": "Les trois feuilles portent la même maison et le même toit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-nuage-derriere-toit/etape-02.webp",
+        "alt": "Le nuage est à gauche, à côté du toit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-nuage-derriere-toit/etape-03.webp",
+        "alt": "Le nuage reste de la même taille et se déplace vers le milieu."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-nuage-derriere-toit/etape-04.webp",
+        "alt": "Le nuage termine son trajet à droite de la maison."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-nuage-derriere-toit/etape-05.webp",
+        "alt": "Le nuage change de place et les bords du toit restent alignés."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-pas-trois-positions",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Trace de pas en trois positions",
+    "description": "Anime deux chaussures. Avance-les l’une après l’autre sur une ligne fixe.",
+    "minutes": 25,
+    "materials": [
+      "Trois feuilles de brouillon",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Trace une ligne pour le sol. Reporte-la à la même hauteur sur les trois feuilles.",
+      "Sur la première feuille, dessine les deux chaussures proches du côté gauche.",
+      "Sur la deuxième, avance la chaussure bleue. Garde la rouge à sa place.",
+      "Sur la troisième, avance la chaussure rouge. Pose les deux sur la ligne du sol.",
+      "Attache les feuilles par un bord. Fais défiler les trois images pour voir l’ordre des pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pas-trois-positions/etape-01.webp",
+        "alt": "Le trait du sol est au même endroit sur les trois dessins."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pas-trois-positions/etape-02.webp",
+        "alt": "Les deux chaussures se trouvent près l’une de l’autre avant le premier pas."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pas-trois-positions/etape-03.webp",
+        "alt": "Une chaussure avance pendant que l’autre reste sur son appui."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pas-trois-positions/etape-04.webp",
+        "alt": "La chaussure rouge passe devant et les deux touchent le sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pas-trois-positions/etape-05.webp",
+        "alt": "Les feuilles restent alignées par leur sol pendant le feuilletage."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-fleur-trois-ouvertures",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Fleur vue de face en trois ouvertures",
+    "description": "Dessine une fleur qui s’ouvre. Les pétales s’écartent autour du même centre.",
+    "minutes": 25,
+    "materials": [
+      "Trois chutes de papier identiques",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Marque le centre de la fleur au même endroit sur les trois feuilles. Dessine le même rond autour.",
+      "Trace des pétales courts et serrés autour du rond du premier dessin.",
+      "Sur la deuxième feuille, allonge les pétales. Fais-les partir du même rond.",
+      "Sur la troisième, dessine les pétales grands ouverts. Garde le cœur de la même taille.",
+      "Aligne les ronds, fixe le bord gauche et feuillette les trois images."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-trois-ouvertures/etape-01.webp",
+        "alt": "Le rond central et son repère restent à la même place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-trois-ouvertures/etape-02.webp",
+        "alt": "Les pétales entourent le cœur en restant près de lui."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-trois-ouvertures/etape-03.webp",
+        "alt": "Les pétales sont à moitié ouverts autour du cœur immobile."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-trois-ouvertures/etape-04.webp",
+        "alt": "Les pétales ouverts s’étalent en cercle autour du cœur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-trois-ouvertures/etape-05.webp",
+        "alt": "Le cœur reste fixe pendant que les pétales changent de taille."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-coccinelle-franchit-trait",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Coccinelle qui traverse un trait",
+    "description": "Anime une coccinelle qui passe d’un côté à l’autre d’une ligne oblique.",
+    "minutes": 25,
+    "materials": [
+      "Trois petits papiers de même taille",
+      "Règle",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Trace une ligne oblique. Reporte-la sur les trois papiers sans changer d’angle.",
+      "Dessine la coccinelle d’un côté de la ligne, à une petite distance.",
+      "Dessine-la avec le milieu du corps sur la ligne. Garde-la tournée dans le même sens.",
+      "Dessine-la à la même distance de l’autre côté.",
+      "Attache les pages et feuillette-les. Vérifie que le trait reste fixe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-coccinelle-franchit-trait/etape-01.webp",
+        "alt": "La même ligne inclinée traverse le cadre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-coccinelle-franchit-trait/etape-02.webp",
+        "alt": "La coccinelle se trouve avant le trait."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-coccinelle-franchit-trait/etape-03.webp",
+        "alt": "La coccinelle couvre une partie du trait au point de passage."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-coccinelle-franchit-trait/etape-04.webp",
+        "alt": "La coccinelle a franchi le trait et garde la même orientation."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-coccinelle-franchit-trait/etape-05.webp",
+        "alt": "La ligne garde sa place pendant que la coccinelle la traverse."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-goutte-vitre",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Goutte qui descend le long d’une vitre",
+    "description": "Une goutte descend et s’allonge, pendant que le cadre de la vitre reste fixe.",
+    "minutes": 25,
+    "materials": [
+      "Trois feuilles de même taille",
+      "Règle",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Dessine une vitre. Reporte ses quatre bords au même endroit sur trois feuilles.",
+      "Dessine une goutte presque ronde près du haut de la vitre.",
+      "Dessine une goutte un peu plus longue au milieu. Garde le même trajet du haut vers le bas.",
+      "Dessine une goutte encore plus fine et plus basse.",
+      "Attache les feuilles du même côté. Feuillette pour vérifier le trajet de la goutte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-goutte-vitre/etape-01.webp",
+        "alt": "Les trois feuilles portent le même cadre de fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-goutte-vitre/etape-02.webp",
+        "alt": "La goutte bleue est ronde et proche du bord supérieur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-goutte-vitre/etape-03.webp",
+        "alt": "La goutte ovale se trouve à mi-hauteur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-goutte-vitre/etape-04.webp",
+        "alt": "La goutte étirée arrive juste au-dessus du bas de la vitre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-goutte-vitre/etape-05.webp",
+        "alt": "Les cadres restent superposés pendant que la goutte descend."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-lune-fenetre-deux-volets",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Lune découverte par deux fenêtres de papier",
+    "description": "Découpe une fenêtre et ajoute un cache pour faire apparaître la lune.",
+    "minutes": 25,
+    "materials": [
+      "Deux chutes de carton",
+      "Papier sombre",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine une lune ronde sur le fond. Laisse un espace autour pour la fenêtre.",
+      "Trace deux formes d’arche de la même taille. Découpe l’ouverture du cadre et l’arche qui servira de cache.",
+      "Pose le cadre autour de la lune. Fixe le cache seulement par le haut avec du ruban.",
+      "Rabats le cache. Vérifie que la lune a disparu.",
+      "Lève le cache en gardant le haut en place. Regarde la lune réapparaître."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-lune-fenetre-deux-volets/etape-01.webp",
+        "alt": "La lune et trois étoiles occupent le milieu de la feuille de fond."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-lune-fenetre-deux-volets/etape-02.webp",
+        "alt": "Les deux arches de même taille servent de repères pour le cadre et le cache."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-lune-fenetre-deux-volets/etape-03.webp",
+        "alt": "Deux rubans retiennent le haut du cache sombre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-lune-fenetre-deux-volets/etape-04.webp",
+        "alt": "Le cache couvre la lune et les étoiles."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-lune-fenetre-deux-volets/etape-05.webp",
+        "alt": "La lune entière se voit dans la fenêtre et le volet reste fixé en haut."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-escargot-sort-coquille",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Escargot qui sort de sa coquille",
+    "description": "Fais sortir la tête de l’escargot en gardant sa coquille fixe.",
+    "minutes": 25,
+    "materials": [
+      "Trois papiers de même taille",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Dessine la coquille. Reporte la spirale à la même taille et à la même place sur les trois feuilles.",
+      "Dessine l’escargot rentré sous sa coquille. Laisse à peine voir son corps.",
+      "Sur la deuxième feuille, dessine une petite tête et deux antennes près du bord de la coquille.",
+      "Sur la troisième, allonge le corps pour éloigner la tête. Ne déplace pas la coquille.",
+      "Aligne les coquilles. Attache les feuilles et feuillette-les par le bord libre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-escargot-sort-coquille/etape-01.webp",
+        "alt": "Les trois dessins ont la même coquille ronde."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-escargot-sort-coquille/etape-02.webp",
+        "alt": "Un petit bord du corps dépasse sous la coquille."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-escargot-sort-coquille/etape-03.webp",
+        "alt": "La tête commence à sortir, près de la spirale."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-escargot-sort-coquille/etape-04.webp",
+        "alt": "L’escargot s’étend vers la droite tandis que la coquille reste en place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-escargot-sort-coquille/etape-05.webp",
+        "alt": "La coquille sert de repère pendant que la tête avance."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-porte-cabane-coulissante",
+    "theme": "animation-sur-papier",
+    "level": "simple",
+    "title": "Porte qui coulisse devant une cabane",
+    "description": "Fais glisser une porte en carton entre une position fermée et une position ouverte.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Chutes de papier",
+      "Ciseaux",
+      "Colle ou ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine une cabane. Marque l’ouverture qui sera cachée par la porte.",
+      "Découpe une porte de la taille de l’ouverture. Colle-la au bout d’une bande qui servira de tirette.",
+      "Dessine ce qui se trouve dans la cabane. Fixe deux bandes de papier pour guider la tirette en haut et en bas.",
+      "Glisse la tirette entre les guides. Ferme la porte et marque cette position.",
+      "Tire lentement jusqu’à ce que toute l’ouverture soit visible. Marque la position ouverte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-cabane-coulissante/etape-01.webp",
+        "alt": "Une ouverture rectangulaire est dessinée dans la cabane."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-cabane-coulissante/etape-02.webp",
+        "alt": "Une porte verte et sa longue tirette sont posées à côté de la cabane."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-cabane-coulissante/etape-03.webp",
+        "alt": "Deux guides passent au-dessus et au-dessous de l’ouverture."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-cabane-coulissante/etape-04.webp",
+        "alt": "La porte couvre l’ouverture et la tirette reste dans les guides."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-porte-cabane-coulissante/etape-05.webp",
+        "alt": "La porte s’est déplacée de côté et des objets apparaissent dans la cabane."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-folioscope-saut-reception",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Folioscope d’un saut et d’une réception",
+    "description": "Dessine les poses d’un saut, puis relie-les avec des images intermédiaires.",
+    "minutes": 40,
+    "materials": [
+      "Douze petites feuilles de récupération de même taille",
+      "Crayon",
+      "Règle",
+      "Pince à dessin"
+    ],
+    "steps": [
+      "Numérote douze feuilles. Trace la ligne du sol à la même hauteur sur chacune.",
+      "Dessine le personnage accroupi sur la feuille 1. Plie les jambes et garde les pieds au sol.",
+      "Sur la feuille 4, dessine le départ. Le personnage pousse sur le sol et lève les bras.",
+      "Sur la feuille 7, dessine le haut du saut. Les deux pieds sont en l’air.",
+      "Sur la feuille 12, dessine la réception. Les deux pieds touchent le sol et les genoux plient.",
+      "Complète les feuilles vides. Déplace les bras et les jambes un peu à chaque image.",
+      "Aligne les feuilles et fixe le bord gauche. Feuillette depuis le même coin et vérifie que les pieds reviennent au sol."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-01.webp",
+        "alt": "Les feuilles sont alignées et le trait du sol a la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-02.webp",
+        "alt": "Le personnage se prépare à sauter avec les genoux pliés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-03.webp",
+        "alt": "Le corps se déplie et un pied quitte le sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-04.webp",
+        "alt": "La silhouette est au plus haut avec un espace net sous les pieds."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-05.webp",
+        "alt": "La silhouette revient au sol avec les jambes pliées."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-06.webp",
+        "alt": "Quatre dessins numérotés montrent des poses entre le départ, le sommet et l’arrivée."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-saut-reception/etape-07.webp",
+        "alt": "Les bords de la pile restent alignés quand les poses défilent."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-fleur-animee-boucle",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Fleur animée en boucle",
+    "description": "Fais ouvrir puis refermer une fleur. Rapproche la dernière image de la première.",
+    "minutes": 40,
+    "materials": [
+      "Douze chutes de papier de même taille",
+      "Crayon",
+      "Pince à dessin"
+    ],
+    "steps": [
+      "Numérote douze feuilles. Reporte la tige et le centre de la fleur sur chacune.",
+      "Dessine un bouton fermé sur la feuille 1.",
+      "Sur la feuille 4, commence à ouvrir les pétales. Laisse la tige à sa place.",
+      "Sur la feuille 8, dessine la fleur grande ouverte.",
+      "Sur la feuille 12, dessine un bouton presque fermé comme au début.",
+      "Complète les feuilles vides. Pour ralentir l’ouverture, dessine deux fois presque la même position au début.",
+      "Attache les feuilles et feuillette dans l’ordre. Compare la dernière image avec la première et ajuste le raccord si besoin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-01.webp",
+        "alt": "La tige et le repère central restent à la même place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-02.webp",
+        "alt": "Les pétales courts sont serrés autour du centre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-03.webp",
+        "alt": "Les mêmes pétales s’écartent autour du cœur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-04.webp",
+        "alt": "La fleur atteint son ouverture la plus large."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-05.webp",
+        "alt": "Les derniers pétales reviennent près du centre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-06.webp",
+        "alt": "Les images intermédiaires font grandir puis raccourcir les pétales par petits changements."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fleur-animee-boucle/etape-07.webp",
+        "alt": "Les deux extrémités de la série se ressemblent et le début peut reprendre sans grand écart."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-folioscope-pas-appuis",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Folioscope de pas avec appuis alternés",
+    "description": "Anime une marche. Garde le pied posé au même endroit quand l’autre avance.",
+    "minutes": 45,
+    "materials": [
+      "Dix papiers de récupération de même taille",
+      "Crayon",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Numérote dix feuilles. Marque la ligne du sol au même endroit sur chacune.",
+      "Dessine deux poses de profil. Change de pied d’appui d’une pose à l’autre.",
+      "Dessine le premier changement entre ces poses. Laisse le pied posé au même endroit pendant que l’autre avance.",
+      "Ajoute les images intermédiaires. Garde la tête et le corps de la même taille.",
+      "Repasse les pieds qui touchent le sol. Vérifie leur place sur les deux dessins voisins.",
+      "Aligne les feuilles et feuillette. Si un pied posé glisse, rapproche-le de son repère."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-01.webp",
+        "alt": "Le sol traverse les dix feuilles à la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-02.webp",
+        "alt": "Les dessins 1 et 6 montrent deux pieds d’appui différents."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-03.webp",
+        "alt": "Un pied reste sur son repère et la jambe libre passe devant."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-04.webp",
+        "alt": "Quatre images montrent les pas intermédiaires dans le même cadre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-05.webp",
+        "alt": "Un petit trait marque le contact entre chaque pied d’appui et le sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-folioscope-pas-appuis/etape-06.webp",
+        "alt": "Le personnage avance pendant que le trait du sol reste fixe."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-chenille-rampe-appuis",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Chenille qui se replie en avançant",
+    "description": "Fais avancer une chenille qui allonge puis replie son corps.",
+    "minutes": 45,
+    "materials": [
+      "Dix papiers de même taille",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Reporte le même chemin sur les dix feuilles. Marque quelques points le long du sol.",
+      "Dessine la chenille allongée sur les premières feuilles. Avance la tête et garde l’arrière sur son repère.",
+      "Arrête la tête. Sur les dessins suivants, soulève le dos et rapproche l’arrière de la tête.",
+      "Garde l’arrière sur son nouveau repère. Allonge de nouveau le corps et avance la tête.",
+      "Ajoute les positions entre ces dessins. Déplace une extrémité pendant que l’autre reste sur son repère.",
+      "Aligne la pile et feuillette les dix feuilles. Vérifie l’alternance entre l’étirement et le dos arrondi."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-01.webp",
+        "alt": "Des repères sur le chemin indiquent les endroits où le corps prend appui."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-02.webp",
+        "alt": "La chenille s’étire avec ses quatre anneaux derrière la tête."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-03.webp",
+        "alt": "Le corps forme un arc et la tête reste au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-04.webp",
+        "alt": "Le corps revient près du sol et la tête est plus loin."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-05.webp",
+        "alt": "Les images intermédiaires montrent l’arrière fixe, puis la tête fixe."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-chenille-rampe-appuis/etape-06.webp",
+        "alt": "La chenille avance dans le même cadre en changeant la forme de son corps."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-pastille-au-carre",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Passage de la pastille au carré",
+    "description": "Transforme un disque en carré en modifiant les angles autour du même centre.",
+    "minutes": 40,
+    "materials": [
+      "Huit feuilles usagées de même taille",
+      "Crayon",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Trace un cadre carré et marque son milieu. Reporte-les sur les huit feuilles.",
+      "Sur la première feuille, dessine un cercle qui touche le milieu des quatre côtés.",
+      "Dessine le carré sur la dernière feuille. Garde le même centre que celui du cercle.",
+      "Après le cercle, dessine deux formes avec quatre angles très arrondis.",
+      "Sur les feuilles suivantes, rends les coins un peu plus nets à chaque dessin.",
+      "Aligne les feuilles et feuillette. La forme doit se transformer en restant à la même place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-01.webp",
+        "alt": "Le centre du cadre est le même sur toutes les feuilles."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-02.webp",
+        "alt": "Un cercle remplit le cadre sans dépasser."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-03.webp",
+        "alt": "Le dernier dessin a quatre angles et la même largeur que le cercle."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-04.webp",
+        "alt": "Les premières formes commencent à s’étirer vers les angles du carré."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-05.webp",
+        "alt": "Les quatre angles deviennent plus marqués sans déplacer le milieu."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pastille-au-carre/etape-06.webp",
+        "alt": "Le cercle et le carré occupent le même cadre au début et à la fin."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-cerf-volant-deux-rafales",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Cerf-volant dans deux rafales",
+    "description": "Fais monter un cerf-volant deux fois. Change l’écart entre les positions pour faire varier la vitesse.",
+    "minutes": 45,
+    "materials": [
+      "Douze petites feuilles",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Sur un brouillon, dessine un trajet qui monte, redescend un peu puis remonte.",
+      "Dessine le cerf-volant en bas sur la première feuille, puis au sommet de chacune des deux montées sur deux autres feuilles.",
+      "Place deux dessins très proches l’un de l’autre avant la première montée.",
+      "Espace davantage les dessins vers la deuxième montée. À vitesse de feuilletage égale, le cerf-volant avancera plus vite.",
+      "Dessine le même losange à chaque position. Oriente sa queue dans le sens inverse de son mouvement.",
+      "Attache les feuilles. Feuillette à vitesse régulière et compare les deux montées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-01.webp",
+        "alt": "Le trajet léger montre deux montées séparées par un creux."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-02.webp",
+        "alt": "Trois dessins numérotés placent le losange au départ et aux deux sommets."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-03.webp",
+        "alt": "Les premiers points de la trajectoire sont rapprochés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-04.webp",
+        "alt": "Les repères du deuxième élan sont de plus en plus éloignés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-05.webp",
+        "alt": "La queue se courbe derrière le losange lorsqu’il change de direction."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-cerf-volant-deux-rafales/etape-06.webp",
+        "alt": "La vitesse change parce que la distance entre les dessins change."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-feuille-tourne-en-tombant",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Feuille qui tourne en tombant",
+    "description": "Fais tomber une feuille en zigzag. Dessine-la plus étroite quand elle tourne de profil.",
+    "minutes": 45,
+    "materials": [
+      "Dix papiers de même taille",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Trace sur un brouillon le chemin de la feuille, du haut vers le bas en faisant trois virages.",
+      "Dessine la feuille large en haut du premier dessin.",
+      "Plus bas, dessine la même feuille de profil. Garde sa longueur et rends-la plus étroite.",
+      "Dessine-la de nouveau large près de l’autre côté du cadre.",
+      "Ajoute les images intermédiaires. Rapproche les positions aux virages et espace-les dans les descentes.",
+      "Aligne les pages et feuillette-les. Vérifie qu’on voit à la fois la chute et la rotation."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-01.webp",
+        "alt": "Le trajet en zigzag montre les trois changements de direction."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-02.webp",
+        "alt": "La feuille vue de face montre sa nervure et ses deux côtés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-03.webp",
+        "alt": "La silhouette devient mince au premier virage."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-04.webp",
+        "alt": "La feuille montre à nouveau ses deux côtés après la rotation."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-05.webp",
+        "alt": "La largeur et les écarts changent selon l’endroit du trajet."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-feuille-tourne-en-tombant/etape-06.webp",
+        "alt": "La feuille descend tout en montrant tour à tour son bord et sa face."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-train-derriere-poteaux",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Train vu à travers les poteaux",
+    "description": "Fais passer un wagon derrière trois poteaux immobiles. Cache ce qu’ils couvrent.",
+    "minutes": 45,
+    "materials": [
+      "Dix feuilles de même taille",
+      "Crayon",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Reporte le sol et trois poteaux sur les dix feuilles. Garde les poteaux au même endroit.",
+      "Dessine le wagon qui arrive par le bord gauche. Laisse dépasser seulement la partie entrée dans le cadre.",
+      "Sur un autre dessin, avance le wagon pour qu’un poteau cache une partie d’une fenêtre.",
+      "Sur les autres feuilles, avance le wagon de la même distance à chaque fois. Garde ses fenêtres pareilles.",
+      "Efface les traits du wagon qui devraient être cachés. Garde les poteaux visibles en entier.",
+      "Attache la pile et feuillette. Vérifie que le wagon passe derrière les trois poteaux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-01.webp",
+        "alt": "Trois poteaux identiques occupent le premier plan."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-02.webp",
+        "alt": "Un wagon commence à apparaître derrière le premier poteau."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-03.webp",
+        "alt": "Les deux bords de la fenêtre s’arrêtent de part et d’autre du poteau."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-04.webp",
+        "alt": "Quatre images numérotées montrent le même wagon qui défile."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-05.webp",
+        "alt": "Les repères montrent où arrêter les traits du wagon."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-train-derriere-poteaux/etape-06.webp",
+        "alt": "Le wagon change de place et les poteaux restent immobiles devant lui."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-disque-ralentit-accelere",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Double changement de vitesse d’un disque",
+    "description": "Fais ralentir un disque puis accélérer en changeant l’écart entre les dessins.",
+    "minutes": 45,
+    "materials": [
+      "Douze feuilles de récupération",
+      "Règle",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Reporte un cadre et une ligne de déplacement sur douze feuilles. Marque le point de départ à gauche.",
+      "Sur un brouillon, place les premiers centres de plus en plus près.",
+      "Près du milieu, garde plusieurs centres très proches.",
+      "Vers la fin, écarte de plus en plus les centres.",
+      "Numérote les repères. Dessine le même disque à la place d’un seul repère sur chaque feuille.",
+      "Attache les feuilles dans l’ordre. Feuillette à vitesse régulière et cherche le moment où le disque repart plus vite."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-01.webp",
+        "alt": "Le cadre et le premier repère sont communs à toutes les feuilles."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-02.webp",
+        "alt": "Les quatre premiers repères forment trois écarts de plus en plus petits."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-03.webp",
+        "alt": "Les petits écarts se concentrent dans la zone où le disque ralentit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-04.webp",
+        "alt": "Les derniers repères s’éloignent progressivement les uns des autres."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-05.webp",
+        "alt": "Quatre feuilles montrent le disque de même taille centré à différents endroits."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-disque-ralentit-accelere/etape-06.webp",
+        "alt": "Le disque ralentit près du milieu puis avance plus vite vers le bord."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-onde-corde-dessinee",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Onde qui avance le long d’une corde dessinée",
+    "description": "Fais voyager une bosse le long d’une corde dont les deux bouts restent fixes.",
+    "minutes": 45,
+    "materials": [
+      "Dix feuilles usagées de même taille",
+      "Crayon",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Reporte les deux points qui tiennent la corde sur chaque feuille. Relie-les d’un trait léger.",
+      "Sur la première feuille, dessine une petite bosse près du point gauche.",
+      "Dessine la même bosse vers le milieu sur la cinquième feuille. Garde sa largeur et sa hauteur.",
+      "Sur la dernière feuille, place la bosse près du point droit. Ne déplace pas les bouts de la corde.",
+      "Dessine les bosses intermédiaires à écarts réguliers.",
+      "Assemble la pile et fais défiler les feuilles. Vérifie que les extrémités ne bougent pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-01.webp",
+        "alt": "Les deux bouts de la corde restent sur les mêmes repères."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-02.webp",
+        "alt": "La bosse modifie la corde près de l’extrémité gauche."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-03.webp",
+        "alt": "La bosse a la même forme au milieu de la corde."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-04.webp",
+        "alt": "La bosse occupe la droite, et les deux points sont toujours en place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-05.webp",
+        "alt": "La même bosse avance à distance régulière le long de la corde."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-onde-corde-dessinee/etape-06.webp",
+        "alt": "La bosse avance alors que la corde reste attachée aux deux bouts."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-forme-trois-volets",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Forme à volets qui change d’orientation",
+    "description": "Fais changer une flèche de direction en retournant trois volets.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Trois carrés de papier",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Règle"
+    ],
+    "steps": [
+      "Pose les trois carrés côte à côte sur le carton. Trace leur place.",
+      "Dessine une flèche vers la gauche. Répartis son tracé sur les trois carrés en faisant coïncider les bords.",
+      "Dessine la flèche vers la droite sur le fond. Fixe les volets par trois bords différents.",
+      "Soulève le volet du milieu pour faire apparaître le milieu de la nouvelle flèche.",
+      "Ouvre les deux autres volets. Ajuste les traits s’ils ne se rencontrent pas sur les bords.",
+      "Regarde le dessin du dessus. Vérifie que les trois morceaux forment une seule flèche, tournée de l’autre côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-01.webp",
+        "alt": "Trois cases de même taille se touchent sur le support."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-02.webp",
+        "alt": "Les trois parties de la flèche se rejoignent sur les carrés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-03.webp",
+        "alt": "Les rubans forment un pivot à gauche, en haut au milieu et à droite."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-04.webp",
+        "alt": "Le carré du milieu se lève et découvre la ligne qui va se prolonger vers les côtés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-05.webp",
+        "alt": "Les volets des côtés montrent les derniers morceaux de la nouvelle flèche."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-forme-trois-volets/etape-06.webp",
+        "alt": "Les trois parties forment une flèche verte vers la droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-ombre-personnage-marche",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Ombre qui accompagne un personnage",
+    "description": "Anime un personnage et garde son ombre attachée à ses pieds.",
+    "minutes": 45,
+    "materials": [
+      "Dix papiers identiques",
+      "Crayon gris",
+      "Crayon de couleur",
+      "Pince"
+    ],
+    "steps": [
+      "Trace le sol sur toutes les feuilles. Dessine une flèche pour montrer d’où vient la lumière.",
+      "Dessine trois poses du même personnage qui marche. Garde la taille du corps.",
+      "Dans le premier dessin, trace l’ombre à partir du pied et du côté opposé à la lumière.",
+      "Dessine l’ombre sur les deux autres poses. Fais-la toucher aux pieds posés.",
+      "Complète les autres feuilles. Ajuste l’ombre dès qu’un pied change d’appui.",
+      "Feuillette la pile. Si une ombre se détache du pied posé, corrige-la sur cette feuille."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-01.webp",
+        "alt": "Le sol et la lumière gardent des repères fixes."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-02.webp",
+        "alt": "Trois dessins montrent différents appuis au sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-03.webp",
+        "alt": "L’ombre part du pied et s’allonge loin de la source lumineuse."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-04.webp",
+        "alt": "Les ombres suivent les pieds qui touchent le sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-05.webp",
+        "alt": "Les images intermédiaires relient les pas et les ombres."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ombre-personnage-marche/etape-06.webp",
+        "alt": "Les ombres restent au contact des pieds pendant la marche."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-devoilement-deux-masques",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Dévoilement avec masques coulissants",
+    "description": "Fais apparaître un décor en tirant deux caches dans des sens opposés.",
+    "minutes": 45,
+    "materials": [
+      "Feuille de brouillon",
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine un décor dans un cadre. Laisse deux bords libres au-dessus et au-dessous.",
+      "Découpe deux rectangles qui couvrent ensemble tout le décor. Fais-en un plus large que l’autre.",
+      "Colle deux bandes de guidage en haut et en bas. Glisse les caches et laisse les tirettes dépasser.",
+      "Tire le premier cache vers la gauche. Découvre une partie du décor.",
+      "Tire l’autre cache vers la droite. Vérifie que les deux bords restent guidés.",
+      "Aligne les caches aux deux extrémités. Ferme puis rouvre pour vérifier que rien ne coince."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-01.webp",
+        "alt": "Le paysage occupe un rectangle entouré de carton."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-02.webp",
+        "alt": "Deux caches de couleurs et de largeurs différentes sont séparés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-03.webp",
+        "alt": "Les deux caches se touchent au milieu et coulissent dans les guides."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-04.webp",
+        "alt": "Une partie du paysage se voit pendant que le cache droit reste en place."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-05.webp",
+        "alt": "Le paysage apparaît presque en entier et les tirettes s’écartent."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-devoilement-deux-masques/etape-06.webp",
+        "alt": "Les deux caches sont écartés et le paysage est entièrement visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-helice-quatre-positions",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Hélice sur disque à quatre positions",
+    "description": "Anime une hélice en suivant quatre orientations sur des disques qui ont le même axe.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Bâton de papier roulé",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Découpe quatre disques pareils. Marque le haut et fais un petit trou au milieu de chacun.",
+      "Dessine l’hélice à l’horizontale sur le premier disque. Donne une couleur à chaque pale.",
+      "Sur le deuxième disque, tourne le dessin d’un huitième de tour. Garde le même repère en haut.",
+      "Dessine les deux positions suivantes. Tourne à nouveau l’hélice du même angle sur chaque disque.",
+      "Glisse les disques sur le bâton de papier, du premier au dernier. Oriente les repères du même côté.",
+      "Soulève les disques un par un le long du bâton pour lire les dessins. Vérifie que l’hélice tourne toujours dans le même sens."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-01.webp",
+        "alt": "Le même gabarit donne un point central et un repère en haut."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-02.webp",
+        "alt": "L’hélice est à plat et ses deux pales se distinguent."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-03.webp",
+        "alt": "L’hélice est inclinée de quarante-cinq degrés et le disque garde son repère."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-04.webp",
+        "alt": "Les troisième et quatrième hélices continuent la rotation."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-05.webp",
+        "alt": "Les disques numérotés partagent le même axe et leurs repères restent alignés."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-helice-quatre-positions/etape-06.webp",
+        "alt": "Le premier disque se soulève sur l’axe et laisse voir la deuxième position."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-fenetre-plan-large-plan-proche",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Plan large et plan proche dans un mini-flipbook",
+    "description": "Fais un zoom sur une fenêtre en agrandissant le même dessin autour d’un point fixe.",
+    "minutes": 45,
+    "materials": [
+      "Huit petites feuilles de même taille",
+      "Crayon",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Trace un cadre et fixe le point que tu veux garder immobile. Reporte le cadre et le point sur les huit feuilles.",
+      "Dessine une petite fenêtre sur la première feuille. Fais passer ses deux traverses par le repère.",
+      "Sur la dernière, agrandis-la jusqu’à ce qu’une partie sorte du cadre. Garde le même point au croisement.",
+      "Mesure les six tailles intermédiaires. Agrandis un peu à chaque page autour du même croisement.",
+      "Agrandis aussi les traverses et les détails du paysage. Garde leurs proportions.",
+      "Attache les feuilles et feuillette. Vérifie que le croisement ne se déplace pas pendant le zoom."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-01.webp",
+        "alt": "Un repère indique le centre de la fenêtre sur toutes les feuilles."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-02.webp",
+        "alt": "La fenêtre entière est visible de loin."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-03.webp",
+        "alt": "La fenêtre occupe presque toute l’image et ses bords dépassent du cadre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-04.webp",
+        "alt": "Les dessins intermédiaires montrent quatre tailles autour d’un même point."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-05.webp",
+        "alt": "Les traverses et les détails grandissent avec la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-fenetre-plan-large-plan-proche/etape-06.webp",
+        "alt": "Le cadre reste immobile pendant que la fenêtre grossit."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-grenouille-saut-avec-attente",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Saut de grenouille avec attente avant le départ",
+    "description": "Fais attendre une grenouille, puis anime son saut et son arrivée sur l’autre rive.",
+    "minutes": 45,
+    "materials": [
+      "Douze papiers de brouillon de même taille",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Dessine les deux rives et l’eau. Reporte le paysage sur les douze feuilles.",
+      "Dessine trois fois la grenouille accroupie sur la rive gauche.",
+      "Dessine la poussée. Allonge les pattes vers l’arrière et fais monter le corps.",
+      "Au sommet, dessine deux positions très proches. Laisse le temps de voir la grenouille en l’air.",
+      "Près de l’autre rive, rapproche peu à peu les positions. Termine avec les pattes posées.",
+      "Feuillette la série. Vérifie qu’on voit l’attente, la montée et l’atterrissage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-01.webp",
+        "alt": "Les deux rives gardent leur place sur toutes les images."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-02.webp",
+        "alt": "Les trois premiers dessins montrent la même grenouille au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-03.webp",
+        "alt": "Les pattes s’étendent et la tête avance au-dessus de l’eau."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-04.webp",
+        "alt": "Les deux poses du sommet ont un écart plus court."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-05.webp",
+        "alt": "Le déplacement ralentit quand la grenouille arrive sur la rive droite."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-grenouille-saut-avec-attente/etape-06.webp",
+        "alt": "La grenouille attend avant de passer d’une rive à l’autre."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-pendule-aller-retour",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Pendule dessiné qui revient sans saut",
+    "description": "Anime un pendule qui ralentit près des deux bouts de son trajet.",
+    "minutes": 45,
+    "materials": [
+      "Dix feuilles de récupération",
+      "Crayon",
+      "Règle",
+      "Ficelle",
+      "Pince"
+    ],
+    "steps": [
+      "Marque le point d’attache. Trace un arc en gardant la même longueur depuis ce point. Reporte-le sur les feuilles.",
+      "Dessine la corde et la boule tout à gauche sur la première feuille.",
+      "Sur les feuilles 2 et 3, rapproche les positions près du bord gauche.",
+      "Espace davantage les positions au milieu. Resserre-les de nouveau en approchant de l’autre bout.",
+      "Vérifie l’ordre des dessins. Pour le retour, reprends les mêmes positions en sens inverse.",
+      "Feuillette dans un sens, puis dans l’autre. Vérifie que la boule tourne sans changer la longueur de la corde."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-01.webp",
+        "alt": "Une ligne courbe relie les deux positions extrêmes sous un pivot fixe."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-02.webp",
+        "alt": "La boule est à l’extrémité gauche de l’arc."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-03.webp",
+        "alt": "Deux positions très proches amorcent le mouvement."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-04.webp",
+        "alt": "Les points sont éloignés au milieu et rapprochés aux extrémités."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-05.webp",
+        "alt": "Deux flèches montrent l’aller et le retour sur le même arc."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-pendule-aller-retour/etape-06.webp",
+        "alt": "Le pivot reste immobile et la corde garde sa longueur."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-ville-bande-derriere-cadre",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Ville qui apparaît derrière un rideau de papier",
+    "description": "Fais défiler trois façades derrière le même cadre avec une longue bande de papier.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Longue bande de papier et deux bandes pour les guides",
+      "Crayon",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Règle"
+    ],
+    "steps": [
+      "Découpe un cadre. Fixe deux bandes en haut et en bas en laissant un espace pour faire glisser le papier.",
+      "Dessine trois façades différentes sur une longue bande. Laisse un espace entre elles.",
+      "Au dos, marque le milieu de chaque façade pour savoir quand la centrer.",
+      "Glisse la bande derrière le cadre. Fais arriver la première façade au milieu.",
+      "Tire doucement. Laisse la première façade sortir du cadre pendant que la suivante arrive.",
+      "Arrête-toi quand la dernière façade est au milieu. Trace un repère pour retrouver cette position."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-01.webp",
+        "alt": "Deux bandes de guidage longent la fenêtre de lecture."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-02.webp",
+        "alt": "Trois façades occupent la même bande et se tiennent sur le même trait de sol."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-03.webp",
+        "alt": "Trois repères au revers indiquent le centre de chaque façade."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-04.webp",
+        "alt": "La première façade est visible dans le cadre fixe."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-05.webp",
+        "alt": "La bande déplace les façades de côté sous les guides."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-ville-bande-derriere-cadre/etape-06.webp",
+        "alt": "La dernière façade est centrée pendant que le cadre garde sa place."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-papillon-ailes-tirette",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Papillon animé à deux ailes sur une tirette",
+    "description": "Relie deux ailes à la même tirette pour les faire monter ensemble.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier",
+      "Ciseaux",
+      "Colle",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps et deux ailes de même taille. Place les ailes en miroir autour du corps.",
+      "Sur un socle, surélève le corps avec deux cales en carton. Fixe le bord intérieur de chaque aile avec du ruban.",
+      "Découpe deux bandes de papier de même longueur. Marque un petit pli à chaque bout.",
+      "Attache une bande sous chaque aile. Fixe les deux bouts libres à la même tirette et guide-la sous le corps.",
+      "Pose le papillon sur une table. Fais glisser la tirette en arrière pour remettre les ailes à plat.",
+      "Tire doucement la languette. Ajuste les liens si une aile monte plus haut que l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-01.webp",
+        "alt": "Les deux ailes ont la même forme de part et d’autre du corps."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-02.webp",
+        "alt": "Deux rubans forment les plis de part et d’autre du corps surélevé."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-03.webp",
+        "alt": "Les deux liens ont la même longueur et les mêmes repères."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-04.webp",
+        "alt": "Les deux liens rejoignent la tirette au milieu."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-05.webp",
+        "alt": "Les deux ailes reposent de chaque côté du corps."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-papillon-ailes-tirette/etape-06.webp",
+        "alt": "Les deux ailes sont soulevées à la même hauteur."
+      }
+    ]
+  },
+  {
+    "id": "acm-animation-sur-papier-spirale-devient-escargot",
+    "theme": "animation-sur-papier",
+    "level": "avance",
+    "title": "Spirale transformée en escargot image par image",
+    "description": "Fais grandir un trait en spirale, puis ajoute le corps d’un escargot image par image.",
+    "minutes": 45,
+    "materials": [
+      "Dix feuilles de même taille",
+      "Crayon",
+      "Pince"
+    ],
+    "steps": [
+      "Reporte le centre de la spirale sur dix feuilles. Marque la taille qu’elle aura à la fin.",
+      "Sur la première feuille, dessine un petit trait courbé près du centre.",
+      "Sur la deuxième feuille, prolonge la courbe à partir du même point.",
+      "Ajoute un peu de trait sur les feuilles suivantes. Termine la spirale sur la cinquième.",
+      "Sur les autres feuilles, garde la coquille. Ajoute le corps, puis la tête et les deux antennes.",
+      "Attache les feuilles et feuillette. Vérifie que le trait grandit avant que l’escargot soit entier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-01.webp",
+        "alt": "Le centre et le cercle de référence restent les mêmes."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-02.webp",
+        "alt": "La spirale commence par une petite courbe."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-03.webp",
+        "alt": "Le trait s’enroule un peu plus loin du centre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-04.webp",
+        "alt": "La spirale atteint la taille prévue sur la cinquième feuille."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-05.webp",
+        "alt": "Le corps, la tête et les antennes apparaissent dans cet ordre."
+      },
+      {
+        "src": "/lib/images/acm/animation-sur-papier-spirale-devient-escargot/etape-06.webp",
+        "alt": "Le folioscope passe d’un trait courbe à un escargot complet."
+      }
+    ]
   }
 ]
