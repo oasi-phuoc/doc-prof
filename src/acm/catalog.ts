@@ -18,6 +18,7 @@ export const ACM_TOPICS: Topic[] = [
   { id: 'acm-perspective-espace', label: 'Perspective et espace', domain: ACM_DOMAIN },
   { id: 'acm-ombrage-volume-lumiere', label: 'Ombrage, volume et lumière', domain: ACM_DOMAIN },
   { id: 'acm-paysage-papier-dechire', label: 'Paysage en papier déchiré', domain: ACM_DOMAIN },
+  { id: 'acm-illusions-optiques', label: 'Illusions optiques', domain: ACM_DOMAIN },
 ]
 
 const acmActivities = activities as AcmActivity[]

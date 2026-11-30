@@ -12995,5 +12995,215 @@
         "alt": "Collage terminé, avec deux prairies de papier vert moyen de part et d’autre du chemin et six fleurs roses et blanches dont les plus grosses sont au premier plan."
       }
     ]
+  },
+  {
+    "id": "acm-illusions-optiques-longueurs",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Flèches et longueurs trompeuses",
+    "description": "Fais paraître deux segments différents, puis vérifie leur longueur avec une règle.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille de brouillon",
+      "Un crayon",
+      "Une règle graduée"
+    ],
+    "steps": [
+      "Trace deux segments horizontaux de 10 cm, l’un au-dessus de l’autre. Aligne leurs extrémités.",
+      "À chaque extrémité du segment du haut, ajoute deux petits traits qui reviennent vers le milieu.",
+      "Sur le segment du bas, dirige les petits traits vers l’extérieur. Quel segment te paraît le plus long ?",
+      "Pose la règle sous le segment du haut. Aligne le zéro sur la pointe gauche et lis la graduation de droite.",
+      "Mesure le segment du bas de la même façon. Compare les deux mesures. Qu’est-ce qui a changé ton impression ?"
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-01.webp",
+        "alt": "Deux segments horizontaux de même longueur ont leurs extrémités alignées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-02.webp",
+        "alt": "Les petits traits obliques du segment supérieur sont dirigés vers son milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-03.webp",
+        "alt": "Les deux segments portent des petits traits tournés dans des directions opposées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-04.webp",
+        "alt": "Les pointes du segment du haut sont alignées sur les graduations 0 et 10 de la règle."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-05.webp",
+        "alt": "Le segment du bas va aussi de 0 à 10 cm sur la règle, malgré la direction différente des petits traits."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-spirale",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Spirale qui a l’air de tourner",
+    "description": "Incline des bandes à l’intérieur de deux anneaux pour donner une impression de spirale.",
+    "minutes": 20,
+    "materials": [
+      "Une feuille",
+      "Un crayon noir",
+      "Trois objets ronds de tailles différentes"
+    ],
+    "steps": [
+      "Marque le centre de la feuille. Trace trois cercles autour de ce point avec les trois objets ronds.",
+      "Place 12 points sur chaque cercle, comme sur une horloge. Aligne les repères du centre vers l’extérieur.",
+      "Relie un point du petit cercle au point suivant du cercle moyen, dans le sens des aiguilles d’une montre. Répète tout autour.",
+      "Dans l’anneau extérieur, relie de la même manière chaque point du cercle moyen au suivant du grand cercle.",
+      "Colorie une bande sur deux entre le petit cercle et le cercle moyen.",
+      "Prolonge les bandes sombres dans l’anneau extérieur. Observe l’effet et suis un cercle du doigt pour retrouver ton point de départ."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-01.webp",
+        "alt": "Trois cercles de tailles différentes entourent le même point central."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-02.webp",
+        "alt": "Douze repères régulièrement espacés sur chaque cercle sont alignés d’un cercle au suivant."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-03.webp",
+        "alt": "Une ligne oblique relie chaque point du petit cercle à la graduation suivante du cercle moyen."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-04.webp",
+        "alt": "Les deux anneaux sont divisés en bandes obliques qui se raccordent dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-05.webp",
+        "alt": "Six bandes sombres alternent avec six bandes claires dans l’anneau intérieur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-06.webp",
+        "alt": "Les bandes sombres semblent tourner autour du centre. Leur trajectoire traverse deux anneaux fermés."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-main-relief",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Main en relief par illusion de lignes",
+    "description": "Raccorde des lignes droites à des arcs pour donner du relief au dessin de ta main.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un feutre noir facultatif"
+    ],
+    "steps": [
+      "Pose une main sur la feuille avec les doigts écartés. Trace légèrement son contour. Place le poignet au bord du bas.",
+      "Marque des repères horizontaux espacés de 7 mm. Trace au crayon les portions droites à l’extérieur du contour.",
+      "Renforce les portions droites au crayon ou au feutre. Garde l’intérieur de la main vide.",
+      "Dans la paume, relie deux bouts d’une même ligne par un arc qui monte. Commence par les lignes du milieu.",
+      "Continue vers les doigts. Fais un arc court dans chaque doigt et garde les segments droits dans les espaces entre eux.",
+      "Termine les arcs du poignet. Efface le contour et les repères au crayon quand les traits sont secs.",
+      "Estompe un peu de gris sur le bord droit de la main. Recule d’un pas et observe le relief du dessin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-01.webp",
+        "alt": "Le contour au crayon d’une main ouverte se prolonge jusqu’au bord inférieur de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-02.webp",
+        "alt": "Des lignes guides horizontales s’arrêtent aux bords de la main et reprennent entre les doigts."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-03.webp",
+        "alt": "Les segments extérieurs sont foncés. La paume et les doigts restent entièrement blancs."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-04.webp",
+        "alt": "Les premiers arcs dans la paume prolongent les segments droits sans décalage de hauteur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-05.webp",
+        "alt": "Les petits arcs traversent les doigts et les lignes restent horizontales entre eux."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-06.webp",
+        "alt": "La silhouette se lit grâce aux arcs et aux segments raccordés. Le contour au crayon a disparu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-07.webp",
+        "alt": "La main semble sortir de la feuille grâce aux arcs et à l’ombre légère le long de son bord droit."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-triangle-impossible",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Triangle impossible à trois poutres",
+    "description": "Trace des parallèles, puis raccorde-les pour dessiner trois poutres en boucle.",
+    "minutes": 45,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle graduée",
+      "Une équerre ou le coin d’une feuille"
+    ],
+    "steps": [
+      "Trace une base horizontale de 14 cm. Place la pointe à 12 cm au-dessus du milieu. Relie-la aux deux bouts.",
+      "Trace un petit triangle à l’intérieur. Place chacun de ses côtés à 2 cm du côté parallèle du grand triangle.",
+      "À mi-distance entre les deux triangles, trace trois parallèles légères. Prolonge-les jusqu’au bord extérieur.",
+      "À 1 cm de chaque grande pointe, dessine un trait parallèle au côté opposé pour marquer un petit bord.",
+      "Efface les trois pointes au-delà des petits traits. Tu obtiens un contour à six côtés.",
+      "Prolonge le côté horizontal du petit triangle vers la droite, jusqu’au contour extérieur.",
+      "Prolonge le côté oblique gauche du petit triangle vers le bas, jusqu’au contour extérieur.",
+      "Prolonge le côté oblique droit du petit triangle vers le haut, jusqu’au contour extérieur.",
+      "Sur chaque parallèle légère, efface le bout qui dépasse après le croisement avec un prolongement.",
+      "Donne aux faces trois valeurs, du gris clair au gris foncé. Suis le bord d’une poutre pour observer la boucle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-01.webp",
+        "alt": "Un grand triangle symétrique, pointe en haut et base horizontale, est tracé sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-02.webp",
+        "alt": "Un petit triangle apparaît au centre du grand, avec trois côtés parallèles."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-03.webp",
+        "alt": "Les trois lignes du milieu traversent la marge entre les deux triangles et se croisent près des pointes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-04.webp",
+        "alt": "Un petit trait relie les deux côtés à proximité de chacune des trois grandes pointes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-05.webp",
+        "alt": "Le contour extérieur a trois longs côtés et trois petits côtés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-06.webp",
+        "alt": "Le côté horizontal du petit triangle rejoint maintenant le bord extérieur à droite."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-07.webp",
+        "alt": "Un second trait prolonge le côté oblique gauche et rejoint le bord extérieur en bas à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-08.webp",
+        "alt": "Un troisième trait part de la pointe intérieure et atteint le bord extérieur en haut à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-09.webp",
+        "alt": "Les trois lignes du milieu s’arrêtent aux jonctions en T. Les bords dessinent une boucle de trois poutres."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-10.webp",
+        "alt": "Les trois poutres forment un triangle impossible. Leurs faces sont rendues par trois valeurs différentes."
+      }
+    ]
   }
 ]

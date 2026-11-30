@@ -93,17 +93,12 @@ function structuredMathProfile(domain: Domain, type: string) {
   return null
 }
 
-const ACM_LIBRE_THEMES = new Set([
-  'origami', 'peinture', 'collage', 'quilling', 'paper-layering', 'cartes-pop-up',
-  'pate-a-sel', 'creations-saisonnieres', 'perspective-espace', 'ombrage-volume-lumiere', 'paysage-papier-dechire', 'dessin',
-])
-
 export function isInlineArithmetic(domain: Domain, exerciseType: string): boolean {
   return (domain === 'algèbre' || domain === 'tpm') && INLINE_TYPES.has(exerciseType)
 }
 
 export function liveEditorProfile(domain: Domain, exerciseType: string, format: SheetFormat, grammarPresentation?: GrammarPresentation) {
-  if (domain === 'acm' && format === 'a4-portrait' && ACM_LIBRE_THEMES.has(getAcmActivity(exerciseType)?.theme ?? '')) return 'activite-manuelle'
+  if (domain === 'acm' && format === 'a4-portrait' && getAcmActivity(exerciseType)) return 'activite-manuelle'
   if (domain === 'santé' && format === 'a4-portrait' && isSanteExerciseType(exerciseType)) return 'activite-sante'
   if (domain === 'société' && format === 'a4-portrait') {
     if (/^societe-.+-(ce|co|po|pe)$/.test(exerciseType)) return 'activite-societe'

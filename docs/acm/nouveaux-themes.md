@@ -4,14 +4,14 @@ Les onze thèmes proposés ont chacun deux fiches **Simple** et deux fiches **Av
 
 ## Illusions optiques
 
-Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Le dessin est original et peut rester en noir et blanc.
+Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Les quatre fiches sont intégrées au générateur. Elles contiennent 28 images WebP distinctes, réalisées à partir de tracés originaux pour garder les formes et les mesures d’une étape à l’autre. [Fiches actives](../../src/acm/activities.json)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
-| Flèches et longueurs trompeuses | Simple · 15 min | Papier de brouillon, crayon, règle | Deux segments strictement égaux tracés → pointes ajoutées vers l’intérieur sur le premier → pointes vers l’extérieur sur le second → règle posée sur chacun à la même graduation → illusion terminée avec les longueurs vérifiables. |
-| Spirale qui a l’air de tourner | Simple · 20 min | Papier, crayon noir, deux bouchons de tailles différentes | Centre marqué → cercles concentriques tracés à l’aide de gabarits ronds → secteurs repérés et décalés d’un anneau au suivant → premiers secteurs alternés coloriés → motif achevé vu bien de face. |
-| Main en relief par illusion de lignes | Avancé · 35 min | Papier, crayon et gomme, règle, feutre noir facultatif | Contour léger de la main → départs horizontaux espacés au crayon → segments droits à l’extérieur seuls encrés → arcs montant dans la paume raccordés aux segments → arcs étroits raccordés dans les doigts → repères effacés et relief visible grâce aux lignes → bord légèrement ombré, résultat vu de face. |
-| Triangle impossible à trois poutres | Avancé · 45 min | Papier, crayon, règle, gomme | Plan validé du triangle porteur → trois rails parallèles placés sur le premier côté → raccord au deuxième côté → troisième côté en attente → jonctions impossibles fermées dans l’ordre du prototype → arêtes cachées effacées → faces ombrées séparément → lecture de face avec un trajet visuel continu. |
+| Flèches et longueurs trompeuses | Simple · 15 min | Papier de brouillon, crayon, règle | Deux segments égaux tracés → petits traits du haut dirigés vers le milieu → petits traits du bas dirigés vers l’extérieur → règle posée sous le segment du haut → règle placée sous celui du bas. |
+| Spirale qui a l’air de tourner | Simple · 20 min | Papier, crayon noir, trois objets ronds de tailles différentes | Trois cercles tracés autour d’un point → douze repères sur chaque cercle → premier anneau divisé en bandes obliques → anneau extérieur divisé de la même façon → une bande sur deux coloriée dans le premier anneau → bandes sombres prolongées dans l’anneau extérieur. |
+| Main en relief par illusion de lignes | Avancé · 35 min | Papier, crayon et gomme, règle, feutre noir facultatif | Contour léger de la main → lignes guides droites à l’extérieur → portions extérieures renforcées → arcs de la paume raccordés aux segments → arcs des doigts ajoutés → arcs du poignet tracés et contour effacé → bord droit légèrement ombré. |
+| Triangle impossible à trois poutres | Avancé · 45 min | Papier, crayon et gomme, règle, équerre ou coin d’une feuille | Grand triangle → petit triangle intérieur → parallèles intermédiaires → bords courts aux pointes → pointes effacées → prolongement horizontal → prolongement oblique gauche → prolongement oblique droit → jonctions en T avec les traits en trop effacés → trois valeurs de gris. |
 
 ## Symétrie à compléter
 
