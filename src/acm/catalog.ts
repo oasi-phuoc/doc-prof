@@ -20,6 +20,7 @@ export const ACM_TOPICS: Topic[] = [
   { id: 'acm-paysage-papier-dechire', label: 'Paysage en papier déchiré', domain: ACM_DOMAIN },
   { id: 'acm-illusions-optiques', label: 'Illusions optiques', domain: ACM_DOMAIN },
   { id: 'acm-symetrie-a-completer', label: 'Symétrie à compléter', domain: ACM_DOMAIN },
+  { id: 'acm-arts-anciens', label: 'Arts anciens', domain: ACM_DOMAIN },
 ]
 
 const acmActivities = activities as AcmActivity[]

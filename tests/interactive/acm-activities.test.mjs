@@ -45,21 +45,23 @@ test('ACM exposes at least twenty distinct activities in each expanded theme', (
   }
 })
 
-test('Optical illusions offer twenty activities per level with a distinct image per step', () => {
-  const activities = catalog.ACM_EXERCISE_TYPES
-    .filter(({ topic }) => topic === 'acm-illusions-optiques')
-    .map(({ id }) => catalog.getAcmActivity(id))
-  assert.equal(activities.length, 40)
-  for (const level of ['simple', 'avance']) {
-    const titles = activities.filter((activity) => activity.level === level).map(({ title }) => title)
-    assert.equal(titles.length, 20, level)
-    assert.equal(new Set(titles).size, titles.length, level)
-  }
+for (const theme of ['acm-illusions-optiques', 'acm-arts-anciens']) {
+  test(`${theme} offers twenty activities per level with a distinct image per step`, () => {
+    const activities = catalog.ACM_EXERCISE_TYPES
+      .filter(({ topic }) => topic === theme)
+      .map(({ id }) => catalog.getAcmActivity(id))
+    assert.equal(activities.length, 40)
+    for (const level of ['simple', 'avance']) {
+      const titles = activities.filter((activity) => activity.level === level).map(({ title }) => title)
+      assert.equal(titles.length, 20, level)
+      assert.equal(new Set(titles).size, titles.length, level)
+    }
 
-  const images = activities.flatMap(({ stepImages }) => stepImages)
-  assert.ok(images.every((image) => 'src' in image))
-  assert.equal(new Set(images.map(({ src }) => src)).size, images.length)
-})
+    const images = activities.flatMap(({ stepImages }) => stepImages)
+    assert.ok(images.every((image) => 'src' in image))
+    assert.equal(new Set(images.map(({ src }) => src)).size, images.length)
+  })
+}
 
 test('Symmetry worksheets pair each activity with its own printable student model', async () => {
   const activities = catalog.ACM_EXERCISE_TYPES

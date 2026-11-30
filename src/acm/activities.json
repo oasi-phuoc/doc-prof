@@ -16556,5 +16556,1842 @@
         "alt": "Le robot est entier, avec quatre paires de repères."
       }
     ]
+  },
+  {
+    "id": "acm-arts-anciens-frise-vases-grecs",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Frise géométrique inspirée des vases grecs",
+    "description": "Sur les vases de la Grèce antique, les motifs géométriques se répètent souvent en bandes. Dessine une frise avec deux formes qui alternent.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Règle",
+      "Crayon noir",
+      "Crayon ocre facultatif"
+    ],
+    "steps": [
+      "Trace deux lignes parallèles à la règle. Laisse de l’espace entre elles pour les motifs.",
+      "Entre les lignes, dessine un motif à angles droits, puis un losange.",
+      "Répète les deux motifs dans le même ordre. Laisse le même espace entre eux.",
+      "Continue jusqu’au bord en gardant la même hauteur.",
+      "Renforce les bords. Tu peux colorier les losanges pour les faire ressortir."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-vases-grecs/etape-01.webp",
+        "alt": "Deux longs traits parallèles délimitent la future frise."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-vases-grecs/etape-02.webp",
+        "alt": "Un motif angulaire et un losange sont tracés à gauche de la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-vases-grecs/etape-03.webp",
+        "alt": "Trois paires de motifs alternent à intervalles réguliers."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-vases-grecs/etape-04.webp",
+        "alt": "La répétition des deux formes couvre toute la longueur de la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-vases-grecs/etape-05.webp",
+        "alt": "La frise terminée a des bordures sombres et des losanges ocre entre les motifs angulaires."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-rosace-tesselles",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Rosace de petits carrés inspirée des mosaïques romaines",
+    "description": "Dans l’Empire romain, les mosaïques décorent des sols avec de petits éléments appelés tesselles. Compose une rosace en carrés de papier.",
+    "minutes": 30,
+    "materials": [
+      "Carton de boîte",
+      "Chutes de papier de deux couleurs",
+      "Ciseaux",
+      "Colle",
+      "Crayon et gabarit rond"
+    ],
+    "steps": [
+      "Trace un grand cercle sur le carton. Marque son centre avec deux lignes fines.",
+      "Découpe des petits carrés dans deux couleurs. Garde-les à peu près de la même taille.",
+      "Pose le premier carré au centre. Place huit carrés autour, sans colle.",
+      "Ajoute des rangées de carrés autour du premier motif. Laisse un petit espace entre chaque carré.",
+      "Ajoute la dernière rangée. Colle les carrés en gardant les espaces visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-rosace-tesselles/etape-01.webp",
+        "alt": "Un cercle occupe le carton, avec deux diamètres pour repérer le centre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rosace-tesselles/etape-02.webp",
+        "alt": "Des carrés ocre et bleu-vert sont préparés à côté du cercle."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rosace-tesselles/etape-03.webp",
+        "alt": "Un petit motif circulaire occupe le centre du carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rosace-tesselles/etape-04.webp",
+        "alt": "Deux anneaux de petits carrés complètent le motif central."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rosace-tesselles/etape-05.webp",
+        "alt": "La rosace circulaire est terminée. Le carton reste visible entre les tesselles."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-main-en-reserve",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Main en réserve inspirée des parois préhistoriques",
+    "description": "À la préhistoire, des mains apparaissent sur les parois de la grotte Cosquer grâce à la couleur déposée tout autour. Recrée cet effet avec un gabarit et une éponge.",
+    "minutes": 25,
+    "materials": [
+      "Carton brun",
+      "Papier usagé",
+      "Crayon",
+      "Ciseaux",
+      "Gouache à l’eau",
+      "Morceau d’éponge"
+    ],
+    "steps": [
+      "Pose ta main sur du papier usagé. Fais le tour des doigts avec un crayon.",
+      "Découpe le contour aux ciseaux. Pose la main en papier à plat sur le carton brun.",
+      "Applique de petites touches de gouache à l’éponge autour des doigts et du poignet.",
+      "Soulève doucement le gabarit. Regarde la forme claire qu’il laisse.",
+      "Laisse sécher. Regarde le carton de loin pour retrouver la forme des doigts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-main-en-reserve/etape-01.webp",
+        "alt": "Le contour d’une main aux doigts écartés est dessiné sur un papier clair."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-main-en-reserve/etape-02.webp",
+        "alt": "Le gabarit de main est séparé de la feuille et posé sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-main-en-reserve/etape-03.webp",
+        "alt": "L’éponge dépose des petites touches rouges autour de la main en papier."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-main-en-reserve/etape-04.webp",
+        "alt": "La silhouette claire de la main est entourée de points rouges. Le gabarit est posé de côté."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-main-en-reserve/etape-05.webp",
+        "alt": "Le carton sec montre la silhouette entière de la main réservée au milieu des points."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-bison-art-parietal",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Bison au trait inspiré de l’art pariétal",
+    "description": "À la préhistoire, des artistes représentent des bisons sur les parois de la grotte Chauvet, en Ardèche. Fais ressortir la silhouette sur un carton brun.",
+    "minutes": 25,
+    "materials": [
+      "Carton d’emballage",
+      "Crayon sombre",
+      "Craie blanche"
+    ],
+    "steps": [
+      "Trace le dos avec un seul trait. Fais monter ce trait pour dessiner la bosse.",
+      "Ajoute la tête et les deux cornes. Prolonge la ligne sous le ventre.",
+      "Dessine quatre pattes. Repasse plus fort sur celles qui sont proches de toi.",
+      "Frotte un peu de craie blanche sous le ventre. Garde le contour visible.",
+      "Ajoute des petits traits près du cou. Recule pour vérifier que les cornes se voient bien."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-bison-art-parietal/etape-01.webp",
+        "alt": "Un large trait irrégulier monte jusqu’à la bosse du dos."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bison-art-parietal/etape-02.webp",
+        "alt": "La tête, les deux cornes et le ventre rejoignent le contour du dos."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bison-art-parietal/etape-03.webp",
+        "alt": "Les pattes et la queue permettent de reconnaître le bison de profil."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bison-art-parietal/etape-04.webp",
+        "alt": "Quelques traits clairs rehaussent le ventre sur le carton brun."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bison-art-parietal/etape-05.webp",
+        "alt": "Tout le bison et les petits traits de sa crinière sont visibles avec une marge autour."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-empreinte-peigne",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Empreinte barbelée sur une réplique de pot",
+    "description": "Au Néolithique, certaines poteries du pays de Galles portent des empreintes de corde faites dans l’argile encore souple. Teste le geste avec de la pâte à modeler et un peigne.",
+    "minutes": 25,
+    "materials": [
+      "Pâte à modeler",
+      "Carton",
+      "Peigne propre",
+      "Crayon émoussé"
+    ],
+    "steps": [
+      "Aplatis une bande de pâte. Trace deux lignes légères pour garder la même hauteur.",
+      "Appuie le bord du peigne dans la pâte. Soulève-le pour voir la première empreinte.",
+      "Répète cette marque inclinée. Espace les empreintes à peu près de la même façon.",
+      "Ajoute une rangée inclinée dans l’autre sens. Les deux forment des chevrons.",
+      "Tourne la bande vers la lumière pour mieux voir les creux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-empreinte-peigne/etape-01.webp",
+        "alt": "Une bande de pâte couleur terre cuite porte deux lignes pour guider le motif."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-empreinte-peigne/etape-02.webp",
+        "alt": "Une petite empreinte se forme au bord du peigne sur la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-empreinte-peigne/etape-03.webp",
+        "alt": "Une rangée de marques inclinées traverse la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-empreinte-peigne/etape-04.webp",
+        "alt": "Les deux rangées se répondent et forment des motifs en V."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-empreinte-peigne/etape-05.webp",
+        "alt": "La bande est vue de biais. Une lumière latérale souligne la profondeur des empreintes."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-tablette-cuneiforme",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Tablette aux petits coins en argile simulée",
+    "description": "En Mésopotamie antique, des scribes impriment des signes en forme de coin dans l’argile. Invente tes propres signes sur une tablette en pâte à modeler.",
+    "minutes": 25,
+    "materials": [
+      "Pâte à modeler",
+      "Un morceau de carton solide"
+    ],
+    "steps": [
+      "Aplatis une petite tablette. Plie un morceau de carton pour former une pointe en coin.",
+      "Appuie la pointe du carton près du bord. Soulève-la pour voir le creux.",
+      "Combine plusieurs empreintes pour inventer trois signes différents.",
+      "Ajoute une deuxième rangée en laissant un espace entre les deux lignes.",
+      "Incline la tablette vers la lumière pour observer les creux de chaque signe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-tablette-cuneiforme/etape-01.webp",
+        "alt": "Une tablette rectangulaire et un bout de carton plié sont posés sur le support."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tablette-cuneiforme/etape-02.webp",
+        "alt": "Une empreinte triangulaire est visible près du premier rang."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tablette-cuneiforme/etape-03.webp",
+        "alt": "Trois groupes de trois marques en coin forment des signes originaux."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tablette-cuneiforme/etape-04.webp",
+        "alt": "Deux rangées distinctes de signes remplissent le centre de la tablette."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tablette-cuneiforme/etape-05.webp",
+        "alt": "Une vue de biais rend les creux et l’épaisseur de la tablette faciles à voir."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-disque-estampe",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Disque estampé sur pâte souple",
+    "description": "Au Proche-Orient ancien, des cachets gravés laissent leur empreinte dans une matière souple. Compare ton motif gravé et son empreinte.",
+    "minutes": 25,
+    "materials": [
+      "Pâte à modeler ferme et pâte plus souple",
+      "Carton",
+      "Crayon émoussé"
+    ],
+    "steps": [
+      "Dessine trois vagues sur un bout de carton pour préparer ton motif.",
+      "Aplatis une boule de pâte. Trace les vagues en creux avec la pointe d’un crayon.",
+      "Lisse le bord du disque autour des vagues. Garde les creux ouverts.",
+      "Presse doucement le disque gravé et ferme contre un disque de pâte plus souple.",
+      "Sépare les disques. Mets-les côte à côte pour comparer les vagues."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-disque-estampe/etape-01.webp",
+        "alt": "Trois vagues sont dessinées au milieu d’un carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-disque-estampe/etape-02.webp",
+        "alt": "Trois vagues en creux remplacent le dessin sur le premier disque de pâte."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-disque-estampe/etape-03.webp",
+        "alt": "Le bord est régulier et les trois rainures restent dégagées."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-disque-estampe/etape-04.webp",
+        "alt": "Les deux disques sont empilés, partie gravée contre la pâte du dessous."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-disque-estampe/etape-05.webp",
+        "alt": "Le premier disque montre des vagues creuses et le deuxième des vagues en relief."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-profil-egypte",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Profil et pas inspirés des peintures égyptiennes",
+    "description": "Dans certaines peintures de l’Égypte antique, la tête et les pieds sont de profil tandis que les épaules sont vues de face. Essaie de combiner ces points de vue.",
+    "minutes": 30,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Trace la ligne de sol. Ajoute des lignes légères pour placer la tête, les épaules et les jambes.",
+      "Dessine la tête de côté. Ajoute l’œil dans la partie visible du visage.",
+      "Dessine les épaules de face. Ajoute les bras de chaque côté.",
+      "Dessine les jambes en marche et oriente les pieds du même côté que la tête.",
+      "Colorie la silhouette et garde une bande claire sur le vêtement."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-egypte/etape-01.webp",
+        "alt": "Des lignes fines aident à situer les hauteurs. Le sol est tracé plus foncé."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-egypte/etape-02.webp",
+        "alt": "Le visage et le nez regardent vers la droite, avec un seul œil dessiné."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-egypte/etape-03.webp",
+        "alt": "Les deux épaules apparaissent face à nous sous la tête de profil."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-egypte/etape-04.webp",
+        "alt": "Les pieds reposent sur la ligne de sol et pointent tous les deux vers la droite."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-egypte/etape-05.webp",
+        "alt": "Le personnage est terminé. Le vêtement clair et les épaules de face sont bien visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-bandes-papyrus",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Support à bandes croisées inspiré du papyrus",
+    "description": "Dans l’Égypte antique, on fabriquait des feuilles de papyrus en croisant deux couches de bandes tirées de la plante. Reproduis le croisement avec du papier.",
+    "minutes": 30,
+    "materials": [
+      "Bandes de kraft ou de journal",
+      "Colle à l’eau",
+      "Carton",
+      "Deux feuilles de brouillon",
+      "Un livre léger"
+    ],
+    "steps": [
+      "Pose une rangée de bandes de papier côte à côte sur un carton.",
+      "Fais se toucher ou se chevaucher légèrement les bords. Mets un peu de colle.",
+      "Pose une deuxième rangée en travers de la première.",
+      "Place l’ensemble entre deux feuilles de brouillon. Pose un livre léger dessus pendant le séchage.",
+      "Retire le livre. Regarde le bord de la feuille sèche pour retrouver les deux sens des bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-bandes-papyrus/etape-01.webp",
+        "alt": "Huit bandes de kraft sont placées dans le même sens, de haut en bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bandes-papyrus/etape-02.webp",
+        "alt": "Les bords des bandes voisines sont rapprochés et encollés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bandes-papyrus/etape-03.webp",
+        "alt": "Les bandes du dessus traversent à angle droit les bandes du dessous."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bandes-papyrus/etape-04.webp",
+        "alt": "Les bandes sont pressées entre deux feuilles sous un petit livre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bandes-papyrus/etape-05.webp",
+        "alt": "La feuille de papier croisé séchée montre ses deux couches sur les bords."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-cartouche-signes",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Cartouche décoratif à signes inventés",
+    "description": "Dans l’Égypte antique, un cartouche entoure notamment certains noms royaux écrits en hiéroglyphes. Utilise ce cadre pour une suite de signes inventés.",
+    "minutes": 25,
+    "materials": [
+      "Papier brun",
+      "Crayon noir",
+      "Règle"
+    ],
+    "steps": [
+      "Trace un cadre long aux bouts arrondis. Ajoute un petit trait à sa base.",
+      "Invente trois signes différents sur une chute de papier.",
+      "Place le premier signe en haut du cadre.",
+      "Ajoute les deux autres. Laisse un espace entre chaque signe.",
+      "Repasse le cadre. Vérifie que les signes ne touchent pas les bords."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-cartouche-signes/etape-01.webp",
+        "alt": "Un cadre ovale allongé muni d’un petit trait de base est dessiné sur le papier brun."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-cartouche-signes/etape-02.webp",
+        "alt": "Trois petits signes originaux sont dessinés à côté du cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-cartouche-signes/etape-03.webp",
+        "alt": "Le premier signe est seul près du sommet du cartouche."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-cartouche-signes/etape-04.webp",
+        "alt": "Les trois signes sont alignés dans le sens de la hauteur."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-cartouche-signes/etape-05.webp",
+        "alt": "Le cartouche est terminé. Les signes sont bien séparés les uns des autres et du contour."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-poisson-figure-noire",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Poisson noir sur fond terre cuite",
+    "description": "À Athènes, des vases antiques montrent des figures noires sur la couleur naturelle de l’argile. Dessine un poisson sombre et ajoute des détails clairs.",
+    "minutes": 25,
+    "materials": [
+      "Carton orange",
+      "Crayon noir",
+      "Crayon blanc"
+    ],
+    "steps": [
+      "Trace la ligne du poisson. Dessine ensuite le corps, la queue et les nageoires.",
+      "Colorie le poisson en noir. Remplis aussi les nageoires et la queue.",
+      "Dessine l’œil et sépare les nageoires avec de petits traits au crayon clair.",
+      "Ajoute quelques petites courbes pour montrer les écailles.",
+      "Trace deux lignes autour du poisson. Recule pour vérifier que la queue reste facile à suivre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-poisson-figure-noire/etape-01.webp",
+        "alt": "Le poisson est esquissé au crayon sur du carton couleur terre cuite."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-poisson-figure-noire/etape-02.webp",
+        "alt": "Une silhouette noire se détache nettement sur le carton orange."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-poisson-figure-noire/etape-03.webp",
+        "alt": "Des traits clairs font apparaître l’œil, les nageoires et les lignes de la queue."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-poisson-figure-noire/etape-04.webp",
+        "alt": "Des petits arcs clairs sont placés sur le flanc du poisson."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-poisson-figure-noire/etape-05.webp",
+        "alt": "Le dessin terminé garde une silhouette noire claire à lire, entre deux traits fins."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-vague-tesselles",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Vague romaine en tesselles de carton",
+    "description": "Des mosaïques romaines emploient des rangées de tesselles pour dessiner les contours et les bordures. Fais onduler les rangées autour d’une vague.",
+    "minutes": 30,
+    "materials": [
+      "Carton de boîte",
+      "Papier de trois couleurs",
+      "Crayon et règle",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trace le bord de la frise sur le carton. Dessine une vague au milieu.",
+      "Découpe de petits carrés. Sépare-les en trois couleurs.",
+      "Suis la courbe avec une rangée de carrés bleus.",
+      "Pose une rangée claire de chaque côté. Garde de petits espaces entre les carrés.",
+      "Complète les bords avec les carrés bruns. Colle les tesselles et laisse sécher."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-vague-tesselles/etape-01.webp",
+        "alt": "Une courbe traverse un long rectangle dessiné."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vague-tesselles/etape-02.webp",
+        "alt": "Des tesselles bleues, ivoire et brunes sont prêtes sous le rectangle."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vague-tesselles/etape-03.webp",
+        "alt": "La première rangée bleue suit tous les changements de la courbe."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vague-tesselles/etape-04.webp",
+        "alt": "Deux rangées claires soulignent la courbe, avec des joints réguliers."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vague-tesselles/etape-05.webp",
+        "alt": "La vague entière est visible entre les rangées claires et brunes."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-medaillon-frottage",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Médaillon de monnaie au frottage",
+    "description": "Des monnaies de l’Antiquité portent des portraits en relief. Un frottage fait apparaître les parties les plus hautes. Essaie avec une pièce ou une rondelle de carton en relief.",
+    "minutes": 20,
+    "materials": [
+      "Pièce de monnaie ou rondelle de carton en relief",
+      "Papier fin",
+      "Crayon"
+    ],
+    "steps": [
+      "Place une pièce ou un rond de carton en relief sous une feuille fine.",
+      "Tiens la feuille en place. Couche le crayon pour frotter avec le côté de la mine.",
+      "Frotte du centre vers les bords, doucement.",
+      "Trace un cercle autour de l’empreinte.",
+      "Ajoute des points en bordure. Compare ton frottage au relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-medaillon-frottage/etape-01.webp",
+        "alt": "Un petit disque à relief est sur le point d’être couvert par une feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-medaillon-frottage/etape-02.webp",
+        "alt": "Le crayon est posé de biais sur la feuille, au niveau du support rond."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-medaillon-frottage/etape-03.webp",
+        "alt": "Le médaillon se dessine par frottage avec un profil et un tour rond."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-medaillon-frottage/etape-04.webp",
+        "alt": "Un trait régulier encadre le frottage."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-medaillon-frottage/etape-05.webp",
+        "alt": "Le relief du disque et son empreinte apparaissent à côté du cadre fini."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-bordure-manuscrit",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Bordure de manuscrit en points et feuilles",
+    "description": "Au Moyen Âge, les marges de certains manuscrits européens portent des feuilles peintes et de petits motifs. Décore deux bords d’une page.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Deux crayons de couleur"
+    ],
+    "steps": [
+      "Trace deux lignes près du bord d’une feuille. Laisse un espace entre elles.",
+      "Dessine une paire de feuilles et oriente-la vers le coin.",
+      "Répète les deux feuilles sur le même bord.",
+      "Place des points entre les paires. Laisse du blanc autour des points.",
+      "Continue les lignes et les motifs autour du coin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-bordure-manuscrit/etape-01.webp",
+        "alt": "Deux traits délimitent une bande dans la marge du haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bordure-manuscrit/etape-02.webp",
+        "alt": "Deux feuilles vertes occupent le début de la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bordure-manuscrit/etape-03.webp",
+        "alt": "Cinq paires de feuilles se suivent vers le coin droit."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bordure-manuscrit/etape-04.webp",
+        "alt": "Une série de points rouges alterne avec les feuilles."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bordure-manuscrit/etape-05.webp",
+        "alt": "La bordure végétale tourne à angle droit en haut de la page."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-vitrail-feuille",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Vitrail de papier en trois couleurs",
+    "description": "Dans les vitraux médiévaux d’Europe, des bandes de plomb séparent les pièces de verre coloré. Fabrique une feuille de papier où la lumière traverse trois fenêtres.",
+    "minutes": 30,
+    "materials": [
+      "Papier sombre",
+      "Trois chutes de papier translucide",
+      "Crayon clair",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine une feuille sur du papier sombre. Trace trois espaces séparés par des nervures.",
+      "Plie un peu chaque compartiment pour commencer la découpe. Découpe les trois fenêtres.",
+      "Prépare trois chutes translucides un peu plus grandes que les ouvertures.",
+      "Colle les morceaux au dos. Laisse les nervures sombres.",
+      "Place la feuille devant une fenêtre. Observe les trois zones éclairées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-vitrail-feuille/etape-01.webp",
+        "alt": "Une feuille avec trois compartiments est dessinée en clair sur du papier foncé."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vitrail-feuille/etape-02.webp",
+        "alt": "Trois trous suivent les nervures de la feuille de papier sombre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vitrail-feuille/etape-03.webp",
+        "alt": "Des morceaux bleus, roses et jaunes sont prêts à couvrir les fenêtres."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vitrail-feuille/etape-04.webp",
+        "alt": "La feuille montre trois couleurs séparées par les nervures opaques."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vitrail-feuille/etape-05.webp",
+        "alt": "La lumière traverse les trois compartiments colorés du petit vitrail de papier."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-etoile-quatre-branches",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Motif de carreau à étoile à quatre branches",
+    "description": "Des décors géométriques de l’art islamique médiéval s’appuient sur des formes simples organisées avec précision. Construis une étoile à quatre branches.",
+    "minutes": 25,
+    "materials": [
+      "Papier quadrillé",
+      "Règle",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Trace un carré sur le quadrillage. Dessine ses deux diagonales en traits fins.",
+      "Marque le milieu de chaque côté pour placer les quatre pointes.",
+      "Ajoute quatre points plus près du centre, un sur chaque demi-diagonale.",
+      "Relie une pointe à un creux, puis au point suivant. Fais le tour de l’étoile.",
+      "Colorie l’étoile et le fond dans deux couleurs différentes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-quatre-branches/etape-01.webp",
+        "alt": "Le carré et deux diagonales en pointillés sont visibles sur le quadrillage."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-quatre-branches/etape-02.webp",
+        "alt": "Quatre points bleus indiquent le milieu des côtés du carré."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-quatre-branches/etape-03.webp",
+        "alt": "Quatre points ocre indiquent les creux entre les branches."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-quatre-branches/etape-04.webp",
+        "alt": "Huit segments forment une étoile à quatre pointes."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-quatre-branches/etape-05.webp",
+        "alt": "L’étoile ocre se détache sur le fond vert pâle du carreau dessiné."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-bambou-pinceau",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Bambou à l’encre en pressions de pinceau",
+    "description": "En Chine, des artistes peignent le bambou à l’encre. La pression du pinceau change la largeur du trait. Essaie ce geste avec de la peinture à l’eau.",
+    "minutes": 25,
+    "materials": [
+      "Papier de brouillon",
+      "Peinture noire à l’eau",
+      "Un pinceau"
+    ],
+    "steps": [
+      "Charge le pinceau. Trace un morceau de tige en gardant un appui régulier.",
+      "Ajoute deux segments. Laisse un petit blanc entre chaque morceau de tige.",
+      "Pars d’un nœud pour peindre une brindille fine.",
+      "Appuie le pinceau pour commencer une feuille. Allège en allant vers la pointe.",
+      "Ajoute d’autres feuilles larges et fines. Laisse sécher."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-bambou-pinceau/etape-01.webp",
+        "alt": "Un premier segment un peu courbe est peint en noir sur le papier."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bambou-pinceau/etape-02.webp",
+        "alt": "La tige comporte trois segments avec de petits blancs aux nœuds."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bambou-pinceau/etape-03.webp",
+        "alt": "Une petite branche quitte la tige vers la droite."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bambou-pinceau/etape-04.webp",
+        "alt": "Deux feuilles se terminent en pointes fines au bout de la brindille."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-bambou-pinceau/etape-05.webp",
+        "alt": "La tige sèche porte des feuilles à différentes inclinaisons et épaisseurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-frise-textile-andin",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Bordure en escaliers inspirée de textiles andins",
+    "description": "Dans les Andes, des tissus anciens associent des motifs géométriques répétés. Trace des escaliers inspirés de ce principe. Garde la même taille pour chaque marche.",
+    "minutes": 25,
+    "materials": [
+      "Papier quadrillé",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Trace deux limites horizontales sur la grille.",
+      "Dessine trois marches qui montent. Une marche fait un carreau de large et un de haut.",
+      "À partir du dernier point, dessine trois marches qui descendent.",
+      "Répète ce groupe deux fois avec la même largeur.",
+      "Complète le bout de la bande. Colorie de chaque côté de l’escalier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-textile-andin/etape-01.webp",
+        "alt": "Une bande délimitée de deux traits se détache sur le quadrillage."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-textile-andin/etape-02.webp",
+        "alt": "Trois marches prennent forme à gauche de la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-textile-andin/etape-03.webp",
+        "alt": "Un escalier montant et un escalier descendant se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-textile-andin/etape-04.webp",
+        "alt": "Les escaliers montants et descendants se répètent avec le même pas."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-textile-andin/etape-05.webp",
+        "alt": "La bande terminée a une zone bleue et une zone ocre qui se touchent en escaliers."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-tampon-feuille-carton",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Tampon de carton à motif végétal",
+    "description": "Des cachets du Proche-Orient ancien portaient un motif répété par empreinte. Le principe sert ici à imprimer sur du papier. Fabrique un tampon de carton en forme de plante.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Colle",
+      "Papier",
+      "Gouache à l’eau",
+      "Morceau d’éponge"
+    ],
+    "steps": [
+      "Dessine et découpe une tige et deux feuilles dans le carton fin.",
+      "Colle la plante sur un carré de carton plat.",
+      "Applique une couche mince de peinture à l’éponge sur le motif.",
+      "Presse le tampon sur le papier. Soulève-le droit vers le haut.",
+      "Fais une deuxième empreinte à côté. Compare les bords et les nervures."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-tampon-feuille-carton/etape-01.webp",
+        "alt": "Un motif de plante découpé en carton se détache du carton de travail."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tampon-feuille-carton/etape-02.webp",
+        "alt": "La plante fait une petite épaisseur au-dessus de la base."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tampon-feuille-carton/etape-03.webp",
+        "alt": "Le vert couvre la plante en carton et laisse la base presque sèche."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tampon-feuille-carton/etape-04.webp",
+        "alt": "Une première empreinte verte est visible à côté du tampon soulevé."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-tampon-feuille-carton/etape-05.webp",
+        "alt": "Deux feuilles imprimées à intervalles réguliers gardent leurs lignes claires."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-arche-voussoirs",
+    "theme": "arts-anciens",
+    "level": "simple",
+    "title": "Arche de papier et voussoirs rayonnants",
+    "description": "Les Romains emploient des blocs en coin appelés voussoirs pour monter certains arcs en pierre. Dessine un arc pour voir la direction de ses joints.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon et règle",
+      "Deux gabarits ronds de tailles différentes",
+      "Deux crayons de couleur"
+    ],
+    "steps": [
+      "Trace deux demi-cercles de même centre. Pose leurs extrémités sur la même ligne.",
+      "Trace un joint entre les deux courbes. Vérifie qu’il pointe vers le centre.",
+      "Trace les joints des deux côtés en les orientant tous vers le centre.",
+      "Dessine un appui rectangulaire sous chaque côté de l’arc.",
+      "Colorie les pierres de l’arc en alternant deux couleurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-arche-voussoirs/etape-01.webp",
+        "alt": "Deux demi-cercles partagent le même centre et la même base."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arche-voussoirs/etape-02.webp",
+        "alt": "Un trait divise le haut de l’arc dans la direction du centre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arche-voussoirs/etape-03.webp",
+        "alt": "Des joints réguliers découpent l’arc en pièces en forme de coin."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arche-voussoirs/etape-04.webp",
+        "alt": "L’arc repose sur deux petits piliers dessinés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arche-voussoirs/etape-05.webp",
+        "alt": "Les deux couleurs font ressortir les neuf voussoirs et les deux appuis de l’arc."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-lettrine-vegetale",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Lettre enluminée à bordure végétale",
+    "description": "Dans des manuscrits médiévaux d’Europe, une grande lettre peinte peut marquer le début d’un texte. Crée une lettrine lisible entourée de feuilles.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Trois crayons de couleur"
+    ],
+    "steps": [
+      "Dessine un grand A au crayon. Laisse de la place autour de la lettre.",
+      "Trace deux lignes fines autour de la lettre pour former le cadre.",
+      "Dessine des tiges et des feuilles. Garde du papier vide entre elles.",
+      "Ajoute un petit motif dans chacun des quatre coins.",
+      "Colorie la lettre. Donne une autre couleur aux tiges et aux feuilles.",
+      "Ajoute des traits clairs dans la lettre et des points dans la marge.",
+      "Vérifie que tu peux lire le A de loin. Renforce les lignes fines si besoin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-01.webp",
+        "alt": "Un grand A au contour simple occupe le centre de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-02.webp",
+        "alt": "Deux cadres étroits entourent le A sans le toucher."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-03.webp",
+        "alt": "Des tiges courbes et de petites feuilles occupent les côtés de la page."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-04.webp",
+        "alt": "Quatre losanges décorent les angles du cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-05.webp",
+        "alt": "Le A bleu se détache de la bordure verte et ocre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-06.webp",
+        "alt": "De petits traits clairs soulignent l’intérieur de la grande lettre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-lettrine-vegetale/etape-07.webp",
+        "alt": "La page terminée montre une grande lettre nette et une bordure végétale légère."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-profil-bas-relief",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Relief de profil inspiré des frises antiques",
+    "description": "Des frises sculptées de l’Antiquité représentent parfois des personnes qui avancent, avec des silhouettes qui dépassent du fond. Monte une silhouette sur deux couches de carton.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier froissé",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine une silhouette de profil en marche. Garde les bras et les jambes proches du corps.",
+      "Découpe la silhouette. Utilise-la comme gabarit pour en faire une deuxième.",
+      "Froisse une feuille. Aplatis-la sur le carton du fond.",
+      "Colle les deux silhouettes l’une sur l’autre. Pose-les sur le fond.",
+      "Dessine les plis du vêtement avec de petits traits.",
+      "Éclaire par le côté. Repère l’ombre de la silhouette sur le fond."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-01.webp",
+        "alt": "Une silhouette en marche est tracée au crayon avec une ligne de sol."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-02.webp",
+        "alt": "Un profil en carton est découpé, visible à côté d’une chute."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-03.webp",
+        "alt": "De petits plis restent visibles sur le fond après l’aplatissement."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-04.webp",
+        "alt": "La silhouette de carton se détache du support par deux épaisseurs."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-05.webp",
+        "alt": "Des lignes courbes dessinent les plis de la tunique."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-profil-bas-relief/etape-06.webp",
+        "alt": "Une vue de biais montre les couches de carton et l’ombre du relief."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-vase-figure-rouge",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Vase peint en réserve à figure rouge",
+    "description": "À Athènes, la technique de la figure rouge garde la couleur de l’argile dans la silhouette. Le fond autour est sombre. Applique cette idée à un coureur dessiné.",
+    "minutes": 45,
+    "materials": [
+      "Papier ocre",
+      "Crayon",
+      "Gouache noire",
+      "Pinceau"
+    ],
+    "steps": [
+      "Esquisse un vase sur le papier ocre. Dessine un coureur dans le ventre du vase.",
+      "Avec un pinceau fin, repasse le contour du coureur.",
+      "Peins le fond du vase en noir. Laisse le coureur et la bande du bas en ocre.",
+      "Ajoute quelques traits fins pour montrer le bras, la jambe et le visage.",
+      "Décore la bande du bas avec des petits motifs répétés.",
+      "Laisse sécher. Regarde si on reconnaît la silhouette en marche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-01.webp",
+        "alt": "Le contour du vase et celui d’un coureur sont tracés en traits fins."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-02.webp",
+        "alt": "Un trait sombre sépare la silhouette du reste du vase."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-03.webp",
+        "alt": "Le coureur et un bandeau clair ressortent dans le fond noir."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-04.webp",
+        "alt": "Des traits à l’intérieur de la silhouette indiquent les articulations."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-05.webp",
+        "alt": "Une frise sombre traverse le bandeau ocre du vase."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-vase-figure-rouge/etape-06.webp",
+        "alt": "Le vase terminé montre un coureur ocre, avec son mouvement lisible sur le fond sombre."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-frise-sur-cylindre",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Décor d’un vase développé en bande",
+    "description": "Sur des vases de la Grèce antique, des frises répétées font le tour du récipient. Raccorde le dernier motif au premier autour d’un cylindre.",
+    "minutes": 40,
+    "materials": [
+      "Bande de papier",
+      "Règle",
+      "Tube de carton ou bouteille cylindrique",
+      "Deux crayons",
+      "Ruban repositionnable"
+    ],
+    "steps": [
+      "Enroule une bande autour du cylindre. Marque sa longueur avec un petit chevauchement.",
+      "Déplie la bande. Trace le même motif au départ et près de l’autre bout.",
+      "Répète les losanges sur la première moitié. Laisse les mêmes intervalles.",
+      "Prolonge le motif jusqu’au dernier repère. Vérifie l’écart au raccord.",
+      "Enroule le décor autour du cylindre. Maintiens les bouts derrière.",
+      "Tourne le cylindre pour vérifier que le motif se prolonge à la jonction."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-01.webp",
+        "alt": "Une bande est ajustée au tour d’un cylindre posé sur le plan de travail."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-02.webp",
+        "alt": "Deux losanges et leurs repères se trouvent aux deux extrémités de la bande."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-03.webp",
+        "alt": "Le début de la frise contient quatre losanges espacés de la même façon."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-04.webp",
+        "alt": "Toute la bande est dessinée. Deux traits fins signalent l’endroit où les bouts se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-05.webp",
+        "alt": "La bande est posée sur le cylindre et suit son arrondi."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-sur-cylindre/etape-06.webp",
+        "alt": "Le cylindre est tourné, montrant la répétition dont les bords se rejoignent."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-oiseau-mosaique",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Modèle de mosaïque en rangées qui épousent le motif",
+    "description": "À la fin de l’Antiquité, des mosaïques montrent des oiseaux faits de petits morceaux de pierre ou de verre. Oriente les tesselles autour d’un oiseau dessiné.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Papier de trois tons et chutes plus foncées",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trace un oiseau sur le carton. Ajoute une ligne pour placer le sol.",
+      "Pose de petits carrés le long du bord de l’aile. Suis la courbe.",
+      "Ajoute des rangées courtes près du cou, de la tête et des pattes.",
+      "Remplis le fond avec des tesselles plus claires. Suis le bord de l’oiseau.",
+      "Déplace les carrés qui se touchent. Laisse de petits joints, puis colle.",
+      "Laisse sécher. Vérifie que tu reconnais l’oiseau à distance."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-01.webp",
+        "alt": "Un oiseau de profil et le bord de son aile sont tracés sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-02.webp",
+        "alt": "Une rangée de tesselles bleues suit la courbe de l’aile."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-03.webp",
+        "alt": "Le dessin de l’oiseau prend forme avec des tesselles autour des parties étroites."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-04.webp",
+        "alt": "Des rangées claires laissent apparaître la silhouette bleue."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-05.webp",
+        "alt": "Les rangées sont ajustées avant collage et une ligne de sol est complétée."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-oiseau-mosaique/etape-06.webp",
+        "alt": "L’oiseau bleu terminé se détache sur le fond clair qui suit ses contours."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-panneau-faux-marbre",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Panneau mural peint en fausses dalles",
+    "description": "Dans des maisons romaines, la peinture des murs peut imiter des plaques de pierre ou de marbre. Fais apparaître du relief avec des veines, une ombre et un bord clair.",
+    "minutes": 45,
+    "materials": [
+      "Carton de récupération",
+      "Crayon",
+      "Règle",
+      "Gouache en trois tons",
+      "Pinceau fin"
+    ],
+    "steps": [
+      "Dessine un cadre et trois rectangles de largeurs différentes.",
+      "Peins chaque rectangle avec une première couleur. Laisse une séparation fine.",
+      "Avec un pinceau fin, ajoute des lignes irrégulières pour imiter les veines.",
+      "Une fois la peinture sèche, pose un bord sombre à droite et en bas de chaque dalle.",
+      "Ajoute un bord clair à gauche et en haut. Garde le même éclairage.",
+      "Laisse sécher. Compare la direction des ombres d’une dalle à l’autre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-01.webp",
+        "alt": "Trois rectangles de largeurs différentes sont tracés dans un grand cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-02.webp",
+        "alt": "Trois surfaces rosées de valeurs différentes remplissent le cadre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-03.webp",
+        "alt": "De fines veines en zigzag traversent les trois fausses dalles."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-04.webp",
+        "alt": "Les trois dalles ont la même ombre à droite et en bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-05.webp",
+        "alt": "Des liserés clairs font face aux ombres sur chacune des trois dalles."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-panneau-faux-marbre/etape-06.webp",
+        "alt": "Les trois dalles peintes semblent dépasser du fond. Leurs veines restent lisibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-frise-fragments",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Fragment de frise reconstitué par raccords",
+    "description": "Les archéologues étudient les bords et les motifs de fragments pour retrouver la forme d’un décor. Découpe une frise inventée puis retrouve ses raccords.",
+    "minutes": 40,
+    "materials": [
+      "Carton ocre",
+      "Crayon noir",
+      "Ciseaux",
+      "Papier clair",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine une frise avec une courbe et une ligne à angles droits.",
+      "Découpe la bande en six morceaux qui ont des bords différents.",
+      "Rapproche deux fragments dont la courbe peut se prolonger.",
+      "Rapproche les autres pièces. Laisse une petite fente visible entre elles.",
+      "Imagine le dessin du morceau qui manque. Trace-le légèrement sur le support.",
+      "Remets le dernier morceau. Vérifie que les deux motifs se suivent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-01.webp",
+        "alt": "Deux lignes de motifs se prolongent sur une même bande ocre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-02.webp",
+        "alt": "Six fragments sont espacés sur le plan de travail."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-03.webp",
+        "alt": "Deux morceaux près du milieu se raccordent par une courbe."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-04.webp",
+        "alt": "Presque toute la frise est assemblée. Un fragment est momentanément retiré."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-05.webp",
+        "alt": "Des traits pâles prolongent la frise à l’emplacement du fragment absent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-frise-fragments/etape-06.webp",
+        "alt": "Les six pièces sont réunies et leurs bords restent visibles entre les motifs."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-gravure-frottage",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Plaque gravée dans un carton tendre",
+    "description": "Des cachets anciens montrent des motifs creusés dans un matériau dur. Le frottage utilisé ici rend des creux visibles sur le papier. Compare un motif creusé dans du carton et son frottage.",
+    "minutes": 40,
+    "materials": [
+      "Carton fin",
+      "Crayon émoussé",
+      "Papier fin",
+      "Crayon gras"
+    ],
+    "steps": [
+      "Dessine une grande spirale et deux petites sur du carton tendre.",
+      "Appuie avec un crayon émoussé sur la grande spirale. Fais une petite rainure.",
+      "Marque les deux autres spirales et le cadre avec la même pression.",
+      "Pose un papier fin sur le carton. Frotte doucement avec le côté d’un crayon gras.",
+      "Frotte encore sur les zones trop claires pour voir le dessin complet.",
+      "Soulève le papier. Observe le tracé clair des creux sur le fond plus sombre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-01.webp",
+        "alt": "Trois lignes en spirale sont tracées au crayon sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-02.webp",
+        "alt": "La spirale du milieu est creusée et capte une petite ombre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-03.webp",
+        "alt": "Les trois spirales et leur bordure sont en creux."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-04.webp",
+        "alt": "Le crayon est couché et les premières marques du frottage apparaissent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-05.webp",
+        "alt": "Le fond du frottage devient plus régulier et les spirales se détachent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-gravure-frottage/etape-06.webp",
+        "alt": "Les trois spirales claires du frottage sont visibles sur le papier."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-textile-losanges-comptes",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Tissu de papier à motifs en losanges comptés",
+    "description": "Des tissus andins anciens, dont des tuniques incas, utilisent des bandes de losanges qui se répètent. Dessine des losanges par marches et décale la deuxième rangée.",
+    "minutes": 45,
+    "materials": [
+      "Papier quadrillé",
+      "Crayon",
+      "Règle",
+      "Deux couleurs",
+      "Tube de carton"
+    ],
+    "steps": [
+      "Trace la bande. Dessine un premier losange avec un centre clair.",
+      "Transforme les côtés du losange en marches. Compte les carreaux de chaque côté.",
+      "Répète ce losange à la même distance.",
+      "Place la rangée suivante entre les losanges du premier rang.",
+      "Dessine une bordure étroite avec de plus petits losanges.",
+      "Pose la bande autour d’un cylindre et regarde si les motifs se suivent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-01.webp",
+        "alt": "Une bande dessinée sur la grille contient le croquis d’un losange."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-02.webp",
+        "alt": "Le premier losange a un bord en escaliers réguliers."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-03.webp",
+        "alt": "Quatre losanges se suivent à intervalles réguliers."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-04.webp",
+        "alt": "Les losanges du bas sont décalés au milieu de ceux du haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-05.webp",
+        "alt": "Des motifs fins se répètent dans le bandeau du haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-textile-losanges-comptes/etape-06.webp",
+        "alt": "La bande courbe laisse voir la répétition autour du cylindre."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-entrelacs-manuscrit",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Entrelacs de manuscrit avec passages alternés",
+    "description": "Des manuscrits médiévaux emploient des entrelacs. Leur dessin montre quelles bandes passent devant les autres. Compose deux rubans en alternant les passages.",
+    "minutes": 45,
+    "materials": [
+      "Papier quadrillé",
+      "Crayon",
+      "Gomme",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Marque quatre points. Dessine les deux chemins qui se croisent en passant près d’eux.",
+      "Trace chaque bord à la même distance du trait du milieu.",
+      "Au premier croisement, efface la partie du ruban qui passe dessous.",
+      "Au croisement suivant, change de ruban pour le passage du dessus. Continue en alternant.",
+      "Colorie les deux rubans dans des couleurs différentes.",
+      "Suis le même ruban du doigt. Vérifie qu’il passe au-dessus puis au-dessous."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-01.webp",
+        "alt": "Deux chemins fins ondulent au-dessus et au-dessous des repères."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-02.webp",
+        "alt": "Deux rubans délimités se croisent au centre de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-03.webp",
+        "alt": "Le premier passage est clair grâce à une coupure sous le ruban du dessus."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-04.webp",
+        "alt": "Les passages du dessus alternent entre les deux rubans à chaque croisement."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-05.webp",
+        "alt": "Un ruban bleu-vert et un ruban ocre s’entrecroisent."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-entrelacs-manuscrit/etape-06.webp",
+        "alt": "Les deux rubans terminés restent faciles à suivre, avec des passages alternés."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-pavement-octogones",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Pavement de carreaux à octogones et carrés",
+    "description": "Dans des décors d’architecture médiévaux, des octogones et des carrés peuvent se répéter pour remplir la surface. Construis un pavement avec des joints continus.",
+    "minutes": 45,
+    "materials": [
+      "Papier quadrillé",
+      "Règle",
+      "Crayon",
+      "Trois couleurs"
+    ],
+    "steps": [
+      "Trace une grille de carrés de même taille.",
+      "Sur le carré du milieu, marque la même distance de chaque coin. Relie les marques pour couper les angles.",
+      "Reproduis l’octogone dans les carrés voisins. Garde le même écart aux coins.",
+      "Dessine les petits carrés de liaison entre les grands octogones.",
+      "Colorie les formes avec trois tons. Laisse des joints clairs.",
+      "Vérifie que les joints suivent un trajet continu entre les formes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-01.webp",
+        "alt": "Une grille de quinze grands carrés est tracée sur des carreaux fins."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-02.webp",
+        "alt": "Le carré central devient un octogone avec huit côtés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-03.webp",
+        "alt": "Quinze octogones se disposent sur trois rangées."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-04.webp",
+        "alt": "De petits carrés tournés occupent les espaces entre quatre octogones."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-05.webp",
+        "alt": "Des octogones bleus et verts alternent autour de petits carrés ocre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-pavement-octogones/etape-06.webp",
+        "alt": "Le pavement complet montre les joints clairs et une ligne de contrôle sous la grille."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-etoile-deux-carres",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Étoile sur grille de deux carrés tournés",
+    "description": "Des carreaux décorés du Moyen Âge, notamment en Iran, prennent la forme d’étoiles à huit pointes. Construis les huit pointes avec deux carrés de même taille.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Deux couleurs",
+      "Coin de feuille"
+    ],
+    "steps": [
+      "Trace un carré et marque son centre avec deux diagonales fines.",
+      "Trace un second carré de même taille, tourné d’un demi-angle droit autour du même point.",
+      "Marque les huit pointes. Suis le contour extérieur des deux carrés.",
+      "Dessine un petit losange aux quatre coins du cadre.",
+      "Colorie l’étoile. Garde quelques traits de construction pour vérifier tes pointes.",
+      "Termine les détails. Vérifie l’écart entre les huit pointes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-01.webp",
+        "alt": "Un carré est tracé au milieu du cadre, avec un point pour son centre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-02.webp",
+        "alt": "Les deux carrés se superposent avec un angle de 45 degrés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-03.webp",
+        "alt": "Huit pointes et huit creux forment le contour de l’étoile."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-04.webp",
+        "alt": "Quatre losanges occupent les coins et laissent l’étoile au centre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-05.webp",
+        "alt": "L’étoile ocre et les coins verts laissent voir les deux carrés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-etoile-deux-carres/etape-06.webp",
+        "alt": "Le carreau dessiné présente une étoile régulière entourée de quatre losanges."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-sceau-cylindre",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Frise estampée sur bande de pâte",
+    "description": "En Mésopotamie antique, un sceau cylindrique roule sur l’argile et y imprime son décor en bande. Essaie un rouleau gravé dans une pâte ferme.",
+    "minutes": 45,
+    "materials": [
+      "Pâte à modeler ferme et pâte plus souple",
+      "Crayon émoussé",
+      "Carton",
+      "Règle"
+    ],
+    "steps": [
+      "Façonne un petit cylindre de pâte ferme. Fais-le rouler pour égaliser sa surface.",
+      "Creuse trois motifs sur son côté avec un crayon émoussé.",
+      "Essaie de le faire rouler sur un petit morceau de pâte plus souple.",
+      "Aplatis la bande définitive. Trace un repère droit pour guider ton cylindre.",
+      "Fais rouler le cylindre le long du repère, d’un seul mouvement.",
+      "Soulève le cylindre. Compare le début et la fin de l’empreinte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-01.webp",
+        "alt": "Un cylindre de pâte ferme repose sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-02.webp",
+        "alt": "Trois groupes de creux décorent le côté du cylindre."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-03.webp",
+        "alt": "Une courte bande d’essai montre les premiers motifs imprimés."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-04.webp",
+        "alt": "Une bande de pâte fraîche porte une ligne droite près de son bord."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-05.webp",
+        "alt": "Le cylindre termine son passage et laisse une suite de motifs."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-sceau-cylindre/etape-06.webp",
+        "alt": "La bande entière porte une suite de motifs qui ressortent en relief."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-ruelle-bas-relief",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Relief de ruelle en cartons superposés",
+    "description": "En Antiquité, des reliefs sculptés font ressortir les formes d’un fond plat. Les ombres aident à distinguer les plans. Utilise plusieurs épaisseurs de carton pour placer une porte en retrait.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier de brouillon",
+      "Crayon",
+      "Règle",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Dessine les façades et le seuil sur le carton du fond.",
+      "Découpe la forme des façades en laissant une ouverture en bas pour la porte.",
+      "Prépare deux bandes étroites pour les piliers devant la façade.",
+      "Colle la façade sur le fond, puis les piliers dessus. Laisse la porte en retrait.",
+      "Trace de petites fenêtres et les joints entre les pierres avec un crayon.",
+      "Laisse sécher. Éclaire par le côté pour voir les trois épaisseurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-01.webp",
+        "alt": "Les grandes lignes des façades et de la porte sont dessinées à plat."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-02.webp",
+        "alt": "La façade découpée présente une ouverture en arc au niveau du seuil."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-03.webp",
+        "alt": "Deux bandes de carton sont prêtes à être placées à l’avant."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-04.webp",
+        "alt": "Le seuil, la façade et les piliers apparaissent à trois profondeurs."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-05.webp",
+        "alt": "Des traits fins dessinent les fenêtres et les rangées de pierres."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-ruelle-bas-relief/etape-06.webp",
+        "alt": "Les ombres du carton soulignent la porte en retrait et les piliers au premier plan."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-impression-barque",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Affiche au trait inspirée de l’impression sur bois",
+    "description": "La gravure sur bois est utilisée en Europe dès le XVe siècle. Le motif imprimé apparaît en miroir. Teste l’inversion avec une plaque de carton et une barque.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Colle",
+      "Crayon",
+      "Ciseaux",
+      "Gouache à l’eau",
+      "Éponge",
+      "Papier de récupération"
+    ],
+    "steps": [
+      "Dessine une barque dont l’avant pointe à gauche. Marque la coque et les deux voiles.",
+      "Découpe la coque et les deux voiles dans du carton fin.",
+      "Colle les pièces sur la plaque. Laisse de petits espaces entre les formes.",
+      "Pose une fine couche de peinture sur les reliefs avec une éponge.",
+      "Presse le papier sur la plaque. Soulève-le doucement à partir d’un bord.",
+      "Laisse sécher. Vérifie de quel côté se trouve maintenant l’avant du bateau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-01.webp",
+        "alt": "La barque esquissée a son avant à gauche et deux voiles séparées."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-02.webp",
+        "alt": "Les trois pièces de carton sont côte à côte, à la même échelle."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-03.webp",
+        "alt": "La plaque montée montre des formes en relief et des lignes en creux."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-04.webp",
+        "alt": "Seule la partie en relief de la barque reçoit la peinture bleue."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-05.webp",
+        "alt": "Le papier se soulève et laisse apparaître l’empreinte de la barque."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-impression-barque/etape-06.webp",
+        "alt": "L’empreinte sèche montre la proue à droite et les parties claires dessinées par les creux."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-rouleau-vallee-brume",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Rouleau illustré en trois distances",
+    "description": "Sur des rouleaux peints en Chine, des montagnes claires et des zones de brume font apparaître la distance. Peins une vallée avec trois valeurs de gris.",
+    "minutes": 45,
+    "materials": [
+      "Bande de papier de récupération",
+      "Crayon",
+      "Pinceau",
+      "Peinture noire à l’eau",
+      "Eau"
+    ],
+    "steps": [
+      "Place le creux de la vallée et quelques lignes légères sur une bande de papier.",
+      "Peins les pentes proches avec le gris le plus foncé.",
+      "Ajoute un versant plus loin avec un gris plus clair.",
+      "Suggère la pente la plus lointaine avec quelques lignes très claires.",
+      "Laisse une bande de papier clair entre les versants pour suggérer la brume.",
+      "Déploie le rouleau. Vérifie que ton regard peut suivre l’espace du proche au lointain."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-01.webp",
+        "alt": "La vallée et les premiers repères sont esquissés sur le rouleau."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-02.webp",
+        "alt": "Les deux premières pentes ont des traits foncés et des reliefs marqués."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-03.webp",
+        "alt": "Une montagne grise se place derrière le relief foncé."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-04.webp",
+        "alt": "Un relief pâle se détache dans le fond du dessin."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-05.webp",
+        "alt": "Des bandes claires traversent la vallée et séparent les trois distances."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-rouleau-vallee-brume/etape-06.webp",
+        "alt": "Le paysage entier montre des arbres au premier plan, des versants et une brume au loin."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-registres-egyptiens",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Profil et légende sur deux registres",
+    "description": "Des peintures et des reliefs égyptiens anciens organisent les scènes en bandes horizontales appelées registres. Place un personnage en marche et des signes inventés dans deux registres.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Trace deux grandes bandes horizontales. Dessine la ligne de sol dans celle du bas.",
+      "Dessine une personne en marche dans la bande du bas.",
+      "Ajoute de petits objets qui restent moins hauts que la personne.",
+      "Invente des signes. Place-les dans la bande haute en laissant des espaces.",
+      "Colorie les figures. Garde du papier vide entre la silhouette et les objets.",
+      "Vérifie que tu peux suivre séparément les deux bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-01.webp",
+        "alt": "Deux registres sont séparés par un trait. Le registre du bas a une ligne de sol."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-02.webp",
+        "alt": "Une silhouette marche vers la droite sur la ligne du sol."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-03.webp",
+        "alt": "Trois vases de tailles différentes sont placés dans le registre du bas."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-04.webp",
+        "alt": "Six signes originaux occupent le registre du haut."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-05.webp",
+        "alt": "Un personnage coloré et trois objets occupent la partie inférieure, avec des blancs entre eux."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-registres-egyptiens/etape-06.webp",
+        "alt": "Le panneau terminé montre un registre d’images en bas et un registre de signes inventés en haut."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-chapiteau-volutes",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Chapiteau dessiné avec volutes en miroir",
+    "description": "Un chapiteau est le haut d’une colonne. Dans l’architecture ionique de l’Antiquité, il présente souvent deux motifs enroulés appelés volutes. Dessine deux volutes en miroir.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Crayon de couleur"
+    ],
+    "steps": [
+      "Trace un axe vertical. Marque la largeur du haut du chapiteau.",
+      "Place les deux centres des volutes à la même distance de l’axe.",
+      "Trace une spirale autour du centre de gauche. Garde un écart régulier entre les tours.",
+      "Dessine la deuxième spirale en miroir autour du point de droite.",
+      "Ajoute la plaque du haut et les lignes verticales de la colonne.",
+      "Compare les deux spirales et raccorde-les au reste du chapiteau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-01.webp",
+        "alt": "Un axe et un grand trait horizontal donnent la largeur du dessin."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-02.webp",
+        "alt": "Deux points sont alignés de part et d’autre du trait vertical."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-03.webp",
+        "alt": "La première volute tourne autour du point bleu de gauche."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-04.webp",
+        "alt": "Deux volutes de même taille s’enroulent en sens inverse."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-05.webp",
+        "alt": "Une plaque plate surmonte les deux volutes et les traits de la colonne."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-chapiteau-volutes/etape-06.webp",
+        "alt": "Le chapiteau est fini. Les volutes ont le même diamètre et la colonne reste centrée."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-arcade-peinte",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Poteaux et faux joints d’une arcade peinte",
+    "description": "Des peintres romains représentent des éléments d’architecture sur les murs pour donner une impression de profondeur. Peins trois arcs avec les ombres du même côté.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Règle",
+      "Crayon",
+      "Gouache claire et deux gris",
+      "Pinceau"
+    ],
+    "steps": [
+      "Trace trois arcs de même taille sur une ligne d’appui.",
+      "Trace un contour plus petit dans le premier arc. Garde un écart régulier.",
+      "Reporte le même écart à l’intérieur des deux autres arcs.",
+      "Peins une ombre sur le bord intérieur droit de chaque arc.",
+      "Ajoute les joints des côtés. Garde-les alignés entre les trois arcs.",
+      "Laisse sécher. Vérifie que les trois arcs semblent avoir la même profondeur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-01.webp",
+        "alt": "Trois arcs de même hauteur sont tracés au-dessus de la ligne de base."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-02.webp",
+        "alt": "Le premier arc a un contour intérieur décalé."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-03.webp",
+        "alt": "Les trois contours intérieurs ont la même épaisseur."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-04.webp",
+        "alt": "Des ombres brunes donnent de la profondeur du côté droit de chaque ouverture."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-05.webp",
+        "alt": "Une suite de petits traits matérialise les joints au niveau des appuis."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-arcade-peinte/etape-06.webp",
+        "alt": "Les trois arcs peints se détachent du fond avec des ombres orientées dans le même sens."
+      }
+    ]
+  },
+  {
+    "id": "acm-arts-anciens-engobe-reserve",
+    "theme": "arts-anciens",
+    "level": "avance",
+    "title": "Carreau à engobe simulé et motif en réserve",
+    "description": "Au XIe siècle, des potiers recouvrent certains bols d’un engobe clair, une couche d’argile liquide qui change la couleur de la surface. Simule le contraste avec de la gouache claire sur un carton brun. Prévois le temps de séchage en plus.",
+    "minutes": 45,
+    "materials": [
+      "Carton brun",
+      "Gouache claire",
+      "Ruban repositionnable",
+      "Crayon",
+      "Pinceau"
+    ],
+    "steps": [
+      "Dessine des silhouettes d’oiseaux simples sur le carton brun.",
+      "Couvre les oiseaux avec du ruban repositionnable en suivant leur forme.",
+      "Peins le fond avec une couche mince de gouache claire.",
+      "Laisse sécher. Retire le ruban pour faire apparaître les oiseaux bruns.",
+      "Ajoute des petits détails de couleur autour des silhouettes.",
+      "Trace une bordure fine et laisse sécher. Vérifie que les oiseaux se répètent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-01.webp",
+        "alt": "Trois oiseaux à contour léger sont dessinés sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-02.webp",
+        "alt": "Plusieurs morceaux de ruban forment trois réserves sur le carton brun."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-03.webp",
+        "alt": "La peinture claire couvre le carton autour des oiseaux masqués."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-04.webp",
+        "alt": "Les silhouettes brunes se détachent sur le fond clair après le retrait du ruban."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-05.webp",
+        "alt": "Des détails se voient près des yeux, des ailes et des pattes."
+      },
+      {
+        "src": "/lib/images/acm/arts-anciens-engobe-reserve/etape-06.webp",
+        "alt": "Le carreau décoratif terminé montre trois oiseaux bruns et une bordure claire."
+      }
+    ]
   }
 ]

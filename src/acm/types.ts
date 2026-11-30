@@ -13,6 +13,7 @@ export type AcmTheme =
   | 'paysage-papier-dechire'
   | 'illusions-optiques'
   | 'symetrie-a-completer'
+  | 'arts-anciens'
 
 export type AcmLevel = 'simple' | 'avance'
 
