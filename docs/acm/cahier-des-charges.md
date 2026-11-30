@@ -1,6 +1,6 @@
 # Cahier des charges ACM · Niveaux et nouveaux thèmes
 
-Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Le premier lot terminé, **Illusions optiques**, est intégré dans ClairFLE avec 40 fiches et 202 images distinctes. [Catalogue complet et suivi](catalogues/README.md) · [Prompts des illusions optiques](catalogues/illusions-optiques.md)
+Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Deux lots sont intégrés dans ClairFLE. **Illusions optiques** compte 40 fiches et 202 images. **Symétrie à compléter** compte 40 fiches, 221 images et 40 modèles élèves A4. [Catalogue complet et suivi](catalogues/README.md)
 
 ## Inventaire et volume prévu
 
@@ -9,10 +9,11 @@ Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées ch
 | Fiches des 12 thèmes de départ déjà illustrées | 12 | 210 | 0 | 210 |
 | Ajouts aux thèmes de départ | 12 | 30 | 240 | 270 |
 | Lot intégré · Illusions optiques | 1 | 20 | 20 | 40 |
-| Dix autres nouveaux thèmes | 10 | 200 | 200 | 400 |
+| Lot intégré · Symétrie à compléter | 1 | 20 | 20 | 40 |
+| Neuf autres nouveaux thèmes | 9 | 180 | 180 | 360 |
 | **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-**250 fiches sont intégrées et illustrées**, dont les 40 illusions optiques. **670 fiches restent à réaliser**, dont 230 simples et 440 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
+**290 fiches sont intégrées et illustrées**. **630 fiches restent à réaliser**, dont 210 simples et 420 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)
@@ -41,7 +42,7 @@ Chaque fiche a un titre, un thème, un niveau, un résultat annoncé, une durée
 
 Garder le format ACM actuel avec **deux étapes par ligne**. Chaque étape est une carte séparée, avec **une image et sa description juste en dessous**. Garder les étapes dans leur ordre et la numérotation continue quand une fiche prend plusieurs pages. En A4, la première page comporte le matériel et deux étapes. Les pages suivantes peuvent comporter jusqu’à quatre étapes en deux lignes. En double A5 ou avec une grande police, privilégier une ligne de deux étapes par page selon les règles actuelles. Vérifier la lisibilité de chaque geste à la taille imprimée.
 
-Les fiches de symétrie demandent aussi un modèle élève imprimable à taille réelle, avec le motif de départ, l’axe et l’espace vierge pour dessiner. Certaines activités utilisent un quart de dessin ou des cases à compléter autour de l’axe. Le corrigé ou la dernière étape montre le résultat attendu. Le modèle à compléter doit offrir assez de place pour dessiner, sur une surface imprimable dédiée si nécessaire. [Fiches de symétrie](catalogues/symetrie-a-completer.md)
+Les fiches de symétrie demandent aussi un modèle élève imprimable à taille réelle, avec le motif de départ, l’axe et l’espace vierge pour dessiner. Certaines activités utilisent un quart de dessin ou des cases à compléter autour de l’axe. Le corrigé ou la dernière étape montre le résultat attendu. Le générateur propose le téléchargement du modèle élève séparé en PDF A4 après le choix d’une activité. Le PDF donne la consigne et la zone de tracé à imprimer à 100 %. [Fiches de symétrie](catalogues/symetrie-a-completer.md)
 
 ## Préparation et génération des images
 
@@ -55,7 +56,7 @@ Pour l’origami et le carton, une photo du prototype convient si elle permet de
 
 ## Lots de réalisation et réception
 
-1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Le lot « Illusions optiques » est intégré et vérifié. Le prochain lot est « Symétrie à compléter ».
+1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les lots « Illusions optiques » et « Symétrie à compléter » sont intégrés et vérifiés. Le prochain lot est « Arts anciens ».
 2. Vérifier la série complète avant l’intégration de chaque fiche. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Renseigner le commit d’intégration et les vérifications du thème avant de passer au suivant.
 3. Vérifier le filtre sur un même thème et après un changement de thème. Ouvrir une fiche existante enregistrée, une fiche avancée, une fiche personnalisée en mode Libre et un thème sans activité pour le niveau choisi.
 4. Tester la génération avec `tests/interactive/acm-activities.test.mjs` et `tests/mode-libre/acm.test.mjs`, puis dans le navigateur avec `tests/mode-libre/acm-browser.mjs`. Vérifier deux cartes sur la largeur, la description sous la bonne image, les suites de page et la lisibilité en noir et blanc. Ouvrir le modèle de symétrie sans afficher la moitié à reproduire.

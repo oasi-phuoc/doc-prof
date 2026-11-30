@@ -7,7 +7,7 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | Ordre | Thème et prompts | Simple | Avancé | Fiches intégrées | Ajouts à illustrer | Images décrites | État | Vérification | Commit du lot |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |
 | 1 | [Illusions optiques](illusions-optiques.md) | 20 | 20 | 40 | 0 | 202 | Lot vérifié et intégré | Filtre, 202 images, A4 et double A5 vérifiés | [`7e0a3441f`](https://github.com/oasi-phuoc/doc-prof/commit/7e0a3441f) |
-| 2 | [Symétrie à compléter](symetrie-a-completer.md) | 20 | 20 | 0 | 40 | 221 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
+| 2 | [Symétrie à compléter](symetrie-a-completer.md) | 20 | 20 | 40 | 0 | 221 | Lot vérifié et intégré | Filtre, 221 images, 40 PDF élèves et impression vérifiés | [`147eee406`](https://github.com/oasi-phuoc/doc-prof/commit/147eee406) |
 | 3 | [Arts anciens](arts-anciens.md) | 20 | 20 | 0 | 40 | 221 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
 | 4 | [Arts contemporains](arts-contemporains.md) | 20 | 20 | 0 | 40 | 220 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
 | 5 | [Créations en carton de récupération](creations-en-carton-de-recuperation.md) | 20 | 20 | 0 | 40 | 221 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
@@ -29,4 +29,4 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 21 | [Perspective et espace](perspective-espace.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 22 | [Ombrage, volume et lumière](ombrage-volume-lumiere.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 23 | [Paysage en papier déchiré](paysage-papier-dechire.md) | 20 | 20 | 20 | 20 | 320 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
-| | **Total** | **460** | **460** | **250** | **670** | **5837** | | | |
+| | **Total** | **460** | **460** | **290** | **630** | **5837** | | | |
