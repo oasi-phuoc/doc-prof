@@ -1,24 +1,25 @@
 # Cahier des charges ACM · Niveaux et nouveaux thèmes
 
-Le générateur ACM propose déjà des fiches illustrées avec le matériel, la durée et des consignes numérotées. L’extension ajoute **20 activités avancées à chacun des 12 thèmes existants**, soit **240 nouvelles fiches avancées**. Dix pliages simples complètent l’origami. Le programme ouvre aussi onze thèmes avec quatre fiches chacun, deux simples et deux avancées. La préparation des fiches et des visuels est décrite ici. Le premier lot, « Illusions optiques », est intégré dans ClairFLE avec ses quatre fiches illustrées. [Fiches du lot](nouveaux-themes.md#illusions-optiques)
+Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Le premier lot terminé, **Illusions optiques**, est intégré dans ClairFLE avec 40 fiches et 202 images distinctes. [Catalogue complet et suivi](catalogues/README.md) · [Prompts des illusions optiques](catalogues/illusions-optiques.md)
 
 ## Inventaire et volume prévu
 
 | Catalogue | Thèmes | Simple | Avancé | Total |
 | --- | ---: | ---: | ---: | ---: |
-| Fiches présentes, niveau proposé pour la bascule | 12 | 210 | 0 | 210 |
-| Ajouts aux thèmes existants | 12 | 10 | 240 | 250 |
-| Fiches des nouveaux thèmes | 11 | 22 | 22 | 44 |
-| **Catalogue cible** | **23** | **242** | **262** | **504** |
+| Fiches des 12 thèmes de départ déjà illustrées | 12 | 210 | 0 | 210 |
+| Ajouts aux thèmes de départ | 12 | 30 | 240 | 270 |
+| Lot intégré · Illusions optiques | 1 | 20 | 20 | 40 |
+| Dix autres nouveaux thèmes | 10 | 200 | 200 | 400 |
+| **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-Le niveau « Simple » est proposé pour les fiches existantes afin de garder leur accès habituel lors de l’ouverture du filtre. Certaines demandent déjà de la précision. Les fiches avancées introduisent une technique supplémentaire, plus de choix ou une vérification plus exigeante. Une activité reçoit un niveau explicite. Quand une technique se prête aux deux niveaux, chaque niveau a sa propre consigne et son propre résultat attendu.
+**250 fiches sont intégrées et illustrées**, dont les 40 illusions optiques. **670 fiches restent à réaliser**, dont 230 simples et 440 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)
 - [20 fiches avancées par thème · Quilling, Paper layering, Cartes pop-up et Pâte à sel](activites-avancees-papier-modelage.md)
 - [20 fiches avancées par thème · Saisons, Perspective, Ombrage et Paysage en papier déchiré](activites-avancees-saisons-espace.md)
-- [10 nouveaux pliages simples pour compléter le thème Origami](origami-simple.md)
-- [44 fiches des onze nouveaux thèmes, dont Illusions optiques, Animation sur papier et Tissage](nouveaux-themes.md)
+- Compléments au niveau Simple. [Origami](catalogues/origami.md#simple) · [Collage](catalogues/collage.md#simple) · [Dessin au crayon](catalogues/dessin.md#simple)
+- Présentation des onze nouveaux thèmes. [Nouveaux thèmes](nouveaux-themes.md)
 
 ## Niveaux et sélecteur
 
@@ -36,17 +37,17 @@ Dans le générateur, l’ordre des commandes est **ACM → Thème → Niveau �
 
 ## Structure des fiches
 
-Chaque fiche a un titre, un thème, un niveau, un résultat annoncé, une durée de travail et une liste exacte du matériel. Les listes décrivent 1 810 états visuels indicatifs. Ce total sera ajusté quand les prototypes auront fixé les gestes à séparer. Indiquer séparément le temps de séchage ou de prise. Commencer avec du papier, un crayon, de la couleur ou le contenu d’un petit bac de récupération. Proposer le journal, le carton de boîte, les rouleaux en carton propres et les chutes de papier en priorité quand ils permettent le même résultat. Une variante de matériel doit garder le geste principal possible. Créer des modèles originaux pour les exercices d’art. Les références historiques ou artistiques servent à expliquer une technique ou un principe.
+Chaque fiche a un titre, un thème, un niveau, un résultat annoncé, une durée de travail et une liste du matériel. Le [catalogue des prompts](catalogues/README.md) donne le nombre d’images décrites par thème. Les prototypes permettent d’ajuster les consignes et de préciser les gestes à séparer. Indiquer séparément le temps de séchage ou de prise. Privilégier le papier, le crayon, la couleur et les matériaux de récupération propres, comme le journal, le carton de boîte et les rouleaux. Une variante de matériel doit garder le geste principal possible. Créer des modèles originaux pour les exercices d’art. Les références historiques ou artistiques servent à expliquer une technique ou un principe.
 
 Garder le format ACM actuel avec **deux étapes par ligne**. Chaque étape est une carte séparée, avec **une image et sa description juste en dessous**. Garder les étapes dans leur ordre et la numérotation continue quand une fiche prend plusieurs pages. En A4, la première page comporte le matériel et deux étapes. Les pages suivantes peuvent comporter jusqu’à quatre étapes en deux lignes. En double A5 ou avec une grande police, privilégier une ligne de deux étapes par page selon les règles actuelles. Vérifier la lisibilité de chaque geste à la taille imprimée.
 
-Les fiches de symétrie demandent aussi un modèle élève imprimable à taille réelle, avec une moitié visible, un axe et l’espace vierge pour dessiner. Le corrigé ou la dernière étape montre le résultat attendu. Les cartes d’étapes gardent leur mise en page habituelle. Le modèle à compléter doit offrir assez de place pour écrire ou dessiner, sur une surface imprimable dédiée si nécessaire.
+Les fiches de symétrie demandent aussi un modèle élève imprimable à taille réelle, avec le motif de départ, l’axe et l’espace vierge pour dessiner. Certaines activités utilisent un quart de dessin ou des cases à compléter autour de l’axe. Le corrigé ou la dernière étape montre le résultat attendu. Le modèle à compléter doit offrir assez de place pour dessiner, sur une surface imprimable dédiée si nécessaire. [Fiches de symétrie](catalogues/symetrie-a-completer.md)
 
 ## Préparation et génération des images
 
 1. **Préparer toute la séquence.** Faire un prototype pour les pliages, les mécanismes, les assemblages et les illusions sensibles à la géométrie. Vérifier le matériel, la tenue et la chronologie. Les états proposés dans les inventaires deviennent des consignes numérotées. Pour un pli ou une ouverture difficile, séparer les opérations pour montrer chaque geste.
-2. **Écrire un brief par image.** Indiquer la fiche, le numéro d’étape, le geste ou l’état exact, le bord à bouger, le résultat visible et la vue. Reprendre les caractéristiques fixes du modèle telles que la taille, la matière, la couleur, les faces et la position sur la table. Pour deux images consécutives, garder le même objet.
-3. **Produire une image autonome par étape.** Chaque demande de génération porte sur un seul état et donne un seul fichier exploitable. Préparer chaque scène dans un cadre séparé dès la prise de vue ou la génération. Utiliser la vue de dessus pour les tracés, les découpes et les plis. Passer légèrement de biais quand l’épaisseur, la levée d’une paroi ou une ombre rend le geste plus clair. Le cadre montre les pointes, les bords et le matériel utiles. La consigne reste en texte sous l’image.
+2. **Prendre la demande numérotée dans le catalogue.** Elle donne le cadrage, le matériel, l’état à rendre visible et les repères à reprendre. Valider la première image, puis la joindre comme référence de la série. Joindre aussi l’image précédente validée si le nouveau geste doit reprendre un pli ou une découpe. Les fiches intégrées donnent un lien vers le visuel de référence à chaque étape.
+3. **Produire une image autonome par étape.** Chaque demande de génération porte sur un seul état et donne un seul fichier WebP horizontal. Utiliser la vue de dessus pour les tracés, les découpes et les plis. Passer légèrement de biais quand l’épaisseur, la levée d’une paroi ou une ombre rend le geste plus clair. Le cadre montre les pointes, les bords et le matériel utiles. La consigne reste en texte sous l’image. En origami, donner un numéro et un visuel à chaque pli ou retournement utile.
 4. **Contrôler le geste.** Comparer la photo à la consigne et à l’étape précédente. En origami, vérifier quelle face est visible et quelles pointes, poches ou couches restent libres. Ajouter au besoin une flèche sur l’image qui précède le pli avec le repère « Pli suivant ». En peinture, vérifier l’ordre réel des couches et des séchages. En illusion, regarder le résultat de face ou du point prévu et contrôler chaque alignement. Pour un modèle de symétrie, contrôler l’axe, les distances et l’espace laissé à l’élève.
 5. **Intégrer uniquement la série contrôlée.** Nommer les fichiers par activité et numéro d’étape, puis exporter en WebP sous `public/lib/images/acm/`. Associer un texte alternatif à chaque photo et consigner la provenance. Le tableau `stepImages` correspond position par position à `steps`. Quand une flèche aide à comprendre le pli suivant, reprendre les coordonnées et le ratio dans `nextFold`. Garder les prototypes, fichiers de travail et briefs en préparation jusqu’à ce que les images soient prêtes.
 
@@ -54,8 +55,8 @@ Pour l’origami et le carton, une photo du prototype convient si elle permet de
 
 ## Lots de réalisation et réception
 
-1. Réaliser les premières séries sur les thèmes existants et nouveaux. La boîte masu, la rivière dans la brume, la main en relief et la moitié de tête d’animal permettent de vérifier des gestes très différents.
-2. Vérifier la série complète avant l’intégration de chaque fiche. Poursuivre thème par thème en suivant l’ordre des listes. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Le lot « Illusions optiques » est intégré. Les autres fiches d’extension sont spécifiées.
+1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Le lot « Illusions optiques » est intégré et vérifié. Le prochain lot est « Symétrie à compléter ».
+2. Vérifier la série complète avant l’intégration de chaque fiche. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Renseigner le commit d’intégration et les vérifications du thème avant de passer au suivant.
 3. Vérifier le filtre sur un même thème et après un changement de thème. Ouvrir une fiche existante enregistrée, une fiche avancée, une fiche personnalisée en mode Libre et un thème sans activité pour le niveau choisi.
 4. Tester la génération avec `tests/interactive/acm-activities.test.mjs` et `tests/mode-libre/acm.test.mjs`, puis dans le navigateur avec `tests/mode-libre/acm-browser.mjs`. Vérifier deux cartes sur la largeur, la description sous la bonne image, les suites de page et la lisibilité en noir et blanc. Ouvrir le modèle de symétrie sans afficher la moitié à reproduire.
-5. Terminer chaque thème existant avec 20 nouvelles activités avancées. Compléter l’origami avec dix nouveaux pliages simples, pour atteindre 20 fiches à chacun de ses deux niveaux. Ouvrir chaque nouveau thème avec deux fiches de chaque niveau. Vérifier les doublons de technique, de réalisation et d’identifiant.
+5. Vérifier 20 activités simples et 20 avancées par thème, l’unicité des titres et des identifiants, la cohérence de la progression et le lien entre chaque consigne et son image. Valider l’ordre des pages et le résultat avec le matériel annoncé. Consigner les contrôles du lot dans le tableau de suivi.

@@ -1,13 +1,13 @@
-# Inventaire ACM actuel
+# Inventaire des 210 fiches ACM de départ
 
-Catalogue de référence au commit `d6aada172`. Les 210 fiches existantes restent accessibles au niveau Simple lors de l’ajout du sélecteur. Les durées correspondent au temps de travail indiqué dans ClairFLE.
+Catalogue de référence au commit `d6aada172`. Les 210 fiches restent accessibles au niveau Simple. Les durées correspondent au temps de travail indiqué dans ClairFLE. Les ajouts et les demandes de génération par image figurent dans le [catalogue par thème](catalogues/README.md).
 
 | Thème | Fiches actuelles | Nouvelles fiches simples prévues | Nouvelles fiches avancées prévues |
 | --- | ---: | ---: | ---: |
 | Origami | 10 | [10](origami-simple.md) | 20 |
 | Peinture | 20 | 0 | 20 |
-| Collage | 10 | 0 | 20 |
-| Dessin au crayon | 10 | 0 | 20 |
+| Collage | 10 | [10](catalogues/collage.md#simple) | 20 |
+| Dessin au crayon | 10 | [10](catalogues/dessin.md#simple) | 20 |
 | Quilling | 20 | 0 | 20 |
 | Paper layering | 20 | 0 | 20 |
 | Cartes pop-up | 20 | 0 | 20 |
@@ -16,7 +16,7 @@ Catalogue de référence au commit `d6aada172`. Les 210 fiches existantes resten
 | Perspective et espace | 20 | 0 | 20 |
 | Ombrage, volume et lumière | 20 | 0 | 20 |
 | Paysage en papier déchiré | 20 | 0 | 20 |
-| **Total** | **210** | **10** | **240** |
+| **Total** | **210** | **30** | **240** |
 
 ## Origami
 
