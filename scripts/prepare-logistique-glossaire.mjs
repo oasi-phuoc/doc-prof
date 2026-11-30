@@ -22,11 +22,13 @@ if (process.argv.includes('--audit')) {
     .map(({ module, illustrations }) => [module, illustrations]))
   let total = 0
   let photographs = 0
+  let examples = 0
   for (const { module, entries, approvedFor } of glossaries) {
     const rows = registry.get(module)
     if (Object.keys(rows ?? {}).length !== entries.length) throw new Error(`Taille du glossaire différente : ${module}`)
     const used = new Set()
-    let complete = 0
+    let photos = 0
+    let models = 0
     for (const { term } of entries) {
       const figure = rows[term]
       if (!figure?.alt?.trim() || !figure.src.endsWith('.webp') || used.has(figure.src) || !existsSync(root + '/public' + figure.src)) {
@@ -36,13 +38,17 @@ if (process.argv.includes('--audit')) {
         throw new Error(`Image hors du domaine autorisé : ${module} / ${term}`)
       }
       used.add(figure.src)
-      if (/-photo-v\d+\.webp$/.test(figure.src)) complete += 1
+      if (/-photo-v\d+\.webp$/.test(figure.src)) photos += 1
+      if (/-exemple-v\d+\.webp$/.test(figure.src)) models += 1
     }
-    photographs += complete
+    photographs += photos
+    examples += models
     total += entries.length
-    console.log(`${module} · ${complete}/${entries.length} photos`)
+    console.log(models ? `${module} · ${photos + models}/${entries.length} illustrées (${photos} photos, ${models} exemples)`
+      : `${module} · ${photos}/${entries.length} photos`)
   }
-  console.log(`${photographs}/${total} notions en photo · ${total - photographs} à illustrer`)
+  const illustrated = photographs + examples
+  console.log(`${illustrated}/${total} notions illustrées · ${photographs} photos et ${examples} exemples · ${total - illustrated} à illustrer`)
   process.exit(0)
 }
 

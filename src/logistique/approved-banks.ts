@@ -311,6 +311,7 @@ import { costsAndPersonnelPhotos } from './banks/module-702-703-photos-v057'
 import { indicatorsAndProfitabilityPhotos } from './banks/module-704-705-photos-v058'
 import { illustrateLogistiqueInventoryAndFinanceLists } from './banks/inventaire-finances-tableaux-v059'
 import { reviewLogistiqueInventoryAndFinanceWording } from './banks/inventaire-finances-formulations-v060'
+import { identificationExamples } from './banks/module-801-exemples-v061'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -933,6 +934,11 @@ const clearInventoryAndFinanceWordingPublication: LogistiquePublication = {
   units: reviewLogistiqueInventoryAndFinanceWording(illustratedInventoryAndFinanceListsPublication.units),
 }
 
+const illustratedIdentificationPublication: LogistiquePublication = {
+  revision: 'logistique-identification-exemples-v061',
+  units: illustrateLogistiqueModules(clearInventoryAndFinanceWordingPublication.units, identificationExamples),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1073,6 +1079,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedIndicatorsAndProfitabilityPublication,
   illustratedInventoryAndFinanceListsPublication,
   clearInventoryAndFinanceWordingPublication,
+  illustratedIdentificationPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

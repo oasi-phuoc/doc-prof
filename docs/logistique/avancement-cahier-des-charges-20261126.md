@@ -6,11 +6,11 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-inventaire-finances-formulations-v060`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-identification-exemples-v061`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 1 052 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 700 sont complets. | Reprendre au 801. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
+| Illustrations du cours et des glossaires | 1 061 notions sur 1 170 sont illustrées par une photo ou un exemple numérique. Les glossaires des thèmes 100 à 700 et du module 801 sont complets. | Reprendre au 802. Insérer les photos des situations de travail et les exemples numériques précis auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les 14 listes du thème 600 et les huit listes du thème 700 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) et [du thème 700](preparation/700-tableaux-illustres-v059.md) |
 | Français clair des exercices | 6 795 énoncés existent en Normal et FALC en CFC, dont 5 245 utilisables en AFP. Il reste 1 829 énoncés distincts à relire, soit 677 calculs, 680 vérifications et 472 mises en situation. Les modules 102 à 104 et 701 à 705 sont complets. | Reprendre au 803 les 65 calculs restants des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
@@ -327,7 +327,9 @@ La révision `logistique-inventaire-finances-tableaux-v059` ajoute six scènes e
 
 Les 24 PDF de la version finale des 702 à 705 couvrent Complet, Résumé et Glossaire en CFC, en A4 et en double A5. La réserve minimale avant le pied de page est de 39,16 px. Les 44 nouvelles photos ont été vérifiées en WebP de 1 448 × 1 086 px, avec leurs empreintes.
 
-Il reste 118 notions à illustrer. Le thème 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
+La révision `logistique-identification-exemples-v061` complète le module 801 en AFP et CFC avec neuf exemples en WebP au format 4:3. Les six codes imprimés se décodent dans les images finales. Le cours, le résumé et le glossaire montrent notamment les repères QR et Data Matrix, les longueurs GTIN et l’identifiant d’application du SSCC. Les 12 PDF ont été vérifiés dans les deux formats, avec une réserve minimale de 90,58 px. [Registre du 801](preparation/801-illustrations-v005.md)
+
+Il reste 109 notions à illustrer. Le thème 800 en compte 81 et le 900 en compte 28. L’audit compte séparément les photos et les exemples pédagogiques de la publication active.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 

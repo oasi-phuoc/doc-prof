@@ -452,9 +452,9 @@ test('les photos réutilisées conservent une illustration distincte et la défi
   assert.equal(replacements, 17)
 })
 
-test('les nouvelles photos de distribution, d’inventaire et de finances figurent dans le glossaire et les deux versions du cours', () => {
+test('les nouveaux visuels figurent dans le glossaire et les deux versions du cours', () => {
   const historical = 'logistique-transport-combine-illustre-v051'
-  for (const [module, count, diplomas, revision] of [
+  for (const [module, count, diplomas, revision, suffix = '-photo-v014.webp'] of [
     ['611', 9, ['AFP', 'CFC'], 'logistique-preparation-tournees-illustrees-v052'],
     ['612', 7, ['CFC'], 'logistique-preparation-tournees-illustrees-v052'],
     ['613', 17, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
@@ -466,6 +466,7 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
     ['703', 11, ['CFC'], 'logistique-couts-personnel-illustres-v057'],
     ['704', 6, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
     ['705', 10, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
+    ['801', 9, ['AFP', 'CFC'], 'logistique-identification-exemples-v061', '-exemple-v001.webp'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
     const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
@@ -475,14 +476,14 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
     assert.deepEqual(after.map(({ theoryBlock }) => theoryBlock), before.map(({ theoryBlock }) => theoryBlock))
     const figures = after.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
     assert.equal(new Set(figures.map(({ src }) => src)).size, after.length)
-    assert(figures.every(({ src, alt }) => alt.trim() && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
-    const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v014.webp'))
+    assert(figures.every(({ src, alt }) => alt.trim() && /-(?:photo|exemple)-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newPhotos = figures.filter(({ src }) => src.endsWith(suffix))
     assert.equal(newPhotos.length, count, module)
     for (const logistiqueTheoryView of ['complet', 'resume']) {
       const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
       const blocks = getItems(page).map(({ theoryBlock }) => theoryBlock)
       const oldBlocks = getOldItems(page).map(({ theoryBlock }) => theoryBlock)
-      const newRow = (block) => block.kind === 'image-row' && block.cells.some(({ src }) => src.endsWith('-photo-v014.webp'))
+      const newRow = (block) => block.kind === 'image-row' && block.cells.some(({ src }) => src.endsWith(suffix))
       assert.deepEqual(blocks.filter((block) => !newRow(block)), oldBlocks)
       const photosInCourse = blocks.filter(newRow).flatMap(({ cells }) => cells)
       assert.deepEqual(photosInCourse.map(({ src }) => src).sort(), newPhotos.map(({ src }) => src).sort(), module)
