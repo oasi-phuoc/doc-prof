@@ -638,7 +638,7 @@ export function GeneratorPage({
       libreItems?.some((item) => item.libreCorrectionPending) ||
       isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some((item) => item.libreCorrectionPending)))
 
-  async function printAll(includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) {
+  const incompletePrint = (() => {
     function missingPrompt(item: MathItem) {
       if (!item.libreCorrectionPending) return false
       if (item.logistiqueSource || item.logistiqueLocalModule) return !completeLogistiquePrompt(item)
@@ -648,13 +648,35 @@ export function GeneratorPage({
           !parts.some((part) => 't' in part && /\p{L}/u.test(part.t)))
       return !item.prompt?.trim()
     }
-    if (pages.some((page) => pageBlocks(page).some(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => {
-      const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
-        ? societeCoStatements?.some((statement) => !statement.text.trim()) : isTcfSubjectIncomplete(tcfExercise)
-      return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
-        libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
-    }))) {
-      window.alert('Une question ou un support est incomplet. Complétez le contenu concerné avant d’imprimer.')
+    for (const [configIndex, page] of pages.entries()) {
+      const blocks = pageBlocks(page)
+      const exerciseIndex = blocks.findIndex(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => {
+        const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
+          ? societeCoStatements?.some((statement) => !statement.text.trim()) : isTcfSubjectIncomplete(tcfExercise)
+        return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
+          libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
+      })
+      if (exerciseIndex !== -1) {
+        const number = blocks[exerciseIndex]!.exerciseNo ?? exerciseStartIndex(pages, configIndex) + exerciseIndex
+        const message = `Page ${configIndex + 1} · Exercice ${number}. Complétez la question ou le support avant d’imprimer.`
+        return { configIndex, exerciseIndex, message }
+      }
+    }
+  })()
+
+  async function printAll(includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) {
+    if (incompletePrint) {
+      window.alert(incompletePrint.message)
+      const firstSheet = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === incompletePrint.configIndex)
+      if (firstSheet >= 0) {
+        setSheetIndex(firstSheet)
+        setBlockIndex(incompletePrint.exerciseIndex)
+      }
+      if (libreMode) {
+        setLibreView('editor')
+        setFooterPanelOpen(false)
+        requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
+      }
       return
     }
     const studentOnly = correctionsToReview && includesCorrections
@@ -892,6 +914,7 @@ export function GeneratorPage({
     settingsTarget: libreMode ? worksheetSettingsTarget : undefined,
     settingsBlockIndex: safeBlockIndex,
     correctionsToReview,
+    printIssue: incompletePrint?.message,
     downloadActiveTcfAudios: audio.downloadActiveTcfAudios,
     downloadActiveTcmCfrAudios: audio.downloadActiveTcmCfrAudios,
     downloadActiveTcmCscAudios: audio.downloadActiveTcmCscAudios,

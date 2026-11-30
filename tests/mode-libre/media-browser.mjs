@@ -98,6 +98,46 @@ async function verifyPendingCorrection(page) {
   await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
 }
 
+async function verifyIncompleteSubject(page) {
+  const question = page.locator('#activity-editor .tcf-question-editor').nth(1)
+  const statement = question.getByRole('textbox', { name: 'Énoncé', exact: true })
+  const original = await statement.inputValue()
+  await statement.fill('')
+  await button(page, '+ Page').click()
+  const activePage = (number) => page.getByRole('button', { name: `Page ${number}`, exact: true, pressed: true })
+  await activePage(2).waitFor()
+  const blocked = await pdfPages(page)
+  assert.equal(blocked.length, 1)
+  assert.match(blocked[0], /Page 1 · Exercice 1/)
+  assert.doesNotMatch(blocked[0], /Écoutez la question 1/)
+
+  await page.locator('html').evaluate((root) => delete root.dataset.printedSheets)
+  await page.setViewportSize({ width: 390, height: 740 })
+  await button(page.getByRole('group', { name: 'Afficher en mode libre' }), 'Aperçu').click()
+  const alertReady = page.waitForEvent('dialog')
+  const click = button(page, 'Imprimer la fiche et le corrigé').click()
+  const alert = await alertReady
+  const message = alert.message()
+  await alert.dismiss()
+  await click
+  assert.match(message, /Page 1 · Exercice 1/)
+  assert.equal(await page.locator('html').getAttribute('data-printed-sheets'), null)
+  await page.locator('#activity-editor:focus').waitFor({ state: 'attached' })
+  await activePage(1).waitFor()
+  await page.setViewportSize({ width: 1366, height: 900 })
+  assert.equal(await button(page, 'Enregistrer').isEnabled(), true)
+
+  await button(page, 'Page 2').click()
+  await button(page, 'Retirer cette page').click()
+  await activePage(1).waitFor()
+  await statement.fill(original)
+  const restored = await pdfPages(page)
+  assert.equal(restored.length, 1)
+  assert.match(restored[0], /Écoutez la question 2/)
+  await button(question, 'Confirmer le corrigé').click()
+  assert.equal((await pdfPages(page)).length, 2)
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
@@ -273,6 +313,7 @@ try {
     assert.equal(await image.getAttribute('src'), expected)
   }
   await verifyPendingCorrection(reopened)
+  await verifyIncompleteSubject(reopened)
   await otherContext.close()
   if (teacher) {
     const outsider = await createTeacher()

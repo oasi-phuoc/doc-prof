@@ -34,6 +34,7 @@ export type ResultPanelProps = {
   settingsTarget?: HTMLElement | null
   settingsBlockIndex: number
   correctionsToReview?: boolean
+  printIssue?: string
   isTcf: boolean
   isGrammaireExercise?: boolean
   isTcmCfr: boolean
@@ -110,6 +111,7 @@ export function ResultPanel({
   settingsTarget,
   settingsBlockIndex,
   correctionsToReview,
+  printIssue,
   isTcf,
   isGrammaireExercise,
   isTcmCfr,
@@ -392,9 +394,11 @@ export function ResultPanel({
                 <h2>
                   {unavailableLogistique ? 'Contenu à compléter.'
                     : unavailableActivity ? 'Aucun contenu disponible pour cette activité.'
+                    : printIssue ? 'La fiche est incomplète.'
                     : 'Votre activité est prête.'}
                 </h2>
-                {correctionsToReview && <p role="status" className="no-print">Corrigé à vérifier</p>}
+                {printIssue ? <p role="status" className="no-print">{printIssue}</p>
+                  : correctionsToReview && <p role="status" className="no-print">Corrigé à vérifier</p>}
               </div>
               <div className="result-head-actions no-print">
                 <button
@@ -654,7 +658,9 @@ export function ResultPanel({
                 </div>
               </div>
             </div>
-            {printCapture ?? renderPrintSheets(includeCorrections && !correctionsToReview)}
+            {printCapture ?? (printIssue ? <div className="sheet-stage print-only-sheets" aria-hidden>
+              <section className="worksheet-sheet sheet-odd"><p>{printIssue}</p></section>
+            </div> : renderPrintSheets(includeCorrections && !correctionsToReview))}
           </section>
 
   )
