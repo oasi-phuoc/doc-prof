@@ -636,7 +636,7 @@ export function GeneratorPage({
     setLibreView('editor')
     setFooterPanelOpen(false)
     for (let disclosure = field?.closest('details:not([open])'); disclosure;
-      disclosure = disclosure.parentElement?.closest('details:not([open])')) {
+      disclosure = disclosure.parentElement?.closest('details:not([open])') ?? null) {
       disclosure.querySelector<HTMLElement>(':scope > summary')?.click()
     }
     requestAnimationFrame(() => {
