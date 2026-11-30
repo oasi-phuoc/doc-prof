@@ -45,6 +45,22 @@ test('ACM exposes at least twenty distinct activities in each expanded theme', (
   }
 })
 
+test('Optical illusions offer twenty activities per level with a distinct image per step', () => {
+  const activities = catalog.ACM_EXERCISE_TYPES
+    .filter(({ topic }) => topic === 'acm-illusions-optiques')
+    .map(({ id }) => catalog.getAcmActivity(id))
+  assert.equal(activities.length, 40)
+  for (const level of ['simple', 'avance']) {
+    const titles = activities.filter((activity) => activity.level === level).map(({ title }) => title)
+    assert.equal(titles.length, 20, level)
+    assert.equal(new Set(titles).size, titles.length, level)
+  }
+
+  const images = activities.flatMap(({ stepImages }) => stepImages)
+  assert.ok(images.every((image) => 'src' in image))
+  assert.equal(new Set(images.map(({ src }) => src)).size, images.length)
+})
+
 test('ACM keeps each photo or brief paired with its numbered step across worksheet pages', async () => {
   for (const { id, topic } of catalog.ACM_EXERCISE_TYPES) {
     const activity = catalog.getAcmActivity(id)

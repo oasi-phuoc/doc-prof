@@ -1,10 +1,10 @@
 # Nouveaux thèmes ACM
 
-Les onze thèmes proposés ont chacun deux fiches **Simple** et deux fiches **Avancé**. Les durées donnent le temps de travail estimé. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. Les réglages de cadrage, de matériel et d’impression sont dans le [cahier des charges](cahier-des-charges.md).
+Les illusions optiques comptent vingt fiches **Simple** et vingt fiches **Avancé**. Les premiers projets des dix autres thèmes sont décrits ci-dessous. Les durées donnent le temps de travail estimé. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. Les réglages de cadrage, de matériel et d’impression sont dans le [cahier des charges](cahier-des-charges.md).
 
 ## Illusions optiques
 
-Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Les quatre fiches sont intégrées au générateur. Elles contiennent 28 images WebP distinctes, réalisées à partir de tracés originaux pour garder les formes et les mesures d’une étape à l’autre. [Fiches actives](../../src/acm/activities.json)
+Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Les 40 fiches sont intégrées au générateur. Elles contiennent 202 images WebP distinctes, réalisées à partir de tracés originaux pour garder les formes et les mesures d’une étape à l’autre. Le tableau décrit les quatre premières fiches mises en ligne, dont la main en relief. [Fiches actives](../../src/acm/activities.json)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
