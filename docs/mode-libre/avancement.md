@@ -309,6 +309,14 @@ La copie permet de déplacer les pages après les consignes, de modifier les qua
 
 `node --test tests/mode-libre/french-assessment.test.mjs` compare les quatre tests, le tirage après déplacement et les barèmes par compétence. Le parcours `tests/mode-libre/french-assessment-browser.mjs` vérifie le TCF CSC dans Chromium avec un enregistrement API simulé, le PDF et la réouverture de la copie et de l’original.
 
+### Choix des supports et des questions en français
+
+Dans le panneau Libre, un exercice TCF isolé ou une copie personnalisée permet de choisir les pistes de compréhension orale, le texte de compréhension écrite et les sujets de production écrite et orale. La liste **Questions de la banque** permet de cocher les questions du texte ou des pistes lorsque leur format comporte des questions individuelles. Le tirage et les cases à cocher reprennent dans l’ordre de la banque les questions de chaque piste. Six pistes ont été remises dans l’ordre de leur transcription, dont « Choisir entre le tennis et une sortie à vélo » et « Le Train Bleu, restaurant de la Gare de Lyon ».
+
+En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes.
+
 ### Symétries axiales et centrales en A4
 
 Les quatre exercices de symétrie sur repère donnent accès aux sommets, à l’axe ou au centre Ω, à la taille et à la graduation du repère dans le panneau Libre. L’édition au clavier et le placement sur le repère recalculent le sujet et le corrigé. Une valeur hors du repère conserve la dernière figure applicable. Les contrôles avancés restent dans le panneau Libre.

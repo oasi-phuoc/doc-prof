@@ -62,7 +62,11 @@ import { resolveSoutienSelection } from '@/francais/soutien/themes'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
-import { blockItemsForConfig } from './sheet-items'
+import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
+import { applyAudioSlotFromEntry, tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
+import { hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
+import { keepTcfQuestionSettings } from '@/tcf/assessment'
+import { asQcmTextePrefer } from '@/tcf/draw-series'
 
 export type DomainThemeTypeFieldsProps = {
   isJeuxDomain: boolean
@@ -78,7 +82,7 @@ export type DomainThemeTypeFieldsProps = {
   pageIndex: number
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
-  frenchAssessment?: boolean
+  frenchAssessment?: 'standard' | 'custom' | null
   activePage: PageConfig
   changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
@@ -174,6 +178,28 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const visibleTypeChoices = santeLevel
     ? typeChoices.filter((type) => santeActivityLevel(type.id) === santeLevel)
     : typeChoices
+  const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
+  const shownTcf = showTcfBank && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
+  function changeTcfSource(patch: Partial<ExerciseBlock>) {
+    if (libreMode && activeBlock.tcfExercise && !hasTcfLockedQuestions(activeBlock.tcfExercise) &&
+        !window.confirm('Remplacer le support et les modifications de cet exercice ?')) return
+    updatePage(libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
+      tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
+  }
+  function changeTcfAudioSlot(entry: TcfAudioEntry, index: number) {
+    if (shownTcf?.type_exercice !== 'six_courts' && shownTcf?.type_exercice !== 'trois_moyens') return false
+    if (index >= shownTcf.support.audios.length) return false
+    if (activeBlock.tcfExercise?.questions.some(({ audio }) => audio === index + 1) &&
+        !window.confirm('Remplacer cette piste et ses questions modifiées ou verrouillées ?')) return true
+    const current = identifyTcfQuestions(shownTcf)
+    const replacement = applyAudioSlotFromEntry(current, { ...entry,
+      questionPool: entry.questionPool?.map((question) => ({ ...asQcmTextePrefer(question), libreId: crypto.randomUUID() })),
+    }, index)
+    const next = identifyTcfQuestions(replacement)
+    updatePage({ ...keepTcfQuestionSettings(current, next, activeBlock), tcfExercise: next,
+      tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre', tcfQuestionPoints: undefined })
+    return true
+  }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
   const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
@@ -615,37 +641,41 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />
               ) : null}
-              {isTcf && !frenchAssessment && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
+              {showTcfBank && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
                   typeId={activeBlock.exerciseType}
-                  slots={activeBlock.tcfAudioSlots}
+                  slots={shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots}
+                  manual={libreMode}
+                  onPickAudio={libreMode ? changeTcfAudioSlot : undefined}
                   questionCount={activeBlock.tcfQuestionCount}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
-                  onChange={(patch) => updatePage(patch)}
+                  onChange={changeTcfSource}
                 />
               ) : null}
-              {isTcf && !frenchAssessment && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
+              {showTcfBank && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
                 <TcfTaggedExercisePicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
-                  bankId={activeBlock.tcfBankId}
+                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
+                  manual={libreMode}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
                   questionCount={activeBlock.tcfQuestionCount}
-                  onChange={(patch) => updatePage(patch)}
+                  onChange={changeTcfSource}
                 />
               ) : null}
-              {isTcf && !frenchAssessment && !placementTask &&
+              {showTcfBank && !placementTask &&
               tcfCoAudioSlotCount(activeBlock.exerciseType) == null &&
               tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null ? (
                 <TcfBankPicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
                   scenario={activeBlock.tcfScenario}
-                  bankId={activeBlock.tcfBankId}
+                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
                   edited={activeBlock.tcfExercise != null}
-                  onChange={(patch) => updatePage(patch)}
+                  manual={libreMode}
+                  onChange={changeTcfSource}
                 />
               ) : null}
               {activePage.domain === 'acm' ||

@@ -130,6 +130,8 @@ export function TcfCoAudioSlotsPicker({
   slots,
   questionCount,
   pickMode = 'aleatoire',
+  manual = false,
+  onPickAudio,
   onChange,
 }: {
   typeId: string
@@ -139,6 +141,8 @@ export function TcfCoAudioSlotsPicker({
   questionCount?: number
   /** Défaut Aléatoire : tirage selon le tag ; Libre : menus filtrés sur ce tag. */
   pickMode?: 'aleatoire' | 'libre'
+  manual?: boolean
+  onPickAudio?: (entry: TcfAudioEntry, index: number) => boolean
   onChange: (patch: {
     tcfAudioSlots?: Array<string | undefined>
     tcfQuestionCount?: number
@@ -153,16 +157,19 @@ export function TcfCoAudioSlotsPicker({
   const level = sameLevel ? niveau : undefined
   const pool = useMemo(() => (kind ? poolForKind(kind, level) : []), [kind, level])
   const groups = useMemo(() => groupByScenario(pool), [pool])
-  const isLibre = pickMode === 'libre'
+  const isLibre = manual || pickMode === 'libre'
 
   if (!kind || !slotCount || pool.length === 0) return null
 
   const current = Array.from({ length: slotCount }, (_, i) => resolveTcfAudioReference(slots?.[i]) ?? '')
 
   const setSlot = (index: number, value: string) => {
+    const entry = pool.find(({ audio }) => audio === value)
+    if (entry && onPickAudio?.(entry, index)) return
     const next = [...current]
     next[index] = value
     onChange({
+      tcfAudioPickMode: 'libre',
       tcfAudioSlots: next.map((v) => v || undefined),
       tcfExercise: undefined,
       tcfBankId: undefined,
@@ -172,7 +179,7 @@ export function TcfCoAudioSlotsPicker({
 
   return (
     <div className="quad-libre-block tcf-editor tcf-co-audio-slots">
-      <div className="mode-toggle-block">
+      {!manual && <div className="mode-toggle-block">
         <b>Exercice</b>
         <div className="mode-toggle" role="group" aria-label="Tirage des audios : aléatoire ou libre">
           <button
@@ -212,13 +219,14 @@ export function TcfCoAudioSlotsPicker({
             ? `Choix parmi les audios tagués « ${kind} ».`
             : `Tirage automatique parmi les audios tagués « ${kind} ».`}
         </small>
-      </div>
+      </div>}
       {isLibre
         ? current.map((value, i) => (
             <label className="tcf-field" key={`audio-slot-${i}`}>
               <span>{slotLabel(kind, slotCount, i)}</span>
               <select
                 className="pill-input"
+                aria-label={slotLabel(kind, slotCount, i)}
                 value={value}
                 onChange={(event) => setSlot(i, event.target.value)}
               >
@@ -226,8 +234,10 @@ export function TcfCoAudioSlotsPicker({
                 {groups.map((g) => (
                   <optgroup key={g.id} label={g.label}>
                     {g.items.map((entry) => (
-                      <option key={entry.audio} value={entry.audio} disabled={kind === 'scenario' && current.some((path, slot) => {
+                      <option key={entry.audio} value={entry.audio} disabled={current.some((path, slot) => {
                         if (slot === i || !path) return false
+                        if (path === entry.audio) return true
+                        if (kind !== 'scenario') return false
                         const other = pool.find((candidate) => candidate.audio === path)?.scenarioScene
                         return !!other && (other.image === entry.scenarioScene?.image || other.sceneKey === entry.scenarioScene?.sceneKey)
                       })}>
@@ -240,7 +250,7 @@ export function TcfCoAudioSlotsPicker({
             </label>
           ))
         : null}
-      {kind === 'long' ? (
+      {kind === 'long' && !manual ? (
         <label className="tcf-field">
           <span>Nombre de questions</span>
           <input

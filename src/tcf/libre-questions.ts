@@ -1,4 +1,4 @@
-import { tcfQuestionKey } from './ce-questions'
+import { tcfBankQuestionKey, tcfQuestionKey } from './ce-questions'
 import { TCF_QCM_MAX, TCF_QCM_MIN } from './templates'
 import type { TcfExercise, TcfQuestion } from './types'
 import { validateTcfExercise } from './validate'
@@ -7,12 +7,14 @@ export function identifyTcfQuestions(exercise: TcfExercise, source?: TcfExercise
   const sourceKeys = new Set(source?.questions.map(tcfQuestionKey))
   const used = new Set(exercise.questions.flatMap(({ libreId }) => libreId ? [libreId] : []))
   const questions = exercise.questions.map((question, index) => {
-    if (question.libreId) return question
+    const sourceKey = !question.libreSourceKey && sourceKeys.has(tcfQuestionKey(question))
+      ? tcfBankQuestionKey(question)
+      : undefined
+    if (question.libreId) return sourceKey ? { ...question, libreSourceKey: sourceKey } : question
     let libreId = `question-${index + 1}`
     while (used.has(libreId)) libreId += '-b'
     used.add(libreId)
-    const key = tcfQuestionKey(question)
-    return { ...question, libreId, ...(sourceKeys.has(key) ? { libreSourceKey: key } : {}) }
+    return { ...question, libreId, ...(sourceKey ? { libreSourceKey: sourceKey } : {}) }
   })
   return { ...exercise, questions }
 }

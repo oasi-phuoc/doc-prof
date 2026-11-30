@@ -348,7 +348,7 @@ export function usePageConfig({
         if (patch.exerciseGapPx !== undefined && Object.keys(patch).length === 1) {
           return { ...page, exerciseGapPx: patch.exerciseGapPx, extraBlocks: page.extraBlocks?.map((block) => ({ ...block, exerciseGapPx: undefined })) }
         }
-        const clearFormModes = patch.tcfExercise != null && !preserveTcfFormModes
+        const clearFormModes = patch.tcfExercise != null && !preserveTcfFormModes && !Object.hasOwn(patch, 'tcfFormModes')
         const mergedBlock = setPageBlock(page, safeBlockIndex, clearFormModes ? { ...patch, tcfFormModes: undefined } : patch)
         const merged = clearFormModes ? { ...mergedBlock, tcfFormModes: undefined } : mergedBlock
         const nextBlock = pageBlocks(merged)[safeBlockIndex] ?? blockFromPage(merged)

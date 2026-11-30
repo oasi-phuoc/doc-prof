@@ -43,6 +43,9 @@ import { societeExerciseForType } from '@/societe/generate'
 import { listeningStatements } from '@/societe/ecoute'
 import { isSocieteVocabType } from '@/societe/types'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
+import { defaultGrammarCoLevel, grammarCoEntries } from '@/grammaire/exercises/co-bank'
+import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
+import { grammarCutIds, grammarRequestKey } from '@/grammaire/curriculum/generate'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
 import { SelectBox } from './SelectBox'
@@ -278,6 +281,11 @@ export function LibreActivityEditor({
     listeningStatements(activeBlock.exerciseType.slice('societe-'.length, -'-co'.length)) : undefined
   const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
+  const grammarAudioTheme = isGrammaireExercise ? grammarCoThemeForType(activeBlock.exerciseType) : undefined
+  const grammarAudioBank = grammarAudioTheme
+    ? grammarCoEntries(grammarAudioTheme.id, activeBlock.grammarCoLevel ?? defaultGrammarCoLevel(grammarAudioTheme.id)).find(
+      ({ exercise }) => exercise.id === (activeBlock.tcfExercise?.id ?? renderedExercise?.id ?? activeBlock.grammarCoAudioId),
+    )?.exercise : undefined
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
     ?.items[0]?.grammarScenarioStage ?? 0
   const stage = scenario?.stages[stageIndex]
@@ -703,7 +711,20 @@ export function LibreActivityEditor({
         <GrammarEditor key={arithmeticId} selection={grammarSelection} activityId={arithmeticId}
           fields={transientFields} writeField={onTransientField}
           onRegenerate={grammarCanRegenerate ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined}
-          onChange={(grammarSnapshot) => updatePage({ grammarSnapshot, libreItems: undefined, libreInstruction: undefined })} />
+          onChange={(grammarSnapshot) => {
+            const reading = grammarSnapshot.presentation === 'document-set'
+            if (!reading && grammarSnapshot.questions.length === activeBlock.count) {
+              updatePage({ grammarSnapshot, libreItems: undefined, libreInstruction: undefined })
+              return
+            }
+            const amount = reading ? { grammarDocumentCount: grammarSnapshot.questions.length } : { count: grammarSnapshot.questions.length }
+            const cutIds = grammarCutIds(grammarSnapshot)
+            updatePage({ ...amount,
+              grammarSnapshot: { ...grammarSnapshot, requestKey: grammarRequestKey({ ...activeBlock, ...amount }) },
+              grammarPageBreakAfterQuestionIds: activeBlock.grammarPageBreakAfterQuestionIds?.filter((id) => cutIds.has(id)),
+              libreItems: undefined, libreInstruction: undefined,
+            })
+          }} />
       ) : isGrammaireExercise && !grammarWordVocab && !scenario ? (
         <TcfExerciseEditor
           variant="grammaire"
@@ -713,6 +734,7 @@ export function LibreActivityEditor({
           niveau={tcfNiveau}
           typeId={activeBlock.exerciseType}
           exercise={activeBlock.tcfExercise}
+          questionBank={grammarAudioBank}
           fallbackExercise={
             renderedExercise ?? tcfSupportExercise(activeSheet?.blocks[safeBlockIndex]?.items)
           }

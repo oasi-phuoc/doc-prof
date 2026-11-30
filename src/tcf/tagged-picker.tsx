@@ -64,6 +64,7 @@ export function TcfTaggedExercisePicker({
   niveau,
   bankId,
   pickMode = 'aleatoire',
+  manual = false,
   questionCount,
   onChange,
 }: {
@@ -71,6 +72,7 @@ export function TcfTaggedExercisePicker({
   niveau: TcfNiveau
   bankId?: string
   pickMode?: 'aleatoire' | 'libre'
+  manual?: boolean
   questionCount?: number
   onChange: (patch: {
     tcfBankId?: string | undefined
@@ -94,7 +96,9 @@ export function TcfTaggedExercisePicker({
     )
   }, [slot, kind, niveau])
   const labels = useMemo(() => tcfExerciseLabels(pool), [pool])
-  const isLibre = pickMode === 'libre'
+  const isLibre = manual || pickMode === 'libre'
+  const sourceLabel = kind?.competence === 'CE' ? (manual ? 'Texte de la banque' : 'Texte')
+    : manual ? 'Sujet de production écrite' : 'Exercice'
   const bankCap = useMemo(() => {
     if (kind?.competence !== 'CE') return 0
     if (bankId) {
@@ -119,7 +123,7 @@ export function TcfTaggedExercisePicker({
 
   return (
     <div className="quad-libre-block tcf-editor tcf-tagged-picker">
-      <div className="mode-toggle-block">
+      {!manual && <div className="mode-toggle-block">
         <b>Exercice</b>
         <div className="mode-toggle" role="group" aria-label="Tirage : aléatoire ou libre">
           <button
@@ -158,15 +162,17 @@ export function TcfTaggedExercisePicker({
             ? `Choix parmi les textes tagués « ${tagsLabel(kind.tags)} ».`
             : `Tirage automatique parmi les textes tagués « ${tagsLabel(kind.tags)} ».`}
         </small>
-      </div>
+      </div>}
       {isLibre ? (
         <label className="tcf-field">
-          <span>{kind.competence === 'CE' ? 'Texte' : 'Exercice'}</span>
+          <span>{sourceLabel}</span>
           <select
             className="pill-input"
+            aria-label={sourceLabel}
             value={bankId ?? ''}
             onChange={(event) =>
               onChange({
+                tcfAudioPickMode: 'libre',
                 tcfBankId: event.target.value || undefined,
                 tcfExercise: undefined,
                 contentSeed: Date.now() % 1_000_000_000,
@@ -182,7 +188,7 @@ export function TcfTaggedExercisePicker({
           </select>
         </label>
       ) : null}
-      {kind.competence === 'CE' && bankCap > 0 ? (
+      {kind.competence === 'CE' && bankCap > 0 && !manual ? (
         <label className="tcf-field">
           <span>Nombre de questions</span>
           <input

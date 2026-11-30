@@ -192,6 +192,9 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
       {p.onCopyAssessment && <button type="button" className="button small secondary" onClick={p.onCopyAssessment}>
         Créer une copie personnalisée
       </button>}
+      {p.onCopyAssessment && p.frenchAssessment === 'standard' && <small className="muted">
+        Créez une copie pour choisir les supports et les questions du test.
+      </small>}
       <PageStructureTabs
         worksheets={p.worksheets}
         pages={p.pages}
@@ -226,7 +229,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           pageIndex={p.pageIndex}
           isTpmLike={p.isTpmLike}
           mathAssessment={p.mathAssessment}
-          frenchAssessment={Boolean(p.frenchAssessment)}
+          frenchAssessment={p.frenchAssessment}
           activePage={p.activePage}
           changeDomain={p.changeDomain}
           allowedDomains={p.allowedDomains}
