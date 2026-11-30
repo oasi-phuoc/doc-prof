@@ -580,6 +580,7 @@ test('les projets illustrent les notions et les tableaux dans les deux versions 
 test('les nouvelles listes illustrées conservent le texte et placent les visuels près des puces', () => {
   for (const [beforeRevision, afterRevision, count] of [
     ['logistique-projets-illustres-v067', 'logistique-fondations-tableaux-v068', 12],
+    ['logistique-fondations-tableaux-v068', 'logistique-service-client-tableaux-v069', 15],
   ]) {
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
@@ -601,8 +602,12 @@ test('les nouvelles listes illustrées conservent le texte et placent les visuel
             assert(caption && alt && description && src.endsWith('.webp') && existsSync(root + '/public' + src), src)
           }
           if (field === 'blocks') {
-            assert.equal(unit.blocks[unit.blocks.indexOf(block) - 1].kind, 'list')
-            lists++
+            const before = unit.blocks[unit.blocks.indexOf(block) - 1]
+            if (before.kind === 'list') lists++
+            else {
+              assert(added.includes(before))
+              assert.equal(block.label, `${before.label}, suite`)
+            }
           }
         }
       }

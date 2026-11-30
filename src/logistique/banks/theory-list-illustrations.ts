@@ -38,6 +38,15 @@ export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plan
     return { src: figure.src, alt: figure.alt, caption, description }
   }
 
+  function tables(heading: string, label: string, figures: Illustration[]): TheoryPhotoTable[] {
+    const cells = figures.map(cell)
+    const result: TheoryPhotoTable[] = []
+    for (let start = 0; start < cells.length; start += 3) {
+      result.push([heading, start === 0 ? label : `${label}, suite`, ...cells.slice(start, start + 3)])
+    }
+    return result
+  }
+
   return units.map(unit => {
     const plan = plans[unit.module]
     if (!plan || unit.kind !== 'theorie') return unit
@@ -51,12 +60,14 @@ export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plan
 
       index++
       const [, , label, ...figures] = next
-      return [block, { kind: 'image-row', label, caption: label, cells: figures.map(cell) }]
+      return [block, ...tables(heading, label, figures).map(([, title, ...cells]) => ({
+        kind: 'image-row' as const, label: title, caption: title, cells,
+      }))]
     })
     if (index !== plan.length) throw new Error(`Liste à illustrer introuvable dans le module ${unit.module} · ${plan[index]?.[0]}`)
 
     const summary = plan.flatMap<TheoryPhotoTable>(([, summaryHeading, label, ...figures]) =>
-      summaryHeading ? [[summaryHeading, label, ...figures.map(cell)]] : [])
+      summaryHeading ? tables(summaryHeading, label, figures) : [])
     return {
       ...unit, revision: `${unit.module}-${revision}`, blocks,
       summaryBlocks: unit.summaryBlocks && addLogistiqueTheoryPhotoRows(unit.summaryBlocks, summary),

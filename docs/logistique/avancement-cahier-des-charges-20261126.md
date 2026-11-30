@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-fondations-tableaux-v068`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-service-client-tableaux-v069`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | Les 1 170 notions des neuf thèmes sont illustrées, avec 1 098 photos et 72 exemples pédagogiques. | Conserver les registres d’illustrations pour les prochaines mises à jour. [Détail des glossaires](#glossaires-illustrés) |
-| Théorie illustrée par chapitre | Les 12 listes du thème 100 ont été illustrées en AFP et CFC. Les tableaux des thèmes 600 à 900 sont en place. Les modules 105, 405 et 408 proposent aussi des comparaisons illustrées. | Revoir les 42 listes encore ouvertes. Le thème 200 en compte 15, le 300 en compte 16 et le 400 en compte 11. Reprendre au module 202. [Tableaux du thème 100](preparation/100-tableaux-illustres-v068.md) |
+| Théorie illustrée par chapitre | Les 12 listes restantes du thème 100 et les 15 du thème 200 sont illustrées en AFP et CFC. Les tableaux des thèmes 600 à 900 sont en place. | Revoir les 27 listes encore ouvertes. Le thème 300 en compte 16 et le 400 en compte 11. Reprendre au module 301. [Tableaux du thème 100](preparation/100-tableaux-illustres-v068.md) et [du thème 200](preparation/200-tableaux-illustres-v069.md) |
 | Français clair des exercices | 7 013 énoncés existent en Normal et FALC en CFC, dont 5 347 utilisables en AFP. Il reste 1 611 énoncés distincts à relire, soit 594 calculs, 598 vérifications et 419 mises en situation. La relecture est complète pour les modules 102 à 104 et pour les thèmes 700 à 900. | Reprendre au module 105 les énoncés des thèmes 100 à 600 encore ouverts. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -159,6 +159,8 @@ Les 80 modules CFC et 63 modules AFP ont chacun un cours **Complet** et un **Ré
 ## Relecture des illustrations par chapitre
 
 Le thème 100 reprend 12 listes dans sept modules. Les photographies du glossaire et dix exemples pédagogiques montrent notamment les trois échelles de la logistique, le traitement des déchets, le suivi d’un objectif environnemental et le parcours des marchandises. Les 56 rendus AFP et CFC sur le cours et le résumé passent en A4 et en double A5, dont 14 PDF exportés. La réserve minimale est de 29,08 px. [Registre du thème 100](preparation/100-tableaux-illustres-v068.md)
+
+Le thème 200 reprend 15 listes dans huit modules. Quatorze exemples originaux et les photos du glossaire illustrent notamment la tenue, la fenêtre de Johari, les formes de marché, les annonces, le modèle AIDA et le conseil au comptoir. Les 64 rendus AFP et CFC sur le cours et le résumé passent en A4 et en double A5, dont 16 PDF exportés. La réserve minimale est de 50,73 px. [Registre du thème 200](preparation/200-tableaux-illustres-v069.md)
 
 Le passage de contrôle réexamine les chapitres du cours complet et du résumé pour ajouter des vues qui manquaient. Les tableaux d’images gardent les légendes et les dates en texte sous les images. Les scènes historiques sont des reconstitutions.
 

@@ -320,6 +320,7 @@ import { reviewLogistiqueComputingWording } from './banks/informatique-formulati
 import { reviewLogistiqueProjectWording } from './banks/projets-formulations-v066'
 import { illustrateLogistiqueProjects } from './banks/modules-901-902-visuels-v067'
 import { foundationListIllustrations } from './banks/fondations-listes-illustrees-v068'
+import { serviceListIllustrations } from './banks/service-client-listes-illustrees-v069'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -986,6 +987,11 @@ const illustratedFoundationListsPublication: LogistiquePublication = {
   units: illustrateLogistiqueLists(illustratedProjectsPublication.units, foundationListIllustrations, 'v068'),
 }
 
+const illustratedServiceListsPublication: LogistiquePublication = {
+  revision: 'logistique-service-client-tableaux-v069',
+  units: illustrateLogistiqueLists(illustratedFoundationListsPublication.units, serviceListIllustrations, 'v069'),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1134,6 +1140,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearProjectWordingPublication,
   illustratedProjectsPublication,
   illustratedFoundationListsPublication,
+  illustratedServiceListsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
