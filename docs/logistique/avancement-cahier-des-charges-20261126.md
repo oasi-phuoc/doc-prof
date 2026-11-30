@@ -6,13 +6,13 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-inventaire-finances-tableaux-v059`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-inventaire-finances-formulations-v060`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | 1 052 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 700 sont complets. | Reprendre au 801. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les 14 listes du thème 600 et les huit listes du thème 700 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) et [du thème 700](preparation/700-tableaux-illustres-v059.md) |
-| Français clair des exercices | 6 665 énoncés existent en Normal et FALC en CFC, dont 5 221 utilisables en AFP. Il reste 1 959 énoncés distincts à relire, soit 747 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Reprendre au 702 les 97 derniers calculs des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
+| Français clair des exercices | 6 795 énoncés existent en Normal et FALC en CFC, dont 5 245 utilisables en AFP. Il reste 1 829 énoncés distincts à relire, soit 677 calculs, 680 vérifications et 472 mises en situation. Les modules 102 à 104 et 701 à 705 sont complets. | Reprendre au 803 les 65 calculs restants des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
 | Résumés du cours complet | À reprendre en dernière tâche. | Reprendre chaque paragraphe dans l’ordre, résumer l’idée essentielle et garder les termes techniques exacts, les sigles et les valeurs utiles. Vérifier la correspondance pour chaque module AFP et CFC. [Exigence dans le cahier des charges](cahier-des-charges.md#131-dernière-tâche--refaire-les-résumés-de-théorie) |
@@ -325,6 +325,8 @@ La révision `logistique-indicateurs-rentabilite-illustres-v058` ajoute 16 photo
 
 La révision `logistique-inventaire-finances-tableaux-v059` ajoute six scènes et réutilise des photos auprès des listes du thème 700. Les tableaux montrent notamment les relevés de stock, les dépenses fixes et variables, l’entretien, les pertes et le point de commande. [Registre des tableaux](preparation/700-tableaux-illustres-v059.md)
 
+Les 24 PDF de la version finale des 702 à 705 couvrent Complet, Résumé et Glossaire en CFC, en A4 et en double A5. La réserve minimale avant le pied de page est de 39,16 px. Les 44 nouvelles photos ont été vérifiées en WebP de 1 448 × 1 086 px, avec leurs empreintes.
+
 Il reste 118 notions à illustrer. Le thème 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
@@ -578,7 +580,11 @@ La révision `logistique-mesures-formulations-v048` ajoute 15 formulations FALC 
 
 Les 16 PDF élève et corrigé passent en A4 et en double A5, avec une réserve minimale de 29,92 px. Les 67 tests de génération et les vérifications TypeScript passent.
 
-Avec les cinq QCM illustrés et ces 15 calculs, le total atteint 6 665 exercices à deux formulations en CFC et 5 221 en AFP. La relecture des 1 959 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
+La révision `logistique-inventaire-finances-formulations-v060` termine le thème 700. Elle ajoute une formulation FALC aux 130 derniers énoncés, dont 24 disponibles en AFP. Le lot couvre 70 calculs, 37 vérifications et 23 mises en situation. Il clarifie aussi six sous-questions sur la correction d’un relevé et la lecture d’un graphique d’inventaire. Les données, les droits par diplôme, les choix et les corrigés sont conservés. [Formulations du thème 700](../../src/logistique/banks/inventaire-finances-formulations-v060.ts)
+
+Les 72 tests de génération et les vérifications TypeScript passent. Chromium valide le français clair proposé par défaut en AFP et le passage de Normal à FALC puis à Normal en CFC. Les 14 exports avec corrigé couvrent les cinq modules en A4 et en double A5, avec une réserve minimale de 48,77 px.
+
+Le total atteint 6 795 exercices à deux formulations en CFC et 5 245 en AFP. La relecture des 1 829 autres exercices reste ouverte. Les deux formulations d’un exercice comptent pour une seule unité. Les trames d’histoire suivie et les formats encore ouverts figurent dans les lots L1c à L1f.
 
 ## Commandes
 

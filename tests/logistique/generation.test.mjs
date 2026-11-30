@@ -1022,7 +1022,7 @@ test('les documents professionnels gardent leurs sous-questions et leur corrigé
     const incomplete = { ...unit.table, questions: unit.table.questions.slice(0, 2) }
     assert.equal(validLogistiqueExerciseTable(incomplete), false)
     for (const diploma of unit.approvedFor) {
-      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation }
+      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation, logistiqueWordingMode: 'normal' }
       const worksheet = buildPage(page, 25)
       const [item] = worksheet.items
       assert.deepEqual(item.logistiqueTable, unit.table)
@@ -1316,6 +1316,38 @@ test('les formulations relues gardent les données, le corrigé et les droits de
   }
 })
 
+test('les formulations du thème 700 couvrent les deux diplômes et gardent les données et corrigés', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-inventaire-finances-tableaux-v059')
+  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-inventaire-finances-formulations-v060')
+  const before = new Map(previous.units.map((unit) => [unit.id, unit]))
+  const rewritten = current.units.filter((unit) => unit !== before.get(unit.id))
+  const numbers = (text) => (text.match(/[−-]?\d+(?:[’'.,]\d+)*/g) ?? []).sort()
+  assert.equal(rewritten.length, 130)
+  assert.equal(rewritten.filter(({ approvedFor }) => approvedFor.includes('AFP')).length, 24)
+  let reviewedSubquestions = 0
+  for (const unit of rewritten) {
+    const old = before.get(unit.id)
+    const { wording, ...unchanged } = unit
+    assert(unit.module.startsWith('7') && !old.wording, unit.id)
+    assert.equal(wording.normal, old.prompt, unit.id)
+    assert.notEqual(wording.falc, old.prompt, unit.id)
+    assert.deepEqual(numbers(wording.falc), numbers(old.prompt), unit.id)
+    if (unit.table !== old.table) {
+      const questions = unit.table.questions.map(({ wording, ...question }, index) => {
+        assert.equal(wording.normal, old.table.questions[index].prompt, unit.id)
+        assert.notEqual(wording.falc, wording.normal, unit.id)
+        assert.deepEqual(numbers(wording.falc), numbers(wording.normal), unit.id)
+        reviewedSubquestions++
+        return question
+      })
+      unchanged.table = { ...unchanged.table, questions }
+    }
+    assert.deepEqual(unchanged, old, unit.id)
+  }
+  assert.equal(reviewedSubquestions, 6)
+  assert(current.units.filter((unit) => unit.module.startsWith('7') && 'prompt' in unit).every((unit) => unit.wording))
+})
+
 test('la relecture des calculs corrige les répétitions sans modifier le lot déjà relu', () => {
   const earlier = logistiquePublications.find(({ revision }) => revision === 'logistique-formulations-v025')
   const current = logistiquePublications.find(({ revision }) => revision === 'logistique-calculs-formulations-v026')
@@ -1430,7 +1462,7 @@ test('les deux présentations de graphiques gardent les valeurs, les repères et
     assert(!validLogistiqueExerciseTable({ ...unit.table, rows: [['A', '12'], ['A', '5']] }))
     assert(!validLogistiqueExerciseTable({ ...unit.table, rows: [['A', '-1'], ['B', '5']] }))
     for (const diploma of unit.approvedFor) {
-      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation }
+      const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation, logistiqueWordingMode: 'normal' }
       const [item] = buildPage(page, 30).items
       assert.deepEqual(item.logistiqueTable, unit.table)
       assert(reviewableLogistiqueAnswer(item))
