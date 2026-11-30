@@ -464,6 +464,8 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
     ['701', 9, ['AFP', 'CFC'], 'logistique-inventaire-illustre-v056'],
     ['702', 11, ['CFC'], 'logistique-couts-personnel-illustres-v057'],
     ['703', 11, ['CFC'], 'logistique-couts-personnel-illustres-v057'],
+    ['704', 6, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
+    ['705', 10, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
     const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
@@ -486,39 +488,44 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
       assert.deepEqual(photosInCourse.map(({ src }) => src).sort(), newPhotos.map(({ src }) => src).sort(), module)
     }
   }
-  for (const module of ['612', '702', '703']) {
+  for (const module of ['612', '702', '703', '704', '705']) {
     assert.deepEqual(generateLogistique(config('AFP', module, 'glossaire'), 9).items, [])
   }
 })
 
-test('les listes du cours Distribution ont un tableau illustré dans leur section', () => {
-  const historical = logistiquePublications.find(({ revision }) => revision === 'logistique-tri-distribution-illustres-v054')
-  const illustrated = logistiquePublications.find(({ revision }) => revision === 'logistique-distribution-tableaux-illustres-v055')
-  let lists = 0
-  for (const unit of illustrated.units.filter((item) => item.kind === 'theorie' && item.module.startsWith('6'))) {
-    const previous = historical.units.find(({ id }) => id === unit.id)
-    for (const field of ['blocks', 'summaryBlocks']) {
-      const nonTable = (block) => block.kind !== 'image-row'
-      assert.deepEqual(unit[field].filter(nonTable), previous[field].filter(nonTable), `${unit.module} ${field}`)
-    }
-    let heading = ''
-    const illustratedSections = new Set()
-    const listSections = []
-    for (const block of unit.blocks) {
-      if (block.kind === 'heading') heading = block.text
-      if (block.kind === 'list') listSections.push(heading)
-      if (block.kind === 'image-row') {
-        illustratedSections.add(heading)
-        assert(block.cells.length >= 1 && block.cells.length <= 3)
-        for (const { src, alt, description } of block.cells) {
-          assert(alt && description && existsSync(root + '/public' + src), src)
+test('les listes des cours Distribution et Inventaire et finances ont un tableau illustré dans leur section', () => {
+  for (const [theme, beforeRevision, afterRevision, expected] of [
+    ['6', 'logistique-tri-distribution-illustres-v054', 'logistique-distribution-tableaux-illustres-v055', 14],
+    ['7', 'logistique-indicateurs-rentabilite-illustres-v058', 'logistique-inventaire-finances-tableaux-v059', 8],
+  ]) {
+    const historical = logistiquePublications.find(({ revision }) => revision === beforeRevision)
+    const illustrated = logistiquePublications.find(({ revision }) => revision === afterRevision)
+    let lists = 0
+    for (const unit of illustrated.units.filter((item) => item.kind === 'theorie' && item.module.startsWith(theme))) {
+      const previous = historical.units.find(({ id }) => id === unit.id)
+      for (const field of ['blocks', 'summaryBlocks']) {
+        const nonTable = (block) => block.kind !== 'image-row'
+        assert.deepEqual(unit[field].filter(nonTable), previous[field].filter(nonTable), `${unit.module} ${field}`)
+      }
+      let heading = ''
+      const illustratedSections = new Set()
+      const listSections = []
+      for (const block of unit.blocks) {
+        if (block.kind === 'heading') heading = block.text
+        if (block.kind === 'list') listSections.push(heading)
+        if (block.kind === 'image-row') {
+          illustratedSections.add(heading)
+          assert(block.cells.length >= 1 && block.cells.length <= 3)
+          for (const { src, alt, description } of block.cells) {
+            assert(alt && description && existsSync(root + '/public' + src), src)
+          }
         }
       }
+      lists += listSections.length
+      for (const section of listSections) assert(illustratedSections.has(section), `${unit.module} ${section}`)
     }
-    lists += listSections.length
-    for (const section of listSections) assert(illustratedSections.has(section), `${unit.module} ${section}`)
+    assert.equal(lists, expected)
   }
-  assert.equal(lists, 14)
 })
 
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {

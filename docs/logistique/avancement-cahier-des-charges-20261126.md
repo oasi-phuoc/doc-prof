@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-couts-personnel-illustres-v057`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-inventaire-finances-tableaux-v059`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 1 036 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 600 et des modules 701 à 703 sont complets. | Reprendre au 704. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
-| Théorie illustrée par chapitre | Les 14 listes repérées dans les cours du thème 600 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) |
+| Illustrations du cours et des glossaires | 1 052 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 700 sont complets. | Reprendre au 801. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
+| Théorie illustrée par chapitre | Les 14 listes du thème 600 et les huit listes du thème 700 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) et [du thème 700](preparation/700-tableaux-illustres-v059.md) |
 | Français clair des exercices | 6 665 énoncés existent en Normal et FALC en CFC, dont 5 221 utilisables en AFP. Il reste 1 959 énoncés distincts à relire, soit 747 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Reprendre au 702 les 97 derniers calculs des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -321,7 +321,11 @@ La révision `logistique-couts-personnel-illustres-v057` complète les modules 7
 
 Les 12 PDF des 702 et 703 couvrent Complet, Résumé et Glossaire en A4 et en double A5. La réserve minimale mesurée est de 39,16 px.
 
-Il reste 134 notions à illustrer. Le thème 700 en compte 16 dans les modules 704 et 705, le 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
+La révision `logistique-indicateurs-rentabilite-illustres-v058` ajoute 16 photos aux 704 et 705 en CFC. Le cours complet, le résumé et les glossaires les utilisent pour expliquer notamment la rotation, la couverture, le taux d’erreur, le résultat, le seuil d’équilibre et le taux de possession. Les 60 notions des modules 701 à 705 ont une photo. [Registre du 704](preparation/704-illustrations-v004.md) et [registre du 705](preparation/705-illustrations-v004.md).
+
+La révision `logistique-inventaire-finances-tableaux-v059` ajoute six scènes et réutilise des photos auprès des listes du thème 700. Les tableaux montrent notamment les relevés de stock, les dépenses fixes et variables, l’entretien, les pertes et le point de commande. [Registre des tableaux](preparation/700-tableaux-illustres-v059.md)
+
+Il reste 118 notions à illustrer. Le thème 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 
