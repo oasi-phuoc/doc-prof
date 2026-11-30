@@ -330,7 +330,9 @@ test('les palettes spéciales et les formes de stockage ont des vues propres dan
       const figures = (cfg) => generateLogistique(cfg, 7).items.flatMap(({ theoryBlock }) =>
         theoryBlock.kind === 'image-row' ? theoryBlock.cells : theoryBlock.kind === 'image' ? [theoryBlock] : [])
       const current = figures(page).filter(({ src }) => matches(src))
-      assert.equal(current.length, count)
+      const reviewed = figures({ ...page, logistiqueBankRevision: 'logistique-service-client-tableaux-v069' }).filter(({ src }) => matches(src))
+      assert.equal(reviewed.length, count)
+      assert(reviewed.every(({ src, caption }) => current.some(figure => figure.src === src && figure.caption === caption)))
       assert(current.every(({ src, alt, caption }) => alt && caption && existsSync(root + '/public' + src)))
       const legacy = figures({ ...page, logistiqueBankRevision: 'logistique-tableaux-v007' })
       assert(legacy.every(({ src }) => !matches(src)))
@@ -581,6 +583,7 @@ test('les nouvelles listes illustrées conservent le texte et placent les visuel
   for (const [beforeRevision, afterRevision, count] of [
     ['logistique-projets-illustres-v067', 'logistique-fondations-tableaux-v068', 12],
     ['logistique-fondations-tableaux-v068', 'logistique-service-client-tableaux-v069', 15],
+    ['logistique-service-client-tableaux-v069', 'logistique-approvisionnement-tableaux-v070', 16],
   ]) {
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
