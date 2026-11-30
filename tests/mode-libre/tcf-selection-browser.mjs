@@ -220,6 +220,9 @@ try {
   await button(association.page, 'Page 2').click()
   assert.equal(await transcription.inputValue(), teacherNote)
   assert.deepEqual(await values(assocSlots), drawnTracks)
+  await button(association.page, 'Fermer le mode libre').click()
+  const normalSlots = association.page.locator('.settings-panel .tcf-co-audio-slots select')
+  assert.equal(await normalSlots.first().locator('option[value=""]').textContent(), 'Tout')
   await association.page.close()
 
   for (const [type, topic, label] of [
