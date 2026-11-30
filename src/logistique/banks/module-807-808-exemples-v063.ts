@@ -1,0 +1,68 @@
+import type { ModuleExampleSet } from './module-photos'
+
+export const presentationAndNotebookExamples: readonly ModuleExampleSet[] = [
+  {
+    module: '807', scope: 'cfc', theoryRevision: '807-v005', glossaryRevision: '807-glossaire-illustre-v007',
+    examples: {
+      presentation: ['Présentation', 'Quatre diapositives présentent le circuit des colis dans un ordre précis.', 'Chaque diapositive sert le message de la présentation.'],
+      masque: ['Masque des diapositives', 'Les dispositions reprennent la même présentation des titres et du pied de page.', 'Modifiez les réglages communs au niveau du masque.'],
+      disposition: ['Disposition', 'Deux dispositions réservent des places différentes au titre et au contenu.', 'Choisissez l’organisation adaptée à la diapositive.'],
+      'zone-contenu': ['Zone de contenu', 'Une zone en pointillés réserve de la place pour le texte, un tableau ou une image.', 'Placez le contenu à l’endroit prévu dans la disposition.'],
+      'graphique-lie': ['Graphique lié', 'Un graphique correspond aux valeurs du tableau source.', 'La liaison permet une mise à jour selon le fichier source et les réglages.'],
+      transition: ['Transition', 'Un fondu est prévu entre deux diapositives.', 'La transition agit pendant le passage entre les diapositives.'],
+      animation: ['Animation', 'Un objet est prévu pour apparaître après le titre sur la même diapositive.', 'L’animation agit sur l’objet choisi.'],
+      minutage: ['Minutage', 'Un tableau ordonne le déclenchement des éléments et précise un délai.', 'Réglez l’ordre et la durée selon la présentation.'],
+      'mode-presentateur': ['Mode Présentateur', 'L’orateur voit ses notes tandis que le public voit la diapositive.', 'Vérifiez les écrans utilisés avant de présenter.'],
+      'document-imprime': ['Document imprimé', 'Quatre diapositives sont regroupées sur une feuille.', 'Choisissez le nombre de diapositives par page selon la lisibilité.'],
+      'format-16-9': ['Format 16:9', 'Une diapositive plus large que haute affiche le rapport 16:9.', 'Choisissez le rapport adapté au support de projection.'],
+    },
+    course: [
+      ['7.4 Créer une présentation', 'Organiser la suite des diapositives', 'presentation', 'format-16-9'],
+      ['7.5 Mode Masque des diapositives', 'Comparer masque et dispositions', 'masque', 'disposition'],
+      ['7.6 Construire les diapositives', 'Choisir l’emplacement du contenu', 'zone-contenu'],
+      ['7.8 Graphique', 'Relier le graphique à ses données', 'graphique-lie'],
+      ['7.15 Transition', 'Choisir l’effet de passage', 'transition'],
+      ['7.16 Animation', 'Régler un objet et son déclenchement', 'animation', 'minutage'],
+      ['7.17 Diaporama', 'Lire les notes pendant l’exposé', 'mode-presentateur'],
+      ['7.19 Imprimer', 'Regrouper les diapositives', 'document-imprime'],
+    ],
+    summary: [
+      ['7.1 à 7.6 Créer une présentation', 'Organiser la présentation et son format', 'presentation', 'format-16-9'],
+      ['7.1 à 7.6 Créer une présentation', 'Composer une diapositive', 'masque', 'disposition', 'zone-contenu'],
+      ['7.7 à 7.14 Illustrer et personnaliser', 'Relier les données', 'graphique-lie'],
+      ['7.15 et 7.16 Effets', 'Distinguer effet, objet et durée', 'transition', 'animation', 'minutage'],
+      ['7.17 Diaporama', 'Préparer l’exposé et sa copie papier', 'mode-presentateur', 'document-imprime'],
+    ],
+  },
+  {
+    module: '808', scope: 'commun', theoryRevision: '808-v005', glossaryRevision: '808-glossaire-illustre-v007',
+    examples: {
+      section: ['Section', 'La section Inventaire regroupe plusieurs pages de notes.', 'Regroupez les pages qui traitent du même thème.'],
+      page: ['Page', 'Une page contient une note et un fichier joint.', 'Une page peut réunir plusieurs formes de contenu.'],
+      'sous-page': ['Sous-page', 'Deux sous-pages dépendent du plan de comptage.', 'Utilisez la hiérarchie pour retrouver les détails.'],
+      balise: ['Balise', 'Une case signale une action à faire dans la page de notes.', 'Une balise met en évidence un élément précis.'],
+      coedition: ['Coédition', 'Deux personnes contribuent à la même page de notes.', 'Les participants doivent disposer du droit de modification.'],
+      'historique-versions': ['Historique des versions', 'L’historique distingue la note actuelle et une version précédente.', 'L’historique aide à consulter un état antérieur de la page.'],
+      synchronisation: ['Synchronisation', 'Les mêmes notes sont visibles sur l’ordinateur et la tablette.', 'La synchronisation met à jour les notes entre les appareils autorisés.'],
+      modele: ['Modèle', 'Une page réutilisable contient des champs pour noter une visite.', 'Préparez la structure une fois pour les prochaines utilisations.'],
+      'encre-numerique': ['Encre numérique', 'Des tracés au stylet permettent d’écrire et de souligner une note.', 'Les traits restent visibles dans la page.'],
+      'conversion-manuscrite': ['Conversion manuscrite', 'La même consigne passe de l’écriture au stylet au texte modifiable.', 'Relisez la reconnaissance avant de valider le texte.'],
+      'autorisation-partage': ['Autorisation de partage', 'Un tableau distingue les droits de consulter et de modifier les notes.', 'Choisissez le droit adapté avant de partager le bloc-notes.'],
+    },
+    course: [
+      ['8.2 Structure', 'Organiser sections, pages et sous-pages', 'section', 'page', 'sous-page'],
+      ['8.4 Premiers pas', 'Retrouver les notes entre les appareils', 'synchronisation'],
+      ['8.5 Prise de notes', 'Écrire et transformer une note', 'encre-numerique', 'conversion-manuscrite'],
+      ['8.6 Collaboration et partage', 'Partager, travailler et retrouver une version', 'autorisation-partage', 'coedition', 'historique-versions'],
+      ['8.8.1 Balises', 'Repérer les actions', 'balise'],
+      ['8.9–8.10 Modèles', 'Réutiliser un format de notes', 'modele'],
+    ],
+    summary: [
+      ['8.1 à 8.4 Versions, structure et départ', 'Organiser les notes', 'section', 'page', 'sous-page'],
+      ['8.1 à 8.4 Versions, structure et départ', 'Retrouver les notes sur deux appareils', 'synchronisation'],
+      ['8.5 Prise de notes', 'Écrire et transformer une note', 'encre-numerique', 'conversion-manuscrite'],
+      ['8.6 Collaboration et partage', 'Partager, travailler et retrouver une version', 'autorisation-partage', 'coedition', 'historique-versions'],
+      ['8.7 à 8.10 Retrouver et réutiliser', 'Repérer et réutiliser les informations', 'balise', 'modele'],
+    ],
+  },
+]
