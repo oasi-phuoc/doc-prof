@@ -19,6 +19,7 @@ export type AcmTheme =
   | 'animation-sur-papier'
   | 'tissage-et-tressage'
   | 'bande-dessinee-sans-paroles'
+  | 'marionnettes-articulees'
 
 export type AcmLevel = 'simple' | 'avance'
 

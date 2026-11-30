@@ -27580,5 +27580,1872 @@
         "alt": "Les grands gestes se lisent d’abord et la clé précise leur sens de près."
       }
     ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-tete-pivotante",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Personnage à tête pivotante",
+    "description": "Fais pencher la tête d’un personnage de carton autour d’une seule attache.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin de boîte",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine la tête et le corps sur le carton. Prévois une petite languette sous la tête.",
+      "Découpe la tête et le corps. Garde la languette au bas de la tête.",
+      "Marque un point au milieu de la languette et un autre en haut du corps. Les points se superposent au niveau du cou.",
+      "Perfore les deux points. Superpose les pièces, passe l’attache et écarte ses pattes au dos.",
+      "Tiens le corps sur la table. Incline la tête et vérifie que l’attache reste au même endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tete-pivotante/etape-01.webp",
+        "alt": "Deux contours sont tracés séparément. La tête a une languette sous le menton."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tete-pivotante/etape-02.webp",
+        "alt": "Le corps et la tête découpés sont posés côte à côte."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tete-pivotante/etape-03.webp",
+        "alt": "Deux croix marquent le cou, une sur le corps et l’autre sur la tête."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tete-pivotante/etape-04.webp",
+        "alt": "La tête droite est rattachée au corps par une attache visible sur le cou."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tete-pivotante/etape-05.webp",
+        "alt": "La tête est inclinée sur le côté autour de l’attache du cou."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-marionnette-salue",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Marionnette qui salue",
+    "description": "Fabrique une marionnette qui salue en levant un seul bras.",
+    "minutes": 25,
+    "materials": [
+      "Carton de récupération",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Trace et découpe le personnage. Découpe séparément un bras avec un bout rond du côté de l’épaule.",
+      "Pose le bras sur l’épaule. Marque le même point sur le bras et sur le corps.",
+      "Perfore les repères. Superpose les trous et fixe le bras avec l’attache.",
+      "Tourne doucement le bras vers le bas. Il doit bouger pendant que le corps reste immobile.",
+      "Remonte le bras pour faire un signe de la main. Vérifie que le point de l’épaule reste fixe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marionnette-salue/etape-01.webp",
+        "alt": "La silhouette et le bras mobile sont découpés et séparés."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marionnette-salue/etape-02.webp",
+        "alt": "Les croix indiquent les deux repères à superposer sur l’épaule."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marionnette-salue/etape-03.webp",
+        "alt": "L’attache traverse les deux morceaux à l’épaule."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marionnette-salue/etape-04.webp",
+        "alt": "Le bras mobile pend le long du côté du personnage."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marionnette-salue/etape-05.webp",
+        "alt": "La même attache permet de lever la main."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-oiseau-bec-ouvrant",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Oiseau qui ouvre le bec",
+    "description": "Fais ouvrir le bec à un oiseau avec une partie mobile sous la joue.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin de boîte",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine la tête de profil avec le haut du bec. À côté, dessine le bas du bec avec un bout arrondi qui passe sur la joue.",
+      "Découpe les deux pièces. Marque un point sur la joue et l’autre au bout rond du bas du bec.",
+      "Perfore les deux points et pose l’attache. Écarte ses pattes au dos en laissant les pièces tourner.",
+      "Tourne le bas du bec jusqu’à ce que les deux bords se rejoignent.",
+      "Garde la tête en place et fais descendre la pièce du bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-bec-ouvrant/etape-01.webp",
+        "alt": "La tête de l’oiseau et la pièce inférieure du bec sont tracées à part."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-bec-ouvrant/etape-02.webp",
+        "alt": "Les deux repères de l’attache sont visibles près du début du bec."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-bec-ouvrant/etape-03.webp",
+        "alt": "L’attache tient la pièce jaune à la joue."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-bec-ouvrant/etape-04.webp",
+        "alt": "Le haut et le bas du bec se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-bec-ouvrant/etape-05.webp",
+        "alt": "Le bas du bec s’écarte du haut autour de la même attache."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-chat-queue-pivot",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Chat qui lève la queue",
+    "description": "Fais lever la queue d’un chat tout en gardant ses pattes au même endroit.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine un chat assis. Essaie de tracer une queue courte et une queue plus longue à côté.",
+      "Choisis la queue longue pour mieux voir le mouvement. Découpe le corps et la queue avec sa base arrondie.",
+      "Place la base de la queue derrière le dos du chat. Perfore les deux pièces au repère et pose l’attache.",
+      "Baisse la queue jusqu’à ce qu’elle longe le sol. Garde les pattes sur le même repère.",
+      "Pivote la queue vers le haut. Tiens le chat par le corps pendant le geste."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-queue-pivot/etape-01.webp",
+        "alt": "Chat assis et deux longueurs de queue tracés sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-queue-pivot/etape-02.webp",
+        "alt": "La queue découpée a un disque à la base et un repère à son centre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-queue-pivot/etape-03.webp",
+        "alt": "La queue est sous le corps. La tête de l’attache est visible près du dos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-queue-pivot/etape-04.webp",
+        "alt": "La queue longe la ligne du sol et les pattes restent en appui."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-queue-pivot/etape-05.webp",
+        "alt": "Les pattes sont au même endroit tandis que la queue monte."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-poisson-aileron-mobile",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Poisson qui remue son aileron",
+    "description": "Fais pivoter l’aileron d’un poisson en laissant son œil visible.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "2 crayons de couleur",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine le poisson et un grand aileron sur deux zones du carton. Garde un bout large pour l’attache.",
+      "Découpe les deux pièces. Colorie le corps et l’aileron avec deux couleurs différentes.",
+      "Perfore la base de l’aileron et le corps un peu derrière l’œil. Pose l’attache.",
+      "Tourne l’aileron pour que sa pointe soit dirigée vers la queue.",
+      "Relève l’aileron en tournant autour de l’attache. Vérifie que l’œil reste visible."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-aileron-mobile/etape-01.webp",
+        "alt": "Le poisson ovale et l’aileron sont tracés séparément."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-aileron-mobile/etape-02.webp",
+        "alt": "Le corps bleu et l’aileron jaune sont découpés sur la table."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-aileron-mobile/etape-03.webp",
+        "alt": "Une attache relie l’aileron au flanc derrière l’œil."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-aileron-mobile/etape-04.webp",
+        "alt": "L’aileron revient vers l’arrière du poisson."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-aileron-mobile/etape-05.webp",
+        "alt": "L’aileron remonte sur le flanc et l’œil reste dégagé."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-chien-oreille-inclinable",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Oreille inclinable d’un chien en carton",
+    "description": "Fais retomber une oreille devant la joue du chien avec une seule attache.",
+    "minutes": 25,
+    "materials": [
+      "Carton de récupération",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine une tête de chien avec une première oreille qui fait partie du contour. Trace la deuxième à côté.",
+      "Découpe la tête et l’oreille mobile. Marque la base de cette oreille et le haut de la joue.",
+      "Perfore les deux repères et pose l’attache en superposant les pièces.",
+      "Fais partir l’oreille mobile vers le côté. Le museau reste orienté de la même façon.",
+      "Fais retomber la pièce devant le bord de la joue. Laisse le museau et l’œil dégagés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chien-oreille-inclinable/etape-01.webp",
+        "alt": "La tête porte une oreille dessinée et la seconde est tracée à part."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chien-oreille-inclinable/etape-02.webp",
+        "alt": "Deux croix repèrent l’endroit où la nouvelle oreille sera fixée."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chien-oreille-inclinable/etape-03.webp",
+        "alt": "La seconde oreille est reliée au haut de la tête."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chien-oreille-inclinable/etape-04.webp",
+        "alt": "L’oreille dépasse de la tête sur le côté."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chien-oreille-inclinable/etape-05.webp",
+        "alt": "L’oreille mobile retombe le long du côté de la joue."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-clignement-volet-papier",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Clignement par volet de papier",
+    "description": "Fais cligner un œil avec un volet en papier qui se relève.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Chute de papier",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine un visage. Repère l’œil que la paupière va couvrir.",
+      "Découpe dans le papier une paupière un peu plus large que l’œil. Prévois un bord supérieur droit.",
+      "Pose le bord droit juste au-dessus de l’œil. Fixe ce bord avec un morceau de ruban.",
+      "Rabats la paupière sur l’œil pour le fermer.",
+      "Soulève le volet par le bord libre. Regarde où le ruban tient la charnière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-clignement-volet-papier/etape-01.webp",
+        "alt": "Le visage tracé porte un rond de repère autour d’un œil ouvert."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-clignement-volet-papier/etape-02.webp",
+        "alt": "La petite paupière en papier est découpée à côté du visage."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-clignement-volet-papier/etape-03.webp",
+        "alt": "Le ruban traverse le bord supérieur pour former la charnière."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-clignement-volet-papier/etape-04.webp",
+        "alt": "La paupière cachant l’œil porte un trait de cil."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-clignement-volet-papier/etape-05.webp",
+        "alt": "L’œil réapparaît sous le volet relevé."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-chapeau-basculant",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Chapeau basculant sur une tête de papier",
+    "description": "Bascule un chapeau en le faisant pivoter près d’une tempe.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Chute de papier coloré",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine le visage puis un chapeau à peu près aussi large. Le bord du chapeau doit dépasser un peu du visage.",
+      "Découpe les pièces. Marque une tempe et le côté du bord du chapeau qui viendra dessus.",
+      "Perfore les marques et fixe le chapeau par la bordure.",
+      "Ramène le chapeau à l’horizontale, juste au-dessus des yeux.",
+      "Incline le chapeau vers le haut autour de l’attache. Observe le front et les yeux dégagés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chapeau-basculant/etape-01.webp",
+        "alt": "Le chapeau est tracé à côté du visage et son bord est assez long."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chapeau-basculant/etape-02.webp",
+        "alt": "Les deux croix sont près de la tempe et au bout du bord du chapeau."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chapeau-basculant/etape-03.webp",
+        "alt": "Une attache relie le bord du chapeau à un seul côté de la tête."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chapeau-basculant/etape-04.webp",
+        "alt": "La bordure est basse sur le front."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chapeau-basculant/etape-05.webp",
+        "alt": "Le côté libre du chapeau s’est levé devant le même visage."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-tortue-tete-coulissante",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Tortue à tête coulissante",
+    "description": "Fais rentrer et sortir la tête d’une tortue avec une bande qui coulisse.",
+    "minutes": 30,
+    "materials": [
+      "Carton fin de récupération",
+      "Papier épais",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe la carapace en gardant un bord court et droit du côté de la tête. Laisse la sortie libre à cet endroit.",
+      "Dessine puis découpe la tête au bout d’une longue bande de papier épais. Marque un trait d’arrêt sur le cou.",
+      "Retourne la carapace. Place la bande et fixe deux ponts de papier. Le ruban tient seulement les extrémités des ponts.",
+      "Pousse la bande pour rentrer la tête derrière la carapace. Garde le bout opposé à portée de main.",
+      "Fais ressortir la tête en poussant la bande depuis l’arrière ou en la tirant par l’avant. Arrête-toi au trait du cou."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tortue-tete-coulissante/etape-01.webp",
+        "alt": "Le bord droit de la carapace indique par où la tête va sortir."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tortue-tete-coulissante/etape-02.webp",
+        "alt": "Une bande droite se termine par la tête de tortue et porte un repère."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tortue-tete-coulissante/etape-03.webp",
+        "alt": "Au dos, deux ponts guident la bande dans le même axe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tortue-tete-coulissante/etape-04.webp",
+        "alt": "La tête est cachée dans la carapace et la commande dépasse à l’arrière."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-tortue-tete-coulissante/etape-05.webp",
+        "alt": "La tête ressort et le trait du cou arrive près de la carapace."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-bras-languette-solidaire",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Bras tendu par une languette solidaire",
+    "description": "Transforme une languette et un bras en une seule pièce qui pivote sur l’épaule.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Ciseaux",
+      "Crayon",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine le corps et le bras séparément. Prolonge le bras de l’autre côté du point d’épaule pour former la commande.",
+      "Découpe le bras et la languette d’un seul tenant. Marque l’axe à leur jonction.",
+      "Glisse le bras derrière le corps. Perfore les repères puis fixe l’ensemble à l’épaule.",
+      "Tourne la languette au dos jusqu’à placer le bras à l’horizontale.",
+      "Retourne la marionnette pour voir la commande. Tourne-la un peu et repère la direction du bras."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-languette-solidaire/etape-01.webp",
+        "alt": "Le bras dessiné se prolonge derrière le repère d’épaule."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-languette-solidaire/etape-02.webp",
+        "alt": "Le bras et la commande sont une seule bande de carton."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-languette-solidaire/etape-03.webp",
+        "alt": "De face, le bras descend et la languette est derrière le corps."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-languette-solidaire/etape-04.webp",
+        "alt": "Le bras est tendu sur le côté du personnage."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-languette-solidaire/etape-05.webp",
+        "alt": "Au dos, l’attache est entre la main et la languette de commande."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-grenouille-patte-simple",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Patte de grenouille à un pivot",
+    "description": "Déplie la patte arrière d’une grenouille autour de sa hanche.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine la grenouille de profil et une patte arrière pliée. Découpe les deux formes séparément.",
+      "Superpose le rond de la patte à la hanche. Marque les deux pièces au même point.",
+      "Perfore les deux repères. Pose l’attache et ramène le pied près du corps.",
+      "Tiens le corps en place et fais tourner la patte vers l’arrière.",
+      "Pose la grenouille sur une ligne. Tourne un peu la patte pour que l’avant et l’arrière touchent la ligne."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-grenouille-patte-simple/etape-01.webp",
+        "alt": "Le corps et la patte arrière sont disposés côte à côte."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-grenouille-patte-simple/etape-02.webp",
+        "alt": "Les repères correspondent à la position de la hanche."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-grenouille-patte-simple/etape-03.webp",
+        "alt": "La patte est attachée à la hanche et le pied est encore sous le ventre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-grenouille-patte-simple/etape-04.webp",
+        "alt": "La patte s’écarte du ventre autour du pivot."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-grenouille-patte-simple/etape-05.webp",
+        "alt": "Les doigts avant et le pied arrière rejoignent le repère du sol."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-personnage-jambe-marche",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Personnage de marche à jambe mobile",
+    "description": "Monte une jambe mobile pour faire avancer un personnage de profil.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine le personnage de côté avec une jambe qui fait partie du corps. Oriente le pied vers l’avant.",
+      "Découpe le corps et une deuxième jambe dans le même carton. Arrondis le haut de la jambe mobile.",
+      "Pose la jambe sur la hanche, marque et perfore les deux épaisseurs. Ajoute l’attache.",
+      "Oriente les deux pieds vers l’avant et rapproche-les de la verticale de la hanche.",
+      "Pivote la jambe mobile vers l’avant. Garde la jambe arrière en place comme appui."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-personnage-jambe-marche/etape-01.webp",
+        "alt": "Le corps de profil est tracé avec la première jambe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-personnage-jambe-marche/etape-02.webp",
+        "alt": "La jambe découpée a la même couleur que la jambe fixe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-personnage-jambe-marche/etape-03.webp",
+        "alt": "L’attache est posée en haut de la jambe mobile."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-personnage-jambe-marche/etape-04.webp",
+        "alt": "Les deux pieds partent près du même point."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-personnage-jambe-marche/etape-05.webp",
+        "alt": "Le pied mobile va vers l’avant et le pied fixe reste au même endroit."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-girafe-cou-accordeon",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Cou de girafe plié en accordéon",
+    "description": "Plie une bande de papier pour permettre au cou de la girafe de s’allonger.",
+    "minutes": 30,
+    "materials": [
+      "Carton de récupération",
+      "Bande de papier",
+      "Crayon",
+      "Ciseaux",
+      "Colle papier"
+    ],
+    "steps": [
+      "Dessine le corps et la tête de la girafe à part. Découpe-les. Garde une zone large où coller chaque bout du cou.",
+      "Marque quatre plis espacés sur une bande. Plie une fois vers toi, puis de l’autre côté. Continue en alternant.",
+      "Colle un bout de la bande derrière l’avant du corps. Laisse les plis libres.",
+      "Colle l’autre bout derrière la tête. Attends que la colle tienne avant de tirer.",
+      "Écarte doucement la tête du corps. Regarde les plis s’ouvrir et vérifie les deux collages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-girafe-cou-accordeon/etape-01.webp",
+        "alt": "Le corps et la tête ont chacun une zone pour fixer la bande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-girafe-cou-accordeon/etape-02.webp",
+        "alt": "Quatre plis alternés forment cinq faces sur la bande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-girafe-cou-accordeon/etape-03.webp",
+        "alt": "Le premier bout de l’accordéon disparaît sous le corps."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-girafe-cou-accordeon/etape-04.webp",
+        "alt": "La tête et le corps sont reliés par la même bande plissée."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-girafe-cou-accordeon/etape-05.webp",
+        "alt": "Le cou est déployé et les deux extrémités restent aux mêmes endroits."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-lapin-oreilles-deux-pivots",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Oreilles de lapin mobiles à deux pivots",
+    "description": "Fais bouger les deux oreilles d’un lapin chacune autour de son attache.",
+    "minutes": 30,
+    "materials": [
+      "Carton de boîte",
+      "Crayon",
+      "Ciseaux",
+      "2 attaches parisiennes"
+    ],
+    "steps": [
+      "Dessine la tête du lapin, puis deux longues oreilles à côté. Garde une base large à chaque oreille.",
+      "Découpe les trois pièces. Marque le centre des deux bases et l’emplacement des attaches sur le front.",
+      "Perfore et fixe d’abord l’oreille de droite. Fais-la pivoter doucement pour vérifier le montage.",
+      "Perfore et fixe l’oreille de gauche avec la seconde attache.",
+      "Garde une oreille levée et incline l’autre. Essaie d’inverser les deux positions."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-lapin-oreilles-deux-pivots/etape-01.webp",
+        "alt": "La tête et les deux oreilles sont tracées séparément."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-lapin-oreilles-deux-pivots/etape-02.webp",
+        "alt": "Quatre repères indiquent où monter les deux oreilles."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-lapin-oreilles-deux-pivots/etape-03.webp",
+        "alt": "L’oreille de droite est montée et la place de l’autre est repérée."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-lapin-oreilles-deux-pivots/etape-04.webp",
+        "alt": "Les deux oreilles ont chacune leur propre attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-lapin-oreilles-deux-pivots/etape-05.webp",
+        "alt": "Une oreille est droite et l’autre s’incline sur le côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-bateau-mat-inclinable",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Petit bateau personnage qui incline son mât",
+    "description": "Fais pencher le mât d’un bateau en gardant la coque au même endroit.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Découpe une coque large, puis un mât avec son fanion. Fais une base assez large au bas du mât.",
+      "Marque un point au milieu du pont. Place le même repère au milieu de la base du mât.",
+      "Perfore les repères. Glisse le mât derrière la coque et pose l’attache.",
+      "Mets le mât droit. Garde la coque le long du repère horizontal.",
+      "Incline le mât autour de l’attache. Vérifie que la coque n’a pas bougé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bateau-mat-inclinable/etape-01.webp",
+        "alt": "La coque et le mât avec son fanion sont posés à part."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bateau-mat-inclinable/etape-02.webp",
+        "alt": "Les croix sont sur le pont et au bas du mât."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bateau-mat-inclinable/etape-03.webp",
+        "alt": "Le mât est fixé derrière le pont, avec la tête de l’attache visible."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bateau-mat-inclinable/etape-04.webp",
+        "alt": "Le fanion est en haut et la coque reste le long de la ligne."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bateau-mat-inclinable/etape-05.webp",
+        "alt": "Le mât penche et la coque reste au même niveau."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-eventail-au-poignet",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Éventail tenu par un personnage",
+    "description": "Ouvre un éventail en papier en gardant sa base sur le poignet du personnage.",
+    "minutes": 25,
+    "materials": [
+      "Carton de récupération",
+      "Chute de papier",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la silhouette et découpe-la. Marque le poignet où sera fixé l’éventail.",
+      "Plie une bande de papier en accordéon. Alterne les plis de même largeur.",
+      "Serre un bout de l’accordéon. Fixe ce bout au poignet avec le ruban.",
+      "Garde les plis serrés. Oriente l’éventail fermé le long du bras.",
+      "Écarte les plis au bout libre. Maintiens la base au poignet pendant l’ouverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-eventail-au-poignet/etape-01.webp",
+        "alt": "Le poignet de la main tendue est repéré."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-eventail-au-poignet/etape-02.webp",
+        "alt": "Les plis alternés traversent toute la largeur de la bande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-eventail-au-poignet/etape-03.webp",
+        "alt": "Le ruban tient le pied de l’éventail au même point du poignet."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-eventail-au-poignet/etape-04.webp",
+        "alt": "L’éventail fermé est étroit et replié vers le bras."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-eventail-au-poignet/etape-05.webp",
+        "alt": "Les plis s’ouvrent autour du même point de fixation."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-renard-derriere-buisson",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Renard qui se retourne derrière un buisson",
+    "description": "Fais tourner un renard de gauche à droite derrière un buisson avec une charnière en papier.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Chute de papier",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Trace un renard vu de côté. Retourne la silhouette pour tracer et décorer l’autre face en miroir.",
+      "Découpe le renard et le buisson. Plie un rectangle de papier en deux comme un livre.",
+      "Fixe un côté du papier derrière le buisson et l’autre au renard. Laisse le pli libre.",
+      "Place le museau vers la gauche. Regarde le renard de face au-dessus du buisson.",
+      "Fais tourner la silhouette sur le pli pour voir l’autre face. Garde le buisson en place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-renard-derriere-buisson/etape-01.webp",
+        "alt": "Les deux faces du renard regardent dans des directions opposées."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-renard-derriere-buisson/etape-02.webp",
+        "alt": "La charnière en papier a un seul pli droit."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-renard-derriere-buisson/etape-03.webp",
+        "alt": "Au dos, le pli vertical relie le renard au support et reste libre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-renard-derriere-buisson/etape-04.webp",
+        "alt": "Le renard regarde vers la gauche et le buisson recouvre la fixation."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-renard-derriere-buisson/etape-05.webp",
+        "alt": "Le museau regarde vers la droite au-dessus du même buisson."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-danseuse-jupe-tournante",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Danseuse à jupe tournante",
+    "description": "Fais tourner la jupe d’une danseuse en gardant le corps dans la même pose.",
+    "minutes": 30,
+    "materials": [
+      "Carton fin",
+      "Chute de papier",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne",
+      "Crayons de couleur"
+    ],
+    "steps": [
+      "Dessine la danseuse et repère le milieu de sa taille. Découpe le corps.",
+      "Découpe un disque de papier. Dessine quatre triangles autour du centre en variant leurs hachures ou leurs couleurs.",
+      "Perfore le centre du disque et le point sur la taille. Pose l’attache en laissant le disque tourner.",
+      "Oriente le triangle choisi vers le bas. Repère sa pointe sur le bord de la jupe.",
+      "Tourne la jupe d’un quart de tour pendant que tu tiens le corps. Compare la place du triangle choisi."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-danseuse-jupe-tournante/etape-01.webp",
+        "alt": "Le milieu de la taille est indiqué sur la silhouette."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-danseuse-jupe-tournante/etape-02.webp",
+        "alt": "Quatre triangles faciles à distinguer décorent le disque."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-danseuse-jupe-tournante/etape-03.webp",
+        "alt": "La jupe est fixée en son centre par une seule attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-danseuse-jupe-tournante/etape-04.webp",
+        "alt": "Un triangle et son repère indiquent la position de départ."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-danseuse-jupe-tournante/etape-05.webp",
+        "alt": "Le triangle de départ est passé du bas vers le côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-visage-moustache-mobile",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Moustache mobile sur un visage de papier",
+    "description": "Incline une moustache en carton sans cacher la bouche.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "1 attache parisienne"
+    ],
+    "steps": [
+      "Dessine le visage avec un nez et une bouche espacés. Trace la moustache à côté.",
+      "Découpe une moustache avec deux côtés de même taille, puis découpe le visage.",
+      "Marque son milieu, puis la place sous le nez. Perfore ces deux repères et pose l’attache.",
+      "Mets les deux pointes à la même hauteur. Vérifie que la bouche se voit dessous.",
+      "Fais pivoter légèrement la moustache. Arrête-toi avant de couvrir la bouche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-moustache-mobile/etape-01.webp",
+        "alt": "Le visage est tracé avec assez de place sous le nez."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-moustache-mobile/etape-02.webp",
+        "alt": "La moustache découpée a deux pointes de longueur égale."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-moustache-mobile/etape-03.webp",
+        "alt": "L’attache est au milieu de la moustache, sous le nez."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-moustache-mobile/etape-04.webp",
+        "alt": "La moustache est horizontale et la bouche reste apparente."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-moustache-mobile/etape-05.webp",
+        "alt": "Une pointe monte et l’autre descend autour de l’attache."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-moulinet-a-bout-de-bras",
+    "theme": "marionnettes-articulees",
+    "level": "simple",
+    "title": "Moulinet mobile porté à bout de bras",
+    "description": "Fais tourner une roue de carton au bout du bras d’un personnage.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Ciseaux",
+      "1 attache parisienne",
+      "2 crayons de couleur"
+    ],
+    "steps": [
+      "Dessine et découpe un personnage avec un bras levé. Fais une main assez large pour l’attache.",
+      "Dessine une roue en quatre quarts et découpe-la. Alterne deux couleurs ou deux motifs.",
+      "Marque un point au milieu de la roue. Tu peux tracer deux diamètres pour le retrouver.",
+      "Perfore le centre et la main. Relie-les avec l’attache en laissant la roue libre.",
+      "Tourne la roue et repère le déplacement des quarts. La main reste au même point."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-moulinet-a-bout-de-bras/etape-01.webp",
+        "alt": "La main du bras levé a assez de place pour le pivot."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-moulinet-a-bout-de-bras/etape-02.webp",
+        "alt": "Les quatre quarts de la roue alternent hachures et points."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-moulinet-a-bout-de-bras/etape-03.webp",
+        "alt": "Les quatre quarts se rejoignent sur le repère du centre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-moulinet-a-bout-de-bras/etape-04.webp",
+        "alt": "L’attache traverse la roue au niveau de la main."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-moulinet-a-bout-de-bras/etape-05.webp",
+        "alt": "La roue a tourné et ses deux motifs restent reconnaissables."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-animal-articule-trois-poses",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Animal articulé en trois poses",
+    "description": "Monte les pattes d’un animal à deux articulations et règle trois poses.",
+    "minutes": 40,
+    "materials": [
+      "Carton de boîte",
+      "Crayon",
+      "Ciseaux",
+      "8 attaches parisiennes"
+    ],
+    "steps": [
+      "Dessine le corps. Pour chacune des quatre pattes, trace deux segments, un pour le haut et un pour le bas, avec des bouts arrondis.",
+      "Découpe les pièces. Place-les par paires et marque les trous à percer près des bouts.",
+      "Relie le haut et le bas de la première patte. Fixe le haut de la patte au corps en laissant les deux attaches tourner.",
+      "Monte les trois autres pattes de la même façon. Place les deux pattes du côté éloigné derrière le corps.",
+      "Pose les quatre pieds près d’un trait qui représente le sol. Oriente les pattes pour que le corps reste au-dessus de la ligne.",
+      "Rapproche le corps du sol en pliant les articulations. Garde les pieds sur le trait.",
+      "Replace le corps plus haut. Avance une patte avant et recule la patte arrière du même côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-01.webp",
+        "alt": "Le corps et huit segments de pattes sont tracés sur le même carton."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-02.webp",
+        "alt": "Les segments sont rangés par paires sous le corps du même animal."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-03.webp",
+        "alt": "La première patte tient à la hanche, avec un deuxième pivot au milieu."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-04.webp",
+        "alt": "Les quatre pattes sont montées en deux couches sur le corps."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-05.webp",
+        "alt": "L’animal prend appui sur ses quatre pattes."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-06.webp",
+        "alt": "Les segments des pattes se replient dans la pose accroupie."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-animal-articule-trois-poses/etape-07.webp",
+        "alt": "Les articulations sont dans une position de marche."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-oiseau-ailes-tirette",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Oiseau à ailes reliées par une tirette",
+    "description": "Ouvre ensemble les deux ailes en tirant une ficelle au milieu du dos.",
+    "minutes": 45,
+    "materials": [
+      "Carton de récupération",
+      "Crayon",
+      "Ciseaux",
+      "2 attaches parisiennes",
+      "Ficelle"
+    ],
+    "steps": [
+      "Découpe le corps et deux ailes en miroir. Laisse une petite patte au bout intérieur de chaque aile pour y nouer le fil.",
+      "Fixe une première aile près de l’épaule. Garde sa petite patte tournée vers le milieu du dos.",
+      "Monte la seconde aile à la même hauteur avec une autre attache.",
+      "Retourne l’oiseau. Relie les deux petites pattes avec une ficelle lâche et fais un nœud à chaque extrémité.",
+      "Noues-y une ficelle plus longue en son milieu. Ajoute une petite prise en carton au bout.",
+      "Place les ailes au repos, près des côtés du corps, avec du jeu sur la ficelle.",
+      "Tiens le corps d’une main et tire la prise vers le bas. Les petites pattes baissent et les ailes se lèvent ensemble."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-01.webp",
+        "alt": "Les ailes se font face autour du corps et chaque aile a une patte près de sa base."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-02.webp",
+        "alt": "La première aile tourne sur une attache et le second point reste libre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-03.webp",
+        "alt": "Les deux axes sont au même niveau."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-04.webp",
+        "alt": "Une ficelle relie les extrémités intérieures des deux ailes, au dos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-05.webp",
+        "alt": "La ficelle de commande part du milieu du premier fil."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-06.webp",
+        "alt": "Les ailes sont abaissées quand la commande est au repos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-ailes-tirette/etape-07.webp",
+        "alt": "Au dos, les deux cordons courts transmettent la traction et les ailes sont relevées."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-marche-cuisses-genoux",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Marche avec cuisses et genoux indépendants",
+    "description": "Donne au personnage deux genoux mobiles pour préparer des poses de marche.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "4 attaches parisiennes",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps, deux cuisses et deux bas de jambe avec leurs pieds. Repère le haut de chaque pièce.",
+      "Superpose une cuisse et un bas de jambe au genou. Perfore et pose une attache qui laisse l’angle changer.",
+      "Assemble l’autre genou au même endroit sur la deuxième paire de pièces.",
+      "Fixe les cuisses aux hanches. Mets les deux pieds près de la même ligne pour vérifier le montage.",
+      "Plie le genou de la jambe avant. Garde l’autre pied au sol pour l’appui.",
+      "Inverse la pose pour faire le pas suivant. Garde les hanches à hauteur du même trait."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-01.webp",
+        "alt": "Le corps et les quatre morceaux des jambes sont prêts."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-02.webp",
+        "alt": "Les deux premiers segments se rejoignent par une attache au genou."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-03.webp",
+        "alt": "Les deux genoux ont chacun leur attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-04.webp",
+        "alt": "Deux attaches sont visibles aux hanches et deux autres aux genoux."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-05.webp",
+        "alt": "La jambe avant est fléchie et la jambe arrière sert d’appui."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-marche-cuisses-genoux/etape-06.webp",
+        "alt": "L’angle des genoux change pendant que le bassin conserve sa hauteur."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-cycliste-jambes-pedalier",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Marionnette cycliste à jambes reliées au pédalier",
+    "description": "Relie les jambes d’un cycliste à une manivelle qui tourne au milieu du vélo.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "6 attaches parisiennes",
+      "Ciseaux",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine le vélo de côté sur un fond de carton. Marque le centre du pédalier et la place de la hanche au-dessus de la selle.",
+      "Découpe une bande de carton pour la manivelle. Perfore le milieu et les deux bouts à la même distance du milieu.",
+      "Relie la cuisse et le bas de la jambe au genou. Prépare l’autre jambe de la même façon.",
+      "Fixe la manivelle au centre du pédalier. Relie chaque pied à un bout, puis fixe les deux cuisses à la même hanche.",
+      "Fais tourner la manivelle d’un demi-tour. Laisse les genoux se plier pour suivre les pieds.",
+      "Continue doucement à tourner et regarde de côté. Les pieds suivent un cercle et les genoux changent d’angle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-01.webp",
+        "alt": "La hanche et le centre de rotation du pédalier sont repérés sur le vélo."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-02.webp",
+        "alt": "Trois trous sont alignés sur la manivelle, comme sur un petit levier."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-03.webp",
+        "alt": "Le premier genou est articulé et les éléments de l’autre jambe sont prêts."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-04.webp",
+        "alt": "Les pieds sont aux deux bouts de la bande et la hanche reste au même point."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-05.webp",
+        "alt": "Après un demi-tour, les pieds ont échangé leur position."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-cycliste-jambes-pedalier/etape-06.webp",
+        "alt": "Les jambes suivent la manivelle autour du centre du pédalier."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-dragon-bouche-queue-separees",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Dragon à bouche et queue commandées séparément",
+    "description": "Fabrique deux commandes pour bouger la mâchoire et la queue indépendamment.",
+    "minutes": 45,
+    "materials": [
+      "Carton de récupération",
+      "2 attaches parisiennes",
+      "2 bouts de ficelle",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps, la mâchoire et la queue. Sur chaque pièce mobile, garde une patte pour le fil, sous la mâchoire et derrière la queue.",
+      "Perfore le repère de la joue. Fixe la mâchoire avec la première attache.",
+      "Fixe la queue avec l’autre attache. Laisse dépasser sa patte derrière le corps.",
+      "Au dos, fais un trou dans chaque patte et noue une ficelle dans chaque trou. Essaie de tirer chaque fil vers le bas et ajuste son point d’attache au besoin.",
+      "Actionne le fil relié à la mâchoire. Laisse la queue basse en relâchant son fil.",
+      "Relâche la bouche. Tire la commande de la queue et vérifie le montage au dos."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-01.webp",
+        "alt": "La mâchoire et la queue ont chacune une patte de commande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-02.webp",
+        "alt": "La mâchoire mobile est fixée près de la bouche."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-03.webp",
+        "alt": "La queue tourne sur sa propre attache à l’arrière."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-04.webp",
+        "alt": "Les deux nœuds sont sur des pattes séparées au dos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-05.webp",
+        "alt": "La bouche est ouverte et la queue reste dans la position basse."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-dragon-bouche-queue-separees/etape-06.webp",
+        "alt": "Le fil de queue est tendu et le fil de la mâchoire reste souple."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-poisson-trois-troncons",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Poisson au corps en trois tronçons",
+    "description": "Assemble un poisson en trois parties pour donner à son corps une courbe.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "2 attaches parisiennes",
+      "Ciseaux",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe la tête, le milieu et la queue. Aligne les trois pièces et laisse une zone de recouvrement à chaque jonction.",
+      "Perfore le raccord derrière la tête. Fixe le tronçon du milieu avec une attache.",
+      "Fixe la queue à l’arrière du tronçon du milieu. Vérifie que les deux attaches tournent.",
+      "Retourne le poisson. Fixe une petite prise en carton au dos de la pièce du milieu.",
+      "Remets le poisson de face. Aligne les trois morceaux dans sa position de repos.",
+      "Tiens la tête et déplace la prise pour tourner la partie centrale. Incline ensuite la queue pour prolonger la courbe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-01.webp",
+        "alt": "Les trois tronçons se suivent avec des repères aux zones qui se recouvrent."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-02.webp",
+        "alt": "Le premier raccord est fixé et la queue est encore à part."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-03.webp",
+        "alt": "Les trois morceaux sont reliés par deux pivots qui restent visibles."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-04.webp",
+        "alt": "La prise est collée au milieu du poisson et dépasse sous son ventre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-05.webp",
+        "alt": "La tête, le milieu et la queue sont alignés."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-poisson-trois-troncons/etape-06.webp",
+        "alt": "La prise a déplacé le milieu et les trois parties dessinent une courbe."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-pingouin-balancier-palmes",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Pingouin à palmes reliées par un balancier",
+    "description": "Relie les deux palmes à une barre centrale pour faire monter une palme quand l’autre descend.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "3 attaches parisiennes",
+      "Ciseaux",
+      "Crayon",
+      "Bande de papier",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe le corps et deux palmes. Garde un petit bout arrondi au-dessus de chaque palme pour la relier à la commande.",
+      "Marque les deux hanches à la même hauteur. Perfore et fixe chaque palme par une attache.",
+      "Retourne le pingouin. Fixe une barre de carton par son milieu au dos, au-dessus des deux palmes.",
+      "Relie un bout de la barre à chaque patte de palme avec une bande de papier. Laisse chaque bout plier sous son morceau de ruban.",
+      "Fais pencher le balancier d’un côté. Observe quelle palme monte.",
+      "Incline le balancier dans l’autre sens. Compare les deux hauteurs atteintes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-01.webp",
+        "alt": "Les deux palmes séparées ont chacune une patte près de leur future attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-02.webp",
+        "alt": "Les deux palmes sont montées et leurs attaches sont l’une en face de l’autre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-03.webp",
+        "alt": "La barre au dos peut pivoter autour d’une troisième attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-04.webp",
+        "alt": "Les deux liens relient le balancier aux pattes des palmes."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-05.webp",
+        "alt": "Le premier mouvement de la barre élève une palme."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pingouin-balancier-palmes/etape-06.webp",
+        "alt": "L’autre palme se lève à une hauteur semblable."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-crabe-pince-deux-mors",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Crabe et pince à deux mors",
+    "description": "Fabrique une pince en deux morceaux mobiles pour saisir une chute de papier.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Ciseaux",
+      "Crayon",
+      "2 attaches parisiennes",
+      "Chute de papier"
+    ],
+    "steps": [
+      "Dessine le corps, un bras et deux pièces pour la pince. Prévois un bout arrondi à la base de chaque pièce.",
+      "Perfore le bout du bras et la base du premier morceau. Passe l’attache sans l’écarter tout de suite.",
+      "Ajoute le second morceau sur la même attache. Écarte les pattes au dos en gardant assez de jeu pour tourner les deux pièces.",
+      "Fixe l’autre bout du bras à l’épaule avec la deuxième attache.",
+      "Écarte les deux morceaux. Place une petite chute de papier entre eux.",
+      "Rapproche les deux morceaux pour tenir le papier. Ajuste le bras pour que la pince reste loin du corps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-01.webp",
+        "alt": "Le corps, le bras et les deux morceaux de pince sont à la même échelle."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-02.webp",
+        "alt": "Le premier morceau de pince est enfilé près du bout du bras."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-03.webp",
+        "alt": "Les deux morceaux de la pince tournent autour du même pivot."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-04.webp",
+        "alt": "Le bras complet est relié au corps du crabe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-05.webp",
+        "alt": "La pince est ouverte devant un petit morceau de papier."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-crabe-pince-deux-mors/etape-06.webp",
+        "alt": "Les deux bouts de la pince rejoignent le morceau de papier."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-visage-sourcils-barrette",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Visage à sourcils reliés par une barrette",
+    "description": "Fais pencher les deux sourcils ensemble en descendant une barrette au dos.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Chute de papier",
+      "Ciseaux",
+      "2 attaches parisiennes",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le visage et le contour des yeux. Marque l’emplacement des deux attaches près des tempes.",
+      "Découpe deux sourcils. Perfore leur extrémité extérieure et installe les attaches.",
+      "Prépare une petite languette au bout intérieur de chaque sourcil. Glisse-la dans une ouverture au-dessus de l’œil. Tu peux former l’ouverture entre deux pièces assemblées avec du ruban.",
+      "Plie les bouts d’une barrette de papier pour qu’elle reste souple. Fixe-la aux deux prolongements au dos avec du ruban.",
+      "Remonte la barrette pour mettre les sourcils à l’horizontale. Regarde le visage de face.",
+      "Abaisse un peu la barrette. Vérifie que les deux bouts des sourcils descendent de la même façon."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-01.webp",
+        "alt": "Deux repères sont placés plus haut que les yeux et vers les tempes."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-02.webp",
+        "alt": "Chaque sourcil pivote depuis une tempe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-03.webp",
+        "alt": "Les deux prolongements dépassent au dos au-dessus des yeux."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-04.webp",
+        "alt": "La barrette au dos relie les deux côtés avec des plis libres."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-05.webp",
+        "alt": "Les sourcils sont horizontaux et les yeux restent visibles."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-visage-sourcils-barrette/etape-06.webp",
+        "alt": "La barrette descend au dos et entraîne les deux sourcils."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-sourire-bandes-interchangeables",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Sourire mobile à volet de rechange",
+    "description": "Change la bouche d’un visage en faisant glisser et en échangeant des bandes de papier.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier de récupération",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le haut et le bas du visage. Relie-les par les côtés pour laisser une fenêtre à la hauteur de la bouche.",
+      "Découpe une bande et dessine deux sourires espacés. Trace un repère de chaque côté.",
+      "Au dos, place la bande devant la fenêtre. Colle deux ponts de papier pour guider le mouvement horizontal.",
+      "Fais coulisser la bande jusqu’à voir le premier sourire au milieu.",
+      "Retire la première bande. Glisse une deuxième bande avec des bouches étonnées.",
+      "Fais glisser la bande jusqu’à une autre expression. Regarde de biais pour voir son bord au niveau de la fenêtre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-01.webp",
+        "alt": "Une ouverture horizontale sépare le haut et le bas du visage."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-02.webp",
+        "alt": "Deux bouches aux contours différents partagent la même bande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-03.webp",
+        "alt": "Deux ponts fixés au dos laissent la bande libre de glisser."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-04.webp",
+        "alt": "Un sourire est centré dans la fenêtre et les bouts restent accessibles."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-05.webp",
+        "alt": "Une nouvelle bande traverse la fenêtre et l’ancienne reste à côté."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-sourire-bandes-interchangeables/etape-06.webp",
+        "alt": "La nouvelle bouche apparaît dans l’ouverture et la bande ressort sur le côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-oiseau-cou-bec-independants",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Oiseau à cou mobile et bec indépendant",
+    "description": "Fais bouger le cou et le bec d’un oiseau avec deux attaches séparées.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "2 attaches parisiennes",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps, la tête avec le cou et la partie basse du bec. Arrondis les morceaux près des deux attaches.",
+      "Fixe la partie basse du bec à la tête. Essaie de l’ouvrir légèrement.",
+      "Fixe la base du cou au corps de l’oiseau. Laisse le cou libre de tourner.",
+      "Incline le cou pendant que le bec est fermé.",
+      "Redresse le cou. Ouvre seulement la partie basse du bec.",
+      "Retourne l’oiseau et repère les deux attaches. Fais bouger un seul morceau à la fois pour vérifier le montage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-01.webp",
+        "alt": "Les trois formes sont séparées, avec deux zones d’assemblage repérées."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-02.webp",
+        "alt": "Le bec a sa propre attache près de la joue."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-03.webp",
+        "alt": "Une autre attache relie le cou au corps."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-04.webp",
+        "alt": "Le cou penche et les deux parties du bec restent jointes."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-05.webp",
+        "alt": "Le bec est ouvert au-dessus du corps, avec le cou plus droit."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-oiseau-cou-bec-independants/etape-06.webp",
+        "alt": "Au dos, une attache est à la base du cou et l’autre près du bec."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-assis-debout-deux-liens",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Personnage assis qui se lève par deux liens",
+    "description": "Relève une marionnette assise en faisant pivoter la cuisse et le bas de la jambe.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "3 attaches parisiennes",
+      "Bande de papier fort",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine une chaise sur un carton de support. Fixe une chaussure sur le trait du sol et repère la cheville.",
+      "Découpe une cuisse et un bas de jambe. Relie-les au genou en laissant l’angle changer.",
+      "Fixe le bas de la jambe à la chaussure. Relie le tronc au haut de la cuisse avec la dernière attache.",
+      "Fixe une prise en papier fort derrière le tronc avec du ruban. Laisse le bout dépasser sur le côté.",
+      "Place la cuisse au niveau de l’assise. Garde le pied sur son repère et le tronc droit.",
+      "Soulève lentement le tronc par la commande. Tourne la cuisse et le genou jusqu’à la pose debout en gardant le pied sur place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-01.webp",
+        "alt": "Le pied sert de point fixe devant la chaise."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-02.webp",
+        "alt": "Les deux morceaux de la jambe tournent autour de l’attache du genou."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-03.webp",
+        "alt": "Le pied tient le bas de la jambe et le tronc pivote sur la cuisse."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-04.webp",
+        "alt": "Une prise dépasse du dos à portée de main."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-05.webp",
+        "alt": "Le personnage est assis et la cuisse longe le siège."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-assis-debout-deux-liens/etape-06.webp",
+        "alt": "La cuisse est relevée et les deux segments se rapprochent de la verticale."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-bras-avant-bras-cordelette",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Marionnette à bras et avant-bras sur une cordelette",
+    "description": "Relie une cordelette au poignet pour faire plier le coude et lever le bras.",
+    "minutes": 45,
+    "materials": [
+      "Carton de récupération",
+      "2 attaches parisiennes",
+      "Ficelle",
+      "Ciseaux",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe le corps, le haut du bras et l’avant-bras avec sa main. Arrondis les pièces autour des futurs trous.",
+      "Assemble le coude avec une attache. Vérifie que l’avant-bras peut se plier à angle droit.",
+      "Relie le haut du bras à l’épaule avec la deuxième attache.",
+      "Noue la ficelle près du poignet. Fais-la passer dans une petite boucle fixée au-dessus de l’épaule.",
+      "Laisse pendre le bras. Tire un peu sur le bout du fil qui sort de la boucle pour commencer à plier le coude.",
+      "Tire encore jusqu’à lever la main. Regarde les angles de l’épaule et du coude."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-01.webp",
+        "alt": "Le corps et les deux segments du bras sont à plat."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-02.webp",
+        "alt": "Le coude est plié et l’avant-bras tourne sur son attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-03.webp",
+        "alt": "Un deuxième pivot est monté sur l’épaule."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-04.webp",
+        "alt": "La cordelette part du poignet et passe dans un guide fixe."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-05.webp",
+        "alt": "La cordelette se tend et le coude commence à plier."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-bras-avant-bras-cordelette/etape-06.webp",
+        "alt": "L’épaule est levée et l’avant-bras plié dans la pose de salut."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-mouton-tete-rappel-souple",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Mouton à tête rappelée par un pli souple",
+    "description": "Teste le retour d’une tête de mouton avec un petit ressort en papier plié.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier épais de récupération",
+      "Ficelle",
+      "1 attache parisienne",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe le corps et la tête. Garde une zone de carton assez large au niveau du cou.",
+      "Fixe la tête au corps par son attache. Incline-la légèrement pour vérifier la liberté du pivot.",
+      "Plie une bande courte en accordéon. Fixe une extrémité au dos du corps et l’autre au dos de la tête.",
+      "Noues une ficelle au bas de la tête. Guide le bout libre vers le bas.",
+      "Tire doucement sur la ficelle pour baisser la tête. Observe le pli et rapproche ses points de fixation au besoin.",
+      "Relâche la ficelle pour voir si la tête se redresse. Ajuste la longueur de la bande ou la place du ruban si elle revient trop peu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-01.webp",
+        "alt": "Les deux pièces sont séparées et les repères de cou sont visibles."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-02.webp",
+        "alt": "La tête bouge autour de son attache au niveau du cou."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-03.webp",
+        "alt": "Le pli en accordéon relie les deux pièces derrière la tête."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-04.webp",
+        "alt": "La ficelle est reliée au menton et reste libre."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-05.webp",
+        "alt": "La ficelle est tendue et les plis sont serrés."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-mouton-tete-rappel-souple/etape-06.webp",
+        "alt": "Le fil redevient lâche et la tête est revenue près de son repère."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-train-conducteur-fenetre",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Train à conducteur qui apparaît dans une fenêtre",
+    "description": "Fais apparaître le conducteur d’un train dans une ouverture avec un levier caché au dos.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier",
+      "Ciseaux",
+      "1 attache parisienne",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Prépare la locomotive. Assemble des bandes de carton autour d’un rectangle libre pour former la fenêtre.",
+      "Découpe le conducteur et prolonge sa pièce avec une longue languette de carton.",
+      "Place la pièce au dos. Perfore son repère et la locomotive sous la fenêtre. Pose l’attache.",
+      "Prolonge le levier avec une bande solide s’il est difficile à saisir. Vérifie que son bout dépasse au moins dans une position.",
+      "Tourne le levier jusqu’à cacher le conducteur dans la cabine.",
+      "Pousse le levier dans l’autre sens jusqu’à retrouver le visage dans la fenêtre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-01.webp",
+        "alt": "La fenêtre est ouverte et le repère du pivot est juste sous son bord."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-02.webp",
+        "alt": "La silhouette du conducteur et son levier forment une pièce."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-03.webp",
+        "alt": "Au dos, le pivot est sous l’ouverture et la pièce peut tourner."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-04.webp",
+        "alt": "Une bande de prise prolonge le levier en carton."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-05.webp",
+        "alt": "La fenêtre est vide dans la première position."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-train-conducteur-fenetre/etape-06.webp",
+        "alt": "Le conducteur est remonté derrière la fenêtre."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-meduse-trois-tentacules",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Méduse de carton à trois tentacules commandés",
+    "description": "Soulève trois tentacules en papier avec trois fils attachés à une même prise.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier souple",
+      "Ficelle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe la cloche de la méduse et trois bandes de papier souple. Fixe le haut des bandes derrière la cloche.",
+      "Fixe un fil près du bas du premier tentacule. Remonte ce fil vers le dos de la cloche.",
+      "Ajoute les deux autres fils. Fais passer chacun sous un petit pont de papier fixé au dos. Laisse un peu plus de jeu à un fil qu’aux autres.",
+      "Attache les trois fils à une bande rigide qui dépasse sur le côté.",
+      "Tiens la cloche et relâche la barre. Les tentacules doivent pouvoir pendre librement.",
+      "Remonte la barre. Regarde comment le jeu de chaque fil change la hauteur du tentacule."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-01.webp",
+        "alt": "Les trois tentacules pendent sous la cloche."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-02.webp",
+        "alt": "Le premier fil est attaché au bout d’un tentacule."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-03.webp",
+        "alt": "Les trois fils passent dans des guides et leur jeu est différent."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-04.webp",
+        "alt": "Les trois fils rejoignent la même barre de commande."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-05.webp",
+        "alt": "Au repos, les bandes pendent sous la cloche."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-meduse-trois-tentacules/etape-06.webp",
+        "alt": "Les trois bandes se soulèvent à des hauteurs différentes."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-chat-hoche-tete-oreille",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Chat qui hoche la tête et dresse une oreille",
+    "description": "Relie une oreille au corps pour qu’elle se redresse quand la tête remonte.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "2 attaches parisiennes",
+      "Bande de papier",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le corps, la tête et une oreille mobile. Laisse un bout de carton à la base de l’oreille pour recevoir le lien.",
+      "Fixe la tête sur le cou. Fais-la hocher doucement pour régler sa course.",
+      "Monte l’oreille sur la tête avec la seconde attache.",
+      "Au dos, relie la base de l’oreille à un point fixe du corps avec une bande. Plie et fixe les extrémités avec du ruban pour qu’elles restent souples.",
+      "Incline la tête vers le bas et regarde l’angle de l’oreille.",
+      "Redresse la tête petit à petit. Si l’oreille se lève trop peu, déplace légèrement le point fixe de la bande."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-01.webp",
+        "alt": "Le corps, la tête et l’oreille sont trois pièces séparées."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-02.webp",
+        "alt": "La tête pivote sur la première attache près du cou."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-03.webp",
+        "alt": "L’oreille tourne sur un deuxième axe dans la tête."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-04.webp",
+        "alt": "Une bande relie un point fixe du corps à la patte de l’oreille."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-05.webp",
+        "alt": "La tête penche et l’oreille s’incline avec elle."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-chat-hoche-tete-oreille/etape-06.webp",
+        "alt": "Le lien entraîne l’oreille quand la tête se redresse."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-regard-par-roue",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Personnage à regard commandé par une bague",
+    "description": "Fais tourner un disque derrière deux ouvertures pour changer la direction du regard.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Chute de papier",
+      "Crayon",
+      "2 crayons de couleur",
+      "1 attache parisienne",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Prépare le visage avec deux ouvertures pour les yeux. Tu peux assembler les bords autour de l’espace libre. Marque l’axe plus bas.",
+      "Découpe un disque assez grand pour passer derrière les ouvertures. Pose-le au dos. Marque la place des yeux, tourne le disque et marque-la de nouveau avant de dessiner.",
+      "Perfore le centre et le repère du visage. Fixe le disque au dos, en laissant dépasser un bord pour le tourner.",
+      "Tourne le disque jusqu’à ce que les deux yeux du premier regard soient visibles en même temps.",
+      "Continue de tourner. Arrête-toi quand les pupilles du deuxième regard apparaissent dans les mêmes fenêtres.",
+      "Incline un peu le visage pour voir le disque derrière. Vérifie que les deux regards alternent quand tu tournes son bord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-01.webp",
+        "alt": "Le visage porte deux fenêtres ouvertes et un point d’axe plus bas."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-02.webp",
+        "alt": "Quatre dessins d’yeux sur le disque forment deux regards."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-03.webp",
+        "alt": "L’attache relie le visage au disque, en dessous des ouvertures."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-04.webp",
+        "alt": "Les deux pupilles regardent du même côté."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-05.webp",
+        "alt": "Les pupilles regardent de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-regard-par-roue/etape-06.webp",
+        "alt": "Le bord du disque dépasse et les yeux sont visibles devant."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-pantin-quatre-membres-deux-ficelles",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Pantin à quatre membres et deux commandes",
+    "description": "Fais un pantin dont les bras et les jambes ont deux commandes séparées.",
+    "minutes": 50,
+    "materials": [
+      "Carton de boîte",
+      "4 attaches parisiennes",
+      "Ficelle ou fil épais",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe le tronc, deux bras et deux jambes. Laisse une patte de carton au bout intérieur de chaque membre pour tenir le fil.",
+      "Perfore les épaules et les deux bras. Monte les bras chacun avec une attache.",
+      "Perfore les hanches et monte les jambes. Oriente les pattes de commande vers le milieu du dos.",
+      "Retourne le pantin. Relie les pattes des bras par une ficelle lâche. Noue une première commande au milieu de ce fil et essaie de lever les bras.",
+      "Relie les pattes des jambes avec une autre ficelle. Fais dépasser sa commande plus bas que celle des bras.",
+      "Relâche le premier fil et tire sur l’autre. Vérifie que les jambes montent pendant que les bras redescendent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-01.webp",
+        "alt": "Le tronc est entouré des quatre membres, chacun avec sa patte."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-02.webp",
+        "alt": "Les deux bras sont montés et les hanches restent libres."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-03.webp",
+        "alt": "Une attache à chaque épaule et à chaque hanche permet de lever les membres."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-04.webp",
+        "alt": "Les bras montent ensemble avec le premier fil, au-dessus des jambes au repos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-05.webp",
+        "alt": "Deux longueurs et deux prises aident à distinguer les fils au dos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pantin-quatre-membres-deux-ficelles/etape-06.webp",
+        "alt": "La commande du bas entraîne les jambes et les bras restent baissés."
+      }
+    ]
+  },
+  {
+    "id": "acm-marionnettes-articulees-pose-coulisseau-bras-jambe",
+    "theme": "marionnettes-articulees",
+    "level": "avance",
+    "title": "Personnage à changement de pose par coulisseau",
+    "description": "Fais changer la pose d’un personnage en descendant une seule bande de commande.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Papier épais",
+      "2 attaches parisiennes",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe la silhouette, un bras et une jambe mobiles. Laisse dépasser une petite patte derrière le haut de chaque membre.",
+      "Perfore les repères. Monte le bras sur l’épaule et la jambe sur la hanche.",
+      "Au dos, pose une bande de carton entre deux ponts de papier. Scotche seulement les bouts des ponts pour former une glissière.",
+      "Relie les deux pattes mobiles à la bande centrale avec de petites bandes de papier. Plie leurs extrémités pour qu’elles puissent changer d’angle.",
+      "Remonte la bande. Ajuste les liens pour garder le bras en bas et la jambe dans la position de départ.",
+      "Descends doucement la bande. Observe le bras qui se lève et la jambe qui se replie."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-01.webp",
+        "alt": "La silhouette et les deux pièces mobiles ont chacune leur forme distincte."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-02.webp",
+        "alt": "Le bras et la jambe ont chacun leur attache."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-03.webp",
+        "alt": "Deux ponts laissent coulisser une bande verticale au dos."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-04.webp",
+        "alt": "Deux liens courts rejoignent la même bande centrale."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-05.webp",
+        "alt": "Le coulisseau est en haut et les deux membres sont abaissés."
+      },
+      {
+        "src": "/lib/images/acm/marionnettes-articulees-pose-coulisseau-bras-jambe/etape-06.webp",
+        "alt": "Au dos, les deux liens changent d’angle et entraînent le bras et la jambe."
+      }
+    ]
   }
 ]
