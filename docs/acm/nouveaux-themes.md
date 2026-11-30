@@ -59,14 +59,14 @@ Les 40 fiches sont intégrées avec 221 images d’étape. Les élèves fabrique
 
 ## Animation sur papier
 
-Faire apparaître un mouvement en gardant le même cadrage et en changeant la position ou la forme du sujet. Les fiches simples utilisent deux ou trois dessins ou une forme mobile. Les fiches avancées travaillent le rythme ou la continuité sur plusieurs pages. [40 fiches et leurs prompts](catalogues/animation-sur-papier.md)
+Les 40 fiches sont intégrées avec 222 illustrations. Les fiches simples utilisent deux ou trois dessins, des volets ou des disques tournants. Les fiches avancées font varier la vitesse, les appuis et la taille du dessin dans un folioscope. Elles montrent aussi comment monter des volets et des tirettes. [Fiches et illustrations](catalogues/animation-sur-papier.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
-| Balle qui rebondit sur deux images | Simple · 20 min | Feuille de brouillon, crayon | Feuille pliée en deux → balle dessinée près du sol sur le volet du dessous → balle plus haute dessinée sur le volet du dessus → bord du dessus enroulé sur le crayon → volet déroulé pour tester l’alternance. |
-| Oiseau et branche sur un disque tournant | Simple · 25 min | Carton fin de récupération, crayon, ciseaux, deux bouts de ficelle | Disque découpé → oiseau dessiné au milieu d’une face → branche dessinée sur l’autre face à la hauteur de ses pattes → ficelles attachées de part et d’autre → disque tenu par les ficelles pour vérifier la superposition pendant la rotation. |
-| Folioscope d’un saut et d’une réception | Avancé · 40 min | Douze petites feuilles de récupération de même taille, crayon, pince à dessin | Ligne de sol reportée → pose accroupie → pose du départ → silhouette au sommet → silhouette à la réception → positions intermédiaires ajoutées → pages alignées et feuilletées depuis le même coin. |
-| Fleur animée en boucle | Avancé · 40 min | Chutes de papier de même taille, crayon, pince à dessin | Cadrage et tige reportés → bouton fermé → première ouverture → fleur épanouie → retour vers le bouton → pages intermédiaires placées pour ralentir ou accélérer l’ouverture → pages feuilletées dans l’ordre pour contrôler le raccord de la fin au début. |
+| Balle qui rebondit sur deux images | Simple · 20 min | Feuille de brouillon, crayon, crayon rond | Feuille pliée en deux → balle dessinée près du sol sur le volet du dessous → balle plus haute dessinée sur le volet du dessus → bord du dessus enroulé sur le crayon → volet déroulé pour tester l’alternance. |
+| Oiseau et branche sur un disque tournant | Simple · 25 min | Carton fin de récupération, crayon, ciseaux, deux bouts de ficelle, perforatrice | Disque découpé → oiseau dessiné au milieu d’une face → branche dessinée sur l’autre face à la hauteur de ses pattes → ficelles attachées de part et d’autre → disque tenu par les ficelles pour vérifier la superposition pendant la rotation. |
+| Folioscope d’un saut et d’une réception | Avancé · 40 min | Douze petites feuilles de récupération de même taille, crayon, règle, pince à dessin | Ligne de sol reportée → pose accroupie → pose du départ → silhouette au sommet → silhouette à la réception → positions intermédiaires ajoutées → pages alignées et feuilletées depuis le même coin. |
+| Fleur animée en boucle | Avancé · 40 min | Douze chutes de papier de même taille, crayon, pince à dessin | Cadrage et tige reportés → bouton fermé → première ouverture → fleur épanouie → retour vers le bouton → pages intermédiaires placées pour ralentir ou accélérer l’ouverture → pages feuilletées dans l’ordre pour contrôler le raccord de la fin au début. |
 
 ## Tissage et tressage
 

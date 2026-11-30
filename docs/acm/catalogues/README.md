@@ -11,7 +11,7 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 3 | [Arts anciens](arts-anciens.md) | 20 | 20 | 40 | 0 | 221 | Lot vérifié et intégré | 221 visuels, filtre et impression A4 et double A5 vérifiés | [`3d6a4f0a8`](https://github.com/oasi-phuoc/doc-prof/commit/3d6a4f0a8) |
 | 4 | [Arts contemporains](arts-contemporains.md) | 20 | 20 | 40 | 0 | 220 | Lot vérifié et intégré | 220 visuels, filtre et impression A4 et double A5 vérifiés | [`2ada6af12`](https://github.com/oasi-phuoc/doc-prof/commit/2ada6af12) |
 | 5 | [Créations en carton de récupération](creations-en-carton-de-recuperation.md) | 20 | 20 | 40 | 0 | 221 | Lot vérifié et intégré | Maquettes numériques, 221 visuels, filtre et impression vérifiés | [`836246917`](https://github.com/oasi-phuoc/doc-prof/commit/836246917) |
-| 6 | [Animation sur papier](animation-sur-papier.md) | 20 | 20 | 0 | 40 | 222 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
+| 6 | [Animation sur papier](animation-sur-papier.md) | 20 | 20 | 40 | 0 | 222 | Lot vérifié et intégré | Repères, 222 visuels, filtre et impression vérifiés | [`06add6f84`](https://github.com/oasi-phuoc/doc-prof/commit/06add6f84) |
 | 7 | [Tissage et tressage](tissage-et-tressage.md) | 20 | 20 | 0 | 40 | 221 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
 | 8 | [Bande dessinée sans paroles](bande-dessinee-sans-paroles.md) | 20 | 20 | 0 | 40 | 220 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
 | 9 | [Marionnettes articulées](marionnettes-articulees.md) | 20 | 20 | 0 | 40 | 222 | Fiches spécifiées | Séquences à prototyper et images à intégrer | — |
@@ -29,4 +29,4 @@ Le cahier des charges fixe 20 fiches simples et 20 avancées pour chacun des 23 
 | 21 | [Perspective et espace](perspective-espace.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 22 | [Ombrage, volume et lumière](ombrage-volume-lumiere.md) | 20 | 20 | 20 | 20 | 280 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
 | 23 | [Paysage en papier déchiré](paysage-papier-dechire.md) | 20 | 20 | 20 | 20 | 320 | Fiches existantes illustrées, ajouts spécifiés | Séquences à prototyper et images à intégrer | — |
-| | **Total** | **460** | **460** | **410** | **510** | **5837** | | | |
+| | **Total** | **460** | **460** | **450** | **470** | **5837** | | | |
