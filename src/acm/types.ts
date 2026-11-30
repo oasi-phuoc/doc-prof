@@ -12,6 +12,7 @@ export type AcmTheme =
   | 'ombrage-volume-lumiere'
   | 'paysage-papier-dechire'
   | 'illusions-optiques'
+  | 'symetrie-a-completer'
 
 export type AcmLevel = 'simple' | 'avance'
 
@@ -33,6 +34,7 @@ export type AcmActivity = {
   description: string
   minutes: number
   materials: string[]
+  studentModelPdf?: string
   steps: string[]
   stepImages?: Array<AcmStepImage | null>
 }

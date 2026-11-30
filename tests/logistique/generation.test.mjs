@@ -1408,12 +1408,16 @@ test('les formulations relues gardent les données, le corrigé et les droits de
   }
 })
 
-test('les formulations des thèmes 700 à 900 respectent les diplômes et gardent les données et corrigés', () => {
-  for (const [theme, beforeRevision, afterRevision, count, afpCount, subquestionCount] of [
+test('les relectures FALC respectent les diplômes et gardent les données et corrigés', () => {
+  for (const [scope, beforeRevision, afterRevision, count, afpCount, subquestionCount] of [
     ['7', 'logistique-inventaire-finances-tableaux-v059', 'logistique-inventaire-finances-formulations-v060', 130, 24, 6],
     ['8', 'logistique-informatique-tableaux-v064', 'logistique-informatique-formulations-v065', 168, 102, 0],
     ['9', 'logistique-informatique-formulations-v065', 'logistique-projets-formulations-v066', 50, 0, 3],
+    [['105'], 'logistique-stockage-tableaux-v071', 'logistique-marchandises-formulations-v072', 35, 29, 0],
+    [['106', '107'], 'logistique-marchandises-formulations-v072', 'logistique-dechets-formulations-v073', 68, 58, 0],
+    [['108', '109', '110'], 'logistique-dechets-formulations-v073', 'logistique-environnement-donnees-stocks-formulations-v074', 118, 105, 0],
   ]) {
+    const inScope = (module) => Array.isArray(scope) ? scope.includes(module) : module.startsWith(scope)
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
     const before = new Map(previous.units.map((unit) => [unit.id, unit]))
@@ -1425,10 +1429,11 @@ test('les formulations des thèmes 700 à 900 respectent les diplômes et garden
     for (const unit of rewritten) {
       const old = before.get(unit.id)
       const { wording, ...unchanged } = unit
-      assert(unit.module.startsWith(theme) && !old.wording, unit.id)
+      assert(inScope(unit.module) && !old.wording, unit.id)
       assert.equal(wording.normal, old.prompt, unit.id)
       assert.notEqual(wording.falc, old.prompt, unit.id)
       assert.deepEqual(numbers(wording.falc), numbers(old.prompt), unit.id)
+      assert.equal(wording.falc.split('___').length, old.prompt.split('___').length, unit.id)
       if (unit.table !== old.table) {
         const questions = unit.table.questions.map(({ wording, ...question }, index) => {
           assert.equal(wording.normal, old.table.questions[index].prompt, unit.id)
@@ -1442,7 +1447,7 @@ test('les formulations des thèmes 700 à 900 respectent les diplômes et garden
       assert.deepEqual(unchanged, old, unit.id)
     }
     assert.equal(reviewedSubquestions, subquestionCount)
-    assert(current.units.filter((unit) => unit.module.startsWith(theme) && 'prompt' in unit).every((unit) => unit.wording))
+    assert(current.units.filter((unit) => inScope(unit.module) && 'prompt' in unit).every((unit) => unit.wording))
   }
 })
 

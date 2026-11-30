@@ -14713,5 +14713,1848 @@
         "alt": "Des repères égaux marquent la même hauteur pour les deux silhouettes."
       }
     ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-renard-quadrillage",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Demi-tête de renard sur quadrillage",
+    "description": "Complète le museau et les oreilles d’un renard en comptant les carreaux.",
+    "minutes": 20,
+    "materials": [
+      "Modèle imprimable",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-renard-quadrillage/modele-eleve.pdf",
+    "steps": [
+      "Observe le demi-renard. Le trait en pointillés est l’axe.",
+      "Compte les carreaux jusqu’à la pointe de l’oreille et place sa jumelle à droite. Repère aussi la joue.",
+      "Trace l’autre oreille et la joue en passant par les points.",
+      "Ajoute l’œil. Prolonge la truffe et la ligne du museau jusqu’à l’axe.",
+      "Compare les oreilles, les yeux et les joues. Compte les carreaux si tu hésites."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-renard-quadrillage/etape-01.webp",
+        "alt": "La moitié gauche du renard est dessinée sur un quadrillage. Le côté droit est vide."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-renard-quadrillage/etape-02.webp",
+        "alt": "Trois points sont reportés à droite à la même distance de l’axe que les points de gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-renard-quadrillage/etape-03.webp",
+        "alt": "Les deux oreilles pointues et les deux contours de la tête ont la même forme."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-renard-quadrillage/etape-04.webp",
+        "alt": "Le deuxième œil et la seconde moitié de la truffe apparaissent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-renard-quadrillage/etape-05.webp",
+        "alt": "Le renard est entier. Des petits points marquent les deux pointes d’oreille au même niveau."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-visage-quadrillage",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Demi-visage avec repères sur la grille",
+    "description": "Reporte l’œil, la joue et la bouche d’un visage sur un quadrillage.",
+    "minutes": 25,
+    "materials": [
+      "Modèle imprimable",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-visage-quadrillage/modele-eleve.pdf",
+    "steps": [
+      "Repère l’axe au milieu du visage. Observe les lignes qui touchent l’œil et la bouche.",
+      "Marque la hauteur de l’œil de droite. Compte les carreaux à partir de l’axe.",
+      "Relie les points de la joue et du menton par des courbes.",
+      "Dessine l’autre œil et complète le nez et la bouche.",
+      "Efface les traits de construction les plus foncés. Garde le contour.",
+      "Vérifie la hauteur des yeux et des coins de la bouche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-01.webp",
+        "alt": "Un demi-visage de face est dessiné à gauche de l’axe sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-02.webp",
+        "alt": "Un point indique la place du second œil et des repères marquent le contour."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-03.webp",
+        "alt": "Le bord droit du visage est relié à l’axe au-dessus du crâne et sous le menton."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-04.webp",
+        "alt": "Les deux yeux sont alignés. Le nez et la bouche se rejoignent au milieu."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-05.webp",
+        "alt": "Les contours des yeux et de la tête restent visibles après l’effacement des lignes de construction."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-quadrillage/etape-06.webp",
+        "alt": "Le visage entier est dessiné sur la même grille avec des repères légers."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-chat-moustaches",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Demi-tête de chat aux moustaches courtes",
+    "description": "Complète la tête du chat, de la pointe de l’oreille aux trois moustaches.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-chat-moustaches/modele-eleve.pdf",
+    "steps": [
+      "Observe la moitié du chat. Cherche la ligne qui passe par la truffe.",
+      "Compte les carreaux pour placer la pointe de l’oreille et le bord de la joue à droite.",
+      "Dessine l’oreille et la joue de droite.",
+      "Ajoute l’œil, la truffe et trois moustaches.",
+      "Vérifie que les deux oreilles finissent à la même hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-chat-moustaches/etape-01.webp",
+        "alt": "Un demi-chat avec une oreille et trois moustaches est dessiné sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chat-moustaches/etape-02.webp",
+        "alt": "Les points de la pointe de l’oreille, de la joue et de l’œil sont reportés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chat-moustaches/etape-03.webp",
+        "alt": "L’autre moitié du contour de la tête et le pli intérieur de l’oreille sont tracés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chat-moustaches/etape-04.webp",
+        "alt": "L’œil, la bouche et les trois courtes moustaches sont ajoutés du côté droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chat-moustaches/etape-05.webp",
+        "alt": "Les deux pointes des oreilles et les deux joues sont alignées sur le quadrillage."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-panda-taches",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Panda avec deux taches autour des yeux",
+    "description": "Reproduis les deux taches et les oreilles d’un panda de face.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon noir",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-panda-taches/modele-eleve.pdf",
+    "steps": [
+      "Observe le bord de la joue, l’oreille et la tache de l’œil.",
+      "Compte les carreaux pour retrouver la largeur du visage et la place de l’œil.",
+      "Complète l’ovale du visage et dessine l’autre oreille.",
+      "Dessine la deuxième tache et colorie-la. Garde l’œil clair.",
+      "Vérifie la place des deux yeux et la largeur des oreilles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-panda-taches/etape-01.webp",
+        "alt": "La moitié gauche du panda a une oreille foncée et une tache autour de l’œil."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-panda-taches/etape-02.webp",
+        "alt": "Trois repères indiquent à droite où passe le contour et où placer la tache."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-panda-taches/etape-03.webp",
+        "alt": "Le contour de la tête et les deux oreilles sont tracés sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-panda-taches/etape-04.webp",
+        "alt": "Deux taches foncées entourent les yeux blancs. La truffe se prolonge sur l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-panda-taches/etape-05.webp",
+        "alt": "Le panda de face est entier. Trois paires de points servent à comparer ses deux côtés."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-grenouille-yeux",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Grenouille aux yeux hauts",
+    "description": "Aligne les yeux et prolonge le sourire d’une grenouille.",
+    "minutes": 20,
+    "materials": [
+      "Modèle avec trois lignes repères",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-grenouille-yeux/modele-eleve.pdf",
+    "steps": [
+      "Observe la moitié de droite. Les trois lignes t’aident à retrouver la hauteur des points.",
+      "Sur les trois lignes, place les points à gauche à la même distance de l’axe.",
+      "Dessine la forme autour de l’œil. Prolonge la joue vers le bas.",
+      "Dessine le deuxième œil et prolonge le sourire.",
+      "Vérifie que les deux pupilles sont à la même hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-grenouille-yeux/etape-01.webp",
+        "alt": "Le côté droit de la grenouille est dessiné. Les lignes traversent l’axe vers la partie vide de gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grenouille-yeux/etape-02.webp",
+        "alt": "Trois points sont reportés dans la partie gauche de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grenouille-yeux/etape-03.webp",
+        "alt": "Les deux formes du haut des yeux et les contours des joues se répondent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grenouille-yeux/etape-04.webp",
+        "alt": "Les deux yeux sont dessinés et le trait du sourire passe par le milieu."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grenouille-yeux/etape-05.webp",
+        "alt": "La tête de grenouille est entière. Les repères légers marquent les mêmes hauteurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-ecureuil-oreilles",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Tête d’écureuil et oreilles touffues",
+    "description": "Reproduis les petites pointes d’une oreille d’écureuil et le bord du museau.",
+    "minutes": 25,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-ecureuil-oreilles/modele-eleve.pdf",
+    "steps": [
+      "Repère les deux petites pointes de l’oreille dessinée. Observe la joue et le museau.",
+      "Compte les carreaux pour placer les pointes et la joue dans la moitié vide.",
+      "Dessine l’oreille et la joue en reliant les repères.",
+      "Ajoute le deuxième œil et termine le contour du museau.",
+      "Compare les pointes d’oreille et efface les repères qui te gênent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-ecureuil-oreilles/etape-01.webp",
+        "alt": "Une moitié de tête d’écureuil est dessinée sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-ecureuil-oreilles/etape-02.webp",
+        "alt": "Trois points de construction sont reportés à droite du trait vertical."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-ecureuil-oreilles/etape-03.webp",
+        "alt": "L’autre oreille a les mêmes deux petites pointes et la joue est tracée."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-ecureuil-oreilles/etape-04.webp",
+        "alt": "Les deux yeux et le bord clair du museau sont complétés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-ecureuil-oreilles/etape-05.webp",
+        "alt": "La tête est entière. Les deux oreilles ont la même largeur."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-papillon-taches",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Papillon avec taches en miroir",
+    "description": "Reproduis les deux lobes et les taches de l’autre aile du papillon.",
+    "minutes": 25,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Deux crayons de couleur"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-papillon-taches/modele-eleve.pdf",
+    "steps": [
+      "Regarde les deux lobes et les trois taches de l’aile de gauche.",
+      "Place la pointe de l’aile et le milieu du lobe du bas de l’autre côté.",
+      "Dessine les deux lobes de la deuxième aile.",
+      "Dessine une grande tache et deux petites. Prends la même couleur pour chaque paire.",
+      "Compare la forme des lobes et la place des six taches."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-papillon-taches/etape-01.webp",
+        "alt": "Un papillon a une aile dessinée et son corps au milieu du quadrillage."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-papillon-taches/etape-02.webp",
+        "alt": "Plusieurs points indiquent où passeront les deux courbes de l’aile droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-papillon-taches/etape-03.webp",
+        "alt": "Les contours des deux ailes et des antennes sont en place."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-papillon-taches/etape-04.webp",
+        "alt": "Les deux ailes ont les mêmes trois taches aux mêmes hauteurs."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-papillon-taches/etape-05.webp",
+        "alt": "Le papillon terminé montre deux grandes taches roses et quatre taches mauves."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-libellule-ailes",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Libellule et paire d’ailes longues",
+    "description": "Complète les longues ailes de la libellule à partir de quatre repères.",
+    "minutes": 20,
+    "materials": [
+      "Modèle avec quatre repères",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-libellule-ailes/modele-eleve.pdf",
+    "steps": [
+      "Observe les deux ailes à gauche. Repère où elles touchent le corps.",
+      "Mesure la distance entre le corps et les pointes. Place les pointes et les attaches à droite.",
+      "Dessine les deux ailes en reliant leurs repères. Garde-les séparées.",
+      "Trace la ligne du milieu dans chaque aile.",
+      "Vérifie que les pointes se répondent de chaque côté du corps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-libellule-ailes/etape-01.webp",
+        "alt": "L’abdomen est au milieu. Deux ailes sont dessinées à sa gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-libellule-ailes/etape-02.webp",
+        "alt": "Quatre petits points sont reportés près des extrémités et des attaches."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-libellule-ailes/etape-03.webp",
+        "alt": "Les deux ailes de droite ont les mêmes contours longs que les ailes de gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-libellule-ailes/etape-04.webp",
+        "alt": "Les nervures principales sont visibles dans les quatre ailes."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-libellule-ailes/etape-05.webp",
+        "alt": "La libellule est entière. Les ailes du haut et du bas restent bien séparées."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-scarabee-elytres",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Scarabée et points sur les élytres",
+    "description": "Reporte les pattes, les antennes et les points sur les deux élytres du scarabée.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur grille",
+      "Crayon noir",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-scarabee-elytres/modele-eleve.pdf",
+    "steps": [
+      "Observe la moitié du scarabée. Repère l’antenne, les pattes et les trois points.",
+      "Place le bord de la carapace et les bouts des pattes à droite.",
+      "Dessine le bord de l’autre élytre, l’antenne et les pattes.",
+      "Place les trois taches en face de celles de gauche. Compare leur taille.",
+      "Suis le contour du scarabée et vérifie qu’il se rejoint en bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-scarabee-elytres/etape-01.webp",
+        "alt": "La moitié de la tête et de la carapace est dessinée sur un quadrillage."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-scarabee-elytres/etape-02.webp",
+        "alt": "Des repères indiquent le bord et les positions des pattes dans la moitié vide."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-scarabee-elytres/etape-03.webp",
+        "alt": "L’autre aile dure, l’antenne et les trois pattes sont tracées à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-scarabee-elytres/etape-04.webp",
+        "alt": "Les trois paires de taches foncées sont visibles sur les deux élytres."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-scarabee-elytres/etape-05.webp",
+        "alt": "Le scarabée complet a un contour continu au bas de la carapace."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-tulipe-pointes",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Tulipe à trois pointes",
+    "description": "Complète une tulipe dont la pointe du milieu est sur l’axe.",
+    "minutes": 20,
+    "materials": [
+      "Modèle à lignes repères",
+      "Crayon",
+      "Couleur"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-tulipe-pointes/modele-eleve.pdf",
+    "steps": [
+      "Repère la pointe du milieu sur l’axe. Observe la tige et la pointe du côté gauche.",
+      "Reporte les points de la fleur et le bord de la tige à droite.",
+      "Relie les points pour dessiner la fleur et prolonge la tige.",
+      "Ajoute la feuille de droite. Donne-lui la même courbe que la feuille de gauche.",
+      "Vérifie que les deux pointes des côtés sont à la même hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-tulipe-pointes/etape-01.webp",
+        "alt": "Une demi-tulipe avec une feuille est dessinée près de trois lignes repères."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-tulipe-pointes/etape-02.webp",
+        "alt": "La pointe et la largeur de la fleur sont repérées de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-tulipe-pointes/etape-03.webp",
+        "alt": "Les trois pointes de la tulipe et les deux bords de la tige sont dessinés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-tulipe-pointes/etape-04.webp",
+        "alt": "Deux feuilles vertes se rejoignent près de la tige."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-tulipe-pointes/etape-05.webp",
+        "alt": "La tulipe entière est alignée avec les lignes repères."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-chene-nervures",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Feuille de chêne et nervures",
+    "description": "Reporte les creux, les lobes et les nervures d’une feuille de chêne.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur grille",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-chene-nervures/modele-eleve.pdf",
+    "steps": [
+      "Observe la moitié de feuille. La grande nervure indique l’axe.",
+      "Place les points qui marquent les creux entre les lobes de droite.",
+      "Relie les points avec quatre courbes arrondies.",
+      "Trace les trois nervures et quelques traits plus fins.",
+      "Compare les pointes et les creux des deux côtés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-chene-nervures/etape-01.webp",
+        "alt": "La moitié gauche de la feuille montre quatre lobes et trois grandes nervures."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chene-nervures/etape-02.webp",
+        "alt": "Les points sont reportés près des creux du futur contour."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chene-nervures/etape-03.webp",
+        "alt": "Le contour de la seconde moitié suit les quatre lobes du côté gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chene-nervures/etape-04.webp",
+        "alt": "Les trois nervures sur la nouvelle moitié se prolongent depuis l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chene-nervures/etape-05.webp",
+        "alt": "Les bords de la feuille de chêne sont complets et l’axe suit la nervure centrale."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-fleur-petales",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Fleur à pétales ronds",
+    "description": "Dessine le centre et les six pétales en gardant chaque paire de la même couleur.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur grille",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-fleur-petales/modele-eleve.pdf",
+    "steps": [
+      "Regarde le demi-centre et les trois pétales dessinés.",
+      "Reporte la largeur du centre et le bord des trois pétales.",
+      "Ferme le centre. Relie les points pour dessiner les trois pétales.",
+      "Trace un petit trait dans chaque pétale. Utilise la même couleur dans chaque paire.",
+      "Compare le haut, le milieu et le bas de la fleur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-fleur-petales/etape-01.webp",
+        "alt": "Un demi-centre jaune et trois pétales sont dessinés à gauche de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fleur-petales/etape-02.webp",
+        "alt": "Quatre points indiquent la place du centre et des courbes à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fleur-petales/etape-03.webp",
+        "alt": "Les deux moitiés du centre et les six contours des pétales sont dessinés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fleur-petales/etape-04.webp",
+        "alt": "Les nervures et les trois couleurs se répondent de part et d’autre de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fleur-petales/etape-05.webp",
+        "alt": "Les six pétales colorés forment trois paires autour du centre."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-vase-anses",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Vase à deux anses",
+    "description": "Complète le col, le pied et l’anse creuse d’un vase.",
+    "minutes": 25,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-vase-anses/modele-eleve.pdf",
+    "steps": [
+      "Observe le col, le ventre et le pied du vase. L’anse a deux bords.",
+      "Reporte la largeur du col, du ventre, du pied et le bord de l’anse.",
+      "Dessine le contour et les deux courbes de l’anse droite. Garde son ouverture.",
+      "Prolonge les lignes du col, du bandeau et du pied.",
+      "Vérifie que les deux anses ont la même taille."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-vase-anses/etape-01.webp",
+        "alt": "Le demi-vase de gauche a un col étroit et une anse avec une ouverture."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-vase-anses/etape-02.webp",
+        "alt": "Des points à droite indiquent les largeurs et la courbe de l’anse."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-vase-anses/etape-03.webp",
+        "alt": "Le vase a maintenant deux anses. Le milieu des anses est encore blanc."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-vase-anses/etape-04.webp",
+        "alt": "Le bandeau central et les bords du pied sont continus."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-vase-anses/etape-05.webp",
+        "alt": "Le vase entier est centré. Les deux ouvertures se répondent."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-clef-anneau",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Clef à anneau symétrique",
+    "description": "Complète une clef imaginaire en utilisant un axe horizontal.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-clef-anneau/modele-eleve.pdf",
+    "steps": [
+      "Observe la partie au-dessus de l’axe horizontal. Repère la tige et l’anneau.",
+      "Place les angles de la tige et les points de l’anneau sous l’axe.",
+      "Relie les points de la tige. Ferme les deux courbes de l’anneau.",
+      "Prolonge les petits traits du milieu et de l’anneau.",
+      "Compare les deux décrochements et les bords de l’anneau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-clef-anneau/etape-01.webp",
+        "alt": "La moitié haute d’une clef est visible. Le quadrillage est vide sous l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-clef-anneau/etape-02.webp",
+        "alt": "Des points sont reportés vers le bas à la même distance de la ligne horizontale."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-clef-anneau/etape-03.webp",
+        "alt": "La tige et le décroché du bas sont tracés. Les deux contours de l’anneau se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-clef-anneau/etape-04.webp",
+        "alt": "Les petits détails sont complétés sans remplir l’ouverture de l’anneau."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-clef-anneau/etape-05.webp",
+        "alt": "La clef est entière. Ses deux moitiés se répondent au-dessus et au-dessous de l’axe."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-fusee-hublot",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Fusée et hublot de face",
+    "description": "Reproduis le second aileron et ferme le hublot d’une fusée.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur grille",
+      "Crayon",
+      "Coloriage facultatif"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-fusee-hublot/modele-eleve.pdf",
+    "steps": [
+      "Repère la pointe, l’aileron et le demi-hublot dessinés.",
+      "Place les trois points du nouvel aileron à droite de l’axe.",
+      "Complète le corps de la fusée. Relie les points de l’autre aileron.",
+      "Ferme le hublot et continue les lignes du corps.",
+      "Compare la hauteur et la largeur des deux ailerons."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-fusee-hublot/etape-01.webp",
+        "alt": "Une demi-fusée et un aileron sont dessinés sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fusee-hublot/etape-02.webp",
+        "alt": "Trois repères guident le trait de l’aileron à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fusee-hublot/etape-03.webp",
+        "alt": "Les contours du corps et les deux ailerons se répondent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fusee-hublot/etape-04.webp",
+        "alt": "Le hublot est rond et centré, et le bandeau du bas se prolonge."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fusee-hublot/etape-05.webp",
+        "alt": "La fusée entière est centrée avec deux ailerons et un hublot rond."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-masque-bicolore",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Masque bicolore et contours d’yeux",
+    "description": "Dessine l’autre moitié d’un masque et garde les ouvertures des yeux blanches.",
+    "minutes": 25,
+    "materials": [
+      "Modèle sur quadrillage",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-masque-bicolore/modele-eleve.pdf",
+    "steps": [
+      "Observe la moitié du masque et la forme blanche de l’œil.",
+      "Reporte le haut, le bord du masque et la largeur de l’ouverture.",
+      "Dessine l’autre contour du masque. Ferme l’ouverture de l’œil en courbe.",
+      "Ajoute les bandes qui suivent le haut et le bas du masque.",
+      "Vérifie la hauteur des ouvertures et la continuité des bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-masque-bicolore/etape-01.webp",
+        "alt": "Un demi-masque mauve et une ouverture ovale sont à gauche de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-masque-bicolore/etape-02.webp",
+        "alt": "Des points indiquent où dessiner le bord du masque et l’ouverture du côté droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-masque-bicolore/etape-03.webp",
+        "alt": "Les deux ouvertures blanches sont dessinées dans le masque."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-masque-bicolore/etape-04.webp",
+        "alt": "Les deux bandes foncées se rejoignent au milieu du masque."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-masque-bicolore/etape-05.webp",
+        "alt": "Le masque bicolore est entier avec deux ouvertures de même largeur."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-lunettes-pont",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Lunettes avec un pont étroit",
+    "description": "Reproduis les verres des lunettes et raccorde le petit pont du milieu.",
+    "minutes": 20,
+    "materials": [
+      "Modèle sur grille",
+      "Crayon",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-lunettes-pont/modele-eleve.pdf",
+    "steps": [
+      "Observe un verre, son cadre et la moitié du petit pont.",
+      "Place les repères du deuxième verre en comptant les carreaux.",
+      "Trace le bord extérieur et le bord intérieur de l’autre verre.",
+      "Ajoute les petits traits du côté droit.",
+      "Vérifie que le bas des verres est à la même hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-lunettes-pont/etape-01.webp",
+        "alt": "La moitié gauche des lunettes est dessinée sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-lunettes-pont/etape-02.webp",
+        "alt": "Quatre points de droite guident le deuxième cadre et le raccord du pont."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-lunettes-pont/etape-03.webp",
+        "alt": "Deux verres sont tracés. Les contours du petit pont se rejoignent au milieu."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-lunettes-pont/etape-04.webp",
+        "alt": "Les branches et les petits traits sur les deux verres sont en place."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-lunettes-pont/etape-05.webp",
+        "alt": "Les lunettes sont entières. Les cadres et le petit pont sont alignés."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-fenetre-volets",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Fenêtre aux deux volets",
+    "description": "Complète le cadre d’une fenêtre et ses volets à lattes.",
+    "minutes": 20,
+    "materials": [
+      "Modèle quadrillé",
+      "Crayon",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-fenetre-volets/modele-eleve.pdf",
+    "steps": [
+      "Observe le côté gauche de la fenêtre et son volet.",
+      "Reporte les coins du cadre et du volet de l’autre côté de la grille.",
+      "Trace les deux rectangles en reliant leurs repères à la règle.",
+      "Ajoute les trois lattes et la poignée.",
+      "Compare les lignes des deux volets."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-fenetre-volets/etape-01.webp",
+        "alt": "Un rectangle de fenêtre et un seul volet à lattes sont dessinés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fenetre-volets/etape-02.webp",
+        "alt": "Quatre repères de droite montrent où fermer le cadre et le volet."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fenetre-volets/etape-03.webp",
+        "alt": "Le cadre et le volet droits complètent les contours de la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fenetre-volets/etape-04.webp",
+        "alt": "Les lattes du volet droit sont à la même hauteur que les lattes du volet gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fenetre-volets/etape-05.webp",
+        "alt": "La fenêtre a deux volets de même hauteur et deux poignées près de l’axe."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-sapin-etages",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Sapin aux branches étagées",
+    "description": "Reporte les trois étages du sapin en comptant les carreaux.",
+    "minutes": 20,
+    "materials": [
+      "Modèle quadrillé",
+      "Crayon",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-sapin-etages/modele-eleve.pdf",
+    "steps": [
+      "Repère les pointes et les creux du sapin. Observe le demi-tronc.",
+      "Reporte les six points des branches à droite.",
+      "Relie les points à la règle. Ferme le tronc sur l’axe.",
+      "Reporte les trois ronds des branches.",
+      "Vérifie la hauteur et la largeur de chaque étage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-sapin-etages/etape-01.webp",
+        "alt": "Un côté du sapin est dessiné avec trois étages, trois ronds et un demi-tronc."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-sapin-etages/etape-02.webp",
+        "alt": "Six repères sur l’autre moitié indiquent les pointes et les creux."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-sapin-etages/etape-03.webp",
+        "alt": "Le côté droit reproduit le zigzag et le bord inférieur du tronc."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-sapin-etages/etape-04.webp",
+        "alt": "Trois ronds sont ajoutés à droite en face de ceux de gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-sapin-etages/etape-05.webp",
+        "alt": "Le sapin entier a trois paires de branches distinctes et deux ronds par étage."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-bateau-fanion",
+    "theme": "symetrie-a-completer",
+    "level": "simple",
+    "title": "Bateau de face et fanion double",
+    "description": "Complète une coque vue de face et le fanion de son mât.",
+    "minutes": 20,
+    "materials": [
+      "Modèle à lignes repères",
+      "Crayon",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-bateau-fanion/modele-eleve.pdf",
+    "steps": [
+      "Observe une moitié de coque, le mât et le demi-fanion.",
+      "Reporte les points du bord et du bas de la coque à droite.",
+      "Relie les points. Prolonge les deux lignes qui traversent la coque.",
+      "Complète le petit fanion et ajoute le deuxième hublot.",
+      "Compare la hauteur des hublots et le bas de la coque."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-bateau-fanion/etape-01.webp",
+        "alt": "Le mât est au centre. Une moitié de la coque est dessinée sur trois lignes repères."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-bateau-fanion/etape-02.webp",
+        "alt": "Trois points indiquent les bords et l’appui de la coque de droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-bateau-fanion/etape-03.webp",
+        "alt": "Les deux bords de coque et les lignes horizontales se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-bateau-fanion/etape-04.webp",
+        "alt": "Le fanion est entier et chaque côté de coque a son hublot."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-bateau-fanion/etape-05.webp",
+        "alt": "Le bateau vu de face est entier avec un mât au milieu et deux hublots alignés."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-visage-hachures",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Demi-visage sans grille, avec hachures",
+    "description": "Reconstruis un visage sans grille, puis ajoute les ombres en gardant une seule direction de lumière.",
+    "minutes": 40,
+    "materials": [
+      "Modèle imprimable",
+      "Crayon",
+      "Bande de papier de brouillon",
+      "Règle facultative"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-visage-hachures/modele-eleve.pdf",
+    "steps": [
+      "Observe le demi-visage. Imagine une lumière qui arrive d’en haut à gauche.",
+      "Marque la hauteur de l’œil, de la joue et de la bouche. Reporte les distances avec une bande de papier.",
+      "Trace la joue et le menton droits avec des lignes légères.",
+      "Ajoute le deuxième œil. Complète le nez et la bouche.",
+      "Ajoute des hachures sur le côté droit, à l’opposé de la lumière.",
+      "Compare les deux contours. Vérifie aussi la hauteur des yeux et des coins de la bouche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-01.webp",
+        "alt": "Une moitié de visage est dessinée à gauche de l’axe sur une feuille sans grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-02.webp",
+        "alt": "Trois lignes fines et les points reportés servent à placer les traits du côté droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-03.webp",
+        "alt": "Le contour du visage est dessiné de l’autre côté de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-04.webp",
+        "alt": "Les traits du visage se rejoignent au milieu, avec les yeux au même niveau."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-05.webp",
+        "alt": "Des traits courts rendent la joue droite plus sombre sous l’œil et près de la mâchoire."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-hachures/etape-06.webp",
+        "alt": "Le visage est entier, avec son contour symétrique et ses ombres sur le côté droit."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-chouette-plumes",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Demi-tête de chouette avec motifs et valeurs",
+    "description": "Reproduis le disque facial, l’œil et les groupes de plumes de la chouette.",
+    "minutes": 40,
+    "materials": [
+      "Modèle imprimable",
+      "Crayon HB et crayon foncé",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-chouette-plumes/modele-eleve.pdf",
+    "steps": [
+      "Repère l’œil, le bec et les trois groupes de plumes de la moitié dessinée.",
+      "Marque les hauteurs de l’œil et du bec. Reporte la distance entre l’œil et l’axe.",
+      "Dessine le second bord du disque et le deuxième œil.",
+      "Reporte les petits groupes de plumes.",
+      "Ajoute les ombres claires et les traits foncés. Compare les deux côtés.",
+      "Vérifie l’alignement des yeux et le raccord du bec."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-01.webp",
+        "alt": "Une demi-tête de chouette avec un œil rond et un demi-bec est visible."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-02.webp",
+        "alt": "Les points marquent la place du deuxième œil, du bec et du bord du disque facial."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-03.webp",
+        "alt": "Le disque et les deux grands yeux sont placés autour de l’axe du bec."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-04.webp",
+        "alt": "Des groupes de traits courbes se retrouvent au front, sur les joues et sous le bec."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-05.webp",
+        "alt": "Les plumes et le disque facial ont deux valeurs de gris."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chouette-plumes/etape-06.webp",
+        "alt": "La tête entière est visible avec un axe léger et quelques points de contrôle."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-visage-boucles",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Demi-visage aux cheveux bouclés",
+    "description": "Place les repères d’un visage sans grille et reproduis trois groupes de boucles.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Bande de papier",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-visage-boucles/modele-eleve.pdf",
+    "steps": [
+      "Observe la nuque, le sourcil et les trois groupes de boucles.",
+      "Marque la hauteur de l’œil, de la bouche et du menton.",
+      "Mesure l’écart entre l’axe, la joue et le haut du crâne. Reporte ces points.",
+      "Trace le contour puis les boucles et les traits du visage.",
+      "Ajoute des petits traits pour donner de l’épaisseur aux mèches.",
+      "Compare les hauteurs des deux yeux et les deux débuts de la bouche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-01.webp",
+        "alt": "Un demi-visage porte trois groupes de cheveux bouclés et des contours en graphite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-02.webp",
+        "alt": "Trois horizontales aident à placer l’œil, la bouche et le menton à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-03.webp",
+        "alt": "Trois autres repères sont ajoutés sur le futur contour du côté droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-04.webp",
+        "alt": "La deuxième moitié du visage est dessinée, avec trois groupes de boucles reconnaissables."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-05.webp",
+        "alt": "Les petits traits sont visibles dans les mèches et près de la joue."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-boucles/etape-06.webp",
+        "alt": "Le portrait entier est visible. Trois alignements légers permettent de comparer les traits."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-loup-trois-valeurs",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Loup de face en trois valeurs",
+    "description": "Reconstruis les contours du loup, puis répartis trois valeurs de gris dans le pelage.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon HB",
+      "Crayon tendre",
+      "Bande de papier"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-loup-trois-valeurs/modele-eleve.pdf",
+    "steps": [
+      "Observe le gris foncé du front, le gris clair de la joue et le blanc du museau.",
+      "Reporte l’oreille, le bord de la joue et la pupille de l’autre côté.",
+      "Trace le deuxième côté de la tête et le bord du museau.",
+      "Dessine l’œil et délimite les trois zones de gris.",
+      "Ajoute les valeurs et quelques hachures dans le sens des poils.",
+      "Compare les grandes zones. Vérifie l’alignement des pupilles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-01.webp",
+        "alt": "Un demi-loup présente trois zones de gris, une pointe d’oreille et un œil."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-02.webp",
+        "alt": "Quatre points sont placés à des distances égales de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-03.webp",
+        "alt": "Le nouveau contour a la même oreille et les mêmes pointes de joue."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-04.webp",
+        "alt": "Les yeux et les bords du front sombre et du museau clair se répondent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-05.webp",
+        "alt": "Le pelage du loup est complet, avec les mêmes zones claires, moyennes et foncées."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-loup-trois-valeurs/etape-06.webp",
+        "alt": "Le loup de face est complet avec trois valeurs de pelage et des repères légers."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-chauve-souris-membranes",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Chauve-souris et membranes à reporter",
+    "description": "Reporte les bords incurvés et les nervures des ailes d’une chauve-souris.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Bande de papier",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-chauve-souris-membranes/modele-eleve.pdf",
+    "steps": [
+      "Observe les creux et les pointes de la membrane, ainsi que ses attaches au corps.",
+      "Reporte les pointes sur la partie vide. Garde les mêmes distances à l’axe.",
+      "Dessine les courbes de la deuxième aile en passant par les points.",
+      "Relie les pointes aux attaches près du corps pour tracer les nervures.",
+      "Ajoute des hachures courtes près des nervures. Laisse le reste plus clair.",
+      "Compare les pointes et les creux de chaque aile."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-01.webp",
+        "alt": "Le corps est au centre. Une aile est dessinée avec quatre nervures."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-02.webp",
+        "alt": "Les points sont placés du côté droit aux hauteurs des pointes du modèle."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-03.webp",
+        "alt": "Deux bords symétriques entourent les membranes, avec des creux bien distincts."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-04.webp",
+        "alt": "Quatre nervures partent du corps vers les pointes de chaque aile."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-05.webp",
+        "alt": "Des petits traits suivent les nervures sans remplir les intervalles."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-chauve-souris-membranes/etape-06.webp",
+        "alt": "Les deux ailes sont complètes et les attaches se répondent autour du corps."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-coleoptere-reflet",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Coléoptère aux reflets interrompus",
+    "description": "Reporte l’articulation des pattes et la segmentation de la carapace, puis place un reflet avec une seule lumière.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Deux crayons de gris",
+      "Gomme",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-coleoptere-reflet/modele-eleve.pdf",
+    "steps": [
+      "Observe les articulations des pattes et les lignes entre les parties de la carapace.",
+      "Mesure la distance entre l’axe et les trois articulations. Place-les dans la moitié vide.",
+      "Dessine les pattes et le bord de l’autre moitié de la carapace.",
+      "Prolonge les lignes de la carapace jusqu’à son bord.",
+      "Hachure les zones sombres. Garde un reflet clair près du bord supérieur gauche.",
+      "Vérifie la position des pattes et la direction du reflet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-01.webp",
+        "alt": "Une demi-carapace est dessinée avec trois pattes articulées."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-02.webp",
+        "alt": "Trois coudes des pattes et les attaches sont repérés à droite de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-03.webp",
+        "alt": "Les contours sont complets et les pattes se répondent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-04.webp",
+        "alt": "Les lignes de la carapace rejoignent celles du modèle, sans décalage à l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-05.webp",
+        "alt": "Une bande claire près du bord gauche montre la direction de la lumière."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-coleoptere-reflet/etape-06.webp",
+        "alt": "Le coléoptère est symétrique par sa forme. Le reflet est visible du côté éclairé."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-quai-reflet",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Paysage d’un quai reflété dans l’eau",
+    "description": "Dessine le reflet du quai et de ses trois poteaux sous la ligne de l’eau.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Bande de papier",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-quai-reflet/modele-eleve.pdf",
+    "steps": [
+      "Regarde les trois poteaux au-dessus de l’eau. Le bord de l’eau forme l’axe.",
+      "Repère sous l’eau la position du haut de chaque poteau.",
+      "Trace les poteaux dans l’eau avec les mêmes hauteurs.",
+      "Prolonge le reflet du bord du quai et ses petits traits.",
+      "Efface par endroits une petite bande horizontale pour suggérer une ride de l’eau.",
+      "Compare la hauteur de chaque poteau et de son reflet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-01.webp",
+        "alt": "Un quai long et trois poteaux de hauteurs différentes sont visibles au-dessus de la ligne."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-02.webp",
+        "alt": "Trois lignes verticales et des points reportés montrent les hauteurs du reflet."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-03.webp",
+        "alt": "Les poteaux se reflètent sous l’axe, chacun à la hauteur de son modèle."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-04.webp",
+        "alt": "Le reflet du quai et des poteaux suit le même contour sous l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-05.webp",
+        "alt": "De petites coupures horizontales traversent le reflet près des poteaux."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-quai-reflet/etape-06.webp",
+        "alt": "Les poteaux sont alignés avec leur reflet, malgré les petites coupures dans l’eau."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-pont-axe-oblique",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Pont et reflet avec axe oblique sur la feuille",
+    "description": "Reporte le reflet d’un pont de part et d’autre d’un axe incliné sur la feuille.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Règle",
+      "Coin de feuille",
+      "Crayon"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-pont-axe-oblique/modele-eleve.pdf",
+    "steps": [
+      "Observe le pont d’un seul côté de l’axe oblique. Repère les deux pieds, l’arche et le parapet.",
+      "Trace des traits perpendiculaires à l’axe. Utilise un coin de feuille.",
+      "Reporte la distance des pieds et trace leurs bords.",
+      "Place le sommet de l’arche et les extrémités du parapet.",
+      "Trace la courbe de l’arche et prolonge le parapet jusqu’aux extrémités.",
+      "Vérifie le reflet point par point. Tu peux plier une copie sur l’axe pour comparer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-01.webp",
+        "alt": "Le pont est tracé à côté d’un axe diagonal. L’autre côté est vierge."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-02.webp",
+        "alt": "Les guides traversent l’axe diagonal à angle droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-03.webp",
+        "alt": "Les repères des pieds et les premiers contours du reflet sont placés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-04.webp",
+        "alt": "Le sommet du reflet et le bord du parapet montrent la même largeur que le pont."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-05.webp",
+        "alt": "Le pont et son reflet sont dessinés à la même échelle de part et d’autre de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pont-axe-oblique/etape-06.webp",
+        "alt": "Les contours et le sommet de l’arche se répondent exactement autour de l’axe oblique."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-profils-face-a-face",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Portrait en profil et son profil inversé",
+    "description": "Dessine un deuxième profil en regard du premier et conserve le vide entre les deux nez.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Règle",
+      "Crayon",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-profils-face-a-face/modele-eleve.pdf",
+    "steps": [
+      "Observe le front, le nez, la bouche et le cou du premier profil.",
+      "Trace quatre lignes légères pour garder les mêmes hauteurs de l’autre côté.",
+      "Mesure la distance entre l’axe et chaque point. Place les nouveaux points.",
+      "Relie les points du nouveau profil par des courbes.",
+      "Ajoute l’œil, les cheveux et les petits traits. Allège les lignes de construction.",
+      "Compare les deux nez, les lèvres et les mentons."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-01.webp",
+        "alt": "Un profil regarde l’axe, avec un espace blanc entre son nez et l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-02.webp",
+        "alt": "Quatre lignes horizontales relient l’axe aux repères du premier profil."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-03.webp",
+        "alt": "Les points du second profil sont à la même distance de l’axe que leurs correspondants."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-04.webp",
+        "alt": "Deux contours de visage se font face, avec un vide entre les nez."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-05.webp",
+        "alt": "Les deux profils ont les mêmes traits, avec un espace régulier au milieu."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-profils-face-a-face/etape-06.webp",
+        "alt": "Les deux profils se regardent. Trois hauteurs servent à vérifier le vide entre eux."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-rosace-deux-axes",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Fenêtre en rosace à deux axes",
+    "description": "Construis une rosace en reportant un quart de motif autour de deux axes.",
+    "minutes": 45,
+    "materials": [
+      "Modèle en quatre quarts",
+      "Règle",
+      "Crayon",
+      "Compas ou gabarits ronds"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-rosace-deux-axes/modele-eleve.pdf",
+    "steps": [
+      "Observe le quart supérieur droit. Les deux axes se croisent au centre.",
+      "Reporte les premiers repères vers le quart supérieur gauche.",
+      "Dessine les arcs qui manquent en haut, puis repère où les prolonger vers le bas.",
+      "Reproduis les courbes et le petit rond dans le quart inférieur droit.",
+      "Complète le dernier quart. Répète le petit rond et les traits de la bordure.",
+      "Suis les arcs du doigt et vérifie leur largeur aux raccords."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-01.webp",
+        "alt": "Deux arcs et un petit rond occupent le quart supérieur droit."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-02.webp",
+        "alt": "Des points indiquent les distances à l’axe vertical."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-03.webp",
+        "alt": "Les deux arcs du haut se rejoignent sur l’axe vertical."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-04.webp",
+        "alt": "Trois quarts apparaissent et les arcs se raccordent le long des axes."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-05.webp",
+        "alt": "Les quatre quarts forment une rosace avec quatre ronds placés autour du centre."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-rosace-deux-axes/etape-06.webp",
+        "alt": "La rosace est entière. Les deux axes traversent des arcs continus."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-pavage-diagonal",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Pavement géométrique sur une diagonale",
+    "description": "Reproduis un pavement sur un quadrillage de part et d’autre d’une diagonale.",
+    "minutes": 40,
+    "materials": [
+      "Modèle quadrillé",
+      "Crayon",
+      "Règle",
+      "Deux couleurs"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-pavage-diagonal/modele-eleve.pdf",
+    "steps": [
+      "Repère l’axe diagonal. Observe les triangles, les carrés et les losanges.",
+      "Place les sommets de l’autre côté. Compte les carreaux le long de la perpendiculaire à l’axe.",
+      "Relie les points. Commence par trois triangles.",
+      "Complète les carrés et les losanges qui touchent l’axe.",
+      "Ajoute les deux couleurs comme sur le modèle.",
+      "Vérifie que tous les raccords tombent sur les bons carreaux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-01.webp",
+        "alt": "Un motif de formes occupe un seul côté de la diagonale sur une grille carrée."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-02.webp",
+        "alt": "De petits points marquent les positions des sommets reportés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-03.webp",
+        "alt": "Les contours des premières formes apparaissent de l’autre côté de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-04.webp",
+        "alt": "Les formes sont raccordées au niveau de la diagonale."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-05.webp",
+        "alt": "Le motif de couleur se prolonge de part et d’autre de la diagonale."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-pavage-diagonal/etape-06.webp",
+        "alt": "Le pavement est entier. Des repères légers indiquent des sommets à égale distance de l’axe."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-abeille-reflet",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Abeille de profil et reflet sur axe horizontal",
+    "description": "Place un reflet en reportant les antennes, les rayures et les ailes de l’abeille.",
+    "minutes": 40,
+    "materials": [
+      "Modèle avec peu de repères",
+      "Règle",
+      "Crayon noir"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-abeille-reflet/modele-eleve.pdf",
+    "steps": [
+      "Observe l’abeille au-dessus de la ligne horizontale.",
+      "Marque la hauteur de l’œil et de l’extrémité de l’aile sous l’axe.",
+      "Reporte les pattes et les antennes. Dessine les grandes formes.",
+      "Relie les points des pattes et des antennes. Ajoute les rayures de l’abdomen.",
+      "Trace les fines nervures dans les ailes.",
+      "Vérifie que l’abeille et son reflet sont à la même distance de l’axe."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-01.webp",
+        "alt": "Une abeille de profil est dessinée au-dessus de l’axe. Le bas de la feuille est vierge."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-02.webp",
+        "alt": "Des lignes verticales guident le report des points en dessous."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-03.webp",
+        "alt": "Le corps et les ailes du reflet sont dessinés. Des points marquent les pattes et les antennes."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-04.webp",
+        "alt": "Le second corps est tête en bas avec les mêmes rayures et le même œil."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-05.webp",
+        "alt": "Les nervures sont présentes sur le dessin du haut et son reflet en bas."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-abeille-reflet/etape-06.webp",
+        "alt": "Les deux silhouettes symétriques sont séparées par l’axe horizontal."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-mosaique-cases",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Mosaïque symétrique avec pièces manquantes",
+    "description": "Retrouve les cases manquantes d’une mosaïque en suivant deux moitiés à la fois.",
+    "minutes": 40,
+    "materials": [
+      "Modèle quadrillé",
+      "Crayon",
+      "Règle",
+      "Trois crayons de couleur"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-mosaique-cases/modele-eleve.pdf",
+    "steps": [
+      "Observe les cases pleines et les cases vides des deux côtés de l’axe.",
+      "Cherche le modèle de la première case vide. Compte les cases depuis l’axe.",
+      "Dessine la forme dans la case vide. Vérifie le sens de sa diagonale.",
+      "Complète les autres cases de la rangée, puis les rangées suivantes.",
+      "Colorie les nouvelles formes. Garde la même couleur dans chaque paire.",
+      "Vérifie une rangée à la fois. Cherche les formes qui se répondent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-01.webp",
+        "alt": "Une mosaïque partielle comporte des triangles et des losanges. Il manque des cases à gauche et à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-02.webp",
+        "alt": "Un trait de repère relie la case vide à son modèle de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-03.webp",
+        "alt": "Une première forme ajoutée se retourne par rapport à sa case jumelle."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-04.webp",
+        "alt": "Plusieurs motifs ont été reportés dans les deux moitiés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-05.webp",
+        "alt": "Toutes les cases sont complètes, avec trois tons et des zones claires."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-mosaique-cases/etape-06.webp",
+        "alt": "La mosaïque est complète. Des traits légers au bord aident à suivre les rangées."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-eventail-tiges",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Éventail dessiné autour de l’axe",
+    "description": "Reporte les tiges de l’éventail en gardant le même point d’attache.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Rapporteur facultatif",
+      "Bande de papier"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-eventail-tiges/modele-eleve.pdf",
+    "steps": [
+      "Observe les trois tiges à gauche et la tige centrale.",
+      "Mesure la distance de chaque extrémité à l’axe et reporte-la.",
+      "Trace les tiges depuis le pivot vers les points reportés.",
+      "Relie les extrémités par une courbe. Ajoute le bord de la toile.",
+      "Reporte les petits motifs entre les tiges.",
+      "Vérifie les extrémités des tiges et le point d’attache en bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-01.webp",
+        "alt": "Une moitié d’éventail est visible. Ses trois tiges rejoignent le pivot en bas."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-02.webp",
+        "alt": "Trois points marquent la place des extrémités à droite."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-03.webp",
+        "alt": "Les tiges de droite s’ouvrent en éventail autour du même pivot."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-04.webp",
+        "alt": "La toile est terminée de part et d’autre de la tige centrale."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-05.webp",
+        "alt": "Des petits motifs se répondent dans les intervalles de l’éventail."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-eventail-tiges/etape-06.webp",
+        "alt": "L’éventail complet comporte sept tiges réunies à la base."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-grille-entrelacs",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Grille décorative à feuilles entrelacées",
+    "description": "Reproduis deux tiges entrelacées et laisse les petits blancs qui montrent les croisements.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-grille-entrelacs/modele-eleve.pdf",
+    "steps": [
+      "Observe les deux tiges. À chaque croisement, l’une passe au-dessus de l’autre.",
+      "Reporte les points de passage et les attaches des feuilles de l’autre côté.",
+      "Prolonge les tiges en laissant une petite coupure pour la tige qui passe en dessous.",
+      "Ajoute les feuilles en les plaçant en face de leur modèle.",
+      "Trace les nervures. Vérifie les petits blancs aux croisements.",
+      "Suis une tige du doigt pour vérifier son trajet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-01.webp",
+        "alt": "Des tiges verte et ocre s’entrecroisent autour de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-02.webp",
+        "alt": "Les repères indiquent les futurs croisements des tiges."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-03.webp",
+        "alt": "Les tiges se répondent. La bande du dessous s’arrête provisoirement au croisement."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-04.webp",
+        "alt": "Trois nouvelles feuilles correspondent à celles de la moitié du départ."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-05.webp",
+        "alt": "Les feuilles ont des nervures et les passages dessus-dessous restent lisibles."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-grille-entrelacs/etape-06.webp",
+        "alt": "La grille est terminée. Les croisements et les feuilles se répètent de part et d’autre de l’axe."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-engrenage-creux",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Dessin d’engrenage et creux mesurés",
+    "description": "Complète l’engrenage en posant les dents, les creux, puis les petits trous.",
+    "minutes": 45,
+    "materials": [
+      "Modèle quadrillé",
+      "Crayon",
+      "Règle",
+      "Gabarit rond"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-engrenage-creux/modele-eleve.pdf",
+    "steps": [
+      "Observe le demi-engrenage. Repère les dents, les creux et le cercle du milieu.",
+      "Place les repères du cercle et les débuts des dents dans la moitié vide.",
+      "Termine les dents et les creux. Garde la même profondeur pour chaque creux.",
+      "Trace l’autre moitié des deux cercles à la même distance de l’axe.",
+      "Reporte les petits trous et laisse-les blancs.",
+      "Compare les dents et les trous par paires. Tu peux plier une copie sur l’axe pour vérifier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-01.webp",
+        "alt": "Un demi-disque denté et deux petits trous sont dessinés sur la grille."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-02.webp",
+        "alt": "Des points se répondent autour de l’axe, près des dents et du cercle intérieur."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-03.webp",
+        "alt": "Le contour denté de l’engrenage est dessiné des deux côtés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-04.webp",
+        "alt": "Les deux cercles se referment au centre de l’engrenage."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-05.webp",
+        "alt": "Les trous circulaires se répondent, avec deux trous par moitié."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-engrenage-creux/etape-06.webp",
+        "alt": "L’engrenage entier présente un contour denté et des trous alignés."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-fougere-folioles",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Fougère à folioles de tailles graduées",
+    "description": "Reproduis les folioles d’une fougère en diminuant leur taille vers le sommet.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Gomme",
+      "Bande de papier"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-fougere-folioles/modele-eleve.pdf",
+    "steps": [
+      "Observe les six petites feuilles d’un côté de la tige. Leur taille diminue vers la pointe.",
+      "Marque sur l’axe la hauteur de chaque attache. Mesure l’écart entre l’axe et chaque pointe.",
+      "Dessine les grandes courbes en commençant par la foliole du bas.",
+      "Trace la grande nervure dans chaque foliole.",
+      "Ajoute les petites nervures et les dents sur les bords.",
+      "Compare les longueurs en allant du bas vers le sommet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-01.webp",
+        "alt": "Une demi-fougère montre six folioles et la nervure principale."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-02.webp",
+        "alt": "Les pointes sont repérées à droite à la même distance de la tige."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-03.webp",
+        "alt": "Les six bords de droite se répètent avec des longueurs décroissantes."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-04.webp",
+        "alt": "La seconde rangée de folioles contient une nervure par foliole."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-05.webp",
+        "alt": "De petits traits fins suivent les six grandes nervures."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-fougere-folioles/etape-06.webp",
+        "alt": "La fougère entière comporte six paires de folioles alignées."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-portail-ogive",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Portail pointu et remplissage répété",
+    "description": "Construis l’autre côté d’un portail et répète les petits arcs et les barreaux.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Règle",
+      "Bande de papier",
+      "Crayon"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-portail-ogive/modele-eleve.pdf",
+    "steps": [
+      "Observe la grande pointe du portail et l’arc intérieur.",
+      "Mesure la distance de l’axe aux coins et aux points où l’arc change de direction.",
+      "Trace le bord de la grande ogive dans la moitié vide.",
+      "Reproduis l’arc étroit qui se trouve à l’intérieur.",
+      "Ajoute les barreaux à intervalles réguliers. Prolonge les lignes horizontales.",
+      "Vérifie que les arcs et les lignes se rejoignent au bon endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-01.webp",
+        "alt": "Une moitié d’ogive avec son arcade et des barreaux est dessinée à gauche."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-02.webp",
+        "alt": "Plusieurs repères marquent le futur contour et la place de l’arc intérieur."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-03.webp",
+        "alt": "Les deux côtés du portail se rejoignent au sommet et à la base."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-04.webp",
+        "alt": "Les arcs intérieurs suivent les mêmes hauteurs de chaque côté."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-05.webp",
+        "alt": "Les intervalles de la grille sont répétés de part et d’autre de l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-portail-ogive/etape-06.webp",
+        "alt": "Le portail entier a deux petites ogives et une grande ogive centrée."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-visage-masque-chevron",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Visage masqué et bandes obliques",
+    "description": "Complète le visage masqué et prolonge les bandes pour former des chevrons.",
+    "minutes": 45,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Deux couleurs",
+      "Règle"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-visage-masque-chevron/modele-eleve.pdf",
+    "steps": [
+      "Observe le demi-masque, l’œil blanc et les trois bandes obliques.",
+      "Reporte les points du contour et les deux bouts de l’œil.",
+      "Dessine le contour et l’ouverture d’œil. Laisse-la blanche.",
+      "Pars des points où les bandes touchent l’axe. Trace les bandes en sens inverse.",
+      "Colorie les bandes. Garde les ouvertures et le bord des yeux nets.",
+      "Vérifie les trois pointes au milieu du masque."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-01.webp",
+        "alt": "Une moitié de masque est dessinée avec des bandes de couleur."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-02.webp",
+        "alt": "Les repères de droite marquent le bord du masque et la place de l’ouverture."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-03.webp",
+        "alt": "Le masque est complet, avec deux ouvertures alignées."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-04.webp",
+        "alt": "Les obliques se rejoignent en chevrons sur l’axe."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-05.webp",
+        "alt": "Les bandes bleues et ocre se répondent autour des deux yeux blancs."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-visage-masque-chevron/etape-06.webp",
+        "alt": "Le visage masqué est entier. Les trois chevrons se rejoignent sur l’axe."
+      }
+    ]
+  },
+  {
+    "id": "acm-symetrie-a-completer-robot-articulations",
+    "theme": "symetrie-a-completer",
+    "level": "avance",
+    "title": "Robot à compléter avec repères minimaux",
+    "description": "Reporte les articulations, les pieds et le tableau de commandes du robot.",
+    "minutes": 40,
+    "materials": [
+      "Modèle sans grille",
+      "Crayon",
+      "Règle",
+      "Coin de feuille"
+    ],
+    "studentModelPdf": "/lib/images/acm/symetrie-robot-articulations/modele-eleve.pdf",
+    "steps": [
+      "Observe le demi-robot. Repère l’épaule, le coude et le pied.",
+      "Utilise un coin de feuille pour tracer des guides à angle droit avec l’axe.",
+      "Reporte les points de l’épaule, du coude et du pied. Trace les formes du bras et du corps.",
+      "Ajoute l’œil, l’articulation du coude et les séparations de la jambe.",
+      "Reporte les boutons et les petites vis du robot.",
+      "Vérifie quatre paires de points, de la tête jusqu’aux pieds."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-01.webp",
+        "alt": "Une moitié de robot est dessinée avec un bras articulé."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-02.webp",
+        "alt": "Trois guides fins traversent le trait vertical et relient des positions égales."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-03.webp",
+        "alt": "Les contours du deuxième bras et du pied sont tracés près des repères."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-04.webp",
+        "alt": "Les deux coudes et les deux yeux sont alignés."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-05.webp",
+        "alt": "Le tableau de commandes et les petites vis se répondent."
+      },
+      {
+        "src": "/lib/images/acm/symetrie-robot-articulations/etape-06.webp",
+        "alt": "Le robot est entier, avec quatre paires de repères."
+      }
+    ]
   }
 ]
