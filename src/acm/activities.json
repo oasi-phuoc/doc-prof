@@ -23926,5 +23926,1867 @@
         "alt": "Le folioscope passe d’un trait courbe à un escargot complet."
       }
     ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-bandes-journal-dessus-dessous",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Dessous et dessus en bandes de journal",
+    "description": "Passe des bandes de journal au-dessus et au-dessous du papier, en changeant le départ à chaque rang.",
+    "minutes": 25,
+    "materials": [
+      "Feuille de brouillon",
+      "Bandes de journal",
+      "Ciseaux",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Plie la feuille en deux. Trace puis coupe des lignes depuis le pli. Arrête-toi avant le bord opposé.",
+      "Déplie la feuille. Vérifie que le cadre reste entier et que les fentes sont parallèles.",
+      "Glisse une bande de journal. Passe sur une bande du support, puis sous la suivante. Répète jusqu’au bout.",
+      "Glisse la deuxième bande en commençant sous la première bande du support.",
+      "Ajoute les autres bandes. Rapproche les rangs et vérifie que les passages forment un damier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-journal-dessus-dessous/etape-01.webp",
+        "alt": "Les traits partent du pli et s’arrêtent avant le bord du papier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-journal-dessus-dessous/etape-02.webp",
+        "alt": "Les bandes du support restent reliées au cadre en haut et en bas."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-journal-dessus-dessous/etape-03.webp",
+        "alt": "Le premier rang montre une bande dans le sens dessus, dessous."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-journal-dessus-dessous/etape-04.webp",
+        "alt": "Le deuxième rang commence dessous et inverse les passages du premier rang."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-journal-dessus-dessous/etape-05.webp",
+        "alt": "Les cinq rangs en journal sont rapprochés et les cases alternent d’une ligne à l’autre."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-bracelet-tresse-trois-brins",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Bracelet tressé à trois brins",
+    "description": "Tresse trois bandes de tissu pour faire un bracelet souple.",
+    "minutes": 20,
+    "materials": [
+      "Trois bandes de tissu de couleurs différentes",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Pose les trois bandes à plat, côte à côte. Aligne leurs bouts.",
+      "Fixe les trois bouts sur la table avec du ruban. Laisse les longueurs libres.",
+      "Passe la bande de gauche par-dessus celle du milieu. Elle devient la nouvelle bande du milieu.",
+      "Passe la bande de droite par-dessus la nouvelle bande du milieu.",
+      "Continue en alternant la gauche et la droite. Aplatis la tresse après quelques passages.",
+      "Rapproche les deux bouts et noue-les ensemble. Garde assez de place pour enfiler le bracelet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-01.webp",
+        "alt": "Les trois couleurs se suivent de gauche à droite."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-02.webp",
+        "alt": "Le ruban maintient les trois bandes par le haut."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-03.webp",
+        "alt": "Le brin de gauche passe au-dessus de son voisin et rejoint le centre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-04.webp",
+        "alt": "Le brin de droite arrive à son tour au milieu de la tresse."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-05.webp",
+        "alt": "Les trois couleurs forment une tresse plate et régulière."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bracelet-tresse-trois-brins/etape-06.webp",
+        "alt": "La tresse forme un bracelet fermé et le nœud retient les deux bouts."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-bandes-trois-hauteurs",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Réseau de bandes à trois hauteurs",
+    "description": "Fais passer trois bandes à des hauteurs différentes en laissant du papier libre entre elles.",
+    "minutes": 25,
+    "materials": [
+      "Feuille de récupération",
+      "Trois bandes de papier",
+      "Ciseaux",
+      "Règle",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace trois lignes espacées. Sur chacune, marque deux paires de petites fentes verticales.",
+      "Plie légèrement le papier le long de la première ligne. Coupe les fentes depuis le pli et rouvre la feuille.",
+      "Passe la bande sous le papier entre les deux fentes de chaque paire. Fais-la ressortir à chaque fois.",
+      "Prépare les fentes des deux autres lignes. Passe une bande dans chaque ligne de la même façon.",
+      "Colle les bouts sous le papier ou au bord de chaque trajet. Garde les espaces entre les lignes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-trois-hauteurs/etape-01.webp",
+        "alt": "Les repères sont groupés par deux sur trois lignes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-trois-hauteurs/etape-02.webp",
+        "alt": "Les quatre petites coupes de la première ligne traversent le pli."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-trois-hauteurs/etape-03.webp",
+        "alt": "La première bande réapparaît entre les deux passages sous le support."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-trois-hauteurs/etape-04.webp",
+        "alt": "Les trois bandes occupent des hauteurs différentes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-bandes-trois-hauteurs/etape-05.webp",
+        "alt": "Les bandes sont en place et de larges espaces séparent les trois trajets."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-poisson-papier-tisse",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Poisson tissé sur une silhouette ouverte",
+    "description": "Tisse le ventre d’un poisson en laissant sa tête et sa queue entières.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Trois bandes de papier de couleurs différentes",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine un poisson assez large sur le carton. Laisse assez de place au centre pour tresser.",
+      "Découpe le contour. Plie doucement le corps et coupe trois fentes courtes depuis le pli.",
+      "Passe une bande dans le corps, sur une partie puis sous la suivante.",
+      "Passe les deux autres bandes à côté. Commence sous le carton au deuxième rang et sur le carton au troisième.",
+      "Rapproche les bandes et ajuste leurs bouts. La tête, la queue et les bords du poisson restent libres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-poisson-papier-tisse/etape-01.webp",
+        "alt": "Le contour du poisson laisse un espace large dans son corps."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-poisson-papier-tisse/etape-02.webp",
+        "alt": "Trois fentes parallèles traversent le ventre entre la tête et la queue."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-poisson-papier-tisse/etape-03.webp",
+        "alt": "La première bande réapparaît en deux endroits dans le ventre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-poisson-papier-tisse/etape-04.webp",
+        "alt": "Trois bandes de couleurs différentes alternent leurs passages."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-poisson-papier-tisse/etape-05.webp",
+        "alt": "Les bandes forment un damier au milieu, loin des bords du poisson."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-dessous-tasse-rubans-tissu",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Dessous de tasse en rubans de tissu",
+    "description": "Tisse un carré en chutes de tissu pour faire un dessous de tasse.",
+    "minutes": 30,
+    "materials": [
+      "Huit bandes de tissu",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Carré de carton",
+      "Colle"
+    ],
+    "steps": [
+      "Pose quatre bandes côte à côte. Fixe leur haut avec du ruban.",
+      "Passe une nouvelle bande à l’horizontale, une fois dessus, une fois dessous.",
+      "Commence le deuxième rang en dessous. Change de passage à chaque bande.",
+      "Ajoute deux rangs. Rapproche-les pour former un carré sans trop tirer sur les bandes.",
+      "Colle le tissage sur le carton. Retourne le carré, rabats les bouts et fixe-les avec du ruban. Laisse sécher."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-tasse-rubans-tissu/etape-01.webp",
+        "alt": "Quatre bandes de tissu sont retenues en haut et restent libres en bas."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-tasse-rubans-tissu/etape-02.webp",
+        "alt": "Le premier rang horizontal se croise avec les quatre bandes verticales."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-tasse-rubans-tissu/etape-03.webp",
+        "alt": "Le deuxième rang inverse les passages du premier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-tasse-rubans-tissu/etape-04.webp",
+        "alt": "Les quatre rangs forment un carré de cases serrées."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-tasse-rubans-tissu/etape-05.webp",
+        "alt": "Au dos du carré, le ruban retient les bouts repliés sur les quatre côtés."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-marque-page-plis-angle-droit",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Marque-page de deux bandes à angle droit",
+    "description": "Plie deux bandes l’une sur l’autre pour former un marque-page bicolore.",
+    "minutes": 25,
+    "materials": [
+      "Deux longues bandes de papier de même largeur",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Fine bande de carton"
+    ],
+    "steps": [
+      "Pose les deux bandes à angle droit. Fixe leurs bouts au croisement avec un petit ruban.",
+      "Rabats la bande rouge sur le carré où les deux bandes se touchent. Marque le pli.",
+      "Rabats la bande bleue sur le même carré. Elle passe sur la bande rouge.",
+      "Recommence en changeant de couleur à chaque pli. Les bandes forment une pile de petits carrés.",
+      "Ouvre doucement les plis sur une fine bande de carton. Aplatis-les et fixe les bouts pour faire le marque-page."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-marque-page-plis-angle-droit/etape-01.webp",
+        "alt": "La bande bleue et la bande rouge se croisent à angle droit."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-marque-page-plis-angle-droit/etape-02.webp",
+        "alt": "La bande rouge change de sens et couvre le carré commun."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-marque-page-plis-angle-droit/etape-03.webp",
+        "alt": "Le deuxième pli, en bleu, se superpose au premier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-marque-page-plis-angle-droit/etape-04.webp",
+        "alt": "Plusieurs carrés sont pliés au même endroit, avec les deux bouts encore libres."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-marque-page-plis-angle-droit/etape-05.webp",
+        "alt": "Les plis s’ouvrent en une suite bicolore retenue par un support étroit."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-cercle-rayonnant-assiette",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Cercle rayonnant sur assiette en carton",
+    "description": "Tisse autour du centre d’un disque en passant sur un rayon, puis sous le suivant.",
+    "minutes": 30,
+    "materials": [
+      "Cercle de carton ou assiette en carton",
+      "Deux couleurs de laine",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Marque neuf places au bord du disque. Coupe une petite encoche sur chaque marque.",
+      "Coupe neuf brins. Noue-les ensemble par un bout au milieu. Tends les autres bouts dans les encoches et fixe-les au dos.",
+      "Attache la laine près du centre. Fais un tour en passant sur un rayon, puis sous le suivant.",
+      "Ajoute deux tours. Rapproche-les du milieu en gardant les rayons à leur place.",
+      "Glisse le bout sous deux passages et bloque-le avec un petit nœud."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cercle-rayonnant-assiette/etape-01.webp",
+        "alt": "Neuf encoches sont réparties autour du cercle."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cercle-rayonnant-assiette/etape-02.webp",
+        "alt": "Neuf fils tendus se rejoignent en un point au milieu."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cercle-rayonnant-assiette/etape-03.webp",
+        "alt": "Le premier tour de laine traverse les rayons en alternant les passages."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cercle-rayonnant-assiette/etape-04.webp",
+        "alt": "Trois tours successifs entourent le centre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cercle-rayonnant-assiette/etape-05.webp",
+        "alt": "Le petit nœud retient le dernier tour et les rayons restent visibles au bord."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-page-lignes-tissees-milieu",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Page de lignes tissées au milieu",
+    "description": "Tisse seulement au milieu de la page pour laisser une marge autour du motif.",
+    "minutes": 25,
+    "materials": [
+      "Papier journal",
+      "Une feuille de récupération",
+      "Ciseaux",
+      "Ruban adhésif fin",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Marque cinq fentes parallèles au milieu. Laisse une grande marge de chaque côté.",
+      "Plie la feuille pour commencer les coupes. Rouvre-la sans couper jusqu’aux bords.",
+      "Découpe cinq bandes de journal à la même largeur.",
+      "Passe la première dessus puis dessous. Commence la deuxième dessous puis dessus.",
+      "Ajoute les trois autres rangs. Fixe les bouts et garde les grandes marges libres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-page-lignes-tissees-milieu/etape-01.webp",
+        "alt": "Les traits préparés occupent le milieu de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-page-lignes-tissees-milieu/etape-02.webp",
+        "alt": "Les cinq fentes restent loin des quatre bords."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-page-lignes-tissees-milieu/etape-03.webp",
+        "alt": "Cinq bandes séparées sont alignées sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-page-lignes-tissees-milieu/etape-04.webp",
+        "alt": "Les deux premiers rangs s’entrecroisent au milieu de la page."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-page-lignes-tissees-milieu/etape-05.webp",
+        "alt": "Le tissage reste au centre et ses deux côtés sont retenus."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-papillon-corps-laine",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Papillon de carton à corps enroulé",
+    "description": "Enroule de la laine autour du corps d’un papillon en carton.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Laine de récupération",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un papillon avec de grandes ailes et un milieu étroit.",
+      "Découpe le papillon. Fais une petite encoche en haut et une en bas du corps.",
+      "Coince un bout de laine dans l’encoche du haut.",
+      "Enroule la laine autour du corps. Place les tours les uns contre les autres.",
+      "Bloque le bout de laine dans la fente du bas. Vérifie que les ailes restent dégagées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papillon-corps-laine/etape-01.webp",
+        "alt": "Le contour sépare les grandes ailes du corps."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papillon-corps-laine/etape-02.webp",
+        "alt": "Deux petites fentes s’ouvrent sur le bord du corps du papillon."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papillon-corps-laine/etape-03.webp",
+        "alt": "Le fil bleu entre dans la première encoche."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papillon-corps-laine/etape-04.webp",
+        "alt": "Les premiers tours serrés recouvrent le milieu, avec les ailes libres."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papillon-corps-laine/etape-05.webp",
+        "alt": "Les deux ailes sont entières et la laine forme une bande au milieu."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-entrelacs-deux-rubans",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Entrelacs de deux rubans sur un carton",
+    "description": "Croise deux rubans trois fois en alternant dessus, dessous, dessus.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Deux rubans de papier souple",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine deux chemins ondulés qui se croisent trois fois. Marque les trois croisements.",
+      "Pose le premier ruban sur son chemin. Laisse ses deux bouts libres.",
+      "Au premier croisement, pose le deuxième ruban au-dessus du premier.",
+      "Au milieu, glisse le ruban bleu dessous. Au dernier croisement, repasse dessus.",
+      "Fixe les bouts. Suis le ruban bleu du doigt pour vérifier les trois passages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-entrelacs-deux-rubans/etape-01.webp",
+        "alt": "Deux vagues se rencontrent à trois endroits."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-entrelacs-deux-rubans/etape-02.webp",
+        "alt": "Le ruban clair suit le premier trajet."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-entrelacs-deux-rubans/etape-03.webp",
+        "alt": "Le premier croisement montre le ruban bleu sur le ruban clair."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-entrelacs-deux-rubans/etape-04.webp",
+        "alt": "Le ruban bleu disparaît au milieu puis revient au-dessus au troisième croisement."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-entrelacs-deux-rubans/etape-05.webp",
+        "alt": "Quatre rubans adhésifs retiennent les bouts et les trois passages restent visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-cordelette-deux-fils-torsades",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Cordelette torsadée à deux fils",
+    "description": "Tords deux fils séparément, puis enroule-les ensemble dans l’autre sens.",
+    "minutes": 25,
+    "materials": [
+      "Deux fils de coton de couleurs différentes",
+      "Ruban adhésif",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Aligne les deux fils. Fixe un bout de chaque fil sur la table.",
+      "Tords le premier fil plusieurs fois dans le même sens. Garde-le tendu.",
+      "Fais pareil avec le deuxième fil. Fais-le tourner dans le même sens que le premier.",
+      "Rapproche les fils. Laisse-les s’enrouler ensemble dans le sens inverse.",
+      "Noue les bouts ensemble pour garder la torsion. Compare les deux couleurs de la cordelette."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cordelette-deux-fils-torsades/etape-01.webp",
+        "alt": "Deux fils de couleurs différentes sont retenus sur la gauche."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cordelette-deux-fils-torsades/etape-02.webp",
+        "alt": "Le fil rouge tourne sur lui-même alors que le fil bleu reste droit."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cordelette-deux-fils-torsades/etape-03.webp",
+        "alt": "Les deux fils ont chacun une torsion dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cordelette-deux-fils-torsades/etape-04.webp",
+        "alt": "Les fils se rejoignent et la flèche indique le sens inverse."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cordelette-deux-fils-torsades/etape-05.webp",
+        "alt": "Les deux couleurs alternent le long de la cordelette terminée."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissage-deux-largeurs",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Tissage irrégulier avec deux largeurs",
+    "description": "Alterne deux bandes étroites et une bande large pour changer le rythme du motif.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération de plusieurs couleurs",
+      "Ciseaux",
+      "Règle",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Prépare un support avec cinq fentes régulières. Déplie-le et garde les bords entiers.",
+      "Passe une première bande étroite au-dessus, puis au-dessous des bandes du support.",
+      "Glisse une autre bande étroite en commençant dessous.",
+      "Ajoute une bande plus large. Commence comme pour le premier rang.",
+      "Recommence la série et fixe les bouts. Compare les deux bandes étroites et la bande large."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-deux-largeurs/etape-01.webp",
+        "alt": "Le support comporte six bandes droites espacées par cinq fentes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-deux-largeurs/etape-02.webp",
+        "alt": "Une bande étroite commence au-dessus."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-deux-largeurs/etape-03.webp",
+        "alt": "Les deux bandes étroites ont des départs opposés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-deux-largeurs/etape-04.webp",
+        "alt": "Le troisième rang est plus large et commence au-dessus."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-deux-largeurs/etape-05.webp",
+        "alt": "La suite de deux rangs étroits et d’un rang large se répète deux fois."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-dessous-carton-fils-paralleles",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Dessous en fils passés dans le bord d’un carton",
+    "description": "Relie des trous opposés avec de la laine. Fais apparaître trois fils droits sur le carton.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Laine",
+      "Perforatrice",
+      "Ciseaux",
+      "Crayon",
+      "Règle",
+      "Petit carré de papier"
+    ],
+    "steps": [
+      "Marque trois points en haut et trois en bas, bien en face les uns des autres.",
+      "Perce les six trous avec une perforatrice.",
+      "Passe la laine du trou de gauche en haut vers le trou de gauche en bas.",
+      "Passe au dos, puis reviens devant en reliant les trous du milieu et ceux de droite. Coince un petit décor sous les fils.",
+      "Noue le bout au dos. Aplatis le carton et vérifie que les fils sont droits sur le devant."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-carton-fils-paralleles/etape-01.webp",
+        "alt": "Six marques se répondent par paires sur les bords opposés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-carton-fils-paralleles/etape-02.webp",
+        "alt": "Trois trous de même taille longent chacun des deux bords."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-carton-fils-paralleles/etape-03.webp",
+        "alt": "Le premier fil relie les deux trous de gauche."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-carton-fils-paralleles/etape-04.webp",
+        "alt": "Trois fils parallèles maintiennent un petit carré décoré."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-dessous-carton-fils-paralleles/etape-05.webp",
+        "alt": "Les trois fils restent parallèles et le nœud est fixé au dos."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-deux-bandelettes-noeuds-chaines",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Duo de bandelettes nouées en chaîne",
+    "description": "Forme une petite chaîne en faisant une boucle avec chaque couleur à tour de rôle.",
+    "minutes": 20,
+    "materials": [
+      "Deux rubans souples de couleurs différentes",
+      "Carton de boîte",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Pose les deux rubans côte à côte et fixe leurs bouts en haut du carton.",
+      "Passe le ruban de gauche autour de l’autre. Fais passer son bout dans la boucle.",
+      "Tire doucement pour serrer. Laisse de la place pour le nœud suivant.",
+      "Prends l’autre couleur. Fais le même nœud autour du premier ruban.",
+      "Alterne encore deux fois. Fixe les bouts sur le carton pour montrer les quatre nœuds."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-deux-bandelettes-noeuds-chaines/etape-01.webp",
+        "alt": "Les deux couleurs partent du même bord."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-deux-bandelettes-noeuds-chaines/etape-02.webp",
+        "alt": "Le ruban vert s’enroule autour du rouge et forme une boucle."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-deux-bandelettes-noeuds-chaines/etape-03.webp",
+        "alt": "La première boucle est serrée et le repère indique l’espace à garder."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-deux-bandelettes-noeuds-chaines/etape-04.webp",
+        "alt": "La boucle rouge entoure à son tour le ruban vert."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-deux-bandelettes-noeuds-chaines/etape-05.webp",
+        "alt": "Les quatre nœuds espacés alternent les deux couleurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-petit-chemin-tisse-carte",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Tissage d’un petit chemin sur carte",
+    "description": "Réalise trois petites zones tissées sur une carte, avec des bords intacts.",
+    "minutes": 25,
+    "materials": [
+      "Chute de carton fin",
+      "Trois bandes de papier",
+      "Ciseaux",
+      "Colle",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Sur une carte, marque trois zones qui se suivent en biais. Trace deux paires de petites fentes dans chaque zone.",
+      "Plie doucement la première zone. Coupe les quatre fentes puis rouvre la carte.",
+      "Passe une bande dans ces fentes. Prépare la zone du milieu avec les mêmes repères.",
+      "Fais le même passage au milieu et dans la dernière zone. Change la couleur de la bande du milieu.",
+      "Colle les bouts au dos ou sous le papier. Laisse sécher la carte à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-petit-chemin-tisse-carte/etape-01.webp",
+        "alt": "Trois groupes de traits courts dessinent un chemin."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-petit-chemin-tisse-carte/etape-02.webp",
+        "alt": "Quatre petites fentes sont prêtes dans la première zone."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-petit-chemin-tisse-carte/etape-03.webp",
+        "alt": "Une première bande colorée passe dans deux paires de fentes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-petit-chemin-tisse-carte/etape-04.webp",
+        "alt": "Trois petites bandes tissées se suivent en biais."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-petit-chemin-tisse-carte/etape-05.webp",
+        "alt": "Les trois zones restent alignées et le contour de la carte est entier."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-cadre-carton-grille-ficelle",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Petit cadre à grille de ficelle",
+    "description": "Croise trois fils dans un sens et trois dans l’autre pour former une grille.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Deux couleurs de ficelle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe quatre bandes de carton. Pose-les en rectangle et fixe leurs coins par-dessous.",
+      "Tends trois fils entre le haut et le bas. Fixe leurs bouts sur le cadre.",
+      "Passe un fil en travers. Fais-le passer sur le premier fil, sous le deuxième, puis sur le troisième.",
+      "Ajoute deux fils en travers. Commence le deuxième en dessous, puis le troisième au-dessus.",
+      "Noue ou fixe les bouts au dos. Regarde la grille du dessus et vérifie que les fils restent tendus."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-carton-grille-ficelle/etape-01.webp",
+        "alt": "Quatre bandes forment les côtés du cadre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-carton-grille-ficelle/etape-02.webp",
+        "alt": "Les trois fils verticaux restent parallèles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-carton-grille-ficelle/etape-03.webp",
+        "alt": "Le premier fil rouge passe dessus, dessous, dessus."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-carton-grille-ficelle/etape-04.webp",
+        "alt": "Les trois fils horizontaux alternent aux croisements."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-carton-grille-ficelle/etape-05.webp",
+        "alt": "La grille compte six fils et les passages sont visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-plateau-papier-bandes-arret",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Plateau de papiers à bande d’arrêt",
+    "description": "Bloque les bandes tissées avec une bordure collée de chaque côté.",
+    "minutes": 25,
+    "materials": [
+      "Deux feuilles de récupération de couleurs contrastées",
+      "Ciseaux",
+      "Colle",
+      "Règle"
+    ],
+    "steps": [
+      "Fais six fentes parallèles dans une feuille. Garde le haut et le bas entiers.",
+      "Glisse une première bande d’une autre couleur. Alterne au-dessus et au-dessous.",
+      "Ajoute quatre bandes. Inverse le départ à chaque rang.",
+      "Colle une bordure sur les bouts à gauche. Presse-la pour les maintenir à plat.",
+      "Colle la deuxième bordure à droite et laisse sécher à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-plateau-papier-bandes-arret/etape-01.webp",
+        "alt": "Les longues fentes laissent le cadre de la feuille intact."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-plateau-papier-bandes-arret/etape-02.webp",
+        "alt": "Le premier rang fait apparaître une case sur deux."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-plateau-papier-bandes-arret/etape-03.webp",
+        "alt": "Cinq bandes remplissent le milieu et leurs bouts dépassent de chaque côté."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-plateau-papier-bandes-arret/etape-04.webp",
+        "alt": "La première bordure cache les bouts des cinq rangs."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-plateau-papier-bandes-arret/etape-05.webp",
+        "alt": "Les deux bordures maintiennent le tissage de papier."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-carre-tisse-bouts-replies",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Carré tissé avec fausse lisière",
+    "description": "Cache les bouts du tissage en les repliant autour du carton pour former un bord net.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Carré de carton de boîte",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Règle"
+    ],
+    "steps": [
+      "Prépare quatre bandes de support dans un carré. Coupe quatre autres bandes assez longues pour dépasser.",
+      "Tisse les deux premiers rangs. Commence le premier dessus et le second dessous.",
+      "Ajoute les deux derniers rangs et rapproche-les. Centre le carré de carton sous le tissage.",
+      "Retourne l’ensemble. Rabats les bouts autour du carton et fixe-les au dos avec du ruban.",
+      "Remets le carré à l’endroit. Vérifie que les bouts ne dépassent plus."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-carre-tisse-bouts-replies/etape-01.webp",
+        "alt": "Le carré fendu et les quatre bandes longues sont prêts."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-carre-tisse-bouts-replies/etape-02.webp",
+        "alt": "Les deux rangs inversent les croisements."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-carre-tisse-bouts-replies/etape-03.webp",
+        "alt": "Les quatre rangs sont serrés et les bouts dépassent sur les côtés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-carre-tisse-bouts-replies/etape-04.webp",
+        "alt": "Les bouts repliés apparaissent au dos du carton et tiennent sous le ruban."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-carre-tisse-bouts-replies/etape-05.webp",
+        "alt": "Le carré entier présente deux bords nets."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tresse-bord-circulaire",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Chemin de tresse autour d’un rond",
+    "description": "Courbe une tresse de papier pour décorer le bord d’un disque en carton.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Trois longues bandes de papier fin",
+      "Colle",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Trace un grand cercle sur le carton. Marque un petit trait près du bord pour poser le départ.",
+      "Fixe le départ des trois bandes et commence une tresse plate.",
+      "Continue la tresse. Pose-la peu à peu sur le cercle et courbe-la doucement.",
+      "Ajuste la longueur. Colle les deux bouts l’un contre l’autre et fixe la tresse tout le long.",
+      "Laisse sécher à plat. Vérifie de dessus que la tresse suit le cercle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-bord-circulaire/etape-01.webp",
+        "alt": "Le cercle guide le futur chemin de la tresse."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-bord-circulaire/etape-02.webp",
+        "alt": "Une courte tresse de trois couleurs est formée à côté du rond."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-bord-circulaire/etape-03.webp",
+        "alt": "La tresse suit déjà une partie du cercle."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-bord-circulaire/etape-04.webp",
+        "alt": "Les deux bouts se rejoignent au bord sans former une grosse bosse."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-bord-circulaire/etape-05.webp",
+        "alt": "La tresse de trois couleurs entoure le disque entier."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-fleur-sur-tissage-croise",
+    "theme": "tissage-et-tressage",
+    "level": "simple",
+    "title": "Fleur posée sur deux fils croisés",
+    "description": "Tisse quatre bandes puis colle une petite fleur au milieu pour garder les croisements visibles.",
+    "minutes": 25,
+    "materials": [
+      "Quatre bandes de papier",
+      "Papier de récupération",
+      "Chutes de papier coloré",
+      "Colle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Pose deux bandes de papier verticales sur la feuille. Laisse un petit espace entre elles.",
+      "Glisse une bande horizontale sous la première et sur la deuxième.",
+      "Fais passer la deuxième bande horizontale à l’inverse. Ajuste les bords et fixe les bouts.",
+      "Découpe un petit rond. Place-le au milieu du damier pour former le cœur de la fleur.",
+      "Découpe des pétales et colle-les autour. Laisse les quatre bouts du tissage visibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-fleur-sur-tissage-croise/etape-01.webp",
+        "alt": "Deux bandes bleu et vert sont alignées sur le fond."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-fleur-sur-tissage-croise/etape-02.webp",
+        "alt": "La bande jaune change de niveau entre les deux bandes verticales."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-fleur-sur-tissage-croise/etape-03.webp",
+        "alt": "Les quatre bandes font un petit damier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-fleur-sur-tissage-croise/etape-04.webp",
+        "alt": "Un rond jaune est posé au centre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-fleur-sur-tissage-croise/etape-05.webp",
+        "alt": "Les pétales entourent le cœur et les quatre directions du tissage restent visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-chevron-papier-decale",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Chevron en bandes de papier",
+    "description": "Tisse deux bandes dessus puis deux dessous. Décale les rangs pour dessiner un chevron.",
+    "minutes": 40,
+    "materials": [
+      "Feuille de récupération",
+      "Bandes de papier de deux tons",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Crayon"
+    ],
+    "steps": [
+      "Prépare un support avec dix bandes verticales reliées en haut et en bas. Numérote-les au crayon si besoin.",
+      "Passe le premier rang sur deux bandes, sous deux bandes, puis recommence jusqu’au bout.",
+      "Décale le départ du rang suivant d’une seule bande vers la droite. Garde les passages deux dessus, deux dessous.",
+      "Continue à décaler les rangs vers la droite. Suis la diagonale du doigt.",
+      "Au rang suivant, décale le départ vers la gauche. Continue dans ce sens pour former l’autre pente.",
+      "Fixe les bouts. Vérifie que les deux pentes se rejoignent sans saut de case."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-01.webp",
+        "alt": "Les fentes parallèles séparent dix bandes sur un même support."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-02.webp",
+        "alt": "Au premier rang, les cases visibles vont par deux."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-03.webp",
+        "alt": "Le premier groupe du nouveau rang est décalé d’une case."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-04.webp",
+        "alt": "Les groupes de deux forment une diagonale."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-05.webp",
+        "alt": "Le motif change de direction à la pointe."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-chevron-papier-decale/etape-06.webp",
+        "alt": "Le chevron est continu et ses deux bords sont fixés."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissu-metier-carton",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Petit tissage en tissu sur métier en carton",
+    "description": "Monte des fils sur un carton et tisse des bandes de tissu entre eux.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Ficelle ou coton",
+      "Chutes de tissu",
+      "Ciseaux",
+      "Règle",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Coupe des encoches à la même distance sur deux bords opposés du carton.",
+      "Passe la ficelle d’une encoche à l’autre. Tous les fils du devant sont parallèles et tendus.",
+      "Glisse une bande de tissu près du haut. Passe sur un fil, puis sous le suivant.",
+      "Change de tissu après quelques rangs. Rentre le bout de la nouvelle bande sous deux passages.",
+      "Rapproche les rangs. Compare la largeur en haut et en bas. Laisse un peu de tissu aux tournants si les bords se serrent.",
+      "Libère doucement les fils du carton. Noue-les deux par deux au plus près du tissage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-01.webp",
+        "alt": "Les encoches du haut sont en face de celles du bas."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-02.webp",
+        "alt": "Onze fils verticaux forment la chaîne du métier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-03.webp",
+        "alt": "La première bande s’entrecroise avec la ficelle."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-04.webp",
+        "alt": "Le tissu change de couleur et son bout rentre dans le bord."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-05.webp",
+        "alt": "Les lignes de repère montrent que les deux bords restent droits."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissu-metier-carton/etape-06.webp",
+        "alt": "Le tissu est détaché du carton et les nœuds gardent les rangs en place."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tresse-plate-quatre-brins",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tresse plate à quatre brins avec deux couleurs",
+    "description": "Tresse quatre bandes à plat en faisant aller le brin de gauche jusqu’à droite.",
+    "minutes": 40,
+    "materials": [
+      "Quatre bandes de tissu de deux couleurs",
+      "Ruban adhésif",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Pose quatre bandes côte à côte en alternant les deux couleurs. Fixe une extrémité des bandes sur la table.",
+      "Passe la bande tout à gauche au-dessus de sa voisine.",
+      "Continue avec ce même brin. Passe sous le brin suivant, puis sur le dernier.",
+      "Prends le nouveau brin tout à gauche. Fais-le passer dessus, dessous, puis dessus.",
+      "Répète avec chaque nouveau brin de gauche. Resserre doucement en gardant la tresse à plat.",
+      "Fixe les bouts ensemble. Suis une couleur du doigt pour retrouver le trajet de ses brins."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-01.webp",
+        "alt": "Quatre bandes sont alignées et fixées par un ruban."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-02.webp",
+        "alt": "Le brin gauche rejoint la deuxième place en passant dessus."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-03.webp",
+        "alt": "Le premier brin a traversé les trois autres et arrive tout à droite."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-04.webp",
+        "alt": "Le deuxième brin suit le même trajet vers le bord droit."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-05.webp",
+        "alt": "Les croisements se succèdent avec des bords réguliers."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-plate-quatre-brins/etape-06.webp",
+        "alt": "La tresse plate terminée montre les deux couleurs qui se croisent."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tresse-ronde-quatre-cordons",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tresse ronde à quatre cordons",
+    "description": "Croise quatre cordons vers le milieu pour former une tresse ronde.",
+    "minutes": 45,
+    "materials": [
+      "Quatre cordons souples de couleurs différentes",
+      "Pince ou ruban adhésif"
+    ],
+    "steps": [
+      "Fixe les quatre cordons par un bout. Sépare-les en deux groupes de deux.",
+      "Prends le cordon tout à droite. Passe derrière les deux cordons du milieu. Ramène-le entre eux vers la droite.",
+      "Prends le cordon tout à gauche. Passe derrière les deux cordons du milieu et ramène-le entre eux vers la gauche.",
+      "Répète en alternant droite et gauche. Resserre un peu après chaque passage.",
+      "Fais rouler doucement la tresse entre tes doigts. Garde une tension régulière sur chaque cordon.",
+      "Noue les bouts pour que la tresse reste serrée. Vérifie les quatre couleurs en tournant le cordon."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-01.webp",
+        "alt": "Deux cordons sont à gauche et deux à droite."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-02.webp",
+        "alt": "Le cordon droit revient au milieu de sa moitié."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-03.webp",
+        "alt": "Le cordon gauche revient vers le centre de sa moitié."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-04.webp",
+        "alt": "Les quatre cordons se croisent dans les deux sens et la tresse s’allonge."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-05.webp",
+        "alt": "Une flèche montre comment tourner la tresse pour examiner ses croisements."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tresse-ronde-quatre-cordons/etape-06.webp",
+        "alt": "Les quatre couleurs apparaissent dans le volume de la tresse."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-papier-motif-diamant",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Ruban à motif diamant en papier",
+    "description": "Prépare un petit losange sur une grille. Reproduis les cases avec des bandes croisées.",
+    "minutes": 45,
+    "materials": [
+      "Papier quadrillé",
+      "Deux couleurs de papier",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Colorie deux cases du milieu en haut, les deux lignes entières au centre et deux cases du milieu en bas.",
+      "Découpe quatre bandes verticales. Prépare quatre bandes sombres pour les rangs.",
+      "Glisse une bande sombre. Fais-la sortir au-dessus seulement aux deux cases du milieu.",
+      "Passe les deux rangs du milieu au-dessus des quatre bandes. Compare-les avec les deux lignes pleines du dessin.",
+      "Au dernier rang, fais ressortir les deux cases du milieu. Colle des bordures pour fixer les bouts.",
+      "Compare les cases du papier avec la grille. Vérifie la symétrie du haut et du bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-01.webp",
+        "alt": "Les cases colorées forment un losange sur quatre lignes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-02.webp",
+        "alt": "Quatre bandes claires forment le fond du futur dessin."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-03.webp",
+        "alt": "Les deux premières cases sombres se touchent au milieu du premier rang."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-04.webp",
+        "alt": "Deux rangs sombres remplissent toute la largeur."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-05.webp",
+        "alt": "La dernière ligne reprend la forme de la première et les côtés sont fixés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-papier-motif-diamant/etape-06.webp",
+        "alt": "Le même losange de quatre rangs se reconnaît sur le modèle et le tissage."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-degrade-tisse-flottes-courts",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Dégradé de couleur en flottés courts",
+    "description": "Fais passer la couleur du clair au foncé. Laisse parfois une bande visible sur deux cases de suite.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération du clair au foncé",
+      "Carton fin",
+      "Règle",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trie les papiers du plus clair au plus foncé. Prépare un support avec des fentes parallèles.",
+      "Tisse le rang clair. Passe sur une bande du support, puis sous la suivante.",
+      "Au milieu, passe sur deux bandes du support de suite avant de revenir dessous.",
+      "Place le rang foncé en décalant ces passages doubles d’une bande.",
+      "Complète les rangs entre les trois tons. Choisis des papiers dont la couleur change par petits écarts.",
+      "Fixe les bouts et regarde le tissage de dessus. Resserre un passage s’il se soulève trop."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-01.webp",
+        "alt": "Trois valeurs de départ sont rangées du clair au foncé."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-02.webp",
+        "alt": "Le rang clair alterne à chaque passage."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-03.webp",
+        "alt": "Une flèche montre un passage qui reste visible sur deux cases."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-04.webp",
+        "alt": "Sur la partie foncée, le passage double se trouve un peu plus loin."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-05.webp",
+        "alt": "Les rangs intermédiaires relient le clair et le foncé."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-degrade-tisse-flottes-courts/etape-06.webp",
+        "alt": "La couleur va du clair au foncé et les bandes restent à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissage-circulaire-bord-boucles",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tissage circulaire sur un bord tressé",
+    "description": "Tisse autour de treize rayons et bloque le bord en passant dans les boucles.",
+    "minutes": 45,
+    "materials": [
+      "Carton rond",
+      "Fil de coton pour les rayons",
+      "Deux couleurs de laine",
+      "Ciseaux",
+      "Règle",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Marque treize places à intervalles réguliers. Fais une encoche à chaque marque.",
+      "Noue les brins ensemble au milieu et fixe leurs autres bouts au dos, dans les encoches. Tisse un premier tour dessus puis dessous.",
+      "Pour changer de couleur, rentre l’ancien et le nouveau bout sous deux passages près du changement.",
+      "Continue les tours vers l’extérieur. Rapproche-les sans tirer sur les rayons.",
+      "Conduis le dernier fil dans les boucles du tour extérieur. Fais un petit nœud quand tu as fait le tour.",
+      "Regarde le disque de biais. Vérifie que les boucles du bord sont fermées et que le rond reste plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-01.webp",
+        "alt": "Treize encoches entourent le disque."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-02.webp",
+        "alt": "Les rayons sont tendus et les premiers passages entourent leur centre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-03.webp",
+        "alt": "La nouvelle couleur prend la suite sans dépasser du bord."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-04.webp",
+        "alt": "Les deux couleurs se répartissent en cercles réguliers."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-05.webp",
+        "alt": "Un fil plus fin traverse les boucles pour retenir le bord."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-circulaire-bord-boucles/etape-06.webp",
+        "alt": "Le bord maintient le dernier tour et les rayons restent répartis."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-pochette-tissee-rectangle",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tissage d’une pochette en rectangle plié",
+    "description": "Tisse un rectangle, puis plie-le et ferme ses deux côtés pour former une pochette.",
+    "minutes": 50,
+    "materials": [
+      "Carton",
+      "Ficelle",
+      "Chutes de tissu",
+      "Ciseaux",
+      "Règle",
+      "Pince"
+    ],
+    "steps": [
+      "Installe les fils sur le carton. Tisse les premières bandes sur la largeur prévue pour la pochette.",
+      "Ajoute des rangs. Rapproche-les sans tirer sur les côtés.",
+      "Libère le rectangle du carton. Noue les fils deux par deux près du dernier rang.",
+      "Rabats le tiers du bas vers le haut. Aligne les deux bords sur les côtés.",
+      "Ferme les deux côtés. Fais passer un fil dans les boucles de chaque bord, puis noue-le.",
+      "Ouvre la pochette. Glisse un petit papier et vérifie que les côtés tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-01.webp",
+        "alt": "Le début du rectangle tissé couvre la même largeur d’un bord à l’autre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-02.webp",
+        "alt": "Le tissu s’allonge et garde des bords parallèles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-03.webp",
+        "alt": "Le rectangle est posé à plat et les bouts sont retenus par des nœuds."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-04.webp",
+        "alt": "Un trait marque le pli du bas et une flèche montre où rabattre le rectangle."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-05.webp",
+        "alt": "Le fil jaune relie les deux épaisseurs sur les côtés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-pochette-tissee-rectangle/etape-06.webp",
+        "alt": "La pochette est ouverte et le papier reste retenu."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-damier-croisements-par-paires",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Croisement par paires de bandes",
+    "description": "Tisse les rangs deux par deux pour créer un grand damier de papier.",
+    "minutes": 45,
+    "materials": [
+      "Deux feuilles de récupération de couleurs contrastées",
+      "Règle",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque neuf fentes régulièrement espacées. Coupe-les en gardant le haut et le bas entiers.",
+      "Tisse la première paire. Les deux bandes passent sur les mêmes deux bandes, puis sous les deux suivantes.",
+      "Pour la paire suivante, commence sous les deux premières bandes.",
+      "Continue par paires. Resserre les rangs par deux et garde les bords droits.",
+      "Vérifie la hauteur de deux rangs. Elle doit approcher la largeur de deux bandes de support.",
+      "Fixe ou colle les bouts de chaque côté. Laisse sécher le damier à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-01.webp",
+        "alt": "Dix bandes de support sont séparées par neuf fentes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-02.webp",
+        "alt": "Deux rangs voisins ont les mêmes passages."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-03.webp",
+        "alt": "Les blocs du deuxième groupe alternent avec le premier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-04.webp",
+        "alt": "Le motif forme des blocs de deux rangs et de deux bandes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-05.webp",
+        "alt": "La règle aide à garder des blocs presque carrés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-croisements-par-paires/etape-06.webp",
+        "alt": "Le damier de blocs se lit sur toute la surface."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissage-retraits-ligne-courbe",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Ligne courbe créée par lisières en retrait",
+    "description": "Arrête les rangs à des fils différents pour dessiner un bord courbe.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Neuf fils de coton",
+      "Bandes de tissu",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Monte neuf fils sur le carton. Espace-les régulièrement et garde-les droits.",
+      "Sur un brouillon, dessine une courbe qui va de plus en plus vers la gauche en montant.",
+      "Tisse les premiers rangs sur toute la largeur.",
+      "Au rang suivant, arrête-toi un fil plus tôt. Fais le tour de ce fil avec la bande avant de revenir.",
+      "Continue en suivant ton dessin. Raccourcis les rangs dès que la courbe change de fil.",
+      "Retire les fils du carton. Noue les bouts près du tissu, y compris le long des retraits."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-01.webp",
+        "alt": "Neuf fils forment des lignes verticales sur le métier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-02.webp",
+        "alt": "La courbe sert de guide pour les prochains arrêts."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-03.webp",
+        "alt": "Le début du tissage relie le premier et le dernier fil."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-04.webp",
+        "alt": "La bande fait un demi-tour autour du fil où elle s’arrête."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-05.webp",
+        "alt": "Les retraits successifs reproduisent le bord courbe."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-retraits-ligne-courbe/etape-06.webp",
+        "alt": "Le tissu libéré garde sa courbe et les extrémités sont nouées."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-image-tissee-deux-dessins",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Image recomposée avec deux papiers imprimés",
+    "description": "Croise les bandes de deux dessins pour garder un même motif avec de nouvelles couleurs.",
+    "minutes": 45,
+    "materials": [
+      "Deux dessins personnels du même motif",
+      "Règle",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Fais deux dessins de la même taille. Garde le motif au même endroit et change quelques couleurs.",
+      "Découpe le premier dessin en bandes verticales de la même largeur. Garde leur ordre.",
+      "Découpe le second en bandes horizontales. Numérote-les au crayon au dos.",
+      "Aligne les bandes verticales et retiens un côté. Tisse la première bande horizontale en alternant dessus et dessous.",
+      "Ajoute les autres rangs dans l’ordre. Inverse le premier passage à chaque rang.",
+      "Fixe les bords sur une feuille. Vérifie que la plante reste reconnaissable."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-01.webp",
+        "alt": "Deux dessins montrent le même pot et la même plante avec deux palettes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-02.webp",
+        "alt": "Les bandes verticales séparées permettent encore de reconnaître le dessin."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-03.webp",
+        "alt": "Des numéros aident à retrouver l’ordre des bandes horizontales."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-04.webp",
+        "alt": "La première bande horizontale rejoint le dessin au bord."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-05.webp",
+        "alt": "Les cases croisées recomposent peu à peu la plante au milieu."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-image-tissee-deux-dessins/etape-06.webp",
+        "alt": "Le même motif se lit dans le mélange des deux séries de couleurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissage-a-jours-deux-espaces",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tissage à jours avec deux rangées de repos",
+    "description": "Laisse deux espaces ouverts dans un tissage en gardant les fils tendus.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Fil de coton",
+      "Bandes de papier souple",
+      "Deux chutes de carton pour les cales",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Monte les fils de coton sur le carton. Garde le même écart entre les fils.",
+      "Tisse cinq rangs. Rapproche-les sans tirer leurs bouts.",
+      "Pose une bande de carton sous les rangs. Elle garde la place du premier espace.",
+      "Reprends le tissage après la cale. Fais cinq rangs serrés de la même largeur.",
+      "Pose une autre cale de la même taille. Tisse cinq rangs après elle.",
+      "Retire les cales. Rentre les bouts de chaque groupe et vérifie que les deux espaces restent ouverts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-01.webp",
+        "alt": "Les fils parallèles forment le fond du métier."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-02.webp",
+        "alt": "Un premier groupe compact se forme en haut."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-03.webp",
+        "alt": "Une cale claire réserve une ouverture entre deux groupes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-04.webp",
+        "alt": "Un deuxième bloc se forme de l’autre côté de la cale."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-05.webp",
+        "alt": "Deux cales de hauteur égale préparent deux ouvertures."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-a-jours-deux-espaces/etape-06.webp",
+        "alt": "Deux zones où seul le fil de coton traverse séparent les trois blocs."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-losanges-fils-diagonaux",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Nappe de fils tendus à croisement diagonal",
+    "description": "Croise deux séries de fils en diagonale pour faire apparaître des losanges.",
+    "minutes": 45,
+    "materials": [
+      "Cadre de carton fin",
+      "Deux couleurs de laine",
+      "Ciseaux",
+      "Perforatrice",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque des points à distance régulière sur les quatre bords. Perce les trous autour de l’ouverture.",
+      "Passe les premiers fils en biais, tous dans le même sens. Tends-les sans plier le cadre.",
+      "Passe un fil dans l’autre sens. Glisse-le sur un fil bleu, puis sous le suivant.",
+      "Ajoute les autres diagonales rouges. Inverse le départ d’une ligne à l’autre.",
+      "Noue les bouts au dos du cadre. Vérifie la tension avant de couper ce qui dépasse.",
+      "Retourne le cadre. Cherche les losanges et vérifie que les fils ne glissent pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-01.webp",
+        "alt": "Des trous se répartissent sur les quatre côtés du cadre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-02.webp",
+        "alt": "Les fils bleus forment des diagonales parallèles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-03.webp",
+        "alt": "Une diagonale rouge traverse les diagonales bleues en alternant les passages."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-04.webp",
+        "alt": "Deux familles de diagonales se croisent dans tout le cadre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-05.webp",
+        "alt": "Les nœuds retiennent les fils près des trous."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-losanges-fils-diagonaux/etape-06.webp",
+        "alt": "Les losanges se répètent et les quatre côtés restent droits."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-cadre-fenetre-tresse-continue",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Cadre à tressage continu autour d’une fenêtre",
+    "description": "Tresse trois ficelles pour décorer les quatre côtés d’un cadre et leurs coins.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Trois ficelles souples",
+      "Colle",
+      "Ciseaux",
+      "Règle",
+      "Petit dessin facultatif"
+    ],
+    "steps": [
+      "Assemble quatre bandes de carton. Laisse une fenêtre au milieu.",
+      "Mesure tout le tour avec une ficelle. Garde un peu de longueur en plus pour tresser et joindre les bouts.",
+      "Fais une tresse plate avec les trois ficelles. Pose le premier bout sur un côté du cadre.",
+      "Arrondis la tresse au coin. Continue sans changer l’ordre des brins.",
+      "Ajuste la longueur au dernier coin. Colle les deux bouts ensemble et cache-les au dos du cadre.",
+      "Laisse sécher. Vérifie que la tresse suit les quatre tournants. Tu peux glisser un petit dessin au dos du cadre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-01.webp",
+        "alt": "Quatre bords forment un cadre en carton."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-02.webp",
+        "alt": "Une ficelle suit le trajet autour de la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-03.webp",
+        "alt": "La tresse couvre le premier côté et arrive au coin."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-04.webp",
+        "alt": "La tresse tourne autour du coin tout en gardant ses croisements."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-05.webp",
+        "alt": "Les bouts de la tresse se rejoignent et le raccord est retenu."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-cadre-fenetre-tresse-continue/etape-06.webp",
+        "alt": "Le contour tressé reste continu autour de la fenêtre."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-anse-tressee-cinq-bandes",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Anse large tressée à cinq bandes",
+    "description": "Tresse cinq bandes pour faire une anse large fixée entre deux anneaux de carton.",
+    "minutes": 45,
+    "materials": [
+      "Cinq bandes de papier kraft",
+      "Ruban adhésif",
+      "Carton de boîte",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Aligne les cinq bandes. Si elles se ressemblent, fais une marque différente sur chaque bout. Fixe le haut.",
+      "Passe la bande tout à gauche sur sa voisine, puis sous la suivante. Elle arrive au milieu.",
+      "Fais pareil avec la bande tout à droite. Arrête-la au milieu.",
+      "Alterne les deux gestes. Rapproche les croisements sans rétrécir la tresse.",
+      "Découpe deux anneaux de carton. Passe un bout dans chaque anneau, retourne-le et fixe-le avec du ruban.",
+      "Rapproche les anneaux. Vérifie que l’anse se courbe et que ses bouts ne se détachent pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-01.webp",
+        "alt": "Cinq brins se distinguent de gauche à droite."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-02.webp",
+        "alt": "Le brin de gauche passe au-dessus puis au-dessous."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-03.webp",
+        "alt": "Le brin de droite croise deux voisins dans l’autre sens."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-04.webp",
+        "alt": "Les cinq brins forment une tresse large aux bords réguliers."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-05.webp",
+        "alt": "Les deux extrémités se replient autour des anneaux."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-anse-tressee-cinq-bandes/etape-06.webp",
+        "alt": "L’anse forme un arc entre les deux anneaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-panier-fond-carre-tresse",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Petit panier tressé à fond carré",
+    "description": "Tisse un fond carré, relève les bandes, puis tisse les parois autour.",
+    "minutes": 50,
+    "materials": [
+      "Bandes de papier kraft",
+      "Ciseaux",
+      "Colle",
+      "Règle",
+      "Quatre pinces de bureau"
+    ],
+    "steps": [
+      "Croise quatre bandes avec quatre autres à angle droit. Alterne dessus et dessous. Garde les bouts assez longs.",
+      "Marque les quatre bords du carré. Plie les bouts vers le haut à chaque bord.",
+      "Enroule une bande autour du panier. Fais-la passer devant un support et derrière le suivant. Colle ses bouts ensemble.",
+      "Ajoute deux tours. Commence chacun par le passage inverse du tour précédent.",
+      "Rabats les bouts vers l’intérieur. Mets un peu de colle et retiens-les avec des pinces le temps du séchage.",
+      "Enlève les pinces. Pose le panier et vérifie que tout le fond touche la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-01.webp",
+        "alt": "Le fond est un damier de quatre bandes par quatre, avec les bouts libres."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-02.webp",
+        "alt": "Les bouts relevés font les supports des parois."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-03.webp",
+        "alt": "La première bande fait le tour en alternant ses passages."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-04.webp",
+        "alt": "Trois tours forment les côtés et suivent le bord du fond."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-05.webp",
+        "alt": "Les bouts dépassent encore là où ils restent à rabattre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-panier-fond-carre-tresse/etape-06.webp",
+        "alt": "Le panier sec reste stable et son ouverture est libre."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-tissage-trois-directions",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tissage à trois directions en losanges",
+    "description": "Croise trois familles de bandes pour former de petits triangles et des losanges.",
+    "minutes": 45,
+    "materials": [
+      "Bandes de papier de trois couleurs",
+      "Carton de support",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Pose trois bandes bleues parallèles sur le carton. Fixe-les provisoirement à un bout.",
+      "Croise trois bandes rouges en biais. Fais passer les rouges sous les bleues.",
+      "Ajoute la première bande jaune dans le troisième sens. Passe sur une bleue et sous une rouge à chaque rencontre.",
+      "Glisse les deux autres bandes jaunes à la même distance. Fais suivre à chacune le même ordre de passage.",
+      "Redresse les bandes. Fixe leurs bouts sur le carton en gardant les petits espaces.",
+      "Regarde de dessus. Suis une couleur puis une autre pour retrouver les trois directions."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-01.webp",
+        "alt": "Les trois bandes bleues suivent le même sens."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-02.webp",
+        "alt": "Deux directions forment des losanges."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-03.webp",
+        "alt": "La première bande jaune alterne ses passages entre les deux familles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-04.webp",
+        "alt": "Trois familles de bandes dessinent des triangles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-05.webp",
+        "alt": "Les bouts sont maintenus sans déformer les ouvertures."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-tissage-trois-directions/etape-06.webp",
+        "alt": "Les trois directions se distinguent et les triangles restent ouverts."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-damier-oblique-fenetre-carton",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Damier oblique tissé autour d’un cadre",
+    "description": "Tourne un carré tissé avant de le fixer dans une fenêtre de carton.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Deux couleurs de papier de récupération",
+      "Règle",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Tisse un grand damier avec des bandes de même largeur. Fixe le haut et le bas.",
+      "Tourne le damier d’un huitième de tour. Pose le cadre par-dessus pour repérer sa place.",
+      "Trace le premier bord de la fenêtre sur le papier tissé.",
+      "Trace les trois autres bords. Fixe les bandes avec un peu de colle juste à côté des traits.",
+      "Découpe le carré en gardant un petit bord. Colle-le derrière le cadre.",
+      "Laisse sécher à plat. Vérifie que les losanges restent en place jusqu’aux bords."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-01.webp",
+        "alt": "Les cases du premier damier sont droites."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-02.webp",
+        "alt": "Les cases du damier deviennent des losanges dans la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-03.webp",
+        "alt": "Une ligne repère l’endroit où couper le premier côté."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-04.webp",
+        "alt": "Les quatre côtés sont marqués avant la coupe."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-05.webp",
+        "alt": "Le carré aux cases obliques est prêt à entrer derrière la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-damier-oblique-fenetre-carton/etape-06.webp",
+        "alt": "Le damier encadré garde ses quatre bords continus."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-lettre-t-tissee-par-zones",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Tissage d’une lettre par changement de zone",
+    "description": "Tisse un T en déplaçant la couleur de la lettre au milieu des rangs.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Ficelle",
+      "Deux couleurs de tissu",
+      "Ciseaux",
+      "Papier quadrillé",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine un T sur une grille de huit colonnes. Marque d’une couleur les cases de la lettre.",
+      "Monte huit fils sur le carton. Commence par les rangs du bas avec la couleur du fond.",
+      "Au rang où commence la lettre, ajoute sa deuxième couleur au milieu. Continue le fond sur les côtés.",
+      "À chaque changement de couleur, accroche les bandes l’une à l’autre avant de revenir dans l’autre sens.",
+      "Élargis la lettre aux rangs de la barre du haut. Termine avec la couleur du fond.",
+      "Retire le tissage et noue les fils. Regarde de loin pour vérifier la forme de la lettre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-01.webp",
+        "alt": "La lettre T se lit sur la grille à huit colonnes."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-02.webp",
+        "alt": "Le fond commence en bas et les fils restent parallèles."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-03.webp",
+        "alt": "Une bande sombre commence la partie verticale du T."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-04.webp",
+        "alt": "Les deux couleurs se rejoignent sans laisser de grande fente."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-05.webp",
+        "alt": "Les rangs plus larges forment la barre horizontale du T."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-lettre-t-tissee-par-zones/etape-06.webp",
+        "alt": "Le T se distingue sur le fond clair une fois le tissu libéré."
+      }
+    ]
+  },
+  {
+    "id": "acm-tissage-et-tressage-relief-tisse-bandes-pliees",
+    "theme": "tissage-et-tressage",
+    "level": "avance",
+    "title": "Relief tissé par insertion de bandes pliées",
+    "description": "Ajoute des plis dans quelques bandes pour faire ressortir un relief au-dessus du tissage.",
+    "minutes": 45,
+    "materials": [
+      "Carton",
+      "Deux couleurs de papier de récupération",
+      "Règle",
+      "Ciseaux",
+      "Colle",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque six fentes au milieu du support. Coupe-les en gardant le contour du papier entier.",
+      "Passe une première bande à plat. Glisse sur une bande du support, puis sous la suivante.",
+      "Prépare une petite bosse sur la deuxième bande. Plie deux côtés pour que la bosse dépasse un peu.",
+      "Ajoute des bosses sur les rangs suivants. Décale chaque bosse d’une case.",
+      "Colle les bouts des bandes au dos ou sous les bords. Garde les plis libres.",
+      "Regarde de côté. Vérifie que tu vois les rangs plats et les plis plus hauts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-01.webp",
+        "alt": "Les fentes laissent sept bandes verticales reliées des deux côtés."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-02.webp",
+        "alt": "Le premier rang alterne sans relief."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-03.webp",
+        "alt": "Un pli se relève au milieu du deuxième rang."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-04.webp",
+        "alt": "Les bosses montent à des endroits différents."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-05.webp",
+        "alt": "Les bouts restent en place et les bosses gardent leur forme."
+      },
+      {
+        "src": "/lib/images/acm/tissage-et-tressage-relief-tisse-bandes-pliees/etape-06.webp",
+        "alt": "La vue de biais montre la différence entre les bandes plates et les bosses."
+      }
+    ]
   }
 ]

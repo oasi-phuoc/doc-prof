@@ -17,6 +17,7 @@ export type AcmTheme =
   | 'arts-contemporains'
   | 'carton-recuperation'
   | 'animation-sur-papier'
+  | 'tissage-et-tressage'
 
 export type AcmLevel = 'simple' | 'avance'
 
