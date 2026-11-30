@@ -323,6 +323,8 @@ import { foundationListIllustrations } from './banks/fondations-listes-illustree
 import { serviceListIllustrations } from './banks/service-client-listes-illustrees-v069'
 import { procurementListIllustrations } from './banks/approvisionnement-listes-illustrees-v070'
 import { storageListIllustrations } from './banks/stockage-listes-illustrees-v071'
+import { goodsPromptReview } from './banks/marchandises-formulations-v072'
+import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
@@ -1004,6 +1006,11 @@ const illustratedStorageListsPublication: LogistiquePublication = {
   units: illustrateLogistiqueLists(illustratedProcurementListsPublication.units, storageListIllustrations, 'v071'),
 }
 
+const clearGoodsWordingPublication: LogistiquePublication = {
+  revision: 'logistique-marchandises-formulations-v072',
+  units: reviewLogistiquePrompts(illustratedStorageListsPublication.units, goodsPromptReview),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1155,6 +1162,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedServiceListsPublication,
   illustratedProcurementListsPublication,
   illustratedStorageListsPublication,
+  clearGoodsWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
