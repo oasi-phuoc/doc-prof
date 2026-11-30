@@ -45,6 +45,7 @@ import { isSocieteVocabType } from '@/societe/types'
 import { grammarScenarioFor } from '@/grammaire/exercises/parcours'
 import { defaultGrammarCoLevel, grammarCoEntries } from '@/grammaire/exercises/co-bank'
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
+import { grammarCoStatements } from '@/grammaire/exercises/co-true-false'
 import { grammarCutIds, grammarRequestKey } from '@/grammaire/curriculum/generate'
 import { wordVocabCandidates } from '@/grammaire/exercises/word-vocab'
 import { GrammarWordVocabEditor } from './libre/GrammarWordVocabEditor'
@@ -282,10 +283,15 @@ export function LibreActivityEditor({
   const tcfInformation = liveTcfInformation && activeItems.find(({ tcf }) => tcf?.kind === 'informations')
   const scenario = liveGrammarScenario ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarAudioTheme = isGrammaireExercise ? grammarCoThemeForType(activeBlock.exerciseType) : undefined
-  const grammarAudioBank = grammarAudioTheme
-    ? grammarCoEntries(grammarAudioTheme.id, activeBlock.grammarCoLevel ?? defaultGrammarCoLevel(grammarAudioTheme.id)).find(
-      ({ exercise }) => exercise.id === (activeBlock.tcfExercise?.id ?? renderedExercise?.id ?? activeBlock.grammarCoAudioId),
-    )?.exercise : undefined
+  const grammarAudioEntries = grammarAudioTheme
+    ? grammarCoEntries(grammarAudioTheme.id, activeBlock.grammarCoLevel ?? defaultGrammarCoLevel(grammarAudioTheme.id)) : []
+  const grammarCoSourceId = activeBlock.grammarCoFormat === 'true-false' ? activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id
+    : activeBlock.tcfExercise?.id ?? renderedExercise?.id ?? activeBlock.grammarCoAudioId
+  const grammarAudioBank = (grammarAudioEntries.find(({ exercise }) => exercise.id === grammarCoSourceId)
+    ?? grammarAudioEntries[0])?.exercise
+  const shownGrammarStatements = grammarAudioBank && activeBlock.grammarCoFormat === 'true-false'
+    ? activeItems.find((item) => item.grammarCoTrueFalse)?.grammarCoTrueFalse : undefined
+  const grammarStatements = grammarAudioBank && shownGrammarStatements ? grammarCoStatements(grammarAudioBank) : undefined
   const stageIndex = activeSheet?.blocks.find((block, position) => (block.sourceBlockIndex ?? position) === safeBlockIndex)
     ?.items[0]?.grammarScenarioStage ?? 0
   const stage = scenario?.stages[stageIndex]
@@ -726,6 +732,32 @@ export function LibreActivityEditor({
               libreItems: undefined, libreInstruction: undefined,
             })
           }} />
+      ) : grammarAudioBank && shownGrammarStatements && grammarStatements ? (
+        <details className="quad-libre-block libre-theory-block">
+          <summary>Affirmations de la banque ({shownGrammarStatements.length} / {grammarStatements.length})</summary>
+          <ul className="tcf-bank-question-list" aria-label="Affirmations de la banque">
+            {grammarStatements.map(({ id, text }) => {
+              const checked = shownGrammarStatements.some((statement) => statement.id === id)
+              return <li key={id}>
+                <label className="tcf-bank-question-toggle">
+                  <input type="checkbox" checked={checked} disabled={checked && shownGrammarStatements.length === 1}
+                    onChange={(event) => {
+                      const selected = new Set(shownGrammarStatements.map((statement) => statement.id))
+                      const ids = grammarStatements.filter((statement) =>
+                        statement.id === id ? event.target.checked : selected.has(statement.id)).map((statement) => statement.id)
+                      updatePage({ grammarCoStatementSelection: { audioId: grammarAudioBank.id, ids },
+                        libreItems: undefined, libreInstruction: undefined })
+                    }} />
+                  <span>{text}</span>
+                </label>
+              </li>
+            })}
+          </ul>
+          {activeBlock.grammarCoStatementSelection && <button type="button" className="button small secondary"
+            onClick={() => updatePage({ grammarCoStatementSelection: undefined, libreItems: undefined, libreInstruction: undefined })}>
+            Réinitialiser le choix
+          </button>}
+        </details>
       ) : isGrammaireExercise && !grammarWordVocab && !scenario ? (
         <TcfExerciseEditor
           variant="grammaire"

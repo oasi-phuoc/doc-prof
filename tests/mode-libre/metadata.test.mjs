@@ -67,3 +67,13 @@ test('les supports TCF édités conservent leurs états et refusent les médias 
     libreSupportEdited: true, libreSupportReview: false,
   } }]))
 })
+
+test('une sélection vrai ou faux est liée à une piste et contient des identifiants uniques', () => {
+  const selection = { audioId: 'piste-1', ids: ['premiere-affirmation', 'qcm-2'] }
+  const activity = { exerciseType: 'gram-ex-co-se-deplacer-co-theme', grammarCoStatementSelection: selection }
+  assert(validLibreMetadata([{ domain: 'grammaire', ...activity }]))
+  assert(validLibreMetadata([{ domain: 'grammaire', exerciseType: 'gram-ex-a1-co-audio', extraBlocks: [activity] }]))
+  for (const invalid of [{ ids: [] }, { ids: ['qcm-2', 'qcm-2'] }, { audioId: '' }, { ids: [2] }]) {
+    assert(!validLibreMetadata([{ ...activity, grammarCoStatementSelection: { ...selection, ...invalid } }]))
+  }
+})

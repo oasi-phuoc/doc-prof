@@ -11,7 +11,8 @@ const { tcfLongAudioEntries, tcfMoyenAudioEntries } = load(root + '/src/tcf/audi
 const { resolveTcfExercise } = load(root + '/src/tcf/generate.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { grammarBankFor } = load(root + '/src/grammaire/curriculum/registry.ts')
-const { grammarCoEntries } = load(root + '/src/grammaire/exercises/co-bank.ts')
+const { grammarCoEntries, GRAMMAR_CO_BANK } = load(root + '/src/grammaire/exercises/co-bank.ts')
+const { grammarCoStatements } = load(root + '/src/grammaire/exercises/co-true-false.ts')
 const { GRAMMAR_CO_THEMES, grammarCoTypeId } = load(root + '/src/grammaire/exercises/co-themes.ts')
 const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:5173'
 
@@ -163,6 +164,58 @@ try {
   assert.equal(await grammarCoChecks.count(), grammarPool)
   assert.equal(await grammarCoChecks.first().isChecked(), false)
   await co.page.close()
+
+  const route = GRAMMAR_CO_BANK.find(({ exercise }) => exercise.id === 'gram-co-se-deplacer-piste170')
+  assert(route)
+  const routeTheme = GRAMMAR_CO_THEMES.find(({ id }) => id === route.theme)
+  const listening = await open([config('grammaire', grammarCoTypeId(routeTheme.subId), routeTheme.topic, {
+    count: 2, grammarCoLevel: route.level, grammarCoAudioId: route.exercise.id,
+  })], true)
+  const listeningPanel = panel(listening.page)
+  const variant = async (label) => {
+    await generatorButton(listening.page, 'Présentation').click()
+    await listening.page.getByRole('option', { name: label, exact: true }).click()
+  }
+  const customQuestion = 'Comment traverse-t-on la rue ?'
+  await statements(listening.page).first().fill(customQuestion)
+  await variant('Vrai ou faux')
+  const statementSelector = listeningPanel.getByText(/^Affirmations de la banque \(/)
+  const statementChecks = listeningPanel.getByRole('list', { name: 'Affirmations de la banque' }).getByRole('checkbox')
+  const printedTable = printed(listening.page).locator('.grammar-co-true-false').first()
+  const printedStatements = () => printedTable.locator('tbody th > span').allTextContents()
+  const options = grammarCoStatements(route.exercise)
+  const rowText = (indices) => indices.map((index, position) => `${position + 1}. ${options[index].text}`)
+  await statementSelector.click()
+  assert.equal(await statementChecks.count(), options.length)
+  await statementChecks.nth(-1).check()
+  await statementChecks.first().uncheck()
+  const selection = [1, options.length - 1]
+  assert.deepEqual(await printedStatements(), rowText(selection))
+  await button(listening.page, 'Annuler').click()
+  assert.deepEqual(await printedStatements(), rowText([0, ...selection]))
+  await button(listening.page, 'Rétablir').click()
+  assert.deepEqual(await printedStatements(), rowText(selection))
+  await variant('Questions')
+  assert.equal(await statements(listening.page).first().inputValue(), customQuestion)
+  await variant('Vrai ou faux')
+  assert.deepEqual(await printedStatements(), rowText(selection))
+  const savedStatements = await listening.save()
+  assert.deepEqual(savedStatements.grammarCoStatementSelection, {
+    audioId: route.exercise.id,
+    ids: selection.map((index) => options[index].id),
+  })
+  assert.equal(savedStatements.tcfExercise.questions[0].enonce, customQuestion)
+  await listening.page.reload()
+  await printedTable.waitFor({ state: 'attached' })
+  assert.deepEqual(await printedStatements(), rowText(selection))
+  await statementSelector.click()
+  await statementChecks.first().check()
+  await statementChecks.nth(1).uncheck()
+  await statementChecks.first().uncheck()
+  assert(await statementChecks.nth(-1).isDisabled())
+  await button(listeningPanel, 'Réinitialiser le choix').click()
+  assert.deepEqual(await printedStatements(), rowText([0, 1]))
+  await listening.page.close()
 
   const readingType = 'gram-ex-futur-proche-communication-ce'
   const readingBank = grammarBankFor(readingType, 'A1')

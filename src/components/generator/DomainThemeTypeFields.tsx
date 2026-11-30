@@ -242,7 +242,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const showDocumentPoints = evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
-  const selectedGrammarCoAudio = grammarCoAudios.find(entry => entry.exercise.id === activeBlock.grammarCoAudioId) ?? grammarCoAudios[0]
+  const selectedGrammarCoAudio = grammarCoAudios.find(({ exercise }) =>
+    exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
   const showModeSwitch = !mathAssessment && !frenchAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
@@ -586,7 +587,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {isGrammaireDomain && showGrammarCoLevel && grammarCoAudios.length > 1 ? (
-                <SelectBox label="Audio" value={activeBlock.grammarCoAudioId??grammarCoAudios[0]!.exercise.id}
+                <SelectBox label="Audio" value={selectedGrammarCoAudio?.exercise.id ?? ''}
                   onChange={grammarCoAudioId=>updatePage({
                     ...clearLibreContentFreeze(),grammarCoAudioId,tcfExercise:undefined,
                     tcfBankId:undefined,tcfFormModes:undefined,tcfPageBreakAfter:undefined,
@@ -629,10 +630,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(isGrammaireDomain && availableTrueFalse > 0) || fixedListening ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarCoFormat ?? 'questions'}
                   onChange={(value) => updatePage({
-                    ...(isSocieteCoType(activeBlock.exerciseType) ? { libreItems: undefined, libreInstruction: undefined } : clearLibreContentFreeze()),
+                    ...(isSocieteCoType(activeBlock.exerciseType) || selectedGrammarCoAudio
+                      ? { libreItems: undefined, libreInstruction: undefined } : clearLibreContentFreeze()),
                     grammarCoFormat: value === 'true-false' ? 'true-false' : 'questions',
-                    count: fixedListening ? activeBlock.count : Math.min(activeBlock.count, value === 'true-false' ? availableTrueFalse : (selectedGrammarCoAudio?.exercise.questions.length ?? 1)),
-                    tcfPageBreakAfter: undefined,
+                    count: fixedListening ? activeBlock.count : Math.max(1, Math.min(activeBlock.count,
+                      value === 'true-false' ? availableTrueFalse : (selectedGrammarCoAudio?.exercise.questions.length ?? 1))),
+                    ...(selectedGrammarCoAudio ? {} : { tcfPageBreakAfter: undefined }),
                   })}>
                   <option value="questions">Questions</option>
                   <option value="true-false">Vrai ou faux</option>

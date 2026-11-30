@@ -10,20 +10,23 @@ export function buildImportedGrammarCo(config: PageConfig, rng: Rng, bank?: read
   instruction: string; items: MathItem[]; bankQuestionCap: number
 } | null {
   const theme = grammarCoThemeForType(config.exerciseType)
-  if (!theme || config.tcfExercise) return null
+  if (!theme || (config.tcfExercise && config.grammarCoFormat !== 'true-false')) return null
   if (!config.exerciseType.endsWith('-co-theme') && !bank && !hasGrammarCoTheme(theme.id)) return null
   const level = config.grammarCoLevel ?? defaultGrammarCoLevel(theme.id,bank)
   const entries = grammarCoEntries(theme.id,level,bank)
-  if (!entries.length) return {
+  if (!entries.length) return config.tcfExercise ? null : {
     instruction:'Compréhension orale',bankQuestionCap:0,
     items:[{layout:'text',prompt:`Les audios ${level} de ce thème ne sont pas encore disponibles.`,answer:''}],
   }
-  const entry = entries.find(item=>item.exercise.id===config.grammarCoAudioId)??entries[0]!
+  const entry = entries.find(({ exercise }) => exercise.id === (config.grammarCoAudioId ?? config.tcfExercise?.id)) ?? entries[0]!
   if (config.grammarCoFormat === 'true-false') {
     const statements = grammarCoStatements(entry.exercise, rng)
     const audio = entry.exercise.support.audio || entry.exercise.support.audios?.[0]
     if (statements.length && audio) {
-      const selected = statements.slice(0, Math.max(1, config.count))
+      const selection = config.grammarCoStatementSelection
+      const checked = selection?.audioId === entry.exercise.id
+        ? statements.filter(({ id }) => selection.ids.includes(id)) : []
+      const selected = checked.length ? checked : statements.slice(0, Math.max(1, config.count))
       return {
         instruction: selected.some((statement) => statement.proposedAnswer)
           ? 'Écoutez l’enregistrement. Cochez Vrai si la réponse proposée correspond à ce que vous entendez. Sinon, cochez Faux.'
@@ -36,6 +39,7 @@ export function buildImportedGrammarCo(config: PageConfig, rng: Rng, bank?: read
       }
     }
   }
+  if (config.tcfExercise) return null
   const exercise = {...entry.exercise,questions:entry.exercise.questions.slice(0,Math.max(1,config.count))}
   return {
     instruction:exercise.consigne?.trim()||(exercise.questions.length?'Écoutez et répondez aux questions.':'Écoutez l’enregistrement.'),

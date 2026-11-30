@@ -167,6 +167,27 @@ try {
     } finally { h.close() }
   })
 
+  await test('le Worker conserve les affirmations de Grammaire sélectionnées pour une piste', async () => {
+    const h = harness()
+    try {
+      const body = data('grammaire')
+      const selection = { audioId: 'gram-co-se-deplacer-piste170', ids: ['bus', 'direct'] }
+      body.recipe.pages = [{
+        domain: 'grammaire', topic: 'gram-espace', exerciseType: 'gram-ex-co-se-deplacer-co-theme',
+        difficulty: 'facile', count: 2, columns: 1, grammarCoLevel: 'A1', grammarCoFormat: 'true-false',
+        grammarCoAudioId: selection.audioId, grammarCoStatementSelection: selection,
+      }]
+      const created = await h.request('POST', '/fiches', body)
+      assert.equal(created.status, 201)
+      const invalid = structuredClone(body)
+      invalid.recipe.pages[0].grammarCoStatementSelection.ids = ['bus', 'bus']
+      assert.equal((await h.request('PUT', `/fiches/${created.body.fiche.id}`, invalid)).status, 400)
+      const saved = await h.request('GET')
+      assert.equal(saved.status, 200)
+      assert.deepEqual(saved.body.fiches[0].recipe.pages[0].grammarCoStatementSelection, selection)
+    } finally { h.close() }
+  })
+
   await test('les comptes enseignants AFP et CFC gardent leurs droits et fiches distincts', async () => {
     const h = harness()
     try {

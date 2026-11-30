@@ -182,6 +182,7 @@ export function usePageNavigation({
       grammarCoLevel: fields.grammarCoLevel,
       grammarCoAudioId: fields.grammarCoAudioId,
       grammarCoFormat: fields.grammarCoFormat,
+      grammarCoStatementSelection: fields.grammarCoStatementSelection,
       grammarVocabRecall: fields.grammarVocabRecall,
       completionPresentation: fields.completionPresentation,
       problemDraftGrids: isProblemExercise(nextType.id)

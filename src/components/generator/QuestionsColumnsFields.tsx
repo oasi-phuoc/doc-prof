@@ -222,6 +222,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
   const isAlphaWordGrid = soutienKind === 'lire-grille' || soutienKind === 'lire-cursive' || soutienKind === 'entourer'
   const sheetBlock = activeSheet?.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
   const sheetItems = sheetBlock?.items ?? []
+  const canChooseGrammarStatements = activeSheet?.domain === 'grammaire' && sheetItems.some((item) => item.grammarCoTrueFalse)
   const hasOuterColumns = sheetItems.length > 1 &&
     (!sheetItems.some(({ layout }) => layout === 'coord') || activeBlock.exerciseType === 'transformations-tracer-axes')
   const hasTcfQuestionColumns = sheetItems.some(({ tcf }) => tcf?.kind === 'qcm' || tcf?.kind === 'lignes')
@@ -350,6 +351,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
               </SelectBox>}
               {mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
               activeBlock.grammarPresentation==='document-set' || grammarAudioOnly || isPhraseChart ||
+              (canChooseGrammarStatements && (libreMode || activeBlock.grammarCoStatementSelection)) ||
               isVocabLearn ||
               isGramTheory ||
               mathTheoryTopic(activeBlock.exerciseType) ||

@@ -101,6 +101,30 @@ try {
     }
   })
 
+  await test('a manually selected grammar true/false subset follows the recording order after reopening', () => {
+    const entry = GRAMMAR_CO_BANK.find(row => row.exercise.id === 'gram-co-se-deplacer-piste170')
+    const input = trueFalseRecipe(entry)
+    const [source] = buildWorksheets(input.pages, input.seed)[0].items
+    const first = source.grammarCoTrueFalse[1]
+    const last = source.grammarCoTrueFalse.at(-1)
+    const page = input.pages[0]
+    page.grammarCoStatementSelection = { audioId: entry.exercise.id, ids: [last.id, first.id] }
+    page.tcfExercise = { ...entry.exercise, questions: [] }
+    page.count = 1
+    const reopened = parseFicheRecipe(JSON.parse(JSON.stringify(input)))
+    assert(reopened)
+    const [selected] = buildWorksheets(reopened.pages, reopened.seed)[0].items
+    assert.deepEqual(selected.grammarCoTrueFalse, [first, last])
+    assert.equal(selected.points, 2)
+    const converted = convertRecipe(reopened)
+    assert.deepEqual(converted.questions.map(({ prompt }) => prompt), [first.text, last.text])
+    assert.deepEqual(converted.questions.map(({ id }) => converted.corrections[id].choiceId),
+      [first.correct, last.correct].map((correct) => correct ? 'true' : 'false'))
+    reopened.pages[0].grammarCoStatementSelection.audioId = 'another-recording'
+    const [fallback] = buildWorksheets(reopened.pages, reopened.seed)[0].items
+    assert.deepEqual(fallback.grammarCoTrueFalse, [source.grammarCoTrueFalse[0]])
+  })
+
   await test('a grammar true/false transcript is released after correcting the whole recording and stale sources are rejected', () => {
     const entry = GRAMMAR_CO_BANK.find(row => row.exercise.id === 'gram-co-se-deplacer-piste170')
     const input = trueFalseRecipe(entry)

@@ -647,9 +647,15 @@ export function GeneratorPage({
     return false
   }
 
-  const correctionsToReview = pages.some((page) => pageBlocks(page)
-    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }) =>
-      (!(isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false') && hasTcfCorrectionsToReview(tcfExercise)) ||
+  function showsGrammarStatements(configIndex: number, blockIndex: number): boolean {
+    return pages[configIndex]?.domain === 'grammaire' &&
+      Boolean(blockItemsForConfig(worksheets, configIndex, blockIndex)?.items.some((item) => item.grammarCoTrueFalse))
+  }
+
+  const correctionsToReview = pages.some((page, configIndex) => pageBlocks(page)
+    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }, blockIndex) =>
+      (hasTcfCorrectionsToReview(tcfExercise) &&
+        !(grammarCoFormat === 'true-false' && (isSocieteCoType(exerciseType) || showsGrammarStatements(configIndex, blockIndex)))) ||
       Boolean(grammarSnapshot?.libreCorrectionsPending?.length) ||
       coordQuestionsLibre?.some((question) => question.correctionPending) ||
       libreItems?.some((item) => item.libreCorrectionPending) ||
@@ -667,9 +673,10 @@ export function GeneratorPage({
     }
     for (const [configIndex, page] of pages.entries()) {
       const blocks = pageBlocks(page)
-      const exerciseIndex = blocks.findIndex(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => {
+      const exerciseIndex = blocks.findIndex(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }, blockIndex) => {
         const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
-          ? societeCoStatements?.some((statement) => !statement.text.trim()) : isTcfSubjectIncomplete(tcfExercise)
+          ? societeCoStatements?.some((statement) => !statement.text.trim())
+          : isTcfSubjectIncomplete(tcfExercise) && !(grammarCoFormat === 'true-false' && showsGrammarStatements(configIndex, blockIndex))
         return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
           libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
       })

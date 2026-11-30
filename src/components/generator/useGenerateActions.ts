@@ -12,6 +12,7 @@ import { parseCalliLines } from '@/calligraphie/defaults'
 import { reshuffleGameContent } from '@/jeux/bank'
 import { isJeuxType } from '@/jeux/templates'
 import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
+import { isGrammarCoType } from '@/grammaire/exercises/co-themes'
 import { tcfNiveauForConfig } from '@/tcf/catalog'
 import { buildTpfFamilyTestPages, nextLastPoExercise } from '@/tcf/generate'
 import { buildWorksheets } from '@/math/generate'
@@ -268,7 +269,8 @@ export function useGenerateActions({
 
   function generate() {
     if (hasTcfLockedQuestions(activeBlock.tcfExercise)) return
-    if (pages[pageIndex]?.domain === 'grammaire' && activeBlock.grammarPresentation && !isProtectedGrammarCo(activeBlock.exerciseType)) {
+    if (pages[pageIndex]?.domain === 'grammaire' && (isGrammarCoType(activeBlock.exerciseType) ||
+      (activeBlock.grammarPresentation && !isProtectedGrammarCo(activeBlock.exerciseType)))) {
       regenerateBlock(safeBlockIndex)
       return
     }
@@ -394,6 +396,10 @@ export function useGenerateActions({
           ...seedPatch,
           // Repérage : reprend un tirage banque (les marques figées bloqueraient le refresh).
           coordLibre: false,
+        }
+        if (page.domain === 'grammaire' && isGrammarCoType(block.exerciseType)) {
+          patch.grammarCoStatementSelection = block.grammarCoStatementSelection
+          if (block.grammarCoFormat === 'true-false') patch.tcfExercise = block.tcfExercise
         }
         if (!half && page.domain === 'tpf' && tpfPlacementTask(block.exerciseType) && !block.tcfExercise) {
           const alternatives = tpfPlacementExercises(block.exerciseType).filter((entry) => entry.id !== block.tcfBankId)
