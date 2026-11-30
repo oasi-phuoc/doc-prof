@@ -34,6 +34,7 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
       (recipe.libreSnapshot && !recipe.libreSnapshot.every(({ domain }) => allowed.includes(domain)))) return
     if (draft.worksheet.startsWith('fiche-') &&
       (draft.worksheet !== `fiche-${snapshot.fiche?.id}` || typeof snapshot.fiche?.name !== 'string')) return
+    if (snapshot.previewMode !== undefined && snapshot.previewMode !== 'student' && snapshot.previewMode !== 'answers') return
     if (!Number.isSafeInteger(snapshot.sheetIndex) || snapshot.sheetIndex < 0 ||
       !Number.isSafeInteger(snapshot.blockIndex) || snapshot.blockIndex < 0 ||
       !snapshot.fields || typeof snapshot.fields !== 'object' || Array.isArray(snapshot.fields) ||

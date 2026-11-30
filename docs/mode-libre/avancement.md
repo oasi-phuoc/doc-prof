@@ -240,6 +240,17 @@ node --test tests/interactive/fiches-access.test.mjs
 
 Le scénario concurrent utilise la commande `media-browser.mjs` et le Worker D1 local décrits ci-dessus. La suite Accès passe neuf tests. La suite de mise en page couvre aussi 11 configurations et trois recettes historiques de repérage.
 
+#### Aperçu du corrigé pendant l’édition et à la reprise
+
+En mode Libre, régénérer une question ou un exercice conserve la vue choisie, fiche élève ou corrigé. Le parcours de Grammaire vérifie deux tirages de la deuxième question, dont un au clavier. Le premier énoncé reste en place, le bouton de la question régénérée garde le focus et le corrigé reste affiché.
+
+Pour DRAFT-01, le brouillon local mémorise aussi le choix de l’aperçu. Le parcours d’addition vérifie le retour au corrigé, la dernière réponse calculée, le verrou et la saisie incomplète après rechargement, puis l’ouverture de la même révision dans un second onglet. Les anciens brouillons restent lisibles avec leur format existant.
+
+```sh
+node tests/mode-libre/grammar-math-browser.mjs
+node tests/mode-libre/draft-browser.mjs
+```
+
 #### Changement de domaine avec des questions verrouillées
 
 Le scénario LOCK-02 vérifie une fiche d’algèbre de deux pages. Réduire la quantité sous le nombre de questions verrouillées affiche le conflit et conserve la quantité. Changer de domaine depuis le deuxième exercice demande aussi confirmation si le premier exercice de la page contient des verrous. Annuler conserve le contenu et l’exercice actif, puis rend le focus au sélecteur de domaine. Après confirmation, le remplacement de cette page conserve le contenu et le verrou de la seconde page.

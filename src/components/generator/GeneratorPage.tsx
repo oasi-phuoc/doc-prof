@@ -273,8 +273,8 @@ export function GeneratorPage({
   }
   const libreHistory = useLibreHistory(revision, libreMode, restoreRevision)
   const draftSnapshot = useMemo(() => ({
-    revision, libreMode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
-  }), [revision, libreMode, sheetIndex, blockIndex, transientFields, ficheRef])
+    revision, libreMode, previewMode: mode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
+  }), [revision, libreMode, mode, sheetIndex, blockIndex, transientFields, ficheRef])
   const libreDraft = useLibreDraft({
     owner: draftOwner,
     savedId: ficheRef?.id,
@@ -285,6 +285,7 @@ export function GeneratorPage({
       restoreRevision(next.revision)
       setLibreMode(next.libreMode && !isA5DoubleFormat(next.revision.sheetFormat ?? sheetFormat))
       setLibreView('editor')
+      if (next.previewMode !== undefined) setMode(next.previewMode)
       setSheetIndex(next.sheetIndex)
       setBlockIndex(next.blockIndex)
       setTransientFields(next.fields)

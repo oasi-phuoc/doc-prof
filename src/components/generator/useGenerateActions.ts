@@ -258,7 +258,7 @@ export function useGenerateActions({
       return true
     }
     setLogistiqueDrawWarning(undefined)
-    setMode('student')
+    if (!libreMode) setMode('student')
     setBlockIndex(blockIndex)
     setPages((current) => current.map((entry, index) => index === pageIndex
       ? setPageBlock(entry, blockIndex, { libreItems: next, libreInstruction: data.instruction })
@@ -280,7 +280,7 @@ export function useGenerateActions({
     const nextSeed = randomSeed()
     if (redrawEvaluationBlock(safeBlockIndex, nextSeed)) return
     setSeed(nextSeed)
-    setMode('student')
+    if (!libreMode) setMode('student')
     const release = clearLibreContentFreeze()
     if (isCalligraphieType(activeBlock.exerciseType)) {
       const nextText = reshuffleCalliContent(nextSeed, {
@@ -340,7 +340,7 @@ export function useGenerateActions({
   function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[]) {
     const nextSeed = randomSeed()
     if (!half && target === undefined && redrawEvaluationBlock(targetBlock, nextSeed)) return
-    setMode('student')
+    if (!libreMode) setMode('student')
     setBlockIndex(targetBlock)
     setPages((current) =>
       current.map((page, index) => {

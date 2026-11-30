@@ -197,7 +197,10 @@ try {
   await page.addInitScript(storeAccount, 'alice')
   await page.goto('/generateur')
   await page.getByRole('button', { name: 'Mode libre', exact: true }).click()
+  await generatorButton(page, 'Fiche élève (cliquer pour corrigé)').click()
+  const correction = page.locator('.a4-frame .eq-ans').first()
   await firstNumber(page).fill('29')
+  const appliedAnswer = await correction.textContent()
   await page.getByRole('button', { name: 'Verrou de la question 1', exact: true }).click()
   await firstNumber(page).fill('-')
   await page.getByText('Brouillon conservé sur cet appareil.', { exact: true }).waitFor()
@@ -212,6 +215,8 @@ try {
   assert.equal(await firstNumber(page).inputValue(), '-')
   assert.equal(await firstNumber(page).getAttribute('data-applied-value'), '29')
   assert.equal(await page.getByRole('button', { name: 'Verrou de la question 1', exact: true }).getAttribute('aria-pressed'), 'true')
+  assert(await generatorButton(page, 'Corrigé (cliquer pour fiche élève)').isVisible())
+  assert.equal(await correction.textContent(), appliedAnswer)
 
   const other = await context.newPage()
   await other.addInitScript((stored) => {
@@ -220,6 +225,7 @@ try {
   await other.goto('/generateur')
   await other.getByText('Brouillon récupéré.', { exact: true }).waitFor()
   assert.equal(await firstNumber(other).inputValue(), '-')
+  assert(await generatorButton(other, 'Corrigé (cliquer pour fiche élève)').isVisible())
   await firstNumber(page).fill('41')
   await page.getByText('Brouillon conservé sur cet appareil.', { exact: true }).waitFor()
   await firstNumber(other).fill('55')

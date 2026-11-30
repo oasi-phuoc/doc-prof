@@ -1,8 +1,10 @@
+import type { PreviewMode } from '@/math/types'
 import type { LibreRevision } from './history'
 
 export type LibreDraftSnapshot = {
   revision: LibreRevision
   libreMode: boolean
+  previewMode?: PreviewMode
   sheetIndex: number
   blockIndex: number
   fields: Record<string, string>
