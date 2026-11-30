@@ -246,6 +246,16 @@ Le scénario LOCK-02 vérifie une fiche d’algèbre de deux pages. Réduire la 
 
 `node tests/mode-libre/layout-browser.mjs` réussit. Le scénario ciblé reproduit l’absence de confirmation sur `81e6c1f`.
 
+#### Choix d’une révision et reprise après expiration de session
+
+| Critère | Vérification |
+|---|---|
+| DRAFT-02 | Le scénario bloque IndexedDB, puis essaie de reprendre une révision de version inconnue et une révision contenant une référence d’image locale expirée. Les messages indiquent le problème. Chaque refus conserve la fiche ouverte et les révisions déjà enregistrées sur l’appareil. |
+| DRAFT-03 | Les révisions d’une même fiche sont numérotées de la plus récente à la plus ancienne. Chaque entrée indique la date à la seconde et la feuille et l’exercice actifs. Les boutons annoncent ce contexte aux aides techniques. Dans Chromium, choisir la deuxième révision restitue exactement son calcul, et l’autre révision reste disponible. Une deuxième fiche nouvelle obtient son propre identifiant et son propre brouillon. |
+| DRAFT-04 | Avec le Worker et D1 en local, une session Chromium neuve ne retrouve que l’image enregistrée. Après simulation de l’expiration de session, une nouvelle connexion au même compte dans le contexte Chromium d’origine récupère l’image du brouillon. L’enregistrement explicite rend cette image disponible sur le Worker et retire le brouillon devenu inutile. |
+
+Les scénarios sont dans `tests/mode-libre/draft-browser.mjs` et `tests/mode-libre/media-browser.mjs`. La recette des médias utilise la configuration Worker locale décrite ci-dessus. Les deux contextes Chromium simulent deux appareils.
+
 ### Société suisse en A4
 
 Le générateur respecte le thème et le type sélectionnés sur chaque fiche de Société suisse. L’ancienne recette sur les devoirs civiques ouvre le thème Participation. Les recettes qui contiennent des questions déjà personnalisées gardent ces questions et leur éditeur.

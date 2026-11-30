@@ -371,7 +371,40 @@ try {
     await page.getByText('Brouillon récupéré.', { exact: true }).waitFor()
     await choiceC.evaluate((element) => element.decode())
     assert.equal(await choiceC.getAttribute('src'), replacement)
-    console.log('Worker et D1 locaux : réouverture, droits, limite de taille, refus réseau et récupération du brouillon vérifiés.')
+
+    const freshDevice = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
+    try {
+      freshDevice.setDefaultTimeout(90_000)
+      const freshPage = await freshDevice.newPage()
+      await login(freshPage, teacher)
+      await openFromLibrary(freshPage, name)
+      const savedImage = freshPage.locator('.a4-frame .tcf-qcm-images img[alt="Choix C"]').nth(1)
+      await savedImage.evaluate((element) => element.decode())
+      assert.equal(await savedImage.getAttribute('src'), imported)
+      assert.equal(await freshPage.getByText('Brouillons sur cet appareil', { exact: true }).count(), 0)
+    } finally {
+      await freshDevice.close()
+    }
+
+    await page.evaluate(() => {
+      const key = 'clairfle-personal-session'
+      const profile = JSON.parse(localStorage.getItem(key))
+      localStorage.setItem(key, JSON.stringify({ ...profile, expiresAt: Date.now() - 1 }))
+    })
+    await login(page, teacher)
+    const renewedToken = await page.evaluate(() => localStorage.getItem('clairfle-fiche-sync'))
+    assert(renewedToken && renewedToken !== ownerToken)
+    await openFromLibrary(page, name)
+    await page.getByText('Brouillon récupéré.', { exact: true }).waitFor()
+    await choiceC.evaluate((element) => element.decode())
+    assert.equal(await choiceC.getAttribute('src'), replacement)
+    await button(page, 'Enregistrer').click()
+    await button(save, 'Mettre à jour').click()
+    await save.waitFor({ state: 'detached' })
+    await page.getByText('Brouillons sur cet appareil', { exact: true }).waitFor({ state: 'hidden' })
+    const { fiches: [completed] } = await workerRequest('GET', '/fiches', 200, { token: renewedToken })
+    assert.equal(completed.recipe.pages[0].tcfExercise.questions[1].choix[2].image, replacement)
+    console.log('Worker et D1 locaux : droits, refus réseau, session renouvelée, brouillon récupéré et enregistrement complet vérifiés.')
   }
   console.log('Recadrage, import et réouverture vérifiés. Le corrigé reste absent du PDF jusqu’à validation.')
 } finally {

@@ -88,6 +88,11 @@ export function useLibreDraft({
       setError('Ce brouillon est illisible ou le compte ne dispose plus des droits nécessaires.')
       return
     }
+    const images = draft.snapshot.revision.imageOverrides
+    if (images && Object.keys(images).some((source) => !Object.hasOwn(stored.revision.imageOverrides, source))) {
+      setError('Une illustration du brouillon est indisponible. La fiche ouverte et les révisions enregistrées sont conservées.')
+      return
+    }
     pendingRestore.current = true
     head.current = draft
     started.current = true

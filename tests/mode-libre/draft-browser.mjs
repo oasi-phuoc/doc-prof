@@ -233,10 +233,87 @@ try {
   await other.getByText('Brouillons sur cet appareil', { exact: true }).click()
   const recover = other.getByRole('button', { name: 'Reprendre', exact: true })
   assert.equal(await recover.count(), 2)
-  await recover.first().click()
+  const latest = other.getByRole('listitem').filter({ hasText: /Révision 1 .*Feuille 1, exercice 1/ })
+  const earlier = other.getByRole('listitem').filter({ hasText: /Révision 2 .*Feuille 1, exercice 1/ })
+  assert.equal(await latest.getByRole('button', { name: 'Reprendre', exact: true }).count(), 1)
+  const resumeEarlier = earlier.getByRole('button', { name: 'Reprendre', exact: true })
+  assert.match(await resumeEarlier.getAttribute('aria-describedby'), /.+/)
+  await resumeEarlier.click()
   await other.getByText('Brouillon récupéré.', { exact: true }).waitFor()
-  assert([41, 55].includes(Number(await firstNumber(other).inputValue())))
+  assert.equal(Number(await firstNumber(other).inputValue()), 41)
   assert.equal((await waitForDraft(page, identity.worksheet, 2)).length, 2)
+
+  const independent = await context.newPage()
+  await independent.goto('/generateur')
+  await independent.getByRole('button', { name: 'Mode libre', exact: true }).click()
+  await firstNumber(independent).fill('62')
+  await independent.getByText('Brouillon conservé sur cet appareil.', { exact: true }).waitFor()
+  const secondWorksheet = await independent.evaluate(() => history.state.clairfleLibreDraft.worksheet)
+  assert.notEqual(secondWorksheet, identity.worksheet)
+  const [separateDraft] = await waitForDraft(independent, secondWorksheet, 1)
+  assert.equal(separateDraft.operand, 62)
+  assert.deepEqual((await waitForDraft(page, identity.worksheet, 2)).map(({ operand }) => operand).sort(), [41, 55])
+  await independent.close()
+
+  const blocked = await context.newPage()
+  await blocked.addInitScript((stored) => {
+    history.replaceState({ ...history.state, clairfleLibreDraft: stored }, '')
+    const open = indexedDB.open
+    indexedDB.open = function (name, ...args) {
+      if (name === 'doc-prof-mode-libre') throw new DOMException('Stockage témoin bloqué', 'SecurityError')
+      return open.call(this, name, ...args)
+    }
+  }, identity)
+  await blocked.goto('/generateur')
+  await blocked.getByRole('alert').filter({ hasText: 'Le stockage local des brouillons est indisponible.' }).waitFor()
+  await blocked.getByRole('button', { name: 'Mode libre', exact: true }).click()
+  await firstNumber(blocked).fill('73')
+  await blocked.getByRole('alert').filter({ hasText: 'Le brouillon n’a pas pu être conservé.' }).waitFor()
+  assert.equal(await firstNumber(blocked).inputValue(), '73')
+  assert.deepEqual((await waitForDraft(page, identity.worksheet, 2)).map(({ operand }) => operand).sort(), [41, 55])
+  await blocked.close()
+
+  await other.evaluate(({ owner, worksheet }) => new Promise((resolve, reject) => {
+    const open = indexedDB.open('doc-prof-mode-libre', 1)
+    open.onerror = () => reject(open.error)
+    open.onsuccess = () => {
+      const db = open.result
+      const tx = db.transaction('worksheets', 'readwrite')
+      const store = tx.objectStore('worksheets')
+      const read = store.get([owner, worksheet])
+      read.onsuccess = () => {
+        const row = read.result
+        const base = row.revisions[0]
+        const invalid = (id, name, version, imageOverrides) => ({
+          ...base, id, version, snapshot: { ...base.snapshot, fiche: { id, name },
+            revision: { ...base.snapshot.revision, imageOverrides } },
+        })
+        row.revisions.push(invalid('version-inconnue', 'Version inconnue témoin', 2, {}))
+        row.revisions.push(invalid('illustration-manquante', 'Illustration indisponible témoin', 1, {
+          '/lib/images/temoin.png': 'blob:https://example.test/illustration-perimee',
+        }))
+        store.put(row)
+      }
+      tx.oncomplete = () => { db.close(); resolve() }
+      tx.onabort = () => { db.close(); reject(tx.error) }
+    }
+  }), identity)
+  await other.bringToFront()
+  await other.evaluate(() => window.dispatchEvent(new Event('focus')))
+  for (const [name, message, count] of [
+    ['Version inconnue témoin', 'Ce brouillon est illisible', 4],
+    ['Illustration indisponible témoin', 'Une illustration du brouillon est indisponible', 3],
+  ]) {
+    const row = other.getByRole('listitem').filter({ hasText: name })
+    await row.getByRole('button', { name: 'Reprendre', exact: true }).click()
+    await other.getByRole('alert').filter({ hasText: message }).waitFor()
+    assert.equal(await firstNumber(other).inputValue(), '41')
+    await waitForDraft(page, identity.worksheet, count)
+    other.once('dialog', (dialog) => dialog.accept())
+    await row.getByRole('button', { name: 'Abandonner', exact: true }).click()
+    await row.waitFor({ state: 'detached' })
+  }
+  assert.deepEqual((await waitForDraft(page, identity.worksheet, 2)).map(({ operand }) => operand).sort(), [41, 55])
 
   await page.close()
   await other.evaluate(storeAccount, 'bob')
