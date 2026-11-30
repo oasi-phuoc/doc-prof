@@ -317,6 +317,13 @@ import { documentAndSpreadsheetExamples } from './banks/module-805-806-exemples-
 import { presentationAndNotebookExamples } from './banks/module-807-808-exemples-v063'
 import { illustrateLogistiqueComputingLists } from './banks/informatique-listes-illustrees-v064'
 import { reviewLogistiqueComputingWording } from './banks/informatique-formulations-v065'
+import { reviewLogistiqueProjectWording } from './banks/projets-formulations-v066'
+import { illustrateLogistiqueProjects } from './banks/modules-901-902-visuels-v067'
+import { foundationListIllustrations } from './banks/fondations-listes-illustrees-v068'
+import { serviceListIllustrations } from './banks/service-client-listes-illustrees-v069'
+import { procurementListIllustrations } from './banks/approvisionnement-listes-illustrees-v070'
+import { storageListIllustrations } from './banks/stockage-listes-illustrees-v071'
+import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -967,6 +974,36 @@ const clearComputingWordingPublication: LogistiquePublication = {
   units: reviewLogistiqueComputingWording(illustratedComputingListsPublication.units),
 }
 
+const clearProjectWordingPublication: LogistiquePublication = {
+  revision: 'logistique-projets-formulations-v066',
+  units: reviewLogistiqueProjectWording(clearComputingWordingPublication.units),
+}
+
+const illustratedProjectsPublication: LogistiquePublication = {
+  revision: 'logistique-projets-illustres-v067',
+  units: illustrateLogistiqueProjects(clearProjectWordingPublication.units),
+}
+
+const illustratedFoundationListsPublication: LogistiquePublication = {
+  revision: 'logistique-fondations-tableaux-v068',
+  units: illustrateLogistiqueLists(illustratedProjectsPublication.units, foundationListIllustrations, 'v068'),
+}
+
+const illustratedServiceListsPublication: LogistiquePublication = {
+  revision: 'logistique-service-client-tableaux-v069',
+  units: illustrateLogistiqueLists(illustratedFoundationListsPublication.units, serviceListIllustrations, 'v069'),
+}
+
+const illustratedProcurementListsPublication: LogistiquePublication = {
+  revision: 'logistique-approvisionnement-tableaux-v070',
+  units: illustrateLogistiqueLists(illustratedServiceListsPublication.units, procurementListIllustrations, 'v070'),
+}
+
+const illustratedStorageListsPublication: LogistiquePublication = {
+  revision: 'logistique-stockage-tableaux-v071',
+  units: illustrateLogistiqueLists(illustratedProcurementListsPublication.units, storageListIllustrations, 'v071'),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1112,6 +1149,12 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedOfficeExamplesPublication,
   illustratedComputingListsPublication,
   clearComputingWordingPublication,
+  clearProjectWordingPublication,
+  illustratedProjectsPublication,
+  illustratedFoundationListsPublication,
+  illustratedServiceListsPublication,
+  illustratedProcurementListsPublication,
+  illustratedStorageListsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

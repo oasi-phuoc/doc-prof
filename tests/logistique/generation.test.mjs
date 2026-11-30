@@ -330,7 +330,9 @@ test('les palettes spéciales et les formes de stockage ont des vues propres dan
       const figures = (cfg) => generateLogistique(cfg, 7).items.flatMap(({ theoryBlock }) =>
         theoryBlock.kind === 'image-row' ? theoryBlock.cells : theoryBlock.kind === 'image' ? [theoryBlock] : [])
       const current = figures(page).filter(({ src }) => matches(src))
-      assert.equal(current.length, count)
+      const reviewed = figures({ ...page, logistiqueBankRevision: 'logistique-service-client-tableaux-v069' }).filter(({ src }) => matches(src))
+      assert.equal(reviewed.length, count)
+      assert(reviewed.every(({ src, caption }) => current.some(figure => figure.src === src && figure.caption === caption)))
       assert(current.every(({ src, alt, caption }) => alt && caption && existsSync(root + '/public' + src)))
       const legacy = figures({ ...page, logistiqueBankRevision: 'logistique-tableaux-v007' })
       assert(legacy.every(({ src }) => !matches(src)))
@@ -535,6 +537,86 @@ test('les listes des cours Distribution, Inventaire et finances et Informatique 
       for (const section of listSections) assert(illustratedSections.has(section), `${unit.module} ${section}`)
     }
     assert.equal(lists, expected)
+  }
+})
+
+test('les projets illustrent les notions et les tableaux dans les deux versions du cours CFC', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-projets-formulations-v066')
+  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-projets-illustres-v067')
+  const currentVisual = (src) => /-(?:photo-v014|exemple-v001)\.webp$/.test(src)
+  for (const [module, total, added] of [['901', 12, 11], ['902', 22, 17]]) {
+    const page = config('CFC', module, 'glossaire')
+    const before = generateLogistique({ ...page, logistiqueBankRevision: previous.revision }, 9).items
+    const after = generateLogistique({ ...page, logistiqueBankRevision: current.revision }, 9).items
+    assert.deepEqual(after.map(({ theoryBlock }) => theoryBlock), before.map(({ theoryBlock }) => theoryBlock))
+    const figures = after.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
+    assert.equal(figures.length, total)
+    assert.equal(new Set(figures.map(({ src }) => src)).size, total)
+    assert(figures.every(({ src, alt }) => alt.trim() && /-(?:photo|exemple)-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newSources = figures.map(({ src }) => src).filter(currentVisual).sort()
+    assert.equal(newSources.length, added)
+    assert.deepEqual(generateLogistique(config('AFP', module, 'glossaire'), 9).items, [])
+
+    const theory = current.units.find(unit => unit.module === module && unit.kind === 'theorie')
+    const earlierTheory = previous.units.find(({ id }) => id === theory.id)
+    for (const field of ['blocks', 'summaryBlocks']) {
+      const blocks = theory[field]
+      const rows = blocks.filter(({ kind }) => kind === 'image-row')
+      assert.deepEqual(blocks.filter(({ kind }) => kind !== 'image-row'), earlierTheory[field])
+      assert.deepEqual(rows.flatMap(({ cells }) => cells.map(({ src }) => src)).filter(currentVisual).sort(), newSources)
+      assert(rows.every(({ cells }) => cells.length <= 3 && cells.every(({ alt, description }) => alt && description)))
+    }
+    let heading = ''
+    const sectionsWithCharts = new Set()
+    const sectionsWithTables = []
+    for (const block of theory.blocks) {
+      if (block.kind === 'heading') heading = block.text
+      if (block.kind === 'image-row') sectionsWithCharts.add(heading)
+      if (block.kind === 'table') sectionsWithTables.push(heading)
+    }
+    assert.equal(sectionsWithTables.length, 2)
+    assert(sectionsWithTables.every(section => sectionsWithCharts.has(section)))
+  }
+})
+
+test('les nouvelles listes illustrées conservent le texte et placent les visuels près des puces', () => {
+  for (const [beforeRevision, afterRevision, count] of [
+    ['logistique-projets-illustres-v067', 'logistique-fondations-tableaux-v068', 12],
+    ['logistique-fondations-tableaux-v068', 'logistique-service-client-tableaux-v069', 15],
+    ['logistique-service-client-tableaux-v069', 'logistique-approvisionnement-tableaux-v070', 16],
+    ['logistique-approvisionnement-tableaux-v070', 'logistique-stockage-tableaux-v071', 11],
+  ]) {
+    const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
+    const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
+    const oldUnits = new Map(previous.units.map(unit => [unit.id, unit]))
+    let lists = 0
+    for (const unit of current.units) {
+      const earlier = oldUnits.get(unit.id)
+      if (unit === earlier) continue
+      assert.equal(unit.kind, 'theorie')
+      assert.deepEqual(unit.approvedFor, earlier.approvedFor)
+      for (const field of ['blocks', 'summaryBlocks']) {
+        const added = unit[field].filter(block => !earlier[field].includes(block))
+        assert(added.length, `${unit.module} ${field}`)
+        assert.deepEqual(unit[field].filter(block => !added.includes(block)), earlier[field])
+        for (const block of added) {
+          assert.equal(block.kind, 'image-row')
+          assert(block.cells.length >= 1 && block.cells.length <= 3)
+          for (const { src, caption, alt, description } of block.cells) {
+            assert(caption && alt && description && src.endsWith('.webp') && existsSync(root + '/public' + src), src)
+          }
+          if (field === 'blocks') {
+            const before = unit.blocks[unit.blocks.indexOf(block) - 1]
+            if (before.kind === 'list') lists++
+            else {
+              assert(added.includes(before))
+              assert.equal(block.label, `${before.label}, suite`)
+            }
+          }
+        }
+      }
+    }
+    assert.equal(lists, count)
   }
 })
 
@@ -1326,10 +1408,11 @@ test('les formulations relues gardent les données, le corrigé et les droits de
   }
 })
 
-test('les formulations des thèmes 700 et 800 couvrent les deux diplômes et gardent les données et corrigés', () => {
+test('les formulations des thèmes 700 à 900 respectent les diplômes et gardent les données et corrigés', () => {
   for (const [theme, beforeRevision, afterRevision, count, afpCount, subquestionCount] of [
     ['7', 'logistique-inventaire-finances-tableaux-v059', 'logistique-inventaire-finances-formulations-v060', 130, 24, 6],
     ['8', 'logistique-informatique-tableaux-v064', 'logistique-informatique-formulations-v065', 168, 102, 0],
+    ['9', 'logistique-informatique-formulations-v065', 'logistique-projets-formulations-v066', 50, 0, 3],
   ]) {
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
@@ -1766,7 +1849,7 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
     assert(blocks[objectives + 1].src.endsWith('log-103-objectifs-schema-v004.webp'))
     assert.match(blocks[objectives + 2].text, logistiqueTheoryView === 'complet' ? /^Les principales activités/ : /^Un dépôt cherche/)
 
-    const rows = blocks.filter((block) => block.kind === 'image-row')
+    const rows = blocks.filter((block) => block.kind === 'image-row' && /^Les [26] B de la logistique/.test(block.label))
     assert.deepEqual(rows.map(({ cells }) => cells.length), [3, 3, 2])
     assert.equal(rows[0].caption, 'Les 6 B de la logistique')
     assert.equal(rows[2].caption, 'Les 2 B complémentaires')
