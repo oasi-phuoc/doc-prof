@@ -1,6 +1,6 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 29 novembre 2026**
+**Mise à jour le 30 novembre 2026**
 
 Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
 
@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Avec le Worker et D1 en local, les recettes vérifient aussi la persistance des images, l’isolation par compte et la réouverture d’un corrigé à vérifier. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -156,9 +156,126 @@ Le panneau Libre permet de recadrer une illustration de question ou de choix. Le
 
 Le même parcours importe aussi un PNG et vérifie que le rejet d’un fichier illisible conserve l’image appliquée. Un second contexte Chromium ouvre la recette reçue par un serveur simulé et décode le recadrage et l’image importée. La réouverture sur un autre appareil avec le service de fiches en production reste à vérifier.
 
+#### Sauvegarde d’images avec le Worker local
+
+Sur la base `cd55fe6e`, l’inventaire compte 5 113 contextes recensés, dont 5 073 générables et raccordés en mode Libre A4. La recette de médias exécute la sauvegarde et la réouverture contre `clairfle-fiches` sous Wrangler 4.151.1, avec les quatre migrations appliquées à D1 en local. Une nouvelle session Chromium du même compte ouvre la fiche depuis la bibliothèque et décode les images au bon choix, avec le recadrage enregistré. Un autre compte qui possède également le droit TPF ne retrouve pas la fiche dans sa bibliothèque et reçoit une réponse 404 s’il demande sa mise à jour. Le Worker refuse une recette au-delà de 800 000 caractères. Une interruption de synchronisation simulée dans Chromium laisse la version enregistrée intacte et l’image de remplacement est récupérée du brouillon au rechargement.
+
+À 320 px, le recadrage d’un choix illustré prend toute la largeur de la ligne. Les cases de correction et de position fixe passent sur la ligne suivante et les curseurs disposent d’une hauteur de 44 px. Le test axe-core ciblé du recadrage passe avec les règles WCAG 2.2 AA.
+
+Pour reproduire la recette, démarrer le Worker depuis `api/fiches`, avec une base locale dédiée et un mot de passe de test.
+
+```sh
+npm run db:apply:local -- --persist-to /tmp/doc-prof-save04-d1
+npm run dev -- --local --persist-to /tmp/doc-prof-save04-d1 --ip 127.0.0.1 --port 8787 --var ACCESS_ADMIN:libre-media-admin-local
+```
+
+Depuis la racine du dépôt, compiler le client pour cette API locale et démarrer l’aperçu dans un autre terminal. Exécuter ensuite le test Chromium.
+
+```sh
+VITE_FICHES_API_URL=http://127.0.0.1:8787 NODE_OPTIONS=--max-old-space-size=4096 \
+  ./node_modules/.bin/vite build --outDir /tmp/doc-prof-save04-client --emptyOutDir
+./node_modules/.bin/vite preview --outDir /tmp/doc-prof-save04-client --host 127.0.0.1 --port 3172
+```
+
+```sh
+BASE_URL=http://127.0.0.1:3172 LIBRE_MEDIA_WORKER_URL=http://127.0.0.1:8787 \
+  LIBRE_MEDIA_ADMIN=libre-media-admin-local node tests/mode-libre/media-browser.mjs
+```
+
+La preuve locale couvre la liste des fiches, les droits, le refus de sauvegarde et la reprise exigés par SAVE-04. L’essai avec le service de production et un second appareil physique reste ouvert.
+
+#### Impression après réouverture d’un corrigé à vérifier
+
+La même recette Chromium couvre CHECK-01 et SAVE-05 sur le QCM illustré. Elle enregistre la fiche pendant que le corrigé du deuxième QCM reste à vérifier, puis ouvre la fiche depuis la bibliothèque dans une nouvelle session. L’indication reste liée à la deuxième question. Depuis le bouton d’impression, refuser la fiche élève seule annule la sortie et l’accepter imprime une page. Le PDF généré directement par Chromium contient lui aussi une seule page élève. Après confirmation du corrigé, les deux voies proposent de nouveau le sujet et son corrigé. Le texte de la page élève reste identique et les bonnes réponses sont signalées sur la page corrigée. `pdftotext` (Poppler) vérifie la pagination et le texte des PDF.
+
+Pour HIST-01, le parcours `media-browser.mjs` supprime au clavier la bonne réponse du deuxième QCM après confirmation du corrigé. Le focus passe au choix voisin et le PDF contient une seule page élève. Une annulation restaure le choix à sa place, l’image recadrée, la bonne réponse et les deux pages du PDF. Rétablir la suppression remet le corrigé à vérifier et retire de nouveau sa page du PDF. Le scénario passe avec le Worker et D1 locaux.
+
+#### Impression d’une fiche incomplète
+
+Le contrôle du sujet prévu au §9.5 s’applique aussi à la sortie PDF directe du navigateur. Si un énoncé ou un support obligatoire manque, le PDF contient une page d’avis qui indique la page et l’exercice à compléter. Le bouton d’impression affiche la même indication, sélectionne l’exercice et ramène le focus au panneau du mode Libre. La recette Chromium vide un énoncé de QCM, lance l’impression depuis une autre page à 390 px et vérifie le retour à l’exercice. Après rétablissement de l’énoncé et confirmation du corrigé, le PDF contient de nouveau les deux sorties.
+
+#### Confirmation d’une sortie avec une saisie incomplète
+
+La recette CHECK-02 couvre les nombres dans `tests/mode-libre/layout-browser.mjs` et le texte d’un document de grammaire dans `tests/mode-libre/draft-browser.mjs`. Dans l’exercice actif, la confirmation nomme le champ et affiche la dernière valeur valide ou un extrait pour un texte long. Annuler rouvre la question repliée et remet le focus dans le champ. Avec un corrigé à vérifier, la confirmation propose la fiche élève seule à l’impression et signale cet état à l’enregistrement. Le test d’enregistrement utilise une API simulée. Il compare le document envoyé avec la dernière version valide et vérifie que la saisie incomplète est récupérée depuis IndexedDB après rechargement.
+
+Le parcours `tests/mode-libre/layout-browser.mjs` passe sur neuf largeurs en A4 et deux en double A5, avec trois recettes historiques de repérage. Sur la branche de réception à jour de `7e0a344`, l’inventaire `types` compte 5 153 contextes, dont 5 113 générables et raccordés en A4. Les 40 fiches supplémentaires d’illusions optiques d’ACM résolvent le profil des activités manuelles.
+
 `LIBRE_TEST_URL=http://127.0.0.1:3170 node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception performances` mesure trois opérations en Chromium. Le 95ᵉ centile est de 94,93 ms pour la saisie et le corrigé sur une fiche de huit additions, de 601,21 ms pour le recalcul jusqu’à l’image chargée d’une règle graduée, et de 63,18 ms pour la mise à jour et le contrôle de pagination d’un atelier illustré de deux pages. Le focus est conservé sur les 48 saisies. Une exécution précédente avec d’autres tests simultanés a atteint 238,45 ms sur le calcul. La mesure en conditions formateur reste à faire.
 
 Les essais de repérage et de symétrie mesurent les images effectivement imprimées. Un repère de lecture de droites nominalement large de 171 mm est ajusté à 168,94 mm pour tenir entre les marges. Les quatre variantes de symétrie atteignent la largeur demandée à 0,6 mm près dans les cas testés.
+
+#### Réception des ateliers de symétrie et des cours de Logistique
+
+La référence intégrée `334f7a7` reprend `fae019a` sur `main`. Les preuves ci-dessous portent sur les ajouts et les scénarios indiqués pour chaque critère du [cahier des charges](cahier-des-charges.md).
+
+| Critère | Vérification |
+|---|---|
+| CAP-01 | L’inventaire recense 5 193 contextes. Les 5 153 générables, dont 618 pilotes, disposent tous d’un profil Libre A4. Il compte aussi 39 contextes masqués et un domaine en attente. |
+| EDIT-02 | Les 40 nouveaux ateliers de symétrie conservent une activité personnalisée dans la recette. Les témoins Renard sur quadrillage et Abeille en reflet vérifient dans Chromium la mise à jour du contenu rendu, l’enregistrement et la réouverture. |
+| EDIT-03 | Deux étapes peuvent avoir le même énoncé. Sur les deux témoins, les déplacer conserve leurs illustrations respectives et l’annulation rétablit l’ordre initial. |
+| LAYOUT-02 | Les deux fiches personnalisées tiennent sur une page A4, sans débordement au pied de page. Les modèles élèves téléchargés sont aussi des PDF A4 d’une page. |
+| LAYOUT-03 | Le rendu d’impression des cours 105 AFP et CFC et 901 et 902 CFC est contrôlé sur 191 pages double A5. Après décodage des images, la réserve minimale est de 29,1 px pour 25 px exigés. |
+
+```sh
+node scripts/audit-mode-libre.mjs /tmp/doc-prof-libre types
+node --test tests/mode-libre/acm.test.mjs
+node tests/mode-libre/acm-browser.mjs acm-symetrie-a-completer-renard-quadrillage
+node tests/mode-libre/acm-browser.mjs acm-symetrie-a-completer-abeille-reflet
+node tests/logistique/double-a5-browser.mjs 105 901 902
+```
+
+#### Continuité de l’édition, verrous et sauvegarde
+
+| Critère | Vérification |
+|---|---|
+| LIVE-03 | Dans l’addition, changer de page, fermer et rouvrir Libre puis revenir conserve l’identifiant de la question, la saisie incomplète « − » et le corrigé calculé sur la valeur appliquée 29. |
+| LIVE-04 | Un QCM illustré reçoit 20 changements d’énoncé pendant deux imports d’image. Quand le premier fichier finit de décoder en dernier, l’aperçu conserve le second fichier, le dernier énoncé et le focus. Les tirages de questions s’exécutent actuellement de manière synchrone. |
+| LOCK-04 | Sur un courriel de compréhension écrite du TPF, verrouiller une question désactive la régénération depuis le panneau Libre et depuis l’aperçu. Le texte du courriel et les deux questions restent en place. Le déverrouillage réactive la commande. |
+| HIST-02 | Dans l’addition, une annulation inverse toute la saisie effectuée dans le même champ et la première nouvelle édition désactive le rétablissement. Dans les ateliers de symétrie, une seule annulation inverse le déplacement d’une étape avec son image. |
+| SAVE-03 | La même fiche historique puis enrichie passe par le lecteur et l’écrivain du client et le Worker en SQLite local. La seconde réouverture conserve le format double A5, la consigne, l’identifiant, le verrou et l’image. Le client refuse une version de recette inconnue et le Worker répond HTTP 400 avec un message dédié sans écraser la fiche enregistrée. |
+
+```sh
+node tests/mode-libre/layout-browser.mjs
+node tests/mode-libre/structured-browser.mjs
+node --test tests/interactive/fiches-access.test.mjs
+```
+
+Le scénario concurrent utilise la commande `media-browser.mjs` et le Worker D1 local décrits ci-dessus. La suite Accès passe neuf tests. La suite de mise en page couvre aussi 11 configurations et trois recettes historiques de repérage.
+
+#### Aperçu du corrigé pendant l’édition et à la reprise
+
+En mode Libre, régénérer une question ou un exercice conserve la vue choisie, fiche élève ou corrigé. Le parcours de Grammaire vérifie deux tirages de la deuxième question, dont un au clavier. Le premier énoncé reste en place, le bouton de la question régénérée garde le focus et le corrigé reste affiché.
+
+Pour DRAFT-01, le brouillon local mémorise aussi le choix de l’aperçu. Le parcours d’addition vérifie le retour au corrigé, la dernière réponse calculée, le verrou et la saisie incomplète après rechargement, puis l’ouverture de la même révision dans un second onglet. Les anciens brouillons restent lisibles avec leur format existant.
+
+```sh
+node tests/mode-libre/grammar-math-browser.mjs
+node tests/mode-libre/draft-browser.mjs
+```
+
+#### Changement de domaine avec des questions verrouillées
+
+Le scénario LOCK-02 vérifie une fiche d’algèbre de deux pages. Réduire la quantité sous le nombre de questions verrouillées affiche le conflit et conserve la quantité. Changer de domaine depuis le deuxième exercice demande aussi confirmation si le premier exercice de la page contient des verrous. Annuler conserve le contenu et l’exercice actif, puis rend le focus au sélecteur de domaine. Après confirmation, le remplacement de cette page conserve le contenu et le verrou de la seconde page.
+
+`node tests/mode-libre/layout-browser.mjs` réussit. Le scénario ciblé reproduit l’absence de confirmation sur `81e6c1f`.
+
+#### Tirage et duplication des questions de Logistique
+
+Pour LOCK-01, une évaluation CFC du module 306 comporte dix questions dont trois sont verrouillées et illustrées. Le tirage remplace les sept autres questions. La recette enregistrée confirme que les trois questions protégées gardent leur position, leur identifiant, leur énoncé, leur corrigé, leurs points et leur image. Le bouton de tirage de la banque est désactivé quand toutes les questions sont protégées. Il se réactive lorsqu’une question tirée est déverrouillée.
+
+Pour LOCK-03, une copie reçoit un identifiant propre et reprend les points, le contenu et l’image. Elle démarre avec les verrous de la question et des points désactivés. Après déplacement de l’original, le scénario modifie la copie et lui retire l’image. À la réouverture, l’original garde son identité, ses verrous et son illustration dans la sortie imprimable.
+
+`BASE_URL=http://127.0.0.1:3188 node tests/logistique/libre-locking-browser.mjs` exécute le scénario Chromium avec la banque publiée et une API de sauvegarde simulée. L’aperçu est compilé avec `VITE_FICHES_API_URL=/__libre_fiches`.
+
+#### Choix d’une révision et reprise après expiration de session
+
+| Critère | Vérification |
+|---|---|
+| DRAFT-02 | Le scénario bloque IndexedDB, puis essaie de reprendre une révision de version inconnue et une révision contenant une référence d’image locale expirée. Les messages indiquent le problème. Chaque refus conserve la fiche ouverte et les révisions déjà enregistrées sur l’appareil. |
+| DRAFT-03 | Les révisions d’une même fiche sont numérotées de la plus récente à la plus ancienne. Chaque entrée indique la date à la seconde et la feuille et l’exercice actifs. Les boutons annoncent ce contexte aux aides techniques. Dans Chromium, choisir la deuxième révision restitue exactement son calcul, et l’autre révision reste disponible. Une deuxième fiche nouvelle obtient son propre identifiant et son propre brouillon. |
+| DRAFT-04 | Avec le Worker et D1 en local, une session Chromium neuve ne retrouve que l’image enregistrée. Après simulation de l’expiration de session, une nouvelle connexion au même compte dans le contexte Chromium d’origine récupère l’image du brouillon. L’enregistrement explicite rend cette image disponible sur le Worker et retire le brouillon devenu inutile. |
+
+Les scénarios sont dans `tests/mode-libre/draft-browser.mjs` et `tests/mode-libre/media-browser.mjs`. La recette des médias utilise la configuration Worker locale décrite ci-dessus. Les deux contextes Chromium simulent deux appareils.
 
 ### Société suisse en A4
 
@@ -178,6 +295,12 @@ Les sujets standard gardent les quantités et pondérations de leur recette. Le 
 
 `node --test tests/mode-libre/math-assessment.test.mjs` compare les trois tests et vérifie la stabilité des tirages après déplacement. Le parcours `tests/mode-libre/math-assessment-browser.mjs` vérifie sur un TPM que la copie garde son total après enregistrement et que la fiche standard se rouvre avec sa recette initiale. Les requêtes d’enregistrement sont simulées dans Chromium.
 
+Le nouveau tirage d’une question indépendante conserve ses points et son statut de question notée. Dans la copie TPM témoin, un nouveau tirage remplace les nombres d’une comparaison à 3 points en conservant le total de 11 points sur la page de consignes. Une annulation restaure les nombres d’origine et leur corrigé.
+
+Le scénario BATCH-01 attribue 4,5 points à deux questions sélectionnées dans un exercice mêlant additions et soustractions. Le filtre des verrous masque l’une des deux questions dans le panneau et la sélection reste active. Une troisième question sélectionnée reste non notée et une question hors sélection garde ses 7 points. L’évaluation standard ne permet pas ce réglage. Le total imprimé de la copie passe de 12 à 16 points. Pour HIST-01, une seule annulation restaure les barèmes des deux questions. L’annulation et le rétablissement d’un tirage de la sélection restaurent aussi le contenu correspondant dans la fiche imprimable.
+
+Pour LIVE-05, le catalogue fixe le plafond à six questions pour les deux exercices de calcul mixte du TPM. Les tests unitaires comparent ce plafond au nombre de questions que chaque générateur produit. Le témoin Chromium passe de quatre à six questions en gardant les identifiants, l’ordre et le barème des quatre premières. Saisir neuf conserve les six questions. Annuler le retrait conserve les six, puis le confirmer retire uniquement la dernière question déverrouillée et le total imprimé passe de 18 à 17 points.
+
 ### Copies personnalisées des tests de français
 
 Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de production du catalogue. Les TCF CSC, CFR et B1 suivent chacun le déroulé et les barèmes du niveau de leur banque. Les contrôles d’ordre, de quantité et de notation sont accessibles via **Créer une copie personnalisée** dans le panneau Libre.
@@ -185,6 +308,26 @@ Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de p
 La copie permet de déplacer les pages après les consignes, de modifier les quantités et les points des unités proposées par chaque éditeur, et de déplacer les questions d’un même audio. Pour les audios courts, la piste et sa question se déplacent ensemble. La dernière question d’une piste reste requise. Pour un cadre audio qui portait un total sans détail, la copie affecte ce total à la première question jusqu’à la modification des points. La page d’informations recalcule les totaux par compétence et affiche les compétences dans leur ordre de première apparition. La copie est identifiée dans le panneau Libre, la bibliothèque et le PDF.
 
 `node --test tests/mode-libre/french-assessment.test.mjs` compare les quatre tests, le tirage après déplacement et les barèmes par compétence. Le parcours `tests/mode-libre/french-assessment-browser.mjs` vérifie le TCF CSC dans Chromium avec un enregistrement API simulé, le PDF et la réouverture de la copie et de l’original.
+
+### Choix des supports et des questions en français
+
+Dans le panneau Libre, un exercice TCF isolé ou une copie personnalisée permet de choisir les pistes de compréhension orale, le texte de compréhension écrite et les sujets de production écrite et orale. La liste **Questions de la banque** permet de cocher les questions du texte ou des pistes lorsque leur format comporte des questions individuelles. Le tirage et les cases à cocher reprennent dans l’ordre de la banque les questions de chaque piste. Six pistes ont été remises dans l’ordre de leur transcription, dont « Choisir entre le tennis et une sortie à vélo » et « Le Train Bleu, restaurant de la Gare de Lyon ».
+
+En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées.
+
+#### Tirage par piste en compréhension orale TCF
+
+Sur les séries à pistes courtes ou moyennes, **Tirer cette piste au hasard** remplace la piste choisie et ses questions. Les autres pistes gardent leur contenu et leur barème. Pour LOCK-04, verrouiller une question protège sa piste et toutes les questions qui y sont liées. **Autre série au hasard** renouvelle les pistes disponibles en conservant le nombre de questions par piste. La commande est désactivée lorsque chaque piste est protégée.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie un tirage ciblé et un tirage partiel depuis le panneau d’une copie TCF. Il compare l’identifiant, le corrigé et les points du groupe protégé dans la recette enregistrée. Une ancienne fiche à audios courts vérifie aussi la régénération depuis l’aperçu avec une question verrouillée sans numéro d’audio enregistré.
+
+#### Compréhension orale de Grammaire en Vrai ou faux
+
+Le panneau Libre propose **Affirmations de la banque** pour les enregistrements thématiques avec une présentation Vrai ou faux. L’enseignant coche les affirmations à imprimer et peut réinitialiser son choix. L’ordre suit la banque de la piste, les corrections accompagnent les affirmations retenues et le barème compte les lignes affichées. Le passage à Questions garde les énoncés déjà personnalisés. Revenir à Vrai ou faux retrouve la sélection de la même piste.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie la sélection, l’annulation, le changement de présentation et la réouverture dans Chromium. Les suites `tests/interactive/transcripts.test.mjs` et `tests/mode-libre/metadata.test.mjs` vérifient le barème et les corrections de la sélection, sa conversion interactive et la validation des identifiants de la recette. `tests/interactive/fiches-access.test.mjs` confirme en SQLite que le Worker conserve la sélection après une tentative de mise à jour avec un identifiant en double.
 
 ### Symétries axiales et centrales en A4
 

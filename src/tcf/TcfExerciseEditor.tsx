@@ -9,6 +9,8 @@ import type { ExerciseBlock } from '@/math/types'
 import { keepTcfQuestionSettings, moveSixCourtsAudio, moveTcfQuestion, standardTcfStructure } from './assessment'
 import { tcfCoConsigneForExercise, tcfCoConsigneForType } from './consignes'
 import { isAssociationAnnonce } from './association-documents'
+import { tcfCoQuestionBank } from './co-questions'
+import { canRerollTcfExercise, isGroupedTcfAudio } from './co-regeneration'
 import {
   applyAssociationDialogueSlot,
   applyAudioSlotFromEntry,
@@ -53,8 +55,8 @@ import type {
   TcfTypeExercice,
 } from './types'
 
-type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfFormModes' |
-  'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore'>
+type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfAudioPickMode' | 'tcfFormModes' |
+  'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore' | 'tcfQuestionPoints'>
 
 /** Remplace le support en gardant le type exact de l’exercice. */
 function withSupport<E extends TcfExercise>(ex: E, patch: Partial<E['support']>): E {
@@ -1099,6 +1101,7 @@ export function TcfBankPicker({
   scenario,
   bankId,
   edited,
+  manual = false,
   onChange,
 }: {
   niveau: TcfNiveau
@@ -1106,9 +1109,13 @@ export function TcfBankPicker({
   scenario?: string
   bankId?: string
   edited: boolean
+  manual?: boolean
   onChange: (patch: EditorPatch) => void
 }) {
   const slot = tcfSlotByTypeId[typeId]
+  const sourceLabel = !manual ? 'Exercice' : slot?.competence === 'PO' ? 'Sujet de production orale'
+    : slot?.competence === 'PE' ? 'Sujet de production écrite'
+    : slot?.competence === 'CE' ? 'Texte de la banque' : 'Exercice'
   const bank = useMemo(() => (slot ? tcfSlotBank(niveau, slot) : []), [slot, niveau])
   const groups = useMemo(() => tcfScenarioGroups(bank), [bank])
   if (!slot || bank.length === 0) return null
@@ -1153,11 +1160,16 @@ export function TcfBankPicker({
         </label>
       )}
       <label className="tcf-field">
-        <span>Exercice</span>
+        <span>{sourceLabel}</span>
         <select
           className="pill-input"
+          aria-label={sourceLabel}
           value={bankId ?? ''}
-          onChange={(event) => onChange({ tcfBankId: event.target.value || undefined, tcfExercise: undefined })}
+          onChange={(event) => onChange({
+            tcfBankId: event.target.value || undefined,
+            tcfExercise: undefined,
+            ...(manual && slot.competence === 'CE' ? { tcfAudioPickMode: 'libre' as const } : {}),
+          })}
         >
           <option value="">Tout</option>
           {shown.length === 1
@@ -1190,6 +1202,7 @@ export function TcfExerciseEditor({
   shownId,
   questionCount,
   fallbackExercise,
+  questionBank,
   fixedSource = false,
   hideQuestions = false,
   variant = 'tcf',
@@ -1199,6 +1212,7 @@ export function TcfExerciseEditor({
   assessmentFormModes,
   assessmentPageBreakAfter,
   assessmentQuestionPageBreakBefore,
+  questionPoints,
   onChange,
   onReroll,
 }: {
@@ -1212,6 +1226,7 @@ export function TcfExerciseEditor({
   questionCount?: number
   /** Grammaire : exercice généré (support TCF) si le panneau n’a pas encore d’édition. */
   fallbackExercise?: TcfExercise
+  questionBank?: TcfExercise
   fixedSource?: boolean
   hideQuestions?: boolean
   variant?: 'tcf' | 'grammaire' | 'activité'
@@ -1220,6 +1235,7 @@ export function TcfExerciseEditor({
   assessment?: 'standard' | 'custom'
   assessmentFormModes?: ExerciseBlock['tcfFormModes']
   assessmentPageBreakAfter?: ExerciseBlock['tcfPageBreakAfter']
+  questionPoints?: ExerciseBlock['tcfQuestionPoints']
   assessmentQuestionPageBreakBefore?: ExerciseBlock['tcfQuestionPageBreakBefore']
   onChange: (patch: EditorPatch) => void
   onReroll?: () => void
@@ -1246,12 +1262,6 @@ export function TcfExerciseEditor({
     ? edits.id === fallbackExercise?.id && edits.competence === fallbackExercise.competence &&
       edits.type_exercice === fallbackExercise.type_exercice
     : slot != null && edits.competence === slot.competence))
-  const bankSource = useMemo(() => {
-    if (placement || isGrammaire || !slot || slot.competence !== 'CE') return undefined
-    return [tcfExerciseById(bankId), tcfExerciseById(shownId), bank[0]].find(
-      (ex) => ex != null && ex.competence === 'CE',
-    )
-  }, [placement, isGrammaire, slot, bankId, shownId, bank])
   const fallback = useMemo(() => {
     if (hasNativeSource) return fallbackExercise ? structuredClone(fallbackExercise) : undefined
     if (placement) {
@@ -1270,17 +1280,27 @@ export function TcfExerciseEditor({
     return emptyTcfExercise(niveau, slot.competence, first.typeExercice, tcfExerciseId(niveau, slot.competence, 1))
   }, [placement, typeId, slot, bankId, shownId, bank, niveau, hasNativeSource, fallbackExercise, questionCount])
   const selected = assessment ? fallbackExercise : edited ? edits : fallback
-  const current = useMemo(
-    () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
-    [selected, live, bankSource],
-  )
-  const isCeBankPicker = !assessment && !isGrammaire && slot?.competence === 'CE' && Boolean(bankSource)
   /** Tous les audios CO, tous niveaux : choisir un audio recharge questions + transcription. */
   const coAudioEntries = useMemo(
     () =>
       slot?.competence === 'CO' || (isGrammaire && !live) ? tcfAudioEntries(placement ? bank : tcfBankAllLevels('CO')) : [],
     [placement, bank, slot?.competence, isGrammaire, live],
   )
+  const bankSource = useMemo(() => {
+    if (!selected || fixedStructure || (selected.competence !== 'CE' && selected.competence !== 'CO')) return undefined
+    if (hasNativeSource) {
+      const source = questionBank ?? fallbackExercise
+      return source?.id === selected.id && source.type_exercice === selected.type_exercice ? source : undefined
+    }
+    if (selected.competence === 'CO') return tcfCoQuestionBank(selected, coAudioEntries) ?? bank.find(({ id }) => id === selected.id)
+    const source = tcfExerciseById(selected.id) ?? bank.find(({ id }) => id === selected.id)
+    return source?.competence === 'CE' ? source : undefined
+  }, [selected, fixedStructure, hasNativeSource, questionBank, fallbackExercise, coAudioEntries, bank])
+  const current = useMemo(
+    () => live && selected ? identifyTcfQuestions(selected, bankSource) : selected,
+    [selected, live, bankSource],
+  )
+  const isCeBankPicker = !live && !assessment && !isGrammaire && !placement && slot?.competence === 'CE' && Boolean(bankSource)
   const scenarioAudioPaths = useMemo(
     () =>
       new Set(
@@ -1323,10 +1343,11 @@ export function TcfExerciseEditor({
         window.alert('Pour modifier la structure ou le barème, créez une copie personnalisée.')
         return
       }
-      const metadata = assessment === 'custom' && current ? keepTcfQuestionSettings(current, identified, {
+      const metadata = current ? keepTcfQuestionSettings(current, identified, {
         tcfFormModes: assessmentFormModes,
         tcfPageBreakAfter: assessmentPageBreakAfter,
         tcfQuestionPageBreakBefore: assessmentQuestionPageBreakBefore,
+        tcfQuestionPoints: questionPoints,
       }) : {}
       onChange({ ...metadata, tcfExercise: current ? checkTcfSupport(current, identified) : identified })
       return
@@ -1385,6 +1406,7 @@ export function TcfExerciseEditor({
   const usesQuestions = (meta?.reponses.length ?? 0) > 0
   const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
+  const canDrawTracks = live && !hasNativeSource && !placement && !fixedStructure && isGroupedTcfAudio(exercise)
   const audioCount =
     exercise.type_exercice === 'six_courts' || exercise.type_exercice === 'trois_moyens'
       ? exercise.support.audios.length
@@ -1400,12 +1422,12 @@ export function TcfExerciseEditor({
     <div className={`quad-libre-block tcf-editor${isSixCourts ? ' is-six-courts' : ''}`}>
       <div className="libre-item-num-col" style={{ alignItems: 'flex-start', marginBottom: 8 }}>
         <b>{restrictSource ? 'Contenu de l’activité' : isGrammaire ? 'Mode libre' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
-        {!restrictSource && <button
+        {(!restrictSource || (assessment === 'custom' && canDrawTracks)) && <button
           type="button"
           className="libre-item-reroll no-print"
           aria-label="Autre série au hasard"
           title="Autre série au hasard"
-          disabled={live && hasTcfLockedQuestions(exercise)}
+          disabled={live && !canRerollTcfExercise(exercise, canDrawTracks)}
           onClick={() => {
             if (live && onReroll) {
               onReroll()
@@ -1528,43 +1550,38 @@ export function TcfExerciseEditor({
             />
           ) : null}
 
-          {usesQuestions && isCeBankPicker && bankSource ? (
+          {usesQuestions && !hideQuestions && (live || isCeBankPicker) && bankSource && bankSource.questions.length > 0 && !scoresAssociation ? (
             <>
-              <b>
-                Questions de la banque (
-                {tcfSelectedBankQuestions(exercise, bankSource).length} / {bankSource.questions.length}
-                )
-              </b>
-              <small className="muted">
-                Cochez les questions à garder sur la fiche. Vous pouvez aussi ajouter une question
-                libre.
-              </small>
-              <ul className="tcf-bank-question-list">
-                {bankSource.questions.map((q, i) => {
-                  const key = tcfQuestionKey(q)
-                  const checked = exercise.questions.some((eq) => tcfQuestionKey(eq) === key)
-                  const preview = q.enonce.trim() || `(Question ${i + 1})`
-                  return (
-                    <li key={`${key}-${i}`}>
-                      <label className="tcf-bank-question-toggle">
-                        <input
-                          type="checkbox"
-                          checked={checked}
-                          onChange={() =>
-                            set({
+              <details className="libre-theory-block">
+                <summary>
+                  Questions de la banque ({tcfSelectedBankQuestions(exercise, bankSource).length} / {bankSource.questions.length})
+                </summary>
+                <ul className="tcf-bank-question-list" aria-label="Questions de la banque">
+                  {bankSource.questions.map((q, i) => {
+                    const key = tcfQuestionKey(q)
+                    const selected = exercise.questions.find((eq) => tcfQuestionKey(eq) === key)
+                    const checked = selected != null
+                    const lastInTrack = checked && !exercise.questions.some((eq) => eq !== selected && eq.audio === selected.audio)
+                    const preview = q.enonce.trim() || `Question ${i + 1}`
+                    return (
+                      <li key={`${key}-${i}`}>
+                        <label className="tcf-bank-question-toggle">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            disabled={checked && (Boolean(selected.libreLocked) || lastInTrack)}
+                            onChange={() => set({
                               ...exercise,
                               questions: toggleTcfBankQuestion(exercise, bankSource, q, !checked),
-                            })
-                          }
-                        />
-                        <span>
-                          <strong>{i + 1}.</strong> {preview.length > 120 ? `${preview.slice(0, 117)}…` : preview}
-                        </span>
-                      </label>
-                    </li>
-                  )
-                })}
-              </ul>
+                            })}
+                          />
+                          <span>{q.audio && (audioCount ?? 0) > 1 ? `Audio ${q.audio} · ` : ''}{preview}</span>
+                        </label>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </details>
               {!live && <>
               <b>Questions libres ({tcfFreeQuestions(exercise, bankSource).length})</b>
               {tcfFreeQuestions(exercise, bankSource).map((q, freeIndex) => {

@@ -2,9 +2,13 @@ import type { TcfExercise, TcfQuestion } from './types'
 
 export const TCF_CE_DEFAULT_QUESTIONS = 5
 
-/** Empreinte stable pour reconnaître une question de banque dans l’édition libre. */
-export function tcfQuestionKey(q: TcfQuestion): string {
+/** Empreinte de la question, conservée quand son énoncé ou sa piste change. */
+export function tcfBankQuestionKey(q: TcfQuestion): string {
   return q.libreSourceKey ?? `${q.type_reponse}|${q.enonce.trim()}`
+}
+
+export function tcfQuestionKey(q: TcfQuestion): string {
+  return `${q.audio && q.audio > 1 ? `${q.audio}|` : ''}${tcfBankQuestionKey(q)}`
 }
 
 /**
@@ -27,7 +31,7 @@ export function tcfFreeQuestions(
   exercise: TcfExercise,
   bank: TcfExercise | undefined,
 ): TcfQuestion[] {
-  if (!bank || bank.competence !== 'CE') return exercise.questions
+  if (!bank) return exercise.questions
   const bankKeys = new Set(bank.questions.map(tcfQuestionKey))
   return exercise.questions.filter((q) => !bankKeys.has(tcfQuestionKey(q)))
 }

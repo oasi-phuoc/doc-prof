@@ -123,6 +123,10 @@ export function logistiqueRemainingSlots(items: readonly MathItem[], defaultModu
   return remaining
 }
 
+export function isProtectedLogistiqueQuestion(item: MathItem): boolean {
+  return Boolean(item.libreLocked || item.logistiqueRetained)
+}
+
 /** Reprend uniquement les places à renouveler. Un tirage incomplet laisse l’activité en l’état. */
 export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly MathItem[], seed: number,
   otherItems: readonly MathItem[] = [], target?: string): MathItem[] | null {
@@ -144,8 +148,7 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
     return items.with(index, { ...replacement, logistiqueRetained: undefined })
   }
 
-  const protectedItem = (item: MathItem) => item.libreLocked || item.logistiqueRetained
-  const kept = items.filter(protectedItem)
+  const kept = items.filter(isProtectedLogistiqueQuestion)
   if (kept.some((item) => !modules.includes(questionModule(item)))) return null
   const remaining = quantities && logistiqueRemainingSlots(kept, type.module, quantities)
   if (remaining && Object.values(remaining).some((count) => count < 0)) return null
@@ -164,7 +167,7 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
   if (fresh.length !== count) fresh = generateLogistique(draw, seed, undefined, new Set(excluded)).items
   if (fresh.length !== count) return null
   const result = items.flatMap((old) => {
-    if (protectedItem(old)) return [old]
+    if (isProtectedLogistiqueQuestion(old)) return [old]
     const sameModule = remaining ? fresh.findIndex((item) => questionModule(item) === questionModule(old)) : 0
     const [replacement] = fresh.splice(Math.max(0, sameModule), 1)
     return replacement ? [{ ...replacement, libreId: old.libreId }] : []
@@ -176,7 +179,7 @@ export function redrawLogistiqueEvaluation(config: PageConfig, items: readonly M
 
 export function retainLogistiqueQuestions(config: PageConfig, seed: number, evaluation: boolean): Partial<ExerciseBlock> {
   if (!isLogistiqueDomain(config.domain)) return {}
-  const retained = config.libreItems?.filter((item) => item.logistiqueRetained || item.libreLocked)
+  const retained = config.libreItems?.filter(isProtectedLogistiqueQuestion)
   if (!retained?.length) return {}
   if (evaluation) {
     return {

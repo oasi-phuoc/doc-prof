@@ -11,8 +11,12 @@ import {
 import { parseCalliLines } from '@/calligraphie/defaults'
 import { reshuffleGameContent } from '@/jeux/bank'
 import { isJeuxType } from '@/jeux/templates'
-import { hasTcfLockedQuestions } from '@/tcf/libre-questions'
-import { tcfNiveauForConfig } from '@/tcf/catalog'
+import { hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
+import { frenchAssessmentFormat, keepTcfQuestionSettings } from '@/tcf/assessment'
+import { tcfExerciseAudios } from '@/tcf/audio-bank'
+import { isGroupedTcfAudio, rerollUnlockedTcfTracks } from '@/tcf/co-regeneration'
+import { isGrammarCoType } from '@/grammaire/exercises/co-themes'
+import { isTpfFamilyDomain, tcfNiveauForConfig, TCF_B1_DOMAIN } from '@/tcf/catalog'
 import { buildTpfFamilyTestPages, nextLastPoExercise } from '@/tcf/generate'
 import { buildWorksheets } from '@/math/generate'
 import { pageAsConfig, pageBlocks, setPageBlock } from '@/math/page-model'
@@ -29,7 +33,7 @@ import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from '@/components/generator/libre/profiles'
 import { hasLockedItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
-import { blockItemsForConfig } from '@/components/generator/sheet-items'
+import { blockItemsForConfig, tcfExerciseOnConfig } from '@/components/generator/sheet-items'
 import { patchBlockSeedForHalf } from '@/components/generator/sheet-format'
 import { isTpmFamilyExercise, recalcTpmLibreItems } from '@/tpm/libre-recalc'
 import { redrawLogistiqueEvaluation, retainLogistiqueQuestions } from '@/logistique/libre'
@@ -258,7 +262,7 @@ export function useGenerateActions({
       return true
     }
     setLogistiqueDrawWarning(undefined)
-    setMode('student')
+    if (!libreMode) setMode('student')
     setBlockIndex(blockIndex)
     setPages((current) => current.map((entry, index) => index === pageIndex
       ? setPageBlock(entry, blockIndex, { libreItems: next, libreInstruction: data.instruction })
@@ -268,7 +272,8 @@ export function useGenerateActions({
 
   function generate() {
     if (hasTcfLockedQuestions(activeBlock.tcfExercise)) return
-    if (pages[pageIndex]?.domain === 'grammaire' && activeBlock.grammarPresentation && !isProtectedGrammarCo(activeBlock.exerciseType)) {
+    if (pages[pageIndex]?.domain === 'grammaire' && (isGrammarCoType(activeBlock.exerciseType) ||
+      (activeBlock.grammarPresentation && !isProtectedGrammarCo(activeBlock.exerciseType)))) {
       regenerateBlock(safeBlockIndex)
       return
     }
@@ -280,7 +285,7 @@ export function useGenerateActions({
     const nextSeed = randomSeed()
     if (redrawEvaluationBlock(safeBlockIndex, nextSeed)) return
     setSeed(nextSeed)
-    setMode('student')
+    if (!libreMode) setMode('student')
     const release = clearLibreContentFreeze()
     if (isCalligraphieType(activeBlock.exerciseType)) {
       const nextText = reshuffleCalliContent(nextSeed, {
@@ -340,13 +345,27 @@ export function useGenerateActions({
   function regenerateBlock(targetBlock: number, half?: 'left' | 'right', target?: string | readonly string[]) {
     const nextSeed = randomSeed()
     if (!half && target === undefined && redrawEvaluationBlock(targetBlock, nextSeed)) return
-    setMode('student')
+    if (!libreMode) setMode('student')
     setBlockIndex(targetBlock)
     setPages((current) =>
       current.map((page, index) => {
         if (index !== pageIndex) return page
         const block = pageBlocks(page)[targetBlock]
-        if (!block || hasTcfLockedQuestions(block.tcfExercise)) return page
+        if (!block) return page
+        if (!half && isTpfFamilyDomain(page.domain) && !tpfPlacementTask(block.exerciseType)) {
+          const assessment = frenchAssessmentFormat(current, evalMode)
+          const exercise = block.tcfExercise ?? (assessment?.custom ? tcfExerciseOnConfig(worksheets, index, targetBlock) : undefined)
+          if (assessment?.custom !== false && isGroupedTcfAudio(exercise) && exercise.support.audios.length) {
+            const previous = identifyTcfQuestions(exercise)
+            const next = rerollUnlockedTcfTracks(previous, createRng(nextSeed), page.domain === TCF_B1_DOMAIN)
+            if (next === previous) return page
+            return setPageBlock(page, targetBlock, {
+              ...keepTcfQuestionSettings(previous, next, block),
+              tcfExercise: next, tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre',
+            })
+          }
+        }
+        if (hasTcfLockedQuestions(block.tcfExercise)) return page
         const profile = liveEditorProfile(page.domain, block.exerciseType, half ? 'a5-double-landscape' : 'a4-portrait', block.grammarPresentation)
         if (profile === 'grammaire-graduee') {
           const base = seed + pageIndex * 7919 + targetBlock * 10007
@@ -394,6 +413,10 @@ export function useGenerateActions({
           ...seedPatch,
           // Repérage : reprend un tirage banque (les marques figées bloqueraient le refresh).
           coordLibre: false,
+        }
+        if (page.domain === 'grammaire' && isGrammarCoType(block.exerciseType)) {
+          patch.grammarCoStatementSelection = block.grammarCoStatementSelection
+          if (block.grammarCoFormat === 'true-false') patch.tcfExercise = block.tcfExercise
         }
         if (!half && page.domain === 'tpf' && tpfPlacementTask(block.exerciseType) && !block.tcfExercise) {
           const alternatives = tpfPlacementExercises(block.exerciseType).filter((entry) => entry.id !== block.tcfBankId)

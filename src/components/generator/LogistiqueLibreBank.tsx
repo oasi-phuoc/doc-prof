@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { logistiqueModules, type LogistiqueType } from '@/logistique/catalog'
 import { logistiqueQuestionItems } from '@/logistique/generate'
-import { availableLogistiqueQuestions, selectLogistiqueLot } from '@/logistique/libre'
+import { availableLogistiqueQuestions, isProtectedLogistiqueQuestion, selectLogistiqueLot } from '@/logistique/libre'
 import type { LogistiqueWordingMode } from '@/logistique/wording'
 import { randomSeed } from '@/math/rng'
 import type { LogistiquePresentation, MathItem } from '@/math/types'
@@ -116,7 +116,8 @@ export function LogistiqueLibreBank({ type, revision, presentation, wording, ite
           onClick={() => add(selectLogistiqueLot(available, lotSize, randomSeed()))}>Ajouter un lot</button>
       </div>
       </>}
-      {onReroll && <button type="button" className="button small secondary" onClick={onReroll}>
+      {onReroll && <button type="button" className="button small secondary"
+        disabled={items.length > 0 && items.every(isProtectedLogistiqueQuestion)} onClick={onReroll}>
         Régénérer les questions tirées
       </button>}
       {notice && <small role="status">{notice}</small>}

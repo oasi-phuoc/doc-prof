@@ -87,10 +87,19 @@ async function documentPilot(page) {
 
   await button(liveQuestion(page), 'Verrouiller la question').click()
   assert(await button(page, 'Autre série au hasard').isDisabled())
+  const locked = await worksheet(page).locator('.exercise-item').allTextContents()
+  assert(locked.some((text) => text.includes('À quelle heure ?')))
+  assert(locked.some((text) => text.includes('Qui reçoit le message ?')))
   await button(page, 'Fermer le mode libre').click()
   assert.match(await worksheet(page).innerText(), /neuf heures/)
+  const refresh = button(worksheet(page), 'Régénérer cet exercice')
+  assert(await refresh.isDisabled())
+  assert.deepEqual(await worksheet(page).locator('.exercise-item').allTextContents(), locked)
   await button(page, 'Mode libre').click()
   assert.equal(await button(liveQuestion(page), 'Question verrouillée').getAttribute('aria-pressed'), 'true')
+  await button(liveQuestion(page), 'Question verrouillée').click()
+  await button(page, 'Fermer le mode libre').click()
+  assert(await refresh.isEnabled())
 }
 
 async function qcmPilot(page) {

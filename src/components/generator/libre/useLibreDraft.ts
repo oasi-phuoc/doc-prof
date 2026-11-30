@@ -34,6 +34,7 @@ function usableSnapshot(draft: LibreDraft, owner: string | undefined, allowed: r
       (recipe.libreSnapshot && !recipe.libreSnapshot.every(({ domain }) => allowed.includes(domain)))) return
     if (draft.worksheet.startsWith('fiche-') &&
       (draft.worksheet !== `fiche-${snapshot.fiche?.id}` || typeof snapshot.fiche?.name !== 'string')) return
+    if (snapshot.previewMode !== undefined && snapshot.previewMode !== 'student' && snapshot.previewMode !== 'answers') return
     if (!Number.isSafeInteger(snapshot.sheetIndex) || snapshot.sheetIndex < 0 ||
       !Number.isSafeInteger(snapshot.blockIndex) || snapshot.blockIndex < 0 ||
       !snapshot.fields || typeof snapshot.fields !== 'object' || Array.isArray(snapshot.fields) ||
@@ -86,6 +87,11 @@ export function useLibreDraft({
     const stored = usableSnapshot(draft, owner, allowedDomains)
     if (!owner || readSessionUser()?.id !== owner || !stored) {
       setError('Ce brouillon est illisible ou le compte ne dispose plus des droits nécessaires.')
+      return
+    }
+    const images = draft.snapshot.revision.imageOverrides
+    if (images && Object.keys(images).some((source) => !Object.hasOwn(stored.revision.imageOverrides, source))) {
+      setError('Une illustration du brouillon est indisponible. La fiche ouverte et les révisions enregistrées sont conservées.')
       return
     }
     pendingRestore.current = true

@@ -4853,17 +4853,17 @@
     },
     "questions": [
       {
-        "enonce": "Quel type de spectacle est annoncé ?",
+        "enonce": "Quand la première représentation est-elle annoncée ?",
         "type_reponse": "qcm_texte",
         "points": 1,
         "melanger": true,
         "choix": [
-          { "id": "a", "texte": "Un opéra", "correct": true },
-          { "id": "b", "texte": "Une pièce de théâtre" },
-          { "id": "c", "texte": "Un ballet" }
+          { "id": "a", "texte": "Ce soir", "correct": true },
+          { "id": "b", "texte": "Demain soir" },
+          { "id": "c", "texte": "La semaine prochaine" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Un opéra" }
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Ce soir" }
         }
       },
       {
@@ -4883,6 +4883,20 @@
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-grande-salle-fetes-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co834-seance-cinema-dessinee.webp" }
             ] }
+        }
+      },
+      {
+        "enonce": "Quel type de spectacle est annoncé ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Un opéra", "correct": true },
+          { "id": "b", "texte": "Une pièce de théâtre" },
+          { "id": "c", "texte": "Un ballet" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Un opéra" }
         }
       },
       {
@@ -4958,20 +4972,6 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 1, "reponse_modele": "10 euros" }
-        }
-      },
-      {
-        "enonce": "Quand la première représentation est-elle annoncée ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Ce soir", "correct": true },
-          { "id": "b", "texte": "Demain soir" },
-          { "id": "c", "texte": "La semaine prochaine" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Ce soir" }
         }
       }
     ],
@@ -22740,6 +22740,20 @@
     },
     "questions": [
       {
+        "enonce": "Quel temps fait-il aujourd’hui au début de la discussion ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Beau", "correct": true },
+          { "id": "b", "texte": "Pluvieux" },
+          { "id": "c", "texte": "Neigeux" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Beau" }
+        }
+      },
+      {
         "enonce": "Quel sport est proposé en premier ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -22850,20 +22864,6 @@
               { "id": "b", "image": "/lib/images/tcf/qcm-audit/co306-soleil-chaleur-dessine.webp" },
               { "id": "c", "image": "/lib/images/tcf/qcm-audit/co306-neige-vent-dessine.webp" }
             ] }
-        }
-      },
-      {
-        "enonce": "Quel temps fait-il aujourd’hui au début de la discussion ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Beau", "correct": true },
-          { "id": "b", "texte": "Pluvieux" },
-          { "id": "c", "texte": "Neigeux" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Beau" }
         }
       }
     ],
@@ -26620,20 +26620,6 @@
         }
       },
       {
-        "enonce": "Comment s'appelle la nouvelle voisine ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Catherine Sol", "correct": true },
-          { "id": "b", "texte": "Marion Garant" },
-          { "id": "c", "texte": "Sophie Martin" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "Catherine Sol" }
-        }
-      },
-      {
         "enonce": "Où son nom est-il inscrit ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -26663,6 +26649,20 @@
               }
             ]
           }
+        }
+      },
+      {
+        "enonce": "Comment s'appelle la nouvelle voisine ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Catherine Sol", "correct": true },
+          { "id": "b", "texte": "Marion Garant" },
+          { "id": "c", "texte": "Sophie Martin" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 1, "reponse_modele": "Catherine Sol" }
         }
       },
       {
@@ -28167,6 +28167,20 @@
         }
       },
       {
+        "enonce": "De quel côté doit-il tourner après avoir traversé la rue ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "À gauche", "correct": true },
+          { "id": "b", "texte": "À droite" },
+          { "id": "c", "texte": "Vers le parking" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 1, "reponse_modele": "À gauche" }
+        }
+      },
+      {
         "enonce": "Où se trouve la station de métro ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -28196,20 +28210,6 @@
               }
             ]
           }
-        }
-      },
-      {
-        "enonce": "De quel côté doit-il tourner après avoir traversé la rue ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "À gauche", "correct": true },
-          { "id": "b", "texte": "À droite" },
-          { "id": "c", "texte": "Vers le parking" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 1, "reponse_modele": "À gauche" }
         }
       },
       {

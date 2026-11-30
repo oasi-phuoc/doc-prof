@@ -176,7 +176,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Trois additions et trois soustractions (résultat ou opérande manquant), nombres entre 10 et 100.',
     'Effectuez les opérations.',
     'ligne',
-    { preferredColumns: 2 },
+    { preferredColumns: 2, maxCount: 6 },
   ),
   t(
     'tpm-quatre-ops',
@@ -185,7 +185,7 @@ export const exerciseTypes: ExerciseType[] = [
     'Additions, soustractions, multiplications et divisions en ligne (templates à trous).',
     'Effectuez les calculs.',
     'ligne',
-    { preferredColumns: 2 },
+    { preferredColumns: 2, maxCount: 6 },
   ),
   t(
     'tpm-add-sub-col-3',

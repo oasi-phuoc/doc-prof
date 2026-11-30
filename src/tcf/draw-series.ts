@@ -95,11 +95,16 @@ function enoughEntries(niveau: TcfNiveau, items: TcfAudioEntry[], min: number): 
 }
 
 /** Préfère QCM texte (défaut CSC) si une variante Texte est remplie. */
-function asQcmTextePrefer(q: TcfQuestion): TcfQuestion {
+export function asQcmTextePrefer(q: TcfQuestion): TcfQuestion {
   const clone = structuredClone(q)
   if (clone.type_reponse === 'qcm_texte') return clone
   if (filledForms(clone).includes('qcm_texte')) return switchQuestionForm(clone, 'qcm_texte')
   return clone
+}
+
+export function drawQuestionsInBankOrder(pool: TcfQuestion[], count: number, rng: Rng): TcfQuestion[] {
+  const indices = shuffle(rng, pool.map((_, index) => index)).slice(0, count).sort((a, b) => a - b)
+  return indices.map((index) => pool[index]!)
 }
 
 /** Unité dialogue = 1 piste audio taguée `scenario` + 1 scène associée (hors leurres). */
@@ -302,7 +307,7 @@ export function drawTroisMoyensCompose(
   for (let i = 0; i < picked.length; i++) {
     const fromPool = picked[i]!.questionPool ?? []
     if (fromPool.length < 2) continue
-    const chosen = shuffle(rng, fromPool).slice(0, 2)
+    const chosen = drawQuestionsInBankOrder(fromPool, 2, rng)
     for (const q of chosen) {
       questions.push({ ...asQcmTextePrefer(q), audio: i + 1 })
     }
@@ -342,7 +347,7 @@ export function drawUnLongCompose(
   const fromPool = entry.questionPool ?? []
   if (fromPool.length === 0) return null
   const n = Math.min(want, fromPool.length)
-  const chosen = shuffle(rng, fromPool).slice(0, n).map((q) => asQcmTextePrefer(q))
+  const chosen = drawQuestionsInBankOrder(fromPool, n, rng).map(asQcmTextePrefer)
   const trRaw = entry.exercise.type_exercice === 'complet' ? entry.exercise.support.transcription : ''
   const transcription = Array.isArray(trRaw)
     ? (trRaw[Math.max(0, (entry.dialogueIndex ?? 1) - 1)] ?? trRaw[0] ?? '')

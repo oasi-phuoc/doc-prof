@@ -37,7 +37,7 @@ export function AcmActivityView({ activity, stepOffset = 0 }: { activity: AcmAct
           <h3>Matériel</h3>
           <span className="acm-duration">Environ {activity.minutes} min</span>
           <ul>
-            {activity.materials.map((material) => <li key={material}>{material}</li>)}
+            {activity.materials.map((material, index) => <li key={index}>{material}</li>)}
           </ul>
         </div>
       )}
@@ -45,7 +45,7 @@ export function AcmActivityView({ activity, stepOffset = 0 }: { activity: AcmAct
         {activity.steps.map((step, index) => {
           const visual = illustrations?.[index]
           return (
-            <li key={step}>
+            <li key={stepOffset + index}>
               <span className="acm-step-number">{stepOffset + index + 1}</span>
               {visual && (
                 <div className="acm-step-visual">

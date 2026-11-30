@@ -68,6 +68,7 @@ import { arithmeticActivityId, worksheetActivityIds } from '@/components/generat
 import { isCalculationProfile, isFigureMeasureProfile, isInlineArithmetic, isTcfLiveProfile, isWordListProfile, liveEditorProfile, opensWithoutOverlay, usesIndependentHalves } from '@/components/generator/libre/profiles'
 import { readSpacingPreferences, spacingPreferenceKey } from '@/components/generator/libre/preferences'
 import { hasTcfCorrectionsToReview, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
+import { canRerollTcfExercise } from '@/tcf/co-regeneration'
 import { canRerollGrammarSelection, generateGrammarSelection } from '@/grammaire/curriculum/generate'
 import { DraftRecovery } from '@/components/generator/libre/DraftRecovery'
 import { useLibreDraft } from '@/components/generator/libre/useLibreDraft'
@@ -273,8 +274,8 @@ export function GeneratorPage({
   }
   const libreHistory = useLibreHistory(revision, libreMode, restoreRevision)
   const draftSnapshot = useMemo(() => ({
-    revision, libreMode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
-  }), [revision, libreMode, sheetIndex, blockIndex, transientFields, ficheRef])
+    revision, libreMode, previewMode: mode, sheetIndex, blockIndex, fields: transientFields, fiche: ficheRef,
+  }), [revision, libreMode, mode, sheetIndex, blockIndex, transientFields, ficheRef])
   const libreDraft = useLibreDraft({
     owner: draftOwner,
     savedId: ficheRef?.id,
@@ -285,6 +286,7 @@ export function GeneratorPage({
       restoreRevision(next.revision)
       setLibreMode(next.libreMode && !isA5DoubleFormat(next.revision.sheetFormat ?? sheetFormat))
       setLibreView('editor')
+      if (next.previewMode !== undefined) setMode(next.previewMode)
       setSheetIndex(next.sheetIndex)
       setBlockIndex(next.blockIndex)
       setTransientFields(next.fields)
@@ -611,34 +613,56 @@ export function GeneratorPage({
     updatePage({ calliText: joinCalliLines(ctx.calliFields.filter((_, i) => i !== index)) })
   }
 
-  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', studentOnly = false) {
-    const field = document.querySelector<HTMLInputElement>('#activity-editor input[data-applied-value][aria-invalid="true"]')
+  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', includesCorrections = true) {
+    const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      '#activity-editor :is(input, textarea)[data-applied-value][aria-invalid="true"]',
+    ))
+    const field = fields.find((candidate) => candidate === editorFocusRef.current) ??
+      fields.find((candidate) => candidate.getClientRects().length) ?? fields[0]
     const hasInvalidInput = Boolean(field) || Object.keys(transientFields).length > 0
-    if (!hasInvalidInput && !studentOnly) return true
-    const calculation = field?.closest('[role="group"]')?.getAttribute('aria-label')
-    const label = [calculation, field?.getAttribute('aria-label')].filter(Boolean).join(' · ')
+    const correctionExcluded = action === 'imprimer' && includesCorrections && correctionsToReview
+    if (!hasInvalidInput && !correctionExcluded) return true
+    const group = field?.closest('[role="group"]')?.getAttribute('aria-label')
+    const fieldName = field?.getAttribute('aria-label') ?? field?.labels?.[0]?.querySelector('span')?.textContent
+    const label = [group, fieldName].filter(Boolean).join(' · ')
     const details = field ? `${label || 'Un champ'} contient une saisie invalide. `
       : hasInvalidInput ? 'Une activité contient une saisie invalide. ' : ''
-    const correction = studentOnly ? 'Un corrigé est à vérifier. ' : ''
-    const output = studentOnly ? 'la fiche élève seule' : 'la fiche'
-    const value = field ? ` avec la dernière valeur valide (${field.dataset.appliedValue})`
+    const correction = correctionsToReview ? 'Un corrigé est à vérifier. ' : ''
+    const output = action !== 'imprimer' ? 'la fiche'
+      : includesCorrections && !correctionsToReview ? 'la fiche et le corrigé' : 'la fiche élève seule'
+    const applied = field?.dataset.appliedValue?.replace(/\s+/g, ' ').trim() ?? ''
+    const excerpt = applied.length > 120 ? `${applied.slice(0, 120)}…` : applied || 'champ vide'
+    const value = field ? ` avec la dernière valeur valide (${excerpt})`
       : hasInvalidInput ? ' avec les dernières valeurs valides' : ''
     if (window.confirm(`${details}${correction}Voulez-vous ${action} ${output}${value} ?`)) return true
     setLibreView('editor')
     setFooterPanelOpen(false)
-    if (field) requestAnimationFrame(() => field.focus())
+    for (let disclosure = field?.closest('details:not([open])'); disclosure;
+      disclosure = disclosure.parentElement?.closest('details:not([open])') ?? null) {
+      disclosure.querySelector<HTMLElement>(':scope > summary')?.click()
+    }
+    requestAnimationFrame(() => {
+      if (field?.getClientRects().length) field.focus()
+      else document.getElementById('activity-editor')?.focus()
+    })
     return false
   }
 
-  const correctionsToReview = pages.some((page) => pageBlocks(page)
-    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }) =>
-      (!(isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false') && hasTcfCorrectionsToReview(tcfExercise)) ||
+  function showsGrammarStatements(configIndex: number, blockIndex: number): boolean {
+    return pages[configIndex]?.domain === 'grammaire' &&
+      Boolean(blockItemsForConfig(worksheets, configIndex, blockIndex)?.items.some((item) => item.grammarCoTrueFalse))
+  }
+
+  const correctionsToReview = pages.some((page, configIndex) => pageBlocks(page)
+    .some(({ exerciseType, grammarCoFormat, tcfExercise, libreItems, a5RightLibre, grammarSnapshot, coordQuestionsLibre }, blockIndex) =>
+      (hasTcfCorrectionsToReview(tcfExercise) &&
+        !(grammarCoFormat === 'true-false' && (isSocieteCoType(exerciseType) || showsGrammarStatements(configIndex, blockIndex)))) ||
       Boolean(grammarSnapshot?.libreCorrectionsPending?.length) ||
       coordQuestionsLibre?.some((question) => question.correctionPending) ||
       libreItems?.some((item) => item.libreCorrectionPending) ||
       isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some((item) => item.libreCorrectionPending)))
 
-  async function printAll(includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) {
+  const incompletePrint = (() => {
     function missingPrompt(item: MathItem) {
       if (!item.libreCorrectionPending) return false
       if (item.logistiqueSource || item.logistiqueLocalModule) return !completeLogistiquePrompt(item)
@@ -648,17 +672,40 @@ export function GeneratorPage({
           !parts.some((part) => 't' in part && /\p{L}/u.test(part.t)))
       return !item.prompt?.trim()
     }
-    if (pages.some((page) => pageBlocks(page).some(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }) => {
-      const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
-        ? societeCoStatements?.some((statement) => !statement.text.trim()) : isTcfSubjectIncomplete(tcfExercise)
-      return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
-        libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
-    }))) {
-      window.alert('Une question ou un support est incomplet. Complétez le contenu concerné avant d’imprimer.')
+    for (const [configIndex, page] of pages.entries()) {
+      const blocks = pageBlocks(page)
+      const exerciseIndex = blocks.findIndex(({ exerciseType, grammarCoFormat, societeCoStatements, tcfExercise, libreItems, a5RightLibre, coordQuestionsLibre }, blockIndex) => {
+        const subjectIncomplete = isSocieteCoType(exerciseType) && grammarCoFormat === 'true-false'
+          ? societeCoStatements?.some((statement) => !statement.text.trim())
+          : isTcfSubjectIncomplete(tcfExercise) && !(grammarCoFormat === 'true-false' && showsGrammarStatements(configIndex, blockIndex))
+        return subjectIncomplete || coordQuestionsLibre?.some((question) => question.correctionPending && !question.prompt.trim()) ||
+          libreItems?.some(missingPrompt) || isA5DoubleFormat(sheetFormat) && a5RightLibre?.items.some(missingPrompt)
+      })
+      if (exerciseIndex !== -1) {
+        const number = blocks[exerciseIndex]!.exerciseNo ?? exerciseStartIndex(pages, configIndex) + exerciseIndex
+        const message = `Page ${configIndex + 1} · Exercice ${number}. Complétez la question ou le support avant d’imprimer.`
+        return { configIndex, exerciseIndex, message }
+      }
+    }
+  })()
+
+  async function printAll(includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) {
+    if (incompletePrint) {
+      window.alert(incompletePrint.message)
+      const firstSheet = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === incompletePrint.configIndex)
+      if (firstSheet >= 0) {
+        setSheetIndex(firstSheet)
+        setBlockIndex(incompletePrint.exerciseIndex)
+      }
+      if (libreMode) {
+        setLibreView('editor')
+        setFooterPanelOpen(false)
+        requestAnimationFrame(() => document.getElementById('activity-editor')?.focus())
+      }
       return
     }
     const studentOnly = correctionsToReview && includesCorrections
-    if (!confirmAppliedOutput('imprimer', studentOnly)) return
+    if (!confirmAppliedOutput('imprimer', includesCorrections)) return
     const release = capture(studentOnly)
     try {
       const printRoot = document.querySelector<HTMLElement>('.print-only-sheets')
@@ -775,6 +822,7 @@ export function GeneratorPage({
     ...chromeProps,
     hideChrome,
     onRegenerateBlock: regenerateBlock,
+    canRegenerateBlock: (index: number) => canRerollTcfExercise(pageExerciseBlocks[index]?.tcfExercise, ctx.isTcf),
     // En mode libre : refresh sous la numérotation du panneau (pas sur le titre Exercice).
     showExerciseRefresh: !libreMode && !frenchAssessment,
   } as const
@@ -892,6 +940,7 @@ export function GeneratorPage({
     settingsTarget: libreMode ? worksheetSettingsTarget : undefined,
     settingsBlockIndex: safeBlockIndex,
     correctionsToReview,
+    printIssue: incompletePrint?.message,
     downloadActiveTcfAudios: audio.downloadActiveTcfAudios,
     downloadActiveTcmCfrAudios: audio.downloadActiveTcmCfrAudios,
     downloadActiveTcmCscAudios: audio.downloadActiveTcmCscAudios,

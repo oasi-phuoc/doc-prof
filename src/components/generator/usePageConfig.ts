@@ -143,8 +143,10 @@ export function usePageConfig({
     if (patch.exerciseType && patch.exerciseType !== activeBlock.exerciseType && activeBlock.societeCoStatements) {
       patch = { ...patch, societeCoStatements: undefined }
     }
+    // Le changement de domaine a déjà vérifié les verrous de toute la page.
+    const replacesPage = patch.domain != null && patch.exerciseType != null
     const releasesTcf = Object.hasOwn(patch, 'tcfExercise') && patch.tcfExercise === undefined
-    if (hasLockedItems(activeBlock) && (patch.exerciseType !== undefined || releasesTcf)) {
+    if (!replacesPage && hasLockedItems(activeBlock) && (patch.exerciseType !== undefined || releasesTcf)) {
       if (!window.confirm('Remplacer cette activité et ses questions verrouillées ?')) return
     }
     const count = patch.count
@@ -340,13 +342,13 @@ export function usePageConfig({
     setPages((current) =>
       current.map((page, index) => {
         if (index !== pageIndex) return page
-        if (patch.domain != null && patch.exerciseType != null) {
+        if (replacesPage) {
           return { ...page, ...patch, extraBlocks: undefined }
         }
         if (patch.exerciseGapPx !== undefined && Object.keys(patch).length === 1) {
           return { ...page, exerciseGapPx: patch.exerciseGapPx, extraBlocks: page.extraBlocks?.map((block) => ({ ...block, exerciseGapPx: undefined })) }
         }
-        const clearFormModes = patch.tcfExercise != null && !preserveTcfFormModes
+        const clearFormModes = patch.tcfExercise != null && !preserveTcfFormModes && !Object.hasOwn(patch, 'tcfFormModes')
         const mergedBlock = setPageBlock(page, safeBlockIndex, clearFormModes ? { ...patch, tcfFormModes: undefined } : patch)
         const merged = clearFormModes ? { ...mergedBlock, tcfFormModes: undefined } : mergedBlock
         const nextBlock = pageBlocks(merged)[safeBlockIndex] ?? blockFromPage(merged)

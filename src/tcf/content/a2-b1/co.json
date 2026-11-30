@@ -1610,6 +1610,20 @@
     },
     "questions": [
       {
+        "enonce": "Depuis combien de temps fait-il très chaud ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Deux semaines", "correct": true },
+          { "id": "b", "texte": "Deux jours" },
+          { "id": "c", "texte": "Deux mois" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Deux semaines" }
+        }
+      },
+      {
         "enonce": "Quel âge a la petite fille de Madame Thierry ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -1624,53 +1638,6 @@
         }
       },
       {
-        "enonce": "Quel âge ont les parents évoqués dans la conversation ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "84 et 86 ans", "correct": true },
-          { "id": "b", "texte": "70 et 72 ans" },
-          { "id": "c", "texte": "90 et 92 ans" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "84 et 86 ans" }
-        }
-      },
-      {
-        "enonce": "Avec quoi rafraîchit-elle l'enfant à la maison ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Un brumisateur", "correct": true },
-          { "id": "b", "texte": "Un ventilateur seul" },
-          { "id": "c", "texte": "De la glace" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Un brumisateur" }
-        }
-      },
-      {
-        "enonce": "Que doivent fermer les parents pendant la journée ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Les volets", "correct": true },
-          { "id": "b", "texte": "Les robinets" },
-          { "id": "c", "texte": "Les portes du réfrigérateur" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Les volets" },
-          "qcm_image": { "melanger": true, "choix": [
-              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-volets.webp" },
-              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-robinets.webp" },
-              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co57-portes-refrigerateur.webp" }
-            ] }
-        }
-      },
-      {
         "enonce": "Quand sort-elle surtout la petite fille ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -1682,34 +1649,6 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Tôt le matin et un peu le soir" }
-        }
-      },
-      {
-        "enonce": "Quand aère-t-on l'appartement ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Pendant la nuit", "correct": true },
-          { "id": "b", "texte": "En plein midi" },
-          { "id": "c", "texte": "Jamais" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Pendant la nuit" }
-        }
-      },
-      {
-        "enonce": "Depuis combien de temps fait-il très chaud ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "Deux semaines", "correct": true },
-          { "id": "b", "texte": "Deux jours" },
-          { "id": "c", "texte": "Deux mois" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Deux semaines" }
         }
       },
       {
@@ -1732,6 +1671,34 @@
         }
       },
       {
+        "enonce": "Avec quoi rafraîchit-elle l'enfant à la maison ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Un brumisateur", "correct": true },
+          { "id": "b", "texte": "Un ventilateur seul" },
+          { "id": "c", "texte": "De la glace" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Un brumisateur" }
+        }
+      },
+      {
+        "enonce": "Quel âge ont les parents évoqués dans la conversation ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "84 et 86 ans", "correct": true },
+          { "id": "b", "texte": "70 et 72 ans" },
+          { "id": "c", "texte": "90 et 92 ans" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "84 et 86 ans" }
+        }
+      },
+      {
         "enonce": "Quand la personne rend-elle visite à ses parents ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -1743,6 +1710,39 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Le matin et le soir" }
+        }
+      },
+      {
+        "enonce": "Que doivent fermer les parents pendant la journée ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Les volets", "correct": true },
+          { "id": "b", "texte": "Les robinets" },
+          { "id": "c", "texte": "Les portes du réfrigérateur" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Les volets" },
+          "qcm_image": { "melanger": true, "choix": [
+              { "id": "a", "correct": true, "image": "/lib/images/tcf/qcm-audit/co57-volets.webp" },
+              { "id": "b", "image": "/lib/images/tcf/qcm-audit/co57-robinets.webp" },
+              { "id": "c", "image": "/lib/images/tcf/qcm-audit/co57-portes-refrigerateur.webp" }
+            ] }
+        }
+      },
+      {
+        "enonce": "Quand aère-t-on l'appartement ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Pendant la nuit", "correct": true },
+          { "id": "b", "texte": "En plein midi" },
+          { "id": "c", "texte": "Jamais" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Pendant la nuit" }
         }
       },
       {
@@ -10528,31 +10528,17 @@
         }
       },
       {
-        "enonce": "Quelles trois villes figurent sur les plafonds ?",
+        "enonce": "Quel événement a accompagné les grands travaux de la gare de Lyon ?",
         "type_reponse": "qcm_texte",
         "points": 1,
         "melanger": true,
         "choix": [
-          { "id": "a", "texte": "Paris, Lyon et Marseille", "correct": true },
-          { "id": "b", "texte": "Paris, Nice et Bordeaux" },
-          { "id": "c", "texte": "Lyon, Lille et Toulouse" }
+          { "id": "a", "texte": "L'Exposition de 1900", "correct": true },
+          { "id": "b", "texte": "Les Jeux olympiques de 1924" },
+          { "id": "c", "texte": "L'Exposition de 1937" }
         ],
         "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "Paris, Lyon et Marseille" }
-        }
-      },
-      {
-        "enonce": "Quand le buffet a-t-il été rebaptisé Train Bleu ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "En 1963", "correct": true },
-          { "id": "b", "texte": "En 1973" },
-          { "id": "c", "texte": "En 1983" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "En 1963" }
+          "lignes": { "nb_lignes": 2, "reponse_modele": "L'Exposition de 1900" }
         }
       },
       {
@@ -10570,20 +10556,6 @@
         }
       },
       {
-        "enonce": "Quel événement a accompagné les grands travaux de la gare de Lyon ?",
-        "type_reponse": "qcm_texte",
-        "points": 1,
-        "melanger": true,
-        "choix": [
-          { "id": "a", "texte": "L'Exposition de 1900", "correct": true },
-          { "id": "b", "texte": "Les Jeux olympiques de 1924" },
-          { "id": "c", "texte": "L'Exposition de 1937" }
-        ],
-        "formes": {
-          "lignes": { "nb_lignes": 2, "reponse_modele": "L'Exposition de 1900" }
-        }
-      },
-      {
         "enonce": "Quel élément du décor frappe particulièrement les visiteurs ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -10598,6 +10570,20 @@
         }
       },
       {
+        "enonce": "Quelles trois villes figurent sur les plafonds ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "Paris, Lyon et Marseille", "correct": true },
+          { "id": "b", "texte": "Paris, Nice et Bordeaux" },
+          { "id": "c", "texte": "Lyon, Lille et Toulouse" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "Paris, Lyon et Marseille" }
+        }
+      },
+      {
         "enonce": "Comment les grandes salles ont-elles pu échapper à la démolition ?",
         "type_reponse": "qcm_texte",
         "points": 1,
@@ -10609,6 +10595,20 @@
         ],
         "formes": {
           "lignes": { "nb_lignes": 2, "reponse_modele": "Grâce à leur classement comme monuments historiques" }
+        }
+      },
+      {
+        "enonce": "Quand le buffet a-t-il été rebaptisé Train Bleu ?",
+        "type_reponse": "qcm_texte",
+        "points": 1,
+        "melanger": true,
+        "choix": [
+          { "id": "a", "texte": "En 1963", "correct": true },
+          { "id": "b", "texte": "En 1973" },
+          { "id": "c", "texte": "En 1983" }
+        ],
+        "formes": {
+          "lignes": { "nb_lignes": 2, "reponse_modele": "En 1963" }
         }
       },
       {

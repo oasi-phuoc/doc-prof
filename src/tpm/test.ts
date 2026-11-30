@@ -326,7 +326,7 @@ export function isTpmConsignesType(exerciseType: string | undefined): boolean {
 
 type ScoredItem = { layout?: string; noPoints?: boolean; points?: number }
 
-function isScoredItem(item: ScoredItem): boolean {
+export function isScoredItem(item: ScoredItem): boolean {
   return item.layout !== 'theory' && !item.noPoints
 }
 

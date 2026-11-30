@@ -1,7 +1,10 @@
 import { isGrammarSnapshot } from '@/grammaire/curriculum/validation'
-import type { GrammarChoice, GrammarQuestion, GrammarSnapshot } from '@/grammaire/curriculum/types'
-import { useState, type ChangeEvent, type ReactNode } from 'react'
+import type { GrammarChoice, GrammarQuestion, GrammarSnapshot, GrammarUnit } from '@/grammaire/curriculum/types'
+import { useLayoutEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { GrammarStructuralFields, type GrammarField } from './GrammarStructuralFields'
+import { grammarBankFor } from '@/grammaire/curriculum/registry'
+import { withGrammarQuestions } from '@/grammaire/curriculum/generate'
+import { createGrammarQuestion } from '@/grammaire/curriculum/questions'
 
 type ChangeQuestion = (question: GrammarQuestion, review?: boolean) => GrammarSnapshot
 const choiceKey = (value: string) => value.normalize('NFC').trim().replace(/\s+/g, ' ')
@@ -29,9 +32,27 @@ export type GrammarEditorProps = {
 }
 
 export function GrammarEditor({ selection, onChange, activityId, fields, writeField, onRegenerate }: GrammarEditorProps) {
-  const [open, setOpen] = useState<string | null | undefined>(undefined)
+  const [open, setOpen] = useState<string | number | null>()
+  const regenerateButton = useRef<HTMLButtonElement>(null)
+  const restoreRegenerateFocus = useRef(false)
+  // Après le tirage ciblé, retrouver le nouvel identifiant à la même position.
+  if (typeof open === 'number') setOpen(selection.questions[open]?.id)
+  useLayoutEffect(() => {
+    if (!restoreRegenerateFocus.current) return
+    restoreRegenerateFocus.current = false
+    regenerateButton.current?.focus()
+  })
   const pending = selection.libreCorrectionsPending ?? []
   const locked = selection.libreLockedQuestionIds ?? []
+  const sourceUnits = grammarBankFor(selection.activityId, selection.level, selection.bankRevision)?.units ?? []
+  const readingDocuments = selection.presentation === 'document-set' ? sourceUnits.filter((unit) => unit.kind === 'reading') : []
+  const productionSubjects = sourceUnits.filter((unit): unit is Extract<GrammarUnit, { kind: 'form' | 'production' }> => {
+    if (unit.kind === 'form') return selection.presentation === 'open-written'
+    return unit.kind === 'production' && selection.presentation === (unit.mode === 'written' ? 'open-written' : 'open-oral')
+  })
+  const selectableSupports = readingDocuments.length > 0 ? readingDocuments : productionSubjects
+  const supportLabel = readingDocuments.length > 0 ? 'Textes de la banque' : 'Sujets de la banque'
+  const chosenDocuments = new Map(selection.questions.map((question) => [question.id, question]))
   const openAvailable = open == null || selection.questions.some(({ id }) => id === open)
   function field(question: GrammarQuestion, name: string, value: string, candidate: (value: string, change: ChangeQuestion) => GrammarSnapshot,
     options?: { multiline?: boolean; error?: string }): ReactNode {
@@ -87,10 +108,33 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
         {fields[`${activityId}:instruction`] !== undefined &&
           <span className="libre-field-error" role="alert">Saisissez une consigne.</span>}
       </label>
+      {selectableSupports.length > 1 && <details className="libre-theory-block">
+        <summary>{supportLabel}</summary>
+        <ul className="tcf-bank-question-list" aria-label={supportLabel}>
+          {selectableSupports.map((document) => {
+            const chosen = chosenDocuments.has(document.id)
+            return <li key={document.id}>
+              <label className="tcf-bank-question-toggle">
+                <input type="checkbox" checked={chosen}
+                  disabled={chosen ? locked.includes(document.id) || selection.questions.length === 1
+                    : selection.questions.length >= (document.kind === 'reading' ? 20 : 50)}
+                  onChange={() => {
+                    const next = chosen ? selection.questions.filter(({ id }) => id !== document.id)
+                      : [...selection.questions, createGrammarQuestion(document, selection.presentation, selection.seed)]
+                    onChange(withGrammarQuestions(selection, next))
+                  }} />
+                <span>{(document.kind === 'reading' ? `${document.genre} · ${document.text}` : document.task).trim().replace(/\s+/g, ' ').slice(0, 120)}</span>
+              </label>
+            </li>
+          })}
+        </ul>
+      </details>}
       <ul className="libre-item-list" aria-label="Questions de grammaire">
         {selection.questions.map((question, index) => {
           const unit = question.unit
+          const isOpen = open === undefined || !openAvailable ? index === 0 : open === question.id
           const protectedUnit = locked.includes(question.id)
+          const originalDocument = readingDocuments.find(({ id }) => id === unit.id)
           const edit: GrammarField = (name, value, update, options) => field(question, name, value,
             (text, change) => change(update(text), options?.review), options)
           const correct = unit.kind === 'completion'
@@ -98,7 +142,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
             : undefined
           return (
             <li key={question.id} className="libre-item-card">
-              <details open={open === undefined || !openAvailable ? index === 0 : open === question.id}>
+              <details open={isOpen}>
                 <summary onClick={(event) => {
                   event.preventDefault()
                   setOpen(event.currentTarget.parentElement?.hasAttribute('open') ? null : question.id)
@@ -134,6 +178,41 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                   {edit('Exemple de réponse', unit.answers[0] ?? '', (answer) =>
                     ({ ...question, unit: { ...unit, answers: [answer, ...unit.answers.slice(1)] } }))}
                 </>}
+                {unit.kind === 'reading' && originalDocument && originalDocument.questions.length > 1 &&
+                  <details className="libre-theory-block">
+                    <summary>Questions du texte</summary>
+                    <ul className="tcf-bank-question-list" aria-label="Questions du texte">
+                      {originalDocument.questions.map((source) => {
+                        const chosen = unit.questions.some(({ id }) => id === source.id)
+                        return <li key={source.id}>
+                          <label className="tcf-bank-question-toggle">
+                            <input type="checkbox" checked={chosen} disabled={chosen && unit.questions.length === 1}
+                              onChange={() => {
+                                const children = new Map(unit.questions.map((child) => [child.id, child]))
+                                if (chosen) children.delete(source.id)
+                                else children.set(source.id, source)
+                                const questions = originalDocument.questions.flatMap(({ id }) => {
+                                  const child = children.get(id)
+                                  children.delete(id)
+                                  return child ?? []
+                                }).concat([...children.values()])
+                                const options = { ...question.readingOptions }
+                                if (chosen) delete options[source.id]
+                                else {
+                                  const original = createGrammarQuestion(originalDocument, selection.presentation, selection.seed)
+                                  const shuffledChoices = original.readingOptions?.[source.id]
+                                  if (shuffledChoices) options[source.id] = shuffledChoices
+                                }
+                                const next = { ...question, unit: { ...unit, questions }, readingOptions: options }
+                                onChange(withGrammarQuestions(selection, selection.questions.map((current) =>
+                                  current.id === question.id ? next : current)))
+                              }} />
+                            <span>{source.prompt}</span>
+                          </label>
+                        </li>
+                      })}
+                    </ul>
+                  </details>}
                 <GrammarStructuralFields question={question} edit={edit} />
                 {field(question, 'Explication du corrigé', unit.explanation, (explanation, change) => change({ ...question, unit: { ...unit, explanation } }))}
                 {pending.includes(question.id) && (
@@ -153,7 +232,12 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                     {protectedUnit ? 'Verrouillée' : 'Verrouiller'}
                   </button>
                   {onRegenerate && <button type="button" className="button secondary small" disabled={protectedUnit}
-                    onClick={() => onRegenerate(question.id)}>Régénérer cette unité</button>}
+                    ref={isOpen ? regenerateButton : undefined}
+                    onClick={() => {
+                      restoreRegenerateFocus.current = true
+                      setOpen(index)
+                      onRegenerate(question.id)
+                    }}>Régénérer cette unité</button>}
                 </div>
               </div>
               </details>

@@ -191,6 +191,7 @@ export type WorksheetSheetProps = {
   settingsBlockIndex?: number
   /** Bouton refresh : régénère uniquement cet exercice (et éventuellement une moitié A5). */
   onRegenerateBlock?: (blockIndex: number, half?: 'left' | 'right') => void
+  canRegenerateBlock?: (blockIndex: number) => boolean
   /** Afficher le refresh à côté du titre (désactivé en mode libre). */
   showExerciseRefresh?: boolean
   /**
@@ -234,6 +235,7 @@ export function WorksheetSheet({
   settingsTarget,
   settingsBlockIndex,
   onRegenerateBlock,
+  canRegenerateBlock,
   showExerciseRefresh = true,
   forceHeader = false,
   hideChrome = false,
@@ -449,6 +451,7 @@ export function WorksheetSheet({
                       <button
                         type="button"
                         className="no-print exercise-refresh-btn"
+                        disabled={canRegenerateBlock?.(blockIndex) === false}
                         aria-label={
                           asHalf
                             ? asHalf === 'left'

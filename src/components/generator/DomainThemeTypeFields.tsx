@@ -62,7 +62,11 @@ import { resolveSoutienSelection } from '@/francais/soutien/themes'
 import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
-import { blockItemsForConfig } from './sheet-items'
+import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
+import { tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
+import { isGroupedTcfAudio, replaceTcfAudioTrack } from '@/tcf/co-regeneration'
+import { hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
+import { keepTcfQuestionSettings } from '@/tcf/assessment'
 
 export type DomainThemeTypeFieldsProps = {
   isJeuxDomain: boolean
@@ -78,7 +82,7 @@ export type DomainThemeTypeFieldsProps = {
   pageIndex: number
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
-  frenchAssessment?: boolean
+  frenchAssessment?: 'standard' | 'custom' | null
   activePage: PageConfig
   changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
@@ -174,6 +178,27 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const visibleTypeChoices = santeLevel
     ? typeChoices.filter((type) => santeActivityLevel(type.id) === santeLevel)
     : typeChoices
+  const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
+  const shownTcf = showTcfBank && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
+  function changeTcfSource(patch: Partial<ExerciseBlock>) {
+    if (libreMode && activeBlock.tcfExercise && !hasTcfLockedQuestions(activeBlock.tcfExercise) &&
+        !window.confirm('Remplacer le support et les modifications de cet exercice ?')) return
+    updatePage(libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
+      tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
+  }
+  function changeTcfAudioSlot(entry: TcfAudioEntry, index: number) {
+    if (!isGroupedTcfAudio(shownTcf) || index >= shownTcf.support.audios.length) return false
+    if (activeBlock.tcfExercise?.questions.some(({ audio, libreLocked }, position) =>
+      audio === index + 1 || (audio == null && shownTcf.type_exercice === 'six_courts' && (position === index || libreLocked))) &&
+        !window.confirm('Remplacer cette piste et ses questions modifiées ou verrouillées ?')) return true
+    const current = identifyTcfQuestions(shownTcf)
+    const next = replaceTcfAudioTrack(current, entry, index)
+    updatePage({ ...keepTcfQuestionSettings(current, next, activeBlock), tcfExercise: next,
+      tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre',
+      ...(frenchAssessment === 'custom' ? { tcfQuestionPoints: undefined } : {}),
+    })
+    return true
+  }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)
   const dedicatedEvaluation = activePage.domain === LOGISTIQUE_EVALUATION_DOMAIN
   const logisticsSubthemes = logisticsDomain ? logistiqueSubthemes(activeBlock.topic) : []
@@ -214,7 +239,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   const showDocumentPoints = evalMode && !isTpmLike && !isTcf && worksheets.some(({ blocks }) =>
     blocks.some(({ items, pointsPerQuestion }) => pointsPerQuestion == null && items.some((item) =>
       item.layout !== 'theory' && !item.noPoints && item.points == null)))
-  const selectedGrammarCoAudio = grammarCoAudios.find(entry => entry.exercise.id === activeBlock.grammarCoAudioId) ?? grammarCoAudios[0]
+  const selectedGrammarCoAudio = grammarCoAudios.find(({ exercise }) =>
+    exercise.id === (activeBlock.grammarCoAudioId ?? activeBlock.tcfExercise?.id)) ?? grammarCoAudios[0]
   const availableTrueFalse = selectedGrammarCoAudio ? grammarCoStatements(selectedGrammarCoAudio.exercise).length : 0
   const placementTask = activePage.domain === 'tpf' ? tpfPlacementTask(activeBlock.exerciseType) : undefined
   const showModeSwitch = !mathAssessment && !frenchAssessment && !logisticsDomain && activePage.domain !== 'acm' && activePage.domain !== 'société' && !isJeuxDomain && !isCalliDomain
@@ -558,7 +584,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               )}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
               {isGrammaireDomain && showGrammarCoLevel && grammarCoAudios.length > 1 ? (
-                <SelectBox label="Audio" value={activeBlock.grammarCoAudioId??grammarCoAudios[0]!.exercise.id}
+                <SelectBox label="Audio" value={selectedGrammarCoAudio?.exercise.id ?? ''}
                   onChange={grammarCoAudioId=>updatePage({
                     ...clearLibreContentFreeze(),grammarCoAudioId,tcfExercise:undefined,
                     tcfBankId:undefined,tcfFormModes:undefined,tcfPageBreakAfter:undefined,
@@ -601,10 +627,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {(isGrammaireDomain && availableTrueFalse > 0) || fixedListening ? (
                 <SelectBox label="Présentation" value={activeBlock.grammarCoFormat ?? 'questions'}
                   onChange={(value) => updatePage({
-                    ...(isSocieteCoType(activeBlock.exerciseType) ? { libreItems: undefined, libreInstruction: undefined } : clearLibreContentFreeze()),
+                    ...(isSocieteCoType(activeBlock.exerciseType) || selectedGrammarCoAudio
+                      ? { libreItems: undefined, libreInstruction: undefined } : clearLibreContentFreeze()),
                     grammarCoFormat: value === 'true-false' ? 'true-false' : 'questions',
-                    count: fixedListening ? activeBlock.count : Math.min(activeBlock.count, value === 'true-false' ? availableTrueFalse : (selectedGrammarCoAudio?.exercise.questions.length ?? 1)),
-                    tcfPageBreakAfter: undefined,
+                    count: fixedListening ? activeBlock.count : Math.max(1, Math.min(activeBlock.count,
+                      value === 'true-false' ? availableTrueFalse : (selectedGrammarCoAudio?.exercise.questions.length ?? 1))),
+                    ...(selectedGrammarCoAudio ? {} : { tcfPageBreakAfter: undefined }),
                   })}>
                   <option value="questions">Questions</option>
                   <option value="true-false">Vrai ou faux</option>
@@ -615,37 +643,43 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />
               ) : null}
-              {isTcf && !frenchAssessment && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
+              {showTcfBank && tcfCoAudioSlotCount(activeBlock.exerciseType) != null ? (
                 <TcfCoAudioSlotsPicker
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
                   typeId={activeBlock.exerciseType}
-                  slots={activeBlock.tcfAudioSlots}
+                  slots={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios
+                    : shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots}
+                  manual={libreMode}
+                  replaceableTrackCount={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios.length : 0}
+                  onPickAudio={libreMode ? changeTcfAudioSlot : undefined}
                   questionCount={activeBlock.tcfQuestionCount}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
-                  onChange={(patch) => updatePage(patch)}
+                  onChange={changeTcfSource}
                 />
               ) : null}
-              {isTcf && !frenchAssessment && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
+              {showTcfBank && tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) != null ? (
                 <TcfTaggedExercisePicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
-                  bankId={activeBlock.tcfBankId}
+                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
+                  manual={libreMode}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}
                   questionCount={activeBlock.tcfQuestionCount}
-                  onChange={(patch) => updatePage(patch)}
+                  onChange={changeTcfSource}
                 />
               ) : null}
-              {isTcf && !frenchAssessment && !placementTask &&
+              {showTcfBank && !placementTask &&
               tcfCoAudioSlotCount(activeBlock.exerciseType) == null &&
               tcfTaggedSlotKind(activeBlock.exerciseType, tcfNiveau) == null ? (
                 <TcfBankPicker
                   niveau={tcfNiveau}
                   typeId={activeBlock.exerciseType}
                   scenario={activeBlock.tcfScenario}
-                  bankId={activeBlock.tcfBankId}
+                  bankId={activeBlock.tcfBankId ?? shownTcf?.id}
                   edited={activeBlock.tcfExercise != null}
-                  onChange={(patch) => updatePage(patch)}
+                  manual={libreMode}
+                  onChange={changeTcfSource}
                 />
               ) : null}
               {activePage.domain === 'acm' ||

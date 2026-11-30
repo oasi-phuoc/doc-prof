@@ -47,6 +47,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     grammarCoLevel: page.grammarCoLevel,
     grammarCoAudioId: page.grammarCoAudioId,
     grammarCoFormat: page.grammarCoFormat,
+    grammarCoStatementSelection: page.grammarCoStatementSelection,
     societeCoStatements: page.societeCoStatements,
     grammarVocabRecall: page.grammarVocabRecall,
     completionPresentation: page.completionPresentation,
@@ -134,7 +135,8 @@ export function pageBlocks(page: PageConfig): ExerciseBlock[] {
 
 export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig {
   return { ...page, ...block, logistiqueBankRevision: block.logistiqueBankRevision, logistiqueTheoryView: block.logistiqueTheoryView, logistiqueSelection: block.logistiqueSelection, logistiqueEvaluation: block.logistiqueEvaluation, logistiqueGapMode: block.logistiqueGapMode, logistiquePresentation: block.logistiquePresentation, logistiqueWordingMode: block.logistiqueWordingMode, phraseCategories: block.phraseCategories, phraseImageLabels:block.phraseImageLabels, phraseImageShownCategories:block.phraseImageShownCategories, phraseSentenceType:block.phraseSentenceType, phraseVoice:block.phraseVoice, grammarCoLevel: block.grammarCoLevel, grammarCoAudioId: block.grammarCoAudioId,
-    grammarCoFormat: block.grammarCoFormat, societeCoStatements: block.societeCoStatements,
+    grammarCoFormat: block.grammarCoFormat, grammarCoStatementSelection: block.grammarCoStatementSelection,
+    societeCoStatements: block.societeCoStatements,
     grammarVocabRecall: block.grammarVocabRecall, completionPresentation: block.completionPresentation,
     grammarLevel:block.grammarLevel,grammarActivityId:block.grammarActivityId,grammarPresentation:block.grammarPresentation,
     grammarBankRevision:block.grammarBankRevision,grammarSnapshot:block.grammarSnapshot,grammarPreview:block.grammarPreview,

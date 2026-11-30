@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { chromium } from 'playwright'
 import { createServer } from 'vite'
 
@@ -9,6 +10,7 @@ const server = process.env.BASE_URL ? null : await createServer({
 const button = (scope, name) => scope.getByRole('button', { name, exact: true })
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFElEQVR4nGPU9r7DgA0wYRUdtBIAC9IBYkd6Sd0AAAAASUVORK5CYII=', 'base64')
 const [exerciseType = 'acm-origami-chien', topic = 'acm-origami'] = process.argv.slice(2)
+const symmetry = topic === 'acm-symetrie-a-completer'
 let browser
 try {
   await server?.listen()
@@ -18,6 +20,10 @@ try {
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
   const page = await context.newPage()
   page.setDefaultTimeout(12000)
+  const errors = []
+  page.on('console', (entry) => {
+    if (entry.type() === 'error' && entry.text().includes('same key')) errors.push(entry.text())
+  })
   await page.addInitScript(({ exerciseType, topic }) => {
     localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
     if (history.state?.clairfleFiche) return
@@ -30,7 +36,7 @@ try {
     } }, '')
   }, { exerciseType, topic })
   let saved
-  await page.route('**/lib/images/acm/**', (route) => route.fulfill({ contentType: 'image/png', body: png }))
+  if (!symmetry) await page.route('**/lib/images/acm/**', (route) => route.fulfill({ contentType: 'image/png', body: png }))
   await page.route('**/fiches/fixture', async (route) => {
     assert.equal(route.request().method(), 'PUT')
     const { recipe, name } = route.request().postDataJSON()
@@ -44,6 +50,16 @@ try {
   await printedSteps.first().waitFor({ state: 'attached' })
   const original = await printedSteps.allTextContents()
   assert(original.length > 2)
+  const model = page.getByRole('link', { name: 'Télécharger le modèle élève (PDF)', exact: true })
+  const modelPath = symmetry ? await model.getAttribute('href') : null
+  if (symmetry) {
+    assert.match(modelPath, /\/modele-eleve\.pdf$/)
+    const resource = await page.request.get(modelPath)
+    assert(resource.ok())
+    const info = execFileSync('pdfinfo', ['-'], { input: await resource.body(), encoding: 'utf8' })
+    assert.match(info, /^Pages:\s+1$/m)
+    assert.match(info, /^Page size:.*\(A4\)/m)
+  }
   await button(page, 'Mode libre').click()
   const panel = page.locator('#activity-editor')
   const editorSteps = panel.getByRole('group', { name: 'Étapes de l’activité' }).locator('details')
@@ -70,11 +86,15 @@ try {
   await firstImage.evaluate((image) => image.decode())
   await print.locator('.acm-steps li img[src^="data:image/"]').waitFor({ state: 'attached' })
   const imported = await firstImage.getAttribute('src')
+  await text.fill(original[1])
+  assert.equal(await printedSteps.first().textContent(), await printedSteps.nth(1).textContent())
   await button(editorSteps.first(), 'Descendre').click()
-  assert.equal(await printedSteps.nth(1).textContent(), 'Pliez le papier violet.')
+  assert.equal(await printedSteps.nth(1).textContent(), original[1])
   assert.equal(await print.locator('.acm-steps li').nth(1).locator('img').getAttribute('src'), imported)
   await button(page, 'Annuler').click()
-  assert.equal(await printedSteps.first().textContent(), 'Pliez le papier violet.')
+  assert.equal(await print.locator('.acm-steps li').first().locator('img').getAttribute('src'), imported)
+  assert.equal(await printedSteps.first().textContent(), original[1])
+  assert.deepEqual(errors, [])
   await panel.getByRole('textbox', { name: 'Nouvelle étape', exact: true }).fill('Présentez le pliage.')
   await button(panel, 'Ajouter l’étape').click()
   assert.equal(await printedSteps.count(), original.length + 1)
@@ -89,6 +109,30 @@ try {
   await page.reload()
   await printedSteps.last().waitFor({ state: 'attached' })
   assert.equal(await printedSteps.last().textContent(), 'Présentez le pliage.')
+  if (symmetry) {
+    assert.equal(saved.pages[0].libreItems[0].acm.studentModelPdf, modelPath)
+    assert.equal(await model.getAttribute('href'), modelPath)
+    const pages = print.locator('.worksheet-sheet')
+    await page.emulateMedia({ media: 'print' })
+    await page.evaluate(() => document.fonts.ready)
+    const heights = await pages.evaluateAll(async (sheets) => {
+      await Promise.all(sheets.flatMap((sheet) => [...sheet.querySelectorAll('img')]).map((image) => image.decode()))
+      return sheets.map((sheet) => {
+        const steps = [...sheet.querySelectorAll('.acm-steps li')]
+        const bottom = Math.max(...steps.map((step) => step.getBoundingClientRect().bottom))
+        const footer = sheet.querySelector('.doc-footer').getBoundingClientRect().top
+        return { count: steps.length, reserve: footer - bottom }
+      })
+    })
+    assert(heights.length > 1)
+    assert(heights.every(({ count, reserve }) => count > 0 && reserve >= 0), JSON.stringify(heights))
+    const pdf = await page.pdf({ preferCSSPageSize: true })
+    const info = execFileSync('pdfinfo', ['-'], { input: pdf, encoding: 'utf8' })
+    assert.equal(Number(info.match(/^Pages:\s+(\d+)/m)?.[1]), heights.length)
+    assert.match(info, /^Page size:.*\(A4\)/m)
+    assert.match(execFileSync('pdftotext', ['-', '-'], { input: pdf, encoding: 'utf8' }), /Présentez le pliage/)
+    console.log('Le modèle élève et les pages de symétrie personnalisées passent le contrôle PDF A4.')
+  }
   console.log('Fiche ACM multipage, édition, photo importée, pagination et réouverture vérifiées.')
 } finally {
   await browser?.close()

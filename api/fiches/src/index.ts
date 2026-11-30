@@ -288,6 +288,9 @@ async function readBody(request: Request): Promise<{ name: string; recipe: Recor
   if (!isRecord(body)) return json(request, 400, { error: 'Le contenu envoyé est illisible.' })
   const name = parseName(body.name)
   if (!name) return json(request, 400, { error: 'Donnez un nom à la fiche (80 caractères maximum).' })
+  if (isRecord(body.recipe) && typeof body.recipe.version === 'number' && body.recipe.version !== 1) {
+    return json(request, 400, { error: 'Cette version de fiche n’est pas prise en charge. Rouvrez la fiche avec une version compatible.' })
+  }
   const recipe = parseRecipe(body.recipe)
   if (!recipe) return json(request, 400, { error: 'La configuration de la fiche est incomplète.' })
   return { name, recipe }
