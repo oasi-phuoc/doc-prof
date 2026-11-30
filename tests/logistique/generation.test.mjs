@@ -1180,7 +1180,8 @@ test('frises et décisions utilisent les sections du cours et respectent les dip
     assert(theory?.blocks.some((block) => block.kind === 'heading' && block.text === unit.theorySection), unit.id)
     assert(validLogistiqueExerciseTable(unit.table), unit.id)
     for (const diploma of ['CFC', 'AFP']) {
-      const page = { ...config(diploma, unit.module, unit.kind), count: 5, logistiquePresentation: unit.table.presentation }
+      const page = { ...config(diploma, unit.module, unit.kind), count: 5,
+        logistiquePresentation: unit.table.presentation, logistiqueWordingMode: 'normal' }
       const draw = generateLogistique(page, 71)
       const item = draw.items.find((entry) => entry.logistiqueSource.id === unit.id)
       assert.equal(Boolean(item), unit.approvedFor.includes(diploma))
@@ -1418,6 +1419,7 @@ test('les relectures FALC respectent les diplômes et gardent les données et co
     [['108', '109', '110'], 'logistique-dechets-formulations-v073', 'logistique-environnement-donnees-stocks-formulations-v074', 118, 105, 0],
     [['201', '202', '203'], 'logistique-environnement-donnees-stocks-formulations-v074', 'logistique-relation-equipe-formulations-v075', 115, 100, 0],
     [['204', '205', '206'], 'logistique-relation-equipe-formulations-v075', 'logistique-marche-marketing-communication-formulations-v076', 132, 112, 0],
+    [['207', '208', '209'], 'logistique-marche-marketing-communication-formulations-v076', 'logistique-avant-vente-vente-sav-formulations-v077', 119, 101, 3],
   ]) {
     const inScope = (module) => Array.isArray(scope) ? scope.includes(module) : module.startsWith(scope)
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
