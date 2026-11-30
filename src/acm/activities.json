@@ -12995,5 +12995,1723 @@
         "alt": "Collage terminé, avec deux prairies de papier vert moyen de part et d’autre du chemin et six fleurs roses et blanches dont les plus grosses sont au premier plan."
       }
     ]
+  },
+  {
+    "id": "acm-illusions-optiques-longueurs",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Flèches et longueurs trompeuses",
+    "description": "Fais paraître deux segments différents, puis vérifie leur longueur avec une règle.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille de brouillon",
+      "Un crayon",
+      "Une règle graduée"
+    ],
+    "steps": [
+      "Trace deux segments horizontaux de 10 cm, l’un au-dessus de l’autre. Aligne leurs extrémités.",
+      "À chaque extrémité du segment du haut, ajoute deux petits traits qui reviennent vers le milieu.",
+      "Sur le segment du bas, dirige les petits traits vers l’extérieur. Quel segment te paraît le plus long ?",
+      "Pose la règle sous le segment du haut. Aligne le zéro sur la pointe gauche et lis la graduation de droite.",
+      "Mesure le segment du bas de la même façon. Compare les deux mesures. Qu’est-ce qui a changé ton impression ?"
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-01.webp",
+        "alt": "Deux segments horizontaux de même longueur ont leurs extrémités alignées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-02.webp",
+        "alt": "Les petits traits obliques du segment supérieur sont dirigés vers son milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-03.webp",
+        "alt": "Les deux segments portent des petits traits tournés dans des directions opposées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-04.webp",
+        "alt": "Les pointes du segment du haut sont alignées sur les graduations 0 et 10 de la règle."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueurs/etape-05.webp",
+        "alt": "Le segment du bas va aussi de 0 à 10 cm sur la règle, malgré la direction différente des petits traits."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-spirale",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Spirale qui a l’air de tourner",
+    "description": "Incline des bandes à l’intérieur de deux anneaux pour donner une impression de spirale.",
+    "minutes": 20,
+    "materials": [
+      "Une feuille",
+      "Un crayon noir",
+      "Trois objets ronds de tailles différentes"
+    ],
+    "steps": [
+      "Marque le centre de la feuille. Trace trois cercles autour de ce point avec les trois objets ronds.",
+      "Place 12 points sur chaque cercle, comme sur une horloge. Aligne les repères du centre vers l’extérieur.",
+      "Relie un point du petit cercle au point suivant du cercle moyen, dans le sens des aiguilles d’une montre. Répète tout autour.",
+      "Dans l’anneau extérieur, relie de la même manière chaque point du cercle moyen au suivant du grand cercle.",
+      "Colorie une bande sur deux entre le petit cercle et le cercle moyen.",
+      "Prolonge les bandes sombres dans l’anneau extérieur. Observe l’effet et suis un cercle du doigt pour retrouver ton point de départ."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-01.webp",
+        "alt": "Trois cercles de tailles différentes entourent le même point central."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-02.webp",
+        "alt": "Douze repères régulièrement espacés sur chaque cercle sont alignés d’un cercle au suivant."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-03.webp",
+        "alt": "Une ligne oblique relie chaque point du petit cercle à la graduation suivante du cercle moyen."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-04.webp",
+        "alt": "Les deux anneaux sont divisés en bandes obliques qui se raccordent dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-05.webp",
+        "alt": "Six bandes sombres alternent avec six bandes claires dans l’anneau intérieur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-spirale/etape-06.webp",
+        "alt": "Les bandes sombres semblent tourner autour du centre. Leur trajectoire traverse deux anneaux fermés."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-main-relief",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Main en relief par illusion de lignes",
+    "description": "Raccorde des lignes droites à des arcs pour donner du relief au dessin de ta main.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un feutre noir facultatif"
+    ],
+    "steps": [
+      "Pose une main sur la feuille avec les doigts écartés. Trace légèrement son contour. Place le poignet au bord du bas.",
+      "Marque des repères horizontaux espacés de 7 mm. Trace au crayon les portions droites à l’extérieur du contour.",
+      "Renforce les portions droites au crayon ou au feutre. Garde l’intérieur de la main vide.",
+      "Dans la paume, relie deux bouts d’une même ligne par un arc qui monte. Commence par les lignes du milieu.",
+      "Continue vers les doigts. Fais un arc court dans chaque doigt et garde les segments droits dans les espaces entre eux.",
+      "Termine les arcs du poignet. Efface le contour et les repères au crayon quand les traits sont secs.",
+      "Estompe un peu de gris sur le bord droit de la main. Recule d’un pas et observe le relief du dessin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-01.webp",
+        "alt": "Le contour au crayon d’une main ouverte se prolonge jusqu’au bord inférieur de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-02.webp",
+        "alt": "Des lignes guides horizontales s’arrêtent aux bords de la main et reprennent entre les doigts."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-03.webp",
+        "alt": "Les segments extérieurs sont foncés. La paume et les doigts restent entièrement blancs."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-04.webp",
+        "alt": "Les premiers arcs dans la paume prolongent les segments droits sans décalage de hauteur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-05.webp",
+        "alt": "Les petits arcs traversent les doigts et les lignes restent horizontales entre eux."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-06.webp",
+        "alt": "La silhouette se lit grâce aux arcs et aux segments raccordés. Le contour au crayon a disparu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-main-relief/etape-07.webp",
+        "alt": "La main semble sortir de la feuille grâce aux arcs et à l’ombre légère le long de son bord droit."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-triangle-impossible",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Triangle impossible à trois poutres",
+    "description": "Trace des parallèles, puis raccorde-les pour dessiner trois poutres en boucle.",
+    "minutes": 45,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle graduée",
+      "Une équerre ou le coin d’une feuille"
+    ],
+    "steps": [
+      "Trace une base horizontale de 14 cm. Place la pointe à 12 cm au-dessus du milieu. Relie-la aux deux bouts.",
+      "Trace un petit triangle à l’intérieur. Place chacun de ses côtés à 2 cm du côté parallèle du grand triangle.",
+      "À mi-distance entre les deux triangles, trace trois parallèles légères. Prolonge-les jusqu’au bord extérieur.",
+      "À 1 cm de chaque grande pointe, dessine un trait parallèle au côté opposé pour marquer un petit bord.",
+      "Efface les trois pointes au-delà des petits traits. Tu obtiens un contour à six côtés.",
+      "Prolonge le côté horizontal du petit triangle vers la droite, jusqu’au contour extérieur.",
+      "Prolonge le côté oblique gauche du petit triangle vers le bas, jusqu’au contour extérieur.",
+      "Prolonge le côté oblique droit du petit triangle vers le haut, jusqu’au contour extérieur.",
+      "Sur chaque parallèle légère, efface le bout qui dépasse après le croisement avec un prolongement.",
+      "Donne aux faces trois valeurs, du gris clair au gris foncé. Suis le bord d’une poutre pour observer la boucle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-01.webp",
+        "alt": "Un grand triangle symétrique, pointe en haut et base horizontale, est tracé sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-02.webp",
+        "alt": "Un petit triangle apparaît au centre du grand, avec trois côtés parallèles."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-03.webp",
+        "alt": "Les trois lignes du milieu traversent la marge entre les deux triangles et se croisent près des pointes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-04.webp",
+        "alt": "Un petit trait relie les deux côtés à proximité de chacune des trois grandes pointes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-05.webp",
+        "alt": "Le contour extérieur a trois longs côtés et trois petits côtés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-06.webp",
+        "alt": "Le côté horizontal du petit triangle rejoint maintenant le bord extérieur à droite."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-07.webp",
+        "alt": "Un second trait prolonge le côté oblique gauche et rejoint le bord extérieur en bas à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-08.webp",
+        "alt": "Un troisième trait part de la pointe intérieure et atteint le bord extérieur en haut à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-09.webp",
+        "alt": "Les trois lignes du milieu s’arrêtent aux jonctions en T. Les bords dessinent une boucle de trois poutres."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-impossible/etape-10.webp",
+        "alt": "Les trois poutres forment un triangle impossible. Leurs faces sont rendues par trois valeurs différentes."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-cercles-voisins",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Cercles de même taille, entourages différents",
+    "description": "Compare deux cercles identiques au milieu de grands et de petits voisins.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon",
+      "Un bouchon et deux ronds de tailles différentes",
+      "Une règle",
+      "Un crayon de couleur"
+    ],
+    "steps": [
+      "Trace deux cercles identiques avec le même bouchon.",
+      "Entoure celui de gauche de six grands cercles.",
+      "Entoure celui de droite de six petits cercles, à la même distance du centre.",
+      "Colorie les deux cercles du milieu de la même couleur. Lequel te paraît plus grand ?",
+      "Mesure les deux diamètres en passant par le centre. Compare les valeurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-cercles-voisins/etape-01.webp",
+        "alt": "Deux cercles de même diamètre sont centrés sur la même ligne."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-voisins/etape-02.webp",
+        "alt": "Un anneau de grands cercles entoure le premier cercle."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-voisins/etape-03.webp",
+        "alt": "Les petits cercles à droite sont répartis comme les grands à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-voisins/etape-04.webp",
+        "alt": "Seuls les deux cercles centraux sont colorés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-voisins/etape-05.webp",
+        "alt": "Les deux traits de mesure traversent des diamètres strictement égaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-rails",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux traverses égales entre des rails",
+    "description": "Observe comment des rails convergents changent l’impression de longueur.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace deux grands traits qui se rapprochent vers le haut de la feuille.",
+      "Dessine un segment horizontal de 5 cm vers le bas, entre les rails.",
+      "Trace un segment de la même longueur plus haut. Aligne les extrémités.",
+      "Ajoute quelques traverses grises qui joignent les rails. Compare les deux segments colorés.",
+      "Relie leurs extrémités par deux lignes guides. Vérifie les deux longueurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-rails/etape-01.webp",
+        "alt": "Deux lignes s’écartent en bas et se rapprochent en haut."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rails/etape-02.webp",
+        "alt": "Le premier segment est placé dans la partie large des rails."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rails/etape-03.webp",
+        "alt": "Deux segments centrés de même longueur occupent des endroits différents entre les rails."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rails/etape-04.webp",
+        "alt": "Les traverses grises suivent la profondeur. Les deux segments à comparer restent visibles."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rails/etape-05.webp",
+        "alt": "Deux guides verticaux montrent les mêmes extrémités pour les deux segments."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-longueur-t",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux traits de même longueur dans un T",
+    "description": "Compare un segment vertical et un segment horizontal de même longueur.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace un segment horizontal de 8 cm.",
+      "Marque son milieu au crayon.",
+      "À partir du milieu, dresse un trait vertical de 8 cm. Quel trait paraît plus long ?",
+      "Pose ta règle sur chaque trait. Marque les deux mesures pour les comparer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-longueur-t/etape-01.webp",
+        "alt": "Un segment noir horizontal est tracé vers le bas de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueur-t/etape-02.webp",
+        "alt": "Un point repère se trouve exactement au milieu du segment."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueur-t/etape-03.webp",
+        "alt": "Le trait vertical et le trait horizontal forment un T renversé."
+      },
+      {
+        "src": "/lib/images/acm/illusion-longueur-t/etape-04.webp",
+        "alt": "Les traits repères suivent deux longueurs égales, l’une verticale et l’autre horizontale."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-bandes-courbes",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux bandes courbes qui paraissent de tailles différentes",
+    "description": "Découpe deux arcs à partir du même modèle et compare-les côte à côte.",
+    "minutes": 15,
+    "materials": [
+      "Deux chutes de papier de couleurs différentes",
+      "Un crayon",
+      "Deux objets ronds de diamètres différents",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Dessine une bande courbe entre deux arcs de même centre. Ferme-la avec deux traits droits.",
+      "Découpe la bande. Elle servira de gabarit.",
+      "Reporte le même contour sur un autre papier puis découpe la seconde bande.",
+      "Place les deux bandes l’une sous l’autre, bien proches. Regarde celle qui te semble la plus longue.",
+      "Superpose les deux bandes pour vérifier leurs contours."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-bandes-courbes/etape-01.webp",
+        "alt": "Deux arcs concentriques et deux bords droits délimitent la bande."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-courbes/etape-02.webp",
+        "alt": "Une première bande incurvée bleue est seule au centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-courbes/etape-03.webp",
+        "alt": "Une seconde bande orange a exactement la même courbure et la même largeur que la première."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-courbes/etape-04.webp",
+        "alt": "Le bord intérieur de la bande supérieure se trouve à côté du bord extérieur de la bande inférieure."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-courbes/etape-05.webp",
+        "alt": "Les contours comparables sont visibles en superposition et les coins coïncident."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-cercles-emboites",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Même cercle dans deux cadres ronds",
+    "description": "Compare deux centres identiques dans des cercles qui les serrent plus ou moins.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon",
+      "Trois objets ronds de tailles différentes",
+      "Une règle",
+      "Un crayon de couleur"
+    ],
+    "steps": [
+      "Trace deux petits cercles avec le même gabarit.",
+      "Trace un cercle à peine plus grand autour du premier, avec le même centre.",
+      "Autour du second, trace un cercle qui laisse beaucoup plus de place.",
+      "Colorie les deux centres de la même couleur. Compare leur taille à vue d’œil.",
+      "Mesure les diamètres des centres pour vérifier ton impression."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-cercles-emboites/etape-01.webp",
+        "alt": "Les deux petits cercles ont le même diamètre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-emboites/etape-02.webp",
+        "alt": "Un cercle extérieur laisse un bord étroit autour du premier."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-emboites/etape-03.webp",
+        "alt": "Le cercle extérieur de droite est nettement plus éloigné de son centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-emboites/etape-04.webp",
+        "alt": "Les deux centres bleus sont identiques malgré leurs cadres différents."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cercles-emboites/etape-05.webp",
+        "alt": "Deux repères de la même longueur traversent les petits cercles."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-gris-fonds",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Un même gris sur deux fonds",
+    "description": "Observe une teinte identique sur un fond clair et sur un fond sombre.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un même papier gris",
+      "Des ciseaux",
+      "Un crayon noir"
+    ],
+    "steps": [
+      "Délimite deux grands rectangles de même taille.",
+      "Colorie le fond de gauche en clair et le fond de droite en foncé.",
+      "Découpe deux carrés dans le même papier gris. Pose le premier sur le fond clair.",
+      "Pose le second au même endroit sur le fond sombre. Lequel semble plus clair ?",
+      "Pose une bande du même gris entre les carrés. Vérifie que le gris reste continu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-gris-fonds/etape-01.webp",
+        "alt": "Deux cadres identiques sont tracés sur la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-fonds/etape-02.webp",
+        "alt": "Les deux cadres sont remplis de tons très différents."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-fonds/etape-03.webp",
+        "alt": "Un carré gris apparaît au milieu du fond clair."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-fonds/etape-04.webp",
+        "alt": "Deux carrés du même gris sont centrés sur deux fonds."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-fonds/etape-05.webp",
+        "alt": "La bande grise relie les deux carrés avec la même teinte."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-triangle-blanc",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Triangle blanc dans les vides",
+    "description": "Fais apparaître les bords d’un triangle en laissant trois ouvertures.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Un bouchon",
+      "Un feutre foncé"
+    ],
+    "steps": [
+      "Marque trois points qui forment un triangle. Arrête le tracé aux points de repère.",
+      "Autour de chaque point, trace un cercle de même taille.",
+      "Dans chaque cercle, réserve une pointe ouverte vers les deux autres centres. Efface les traits qui traversent le vide.",
+      "Colorie seulement les trois formes qui restent. Vois-tu les bords du triangle dans le blanc ?"
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-triangle-blanc/etape-01.webp",
+        "alt": "Des guides légers relient les centres des trois futurs disques."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-blanc/etape-02.webp",
+        "alt": "Trois cercles séparés ont leurs centres aux sommets du triangle."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-blanc/etape-03.webp",
+        "alt": "Trois ouvertures en forme de secteur sont orientées vers le milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-triangle-blanc/etape-04.webp",
+        "alt": "Les trois disques ouverts font apparaître les contours d’un triangle blanc au milieu."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-cube-reversible",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Cube qui se retourne dans le regard",
+    "description": "Construis un cube transparent et cherche ses deux orientations possibles.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Dessine un carré à la règle.",
+      "Dessine un second carré identique, décalé vers le haut et vers la droite.",
+      "Relie les coins qui se correspondent. Garde toutes les lignes visibles.",
+      "Marque les deux coins de référence du modèle. Porte tour à tour ton attention sur chacun."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-cube-reversible/etape-01.webp",
+        "alt": "Un premier carré est tracé en bas à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cube-reversible/etape-02.webp",
+        "alt": "Les deux carrés se chevauchent."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cube-reversible/etape-03.webp",
+        "alt": "Quatre segments parallèles joignent les coins des deux carrés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cube-reversible/etape-04.webp",
+        "alt": "Deux repères opposés signalent des endroits où commencer à lire la profondeur du cube."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-vase-visages",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Vase blanc et deux visages de profil",
+    "description": "Fais lire la même frontière comme le bord d’un vase ou le profil d’un visage.",
+    "minutes": 20,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un crayon noir"
+    ],
+    "steps": [
+      "Trace un premier profil au crayon. Marque un axe vertical à droite du profil.",
+      "Reproduis le profil en miroir, à la même distance de l’axe.",
+      "Relie les extrémités des deux profils en haut et en bas. Efface l’axe.",
+      "Colorie l’extérieur en foncé et laisse l’intérieur clair. Cherche le vase et les deux visages."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-vase-visages/etape-01.webp",
+        "alt": "Un profil tourné vers une ligne centrale laisse de la place de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vase-visages/etape-02.webp",
+        "alt": "Deux profils se font face de chaque côté du centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vase-visages/etape-03.webp",
+        "alt": "Un espace fermé en forme de vase sépare les deux profils."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vase-visages/etape-04.webp",
+        "alt": "Une silhouette de vase claire se détache entre deux profils foncés."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-hachures-inclinees",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Parallèles qui semblent pencher",
+    "description": "Fais varier l’orientation des petits traits sur des droites parallèles.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace cinq longues verticales régulièrement espacées.",
+      "Ajoute des petits traits obliques qui traversent la première verticale.",
+      "Alterne le sens des hachures d’une colonne à l’autre. Regarde les longues lignes.",
+      "Compare l’écart entre les droites en haut et en bas avec ta règle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-hachures-inclinees/etape-01.webp",
+        "alt": "Cinq traits verticaux et parallèles ont le même espacement."
+      },
+      {
+        "src": "/lib/images/acm/illusion-hachures-inclinees/etape-02.webp",
+        "alt": "La première droite est barrée par des hachures toutes inclinées dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/illusion-hachures-inclinees/etape-03.webp",
+        "alt": "Les hachures alternent, tandis que les droites restent verticales."
+      },
+      {
+        "src": "/lib/images/acm/illusion-hachures-inclinees/etape-04.webp",
+        "alt": "Des repères égaux en haut et en bas montrent des écarts constants."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-mur-carrele",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Mur carrelé aux lignes trompeuses",
+    "description": "Décale les rangées de carreaux et vérifie que les lignes du mur sont droites.",
+    "minutes": 20,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un crayon noir"
+    ],
+    "steps": [
+      "Trace cinq rangées horizontales de la même hauteur.",
+      "Colorie la première rangée en alternant carreaux noirs et blancs. Décale la deuxième d’un tiers de carreau.",
+      "Répète l’alternance dans les deux rangées du milieu.",
+      "Remplis la dernière rangée. Éloigne-toi et compare les lignes grises.",
+      "Pose ta règle sur un joint horizontal pour vérifier le tracé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-mur-carrele/etape-01.webp",
+        "alt": "Six lignes horizontales bornent cinq rangées de même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-mur-carrele/etape-02.webp",
+        "alt": "Deux rangées décalées alternent les carreaux foncés et clairs."
+      },
+      {
+        "src": "/lib/images/acm/illusion-mur-carrele/etape-03.webp",
+        "alt": "Quatre rangées de carreaux suivent le même motif alterné."
+      },
+      {
+        "src": "/lib/images/acm/illusion-mur-carrele/etape-04.webp",
+        "alt": "Cinq rangées décalées donnent une impression de lignes inclinées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-mur-carrele/etape-05.webp",
+        "alt": "Un repère droit s’aligne sur un joint du carrelage."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-grille-intersections",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Apparitions grises aux croisements",
+    "description": "Observe les intersections blanches d’une grille noire fixe.",
+    "minutes": 20,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un crayon noir"
+    ],
+    "steps": [
+      "Marque les coins de quatre rangées de carrés. Laisse le même espace entre les carrés.",
+      "Trace les seize contours. Vérifie que les passages ont la même largeur.",
+      "Colorie les deux premières rangées en noir.",
+      "Colorie les deux dernières rangées. Regarde une intersection blanche, puis une autre.",
+      "Fixe le croisement marqué sur le modèle. Compare-le avec ceux que tu vois sur le côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-grille-intersections/etape-01.webp",
+        "alt": "Des points repèrent les positions régulières des seize carrés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-grille-intersections/etape-02.webp",
+        "alt": "Seize carrés sont séparés par des allées blanches régulières."
+      },
+      {
+        "src": "/lib/images/acm/illusion-grille-intersections/etape-03.webp",
+        "alt": "Huit carrés sont noirs, huit gardent leur contour."
+      },
+      {
+        "src": "/lib/images/acm/illusion-grille-intersections/etape-04.webp",
+        "alt": "Les allées claires dessinent les intersections de la grille terminée."
+      },
+      {
+        "src": "/lib/images/acm/illusion-grille-intersections/etape-05.webp",
+        "alt": "Un petit point indique une intersection pour comparer la vision centrale et périphérique."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-diagonale-cachee",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Diagonale cachée derrière une bande",
+    "description": "Devine quel segment prolonge le trait interrompu, puis vérifie à la règle.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace une bande verticale au milieu de la feuille.",
+      "À gauche, dessine une diagonale qui monte et s’arrête au bord de la bande.",
+      "De l’autre côté, trace deux diagonales parallèles dans les positions du modèle. Choisis le prolongement qui te semble aligné.",
+      "Aligne ta règle sur le premier trait. Prolonge-le en pointillés pour voir où il arrive."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-diagonale-cachee/etape-01.webp",
+        "alt": "Une bande rectangulaire est tracée au centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-diagonale-cachee/etape-02.webp",
+        "alt": "Un segment oblique montant s’arrête au bord gauche de la bande."
+      },
+      {
+        "src": "/lib/images/acm/illusion-diagonale-cachee/etape-03.webp",
+        "alt": "Deux segments de droite offrent deux reprises possibles de la diagonale."
+      },
+      {
+        "src": "/lib/images/acm/illusion-diagonale-cachee/etape-04.webp",
+        "alt": "Le pointillé traverse la bande et atteint le haut des deux choix."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-carre-losange",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Carré droit, carré tourné",
+    "description": "Compare la taille de deux carrés identiques dont l’un repose sur une pointe.",
+    "minutes": 15,
+    "materials": [
+      "Deux chutes de papier",
+      "Un crayon et une règle",
+      "Des ciseaux",
+      "Un compas ou un gabarit rond"
+    ],
+    "steps": [
+      "Dessine un carré au centre d’une feuille de couleur et découpe-le.",
+      "Reporte-le sur une autre chute. Place le deuxième carré sur une pointe.",
+      "Trace autour de chacun un cercle identique qui passe par ses coins. Compare les deux silhouettes.",
+      "Mesure les deux côtés mis en couleur. Sont-ils de la même longueur ?"
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-carre-losange/etape-01.webp",
+        "alt": "Un carré de côté horizontal est seul au milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-carre-losange/etape-02.webp",
+        "alt": "Deux carrés de même côté sont orientés différemment."
+      },
+      {
+        "src": "/lib/images/acm/illusion-carre-losange/etape-03.webp",
+        "alt": "Les deux carrés occupent des cercles de même diamètre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-carre-losange/etape-04.webp",
+        "alt": "Deux côtés égaux sont mis en évidence malgré le changement de direction."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-moitie-reperes",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux moitiés dont une est graduée",
+    "description": "Teste si les graduations font paraître une moitié plus longue.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace un segment horizontal de 12 cm.",
+      "Marque le milieu et les deux extrémités.",
+      "Ajoute des graduations régulières uniquement à gauche du milieu. Compare les deux moitiés.",
+      "Vérifie avec la règle que chaque moitié mesure 6 cm."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-moitie-reperes/etape-01.webp",
+        "alt": "Un seul trait horizontal traverse la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moitie-reperes/etape-02.webp",
+        "alt": "Trois points repèrent les extrémités et le milieu exact."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moitie-reperes/etape-03.webp",
+        "alt": "La moitié de gauche est subdivisée, celle de droite reste vide."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moitie-reperes/etape-04.webp",
+        "alt": "Deux repères sous le segment montrent les mêmes distances."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-traits-cadres",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux traits égaux dans des cadres inclinés",
+    "description": "Compare le trait intérieur d’un cadre presque horizontal à celui d’un cadre incliné.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace un cadre en parallélogramme assez large, comme à gauche du modèle.",
+      "Trace un autre cadre en l’inclinant un peu vers le haut à droite.",
+      "Trace un segment de 6 cm dans chaque cadre en suivant une base. Compare les deux longueurs.",
+      "Reporte les deux longueurs sur une bande de papier pour vérifier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-traits-cadres/etape-01.webp",
+        "alt": "Un parallélogramme large est tracé avec ses bases horizontales."
+      },
+      {
+        "src": "/lib/images/acm/illusion-traits-cadres/etape-02.webp",
+        "alt": "Un second cadre incliné est placé à côté du premier."
+      },
+      {
+        "src": "/lib/images/acm/illusion-traits-cadres/etape-03.webp",
+        "alt": "Deux segments de 6 cm, l’un horizontal et l’autre incliné, se trouvent dans les deux cadres."
+      },
+      {
+        "src": "/lib/images/acm/illusion-traits-cadres/etape-04.webp",
+        "alt": "Les lignes de comparaison montrent deux mesures identiques malgré l’inclinaison."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-rayons-courbure",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Deux lignes droites devant des rayons",
+    "description": "Compare l’écart de deux parallèles au milieu d’un dessin rayonnant.",
+    "minutes": 15,
+    "materials": [
+      "Une feuille",
+      "Une règle",
+      "Un crayon",
+      "Un crayon de couleur"
+    ],
+    "steps": [
+      "Marque un point au milieu de la feuille.",
+      "Trace à la règle plusieurs rayons qui partent de ce point.",
+      "Ajoute deux droites horizontales de la même couleur, de part et d’autre du centre. Semblent-elles se courber ?",
+      "Compare leur écart aux extrémités et au milieu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-rayons-courbure/etape-01.webp",
+        "alt": "Un point isolé marque le centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rayons-courbure/etape-02.webp",
+        "alt": "Des lignes fines rayonnent autour du centre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rayons-courbure/etape-03.webp",
+        "alt": "Deux parallèles colorées traversent le dessin rayonnant."
+      },
+      {
+        "src": "/lib/images/acm/illusion-rayons-courbure/etape-04.webp",
+        "alt": "Trois repères de même longueur relient les parallèles."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-disque-raye",
+    "theme": "illusions-optiques",
+    "level": "simple",
+    "title": "Disque qui semble se détacher du fond",
+    "description": "Change l’orientation des rectangles entre un disque et son fond.",
+    "minutes": 25,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle",
+      "Un crayon noir"
+    ],
+    "steps": [
+      "Trace un disque au milieu d’un rectangle, comme sur le modèle.",
+      "Derrière le disque, colorie un damier composé de rectangles larges et bas.",
+      "Dans le disque, utilise des rectangles étroits et hauts. Regarde les deux motifs successivement.",
+      "Suis le cercle du doigt. Compare la séparation réelle et l’impression de relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-disque-raye/etape-01.webp",
+        "alt": "Un cercle est tracé au milieu de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-raye/etape-02.webp",
+        "alt": "Un damier de rectangles horizontaux occupe le fond, le disque reste blanc."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-raye/etape-03.webp",
+        "alt": "Le damier du disque a une direction perpendiculaire à celui du fond."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-raye/etape-04.webp",
+        "alt": "Un fin contour bleu délimite le disque au milieu des deux damiers."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-tables-tournees",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Deux plateaux identiques qui paraissent différents",
+    "description": "Construis deux tables dont les plateaux ont exactement la même forme.",
+    "minutes": 30,
+    "materials": [
+      "Deux feuilles",
+      "Un crayon et une règle",
+      "Deux crayons de couleur",
+      "Du papier fin pour reporter"
+    ],
+    "steps": [
+      "Trace un parallélogramme assez long pour former un premier plateau.",
+      "Reporte cette forme avec un morceau de papier tourné d’un quart de tour.",
+      "Colorie les deux plateaux dans deux teintes différentes.",
+      "Ajoute trois pieds sous chacun. Compare le plateau que tu trouves le plus large.",
+      "Retourne le gabarit du deuxième plateau et superpose-le au premier pour vérifier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-tables-tournees/etape-01.webp",
+        "alt": "La forme de plateau de gauche a quatre côtés droits."
+      },
+      {
+        "src": "/lib/images/acm/illusion-tables-tournees/etape-02.webp",
+        "alt": "Le plateau de droite reproduit le premier après une rotation."
+      },
+      {
+        "src": "/lib/images/acm/illusion-tables-tournees/etape-03.webp",
+        "alt": "Les deux surfaces se détachent du fond et ont la même aire."
+      },
+      {
+        "src": "/lib/images/acm/illusion-tables-tournees/etape-04.webp",
+        "alt": "Les pieds orientent le regard vers deux tables qui semblent avoir des proportions différentes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-tables-tournees/etape-05.webp",
+        "alt": "Le bord du contour reporté et le premier plateau se superposent exactement."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-cadre-impossible",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Cadre impossible à quatre angles",
+    "description": "Fais changer la profondeur apparente à chaque coin d’un cadre.",
+    "minutes": 40,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace un grand carré de 10 cm de côté.",
+      "Trace un carré concentrique à 2 cm à l’intérieur des bords.",
+      "À chaque coin du grand carré, trace un petit biseau en reliant les points placés à 1 cm du sommet. Efface les pointes.",
+      "Trace les quatre parallèles à mi-distance entre les carrés. Laisse le crayon léger.",
+      "Prolonge le côté droit du petit carré vers le haut. En tournant la feuille d’un quart de tour, fais pareil trois fois.",
+      "Coupe chaque ligne du milieu au croisement avec un prolongement, comme sur le modèle.",
+      "Colorie les faces en plusieurs gris. Suis une face et repère où elle semble changer de niveau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-01.webp",
+        "alt": "Un carré extérieur occupe le centre de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-02.webp",
+        "alt": "Deux carrés de même centre ont des bords parallèles."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-03.webp",
+        "alt": "Le contour extérieur a quatre grands côtés et quatre biseaux."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-04.webp",
+        "alt": "Quatre guides légers traversent les coins du cadre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-05.webp",
+        "alt": "Quatre petits prolongements relient le carré intérieur au bord extérieur."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-06.webp",
+        "alt": "Les quatre raccords en T forment un trajet sans rupture autour du cadre."
+      },
+      {
+        "src": "/lib/images/acm/illusion-cadre-impossible/etape-07.webp",
+        "alt": "Le cadre ombré paraît changer de profondeur à chaque coin."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-disque-masque",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Disque à reconstituer derrière cinq bandes",
+    "description": "Masque des parties d’un disque et vérifie la forme que le regard reconstitue.",
+    "minutes": 30,
+    "materials": [
+      "Deux feuilles de récupération de couleurs différentes",
+      "Un objet rond",
+      "Un crayon",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Trace et découpe un grand disque de papier.",
+      "Pose le disque de couleur sur le support clair.",
+      "Place deux bandes parallèles par-dessus, à gauche du milieu.",
+      "Ajoute les trois autres bandes à distance régulière. Regarde les morceaux visibles.",
+      "Reporte les bords masqués en pointillés à l’aide du disque gabarit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-disque-masque/etape-01.webp",
+        "alt": "Un contour de cercle entier occupe le milieu de la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-masque/etape-02.webp",
+        "alt": "Un disque bleu est visible en entier sur le fond."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-masque/etape-03.webp",
+        "alt": "Deux bandes opaques masquent des morceaux du cercle."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-masque/etape-04.webp",
+        "alt": "Cinq bandes opaques séparent les morceaux du disque."
+      },
+      {
+        "src": "/lib/images/acm/illusion-disque-masque/etape-05.webp",
+        "alt": "Les arcs pointillés montrent que les morceaux appartiennent au même cercle."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-damier-ombre",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Deux gris identiques dans un damier à l’ombre",
+    "description": "Compare une case sombre éclairée et une case claire assombrie.",
+    "minutes": 40,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une règle",
+      "Du papier gris",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Trace un damier de cinq lignes et six colonnes.",
+      "Alterne deux gris sur le damier. Garde des contours fins.",
+      "Dessine une ombre en diagonale. Fonce les parties du damier situées de ce côté.",
+      "Pose deux petits carrés découpés dans le même gris. Mets l’un sur une case foncée, l’autre sur une case claire dans l’ombre.",
+      "Pose deux échantillons du même papier côte à côte au-dessous. Compare les gris."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-damier-ombre/etape-01.webp",
+        "alt": "Trente cases carrées forment le futur damier."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-ombre/etape-02.webp",
+        "alt": "Les cases claires et foncées alternent sur toute la surface."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-ombre/etape-03.webp",
+        "alt": "Les mêmes cases sont plus sombres dans l’ombre diagonale."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-ombre/etape-04.webp",
+        "alt": "Deux inserts gris identiques sont placés dans des cases de contextes différents."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-ombre/etape-05.webp",
+        "alt": "Deux petits carrés gris de même teinte sont isolés sous le damier."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-bords-degrades",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Deux plages égales et un bord dégradé",
+    "description": "Éclaircis un bord et fonce l’autre pour transformer l’impression des deux plages.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Un crayon gris ou de la gouache noire et blanche",
+      "Une règle",
+      "Une bande de papier"
+    ],
+    "steps": [
+      "Trace un grand rectangle horizontal.",
+      "Remplis-le entièrement d’un même gris moyen.",
+      "Éclaircis progressivement une bande en allant vers le milieu depuis la gauche.",
+      "Assombris le bord droit du milieu. Fais-le revenir progressivement au gris de départ.",
+      "Cache la jonction avec une bande de papier. Compare la teinte qui reste de chaque côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-bords-degrades/etape-01.webp",
+        "alt": "Le rectangle est vide, prêt à recevoir du gris."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bords-degrades/etape-02.webp",
+        "alt": "La surface entière a le même gris moyen."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bords-degrades/etape-03.webp",
+        "alt": "La moitié gauche a un dégradé clair juste avant le milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bords-degrades/etape-04.webp",
+        "alt": "Le bord clair et le bord foncé se touchent au milieu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bords-degrades/etape-05.webp",
+        "alt": "Le masque cache les extrémités les plus claires et foncées. Les grandes plages restantes ont le même gris."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-bandes-tons",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Bandes de gris et liserés perçus",
+    "description": "Observe les bords de bandes uniformes sans y ajouter d’ombre.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Une règle",
+      "Des crayons gris ou de la gouache noire et blanche",
+      "Deux chutes de papier"
+    ],
+    "steps": [
+      "Trace sept bandes verticales de même largeur.",
+      "Colorie les deux premières d’un gris foncé et d’un gris un peu plus clair.",
+      "Ajoute les deux gris suivants en remplissant chaque bande de façon uniforme.",
+      "Poursuis vers des gris plus clairs, jusqu’à la dernière bande.",
+      "Regarde de près les jonctions indiquées sur la fiche. Vois-tu un liseré ?",
+      "Cache les bandes voisines pour isoler une bande. Compare son milieu et ses bords."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-01.webp",
+        "alt": "Sept bandes vides sont délimitées au crayon."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-02.webp",
+        "alt": "La progression des gris commence à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-03.webp",
+        "alt": "Quatre bandes se succèdent du plus foncé au plus clair."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-04.webp",
+        "alt": "Sept bandes uniformes composent une échelle de gris."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-05.webp",
+        "alt": "De petits repères extérieurs signalent deux frontières entre bandes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bandes-tons/etape-06.webp",
+        "alt": "Une seule bande est visible entre deux caches clairs."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-gris-rayures",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Deux gris au milieu de rayures opposées",
+    "description": "Compare des morceaux d’un même gris entre des bandes noires et blanches.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Un feutre noir et une règle",
+      "Du papier gris",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Trace huit bandes horizontales de même hauteur.",
+      "Colorie une rangée sur deux en noir.",
+      "Dans la colonne de gauche, pose trois morceaux gris sur des bandes claires.",
+      "À droite, pose trois morceaux du même gris sur des bandes foncées.",
+      "Ajoute deux chutes du papier gris sous le motif. Compare leur teinte et celle des morceaux dans le motif."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-gris-rayures/etape-01.webp",
+        "alt": "Huit rangées sont indiquées par des marques fines."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-rayures/etape-02.webp",
+        "alt": "Des bandes claires et foncées alternent."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-rayures/etape-03.webp",
+        "alt": "Le gris remplace les segments de trois bandes claires à gauche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-rayures/etape-04.webp",
+        "alt": "Trois morceaux identiques de gris traversent les bandes foncées à droite."
+      },
+      {
+        "src": "/lib/images/acm/illusion-gris-rayures/etape-05.webp",
+        "alt": "Les deux échantillons sous la grille ont exactement la même teinte."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-bosses-creux",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Bosses et creux selon le sens de la feuille",
+    "description": "Construis des dégradés opposés et observe la lecture du relief en retournant la feuille.",
+    "minutes": 35,
+    "materials": [
+      "Une feuille",
+      "Un bouchon ou un verre rond",
+      "Un crayon gris tendre"
+    ],
+    "steps": [
+      "Trace quatre ronds de même taille.",
+      "Décide où vient la lumière. Prépare un gris clair et un gris foncé.",
+      "Dans la colonne gauche, dégrade du clair au foncé. Inverse le sens sur un rond sur deux.",
+      "Remplis la colonne de droite en inversant les dégradés de la gauche.",
+      "Tourne la feuille d’un demi-tour. Repère quels ronds paraissent maintenant en creux ou en relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-bosses-creux/etape-01.webp",
+        "alt": "Quatre contours ronds occupent deux rangées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bosses-creux/etape-02.webp",
+        "alt": "Les quatre ronds sont encore clairs et deux repères indiquent l’orientation du travail."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bosses-creux/etape-03.webp",
+        "alt": "Deux ronds à gauche ont des dégradés opposés."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bosses-creux/etape-04.webp",
+        "alt": "Les quatre ronds alternent clair en haut et clair en bas."
+      },
+      {
+        "src": "/lib/images/acm/illusion-bosses-creux/etape-05.webp",
+        "alt": "Après rotation, chaque rond présente le clair et le foncé dans l’autre sens."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-damier-bombe",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Damier bombé au milieu",
+    "description": "Déforme régulièrement les cases autour du centre pour donner un relief au damier.",
+    "minutes": 45,
+    "materials": [
+      "Une feuille",
+      "Une règle",
+      "Un crayon et une gomme",
+      "Un feutre noir"
+    ],
+    "steps": [
+      "Trace le contour du carré et repère son centre.",
+      "Divise les deux bords en dix intervalles réguliers. Trace le quadrillage léger.",
+      "Garde les bords et écarte les intersections près du centre. Relie les nouveaux points par des courbes, comme sur le modèle.",
+      "Colorie une case sur deux et efface les anciens traits droits.",
+      "Repère les axes du dessin. Compare la largeur d’une case au bord et près du milieu."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-damier-bombe/etape-01.webp",
+        "alt": "Un carré avec un repère central est tracé."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-bombe/etape-02.webp",
+        "alt": "Le quadrillage de départ reste droit et régulier."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-bombe/etape-03.webp",
+        "alt": "Les carreaux près du centre sont élargis et les lignes se courbent."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-bombe/etape-04.webp",
+        "alt": "Le damier courbe donne l’impression que sa partie centrale se soulève."
+      },
+      {
+        "src": "/lib/images/acm/illusion-damier-bombe/etape-05.webp",
+        "alt": "Deux axes en pointillés permettent de comparer le damier dans deux directions."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-coeur-de-biais",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Cœur allongé qui se redresse de biais",
+    "description": "Étire un cœur dans une direction, puis retrouve ses proportions en inclinant la feuille.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles",
+      "Un crayon et une règle",
+      "Un crayon de couleur"
+    ],
+    "steps": [
+      "Trace deux axes qui se croisent et marquent l’emplacement du cœur.",
+      "Dessine un cœur équilibré sur un brouillon. Garde ses points principaux.",
+      "Sur la fiche, reporte les mêmes largeurs et éloigne davantage les points en hauteur. Relie-les.",
+      "Colorie la forme étirée. Elle doit garder la même largeur.",
+      "Incline la feuille vers toi jusqu’à retrouver un cœur plus court."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-coeur-de-biais/etape-01.webp",
+        "alt": "Les deux axes passent par le centre de la zone à dessiner."
+      },
+      {
+        "src": "/lib/images/acm/illusion-coeur-de-biais/etape-02.webp",
+        "alt": "Le cœur de référence garde des proportions équilibrées."
+      },
+      {
+        "src": "/lib/images/acm/illusion-coeur-de-biais/etape-03.webp",
+        "alt": "Le cœur est plus haut. Ses points repères marquent l’étirement vertical."
+      },
+      {
+        "src": "/lib/images/acm/illusion-coeur-de-biais/etape-04.webp",
+        "alt": "Un cœur rouge allongé occupe la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-coeur-de-biais/etape-05.webp",
+        "alt": "Une vue projetée de biais rapproche les proportions du cœur de départ."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-lettres-retournees",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "ON et NO par rotation",
+    "description": "Dessine deux lettres qui restent lisibles après un demi-tour.",
+    "minutes": 30,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une règle",
+      "Un feutre foncé"
+    ],
+    "steps": [
+      "Trace des repères carrés en deux zones de même hauteur.",
+      "Dessine le N en trois gros traits de même épaisseur sur la moitié droite.",
+      "Ajoute un O régulier à gauche. Aligne les hauteurs des deux lettres.",
+      "Efface le quadrillage. Lis les lettres de gauche à droite.",
+      "Tourne la feuille d’un demi-tour. Relis les deux lettres."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-lettres-retournees/etape-01.webp",
+        "alt": "De fins repères rectangulaires laissent la place de deux lettres."
+      },
+      {
+        "src": "/lib/images/acm/illusion-lettres-retournees/etape-02.webp",
+        "alt": "Le N garde deux montants et une diagonale de largeur régulière."
+      },
+      {
+        "src": "/lib/images/acm/illusion-lettres-retournees/etape-03.webp",
+        "alt": "O et N s’alignent sur les mêmes repères."
+      },
+      {
+        "src": "/lib/images/acm/illusion-lettres-retournees/etape-04.webp",
+        "alt": "Les lettres ON sont seules sur le papier."
+      },
+      {
+        "src": "/lib/images/acm/illusion-lettres-retournees/etape-05.webp",
+        "alt": "Les mêmes formes retournées se lisent dans l’ordre NO."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-vagues-alternance",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Vagues à deux lectures dans le même pavage",
+    "description": "Choisis successivement le noir et le blanc comme forme principale du motif.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles",
+      "Un crayon",
+      "Un feutre ou crayon de couleur"
+    ],
+    "steps": [
+      "Trace une courbe en vagues régulières.",
+      "Ajoute une deuxième ligne décalée, sans croiser la première.",
+      "Ajoute une troisième ligne et repère les endroits les plus étroits.",
+      "Prolonge le pavage et colorie une bande sur deux. Regarde les vagues foncées.",
+      "Sur une seconde version, colorie les espaces qui étaient clairs. Compare les silhouettes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-vagues-alternance/etape-01.webp",
+        "alt": "Une ligne ondulée traverse la feuille."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vagues-alternance/etape-02.webp",
+        "alt": "Deux ondulations séparées découpent une bande de largeur variable."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vagues-alternance/etape-03.webp",
+        "alt": "Trois vagues successives se complètent."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vagues-alternance/etape-04.webp",
+        "alt": "Une série de formes noires semble avancer au-dessus des espaces blancs."
+      },
+      {
+        "src": "/lib/images/acm/illusion-vagues-alternance/etape-05.webp",
+        "alt": "Le même tracé met cette fois les intervalles en évidence en bleu."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-moire",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Moiré de deux trames sur papier fin",
+    "description": "Fais apparaître de grandes bandes en décalant deux séries de traits réguliers.",
+    "minutes": 30,
+    "materials": [
+      "Une feuille",
+      "Une feuille de calque ou de papier fin",
+      "Un crayon noir",
+      "Une règle"
+    ],
+    "steps": [
+      "Trace le contour de la première trame à la règle.",
+      "Remplis le rectangle de traits parallèles, espacés de 5 mm.",
+      "Reporte la même trame sur du papier fin. Prépare-la à côté de la première.",
+      "Pose la seconde trame sur la première et tourne-la légèrement.",
+      "Tourne encore un peu la feuille supérieure. Compare la largeur des bandes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-moire/etape-01.webp",
+        "alt": "Un grand rectangle délimite la zone de travail."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moire/etape-02.webp",
+        "alt": "Des traits horizontaux régulièrement espacés forment une trame."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moire/etape-03.webp",
+        "alt": "Un deuxième ensemble de traits se trouve sur une feuille translucide."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moire/etape-04.webp",
+        "alt": "Le chevauchement des traits crée de grandes bandes sombres."
+      },
+      {
+        "src": "/lib/images/acm/illusion-moire/etape-05.webp",
+        "alt": "L’angle a changé et le motif de bandes foncées a une autre largeur."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-anneau-contrastes",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Couronnes contrastées à mouvement apparent",
+    "description": "Alterne des couleurs claires et foncées en anneaux et compare les directions perçues.",
+    "minutes": 50,
+    "materials": [
+      "Une feuille",
+      "Des gabarits ronds de différentes tailles",
+      "Un crayon",
+      "Trois crayons de couleur"
+    ],
+    "steps": [
+      "Trace trois couronnes au même centre. Laisse un petit blanc entre elles.",
+      "Marque douze repères réguliers. Chaque intervalle recevra le même groupe de quatre couleurs.",
+      "Dans la première couronne, répète noir, bleu, blanc et ocre.",
+      "Dans la suivante, inverse l’ordre des couleurs.",
+      "Remplis la troisième couronne comme la première.",
+      "Regarde le centre, puis le point extérieur. Observe si une couronne te semble bouger."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-01.webp",
+        "alt": "Trois bandes rondes concentriques sont séparées par de fines marges."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-02.webp",
+        "alt": "Des repères scandent les bords des couronnes."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-03.webp",
+        "alt": "La première couronne est découpée en segments colorés identiques."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-04.webp",
+        "alt": "La deuxième couronne reprend les quatre couleurs dans l’ordre opposé."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-05.webp",
+        "alt": "Les trois couronnes montrent deux sens d’alternance."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-contrastes/etape-06.webp",
+        "alt": "Deux points de fixation permettent de regarder le motif fixe de deux façons."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-portrait-en-taches",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Portrait qui se lit à distance",
+    "description": "Réduis un portrait à des zones d’ombre et regarde-le de plus loin.",
+    "minutes": 40,
+    "materials": [
+      "Une feuille",
+      "Un crayon et une gomme",
+      "Un feutre foncé"
+    ],
+    "steps": [
+      "Esquisse le contour d’un visage et la ligne du milieu.",
+      "Place de grandes taches pour les cheveux, les yeux et le dessous du nez.",
+      "Ajoute les ombres de la bouche et du menton. Laisse les parties éclairées claires.",
+      "Remplis les ombres d’un même ton foncé. Efface le contour auxiliaire.",
+      "Recule d’un pas. Repère comment les taches se rassemblent en un portrait."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-portrait-en-taches/etape-01.webp",
+        "alt": "L’ovale du visage et son axe sont tracés légèrement."
+      },
+      {
+        "src": "/lib/images/acm/illusion-portrait-en-taches/etape-02.webp",
+        "alt": "Des formes larges indiquent les premières ombres du visage."
+      },
+      {
+        "src": "/lib/images/acm/illusion-portrait-en-taches/etape-03.webp",
+        "alt": "Tous les groupes d’ombres sont délimités."
+      },
+      {
+        "src": "/lib/images/acm/illusion-portrait-en-taches/etape-04.webp",
+        "alt": "Des taches foncées isolées suggèrent un visage sans contour continu."
+      },
+      {
+        "src": "/lib/images/acm/illusion-portrait-en-taches/etape-05.webp",
+        "alt": "Deux points extérieurs au visage laissent le dessin libre pour l’observation à distance."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-fleche-en-reserve",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Flèche sans trait dans une réserve",
+    "description": "Fabrique une silhouette en ne coloriant que ce qui l’entoure.",
+    "minutes": 30,
+    "materials": [
+      "Une feuille",
+      "Une règle",
+      "Un crayon et une gomme",
+      "Un feutre noir"
+    ],
+    "steps": [
+      "Trace une grande flèche claire au crayon léger.",
+      "Colorie la zone au-dessus de la flèche jusqu’à son bord.",
+      "Colorie la zone au-dessous avec le même ton.",
+      "Efface les traits du contour. Relis la flèche dans l’espace blanc.",
+      "Tourne la feuille d’un demi-tour. Vérifie dans quel sens pointe la réserve."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-fleche-en-reserve/etape-01.webp",
+        "alt": "Une flèche tournée vers la droite sert de guide."
+      },
+      {
+        "src": "/lib/images/acm/illusion-fleche-en-reserve/etape-02.webp",
+        "alt": "La partie supérieure du fond est noire et s’arrête au bord de la flèche."
+      },
+      {
+        "src": "/lib/images/acm/illusion-fleche-en-reserve/etape-03.webp",
+        "alt": "Le fond noir occupe les deux côtés d’une flèche restée claire."
+      },
+      {
+        "src": "/lib/images/acm/illusion-fleche-en-reserve/etape-04.webp",
+        "alt": "La flèche blanche est formée uniquement par le bord du fond noir."
+      },
+      {
+        "src": "/lib/images/acm/illusion-fleche-en-reserve/etape-05.webp",
+        "alt": "La réserve claire indique la gauche quand la feuille est retournée."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-anneau-fonds",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Anneau continu puis séparé sur deux fonds",
+    "description": "Observe un anneau gris entier, puis les mêmes moitiés éloignées.",
+    "minutes": 30,
+    "materials": [
+      "Un papier gris",
+      "Un papier clair et un papier foncé",
+      "Un crayon",
+      "Deux gabarits ronds",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Dessine deux cercles concentriques pour préparer un anneau.",
+      "Découpe l’anneau et garde le même gris tout autour.",
+      "Pose-le à cheval sur un fond foncé et un fond clair. Compare le gris de ses deux côtés.",
+      "Sépare l’anneau en deux demi-anneaux et écarte-les sur leurs fonds.",
+      "Pose deux chutes du même papier côte à côte pour vérifier la teinte."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-anneau-fonds/etape-01.webp",
+        "alt": "Deux cercles délimitent un anneau sur le papier gris."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-fonds/etape-02.webp",
+        "alt": "La forme annulaire a une teinte uniforme et un trou central."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-fonds/etape-03.webp",
+        "alt": "L’anneau traverse le bord qui sépare les deux fonds."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-fonds/etape-04.webp",
+        "alt": "Les deux moitiés grises se trouvent sur des fonds différents et ne se touchent plus."
+      },
+      {
+        "src": "/lib/images/acm/illusion-anneau-fonds/etape-05.webp",
+        "alt": "Deux témoins gris identiques sont placés sous les deux demi-anneaux."
+      }
+    ]
+  },
+  {
+    "id": "acm-illusions-optiques-personnes-couloir",
+    "theme": "illusions-optiques",
+    "level": "avance",
+    "title": "Deux silhouettes identiques dans un couloir",
+    "description": "Teste l’effet de la perspective en déplaçant deux silhouettes de même hauteur.",
+    "minutes": 45,
+    "materials": [
+      "Deux feuilles",
+      "Un crayon et une règle",
+      "Un crayon de couleur",
+      "Des ciseaux"
+    ],
+    "steps": [
+      "Place un point de fuite un peu au-dessus du milieu de ta feuille.",
+      "Trace quatre lignes qui rejoignent ce point depuis les coins d’un grand cadre.",
+      "Ajoute plusieurs cadres de plus en plus petits vers le fond.",
+      "Dessine une petite silhouette sur une chute et place-la près de l’entrée.",
+      "Reporte la silhouette à la même taille. Pose la copie vers le fond. Compare les deux personnes à vue d’œil.",
+      "Mesure-les de la tête aux pieds. Déplace la personne du fond à côté de l’autre pour vérifier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-01.webp",
+        "alt": "Un point repère est situé vers le centre du dessin."
+      },
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-02.webp",
+        "alt": "Quatre traits se rejoignent au même point de fuite."
+      },
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-03.webp",
+        "alt": "Les sections du couloir se rapprochent et rétrécissent vers le point de fuite."
+      },
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-04.webp",
+        "alt": "Une personne dessinée se trouve sur le sol du couloir au premier plan."
+      },
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-05.webp",
+        "alt": "Deux silhouettes identiques se trouvent à des profondeurs différentes dans le couloir."
+      },
+      {
+        "src": "/lib/images/acm/illusion-personnes-couloir/etape-06.webp",
+        "alt": "Des repères égaux marquent la même hauteur pour les deux silhouettes."
+      }
+    ]
   }
 ]

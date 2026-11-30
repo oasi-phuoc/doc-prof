@@ -11,6 +11,9 @@ export type AcmTheme =
   | 'perspective-espace'
   | 'ombrage-volume-lumiere'
   | 'paysage-papier-dechire'
+  | 'illusions-optiques'
+
+export type AcmLevel = 'simple' | 'avance'
 
 export type AcmFoldArrow = {
   from: readonly [x: number, y: number]
@@ -25,6 +28,7 @@ export type AcmStepImage =
 export type AcmActivity = {
   id: string
   theme: AcmTheme
+  level?: AcmLevel
   title: string
   description: string
   minutes: number

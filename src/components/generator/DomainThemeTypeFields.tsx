@@ -31,6 +31,7 @@ import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
 import { santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
+import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
 import {
   centeredOrigin,
   isReperageCadrans,
@@ -453,9 +454,19 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   {santeLevels.map((level) => <option key={level} value={level}>{level}</option>)}
                 </SelectBox>
               ) : null}
-              {isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 ? null : (
+              {activePage.domain === 'acm' ? (
+                <AcmActivityPicker
+                  key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
+                  exerciseType={activeBlock.exerciseType}
+                  choices={typeChoices}
+                  onChange={(value) => {
+                    const type = exerciseTypeById[value]
+                    if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
+                  }}
+                />
+              ) : isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 ? null : (
               <SelectBox
-                label={activePage.domain === 'acm' ? 'Activité' : isTcf ? 'Exercice' : 'Type d’exercice'}
+                label={isTcf ? 'Exercice' : 'Type d’exercice'}
                 value={activeBlock.exerciseType}
                 onChange={(value) => {
                   const type = exerciseTypeById[value]

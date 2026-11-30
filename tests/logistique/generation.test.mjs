@@ -452,9 +452,9 @@ test('les photos réutilisées conservent une illustration distincte et la défi
   assert.equal(replacements, 17)
 })
 
-test('les nouvelles photos de distribution, d’inventaire et de finances figurent dans le glossaire et les deux versions du cours', () => {
+test('les nouveaux visuels figurent dans le glossaire et les deux versions du cours', () => {
   const historical = 'logistique-transport-combine-illustre-v051'
-  for (const [module, count, diplomas, revision] of [
+  for (const [module, count, diplomas, revision, suffix = '-photo-v014.webp'] of [
     ['611', 9, ['AFP', 'CFC'], 'logistique-preparation-tournees-illustrees-v052'],
     ['612', 7, ['CFC'], 'logistique-preparation-tournees-illustrees-v052'],
     ['613', 17, ['AFP', 'CFC'], 'logistique-service-depots-illustres-v053'],
@@ -466,6 +466,15 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
     ['703', 11, ['CFC'], 'logistique-couts-personnel-illustres-v057'],
     ['704', 6, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
     ['705', 10, ['CFC'], 'logistique-indicateurs-rentabilite-illustres-v058'],
+    ['801', 9, ['AFP', 'CFC'], 'logistique-identification-exemples-v061', '-exemple-v001.webp'],
+    ['802', 4, ['AFP', 'CFC'], 'logistique-transport-outils-numeriques-illustres-v062'],
+    ['803', 6, ['AFP', 'CFC'], 'logistique-transport-outils-numeriques-illustres-v062'],
+    ['804', 11, ['AFP', 'CFC'], 'logistique-transport-outils-numeriques-illustres-v062'],
+    ['805', 22, ['CFC'], 'logistique-bureautique-exemples-v063', '-exemple-v001.webp'],
+    ['806', 12, ['CFC'], 'logistique-bureautique-exemples-v063', '-exemple-v001.webp'],
+    ['807', 11, ['CFC'], 'logistique-bureautique-exemples-v063', '-exemple-v001.webp'],
+    ['808', 11, ['AFP', 'CFC'], 'logistique-bureautique-exemples-v063', '-exemple-v001.webp'],
+    ['809', 4, ['AFP', 'CFC'], 'logistique-transport-outils-numeriques-illustres-v062'],
   ]) for (const diploma of diplomas) {
     const glossary = config(diploma, module, 'glossaire')
     const getItems = (page) => generateLogistique({ logistiqueBankRevision: revision, ...page }, 9).items
@@ -475,28 +484,29 @@ test('les nouvelles photos de distribution, d’inventaire et de finances figure
     assert.deepEqual(after.map(({ theoryBlock }) => theoryBlock), before.map(({ theoryBlock }) => theoryBlock))
     const figures = after.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
     assert.equal(new Set(figures.map(({ src }) => src)).size, after.length)
-    assert(figures.every(({ src, alt }) => alt.trim() && /-photo-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
-    const newPhotos = figures.filter(({ src }) => src.endsWith('-photo-v014.webp'))
+    assert(figures.every(({ src, alt }) => alt.trim() && /-(?:photo|exemple)-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newPhotos = figures.filter(({ src }) => src.endsWith(suffix))
     assert.equal(newPhotos.length, count, module)
     for (const logistiqueTheoryView of ['complet', 'resume']) {
       const page = { ...config(diploma, module, 'theorie'), logistiqueTheoryView }
       const blocks = getItems(page).map(({ theoryBlock }) => theoryBlock)
       const oldBlocks = getOldItems(page).map(({ theoryBlock }) => theoryBlock)
-      const newRow = (block) => block.kind === 'image-row' && block.cells.some(({ src }) => src.endsWith('-photo-v014.webp'))
+      const newRow = (block) => block.kind === 'image-row' && block.cells.some(({ src }) => src.endsWith(suffix))
       assert.deepEqual(blocks.filter((block) => !newRow(block)), oldBlocks)
       const photosInCourse = blocks.filter(newRow).flatMap(({ cells }) => cells)
       assert.deepEqual(photosInCourse.map(({ src }) => src).sort(), newPhotos.map(({ src }) => src).sort(), module)
     }
   }
-  for (const module of ['612', '702', '703', '704', '705']) {
+  for (const module of ['612', '702', '703', '704', '705', '805', '806', '807']) {
     assert.deepEqual(generateLogistique(config('AFP', module, 'glossaire'), 9).items, [])
   }
 })
 
-test('les listes des cours Distribution et Inventaire et finances ont un tableau illustré dans leur section', () => {
+test('les listes des cours Distribution, Inventaire et finances et Informatique ont un tableau illustré dans leur section', () => {
   for (const [theme, beforeRevision, afterRevision, expected] of [
     ['6', 'logistique-tri-distribution-illustres-v054', 'logistique-distribution-tableaux-illustres-v055', 14],
     ['7', 'logistique-indicateurs-rentabilite-illustres-v058', 'logistique-inventaire-finances-tableaux-v059', 8],
+    ['8', 'logistique-bureautique-exemples-v063', 'logistique-informatique-tableaux-v064', 47],
   ]) {
     const historical = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const illustrated = logistiquePublications.find(({ revision }) => revision === afterRevision)
@@ -1316,36 +1326,41 @@ test('les formulations relues gardent les données, le corrigé et les droits de
   }
 })
 
-test('les formulations du thème 700 couvrent les deux diplômes et gardent les données et corrigés', () => {
-  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-inventaire-finances-tableaux-v059')
-  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-inventaire-finances-formulations-v060')
-  const before = new Map(previous.units.map((unit) => [unit.id, unit]))
-  const rewritten = current.units.filter((unit) => unit !== before.get(unit.id))
-  const numbers = (text) => (text.match(/[−-]?\d+(?:[’'.,]\d+)*/g) ?? []).sort()
-  assert.equal(rewritten.length, 130)
-  assert.equal(rewritten.filter(({ approvedFor }) => approvedFor.includes('AFP')).length, 24)
-  let reviewedSubquestions = 0
-  for (const unit of rewritten) {
-    const old = before.get(unit.id)
-    const { wording, ...unchanged } = unit
-    assert(unit.module.startsWith('7') && !old.wording, unit.id)
-    assert.equal(wording.normal, old.prompt, unit.id)
-    assert.notEqual(wording.falc, old.prompt, unit.id)
-    assert.deepEqual(numbers(wording.falc), numbers(old.prompt), unit.id)
-    if (unit.table !== old.table) {
-      const questions = unit.table.questions.map(({ wording, ...question }, index) => {
-        assert.equal(wording.normal, old.table.questions[index].prompt, unit.id)
-        assert.notEqual(wording.falc, wording.normal, unit.id)
-        assert.deepEqual(numbers(wording.falc), numbers(wording.normal), unit.id)
-        reviewedSubquestions++
-        return question
-      })
-      unchanged.table = { ...unchanged.table, questions }
+test('les formulations des thèmes 700 et 800 couvrent les deux diplômes et gardent les données et corrigés', () => {
+  for (const [theme, beforeRevision, afterRevision, count, afpCount, subquestionCount] of [
+    ['7', 'logistique-inventaire-finances-tableaux-v059', 'logistique-inventaire-finances-formulations-v060', 130, 24, 6],
+    ['8', 'logistique-informatique-tableaux-v064', 'logistique-informatique-formulations-v065', 168, 102, 0],
+  ]) {
+    const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
+    const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
+    const before = new Map(previous.units.map((unit) => [unit.id, unit]))
+    const rewritten = current.units.filter((unit) => unit !== before.get(unit.id))
+    const numbers = (text) => (text.match(/[−-]?\d+(?:[’'.,]\d+)*/g) ?? []).sort()
+    assert.equal(rewritten.length, count)
+    assert.equal(rewritten.filter(({ approvedFor }) => approvedFor.includes('AFP')).length, afpCount)
+    let reviewedSubquestions = 0
+    for (const unit of rewritten) {
+      const old = before.get(unit.id)
+      const { wording, ...unchanged } = unit
+      assert(unit.module.startsWith(theme) && !old.wording, unit.id)
+      assert.equal(wording.normal, old.prompt, unit.id)
+      assert.notEqual(wording.falc, old.prompt, unit.id)
+      assert.deepEqual(numbers(wording.falc), numbers(old.prompt), unit.id)
+      if (unit.table !== old.table) {
+        const questions = unit.table.questions.map(({ wording, ...question }, index) => {
+          assert.equal(wording.normal, old.table.questions[index].prompt, unit.id)
+          assert.notEqual(wording.falc, wording.normal, unit.id)
+          assert.deepEqual(numbers(wording.falc), numbers(wording.normal), unit.id)
+          reviewedSubquestions++
+          return question
+        })
+        unchanged.table = { ...unchanged.table, questions }
+      }
+      assert.deepEqual(unchanged, old, unit.id)
     }
-    assert.deepEqual(unchanged, old, unit.id)
+    assert.equal(reviewedSubquestions, subquestionCount)
+    assert(current.units.filter((unit) => unit.module.startsWith(theme) && 'prompt' in unit).every((unit) => unit.wording))
   }
-  assert.equal(reviewedSubquestions, 6)
-  assert(current.units.filter((unit) => unit.module.startsWith('7') && 'prompt' in unit).every((unit) => unit.wording))
 })
 
 test('la relecture des calculs corrige les répétitions sans modifier le lot déjà relu', () => {

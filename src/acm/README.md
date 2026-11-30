@@ -2,7 +2,7 @@
 
 Dans le générateur, choisir **ACM**, puis un **Thème** et une **Activité**. Le catalogue se trouve dans `activities.json`. Chaque fiche indique le matériel, le temps de travail et les consignes numérotées. Pour la pâte à sel et les activités peintes, prévoir le temps de séchage en plus.
 
-Le catalogue compte **210 activités**. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
+Le catalogue compte **250 activités**. Le sélecteur **Simple / Avancé** filtre les fiches du thème choisi. Le thème Illusions optiques propose vingt activités simples et vingt avancées. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
 
 Le [cahier des charges des niveaux et nouveaux thèmes](../../docs/acm/cahier-des-charges.md) répertorie les fiches existantes et les ajouts prévus. Il fixe aussi le format des images à produire et le comportement du sélecteur Simple / Avancé.
 
@@ -10,7 +10,7 @@ Le [cahier des charges des niveaux et nouveaux thèmes](../../docs/acm/cahier-de
 
 Chaque entrée de `stepImages` correspond à la consigne de même position dans `steps`. Les photos déjà intégrées restent en place. Les entrées avec un champ `brief` affichent **Photo à générer** avec la description du geste ou de l’état à photographier. Les pages gardent la numérotation des étapes et la liste du matériel figure sur la première page.
 
-Les **210 fiches du catalogue** sont entièrement illustrées. Les **1'723 étapes** ont chacune un visuel.
+Les **250 fiches du catalogue** sont entièrement illustrées. Les **1'925 étapes** ont chacune un visuel. Les 202 visuels des illusions optiques proviennent de tracés originaux réalisés à géométrie fixe entre les étapes.
 
 Les fiches qui décrivent le même geste de base peuvent afficher la même photo à cette étape. Les étapes propres à chaque réalisation ont leurs photos dédiées.
 
