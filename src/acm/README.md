@@ -4,7 +4,7 @@ Dans le générateur, choisir **ACM**, puis un **Thème** et une **Activité**. 
 
 Le catalogue compte **250 activités**. Le sélecteur **Simple / Avancé** filtre les fiches du thème choisi. Le thème Illusions optiques propose vingt activités simples et vingt avancées. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
 
-Le [cahier des charges des niveaux et nouveaux thèmes](../../docs/acm/cahier-des-charges.md) répertorie les fiches existantes et les ajouts prévus. Il fixe aussi le format des images à produire et le comportement du sélecteur Simple / Avancé.
+Le [cahier des charges](../../docs/acm/cahier-des-charges.md) fixe le format des images et le comportement du sélecteur Simple / Avancé. Le [catalogue de préparation](../../docs/acm/catalogues/README.md) donne les 20 projets de chaque niveau par thème, avec une demande par image et l’état d’intégration.
 
 ## Photos d’étape
 

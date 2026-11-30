@@ -1,10 +1,10 @@
 # Nouveaux thèmes ACM
 
-Les illusions optiques comptent vingt fiches **Simple** et vingt fiches **Avancé**. Les premiers projets des dix autres thèmes sont décrits ci-dessous. Les durées donnent le temps de travail estimé. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. Les réglages de cadrage, de matériel et d’impression sont dans le [cahier des charges](cahier-des-charges.md).
+Les onze thèmes comptent chacun 20 fiches **Simple** et 20 fiches **Avancé** dans le [catalogue des prompts](catalogues/README.md). Les tableaux ci-dessous présentent les quatre premiers projets de chaque thème. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. [Cahier des charges](cahier-des-charges.md)
 
 ## Illusions optiques
 
-Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Les 40 fiches sont intégrées au générateur. Elles contiennent 202 images WebP distinctes, réalisées à partir de tracés originaux pour garder les formes et les mesures d’une étape à l’autre. Le tableau décrit les quatre premières fiches mises en ligne, dont la main en relief. [Fiches actives](../../src/acm/activities.json)
+Entraîner l’observation et le tracé avec des effets de profondeur, de mouvement apparent et de perspective. Les 40 fiches sont intégrées au générateur. Elles contiennent 202 images WebP distinctes, réalisées à partir de tracés originaux pour garder les formes et les mesures d’une étape à l’autre. [40 fiches et leurs images](catalogues/illusions-optiques.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
@@ -15,14 +15,14 @@ Entraîner l’observation et le tracé avec des effets de profondeur, de mouvem
 
 ## Symétrie à compléter
 
-Départ commun avec un axe vertical et une moitié dessinée. Le côté vide de la fiche élève reste vierge sauf pour la grille ou les seuls points d’ancrage prévus. Les étapes et la solution sont des supports de démonstration distincts du modèle à compléter. Les dessins de base sont originaux.
+Le modèle élève présente un axe et une zone à compléter, avec la grille ou les points d’ancrage prévus. Les exemples ci-dessous commencent avec une moitié dessinée et un axe vertical. Les étapes et la solution sont des supports de démonstration distincts du modèle à compléter. [40 fiches et leurs prompts](catalogues/symetrie-a-completer.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
-| Demi-tête de renard sur quadrillage | Simple · 20 min | Modèle imprimable, crayon, gomme | Demi-renard et axe sur grille → carreaux comptés entre l’axe et la pointe de l’oreille → oreille et joue reportées → œil et demi-truffe complétés → renard entier comparé à la grille. |
-| Demi-visage avec repères sur la grille | Simple · 25 min | Modèle imprimable, crayon, gomme | Une moitié et un axe → ligne de hauteur des yeux → points du contour reportés → œil, demi-nez et demi-bouche ajoutés → traits de construction éclaircis → visage complet. |
-| Demi-visage sans grille, avec hachures | Avancé · 40 min | Modèle imprimable, crayon, règle facultative | Demi-visage sans grille et axe → distances de trois points relevées → contour réfléchi construit au crayon → détails du visage reportés → hachures ajoutées pour le volume du même côté de l’éclairage → résultat vérifié en pliant une copie sur l’axe. |
-| Demi-tête de chouette avec motifs et valeurs | Avancé · 40 min | Modèle imprimable, crayon HB et crayon foncé, gomme | Demi-tête avec œil et plumes complexes → points des yeux et du bec situés par rapport à l’axe → contours du deuxième œil et du disque facial → motifs des plumes reportés → valeurs de deux zones comparées → tête entière, axe et points de contrôle visibles. |
+| Demi-tête de renard sur quadrillage | Simple · 20 min | Modèle imprimable, crayon, gomme | Demi-renard à gauche de l’axe vertical, museau sur l’axe et grille à droite laissée libre → Pointe de l’oreille de droite repérée en comptant les mêmes carreaux depuis l’axe → Oreille droite et bord de la joue dessinés en suivant trois points reportés → Second œil posé sur la même ligne et demi-truffe terminée contre l’axe → Renard entier sur la même grille, oreilles à égale distance de l’axe. |
+| Demi-visage avec repères sur la grille | Simple · 25 min | Modèle imprimable, crayon, gomme | Demi-visage à gauche de l’axe vertical, joue et demi-bouche visibles → Ligne horizontale tracée à la hauteur de l’œil → Trois points de la joue et du menton reportés à la même distance de l’axe → Œil, demi-nez et demi-bouche ajoutés dans la zone de droite → Traits de construction allégés, axe et grille gardés visibles → Visage complet, points des deux yeux et commissures de la bouche alignés. |
+| Demi-visage sans grille, avec hachures | Avancé · 40 min | Modèle imprimable, crayon, règle facultative | Demi-visage à gauche et axe seul sur une feuille blanche, lumière venant du haut gauche → Trois distances à l’axe reportées avec une bande de papier à hauteur d’œil, de joue et de menton → Contour de droite relié par des traits légers en passant par les points → Œil, demi-nez et demi-bouche complétés aux hauteurs repérées → Hachures plus denses sur le côté droit du visage, géométrie des deux moitiés conservée → Copie pliée à l’axe devant une lumière diffuse, bords du visage superposés. |
+| Demi-tête de chouette avec motifs et valeurs | Avancé · 40 min | Modèle imprimable, crayon HB et crayon foncé, gomme | Demi-tête visible avec œil et trois groupes de plumes, axe passant au milieu du bec → Hauteurs de l’œil et du bec repérées, distance du nouvel œil reportée → Deuxième œil et bord du disque facial dessinés à droite → Trois groupes de plumes ajoutés en suivant les points reportés → Deux zones claires et sombres harmonisées entre les deux moitiés → Tête entière avec axe léger et points de contrôle encore lisibles. |
 
 ## Arts anciens
 
@@ -59,7 +59,7 @@ Concevoir un objet stable avec des assemblages simples. Employer des cartons et 
 
 ## Animation sur papier
 
-Faire apparaître un mouvement en gardant le même cadrage et en changeant la position ou la forme du sujet. Les fiches simples utilisent deux dessins. Les fiches avancées travaillent le rythme ou la continuité sur plusieurs pages.
+Faire apparaître un mouvement en gardant le même cadrage et en changeant la position ou la forme du sujet. Les fiches simples utilisent deux ou trois dessins ou une forme mobile. Les fiches avancées travaillent le rythme ou la continuité sur plusieurs pages. [40 fiches et leurs prompts](catalogues/animation-sur-papier.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
