@@ -680,8 +680,10 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                   {(() => {
                     const typeId = activeBlock.exerciseType
                     const isCo = tcfCoAudioSlotCount(typeId) != null
+                    const byImage = isCo && tcfCoPointsRowLabel(typeId, 0).startsWith('Image')
                     const n = isCo
-                      ? tcfCoComposeQuestionCount(typeId, activeBlock.tcfQuestionCount)
+                      ? (!byImage ? activeBlock.tcfExercise?.questions.length : undefined) ??
+                        tcfCoComposeQuestionCount(typeId, activeBlock.tcfQuestionCount)
                       : tcfCeQuestionCountHint(
                           typeId,
                           tcfNiveauFromDifficulty(activeBlock.difficulty),
@@ -692,7 +694,6 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                     const canDiff = isCo
                       ? tcfCoCanDifferentiatePoints(typeId)
                       : tcfCeCanDifferentiatePoints(typeId)
-                    const byImage = isCo && tcfCoPointsRowLabel(typeId, 0).startsWith('Image')
                     const pointsLabel = byImage ? 'Points par image' : 'Points par question'
                     const differentiated =
                       canDiff &&

@@ -315,7 +315,7 @@ Dans le panneau Libre, un exercice TCF isolé ou une copie personnalisée permet
 
 En Grammaire, les audios à questions retrouvent leur banque complète après enregistrement. Les fiches graduées de compréhension écrite permettent de choisir les textes puis les questions de chaque texte. Les productions graduées proposent les sujets de leur niveau.
 
-Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes.
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées.
 
 ### Symétries axiales et centrales en A4
 

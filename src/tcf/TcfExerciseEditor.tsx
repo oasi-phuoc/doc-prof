@@ -55,7 +55,7 @@ import type {
 } from './types'
 
 type EditorPatch = Pick<ExerciseBlock, 'tcfExercise' | 'tcfBankId' | 'tcfScenario' | 'tcfAudioPickMode' | 'tcfFormModes' |
-  'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore'>
+  'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore' | 'tcfQuestionPoints'>
 
 /** Remplace le support en gardant le type exact de l’exercice. */
 function withSupport<E extends TcfExercise>(ex: E, patch: Partial<E['support']>): E {
@@ -1211,6 +1211,7 @@ export function TcfExerciseEditor({
   assessmentFormModes,
   assessmentPageBreakAfter,
   assessmentQuestionPageBreakBefore,
+  questionPoints,
   onChange,
   onReroll,
 }: {
@@ -1233,6 +1234,7 @@ export function TcfExerciseEditor({
   assessment?: 'standard' | 'custom'
   assessmentFormModes?: ExerciseBlock['tcfFormModes']
   assessmentPageBreakAfter?: ExerciseBlock['tcfPageBreakAfter']
+  questionPoints?: ExerciseBlock['tcfQuestionPoints']
   assessmentQuestionPageBreakBefore?: ExerciseBlock['tcfQuestionPageBreakBefore']
   onChange: (patch: EditorPatch) => void
   onReroll?: () => void
@@ -1344,6 +1346,7 @@ export function TcfExerciseEditor({
         tcfFormModes: assessmentFormModes,
         tcfPageBreakAfter: assessmentPageBreakAfter,
         tcfQuestionPageBreakBefore: assessmentQuestionPageBreakBefore,
+        tcfQuestionPoints: questionPoints,
       }) : {}
       onChange({ ...metadata, tcfExercise: current ? checkTcfSupport(current, identified) : identified })
       return

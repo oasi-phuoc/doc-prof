@@ -197,7 +197,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     }, index)
     const next = identifyTcfQuestions(replacement)
     updatePage({ ...keepTcfQuestionSettings(current, next, activeBlock), tcfExercise: next,
-      tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre', tcfQuestionPoints: undefined })
+      tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre',
+      ...(frenchAssessment === 'custom' ? { tcfQuestionPoints: undefined } : {}),
+    })
     return true
   }
   const logisticsDomain = isLogistiqueDomain(activePage.domain)

@@ -644,6 +644,7 @@ export function LibreActivityEditor({
           shownId={activeSheet?.blocks[safeBlockIndex]?.items.find((item) => item.tcfExerciseId)?.tcfExerciseId}
           questionCount={activeBlock.tcfQuestionCount}
           assessment={frenchAssessment ?? undefined}
+          questionPoints={frenchAssessment ? undefined : activeBlock.tcfQuestionPoints}
           assessmentFormModes={activeBlock.tcfFormModes}
           assessmentPageBreakAfter={activeBlock.tcfPageBreakAfter}
           assessmentQuestionPageBreakBefore={activeBlock.tcfQuestionPageBreakBefore}

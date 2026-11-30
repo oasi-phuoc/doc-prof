@@ -57,7 +57,7 @@ export function moveSixCourtsAudio(exercise: Extract<TcfExercise, { type_exercic
   return { ...exercise, questions, support: { ...exercise.support, audios } }
 }
 
-type QuestionSettings = Pick<ExerciseBlock, 'tcfFormModes' | 'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore'>
+type QuestionSettings = Pick<ExerciseBlock, 'tcfFormModes' | 'tcfPageBreakAfter' | 'tcfQuestionPageBreakBefore' | 'tcfQuestionPoints'>
 
 function questionGroups(exercise: TcfExercise): TcfQuestion[][] {
   const { questions } = exercise
@@ -81,8 +81,18 @@ export function keepTcfQuestionSettings(previous: TcfExercise, next: TcfExercise
   const old = before.flat()
   const updated = after.flat()
   const indices = new Map(old.map(({ libreId }, index) => [libreId, index] as const))
-  const { tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore } = settings
+  const { tcfFormModes, tcfPageBreakAfter, tcfQuestionPageBreakBefore, tcfQuestionPoints } = settings
+  const pointsByQuestion = previous.type_exercice !== 'association_images' && previous.type_exercice !== 'images_a_reconnaitre'
+    ? tcfQuestionPoints : undefined
+  const indicesById = new Map(previous.questions.map(({ libreId }, index) => [libreId, index] as const))
   return {
+    ...(pointsByQuestion?.length ? {
+      tcfQuestionPoints: next.questions.map((question) => {
+        const index = indicesById.get(question.libreId)
+        const points = index != null ? pointsByQuestion[index] : undefined
+        return points === undefined ? question.points ?? null : points
+      }),
+    } : {}),
     ...(tcfFormModes ? {
       tcfFormModes: [tcfFormModes[0], ...updated.map((question) => {
         const index = indices.get(question.libreId)

@@ -48,7 +48,7 @@ try {
     }, { version: 1, seed: 42, institutional: {}, evalMode: evaluation, pointsPerQuestion: 1,
       libreMode: false, libreSnapshot: null, printCorrections: false, pages })
     await page.goto('/generateur')
-    if (evaluation) await button(page, 'Page 2').click()
+    if (evaluation && pages.length > 1) await button(page, 'Page 2').click()
     await button(page, 'Mode libre').click()
     return { page, save: async () => {
       await button(page, 'Enregistrer').click()
@@ -88,6 +88,19 @@ try {
   await button(oral.page, 'Page 2').click()
   assert.deepEqual(await values(statements(oral.page)), [bankOrder[0], bankOrder[5]])
   await oral.page.close()
+
+  const independentConfig = config('tcf-csc', 'tcf-co-ex-3', 'tcf-co', {
+    tcfAudioPickMode: 'libre', tcfAudioSlots: [longAudio.audio], tcfQuestionCount: 3, tcfQuestionPoints: [2, 3, 5],
+  })
+  const independent = await open([independentConfig], true)
+  await panel(independent.page).getByText(/^Questions de la banque \(/).click()
+  const independentChecks = questions(independent.page)
+  const firstSelected = await independentChecks.evaluateAll((inputs) => inputs.findIndex((input) => input.checked))
+  await independentChecks.nth(firstSelected).uncheck()
+  const independentSaved = await independent.save()
+  assert.deepEqual(independentSaved.tcfQuestionPoints, [3, 5])
+  assert.deepEqual(resolveTcfExercise(independentSaved, createRng(42)).questions.map(({ points }) => points), [3, 5])
+  await independent.page.close()
 
   const mediumAudio = await openTcf('tcf-co-ex-2', 'tcf-co')
   const slots = panel(mediumAudio.page).locator('.tcf-co-audio-slots').getByRole('combobox')
