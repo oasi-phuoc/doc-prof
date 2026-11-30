@@ -274,6 +274,8 @@ Les sujets standard gardent les quantités et pondérations de leur recette. Le 
 
 `node --test tests/mode-libre/math-assessment.test.mjs` compare les trois tests et vérifie la stabilité des tirages après déplacement. Le parcours `tests/mode-libre/math-assessment-browser.mjs` vérifie sur un TPM que la copie garde son total après enregistrement et que la fiche standard se rouvre avec sa recette initiale. Les requêtes d’enregistrement sont simulées dans Chromium.
 
+Le nouveau tirage d’une question indépendante conserve ses points et son statut de question notée. Dans la copie TPM témoin, un nouveau tirage remplace les nombres d’une comparaison à 3 points en conservant le total de 11 points sur la page de consignes. Une annulation restaure les nombres d’origine et leur corrigé.
+
 ### Copies personnalisées des tests de français
 
 Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de production du catalogue. Les TCF CSC, CFR et B1 suivent chacun le déroulé et les barèmes du niveau de leur banque. Les contrôles d’ordre, de quantité et de notation sont accessibles via **Créer une copie personnalisée** dans le panneau Libre.

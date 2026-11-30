@@ -150,7 +150,12 @@ export function rerollFlatActivity(
     if (!replacement || alreadyPresent(replacement)) return item
     signatures.add(signature(replacement))
     if (replacement.logistiqueSource) sources.add(replacement.logistiqueSource.id)
-    return { ...replacement, libreId: `tirage-${(pageSeed >>> 0).toString(36)}-${(newSeed >>> 0).toString(36)}-${index}` }
+    return {
+      ...replacement,
+      points: item.points,
+      noPoints: item.noPoints,
+      libreId: `tirage-${(pageSeed >>> 0).toString(36)}-${(newSeed >>> 0).toString(36)}-${index}`,
+    }
   })
   if (next.every((item, index) => item === items[index])) return page
   if (right) return setPageBlock(page, blockIndex, {
