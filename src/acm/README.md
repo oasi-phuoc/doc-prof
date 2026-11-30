@@ -28,6 +28,12 @@ Privilégier la vue de dessus pour les tracés, découpes et plis. Passer à une
 
 Pour **Symétrie à compléter**, le bouton **Télécharger le modèle élève (PDF)** ouvre le support à compléter, à imprimer en A4 à taille réelle. Les corrections restent dans les étapes de la fiche. Le champ `studentModelPdf` référence le PDF du modèle dans le même dossier que les visuels de l’activité. [Images et modèles](../../docs/acm/catalogues/symetrie-a-completer.md)
 
+## Vidéos pas à pas
+
+Le bouton **Voir la vidéo** prépare un tutoriel illustré dans le navigateur. La liste du matériel s’affiche en premier, puis chaque étape montre son image et sa consigne à l’écran. Le temps de lecture dépend de la longueur de la consigne. Le lecteur permet de mettre en pause, de passer à une étape et de télécharger la vidéo silencieuse au format WebM. **Lire les consignes** donne aussi accès aux textes et aux descriptions des images.
+
+La vidéo reprend les données de la fiche. Les modifications de texte, d’ordre ou d’image en mode Libre apparaissent à la prochaine ouverture du lecteur. Pour les nouveaux lots, renseigner `steps` et `stepImages` suffit à produire les tutoriels. Les pièces de la fiche gardent leur ordre et leur mise en page à l’impression.
+
 ## Sources d’inspiration
 
 - Pliages traditionnels et gobelet en papier. [Origami Guide](https://origami.guide/howto/origami-step-by-step/), [Japan Society](https://www.japansociety.org.uk/rsn/lessons/resources/RSN-Resources-OrigamiCup.pdf).

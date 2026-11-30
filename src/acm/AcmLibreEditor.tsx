@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ImageField } from '@/tcf/fields'
+import { AcmTutorialButton } from './AcmTutorialButton'
 import type { AcmActivity, AcmStepImage } from './types'
 
 function AddEntry({ label, action, add }: { label: string; action: string; add: (text: string) => void }) {
@@ -110,6 +111,7 @@ export function AcmLibreEditor({ activity, id, fields, writeField, onChange }: {
         <textarea className="libre-line-input is-textarea" rows={2} value={activity.description}
           onChange={(event) => update({ description: event.target.value })} />
       </label>
+      <AcmTutorialButton activity={activity} />
 
       <details className="libre-theory-block">
         <summary>Matériel</summary>

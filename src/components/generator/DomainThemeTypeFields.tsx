@@ -499,6 +499,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   key={`${pageIndex}:${safeBlockIndex}:${activeBlock.topic}`}
                   exerciseType={activeBlock.exerciseType}
                   choices={typeChoices}
+                  showTutorial={!libreMode}
                   onChange={(value) => {
                     const type = exerciseTypeById[value]
                     if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))

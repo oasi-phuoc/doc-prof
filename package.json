@@ -148,6 +148,7 @@
     "test:grammar:pagination:browser": "node tests/grammar/pagination-browser.mjs"
   },
   "dependencies": {
+    "@jsquash/webp": "1.5.0",
     "@tailwindcss/vite": "^4.3.3",
     "jspdf": "^4.2.1",
     "modern-screenshot": "^4.7.0",
