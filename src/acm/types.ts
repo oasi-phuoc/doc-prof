@@ -15,6 +15,7 @@ export type AcmTheme =
   | 'symetrie-a-completer'
   | 'arts-anciens'
   | 'arts-contemporains'
+  | 'carton-recuperation'
 
 export type AcmLevel = 'simple' | 'avance'
 

@@ -20204,5 +20204,1891 @@
         "alt": "L’affiche terminée laisse lire les espaces et la répétition du même geste."
       }
     ]
+  },
+  {
+    "id": "acm-carton-recuperation-tampon-rouleau",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Tampon de rouleau à motif répété",
+    "description": "Transforme un rouleau en tampon. Répète la même empreinte pour créer une frise.",
+    "minutes": 20,
+    "materials": [
+      "Rouleau de carton propre",
+      "Papier usagé",
+      "Peinture à l’eau",
+      "Coupelle de récupération"
+    ],
+    "steps": [
+      "Pince deux côtés du bord du rouleau pour former une feuille.",
+      "Trempe le bord pincé dans une fine couche de peinture.",
+      "Presse le tampon sur la feuille. Soulève-le sans le faire glisser.",
+      "Recommence le geste sur une ligne. Garde le même espace entre les empreintes.",
+      "Ajoute la dernière empreinte et laisse sécher la frise à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-tampon-rouleau/etape-01.webp",
+        "alt": "L’ouverture ovale du rouleau a une pointe de chaque côté."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tampon-rouleau/etape-02.webp",
+        "alt": "Le bord en forme de feuille touche la peinture verte dans une coupelle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tampon-rouleau/etape-03.webp",
+        "alt": "La première empreinte en forme de feuille apparaît sous le tampon soulevé."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tampon-rouleau/etape-04.webp",
+        "alt": "Quatre empreintes vertes se suivent avec des espaces réguliers."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tampon-rouleau/etape-05.webp",
+        "alt": "Les cinq empreintes sèches dessinent une frise de feuilles régulière."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-pot-crayons-deux-rouleaux",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Pot à crayons en rouleaux solidaires",
+    "description": "Fixe deux rouleaux sur une base large pour ranger des crayons.",
+    "minutes": 25,
+    "materials": [
+      "Deux rouleaux de carton propres",
+      "Carton de boîte",
+      "Ruban adhésif",
+      "Bande de papier"
+    ],
+    "steps": [
+      "Pose les deux rouleaux debout sur le carton. Laisse un bord libre tout autour.",
+      "Trace le tour de chaque rouleau. Déplace les rouleaux pour voir les deux ronds.",
+      "Replace les rouleaux sur les ronds. Fixe leur bas au carton avec du ruban.",
+      "Passe une bande de papier autour des deux rouleaux. Fixe les deux bouts ensemble.",
+      "Mets quelques crayons dans le pot. Vérifie que le carton reste bien à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-pot-crayons-deux-rouleaux/etape-01.webp",
+        "alt": "Deux rouleaux occupent le centre d’un socle rectangulaire."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pot-crayons-deux-rouleaux/etape-02.webp",
+        "alt": "Deux contours ronds indiquent où remettre les rouleaux sur la base."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pot-crayons-deux-rouleaux/etape-03.webp",
+        "alt": "De petits rubans tiennent chaque rouleau sur le socle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pot-crayons-deux-rouleaux/etape-04.webp",
+        "alt": "Un bandeau vert maintient côte à côte les deux rouleaux."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pot-crayons-deux-rouleaux/etape-05.webp",
+        "alt": "Des crayons remplissent les deux rouleaux et le socle reste en contact avec la table."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-porte-prenom-chevalet",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Porte-prénom en chevalet",
+    "description": "Plie un rectangle en chevalet. Décore la face qui regarde vers toi.",
+    "minutes": 20,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe un rectangle de carton. Marque la ligne du milieu.",
+      "Aligne la règle sur la ligne. Lève un côté et appuie le pli contre la règle.",
+      "Pose les deux bords sur la table. Écarte-les pour former un chevalet.",
+      "Dessine un motif ou écris ton prénom sur le côté qui te fait face.",
+      "Pousse doucement le chevalet. Resserre un peu les pans s’il glisse."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-porte-prenom-chevalet/etape-01.webp",
+        "alt": "Une ligne pointillée divise le rectangle en deux pans égaux."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-porte-prenom-chevalet/etape-02.webp",
+        "alt": "Un pan se relève le long de la règle, à partir du trait central."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-porte-prenom-chevalet/etape-03.webp",
+        "alt": "Les deux pans se rejoignent en haut et s’appuient sur la table."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-porte-prenom-chevalet/etape-04.webp",
+        "alt": "Un motif coloré est placé au centre de la face avant."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-porte-prenom-chevalet/etape-05.webp",
+        "alt": "La vue de côté montre les deux bords du chevalet en appui sur la table."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-support-image-rouleau",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Support d’image à rainure en rouleau",
+    "description": "Découpe deux fentes dans un rouleau pour y poser une carte debout.",
+    "minutes": 20,
+    "materials": [
+      "Rouleau de carton propre",
+      "Carton fin",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Pose le rouleau à l’horizontale. Marque un trait sur le dessus à chaque extrémité.",
+      "Depuis chaque bord, découpe une petite fente assez large pour le carton fin.",
+      "Découpe une carte avec deux petites pattes en bas. Glisse une patte dans chaque fente.",
+      "Fixe le rouleau sur un socle plat avec du ruban pour qu’il ne roule plus.",
+      "Vérifie de côté que les deux pattes restent dans leurs fentes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-image-rouleau/etape-01.webp",
+        "alt": "Les deux repères s’alignent sur le sommet du rouleau."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-image-rouleau/etape-02.webp",
+        "alt": "Deux fentes ouvertes aux extrémités suivent le même axe sur le rouleau."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-image-rouleau/etape-03.webp",
+        "alt": "Une carte de paysage se tient au-dessus du tube, avec une patte à chaque bout."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-image-rouleau/etape-04.webp",
+        "alt": "Deux morceaux de ruban maintiennent le tube contre un socle en carton."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-image-rouleau/etape-05.webp",
+        "alt": "La vue de biais laisse voir l’ouverture du tube et la patte dans la fente proche."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-range-papier-trois-cases",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Range-papier à trois compartiments",
+    "description": "Sépare une boîte basse en trois cases pour trier de petits papiers.",
+    "minutes": 25,
+    "materials": [
+      "Petite boîte de carton",
+      "Deux chutes de carton",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Ouvre la boîte. Mesure la largeur à l’intérieur, entre les deux côtés.",
+      "Découpe deux bandes à cette largeur. Trace une ligne près d’un grand bord sur chacune.",
+      "Plie le bord des deux bandes pour former un pied.",
+      "Pose les séparateurs dans la boîte. Colle leurs pieds avec du ruban.",
+      "Place une sorte de papier dans chaque case. Vérifie que les séparateurs tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-range-papier-trois-cases/etape-01.webp",
+        "alt": "Une flèche double indique la largeur intérieure à mesurer."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-range-papier-trois-cases/etape-02.webp",
+        "alt": "Deux bandes identiques portent un repère parallèle au bord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-range-papier-trois-cases/etape-03.webp",
+        "alt": "Chaque bande tient sur un pied plié à angle droit."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-range-papier-trois-cases/etape-04.webp",
+        "alt": "Les deux séparateurs partagent la boîte en trois cases."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-range-papier-trois-cases/etape-05.webp",
+        "alt": "Trois couleurs de papier occupent les trois cases séparées."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-marque-place-deux-encoches",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Marque-place à fente par le bord",
+    "description": "Assemble deux morceaux de carton à angle droit pour que le marque-place tienne debout.",
+    "minutes": 20,
+    "materials": [
+      "Chute de carton de boîte",
+      "Crayon",
+      "Règle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine une base large et une silhouette avec un bord droit en bas.",
+      "Découpe les deux pièces en suivant leur contour.",
+      "Découpe une encoche à mi-hauteur de la base depuis le haut. Fais l’autre depuis le bas de la silhouette.",
+      "Glisse les deux encoches l’une dans l’autre. Les pièces se croisent à angle droit.",
+      "Pose le marque-place. Vérifie que les deux pièces touchent la table et ajoute un motif."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-marque-place-deux-encoches/etape-01.webp",
+        "alt": "La base et la forme du marque-place sont tracées sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-marque-place-deux-encoches/etape-02.webp",
+        "alt": "La base rectangulaire et la silhouette sont séparées."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-marque-place-deux-encoches/etape-03.webp",
+        "alt": "Les deux encoches s’ouvrent depuis les bords opposés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-marque-place-deux-encoches/etape-04.webp",
+        "alt": "Les encoches s’emboîtent au centre et maintiennent les pièces perpendiculaires."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-marque-place-deux-encoches/etape-05.webp",
+        "alt": "La silhouette décorée tient sur les deux bords croisés."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-cadre-photo-sur-pied",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Cadre à photo qui tient debout",
+    "description": "Entoure un dessin de quatre bandes. Ajoute un pied au dos pour poser le cadre.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Petit dessin"
+    ],
+    "steps": [
+      "Découpe quatre bandes. Vérifie leur longueur en les posant autour du dessin.",
+      "Pose les bandes sur les bords du dessin. Laisse le centre visible.",
+      "Retourne le cadre. Attache le dessin aux bandes avec du ruban.",
+      "Plie le haut d’une bande pour faire un pied. Fixe le haut du pied au dos.",
+      "Pose le cadre et vérifie que son bord et son pied touchent la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-photo-sur-pied/etape-01.webp",
+        "alt": "Deux bandes longues et deux courtes entourent le dessin de paysage."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-photo-sur-pied/etape-02.webp",
+        "alt": "Les quatre bandes se rejoignent sans couvrir le dessin."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-photo-sur-pied/etape-03.webp",
+        "alt": "Au dos, quatre rubans maintiennent le papier dans le cadre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-photo-sur-pied/etape-04.webp",
+        "alt": "Un pied est fixé par sa partie pliée et forme un angle derrière le cadre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-photo-sur-pied/etape-05.webp",
+        "alt": "Le cadre montre le dessin de face et le pied s’écarte vers l’arrière."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-herisson-anneaux-rouleau",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Hérisson en bandes de rouleau",
+    "description": "Découpe quatre anneaux dans un rouleau et transforme-les en piquants de hérisson.",
+    "minutes": 25,
+    "materials": [
+      "Rouleau de carton propre",
+      "Carton de boîte",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Aplatis le rouleau. Trace quatre traits espacés de la même largeur.",
+      "Découpe quatre anneaux, puis ouvre-les doucement.",
+      "Pince un bout de chaque anneau pour former une pointe.",
+      "Dessine et découpe un hérisson. Colle les anneaux sur son dos, pointes vers l’arrière.",
+      "Laisse sécher à plat. Vérifie que les quatre pointes suivent le même sens."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-herisson-anneaux-rouleau/etape-01.webp",
+        "alt": "Quatre marques traversent le rouleau aplati à intervalles réguliers."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-herisson-anneaux-rouleau/etape-02.webp",
+        "alt": "Quatre anneaux de hauteur égale sont alignés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-herisson-anneaux-rouleau/etape-03.webp",
+        "alt": "Les anneaux ont maintenant une pointe tournée dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-herisson-anneaux-rouleau/etape-04.webp",
+        "alt": "Quatre anneaux à pointe forment le relief au dos de la silhouette."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-herisson-anneaux-rouleau/etape-05.webp",
+        "alt": "Le hérisson terminé porte quatre formes en relief orientées vers sa queue."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-boite-tresors-languette",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Boîte à trésors avec languette rabattue",
+    "description": "Ajoute une languette au couvercle d’une boîte pour le retenir quand tu la fermes.",
+    "minutes": 25,
+    "materials": [
+      "Petite boîte avec couvercle attaché",
+      "Chute de carton",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Ouvre la boîte. Repère la place de la languette au milieu du bord avant.",
+      "Découpe une bande large. Replie une moitié sur l’autre pour renforcer la languette.",
+      "Fixe le haut de la languette sous le couvercle avec du ruban. Le bas reste libre.",
+      "Ferme le couvercle en glissant la languette derrière le bord avant.",
+      "Rouvre la boîte et referme-la doucement. Vérifie que la languette se plie encore."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-tresors-languette/etape-01.webp",
+        "alt": "Le milieu du bord avant est repéré pendant que le couvercle est ouvert."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-tresors-languette/etape-02.webp",
+        "alt": "Le carton est doublé au niveau du pli de la languette."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-tresors-languette/etape-03.webp",
+        "alt": "Le ruban maintient la partie supérieure de la languette au bord du couvercle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-tresors-languette/etape-04.webp",
+        "alt": "La languette entre dans la boîte et le couvercle repose sur le bord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-tresors-languette/etape-05.webp",
+        "alt": "La boîte entrouverte laisse voir la languette à l’intérieur du bord avant."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-plateau-tri-rebords",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Plateau de tri à rebords pliés",
+    "description": "Transforme un carton plat en plateau pour trier de petites pièces.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe un grand rectangle. Trace à deux doigts de chaque bord le fond du plateau.",
+      "Dans les quatre coins, coupe un trait depuis le bord jusqu’à la ligne du fond.",
+      "Relève un bord et replie ses deux petits rabats vers l’intérieur.",
+      "Relève les trois autres bords. Attache les coins avec du ruban.",
+      "Pose deux sortes de papiers dans le plateau. Vérifie que les coins restent fermés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-plateau-tri-rebords/etape-01.webp",
+        "alt": "Quatre lignes pointillées dessinent le fond au milieu du carton."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-plateau-tri-rebords/etape-02.webp",
+        "alt": "Quatre petites fentes libèrent les rabats des coins."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-plateau-tri-rebords/etape-03.webp",
+        "alt": "Le premier bord se redresse et ses rabats pointent vers le plateau."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-plateau-tri-rebords/etape-04.webp",
+        "alt": "Les quatre bords tiennent et les rubans ferment les coins."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-plateau-tri-rebords/etape-05.webp",
+        "alt": "Deux groupes de chutes de papier occupent le plateau qui tient à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-bateau-boite-a-oeufs",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Bateau de carton pour objets légers",
+    "description": "Fais un petit bateau de table dans une alvéole de boîte à œufs.",
+    "minutes": 25,
+    "materials": [
+      "Boîte à œufs propre",
+      "Carton fin",
+      "Papier usagé",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Petit bouchon"
+    ],
+    "steps": [
+      "Découpe une alvéole au bord de la boîte à œufs. Pose-la sur la table.",
+      "Plie deux petites pattes au bas du mât. Essaie de le poser dans la coque.",
+      "Découpe un triangle en papier. Attache un côté de la voile au mât avec du ruban.",
+      "Colle les deux pattes au fond de l’alvéole. Redresse le mât si besoin.",
+      "Pose un petit bouchon dans la coque. Vérifie que le bateau reste debout sur la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-bateau-boite-a-oeufs/etape-01.webp",
+        "alt": "Une seule alvéole forme la coque, avec son fond en appui sur la table."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-bateau-boite-a-oeufs/etape-02.webp",
+        "alt": "Le mât en carton repose sur deux pattes au fond de l’alvéole."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-bateau-boite-a-oeufs/etape-03.webp",
+        "alt": "La voile triangulaire est fixée par deux petits morceaux de ruban."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-bateau-boite-a-oeufs/etape-04.webp",
+        "alt": "Deux rubans plus clairs maintiennent les pieds du mât au fond."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-bateau-boite-a-oeufs/etape-05.webp",
+        "alt": "Le bateau porte un bouchon léger et la voile se dresse au-dessus de la coque."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-casier-cartes-incline",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Petit casier incliné pour cartes",
+    "description": "Transforme une boîte de céréales en casier pour tenir quatre petites cartes.",
+    "minutes": 25,
+    "materials": [
+      "Boîte de céréales vide",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Quatre cartes"
+    ],
+    "steps": [
+      "Trace la même ligne en biais sur chaque côté. Relie les traits sur la face avant.",
+      "Enlève le haut de la boîte en suivant les traits. Garde un rebord assez haut à l’avant.",
+      "Découpe deux petites bandes dans les chutes. Colle-les près des coins du fond pour renforcer les bords.",
+      "Glisse deux cartes contre le fond. Leur haut reste visible.",
+      "Glisse les deux autres cartes devant. Vérifie qu’elles restent derrière le rebord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-casier-cartes-incline/etape-01.webp",
+        "alt": "Les traits partent du bas à l’avant et montent vers le dos de la boîte."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-casier-cartes-incline/etape-02.webp",
+        "alt": "La boîte ouverte est haute au fond et basse devant."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-casier-cartes-incline/etape-03.webp",
+        "alt": "Deux bandes claires doublent les bords à l’arrière."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-casier-cartes-incline/etape-04.webp",
+        "alt": "Les deux premières cartes s’appuient sur le dos du casier."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-casier-cartes-incline/etape-05.webp",
+        "alt": "Quatre cartes se voient depuis le devant et le casier reste stable."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-tunnel-demi-rouleau",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Rouleau transformé en tunnel décoratif",
+    "description": "Ouvre un rouleau en deux pour fabriquer un tunnel sur un socle en carton.",
+    "minutes": 20,
+    "materials": [
+      "Rouleau de carton propre",
+      "Carton de boîte",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trace un trait le long du rouleau et un autre à l’opposé. Coupe depuis le bord en suivant le premier trait.",
+      "Suis le deuxième trait pour séparer les deux moitiés. Pose l’une des moitiés comme une voûte.",
+      "Colle trois petites pattes le long de chaque bord du demi-rouleau. Rabats les pattes vers l’extérieur.",
+      "Colle les pattes sur un carton plat. Laisse sécher.",
+      "Regarde à hauteur de table. Vérifie que les deux bouts du tunnel sont ouverts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-tunnel-demi-rouleau/etape-01.webp",
+        "alt": "Le trait de coupe est visible le long du tube et s’ouvre au bord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tunnel-demi-rouleau/etape-02.webp",
+        "alt": "Le rouleau est séparé en deux arcs de même taille."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tunnel-demi-rouleau/etape-03.webp",
+        "alt": "Les pattes des deux côtés sont prêtes à coller sur le socle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tunnel-demi-rouleau/etape-04.webp",
+        "alt": "Les six pattes fixent la voûte au carton sans fermer le passage."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tunnel-demi-rouleau/etape-05.webp",
+        "alt": "La vue de côté montre tout le passage sous la voûte."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-boites-empilables-renfort",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Boîtes empilables à bord renforcé",
+    "description": "Renforce la boîte du bas pour que la deuxième boîte puisse se poser et se retirer facilement.",
+    "minutes": 25,
+    "materials": [
+      "Deux petites boîtes de tailles proches",
+      "Chutes de carton",
+      "Ruban adhésif",
+      "Règle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Essaie de poser une boîte vide sur l’autre. Choisis la plus large pour le bas.",
+      "Mesure les quatre bords de la boîte du bas. Repère le niveau où va reposer la boîte du dessus.",
+      "Découpe quatre bandes à la longueur des bords de la boîte.",
+      "Fixe les bandes à l’extérieur. Laisse-les dépasser un peu vers le haut pour guider l’autre boîte.",
+      "Pose la deuxième boîte entre les bandes. Soulève-la bien droit pour vérifier qu’elle ne coince pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-boites-empilables-renfort/etape-01.webp",
+        "alt": "Deux boîtes de dimensions proches sont posées côte à côte."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boites-empilables-renfort/etape-02.webp",
+        "alt": "Une règle longe un petit côté et un repère indique le bord supérieur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boites-empilables-renfort/etape-03.webp",
+        "alt": "Deux bandes longues et deux courtes entourent la boîte du bas."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boites-empilables-renfort/etape-04.webp",
+        "alt": "Les quatre bandes renforcent les bords et dépassent au-dessus."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boites-empilables-renfort/etape-05.webp",
+        "alt": "La boîte verte repose sur les bords et peut être retirée vers le haut."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-enseigne-deux-pieds",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Petite enseigne avec deux pieds",
+    "description": "Fais tenir une petite enseigne avec deux pieds pareils.",
+    "minutes": 25,
+    "materials": [
+      "Carton fin",
+      "Crayon",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Trace la plaque de l’enseigne et deux petits rectangles pour les pieds. Marque le milieu de chaque pied.",
+      "Découpe les trois pièces. Plie le premier pied à angle droit sur le trait.",
+      "Plie le deuxième pied comme le premier. Pose-les côte à côte pour comparer.",
+      "Fixe les deux pieds derrière la plaque. Laisse une partie à plat sur la table.",
+      "Décore la face avant. Vérifie que les deux pieds touchent la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-enseigne-deux-pieds/etape-01.webp",
+        "alt": "Deux rectangles identiques portent le même repère de pli."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-enseigne-deux-pieds/etape-02.webp",
+        "alt": "Le pied de gauche est plié et le deuxième reste à plat."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-enseigne-deux-pieds/etape-03.webp",
+        "alt": "Les deux pieds forment le même angle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-enseigne-deux-pieds/etape-04.webp",
+        "alt": "Deux rubans maintiennent les parties verticales contre le dos de l’enseigne."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-enseigne-deux-pieds/etape-05.webp",
+        "alt": "L’enseigne décorée tient avec deux appuis au dos."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-rangements-trois-tiroirs",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Rangée de tiroirs en boîtes d’allumettes vides",
+    "description": "Assemble trois petites boîtes à tiroir. Donne une tirette différente à chaque tiroir.",
+    "minutes": 25,
+    "materials": [
+      "Trois petites boîtes à tiroir en carton, propres et vides",
+      "Ruban adhésif",
+      "Chutes de papier",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Pose les trois boîtes côte à côte. Tourne les ouvertures vers toi.",
+      "Retourne les boîtes. Colle du ruban sur les dos pour relier les enveloppes extérieures.",
+      "Fixe un morceau de papier plié devant chaque tiroir pour faire une tirette.",
+      "Tire le tiroir du milieu. Vérifie que ceux des côtés restent fermés.",
+      "Essaie les deux autres tiroirs chacun à leur tour. Vérifie que les boîtes tiennent ensemble."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangements-trois-tiroirs/etape-01.webp",
+        "alt": "Les trois tiroirs sont alignés dans le même sens."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangements-trois-tiroirs/etape-02.webp",
+        "alt": "Une bande de ruban relie les trois boîtes au dos."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangements-trois-tiroirs/etape-03.webp",
+        "alt": "Chaque face avant porte sa propre tirette."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangements-trois-tiroirs/etape-04.webp",
+        "alt": "Le tiroir du milieu est sorti à moitié et les deux autres restent en place."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangements-trois-tiroirs/etape-05.webp",
+        "alt": "Le tiroir de gauche est ouvert et les trois tirettes ont des couleurs différentes."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-chevalet-dessin-triangles",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Chevalet pliant pour petit carton à dessin",
+    "description": "Deux triangles soutiennent un petit dessin et un rebord l’empêche de glisser.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Ciseaux",
+      "Règle",
+      "Crayon",
+      "Ruban adhésif",
+      "Petit carton à dessin"
+    ],
+    "steps": [
+      "Découpe deux triangles pareils. Découpe une longue bande pour le rebord.",
+      "Plie un bord de la bande vers le haut. Fixe le premier triangle à l’autre bord avec du ruban.",
+      "Fixe le deuxième triangle en face du premier. Vérifie que les deux penchent dans le même sens.",
+      "Pose le dessin contre les triangles. Laisse-le reposer sur le rebord.",
+      "Regarde de côté. Vérifie que les triangles et la bande touchent la table."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-chevalet-dessin-triangles/etape-01.webp",
+        "alt": "Deux triangles identiques et une bande sont posés à plat."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-chevalet-dessin-triangles/etape-02.webp",
+        "alt": "Le premier triangle tient debout derrière le rebord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-chevalet-dessin-triangles/etape-03.webp",
+        "alt": "Les deux triangles sont parallèles, de part et d’autre du rebord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-chevalet-dessin-triangles/etape-04.webp",
+        "alt": "Le dessin s’appuie sur les deux triangles et reste derrière le rebord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-chevalet-dessin-triangles/etape-05.webp",
+        "alt": "La vue de biais montre le rebord, le dessin et au moins un triangle posé à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-ruche-anneaux",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Relief de ruche avec anneaux de rouleau",
+    "description": "Assemble six anneaux de carton comme les cellules d’une ruche.",
+    "minutes": 25,
+    "materials": [
+      "Deux rouleaux propres",
+      "Ciseaux",
+      "Carton de boîte",
+      "Règle",
+      "Crayon",
+      "Colle"
+    ],
+    "steps": [
+      "Aplatis un rouleau. Trace des repères à intervalles égaux. Recommence sur le second si tu manques de place.",
+      "Découpe six anneaux. Rouvre-les et pince de petits plis pour leur donner des côtés plats.",
+      "Colle trois anneaux en ligne sur un socle. Fais toucher leurs côtés.",
+      "Décale la deuxième ligne d’un demi-anneau. Colle les trois autres dans les creux.",
+      "Laisse sécher. Observe la ruche du dessus pour bien voir les ouvertures."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-ruche-anneaux/etape-01.webp",
+        "alt": "Des traits régulièrement espacés traversent le rouleau aplati."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-ruche-anneaux/etape-02.webp",
+        "alt": "Six anneaux de même hauteur sont posés en deux rangées."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-ruche-anneaux/etape-03.webp",
+        "alt": "Les trois premières cellules se touchent sur la même ligne."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-ruche-anneaux/etape-04.webp",
+        "alt": "La deuxième ligne est décalée pour que les cellules se touchent."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-ruche-anneaux/etape-05.webp",
+        "alt": "Les six cellules sèches restent ouvertes sur le socle."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-panneau-pictogramme-coulissant",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Panneau de pictogramme à glisser",
+    "description": "Fabrique un panneau où une image peut coulisser entre deux bandes de carton.",
+    "minutes": 25,
+    "materials": [
+      "Carton de boîte",
+      "Deux bandes de carton",
+      "Chutes de papier",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Plie chaque bande deux fois dans la longueur. La forme en U retient le bord de l’image.",
+      "Pose la carte sur le support. Trace deux lignes parallèles le long de ses bords.",
+      "Fixe les deux rails sur les repères. Ferme le bas avec une petite bande et laisse le haut ouvert.",
+      "Dessine un pictogramme. Glisse la carte par le haut entre les deux rails.",
+      "Fais descendre la carte jusqu’au bas. Retire-la pour vérifier qu’elle coulisse bien."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-panneau-pictogramme-coulissant/etape-01.webp",
+        "alt": "Les deux bandes pliées ont une rainure ouverte sur le côté."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-panneau-pictogramme-coulissant/etape-02.webp",
+        "alt": "Deux repères indiquent où placer les rails de part et d’autre de la carte."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-panneau-pictogramme-coulissant/etape-03.webp",
+        "alt": "Les deux rails sont en face et une bande ferme le bas du passage."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-panneau-pictogramme-coulissant/etape-04.webp",
+        "alt": "La carte commence à entrer entre les deux rails."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-panneau-pictogramme-coulissant/etape-05.webp",
+        "alt": "Le pictogramme bleu occupe la fenêtre et les deux bords sont retenus."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-rangement-gommes-croix",
+    "theme": "carton-recuperation",
+    "level": "simple",
+    "title": "Cadre de rangement pour gommes",
+    "description": "Emboîte deux bandes en croix pour obtenir quatre petites cases.",
+    "minutes": 25,
+    "materials": [
+      "Plateau de boîte",
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Gommes"
+    ],
+    "steps": [
+      "Mesure l’intérieur du plateau. Découpe une bande pour la largeur et une pour la longueur.",
+      "Au milieu de la première bande, coupe une fente du haut jusqu’à mi-hauteur.",
+      "Sur l’autre bande, coupe la même fente depuis le bas.",
+      "Croise les bandes en glissant les fentes l’une dans l’autre. Pose la croix dans le plateau.",
+      "Range une petite gomme dans chaque case. Vérifie que la croix ne se soulève pas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-gommes-croix/etape-01.webp",
+        "alt": "Deux bandes de longueurs différentes ont la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-gommes-croix/etape-02.webp",
+        "alt": "Une encoche descend jusqu’au milieu de la bande longue."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-gommes-croix/etape-03.webp",
+        "alt": "La seconde encoche s’ouvre dans le sens opposé."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-gommes-croix/etape-04.webp",
+        "alt": "La croix entre dans le plateau et forme quatre cases."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-gommes-croix/etape-05.webp",
+        "alt": "Quatre gommes occupent quatre cases séparées par des bandes à plat au fond."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-pont-miniature-plie",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Pont miniature en carton plié",
+    "description": "Compare un tablier plat et un tablier plié avec les mêmes appuis et les mêmes bouchons.",
+    "minutes": 40,
+    "materials": [
+      "Carton fin de boîte",
+      "Deux rouleaux propres",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Trois bouchons"
+    ],
+    "steps": [
+      "Mets deux rouleaux debout. Mesure la distance entre eux.",
+      "Pose une bande de carton à plat sur les rouleaux. Mets trois bouchons au milieu et observe si la bande se creuse.",
+      "Enlève les bouchons. Relève les deux bords longs du carton sur la même largeur pour former un U.",
+      "Replace les deux rouleaux à la même distance. Aligne-les sur une ligne droite.",
+      "Pose le tablier plié sur les rouleaux. Fixe ses extrémités avec du ruban.",
+      "Remets les trois bouchons au milieu. Compare la courbe du carton avec le premier essai."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-01.webp",
+        "alt": "La règle et une flèche repèrent l’écart entre les deux appuis."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-02.webp",
+        "alt": "Le tablier plat se courbe sous les trois bouchons."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-03.webp",
+        "alt": "Les deux côtés du tablier se redressent de la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-04.webp",
+        "alt": "Les deux rouleaux sont alignés et à la distance du premier essai."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-05.webp",
+        "alt": "Les deux extrémités du tablier plié reposent sur les rouleaux."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-miniature-plie/etape-06.webp",
+        "alt": "Le tablier plié retient les mêmes bouchons avec moins de déformation."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-abri-demontable-encoches",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Abri miniature démontable à encoches",
+    "description": "Monte un petit abri en emboîtant le sol, les deux parois et le toit.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace deux parois identiques. Ajoute un pied au milieu en bas et deux petites pattes en haut.",
+      "Découpe les parois. Dans la base, ouvre une fente de chaque côté, à la taille des pieds.",
+      "Glisse les pieds dans les fentes de la base. Compare la tenue des deux parois.",
+      "Ajuste les fentes si elles serrent. Les deux pieds doivent toucher la table.",
+      "Découpe un toit plat. Fais de petites fentes sur ses bords en face des pattes. Pose le toit sur les parois.",
+      "Vérifie que le toit est horizontal et que les parois restent droites.",
+      "Soulève le toit. Fais sortir les parois de la base pour ranger les quatre pièces à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-01.webp",
+        "alt": "Les contours des deux parois montrent les pieds et les pattes du toit."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-02.webp",
+        "alt": "Les deux fentes du sol s’ouvrent depuis les bords opposés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-03.webp",
+        "alt": "Une paroi est en place et l’autre descend dans sa fente."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-04.webp",
+        "alt": "Les deux parois sont droites et leur pied reste engagé dans la base."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-05.webp",
+        "alt": "Les quatre pattes du haut s’alignent avec les fentes du toit."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-06.webp",
+        "alt": "L’abri terminé tient avec son toit au-dessus de l’espace ouvert."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-abri-demontable-encoches/etape-07.webp",
+        "alt": "Le toit, les deux parois et la base sont séparés."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-tabouret-maquette-entretoise",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Tabouret miniature à entretoise",
+    "description": "Construis une maquette de tabouret et relie ses deux pieds pour garder le même écart.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Gomme légère"
+    ],
+    "steps": [
+      "Trace deux grands rectangles de même taille. Prévois une deuxième épaisseur pour chaque pied.",
+      "Double le carton de chaque pied et fixe les couches avec du ruban.",
+      "Coupe une fente au bas de chaque pied. Prépare une traverse avec deux fentes depuis le haut.",
+      "Assemble les pieds avec la traverse. Vérifie que les trois pièces touchent la table.",
+      "Pose le dessus du tabouret. Rabats deux petites pattes contre les pieds et fixe-les.",
+      "Pose une gomme sur la maquette. Observe si un pied bouge et resserre-le si besoin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-01.webp",
+        "alt": "Les deux gabarits identiques sont tracés sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-02.webp",
+        "alt": "Les deux pieds ont la même épaisseur et restent plats."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-03.webp",
+        "alt": "Les encoches des pieds s’ouvrent vers le bas et celles de la traverse vers le haut."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-04.webp",
+        "alt": "La traverse joint les deux pieds et maintient leur écart."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-05.webp",
+        "alt": "Les deux pattes du dessus s’appuient contre les pieds."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tabouret-maquette-entretoise/etape-06.webp",
+        "alt": "La maquette basse tient une gomme et ses deux pieds restent droits."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-tiroir-coulissant-butee",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Tiroir coulissant et butée de carton",
+    "description": "Ajoute deux petits arrêts en carton pour retenir un tiroir même quand il est presque sorti.",
+    "minutes": 45,
+    "materials": [
+      "Petite boîte",
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Ouvre le devant de la boîte. Mesure l’espace entre les parois pour préparer le tiroir.",
+      "Trace et découpe un tiroir un peu plus étroit. Relève les bords et fixe les coins.",
+      "Glisse le tiroir vide dans la boîte. Ajuste les bords s’il frotte.",
+      "Fixe une patte sous le haut de la boîte, près de l’ouverture. Fixe une patte en face sur le fond du tiroir, à l’arrière.",
+      "Fais entrer le tiroir en soulevant la patte du haut. Ajoute une tirette à l’avant.",
+      "Soutiens le tiroir par-dessous et tire doucement. Les deux pattes le retiennent avant qu’il sorte complètement."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-01.webp",
+        "alt": "Une flèche double indique la largeur du logement ouvert."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-02.webp",
+        "alt": "Les lignes montrent le fond du tiroir et les quatre bords à relever."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-03.webp",
+        "alt": "Le tiroir s’engage dans le logement avec un peu de place des deux côtés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-04.webp",
+        "alt": "Les deux petites pattes roses se rencontreront quand le tiroir sera tiré."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-05.webp",
+        "alt": "Une tirette bleue est fixée sur le devant du tiroir."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tiroir-coulissant-butee/etape-06.webp",
+        "alt": "Le tiroir reste retenu juste avant de quitter son logement."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-passerelle-accordeon",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Passerelle miniature à garde-corps pliés",
+    "description": "Ajoute des côtés pliés en accordéon à une passerelle miniature sur quatre appuis.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Rouleaux de carton propres",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Bouchon"
+    ],
+    "steps": [
+      "Découpe quatre anneaux de même hauteur dans des rouleaux. Mets deux anneaux à chaque bout.",
+      "Découpe le tablier. Relève un petit bord de chaque côté pour le rendre plus rigide.",
+      "Sur une bande, marque des traits à intervalles égaux. Plie sur les traits en alternant un sens puis l’autre.",
+      "Plie une seconde bande de la même façon. Compare la longueur des deux bandes pliées.",
+      "Pose le tablier sur les appuis. Fixe les bandes de chaque côté avec de petits rubans.",
+      "Pose un bouchon au milieu du passage. Vérifie que les quatre appuis restent en place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-01.webp",
+        "alt": "Deux paires d’appuis sont alignées de part et d’autre du passage."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-02.webp",
+        "alt": "Le tablier présente deux petits plis le long des grands côtés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-03.webp",
+        "alt": "La première bande forme des plis réguliers en accordéon."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-04.webp",
+        "alt": "Les deux garde-corps ont le même nombre de plis et la même longueur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-05.webp",
+        "alt": "Les deux garde-corps suivent les bords du tablier."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-passerelle-accordeon/etape-06.webp",
+        "alt": "Le bouchon tient entre les garde-corps sur la passerelle."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-voiture-essieux-libres",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Voiture de carton à essieux libres",
+    "description": "Fais rouler une voiture avec des axes qui tournent librement dans deux tubes de papier.",
+    "minutes": 50,
+    "materials": [
+      "Carton de récupération",
+      "Papier usagé",
+      "Règle",
+      "Ciseaux",
+      "Crayon",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe le fond de la voiture. Trace deux lignes parallèles en travers pour placer les axes.",
+      "Roule deux petits tubes de papier. Fixe un tube sur chaque ligne, sous le châssis.",
+      "Roule deux axes de papier plus fins que les tubes. Glisse-les dedans et laisse dépasser les bouts.",
+      "Découpe quatre roues. Fais un trou au centre et fixe chaque roue au bout d’un axe. Garde un espace près du tube.",
+      "Soulève la voiture. Tourne chaque paire de roues pour vérifier qu’elle tourne sans frotter.",
+      "Retourne la voiture. Pousse-la sur la table. Ajuste un tube si elle dévie. Tu peux ajouter une caisse en carton."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-01.webp",
+        "alt": "Deux lignes rouges traversent le châssis à la même distance des extrémités."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-02.webp",
+        "alt": "Deux tubes vides sont fixés sous le carton dans la même direction."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-03.webp",
+        "alt": "Les deux axes traversent les tubes et dépassent de chaque côté."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-04.webp",
+        "alt": "Quatre roues sont fixées aux axes et laissent un espace de chaque côté du châssis."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-05.webp",
+        "alt": "Une paire de roues tourne avec son axe sous le châssis soulevé."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-voiture-essieux-libres/etape-06.webp",
+        "alt": "La voiture avance sur ses quatre roues alignées. Une petite caisse est posée dessus."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-escalier-quatre-marches",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Maquette d’escalier à limons jumeaux",
+    "description": "Construis quatre marches sur deux côtés en escalier qui ont exactement le même profil.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Colle"
+    ],
+    "steps": [
+      "Trace quatre marches de même profondeur et de même hauteur. Aide-toi d’une grille.",
+      "Reporte ce profil sur un autre carton en suivant les mêmes repères.",
+      "Découpe les deux profils. Dresse-les parallèles, face à face, pour servir de côtés.",
+      "Découpe quatre rectangles pour les marches. Fixe la première avec deux petites pattes sous les côtés.",
+      "Pose les trois autres marches. Aligne chaque bord sur la marche de son profil.",
+      "Laisse sécher. Regarde de biais et vérifie qu’aucune marche ne penche."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-01.webp",
+        "alt": "Quatre marches s’inscrivent dans des cases de mêmes dimensions."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-02.webp",
+        "alt": "Les deux profils ont les mêmes quatre marches."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-03.webp",
+        "alt": "Les deux côtés se font face et leurs paliers sont à la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-04.webp",
+        "alt": "La première marche relie les deux profils et deux pattes la tiennent."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-05.webp",
+        "alt": "Quatre marches horizontales reposent sur les deux profils."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-escalier-quatre-marches/etape-06.webp",
+        "alt": "Les quatre marches se distinguent sur la maquette posée à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-rangement-modules-carton",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Rangement de bureau en modules emboîtables",
+    "description": "Relie trois boîtes de tailles différentes avec deux attaches que tu peux retirer.",
+    "minutes": 45,
+    "materials": [
+      "Trois petits emballages en carton",
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Cartes"
+    ],
+    "steps": [
+      "Ouvre et taille les trois boîtes. Fais un module bas, un moyen et un haut.",
+      "Pose les modules bord à bord. Sur les parois les plus hautes, marque une encoche à la hauteur du bord voisin.",
+      "Découpe les encoches depuis le haut. Plie une bande en U et glisse-la sur les deux bords à la même hauteur.",
+      "Fais une seconde attache. Relie le module haut au module moyen sur un autre côté.",
+      "Retire les attaches, sépare les modules puis remets-les ensemble.",
+      "Range des cartes légères. Vérifie que tu peux retirer et remettre les attaches."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-01.webp",
+        "alt": "Les trois modules ouverts ont des hauteurs différentes."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-02.webp",
+        "alt": "Deux marques indiquent où descendre les bords de deux parois."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-03.webp",
+        "alt": "Une bande verte relie le module bas au module moyen."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-04.webp",
+        "alt": "Une bande rose relie deux modules perpendiculaires au premier assemblage."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-05.webp",
+        "alt": "Les deux attaches sont sorties et les trois modules restent intacts."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rangement-modules-carton/etape-06.webp",
+        "alt": "Les trois boîtes assemblées contiennent des cartes à leur hauteur."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-double-plancher-profiles-u",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Double plancher sur profilés pliés",
+    "description": "Relie deux planchers avec trois renforts pliés en U et observe leur tranche.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Trois bouchons"
+    ],
+    "steps": [
+      "Découpe trois bandes de même taille. Trace deux lignes de pli sur chaque bande.",
+      "Relève les bords d’une bande pour former un U. Recommence sur les deux autres.",
+      "Pose les trois renforts côte à côte. Laisse le même espace entre eux.",
+      "Fixe leur fond sur une première plaque de carton.",
+      "Pose et fixe une seconde plaque sur le haut des renforts.",
+      "Pose trois bouchons sur le dessus. Regarde par le côté ouvert pour vérifier que les trois renforts tiennent."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-01.webp",
+        "alt": "Chaque bande présente les mêmes deux repères parallèles."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-02.webp",
+        "alt": "Le premier renfort a un fond plat entre deux côtés droits."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-03.webp",
+        "alt": "Les trois U sont parallèles et régulièrement espacés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-04.webp",
+        "alt": "Le plancher du bas retient les trois renforts."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-05.webp",
+        "alt": "Le plancher du haut s’aligne sur les trois profils."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-double-plancher-profiles-u/etape-06.webp",
+        "alt": "La tranche ouverte montre les trois U entre les deux planchers."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-tour-croix-demontables",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Tour basse à croix démontables",
+    "description": "Monte deux parois en croix, puis ajoute un pied et un dessus que tu peux retirer.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace deux parois pareilles. Marque les encoches au milieu et de petites pattes aux coins du haut.",
+      "Découpe une encoche depuis le haut et l’autre depuis le bas. Arrête chaque coupe à la moitié de la hauteur.",
+      "Glisse les deux pièces l’une dans l’autre. Vérifie que la croix tient à plat.",
+      "Découpe un pied en croix et un plateau. Fais quatre petites fentes autour du plateau pour les pattes des parois.",
+      "Pose les parois sur le pied. Engage leurs quatre pattes dans les fentes du plateau.",
+      "Pose la tour et regarde de dessus. Vérifie que les quatre appuis du pied restent sous les parois."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-01.webp",
+        "alt": "Deux profils ont des encoches centrées et des repères aux extrémités."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-02.webp",
+        "alt": "Les deux encoches ont la même profondeur et s’ouvrent sur des bords opposés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-03.webp",
+        "alt": "Les deux parois perpendiculaires se rejoignent au milieu."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-04.webp",
+        "alt": "Le pied et le dessus sont prêts, avec quatre encoches sur le dessus."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-05.webp",
+        "alt": "Le plateau s’aligne avec les coins des parois en croix."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-tour-croix-demontables/etape-06.webp",
+        "alt": "Les bras du pied et les coins du dessus suivent les deux axes des parois."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-boite-livre-charniere-papier",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Boîte-livre à charnière de papier",
+    "description": "Assemble une boîte et un couvercle avec une bande de papier qui se plie comme un livre.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier de brouillon",
+      "Colle",
+      "Ciseaux",
+      "Règle",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le fond et quatre bords sur un même carton. Laisse un rabat à chaque coin.",
+      "Découpe et relève les bords. Colle les quatre coins et laisse sécher.",
+      "Découpe un couvercle de la même taille que le fond de la boîte.",
+      "Colle la moitié d’une bande de papier sur la boîte et l’autre moitié sur son couvercle. Laisse un petit jour entre les deux.",
+      "Quand la colle est sèche, ouvre puis ferme doucement le couvercle.",
+      "Laisse la boîte ouverte à angle droit. Vérifie que le papier reste collé sur les deux pièces."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-01.webp",
+        "alt": "Le fond est entouré de quatre bords à plier."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-02.webp",
+        "alt": "Les quatre côtés de la boîte sont relevés et fixés."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-03.webp",
+        "alt": "Le couvercle plat est posé à côté de la boîte de mêmes dimensions."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-04.webp",
+        "alt": "La bande claire traverse la jonction et peut se plier dans l’espace libre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-05.webp",
+        "alt": "Le couvercle pivote autour de la bande de papier."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-livre-charniere-papier/etape-06.webp",
+        "alt": "La boîte est ouverte et la charnière relie toujours le couvercle et le bord."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-cadre-profond-dessin-amovible",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Cadre profond avec fenêtre remplaçable",
+    "description": "Construis un cadre où tu peux remplacer le dessin en le glissant par le haut.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Papier usagé",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Deux dessins"
+    ],
+    "steps": [
+      "Assemble quatre bandes de carton. Laisse une grande fenêtre au milieu.",
+      "Plie deux bandes pour faire deux cales de même épaisseur.",
+      "Fixe les cales au dos, sur les deux côtés. Garde tout le bord du haut ouvert.",
+      "Ajoute un panneau derrière les cales. Fixe le bas et les côtés avec du ruban.",
+      "Glisse un premier dessin dans l’ouverture. Pousse-le jusqu’en bas.",
+      "Retire le premier dessin. Glisse un autre dessin à sa place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-01.webp",
+        "alt": "Le cadre avant est assemblé et la fenêtre est libre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-02.webp",
+        "alt": "Les deux cales pliées ont la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-03.webp",
+        "alt": "Les deux cales délimitent un passage pour la feuille."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-04.webp",
+        "alt": "Le panneau arrière ferme le dos et laisse le haut accessible."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-05.webp",
+        "alt": "Le paysage descend derrière la fenêtre du cadre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadre-profond-dessin-amovible/etape-06.webp",
+        "alt": "Un nouveau dessin apparaît dans le cadre et le premier est posé à côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-cabane-toit-amovible",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Cabane à toit à deux pentes amovible",
+    "description": "Fabrique une cabane avec un toit plié que tu peux soulever et remettre.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Crayon",
+      "Règle",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Trace deux pignons pareils, avec une pointe à la même hauteur. Découpe une entrée sur l’un des deux.",
+      "Dresse les pignons aux deux bouts de la base. Relie-les avec deux murs de même hauteur.",
+      "Découpe le rectangle du toit. Marque le milieu et plie-le le long de la règle.",
+      "Retourne le toit. Fixe deux petites pattes sous le toit, juste à l’intérieur des pignons.",
+      "Pose le toit. Soulève-le par les bords pour vérifier que les murs restent en place.",
+      "Remets le toit. Vérifie que le pli suit les pointes et que les deux côtés dépassent autant."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-01.webp",
+        "alt": "Le milieu des deux pignons sert à placer les pointes au même niveau."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-02.webp",
+        "alt": "Les deux murs réunissent les pignons et laissent l’entrée ouverte."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-03.webp",
+        "alt": "Deux pans de la même largeur se rejoignent au pli."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-04.webp",
+        "alt": "Deux arrêts sont fixés à l’intérieur du toit et empêchent le glissement."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-05.webp",
+        "alt": "Le toit peut monter tout droit sans entraîner les murs."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cabane-toit-amovible/etape-06.webp",
+        "alt": "Le toit terminé repose sur les deux pignons et dépasse des deux côtés."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-cadran-aiguille-quatre-crans",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Cadran de carton à aiguille et cran",
+    "description": "Fabrique une aiguille qui pivote et s’arrête dans quatre crans sur le bord d’un cadran.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Crayon",
+      "Règle",
+      "Ciseaux",
+      "Attache parisienne"
+    ],
+    "steps": [
+      "Trace un disque. Marque le centre et quatre positions à la même distance les unes des autres.",
+      "Depuis le bord, découpe un petit V à chaque repère.",
+      "Découpe une aiguille qui atteint le bord. Garde un petit bout à plier près de sa pointe.",
+      "Fixe l’aiguille au centre avec une attache parisienne. Laisse-la assez libre pour qu’elle tourne.",
+      "Tourne l’aiguille vers un cran. Plie sa petite patte pour qu’elle entre dans le cran.",
+      "Soulève la patte, tourne l’aiguille et pose-la dans le cran opposé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-01.webp",
+        "alt": "Les quatre repères sont répartis autour du disque."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-02.webp",
+        "alt": "Quatre petites encoches en V s’ouvrent sur le bord du disque."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-03.webp",
+        "alt": "L’aiguille séparée porte une petite patte près de son extrémité."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-04.webp",
+        "alt": "L’attache tient l’aiguille au centre du disque."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-05.webp",
+        "alt": "La pointe et sa patte arrivent au premier cran du bord."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-cadran-aiguille-quatre-crans/etape-06.webp",
+        "alt": "L’aiguille atteint le cran opposé sans déplacer le disque."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-stand-miniature-auvent",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Stand miniature à comptoir et auvent",
+    "description": "Construis un petit stand avec un comptoir et un toit incliné au-dessus.",
+    "minutes": 45,
+    "materials": [
+      "Carton de récupération",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Quelques bouchons"
+    ],
+    "steps": [
+      "Découpe un socle, puis deux pieds hauts. Dresse et fixe les pieds à l’arrière du socle.",
+      "Pose deux pieds courts à l’avant. Fixe une plaque dessus pour faire le comptoir.",
+      "Découpe un rectangle pour le toit. Marque le bord arrière qui sera le plus haut.",
+      "Plie deux petites pattes de fixation au même angle. Essaie-les sous le bord arrière du toit.",
+      "Fixe le toit sur les pieds arrière avec les pattes. Laisse l’espace libre devant le comptoir.",
+      "Pose quelques bouchons sur le comptoir. Vérifie que le stand reste à plat et que le toit tient."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-01.webp",
+        "alt": "Deux montants droits se dressent au fond d’une base large."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-02.webp",
+        "alt": "Un comptoir bas s’appuie sur les deux pieds avant."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-03.webp",
+        "alt": "Deux repères montrent où le toit va rejoindre les montants."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-04.webp",
+        "alt": "Deux pattes pliées de la même façon sont prêtes à tenir le toit incliné."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-05.webp",
+        "alt": "L’auvent incliné couvre le comptoir sans fermer le devant."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-stand-miniature-auvent/etape-06.webp",
+        "alt": "La vue de trois quarts montre le comptoir accessible sous le toit."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-rampes-balle-papier",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Rampes de carton pour balle de papier",
+    "description": "Fais descendre une boule de papier sur deux rampes reliées par un virage.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin de récupération",
+      "Papier usagé",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Découpe une longue bande. Relève ses deux bords pour garder la boule sur la piste.",
+      "Pose la rampe sur deux appuis. Mets l’appui du départ plus haut que celui de l’arrivée.",
+      "Place la deuxième rampe plus bas, dans le sens opposé. Fixe ses appuis.",
+      "Relie les deux rampes par une plateforme qui penche vers la plus basse. Ajoute un bord courbe pour guider la boule.",
+      "Froisse une feuille en boule bien ronde. Pose-la en haut de la première rampe et lâche-la.",
+      "Récupère la boule dans un petit bac au bout de la rampe basse. Si elle s’arrête au virage, augmente un peu la pente."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-01.webp",
+        "alt": "Deux bords pliés encadrent la première rampe."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-02.webp",
+        "alt": "La première rampe descend vers la droite."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-03.webp",
+        "alt": "La seconde rampe descend dans l’autre sens."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-04.webp",
+        "alt": "Un virage bordé conduit de la première rampe vers la deuxième."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-05.webp",
+        "alt": "La boule est au départ de la rampe du haut."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-rampes-balle-papier/etape-06.webp",
+        "alt": "La boule est arrivée dans le bac placé sous la fin du parcours."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-classeur-accordeon-trois-poches",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Classeur à volets et accordéon intérieur",
+    "description": "Construis un classeur qui s’ouvre en accordéon et sépare trois groupes de papiers.",
+    "minutes": 45,
+    "materials": [
+      "Carton fin",
+      "Papier de récupération",
+      "Colle",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Cartes"
+    ],
+    "steps": [
+      "Découpe deux couvertures en carton de même taille. Prépare une bande large pour les joindre en bas.",
+      "Plie deux bandes de papier en accordéon. Utilise les mêmes repères pour faire des plis égaux.",
+      "Relie les couvertures en bas. Colle les deux bouts d’un soufflet à l’intérieur du premier côté.",
+      "Colle l’autre soufflet en face. Vérifie que chaque pli se trouve en face du même pli de l’autre côté.",
+      "Colle deux feuilles entre les couvertures, chacune au même pli à gauche et à droite.",
+      "Glisse un papier dans chaque poche. Ouvre le classeur et vérifie que les papiers restent séparés."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-01.webp",
+        "alt": "Deux grands rectangles de carton ont la même taille."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-02.webp",
+        "alt": "Les deux soufflets ont le même nombre de plis."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-03.webp",
+        "alt": "Le premier côté peut s’ouvrir en accordéon."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-04.webp",
+        "alt": "Les deux côtés s’ouvrent avec les mêmes plis, face à face."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-05.webp",
+        "alt": "Deux cloisons en papier séparent trois poches."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-classeur-accordeon-trois-poches/etape-06.webp",
+        "alt": "Trois groupes de papiers sont visibles dans les trois poches."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-support-inclinable-trois-positions",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Support inclinable à trois positions",
+    "description": "Fabrique un support dont le pied peut se placer dans trois positions.",
+    "minutes": 45,
+    "materials": [
+      "Carton de boîte",
+      "Règle",
+      "Ciseaux",
+      "Crayon",
+      "Ruban adhésif",
+      "Petite carte"
+    ],
+    "steps": [
+      "Découpe un socle et un rectangle pour poser le dessin. Le socle doit dépasser vers l’arrière.",
+      "Fixe le bas du rectangle à l’avant du socle avec une bande de ruban. Il doit pouvoir se lever.",
+      "Fixe trois petites bandes à égale distance les unes des autres sur le socle.",
+      "Fixe un pied derrière le rectangle avec du ruban. Laisse-le tourner autour de ce pli.",
+      "Fais reposer le pied contre le premier arrêt. Relâche le support pour vérifier la tenue.",
+      "Essaie aussi les deux autres arrêts. Pose une petite carte et vérifie que le support tient."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-01.webp",
+        "alt": "Le rectangle du support est moins long que le socle."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-02.webp",
+        "alt": "La charnière de ruban laisse le rectangle se relever."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-03.webp",
+        "alt": "Les trois arrêts se succèdent à la même distance."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-04.webp",
+        "alt": "Le pied se replie derrière le support et pivote en haut."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-05.webp",
+        "alt": "Le pied appuie sur l’arrêt le plus proche et tient le support droit."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-support-inclinable-trois-positions/etape-06.webp",
+        "alt": "Le dernier arrêt incline davantage le support et la carte reste en place."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-pont-roulant-tablier-mobile",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Pont roulant à tablier mobile en carton",
+    "description": "Fais coulisser un tablier sur une rive pour ouvrir ou fermer le passage entre deux appuis.",
+    "minutes": 50,
+    "materials": [
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Papier fort"
+    ],
+    "steps": [
+      "Monte deux appuis. Fais une plateforme assez longue d’un côté pour recevoir le tablier tout entier.",
+      "Plie une première bande en U. Fixe-la le long d’un côté de la grande plateforme.",
+      "Fixe la deuxième glissière en face. Mesure l’écart à chaque bout pour qu’elles restent parallèles.",
+      "Découpe le tablier. Glisse-le dans les rails et fixe une petite tirette au-dessus.",
+      "Fais avancer le tablier jusqu’à l’appui d’en face. Marque sa position quand il ferme le passage.",
+      "Ramène le tablier entièrement sur la grande plateforme. Vérifie que le passage est ouvert."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-01.webp",
+        "alt": "Une plateforme longue et une plateforme courte sont séparées par un vide."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-02.webp",
+        "alt": "La première glissière s’ouvre vers le milieu de la plateforme."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-03.webp",
+        "alt": "Les deux glissières laissent le même écart d’un bout à l’autre."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-04.webp",
+        "alt": "Le tablier est guidé par ses bords et porte une tirette."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-05.webp",
+        "alt": "Le tablier joint les deux appuis et son bord arrive au repère."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-pont-roulant-tablier-mobile/etape-06.webp",
+        "alt": "Le tablier reste entre ses rails et le vide entre les appuis est libre."
+      }
+    ]
+  },
+  {
+    "id": "acm-carton-recuperation-boite-modulable-separateurs",
+    "theme": "carton-recuperation",
+    "level": "avance",
+    "title": "Boîte modulable à séparateurs décalés",
+    "description": "Fabrique des cloisons amovibles pour ranger des cartes de tailles différentes.",
+    "minutes": 45,
+    "materials": [
+      "Boîte basse",
+      "Carton fin",
+      "Règle",
+      "Crayon",
+      "Ciseaux",
+      "Ruban adhésif",
+      "Cartes"
+    ],
+    "steps": [
+      "Marque six positions à égale distance sur deux bords opposés. Place les repères face à face.",
+      "Découpe deux bandes. Ouvre six encoches depuis le haut puis fixe les bandes sur les bords.",
+      "Découpe deux grandes cloisons à la largeur de la boîte. Coupe une fente à mi-hauteur au milieu de chacune.",
+      "Glisse les grandes cloisons dans les guides. Prépare une cloison plus courte avec deux fentes en bas pour les relier.",
+      "Déplace les grandes cloisons du même nombre de crans. Remets la petite et essaie de ranger deux tailles de cartes.",
+      "Regarde la boîte du dessus. Vérifie que les trois cloisons sont calées dans leurs fentes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-01.webp",
+        "alt": "Les bords longs de la boîte portent six marques alignées deux par deux."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-02.webp",
+        "alt": "Deux bandes à encoches se font face et servent de guides."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-03.webp",
+        "alt": "Les deux grandes cloisons ont une fente centrale à la même place."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-04.webp",
+        "alt": "La petite cloison s’aligne sur les fentes centrales des deux grandes."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-05.webp",
+        "alt": "Les cloisons changent de place et les cases accueillent des cartes différentes."
+      },
+      {
+        "src": "/lib/images/acm/carton-recuperation-boite-modulable-separateurs/etape-06.webp",
+        "alt": "Les deux grandes cloisons restent dans les guides et la petite les relie."
+      }
+    ]
   }
 ]

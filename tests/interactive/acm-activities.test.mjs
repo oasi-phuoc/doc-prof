@@ -46,7 +46,12 @@ test('ACM exposes at least twenty distinct activities in each expanded theme', (
   }
 })
 
-for (const theme of ['acm-illusions-optiques', 'acm-arts-anciens', 'acm-arts-contemporains']) {
+for (const theme of [
+  'acm-illusions-optiques',
+  'acm-arts-anciens',
+  'acm-arts-contemporains',
+  'acm-carton-recuperation',
+]) {
   test(`${theme} offers twenty activities per level with a distinct image per step`, async () => {
     const activities = catalog.ACM_EXERCISE_TYPES
       .filter(({ topic }) => topic === theme)

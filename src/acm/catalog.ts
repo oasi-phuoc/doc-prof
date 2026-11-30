@@ -22,6 +22,7 @@ export const ACM_TOPICS: Topic[] = [
   { id: 'acm-symetrie-a-completer', label: 'Symétrie à compléter', domain: ACM_DOMAIN },
   { id: 'acm-arts-anciens', label: 'Arts anciens', domain: ACM_DOMAIN },
   { id: 'acm-arts-contemporains', label: 'Arts contemporains', domain: ACM_DOMAIN },
+  { id: 'acm-carton-recuperation', label: 'Créations en carton de récupération', domain: ACM_DOMAIN },
 ]
 
 const acmActivities = activities as AcmActivity[]
