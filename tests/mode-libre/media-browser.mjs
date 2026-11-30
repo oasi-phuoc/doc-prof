@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import AxeBuilder from '@axe-core/playwright'
 import { chromium } from 'playwright'
 
@@ -50,6 +51,51 @@ async function openFromLibrary(page, name) {
   await button(page, 'TPF').click()
   await button(page.getByRole('listitem').filter({ hasText: name }), 'Ouvrir').click()
   await page.waitForURL('**/generateur')
+}
+
+async function pdfPages(page) {
+  const pdf = await page.pdf({ preferCSSPageSize: true })
+  const sheets = execFileSync('pdftotext', ['-layout', '-', '-'], { input: pdf, encoding: 'utf8' }).split('\f')
+  assert.equal(sheets.pop().trim(), '')
+  return sheets.map((sheet) => sheet.trim())
+}
+
+async function verifyPendingCorrection(page) {
+  const questions = page.locator('#activity-editor .tcf-question-editor')
+  await questions.nth(1).getByText('Corrigé à vérifier', { exact: true }).waitFor()
+  assert.equal(await questions.first().getByText('Corrigé à vérifier', { exact: true }).count(), 0)
+  const pending = await pdfPages(page)
+  assert.equal(pending.length, 1, 'Le PDF natif exclut le corrigé en attente de vérification.')
+  assert.match(pending[0], /Écoutez la question 2/)
+
+  await page.evaluate(() => {
+    window.print = () => {
+      document.documentElement.dataset.printedSheets = String(document.querySelectorAll('.print-only-sheets .worksheet-sheet').length)
+    }
+  })
+  const print = button(page, 'Imprimer la fiche et le corrigé')
+  for (const accept of [false, true]) {
+    const pendingDialog = page.waitForEvent('dialog')
+    const click = print.click()
+    const dialog = await pendingDialog
+    const message = dialog.message()
+    await (accept ? dialog.accept() : dialog.dismiss())
+    await click
+    assert.match(message, /corrigé est à vérifier.*fiche élève seule/)
+    if (!accept) assert.equal(await page.locator('html').getAttribute('data-printed-sheets'), null)
+  }
+  await page.locator('html[data-printed-sheets="1"]').waitFor({ state: 'attached' })
+
+  await button(questions.nth(1), 'Confirmer le corrigé').click()
+  await questions.nth(1).getByText('Corrigé à vérifier', { exact: true }).waitFor({ state: 'detached' })
+  const verified = await pdfPages(page)
+  assert.equal(verified.length, 2)
+  assert.equal(verified[0], pending[0])
+  const printSheets = page.locator('.print-only-sheets .worksheet-sheet')
+  assert.equal(await printSheets.first().locator('.tcf-qcm-images li.is-correct').count(), 0)
+  assert.equal(await printSheets.last().locator('.tcf-qcm-images li.is-correct').count(), 2)
+  await print.click()
+  await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
@@ -178,7 +224,6 @@ try {
   await choiceCRow.getByText('Ce fichier ne contient pas une image lisible.', { exact: true }).waitFor()
   assert.equal(await choiceC.getAttribute('src'), imported)
 
-  await button(secondQuestion, 'Confirmer le corrigé').click()
   await button(page, 'Enregistrer').click()
   const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
   if (!teacher) await save.getByRole('textbox', { name: 'Enregistré par', exact: true }).fill('Enseignant Témoin')
@@ -191,6 +236,8 @@ try {
   }
   const questions = saved.pages[0].tcfExercise.questions
   assert.deepEqual(questions.map(({ libreId }) => libreId), ['question-1', 'question-2'])
+  assert(!questions[0].correctionARevoir)
+  assert.equal(questions[1].correctionARevoir, true)
   assert.equal(questions[0].choix[0].image, source)
   assert.deepEqual(questions[1].choix.slice(0, 2).map(({ id, image }) => ({ id, image })), [
     { id: 'b', image: images[1] }, { id: 'a', image: cropped },
@@ -201,9 +248,9 @@ try {
   await shown.nth(1).waitFor()
   assert.equal(await shown.first().getAttribute('src'), images[1])
   assert.equal(await choiceB.nth(1).getAttribute('src'), cropped)
-  const printed = page.locator('.print-only-sheets .tcf-qcm-images img[alt="Choix B"]')
+  const printed = page.locator('.print-only-sheets .worksheet-sheet').first().locator('.tcf-qcm-images img[alt="Choix B"]')
   assert.deepEqual(await printed.evaluateAll((list) => list.map((image) => image.getAttribute('src'))),
-    [images[1], cropped, images[1], cropped])
+    [images[1], cropped])
 
   const otherContext = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
   otherContext.setDefaultTimeout(90_000)
@@ -225,6 +272,7 @@ try {
     await image.evaluate((element) => element.decode())
     assert.equal(await image.getAttribute('src'), expected)
   }
+  await verifyPendingCorrection(reopened)
   await otherContext.close()
   if (teacher) {
     const outsider = await createTeacher()
@@ -254,7 +302,7 @@ try {
     assert.equal(await choiceC.getAttribute('src'), replacement)
     console.log('Worker et D1 locaux : réouverture, droits, limite de taille, refus réseau et récupération du brouillon vérifiés.')
   }
-  console.log('Recadrage, déplacement, import, rejet de fichier, impression et réouverture dans un nouveau contexte vérifiés.')
+  console.log('Recadrage, import et réouverture vérifiés. Le corrigé reste absent du PDF jusqu’à validation.')
 } finally {
   await browser.close()
 }

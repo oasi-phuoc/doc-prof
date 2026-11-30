@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Persistance des images et isolation par compte vérifiées avec le Worker et D1 en local. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Avec le Worker et D1 en local, les recettes vérifient aussi la persistance des images, l’isolation par compte et la réouverture d’un corrigé à vérifier. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -183,6 +183,12 @@ BASE_URL=http://127.0.0.1:3172 LIBRE_MEDIA_WORKER_URL=http://127.0.0.1:8787 \
 ```
 
 La preuve locale couvre la liste des fiches, les droits, le refus de sauvegarde et la reprise exigés par SAVE-04. L’essai avec le service de production et un second appareil physique reste ouvert.
+
+#### Impression après réouverture d’un corrigé à vérifier
+
+La même recette Chromium couvre CHECK-01 et SAVE-05 sur le QCM illustré. Elle enregistre la fiche pendant que le corrigé du deuxième QCM reste à vérifier, puis ouvre la fiche depuis la bibliothèque dans une nouvelle session. L’indication reste liée à la deuxième question. Depuis le bouton d’impression, refuser la fiche élève seule annule la sortie et l’accepter imprime une page. Le PDF généré directement par Chromium contient lui aussi une seule page élève. Après confirmation du corrigé, les deux voies proposent de nouveau le sujet et son corrigé. Le texte de la page élève reste identique et les bonnes réponses sont signalées sur la page corrigée. `pdftotext` (Poppler) vérifie la pagination et le texte des PDF.
+
+Le parcours `tests/mode-libre/layout-browser.mjs` passe sur neuf largeurs en A4 et deux en double A5, avec trois recettes historiques de repérage. Sur la branche de réception à jour de `7e0a344`, l’inventaire `types` compte 5 153 contextes, dont 5 113 générables et raccordés en A4. Les 40 fiches supplémentaires d’illusions optiques d’ACM résolvent le profil des activités manuelles.
 
 `LIBRE_TEST_URL=http://127.0.0.1:3170 node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception performances` mesure trois opérations en Chromium. Le 95ᵉ centile est de 94,93 ms pour la saisie et le corrigé sur une fiche de huit additions, de 601,21 ms pour le recalcul jusqu’à l’image chargée d’une règle graduée, et de 63,18 ms pour la mise à jour et le contrôle de pagination d’un atelier illustré de deux pages. Le focus est conservé sur les 48 saisies. Une exécution précédente avec d’autres tests simultanés a atteint 238,45 ms sur le calcul. La mesure en conditions formateur reste à faire.
 

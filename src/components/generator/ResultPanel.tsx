@@ -654,7 +654,7 @@ export function ResultPanel({
                 </div>
               </div>
             </div>
-            {printCapture ?? renderPrintSheets(includeCorrections)}
+            {printCapture ?? renderPrintSheets(includeCorrections && !correctionsToReview)}
           </section>
 
   )
