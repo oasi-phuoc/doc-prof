@@ -1,0 +1,98 @@
+.acm-tutorial-launch {
+  min-height: 44px;
+}
+
+.acm-tutorial {
+  width: min(790px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 3vw, 24px);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 16px 70px #24193a44;
+}
+
+.acm-tutorial::backdrop {
+  background: #24193a88;
+}
+
+.acm-tutorial-heading,
+.acm-tutorial-actions,
+.acm-tutorial-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acm-tutorial-heading,
+.acm-tutorial-actions {
+  justify-content: space-between;
+}
+
+.acm-tutorial-actions {
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.acm-tutorial-heading h2 {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  overflow-wrap: anywhere;
+}
+
+.acm-tutorial .button,
+.acm-tutorial-select select {
+  min-height: 44px;
+}
+
+.acm-tutorial video {
+  display: block;
+  width: 100%;
+  max-height: min(65dvh, 540px);
+  aspect-ratio: 4 / 3;
+  margin-top: 14px;
+  background: var(--ink);
+  border-radius: 8px;
+}
+
+.acm-tutorial-select select {
+  padding: 0 8px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.acm-tutorial-status progress {
+  width: 100%;
+}
+
+.acm-tutorial-transcript {
+  margin-top: 14px;
+}
+
+.acm-tutorial-transcript summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--purple);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acm-tutorial-transcript li {
+  margin-bottom: 8px;
+}
+
+.acm-tutorial-transcript small {
+  display: block;
+  color: var(--muted);
+}
+
+@media print {
+  .acm-tutorial,
+  .acm-tutorial::backdrop,
+  .acm-tutorial-launch {
+    display: none !important;
+  }
+}

@@ -61,6 +61,12 @@ Les fiches de symétrie demandent aussi un modèle élève imprimable à taille 
 
 Pour l’origami et le carton, une photo du prototype convient si elle permet de mieux distinguer les couches qu’une image générée. Pour les dessins à compléter, préparer le modèle trait par trait avec un axe stable, puis en exporter une version imprimable et les visuels des étapes. Le [guide ACM](../../src/acm/README.md) décrit les formats et les règles de mise en page actuels.
 
+## Tutoriels vidéo
+
+Chaque fiche intégrée ouvre un tutoriel vidéo illustré depuis **Voir la vidéo**. Afficher le matériel et les consignes dans le même ordre que la fiche. Associer chaque consigne à l’image correspondante et reprendre les flèches de pliage. Prévoir un temps de lecture adapté à la longueur du texte. Le tutoriel est silencieux et se télécharge en WebM.
+
+Vérifier le passage d’une étape à l’autre depuis le lecteur, la pause et le téléchargement. Ouvrir le tutoriel après avoir modifié une fiche en mode Libre et contrôler que les étapes reflètent la fiche affichée. Imprimer la fiche pour vérifier que la présentation reste lisible. [Guide d’utilisation des vidéos](../../src/acm/README.md#vidéos-pas-à-pas)
+
 ## Lots de réalisation et réception
 
 1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les neuf premiers lots sont intégrés et vérifiés. Le prochain lot est « Sculpture en papier mâché ».
