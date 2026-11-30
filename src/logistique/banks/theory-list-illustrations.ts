@@ -1,0 +1,65 @@
+import type { TheoryImageCell } from '@/francais/grammar-theory'
+import type { LogistiqueUnit } from '../approved-banks'
+import { addLogistiqueTheoryPhotoRows, type TheoryPhotoTable } from './module-photos'
+
+type GlossaryReference = { module: string; term: string; caption: string; description: string }
+type Illustration = TheoryImageCell | GlossaryReference
+
+type IllustratedList = readonly [
+  heading: string,
+  summaryHeading: string | undefined,
+  caption: string,
+  ...cells: Illustration[],
+]
+
+export type ModuleListIllustrations = Readonly<Partial<Record<string, readonly IllustratedList[]>>>
+
+export function explainGlossaryPhoto(module: string, term: string, caption: string, description: string): GlossaryReference {
+  return { module, term, caption, description }
+}
+
+export function theoryListImage(module: string, slug: string, kind: 'photo' | 'exemple',
+  caption: string, alt: string, description: string): TheoryImageCell {
+  const version = kind === 'photo' ? '014' : '001'
+  return {
+    src: `/assets/logistique/${module[0]}00/${module}/commun/log-${module}-${slug}-${kind}-v${version}.webp`,
+    caption, alt, description,
+  }
+}
+
+export function illustrateLogistiqueLists(units: readonly LogistiqueUnit[], plans: ModuleListIllustrations, revision: string): LogistiqueUnit[] {
+  const glossaries = new Map(units.filter(unit => unit.kind === 'glossaire').map(unit => [unit.module, unit.illustrations]))
+  function cell(illustration: Illustration): TheoryImageCell {
+    if ('src' in illustration) return illustration
+
+    const { module, term, caption, description } = illustration
+    const figure = glossaries.get(module)?.[term]
+    if (!figure) throw new Error(`Illustration logistique introuvable pour le module ${module} et le terme ${term}`)
+    return { src: figure.src, alt: figure.alt, caption, description }
+  }
+
+  return units.map(unit => {
+    const plan = plans[unit.module]
+    if (!plan || unit.kind !== 'theorie') return unit
+
+    let heading = ''
+    let index = 0
+    const blocks = unit.blocks.flatMap<Extract<LogistiqueUnit, { kind: 'theorie' }>['blocks'][number]>((block) => {
+      if (block.kind === 'heading') heading = block.text
+      const next = plan[index]
+      if (block.kind !== 'list' || !next || next[0] !== heading) return [block]
+
+      index++
+      const [, , label, ...figures] = next
+      return [block, { kind: 'image-row', label, caption: label, cells: figures.map(cell) }]
+    })
+    if (index !== plan.length) throw new Error(`Liste à illustrer introuvable dans le module ${unit.module} · ${plan[index]?.[0]}`)
+
+    const summary = plan.flatMap<TheoryPhotoTable>(([, summaryHeading, label, ...figures]) =>
+      summaryHeading ? [[summaryHeading, label, ...figures.map(cell)]] : [])
+    return {
+      ...unit, revision: `${unit.module}-${revision}`, blocks,
+      summaryBlocks: unit.summaryBlocks && addLogistiqueTheoryPhotoRows(unit.summaryBlocks, summary),
+    }
+  })
+}

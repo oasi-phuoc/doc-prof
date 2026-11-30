@@ -577,6 +577,40 @@ test('les projets illustrent les notions et les tableaux dans les deux versions 
   }
 })
 
+test('les nouvelles listes illustrées conservent le texte et placent les visuels près des puces', () => {
+  for (const [beforeRevision, afterRevision, count] of [
+    ['logistique-projets-illustres-v067', 'logistique-fondations-tableaux-v068', 12],
+  ]) {
+    const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
+    const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
+    const oldUnits = new Map(previous.units.map(unit => [unit.id, unit]))
+    let lists = 0
+    for (const unit of current.units) {
+      const earlier = oldUnits.get(unit.id)
+      if (unit === earlier) continue
+      assert.equal(unit.kind, 'theorie')
+      assert.deepEqual(unit.approvedFor, earlier.approvedFor)
+      for (const field of ['blocks', 'summaryBlocks']) {
+        const added = unit[field].filter(block => !earlier[field].includes(block))
+        assert(added.length, `${unit.module} ${field}`)
+        assert.deepEqual(unit[field].filter(block => !added.includes(block)), earlier[field])
+        for (const block of added) {
+          assert.equal(block.kind, 'image-row')
+          assert(block.cells.length >= 1 && block.cells.length <= 3)
+          for (const { src, caption, alt, description } of block.cells) {
+            assert(caption && alt && description && src.endsWith('.webp') && existsSync(root + '/public' + src), src)
+          }
+          if (field === 'blocks') {
+            assert.equal(unit.blocks[unit.blocks.indexOf(block) - 1].kind, 'list')
+            lists++
+          }
+        }
+      }
+    }
+    assert.equal(lists, count)
+  }
+})
+
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {
   const page = { ...config('AFP', '616', 'maths'), count: 6 }
   const historical = { ...page, logistiqueBankRevision: 'logistique-614-615-616-v001' }
@@ -1806,7 +1840,7 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
     assert(blocks[objectives + 1].src.endsWith('log-103-objectifs-schema-v004.webp'))
     assert.match(blocks[objectives + 2].text, logistiqueTheoryView === 'complet' ? /^Les principales activités/ : /^Un dépôt cherche/)
 
-    const rows = blocks.filter((block) => block.kind === 'image-row')
+    const rows = blocks.filter((block) => block.kind === 'image-row' && /^Les [26] B de la logistique/.test(block.label))
     assert.deepEqual(rows.map(({ cells }) => cells.length), [3, 3, 2])
     assert.equal(rows[0].caption, 'Les 6 B de la logistique')
     assert.equal(rows[2].caption, 'Les 2 B complémentaires')
