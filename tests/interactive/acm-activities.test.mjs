@@ -53,6 +53,7 @@ for (const theme of [
   'acm-carton-recuperation',
   'acm-animation-sur-papier',
   'acm-tissage-et-tressage',
+  'acm-bande-dessinee-sans-paroles',
 ]) {
   test(`${theme} offers twenty activities per level with a distinct image per step`, async () => {
     const activities = catalog.ACM_EXERCISE_TYPES

@@ -25788,5 +25788,1797 @@
         "alt": "La vue de biais montre la différence entre les bandes plates et les bosses."
       }
     ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-crayon-retrouve-trois-cases",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Le crayon retrouvé en trois cases",
+    "description": "Raconte comment un personnage retrouve son crayon en trois cases.",
+    "minutes": 20,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace trois cases de gauche à droite. Garde un espace entre elles.",
+      "Dans la première case, dessine le personnage qui cherche son crayon près de la table.",
+      "Dans la deuxième case, montre le crayon sous la table. Dessine-le assez grand pour qu’on le reconnaisse.",
+      "Dessine le personnage qui tient le crayon dans la dernière case. Change sa posture pour montrer qu’il l’a trouvé.",
+      "Relis les trois cases de gauche à droite. Vérifie que la table et le crayon gardent leurs formes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-crayon-retrouve-trois-cases/etape-01.webp",
+        "alt": "Les trois cases ont des bords séparés et la première porte un repère de sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-crayon-retrouve-trois-cases/etape-02.webp",
+        "alt": "Une personne en pull vert regarde sous le plateau."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-crayon-retrouve-trois-cases/etape-03.webp",
+        "alt": "Le crayon jaune repose au sol entre les pieds de la table."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-crayon-retrouve-trois-cases/etape-04.webp",
+        "alt": "Le même personnage relève la tête avec le crayon dans la main."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-crayon-retrouve-trois-cases/etape-05.webp",
+        "alt": "La planche montre la recherche, l’indice sous la table et le crayon retrouvé."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-gros-plan-indice",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Gros plan pour montrer un indice",
+    "description": "Fais comprendre une découverte en montrant un petit indice de près.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine la pièce et le personnage en entier. Ajoute quelques petites traces près de la porte.",
+      "Sur un brouillon, encadre la partie où se trouve l’indice.",
+      "Redessine cette partie dans une case entière. Agrandis les empreintes pour qu’on reconnaisse leur forme.",
+      "Dessine la réaction du personnage. Ici, il reconnaît les traces et voit le chat.",
+      "Mets les trois dessins dans l’ordre. Demande à quelqu’un de montrer l’indice du doigt."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gros-plan-indice/etape-01.webp",
+        "alt": "Le plan large montre une plante, le personnage et une porte proche des traces."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gros-plan-indice/etape-02.webp",
+        "alt": "Un petit rectangle entoure les empreintes au pied de la porte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gros-plan-indice/etape-03.webp",
+        "alt": "Plusieurs empreintes de pattes s’alignent dans le gros plan."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gros-plan-indice/etape-04.webp",
+        "alt": "Le personnage sourit vers le chat qui apparaît par la porte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gros-plan-indice/etape-05.webp",
+        "alt": "Le plan large, les empreintes et la découverte se suivent sur la planche."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-avant-apres-coup-vent",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Avant et après le coup de vent",
+    "description": "Fais comprendre qu’un coup de vent emporte un bonnet entre deux cases.",
+    "minutes": 20,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace deux cases. Reporte le trait du sol à la même hauteur.",
+      "Dessine une personne immobile avec un bonnet bien visible.",
+      "Dans la deuxième case, garde le même décor. Dessine le bonnet en l’air et le bras qui essaie de l’attraper.",
+      "Ajoute des traits courts dans la direction du vent. Fais-les partir derrière le bonnet.",
+      "Relis les deux dessins. Vérifie qu’on comprend ce qui est arrivé au bonnet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-avant-apres-coup-vent/etape-01.webp",
+        "alt": "Les repères du sol s’alignent dans les deux cases."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-avant-apres-coup-vent/etape-02.webp",
+        "alt": "Dans la première case, le bonnet rouge est sur la tête."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-avant-apres-coup-vent/etape-03.webp",
+        "alt": "Le bonnet quitte la tête pendant que le personnage tend le bras."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-avant-apres-coup-vent/etape-04.webp",
+        "alt": "De petits traits et deux feuilles montrent le trajet vers la droite."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-avant-apres-coup-vent/etape-05.webp",
+        "alt": "Le bonnet est sur la tête à gauche et emporté vers la droite dans la deuxième case."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-marche-devient-course",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Une marche devenue course",
+    "description": "Fais passer le même personnage de la marche à la course en trois poses.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace trois cadres. Place le sol à la même hauteur dans chacun.",
+      "Dessine un petit pas. Laisse les bras près du corps.",
+      "Allonge le pas dans la deuxième case. Écarte un peu les deux pieds.",
+      "Dessine la course dans la dernière case. Penche le corps et plie les bras.",
+      "Relis les trois poses. Suis les chaussures et vérifie que le rythme augmente."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-devient-course/etape-01.webp",
+        "alt": "Une ligne de sol traverse les trois cadres sans changer de niveau."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-devient-course/etape-02.webp",
+        "alt": "Les pieds sont proches et le haut du corps reste droit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-devient-course/etape-03.webp",
+        "alt": "Les pieds sont plus éloignés et le personnage est plus loin."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-devient-course/etape-04.webp",
+        "alt": "Le buste s’incline vers l’avant et les bras accompagnent la course."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-devient-course/etape-05.webp",
+        "alt": "Les pas s’élargissent jusqu’à la pose de course."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-regard-mene-porte",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Regard qui mène à une porte",
+    "description": "Guide le lecteur du visage d’un personnage vers la porte qu’il regarde.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine un visage de face. Place les pupilles au milieu des yeux.",
+      "Dans la deuxième case, garde ce visage. Déplace les deux pupilles vers la droite.",
+      "Dans la troisième case, dessine la porte dans cette direction.",
+      "Vérifie la direction du regard sur le brouillon. Garde le bas du mur à la même hauteur quand il apparaît.",
+      "Relis la scène. Efface les flèches de brouillon et garde le mouvement des yeux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-regard-mene-porte/etape-01.webp",
+        "alt": "Le personnage regarde devant lui dans la première case."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-regard-mene-porte/etape-02.webp",
+        "alt": "Les deux pupilles regardent du même côté."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-regard-mene-porte/etape-03.webp",
+        "alt": "La porte verte se trouve sur la droite de l’image."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-regard-mene-porte/etape-04.webp",
+        "alt": "Le repère de regard aboutit vers la porte et le trait au bas du mur garde sa hauteur."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-regard-mene-porte/etape-05.webp",
+        "alt": "Le regard change d’abord, puis la porte apparaît dans la dernière case."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-veste-trop-large",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Veste trop large en trois gestes",
+    "description": "Dessine trois gestes qui montrent qu’une veste est trop grande.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine le personnage qui tient la veste devant lui. Montre le col et les deux manches.",
+      "Dans la deuxième case, fais entrer un seul bras dans une manche.",
+      "Dans la dernière case, dessine les deux manches qui dépassent. Cache les mains sous le tissu.",
+      "Ajoute deux petits traits près des manches pour montrer que les doigts bougent dedans.",
+      "Relis les trois gestes. Garde la même veste avec ses poches et son col."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-veste-trop-large/etape-01.webp",
+        "alt": "La veste bleue est tenue devant le corps par les deux mains."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-veste-trop-large/etape-02.webp",
+        "alt": "Un bras est déjà dans la veste et l’autre main reste visible."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-veste-trop-large/etape-03.webp",
+        "alt": "Les deux manches sont plus longues que les bras."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-veste-trop-large/etape-04.webp",
+        "alt": "Deux courbes rendent visible le mouvement sous le tissu."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-veste-trop-large/etape-05.webp",
+        "alt": "La veste reste reconnaissable du premier au dernier dessin."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-balle-cachee-par-banc",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Balle perdue derrière un obstacle",
+    "description": "Fais traverser la page à une balle en la cachant un moment derrière un banc.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine un banc et une balle à gauche. Marque le sol.",
+      "Dessine le même banc. Place la balle juste derrière un de ses pieds pour qu’on n’en voie qu’une partie.",
+      "Place la balle à droite dans la troisième case. Garde sa taille et sa hauteur.",
+      "Ajoute des traits courts derrière la balle. Fais-les pointer vers le même côté dans les cases où elle roule.",
+      "Relis les cases. Vérifie que le banc reste fixe pendant tout le trajet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-balle-cachee-par-banc/etape-01.webp",
+        "alt": "La balle se trouve à gauche du banc, près du sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-balle-cachee-par-banc/etape-02.webp",
+        "alt": "Un pied du banc cache une partie de la balle."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-balle-cachee-par-banc/etape-03.webp",
+        "alt": "La balle est de nouveau entière, à droite du banc."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-balle-cachee-par-banc/etape-04.webp",
+        "alt": "Des traits près de la balle montrent son trajet de gauche à droite."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-balle-cachee-par-banc/etape-05.webp",
+        "alt": "La balle passe de gauche à droite et le banc garde la même forme."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-pluie-parapluie",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "De la pluie au parapluie",
+    "description": "Montre une personne qui ouvre son parapluie quand la pluie commence.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine le personnage qui arrive avec un parapluie fermé à la main.",
+      "Dans la deuxième case, dessine des gouttes obliques autour du personnage.",
+      "Dessine le même parapluie ouvert au-dessus de la tête.",
+      "Arrête les gouttes sur le bord du parapluie. Laisse un espace sec en dessous.",
+      "Relis les trois cases. Regarde à quel moment on comprend que la pluie commence."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-pluie-parapluie/etape-01.webp",
+        "alt": "Le parapluie est encore plié et ses couleurs se voient."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-pluie-parapluie/etape-02.webp",
+        "alt": "Les premières gouttes tombent pendant que le parapluie reste fermé."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-pluie-parapluie/etape-03.webp",
+        "alt": "Le tissu rouge et jaune s’ouvre au-dessus du personnage."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-pluie-parapluie/etape-04.webp",
+        "alt": "Les gouttes frappent la toile tandis que l’espace sous le parapluie reste dégagé."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-pluie-parapluie/etape-05.webp",
+        "alt": "Le ciel, les gouttes et l’ouverture du parapluie racontent le changement de météo."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-trois-expressions-boite",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Trois expressions devant une boîte",
+    "description": "Change l’expression d’un même visage pendant qu’une boîte s’ouvre.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace les trois cadres. Repère le contour du visage et la place des oreilles.",
+      "Pour l’attente, rapproche les sourcils et dessine une petite bouche fermée.",
+      "Quand la boîte s’entrouvre, agrandis les yeux. Ouvre un peu la bouche pour montrer la surprise.",
+      "Dessine un sourire quand le contenu devient visible.",
+      "Compare les visages. Les oreilles et la forme de la tête restent au même endroit."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-trois-expressions-boite/etape-01.webp",
+        "alt": "Trois ovales de la même taille portent les mêmes repères."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-trois-expressions-boite/etape-02.webp",
+        "alt": "Le premier visage regarde la boîte avec les sourcils resserrés."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-trois-expressions-boite/etape-03.webp",
+        "alt": "Le deuxième visage a les yeux ronds et la boîte commence à s’ouvrir."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-trois-expressions-boite/etape-04.webp",
+        "alt": "Le dernier visage sourit devant la boîte ouverte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-trois-expressions-boite/etape-05.webp",
+        "alt": "Le contour du visage reste stable pendant que l’expression change."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-interrupteur-lumiere",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Appuyer puis voir apparaître une lumière",
+    "description": "Fais comprendre le lien entre un doigt qui appuie et une lampe qui s’allume.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon gris",
+      "Règle",
+      "Crayon jaune"
+    ],
+    "steps": [
+      "Dessine un couloir sombre. Place la lampe et l’interrupteur au mur.",
+      "Fais un gros plan sur le doigt qui appuie sur l’interrupteur.",
+      "Redessine le couloir. Ajoute une lumière jaune autour de la lampe.",
+      "Rends le mur plus clair près de la lampe et garde les coins un peu plus sombres.",
+      "Relis les trois cases. La lampe et l’interrupteur gardent leur place."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-interrupteur-lumiere/etape-01.webp",
+        "alt": "La lampe éteinte et l’interrupteur se trouvent à droite du couloir."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-interrupteur-lumiere/etape-02.webp",
+        "alt": "Le doigt touche le bouton du même interrupteur."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-interrupteur-lumiere/etape-03.webp",
+        "alt": "La lampe allumée éclaire le mur autour d’elle."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-interrupteur-lumiere/etape-04.webp",
+        "alt": "Le halo se détache du reste du couloir."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-interrupteur-lumiere/etape-05.webp",
+        "alt": "Le couloir sombre, le geste et le halo montrent la cause et le résultat."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-suivre-fil-pelote",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Suivre le fil d’une pelote",
+    "description": "Utilise le fil d’une pelote pour guider le regard au fil des cases.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une pelote dans la première case. Laisse du papier libre à droite.",
+      "Dessine le bout du fil. Fais-le passer par le bord droit de la case à une hauteur facile à retrouver.",
+      "Fais repartir le fil au bord gauche de la deuxième case, à la même hauteur. Continue son trajet au sol.",
+      "Dessine une personne au bout du fil dans la dernière case. Montre sa main près du fil.",
+      "Suis le fil du doigt de gauche à droite. Vérifie qu’on le retrouve à chaque nouvelle case."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suivre-fil-pelote/etape-01.webp",
+        "alt": "Une pelote rouge repose sur le sol et la droite de la case est dégagée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suivre-fil-pelote/etape-02.webp",
+        "alt": "Le fil forme une courbe et rejoint le bord droit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suivre-fil-pelote/etape-03.webp",
+        "alt": "Le fil se poursuit à la même hauteur de part et d’autre de l’espace entre les cases."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suivre-fil-pelote/etape-04.webp",
+        "alt": "Le fil mène à un personnage accroupi à droite."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suivre-fil-pelote/etape-05.webp",
+        "alt": "Le fil rouge traverse la planche et conduit au dernier geste."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-chat-approche-decor-fixe",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Un chat approche sur la page",
+    "description": "Fais avancer un chat vers le lecteur en agrandissant son dessin.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Trace trois cadres. Reporte le trait au bas du mur et les repères du sol au même endroit.",
+      "Dans la première case, dessine le chat petit, près de la porte au fond.",
+      "Dans la deuxième case, agrandis le chat et place ses pattes plus bas.",
+      "Dans la dernière case, dessine sa tête très près. Laisse une partie d’une oreille ou du corps sortir du cadre.",
+      "Relis les trois dessins. Garde la même couleur de chat et les mêmes repères dans la pièce."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chat-approche-decor-fixe/etape-01.webp",
+        "alt": "Le bas du mur est aligné dans les trois cadres."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chat-approche-decor-fixe/etape-02.webp",
+        "alt": "Le chat tient tout entier au fond de la pièce."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chat-approche-decor-fixe/etape-03.webp",
+        "alt": "Le chat s’avance dans la pièce et occupe plus de place."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chat-approche-decor-fixe/etape-04.webp",
+        "alt": "La tête remplit la case et une partie du chat sort de l’image."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chat-approche-decor-fixe/etape-05.webp",
+        "alt": "Le chat grandit pendant que la porte et le sol restent au même endroit."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-gobelet-renverse-traces",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Gobelet renversé vu par ses traces",
+    "description": "Montre qu’un gobelet s’est renversé en dessinant le geste et ses traces.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la table et le gobelet debout. Garde un petit trait clair sur sa paroi.",
+      "Incline le gobelet dans la deuxième case. Dessine une goutte près du bord.",
+      "Couche le gobelet sur la table. Dessine une petite flaque près de son ouverture.",
+      "Ajoute quelques traits courbes derrière le gobelet dans la case du mouvement.",
+      "Relis les trois états. Utilise le même reflet pour reconnaître le gobelet."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gobelet-renverse-traces/etape-01.webp",
+        "alt": "Le gobelet à moitié plein est posé sur la table et porte un reflet."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gobelet-renverse-traces/etape-02.webp",
+        "alt": "Le gobelet penche et une goutte sort de son ouverture."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gobelet-renverse-traces/etape-03.webp",
+        "alt": "L’eau s’est étalée près du gobelet couché."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gobelet-renverse-traces/etape-04.webp",
+        "alt": "Les traits montrent dans quel sens le gobelet bascule."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-gobelet-renverse-traces/etape-05.webp",
+        "alt": "La planche montre le gobelet debout, la bascule et la flaque."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-oiseau-hors-champ-regards",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Oiseau hors champ et regards levés",
+    "description": "Fais lever le regard de deux personnages avant de montrer l’oiseau.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine deux personnes près d’une allée. Garde de la place pour le ciel.",
+      "Tourne la tête d’un personnage vers le haut dans la deuxième case.",
+      "Fais apparaître une aile ou une partie de l’oiseau en haut de la dernière case.",
+      "Sur le brouillon, trace la direction des regards. Fais-les aboutir à la même zone du ciel.",
+      "Efface les flèches et relis la planche. Vérifie que le premier regard précède l’arrivée de l’oiseau."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-oiseau-hors-champ-regards/etape-01.webp",
+        "alt": "Deux silhouettes se trouvent dans l’allée, sous une zone de ciel libre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-oiseau-hors-champ-regards/etape-02.webp",
+        "alt": "Un personnage regarde vers le ciel tandis que l’autre s’apprête à le suivre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-oiseau-hors-champ-regards/etape-03.webp",
+        "alt": "L’oiseau entre par le haut et reste en partie hors de l’image."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-oiseau-hors-champ-regards/etape-04.webp",
+        "alt": "Deux flèches de construction relient les yeux à l’oiseau."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-oiseau-hors-champ-regards/etape-05.webp",
+        "alt": "Les personnages lèvent les yeux avant qu’on voie l’oiseau."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-moufles-echangees-par-erreur",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Moufles échangées par erreur",
+    "description": "Raconte une erreur en faisant reconnaître deux paires de moufles grâce à leurs motifs.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Dessine deux personnes près d’un banc. Place les deux paires de moufles dessus. Donne un motif différent à chaque paire.",
+      "Dessine chaque personne qui prend une moufle de l’autre paire.",
+      "Dessine les deux personnes qui comparent les mains couvertes.",
+      "Fais ressortir les pois et les losanges. Agrandis le dessin si les motifs sont trop petits.",
+      "Relis les cases. Vérifie qu’on peut suivre chaque motif du banc jusqu’à la main."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-moufles-echangees-par-erreur/etape-01.webp",
+        "alt": "Les moufles rouges ont des losanges et les vertes ont des pois."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-moufles-echangees-par-erreur/etape-02.webp",
+        "alt": "La personne au pull rouge prend la moufle à pois et l’autre prend celle à losanges."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-moufles-echangees-par-erreur/etape-03.webp",
+        "alt": "Chacune tend une main et les deux motifs se voient."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-moufles-echangees-par-erreur/etape-04.webp",
+        "alt": "Le cadrage serré montre la différence entre les deux moufles."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-moufles-echangees-par-erreur/etape-05.webp",
+        "alt": "Les deux motifs permettent de comprendre l’échange sans parole."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-livrer-un-dessin",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Livrer un dessin d’une case à l’autre",
+    "description": "Fais passer un dessin d’une personne à l’autre en montrant les mains et le même motif.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une personne qui tient une feuille par deux coins.",
+      "Dessine une deuxième personne qui prend un des coins. L’autre personne tient encore l’autre coin.",
+      "Dans la dernière case, fais partir la personne qui a reçu le dessin.",
+      "Dessine ou renforce le même triangle sur chacune des trois feuilles dessinées.",
+      "Relis le passage. Vérifie qu’on voit qui tient les deux coins à chaque étape."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-livrer-un-dessin/etape-01.webp",
+        "alt": "Les coins du papier sont près des deux mains de la même personne."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-livrer-un-dessin/etape-02.webp",
+        "alt": "Les deux personnes tiennent la même feuille."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-livrer-un-dessin/etape-03.webp",
+        "alt": "La feuille s’éloigne maintenant avec un autre porteur."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-livrer-un-dessin/etape-04.webp",
+        "alt": "Un triangle vert reconnaissable occupe la feuille dans les trois cases."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-livrer-un-dessin/etape-05.webp",
+        "alt": "Le changement de porteur se lit en suivant les mains et le triangle."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-boite-ombre-jouet",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Boîte entrouverte et grande ombre",
+    "description": "Fais deviner le contenu d’une boîte en jouant avec l’ombre de son couvercle.",
+    "minutes": 25,
+    "materials": [
+      "Papier usagé",
+      "Crayon gris",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une boîte fermée sur une table. Garde la lumière du même côté dans les trois cases.",
+      "Soulève un peu le couvercle dans la deuxième case. Fonce la fente sous le couvercle.",
+      "Ouvre le couvercle en grand. Dessine un jouet dans la boîte et raccourcis l’ombre.",
+      "Vérifie que la boîte garde la même position. Trace des repères légers pour comparer les cases.",
+      "Efface les repères et relis les trois états. Suis l’ombre et le couvercle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-boite-ombre-jouet/etape-01.webp",
+        "alt": "La boîte fermée repose au milieu du plateau."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-boite-ombre-jouet/etape-02.webp",
+        "alt": "Une bande sombre apparaît sous le couvercle entrouvert."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-boite-ombre-jouet/etape-03.webp",
+        "alt": "Un petit canard se voit dans la boîte ouverte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-boite-ombre-jouet/etape-04.webp",
+        "alt": "Deux repères de cadre montrent que la boîte ne s’est pas déplacée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-boite-ombre-jouet/etape-05.webp",
+        "alt": "L’ombre change tandis que la boîte reste à la même place."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-marche-trois-fenetres",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Marcher devant trois fenêtres identiques",
+    "description": "Fais traverser un couloir à un personnage en utilisant les mêmes fenêtres comme repères.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine trois fenêtres à la même hauteur. Reporte le décor dans les trois cases.",
+      "Place le personnage près de la première fenêtre.",
+      "Dans la deuxième case, place-le près de la fenêtre du milieu. Change la jambe placée devant.",
+      "Place-le près de la dernière fenêtre. Dessine l’autre jambe vers l’avant.",
+      "Relis les trois cases. Les fenêtres gardent leur place pendant que le personnage se déplace."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-trois-fenetres/etape-01.webp",
+        "alt": "Trois fenêtres alignées permettent de se repérer dans le couloir."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-trois-fenetres/etape-02.webp",
+        "alt": "Le personnage est à gauche, devant la première fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-trois-fenetres/etape-03.webp",
+        "alt": "Le personnage avance vers la fenêtre centrale."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-trois-fenetres/etape-04.webp",
+        "alt": "Le personnage arrive devant la fenêtre de droite."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-marche-trois-fenetres/etape-05.webp",
+        "alt": "Le même décor montre un déplacement régulier de gauche à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-equilibre-banc-bas",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "Rester en équilibre sur un banc",
+    "description": "Raconte comment un personnage retrouve son équilibre sur un banc bas.",
+    "minutes": 25,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine un banc bas et une silhouette au-dessus. Pose ses deux pieds sur le banc.",
+      "Fais pencher le buste. Écarte les bras et soulève un pied pour montrer la perte d’équilibre.",
+      "Repose le pied à plat. Ramène un peu les bras vers le corps.",
+      "Reporte le bord du banc à la même hauteur dans les trois cases. Vérifie où touchent les pieds.",
+      "Relis les cases. Observe d’abord les bras, puis les pieds."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-equilibre-banc-bas/etape-01.webp",
+        "alt": "Le personnage se tient droit sur le banc."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-equilibre-banc-bas/etape-02.webp",
+        "alt": "Un pied se décolle et les bras s’ouvrent vers les côtés."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-equilibre-banc-bas/etape-03.webp",
+        "alt": "Les deux pieds retrouvent leur appui et le buste se redresse."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-equilibre-banc-bas/etape-04.webp",
+        "alt": "Un trait léger aide à comparer la hauteur du banc et l’appui des chaussures."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-equilibre-banc-bas/etape-05.webp",
+        "alt": "Les bras et les pieds montrent le déséquilibre puis le retour à l’appui."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-deplacer-chaise-a-deux",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "simple",
+    "title": "À deux pour déplacer une chaise",
+    "description": "Montre deux personnes qui soulèvent la même chaise en même temps.",
+    "minutes": 25,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une chaise de côté entre deux personnes. Donne au dossier une forme facile à retrouver.",
+      "Fais poser une main de chaque côté de la chaise.",
+      "Dans la dernière case, dessine la chaise un peu au-dessus du sol. Garde les deux mains visibles.",
+      "Vérifie que les épaules et les pieds des personnages montrent l’effort. Reprends leurs appuis si besoin.",
+      "Relis la planche en suivant le dossier de la chaise."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deplacer-chaise-a-deux/etape-01.webp",
+        "alt": "La chaise verte repose entre deux silhouettes."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deplacer-chaise-a-deux/etape-02.webp",
+        "alt": "Les deux personnes se penchent pour saisir la même chaise."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deplacer-chaise-a-deux/etape-03.webp",
+        "alt": "Les deux personnes soulèvent la chaise et ses pieds quittent le sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deplacer-chaise-a-deux/etape-04.webp",
+        "alt": "De petits repères montrent la direction de l’effort et les pieds au sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deplacer-chaise-a-deux/etape-05.webp",
+        "alt": "On reconnaît la même chaise au repos, saisie puis soulevée."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-meme-scene-deux-personnages",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Même scène vue par deux personnages",
+    "description": "Dessine la même scène depuis deux places en gardant le même objet et le même ordre d’événements.",
+    "minutes": 40,
+    "materials": [
+      "Deux feuilles de brouillon",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la pièce vue de dessus. Place la table et les deux personnes de part et d’autre.",
+      "Depuis la place de la première personne, montre la balle qui commence à tomber.",
+      "Continue de ce même côté. Montre l’autre personne qui ramasse la balle.",
+      "Change de point de vue. Dessine au même moment la balle qui quitte la table, vue de l’autre côté.",
+      "Reprends le ramassage depuis cette autre place. Garde la même taille et la même couleur pour la balle.",
+      "Compare les deux petites suites. Les deux points de vue racontent la même chute et le même geste."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-01.webp",
+        "alt": "Le plan montre où sont la table, la balle et les deux personnes."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-02.webp",
+        "alt": "De ce côté de la table, la balle jaune quitte le bord."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-03.webp",
+        "alt": "La balle arrive au sol et la deuxième personne se baisse."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-04.webp",
+        "alt": "La table change d’angle mais la balle tombe toujours à côté du même bord."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-05.webp",
+        "alt": "La balle et la personne accroupie sont reconnaissables de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-meme-scene-deux-personnages/etape-06.webp",
+        "alt": "Deux suites de cases montrent la même action depuis les deux places."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-surprise-indice-discret",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Préparer une surprise avec un détail discret",
+    "description": "Glisse un petit indice dans la première case pour préparer une surprise à la fin.",
+    "minutes": 40,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Gomme",
+      "Règle"
+    ],
+    "steps": [
+      "Esquisse quatre cases. Garde la boîte près du même bord dans les premières cases.",
+      "Ajoute un tout petit bout jaune qui dépasse sous le couvercle fermé.",
+      "Dessine le personnage qui ouvre la boîte. Laisse une partie de la surprise encore cachée.",
+      "Dans la dernière case, montre la couronne entière et la réaction du personnage.",
+      "Reviens à la première case. Agrandis un peu le détail s’il passe inaperçu.",
+      "Relis la planche. Demande à quelqu’un de retrouver l’indice après avoir vu la dernière case."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-01.webp",
+        "alt": "Le brouillon réserve la place du personnage et de la boîte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-02.webp",
+        "alt": "Un coin doré dépasse de la boîte sans montrer tout son contenu."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-03.webp",
+        "alt": "Le couvercle se soulève et le coin jaune reste visible."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-04.webp",
+        "alt": "La personne porte la couronne dorée dont on voyait un bout au début."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-05.webp",
+        "alt": "Un repère de travail encadre précisément le coin de couronne."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-surprise-indice-discret/etape-06.webp",
+        "alt": "Le bout jaune du début correspond au bord de la couronne finale."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-course-cases-rythme",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Course racontée en tailles de cases différentes",
+    "description": "Fais sentir que la course accélère en passant d’une grande case à des cases serrées.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Trace une grande case au-dessus de trois cases plus étroites. Garde un espace entre elles.",
+      "Dans la grande case, dessine le départ et la piste. Laisse le lecteur découvrir le lieu.",
+      "Dans la première case étroite, cadre le pied qui pousse et le corps qui démarre.",
+      "Fais avancer les jambes dans la case étroite suivante. Serre le cadrage pour qu’on voie surtout le pas.",
+      "Dessine l’arrivée dans la dernière case. Garde les pieds et le poteau dans les limites de la case.",
+      "Relis la page. Compare le temps que te prennent la grande case et les trois petites."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-01.webp",
+        "alt": "La grande case occupe le haut et trois cases étroites se suivent en dessous."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-02.webp",
+        "alt": "Un plan large montre le départ et les lignes du sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-03.webp",
+        "alt": "Le premier cadre serré montre l’impulsion."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-04.webp",
+        "alt": "Les jambes et les traits de vitesse occupent le cadre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-05.webp",
+        "alt": "Le dernier pied et le ruban restent dans le cadre d’arrivée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-course-cases-rythme/etape-06.webp",
+        "alt": "La planche va du départ large à trois images de plus en plus rapides."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-deux-actions-meme-lieu",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Deux actions simultanées dans le même lieu",
+    "description": "Alterne deux actions dans le même lieu et réunis-les dans la dernière image.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Règle",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Dessine le lieu en entier. Place une personne près de la table et l’autre au balcon.",
+      "Fais une petite case pour chaque début d’action. En bas, une personne prépare la table. En haut, l’autre tient un avion en papier.",
+      "Reviens à la table dans la case suivante. Montre la main qui pose la feuille sur le plateau.",
+      "Reviens au balcon. Dessine le même avion qui s’envole.",
+      "Montre les deux personnes dans un même plan. L’avion arrive près de la table.",
+      "Relis la séquence. Vérifie qu’on reconnaît à chaque retour la table, le balcon et l’avion."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-01.webp",
+        "alt": "La table en bas et le balcon en haut donnent deux repères."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-02.webp",
+        "alt": "Deux cadrages rapprochés montrent la table et le balcon."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-03.webp",
+        "alt": "La table et la personne du bas se retrouvent au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-04.webp",
+        "alt": "L’avion s’éloigne du balcon et arrive vers le bas de l’image."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-05.webp",
+        "alt": "La dernière action relie le balcon à la personne près de la table."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-deux-actions-meme-lieu/etape-06.webp",
+        "alt": "La planche alterne les deux actions avant de les réunir."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-souvenir-bordure-arrondie",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Flashback distingué par la bordure",
+    "description": "Sépare un souvenir du présent par la forme des bords des cases.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine le présent dans une case droite. Place un vieux bateau-jouet sur une étagère.",
+      "Prépare deux cases dont les coins sont ronds. Ces cases racontent le souvenir.",
+      "Dans la première case ronde, dessine le même bateau quand il était neuf.",
+      "Dans la deuxième case ronde, montre la même personne plus jeune qui tend la main vers le bateau.",
+      "Reviens au présent dans une case droite. Dessine les mêmes marques d’usure.",
+      "Relis la planche. Montre les deux endroits où l’histoire change de temps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-01.webp",
+        "alt": "Le bateau usé repose dans une case à quatre coins droits."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-02.webp",
+        "alt": "Deux cadres arrondis attendent les dessins du passé."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-03.webp",
+        "alt": "La voile et la coque du bateau sont plus vives, au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-04.webp",
+        "alt": "La personne est plus petite et le bateau est encore neuf."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-05.webp",
+        "alt": "Les coins droits et le bateau usé indiquent le retour au présent."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-souvenir-bordure-arrondie/etape-06.webp",
+        "alt": "Deux cases droites entourent le souvenir aux coins arrondis."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-poursuite-cadree-fenetre",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Poursuite cadrée par une fenêtre",
+    "description": "Montre une course vue derrière une fenêtre, puis dessinée dehors dans un plan large.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Deux crayons gris"
+    ],
+    "steps": [
+      "Trace la fenêtre au premier plan. Dessine un montant au milieu et le sol dehors.",
+      "Dessine la première personne entre les montants. Fais courir le personnage dans le sens où roule la balle.",
+      "Ajoute la deuxième personne. Cache une partie de son corps derrière le montant du milieu.",
+      "Dessine la scène entière, vue depuis l’extérieur. Place les deux personnes dans le même ordre.",
+      "Reporte la fenêtre en arrière-plan. Garde le même nombre de montants pour retrouver le lieu.",
+      "Relis la planche en suivant les deux silhouettes. Vérifie que la balle garde sa direction."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-01.webp",
+        "alt": "Deux ouvertures séparent les montants de la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-02.webp",
+        "alt": "Une personne et la balle apparaissent par la fenêtre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-03.webp",
+        "alt": "Le montant masque une partie de la deuxième silhouette."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-04.webp",
+        "alt": "On voit le trajet complet des deux personnes et de la balle."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-05.webp",
+        "alt": "Le repère placé sur la façade correspond à la fenêtre des cases précédentes."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-poursuite-cadree-fenetre/etape-06.webp",
+        "alt": "Les deux personnes courent dans le même sens avant et après le changement de cadrage."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-histoire-boucle-porte-panier",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Histoire qui recommence au dernier cadre",
+    "description": "Fais rimer la première case et la dernière en gardant la même porte et en changeant le panier.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la porte et la personne qui sort avec un panier vide.",
+      "Dessine le départ. Fais partir la personne avec le panier du même côté.",
+      "Dessine ce qui change dans le panier. Ici, la personne y met des pommes.",
+      "Fais revenir la personne vers la porte. Place le panier plein dans l’autre main.",
+      "Reprends exactement le premier point de vue pour la dernière case.",
+      "Relis d’abord le début puis la fin. Vérifie qu’on voit le changement grâce au panier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-01.webp",
+        "alt": "Le panier est vide devant la porte bleue."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-02.webp",
+        "alt": "La personne s’éloigne de la porte et tient toujours le même panier."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-03.webp",
+        "alt": "La personne ramasse une pomme près d’un arbre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-04.webp",
+        "alt": "Les pommes restent visibles dans le panier de l’autre côté du corps."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-05.webp",
+        "alt": "Les repères de la porte et du sol se retrouvent au même endroit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-histoire-boucle-porte-panier/etape-06.webp",
+        "alt": "La dernière case ramène à la porte, avec des pommes dans le panier."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-action-contrechamp-tasse",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Action et contrechamp autour d’une table",
+    "description": "Change de point de vue autour d’une table en gardant la gauche et la droite faciles à suivre.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la table vue de dessus. Place la tasse et les deux personnes. Trace une ligne entre leurs deux places.",
+      "Dessine par-dessus l’épaule de la personne à gauche. Montre le visage de l’autre et la tasse sur la table.",
+      "Dessine par-dessus l’autre épaule. Place ton regard du même côté de la ligne tracée au début.",
+      "Reprends le geste de la main qui rapproche la tasse. Garde le même sens d’une case à l’autre.",
+      "Compare tes cadrages. Vérifie la place de la tasse et la direction des regards.",
+      "Efface les traits de brouillon. Relis la page en suivant la tasse et les regards."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-01.webp",
+        "alt": "Le plan indique l’emplacement de la tasse et la ligne entre les personnes."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-02.webp",
+        "alt": "L’épaule rouge est proche et le visage à lunettes est de l’autre côté."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-03.webp",
+        "alt": "Le regard revient vers la personne à gauche depuis l’épaule de droite."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-04.webp",
+        "alt": "Une main fait glisser la tasse sur le plateau."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-05.webp",
+        "alt": "Les repères relient la tasse et les deux visages à travers les changements de point de vue."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-action-contrechamp-tasse/etape-06.webp",
+        "alt": "Les épaules changent de taille sans perdre la place de chaque personne."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-escaliers-trois-points-vue",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Escaliers et changement de point de vue",
+    "description": "Suis une personne qui monte un escalier, du bas jusqu’à la rampe du haut.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine l’escalier de profil sur un brouillon. Marque une marche basse, une marche du milieu et le haut.",
+      "Dans la première case, regarde l’escalier depuis le bas. Pose un pied sur la première marche.",
+      "Dans la deuxième case, dessine l’escalier de côté. Place le personnage plus haut.",
+      "Regarde depuis le haut dans la dernière case. Place la main près du bout de la rampe.",
+      "Compare les appuis avec le premier croquis. Garde toujours une marche sous un pied posé.",
+      "Relis les trois cadrages. Vérifie que la personne monte à chaque changement de case."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-01.webp",
+        "alt": "Trois repères montent le long d’un escalier à plusieurs marches."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-02.webp",
+        "alt": "Le personnage commence à monter, vu d’en bas."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-03.webp",
+        "alt": "Le profil montre les pieds sur des marches intermédiaires."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-04.webp",
+        "alt": "Le personnage arrive au palier près du bout de la rampe."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-05.webp",
+        "alt": "Les marques sur le profil correspondent aux trois positions du personnage."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-escaliers-trois-points-vue/etape-06.webp",
+        "alt": "Le déplacement se poursuit du bas à l’arrivée malgré les nouveaux points de vue."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-portrait-mains-gros-plan",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Portrait raconté par des mains en gros plan",
+    "description": "Raconte un pliage avec des mains en gros plan et la même manche dans chaque case.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une main qui saisit le bord d’une feuille. Ajoute un petit repère sur le papier.",
+      "Dans la deuxième case, fais relever un coin. Reprends le même motif au bout de la manche.",
+      "Dessine les deux mains qui pressent le pli. Fais apparaître le coin sous les doigts.",
+      "Rouvre le papier dans la dernière case. Laisse visible le trait laissé par le pli.",
+      "Compare les pouces sur ton brouillon. Vérifie que les deux mains se placent de façon cohérente.",
+      "Relis la planche. Repère la prise, le pli, la pression et le résultat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-01.webp",
+        "alt": "Une main touche la feuille marquée en rouge."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-02.webp",
+        "alt": "La manche à rayures appartient à la même main que dans la première case."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-03.webp",
+        "alt": "Les deux mains appuient de part et d’autre du pli."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-04.webp",
+        "alt": "La feuille retrouve son contour et une ligne oblique reste sur le coin."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-05.webp",
+        "alt": "Des flèches aident à vérifier le sens et l’appui des doigts."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-portrait-mains-gros-plan/etape-06.webp",
+        "alt": "Les quatre gros plans racontent le geste uniquement avec les mains."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-suspense-avant-ouverture",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Suspense avant une ouverture",
+    "description": "Ralentis une ouverture avec une case étroite avant de révéler la pièce.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine la pièce en plan large. Place une porte entrouverte dont le fond reste dans l’ombre.",
+      "Dessine une personne qui s’arrête au seuil. Garde la porte au même endroit.",
+      "Dessine de près la main et la poignée au moment où la personne les approche.",
+      "Ajoute une case plus étroite. Fais hésiter la main une dernière fois avant d’ouvrir.",
+      "Ouvre sur une grande case. Ici, une pièce lumineuse pleine de plantes apparaît.",
+      "Relis la page. Repère le temps d’arrêt, puis ce qu’on découvre."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-01.webp",
+        "alt": "La petite ouverture laisse deviner qu’une pièce se trouve derrière la porte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-02.webp",
+        "alt": "La silhouette marque un arrêt devant la porte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-03.webp",
+        "alt": "La main est toute proche de la poignée dans le cadre serré."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-04.webp",
+        "alt": "La main reste en l’air juste avant le geste."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-05.webp",
+        "alt": "La grande case révèle un espace profond et éclairé."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-suspense-avant-ouverture/etape-06.webp",
+        "alt": "Les deux petites vues de la main retardent l’apparition de la pièce."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-direction-apres-saut-cadre",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Garder la direction après un saut de cadre",
+    "description": "Garde un trajet lisible quand tu passes d’un plan large à une vue des pieds.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Place un arbre sur un brouillon. Trace le trajet du personnage vers la droite.",
+      "Dessine le premier plan large. Montre la personne avant de passer devant l’arbre.",
+      "Dans la deuxième case, cadre seulement les jambes. Oriente les pieds comme au départ.",
+      "Reviens à un plan large. Dessine la personne plus loin et garde la même direction.",
+      "Compare les plans. Vérifie que l’arbre paraît plus à gauche quand la personne a avancé.",
+      "Relis les trois cases en suivant les pieds. Efface ensuite les flèches du brouillon."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-01.webp",
+        "alt": "L’arbre et la flèche indiquent le sens de départ."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-02.webp",
+        "alt": "Le personnage commence son trajet du côté gauche."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-03.webp",
+        "alt": "Les chaussures avancent vers la droite dans le gros plan."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-04.webp",
+        "alt": "Le personnage se trouve à droite, après l’arbre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-05.webp",
+        "alt": "Les repères du décor et du trajet se correspondent."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-direction-apres-saut-cadre/etape-06.webp",
+        "alt": "Le trajet continue vers la droite malgré le changement de cadrage."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-nuit-matin-rebord-fixe",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Nuit et matin sur le même rebord",
+    "description": "Montre le passage de la nuit au matin sans déplacer la plante ni son rebord.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon clair",
+      "Crayon foncé",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une fenêtre, son rebord et une plante. Marque leurs positions pour les retrouver.",
+      "Dans la première case, assombris le ciel. Ajoute des étoiles et garde la plante visible au premier plan.",
+      "Dans une petite case de transition, dessine seulement un morceau de ciel et quelques étoiles.",
+      "Dans la dernière case, retrouve le même cadrage. Éclaircis le ciel et la plante.",
+      "Choisis un côté pour le soleil. Dessine les ombres de l’autre côté.",
+      "Relis la planche en suivant le bord de la fenêtre. Vérifie qu’on comprend le passage du temps."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-01.webp",
+        "alt": "Le cadre du brouillon fixe les bords et la place du pot."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-02.webp",
+        "alt": "Un ciel de nuit se voit derrière la plante."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-03.webp",
+        "alt": "Le ciel remplit la case de transition."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-04.webp",
+        "alt": "La fenêtre et la plante sont au même endroit, mais la scène est plus claire."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-05.webp",
+        "alt": "Une ombre douce s’allonge à gauche du pot quand le jour arrive."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-nuit-matin-rebord-fixe/etape-06.webp",
+        "alt": "Le ciel change de valeur et les repères du décor restent fixes."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-bruit-sans-onomatopee",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Suivre un bruit sans écrire de son",
+    "description": "Fais comprendre qu’un bruit vient de derrière une porte en montrant les vibrations et la réaction du personnage.",
+    "minutes": 45,
+    "materials": [
+      "Papier de récupération",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine la pièce et une porte fermée qui cache la source du bruit.",
+      "Montre un tout petit mouvement près du premier indice, par exemple une tasse qui tremble.",
+      "Dessine le personnage qui tourne la tête vers la porte.",
+      "Dans un cadre plus large, ajoute plusieurs objets qui tremblent.",
+      "Ouvre la porte dans la dernière case. Dessine la personne qui joue du tambour.",
+      "Relis la planche. Repère les vibrations et le regard qui te conduisent jusqu’au tambour."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-01.webp",
+        "alt": "La porte verte est fermée au fond de la pièce."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-02.webp",
+        "alt": "Deux courbes serrées indiquent que la tasse bouge."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-03.webp",
+        "alt": "Le regard et la tête se tournent vers la source cachée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-04.webp",
+        "alt": "La plante, la tasse et la porte montrent un mouvement plus marqué."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-05.webp",
+        "alt": "Le tambour apparaît derrière la porte et révèle le bruit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-bruit-sans-onomatopee/etape-06.webp",
+        "alt": "Le mouvement des objets annonce le tambour sans mots de bruitage."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-attente-resultat-petite-boite",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Petit écart entre attente et résultat",
+    "description": "Sépare ce que le personnage imagine de ce qu’il trouve avec deux formes de cases.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine le personnage et une petite boîte fermée sur la table.",
+      "Prépare une case avec des bords ondulés. Elle montrera ce que la personne imagine.",
+      "Dessine une grande fusée-jouet dans cette case.",
+      "Reviens à une case aux bords droits. Ouvre la petite boîte.",
+      "Dessine une toute petite fusée tournée dans le même sens que dans la pensée.",
+      "Relis les cases. Montre laquelle représente l’idée et laquelle montre ce qui arrive."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-01.webp",
+        "alt": "La boîte fermée est beaucoup plus petite que le personnage."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-02.webp",
+        "alt": "Le cadre ondulé se distingue du cadre droit."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-03.webp",
+        "alt": "La grande fusée occupe presque tout le cadre de pensée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-04.webp",
+        "alt": "La même boîte s’ouvre dans la scène réelle."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-05.webp",
+        "alt": "On reconnaît la fusée et son hublot en miniature dans la boîte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-attente-resultat-petite-boite/etape-06.webp",
+        "alt": "Le cadre ondulé montre l’idée et les cadres droits montrent les gestes autour de la boîte."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-porte-tournante-rythme",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Déplacement rythmé par une porte tournante",
+    "description": "Dessine le passage d’un personnage dans une porte tournante en gardant son axe au même endroit.",
+    "minutes": 45,
+    "materials": [
+      "Papier usagé",
+      "Crayon",
+      "Règle",
+      "Gomme"
+    ],
+    "steps": [
+      "Dessine la porte vue du dessus. Marque son axe au milieu.",
+      "Dessine la première vue de face. Le personnage entre depuis la gauche.",
+      "Tourne le panneau dans le cadre suivant. Fais-le cacher une partie du personnage.",
+      "Dessine le personnage qui ressort à droite. Garde l’axe à la même place.",
+      "Compare les trois cases. Trace un petit repère sur l’axe pour vérifier l’alignement.",
+      "Efface les repères de brouillon. Relis le mouvement de l’entrée à la sortie."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-01.webp",
+        "alt": "Un point fixe au centre tient les panneaux qui tournent autour."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-02.webp",
+        "alt": "La silhouette arrive au bord du passage et l’axe est vertical."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-03.webp",
+        "alt": "Le panneau de biais masque le côté de la silhouette."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-04.webp",
+        "alt": "La personne est visible de l’autre côté de la porte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-05.webp",
+        "alt": "Le même repère vertical se trouve au milieu dans les vues de face."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-porte-tournante-rythme/etape-06.webp",
+        "alt": "Le panneau tourne et la silhouette traverse l’ouverture de gauche à droite."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-geste-interrompu-repris",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Geste interrompu et repris plus tard",
+    "description": "Montre une pause dans un pliage en laissant la feuille et ses marques au même endroit.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine une main qui commence à relever un coin de papier. Ajoute un petit trait sur la feuille.",
+      "Fais intervenir une autre personne au bord de la case, par exemple avec une main qui fait signe.",
+      "Laisse la feuille seule sur la table. Garde le premier pli et le trait au même endroit.",
+      "Dessine le retour de la première main. Reprends sa manche et les deux repères du papier.",
+      "Termine le papier avec un deuxième pli. Laisse voir les deux coins.",
+      "Relis la planche. Suis le trait et le premier coin pour vérifier qu’il s’agit du même papier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-01.webp",
+        "alt": "La main et le trait vert indiquent le début du pliage."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-02.webp",
+        "alt": "Une autre manche entre dans la case et interrompt le geste."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-03.webp",
+        "alt": "La feuille porte le début du pli pendant que les mains ont quitté le cadre."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-04.webp",
+        "alt": "La même main reprend le travail sur le coin déjà plié."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-05.webp",
+        "alt": "La feuille porte maintenant deux plis, chacun sur un bord."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-geste-interrompu-repris/etape-06.webp",
+        "alt": "Les deux repères relient le début, la pause et la reprise du geste."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-echange-place-accessoires",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Échange de place avec deux accessoires",
+    "description": "Fais échanger deux places en gardant deux accessoires immobiles comme repères.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Règle",
+      "Crayon",
+      "Deux couleurs"
+    ],
+    "steps": [
+      "Dessine un banc, deux personnes, un carnet et un bonnet. Marque la place des deux objets.",
+      "Fais lever la première personne. Garde le même cadre.",
+      "Fais passer la deuxième personne au milieu de la case. Dessine la direction des deux corps.",
+      "Dessine les personnages assis à leur nouvelle place.",
+      "Compare les accessoires dans la première et la dernière case. Corrige leur position s’ils ont bougé.",
+      "Relis toutes les cases. Suis les personnes, puis vérifie les deux objets."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-01.webp",
+        "alt": "Un carnet bleu et un bonnet rouge restent au bord du banc."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-02.webp",
+        "alt": "La personne de gauche est debout et l’autre reste assise."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-03.webp",
+        "alt": "Les personnes avancent en sens opposé devant le banc."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-04.webp",
+        "alt": "Les deux silhouettes ont échangé leur côté."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-05.webp",
+        "alt": "Les repères montrent que le carnet et le bonnet occupent toujours la même place."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-echange-place-accessoires/etape-06.webp",
+        "alt": "Le décor fixe permet de comprendre l’échange des deux places."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-chute-racontee-par-ombre",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Raconter une chute à partir de son ombre",
+    "description": "Raconte la chute d’une petite boîte en faisant changer la forme et la place de son ombre.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon gris",
+      "Règle"
+    ],
+    "steps": [
+      "Dessine le bord du meuble et la ligne du sol. Place la boîte près du bord et choisis le côté éclairé.",
+      "Dessine l’ombre de la boîte immobile. Donne-lui la même forme générale que l’objet.",
+      "Fais basculer l’ombre et allonge-la un peu. Garde la ligne du sol fixe.",
+      "Décale l’ombre vers le bas. Laisse un espace au-dessus du sol pour montrer la chute.",
+      "Au dernier dessin, place la boîte au sol. Raccourcis l’ombre au point de contact.",
+      "Relis les cases en suivant le meuble et l’ombre. Vérifie qu’on comprend le passage du haut vers le bas."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-01.webp",
+        "alt": "Le meuble, le sol et la source de lumière donnent les repères."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-02.webp",
+        "alt": "Une forme rectangulaire correspond à la boîte encore posée."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-03.webp",
+        "alt": "L’ombre penche du côté où la boîte bascule."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-04.webp",
+        "alt": "L’ombre inclinée descend et reste un instant séparée du sol."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-05.webp",
+        "alt": "L’ombre courte touche le sol près de la boîte."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-chute-racontee-par-ombre/etape-06.webp",
+        "alt": "La forme sombre relie la boîte posée, sa bascule et son arrivée au sol."
+      }
+    ]
+  },
+  {
+    "id": "acm-bande-dessinee-sans-paroles-planche-lire-loin-puis-pres",
+    "theme": "bande-dessinee-sans-paroles",
+    "level": "avance",
+    "title": "Planche à lire d’abord de loin puis de près",
+    "description": "Raconte un geste facile à voir de loin, puis ajoute un objet qui explique l’action de près.",
+    "minutes": 45,
+    "materials": [
+      "Papier",
+      "Crayon",
+      "Deux crayons gris",
+      "Règle"
+    ],
+    "steps": [
+      "Esquisse quatre cadres. Trace les grandes formes des personnages avec un gris foncé.",
+      "Place un premier geste large. Ici, une personne montre la porte du bras.",
+      "Varie la hauteur des gestes. Dessine une personne qui s’éloigne et l’autre qui se baisse.",
+      "Dessine un petit objet au sol dans deux cases au même endroit. Ici, c’est une clé.",
+      "Dessine la dernière action. La personne rend la clé à l’autre.",
+      "Regarde ta page de loin pour suivre les formes. Rapproche-toi pour retrouver la clé et comprendre la fin."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-01.webp",
+        "alt": "Les silhouettes se détachent sur un décor clair."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-02.webp",
+        "alt": "Le bras tendu se reconnaît de loin."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-03.webp",
+        "alt": "Une silhouette debout et une silhouette basse rendent les actions distinctes."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-04.webp",
+        "alt": "La clé est près du sol et reste au même point dans les deux vues."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-05.webp",
+        "alt": "La clé se trouve entre les deux mains et explique le geste."
+      },
+      {
+        "src": "/lib/images/acm/bande-dessinee-sans-paroles-planche-lire-loin-puis-pres/etape-06.webp",
+        "alt": "Les grands gestes se lisent d’abord et la clé précise leur sens de près."
+      }
+    ]
   }
 ]

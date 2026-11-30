@@ -81,14 +81,14 @@ Les 40 fiches sont intégrées avec 221 illustrations. Les activités simples mo
 
 ## Bande dessinée sans paroles
 
-Raconter une histoire par les gestes, le cadrage et l’ordre des cases. Employer des personnages inventés et des signes graphiques lisibles sur une photocopie.
+Les 40 fiches sont intégrées avec 220 illustrations originales. En niveau simple, les élèves racontent une action en quelques cases. Les fiches avancées combinent le cadrage, les ellipses ou les changements de point de vue. Les regards, les gestes et le décor aident à suivre le récit. [Fiches et illustrations](catalogues/bande-dessinee-sans-paroles.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
 | Le crayon retrouvé en trois cases | Simple · 20 min | Papier de récupération, crayon, règle | Trois cases tracées → personne qui cherche son crayon → indice visible sous la table → crayon retrouvé → lecture des trois cases avec le même personnage et le même objet. |
-| Gros plan pour montrer un indice | Simple · 25 min | Papier, crayon | Premier plan large d’une situation → carré du cadrage rapproché marqué sur un brouillon → indice redessiné en gros plan → réaction du personnage → trois cases ordonnées pour vérifier la compréhension. |
-| Même scène vue par deux personnages | Avancé · 40 min | Deux feuilles de brouillon, crayon, règle | Plan commun du lieu → première action vue par un personnage → suite de son récit → même événement dessiné depuis l’autre position → objet commun repris → deux récits comparés pour vérifier la continuité. |
-| Préparer une surprise avec un détail discret | Avancé · 40 min | Papier, crayon, gomme | Quatre cases esquissées → détail placé dans la première case → action intermédiaire tracée → révélation dans la dernière case → première case ajustée pour rendre le détail visible → lecture de la planche pour vérifier le lien entre l’indice et la fin. |
+| Gros plan pour montrer un indice | Simple · 25 min | Papier de récupération, crayon | Scène près d’une porte → cadre resserré tracé sur le brouillon → empreintes redessinées en gros plan → personnage qui repère le chat → lecture des trois cases pour retrouver l’indice. |
+| Même scène vue par deux personnages | Avancé · 40 min | Deux feuilles de brouillon, crayon, règle | Plan de la pièce → chute de la balle vue d’un côté → ramassage vu du même côté → même chute vue du côté opposé → ramassage vu sous ce nouvel angle → comparaison des deux récits. |
+| Préparer une surprise avec un détail discret | Avancé · 40 min | Papier, crayon, gomme, règle | Quatre cases esquissées → petit détail visible sous le couvercle → boîte entrouverte → couronne révélée → détail ajusté dans la première case → lecture de la planche pour retrouver l’indice. |
 
 ## Marionnettes articulées
 

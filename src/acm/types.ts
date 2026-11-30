@@ -18,6 +18,7 @@ export type AcmTheme =
   | 'carton-recuperation'
   | 'animation-sur-papier'
   | 'tissage-et-tressage'
+  | 'bande-dessinee-sans-paroles'
 
 export type AcmLevel = 'simple' | 'avance'
 
