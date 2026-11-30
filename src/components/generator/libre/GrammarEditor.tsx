@@ -1,6 +1,6 @@
 import { isGrammarSnapshot } from '@/grammaire/curriculum/validation'
 import type { GrammarChoice, GrammarQuestion, GrammarSnapshot } from '@/grammaire/curriculum/types'
-import { useState, type ChangeEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { GrammarStructuralFields, type GrammarField } from './GrammarStructuralFields'
 
 type ChangeQuestion = (question: GrammarQuestion, review?: boolean) => GrammarSnapshot
@@ -29,7 +29,16 @@ export type GrammarEditorProps = {
 }
 
 export function GrammarEditor({ selection, onChange, activityId, fields, writeField, onRegenerate }: GrammarEditorProps) {
-  const [open, setOpen] = useState<string | null | undefined>(undefined)
+  const [open, setOpen] = useState<string | number | null>()
+  const regenerateButton = useRef<HTMLButtonElement>(null)
+  const restoreRegenerateFocus = useRef(false)
+  // Après le tirage ciblé, retrouver le nouvel identifiant à la même position.
+  if (typeof open === 'number') setOpen(selection.questions[open]?.id)
+  useLayoutEffect(() => {
+    if (!restoreRegenerateFocus.current) return
+    restoreRegenerateFocus.current = false
+    regenerateButton.current?.focus()
+  })
   const pending = selection.libreCorrectionsPending ?? []
   const locked = selection.libreLockedQuestionIds ?? []
   const openAvailable = open == null || selection.questions.some(({ id }) => id === open)
@@ -90,6 +99,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
       <ul className="libre-item-list" aria-label="Questions de grammaire">
         {selection.questions.map((question, index) => {
           const unit = question.unit
+          const isOpen = open === undefined || !openAvailable ? index === 0 : open === question.id
           const protectedUnit = locked.includes(question.id)
           const edit: GrammarField = (name, value, update, options) => field(question, name, value,
             (text, change) => change(update(text), options?.review), options)
@@ -98,7 +108,7 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
             : undefined
           return (
             <li key={question.id} className="libre-item-card">
-              <details open={open === undefined || !openAvailable ? index === 0 : open === question.id}>
+              <details open={isOpen}>
                 <summary onClick={(event) => {
                   event.preventDefault()
                   setOpen(event.currentTarget.parentElement?.hasAttribute('open') ? null : question.id)
@@ -153,7 +163,12 @@ export function GrammarEditor({ selection, onChange, activityId, fields, writeFi
                     {protectedUnit ? 'Verrouillée' : 'Verrouiller'}
                   </button>
                   {onRegenerate && <button type="button" className="button secondary small" disabled={protectedUnit}
-                    onClick={() => onRegenerate(question.id)}>Régénérer cette unité</button>}
+                    ref={isOpen ? regenerateButton : undefined}
+                    onClick={() => {
+                      restoreRegenerateFocus.current = true
+                      setOpen(index)
+                      onRegenerate(question.id)
+                    }}>Régénérer cette unité</button>}
                 </div>
               </div>
               </details>

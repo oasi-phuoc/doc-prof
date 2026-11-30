@@ -15,7 +15,11 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
   const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } })
   await context.addCookies([{ name: 'clairfle-fiche-access', value: 'admin', url: baseURL }])
-  for (const [domain, topic, exerciseType] of [
+  for (const [domain, topic, exerciseType, settings] of [
+    ['grammaire', 'gram-present', 'gram-ex-etre-qcm-conj', {
+      grammarActivityId: 'gram-ex-etre-qcm-conj', grammarLevel: 'A1', grammarPresentation: 'choice',
+      grammarBankRevision: 'etre-a1-2026-11-11.1', grammarPreview: true,
+    }],
     ['grammaire', 'gram-temps', 'gram-parcours-cabinet-dentaire-a2'],
     ['grammaire', 'gram-temps', 'gram-ex-meteo-saisons-vocab-illustre'],
     ['algèbre', 'additions', 'addition-retenue-guidee'],
@@ -23,17 +27,17 @@ try {
   ]) {
     const page = await context.newPage()
     page.setDefaultTimeout(15000)
-    await page.addInitScript(({ domain, topic, exerciseType }) => {
+    await page.addInitScript(({ domain, topic, exerciseType, settings }) => {
       localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
       if (history.state?.clairfleFiche) return
       history.replaceState({ ...history.state, clairfleFiche: {
         id: 'fixture', name: 'Fiche témoin',
         recipe: { version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1, libreMode: false,
           libreSnapshot: null, printCorrections: false,
-          pages: [{ domain, topic, exerciseType, difficulty: 'facile', count: 2, columns: 1 }],
+          pages: [{ domain, topic, exerciseType, difficulty: 'facile', count: 2, columns: 1, ...settings }],
         },
       } }, '')
-    }, { domain, topic, exerciseType })
+    }, { domain, topic, exerciseType, settings })
     await page.goto('/generateur')
     const print = page.locator('.print-only-sheets')
     await print.locator('.worksheet-sheet').first().waitFor({ state: 'attached' })
@@ -42,7 +46,29 @@ try {
     const panel = page.locator('#activity-editor')
     assert.equal(await print.textContent(), before, exerciseType)
     assert.equal(await button(panel, 'Valider les changements').count(), 0, exerciseType)
-    if (exerciseType.startsWith('gram-parcours')) {
+    if (exerciseType === 'gram-ex-etre-qcm-conj') {
+      const questions = panel.getByRole('list', { name: 'Questions de grammaire', exact: true }).locator('details')
+      const second = questions.nth(1)
+      const reroll = button(second, 'Régénérer cette unité')
+      const renderedQuestions = print.locator('.exercise-item')
+      const initial = await renderedQuestions.allTextContents()
+      assert.equal(initial.length, 2)
+      await second.locator('summary').click()
+
+      await reroll.click()
+      assert(await second.evaluate((unit) => unit.open), 'La deuxième question reste ouverte après le tirage.')
+      assert(await reroll.evaluate((control) => document.activeElement === control), 'Le bouton de la question remplacée garde le focus.')
+      const drawn = await renderedQuestions.allTextContents()
+      assert.equal(drawn[0], initial[0])
+      assert.notEqual(drawn[1], initial[1])
+
+      await page.keyboard.press('Enter')
+      assert(await second.evaluate((unit) => unit.open))
+      assert(await reroll.evaluate((control) => document.activeElement === control))
+      const redrawn = await renderedQuestions.allTextContents()
+      assert.equal(redrawn[0], initial[0])
+      assert.notEqual(redrawn[1], drawn[1])
+    } else if (exerciseType.startsWith('gram-parcours')) {
       await panel.getByRole('textbox', { name: 'Consigne (sinon consigne du type)', exact: true }).fill('Consigne CE témoin')
       await button(panel, 'Étape du parcours').click()
       await panel.getByRole('option', { name: /^Production orale/ }).click()
@@ -78,7 +104,7 @@ try {
     }
     await page.close()
   }
-  console.log('Parcours, vocabulaire, retenues et propriétés des figures vérifiés dans le panneau Libre.')
+  console.log('Focus après régénération en grammaire, parcours, vocabulaire, retenues et propriétés des figures vérifiés.')
 } finally {
   await browser?.close()
   await server?.close()
