@@ -26,7 +26,7 @@ Les 40 fiches sont intégrées dans ClairFLE avec 221 images WebP et 40 PDF A4 �
 
 ## Arts anciens
 
-Découvrir des principes visuels de différentes époques à partir de compositions originales. Chaque fiche donne un repère historique court et distingue le geste étudié de l’objet historique dont il s’inspire.
+Les quarante fiches sont intégrées avec 221 images d’étape. Chacune présente un repère historique, une composition originale et des gestes adaptés à du matériel courant. [Fiches, illustrations et sources historiques](catalogues/arts-anciens.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
