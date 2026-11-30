@@ -303,13 +303,22 @@ export function usePageNavigation({
     const currentDiploma = logistiqueType(activeBlock.exerciseType)?.diploma
     if (isLogistiqueDomain(next) && next === activePage.domain && (!diploma || diploma === currentDiploma)) return
     const switchesLogistics = isLogistiqueDomain(next) || isLogistiqueDomain(activePage.domain)
-    const replacesDocument = switchesLogistics || isTpmDomain(next) || isTcmCscDomain(next) ||
+    const leavesAssessment = isTpmDomain(activePage.domain) || isTcmCscDomain(activePage.domain) ||
+      isTcmCfrDomain(activePage.domain) || isTpfFamilyDomain(activePage.domain)
+    const replacesDocument = switchesLogistics || leavesAssessment || isTpmDomain(next) || isTcmCscDomain(next) ||
       isTcmCfrDomain(next) || isTpfFamilyDomain(next)
-    if (replacesDocument && pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
-      !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return
-    if (switchesLogistics) {
-      if ((worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length) &&
+    const replacedPages = replacesDocument ? pages : [activePage]
+    if (accountCanAccessDomain(accessAccount, activePage.domain)) {
+      const replacesLocks = replacedPages.some((page) => pageBlocks(page).some(hasLockedItems))
+      if (replacesLocks) {
+        const confirmed = window.confirm(replacesDocument
+          ? 'Remplacer la fiche et ses questions verrouillées ?'
+          : 'Changer de domaine remplacera cette page et ses questions verrouillées. Continuer ?')
+        if (!confirmed) return
+      } else if (switchesLogistics && (worksheets.length > 1 || pageExerciseBlocks.length > 1 || activeBlock.libreItems?.length) &&
         !window.confirm('Changer de domaine remplacera les activités de la fiche en cours. Continuer ?')) return
+    }
+    if (switchesLogistics) {
       setMode('student')
       setEvalMode(next === LOGISTIQUE_EVALUATION_DOMAIN)
     }
@@ -356,12 +365,7 @@ export function usePageNavigation({
     const type = next === LOGISTIQUE_EVALUATION_DOMAIN
       ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', activeBlock.exerciseType)
       : firstTypeFor(next)
-    const leavingTpm =
-      isTpmDomain(activePage.domain) ||
-      isTcmCscDomain(activePage.domain) ||
-      isTcmCfrDomain(activePage.domain) ||
-      isTpfFamilyDomain(activePage.domain)
-    if (leavingTpm || switchesLogistics) {
+    if (replacesDocument) {
       setSheetIndex(0)
       setPages([{ ...defaultPage(next), ...applyType(type), domain: next }])
     } else {

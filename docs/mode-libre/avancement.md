@@ -240,6 +240,12 @@ node --test tests/interactive/fiches-access.test.mjs
 
 Le scénario concurrent utilise la commande `media-browser.mjs` et le Worker D1 local décrits ci-dessus. La suite Accès passe neuf tests. La suite de mise en page couvre aussi 11 configurations et trois recettes historiques de repérage.
 
+#### Changement de domaine avec des questions verrouillées
+
+Le scénario LOCK-02 vérifie une fiche d’algèbre de deux pages. Réduire la quantité sous le nombre de questions verrouillées affiche le conflit et conserve la quantité. Changer de domaine depuis le deuxième exercice demande aussi confirmation si le premier exercice de la page contient des verrous. Annuler conserve le contenu et l’exercice actif, puis rend le focus au sélecteur de domaine. Après confirmation, le remplacement de cette page conserve le contenu et le verrou de la seconde page.
+
+`node tests/mode-libre/layout-browser.mjs` réussit. Le scénario ciblé reproduit l’absence de confirmation sur `81e6c1f`.
+
 ### Société suisse en A4
 
 Le générateur respecte le thème et le type sélectionnés sur chaque fiche de Société suisse. L’ancienne recette sur les devoirs civiques ouvre le thème Participation. Les recettes qui contiennent des questions déjà personnalisées gardent ces questions et leur éditeur.

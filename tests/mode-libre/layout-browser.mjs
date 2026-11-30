@@ -422,6 +422,72 @@ async function checkLocks(page) {
   assert.equal(await button(page, 'Verrou de la question 2').getAttribute('aria-pressed'), 'true')
 }
 
+async function checkLockedDomainChange(context) {
+  const page = await context.newPage()
+  try {
+    await page.setViewportSize({ width: 1366, height: 900 })
+    await page.addInitScript(() => {
+      const addition = (id, locked, operands) => ({
+        topic: 'addition', exerciseType: 'addition-ligne', difficulty: 'moyen', count: operands.length,
+        columns: 1, libreId: id,
+        libreItems: operands.map((a, index) => ({
+          layout: 'inline', op: '+', a, b: 3, result: a + 3, missing: 'result', answer: String(a + 3),
+          libreId: `${id}-${index + 1}`, libreLocked: locked,
+        })),
+      })
+      history.replaceState({ ...history.state, clairfleFiche: {
+        id: 'verrous-changement-domaine', name: 'Fiche avec verrous', recipe: {
+          version: 1, seed: 20261130, institutional: {}, evalMode: true, pointsPerQuestion: 2,
+          libreMode: false, libreSnapshot: null, pages: [{
+            domain: 'algèbre', ...addition('addition-verrouillee', true, [14, 17]),
+            extraBlocks: [addition('addition-libre', false, [23])],
+          }, { domain: 'algèbre', ...addition('addition-page-2', true, [45]) }],
+        },
+      } }, '')
+    })
+    await page.goto('/generateur')
+    await button(page, 'Mode libre').click()
+    const quantity = page.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
+    const alert = page.waitForEvent('dialog')
+    const reduce = quantity.fill('1')
+    const conflict = await alert
+    assert.match(conflict.message(), /2 questions verrouillées/)
+    await conflict.dismiss()
+    await reduce
+    assert.equal(await quantity.inputValue(), '2')
+
+    await button(page, 'Exercice 2').click()
+    const before = await page.locator(items).allTextContents()
+    const changeDomain = async () => {
+      await button(page, 'Domaine').click()
+      await page.getByRole('listbox', { name: 'Domaine' }).getByRole('option', { name: /Géométrie/ }).click()
+    }
+    let warning = ''
+    const decline = async (dialog) => { warning = dialog.message(); await dialog.dismiss() }
+    page.on('dialog', decline)
+    await changeDomain()
+    page.off('dialog', decline)
+    assert.match(warning, /cette page.*questions verrouillées/)
+    assert(await button(page, 'Domaine').evaluate((control) => document.activeElement === control))
+    assert.equal(await button(page, 'Exercice 2').getAttribute('aria-pressed'), 'true')
+    assert.deepEqual(await page.locator(items).allTextContents(), before)
+
+    const confirmations = []
+    const accept = async (dialog) => { confirmations.push(dialog.message()); await dialog.accept() }
+    page.on('dialog', accept)
+    await changeDomain()
+    page.off('dialog', accept)
+    assert.equal(confirmations.length, 1)
+    assert.match(await button(page, 'Domaine').innerText(), /Géométrie/)
+    assert.equal(await button(page, 'Exercice 2').count(), 0)
+    await button(page, 'Page 2').click()
+    assert.equal(await button(page, 'Verrou de la question 1').getAttribute('aria-pressed'), 'true')
+    assert.match(await page.locator(items).first().innerText(), /45/)
+  } finally {
+    await page.close()
+  }
+}
+
 try {
   await server?.listen()
   const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:' + server.httpServer.address().port
@@ -440,6 +506,7 @@ try {
   }
   await checkAddition(page)
   await checkLocks(page)
+  await checkLockedDomainChange(context)
   await checkRelevantSettings(page)
   await context.close()
   const coordinateContext = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
