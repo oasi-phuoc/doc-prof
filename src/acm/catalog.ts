@@ -25,6 +25,7 @@ export const ACM_TOPICS: Topic[] = [
   { id: 'acm-carton-recuperation', label: 'Créations en carton de récupération', domain: ACM_DOMAIN },
   { id: 'acm-animation-sur-papier', label: 'Animation sur papier', domain: ACM_DOMAIN },
   { id: 'acm-tissage-et-tressage', label: 'Tissage et tressage', domain: ACM_DOMAIN },
+  { id: 'acm-bande-dessinee-sans-paroles', label: 'Bande dessinée sans paroles', domain: ACM_DOMAIN },
 ]
 
 const acmActivities = activities as AcmActivity[]
