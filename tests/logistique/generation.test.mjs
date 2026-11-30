@@ -584,6 +584,7 @@ test('les nouvelles listes illustrées conservent le texte et placent les visuel
     ['logistique-projets-illustres-v067', 'logistique-fondations-tableaux-v068', 12],
     ['logistique-fondations-tableaux-v068', 'logistique-service-client-tableaux-v069', 15],
     ['logistique-service-client-tableaux-v069', 'logistique-approvisionnement-tableaux-v070', 16],
+    ['logistique-approvisionnement-tableaux-v070', 'logistique-stockage-tableaux-v071', 11],
   ]) {
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
     const current = logistiquePublications.find(({ revision }) => revision === afterRevision)
