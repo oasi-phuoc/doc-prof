@@ -276,6 +276,8 @@ Les sujets standard gardent les quantités et pondérations de leur recette. Le 
 
 Le nouveau tirage d’une question indépendante conserve ses points et son statut de question notée. Dans la copie TPM témoin, un nouveau tirage remplace les nombres d’une comparaison à 3 points en conservant le total de 11 points sur la page de consignes. Une annulation restaure les nombres d’origine et leur corrigé.
 
+Le scénario BATCH-01 attribue 4,5 points à deux questions sélectionnées dans un exercice mêlant additions et soustractions. Le filtre des verrous masque l’une des deux questions dans le panneau et la sélection reste active. Une troisième question sélectionnée reste non notée et une question hors sélection garde ses 7 points. L’évaluation standard ne permet pas ce réglage. Le total imprimé de la copie passe de 12 à 16 points. Pour HIST-01, une seule annulation restaure les barèmes des deux questions. L’annulation et le rétablissement d’un tirage de la sélection restaurent aussi le contenu correspondant dans la fiche imprimable.
+
 ### Copies personnalisées des tests de français
 
 Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de production du catalogue. Les TCF CSC, CFR et B1 suivent chacun le déroulé et les barèmes du niveau de leur banque. Les contrôles d’ordre, de quantité et de notation sont accessibles via **Créer une copie personnalisée** dans le panneau Libre.

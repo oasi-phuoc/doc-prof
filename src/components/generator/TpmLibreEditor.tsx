@@ -12,6 +12,7 @@ import { TcmCscFields } from './TcmCscFields'
 import { hasCscFields } from '@/tcm-csc/recalculate'
 import type { AlgebraGiven, ArithOp, Figure, FigureDims, MathItem, MissingPos } from '@/math/types'
 import { fmt } from '@/math/column-arith'
+import { isScoredItem } from '@/tpm/test'
 import type { ShapeKind } from '@/components/math/FractionShape'
 import {
   buildSymmetryFigure,
@@ -113,6 +114,10 @@ const NUM_1_100_LIST_ID = 'tpm-libre-num-1-100'
 const NUM_1_100_OPTIONS = Array.from({ length: 100 }, (_, i) => String(i + 1))
 const NUM_1_12_LIST_ID = 'tpm-libre-num-1-12'
 const NUM_1_12_OPTIONS = Array.from({ length: 12 }, (_, i) => String(i + 1))
+
+function normalizeQuestionPoints(value: number): number | undefined {
+  return Number.isFinite(value) ? Math.round(Math.max(0, Math.min(100, value)) * 2) / 2 : undefined
+}
 
 /** Graine locale pour re-tirer un problème choisi en mode libre. */
 let libreProblemRoll = 1
@@ -636,6 +641,10 @@ export function TpmLibreEditor({
   const selectedIds = new Set(selection)
   const selected = items.filter((item) => item.libreId && selectedIds.has(item.libreId))
   const unlocked = selected.filter(({ libreLocked }) => !libreLocked)
+  const canSetPoints = assessmentPoints !== undefined && assessmentPoints > 0
+  const scoredSelection = canSetPoints ? selected.filter(isScoredItem) : []
+  const selectionPoints = scoredSelection[0]?.points ?? assessmentPoints
+  const mixedPoints = scoredSelection.some(({ points }) => (points ?? assessmentPoints) !== selectionPoints)
   const query = search.trim().toLocaleLowerCase('fr')
   const visible = items.map((item, index) => ({ item, index })).filter(({ item, index }) =>
     !selecting || ((!lockedOnly || item.libreLocked) &&
@@ -647,6 +656,13 @@ export function TpmLibreEditor({
   function lockSelection(locked: boolean) {
     onChangeItems(items.map((item) => item.libreId && selectedIds.has(item.libreId) && Boolean(item.libreLocked) !== locked
       ? { ...item, libreLocked: locked }
+      : item))
+  }
+  function setSelectionPoints(value: number) {
+    const points = normalizeQuestionPoints(value)
+    if (points === undefined || (!mixedPoints && points === selectionPoints)) return
+    onChangeItems(items.map((item) => item.libreId && selectedIds.has(item.libreId) && isScoredItem(item)
+      ? { ...item, points }
       : item))
   }
   const patch = (index: number, next: MathItem) => {
@@ -788,6 +804,15 @@ export function TpmLibreEditor({
                 </label>
                 <span role="status">{selected.length} sélectionnée{selected.length === 1 ? '' : 's'} sur {items.length}</span>
               </div>
+              {scoredSelection.length > 0 && (
+                <label className="libre-field is-line">
+                  <span>Points par question notée de la sélection</span>
+                  <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
+                    value={mixedPoints ? '' : selectionPoints}
+                    placeholder={mixedPoints ? 'Plusieurs valeurs' : undefined}
+                    onChange={(event) => setSelectionPoints(event.currentTarget.valueAsNumber)} />
+                </label>
+              )}
               <div className="libre-unit-actions" role="group" aria-label="Sélection de questions">
                 <button type="button" className="button secondary small" onClick={() => selectItems(items)}>Toutes les questions de l’activité</button>
                 <button type="button" className="button secondary small" disabled={!visible.length} onClick={() => selectItems(visible.map(({ item }) => item))}>Questions visibles</button>
@@ -837,15 +862,13 @@ export function TpmLibreEditor({
             </div>
             <div className="libre-item-body">
               {renderFields(item, index, patch, withProps, exerciseType, onChangeItems, items, liveArithmetic, transient, fixedTest, givens)}
-              {assessmentPoints !== undefined && assessmentPoints > 0 && !item.noPoints && item.layout !== 'theory' && (
+              {canSetPoints && isScoredItem(item) && (
                 <label className="libre-field">
                   <span>Points de la question {index + 1}</span>
                   <input className="libre-line-input" type="number" min={0} max={100} step={0.5}
                     value={item.points ?? assessmentPoints} onChange={(event) => {
-                      const value = Number(event.target.value)
-                      if (event.target.value && Number.isFinite(value)) {
-                        patch(index, { ...item, points: Math.round(Math.max(0, Math.min(100, value)) * 2) / 2 })
-                      }
+                      const points = normalizeQuestionPoints(event.currentTarget.valueAsNumber)
+                      if (points !== undefined) patch(index, { ...item, points })
                     }} />
                 </label>
               )}
