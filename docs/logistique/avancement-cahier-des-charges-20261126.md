@@ -1,16 +1,16 @@
 # Avancement du cahier des charges Logistique CFC et AFP
 
-**Mis à jour le 29 novembre 2026**
+**Mis à jour le 30 novembre 2026**
 
 Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charges.md). Révision Doc-Prof de départ `0a23f9287`. Révision EPCAS `ac2ceeae3ba7944fb4d24a7de103d41d3da98e1f`.
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-inventaire-illustre-v056`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-couts-personnel-illustres-v057`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 1 014 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 600 et du module 701 sont complets. | Reprendre au 702. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
+| Illustrations du cours et des glossaires | 1 036 notions sur 1 170 illustrées par une photo. Les glossaires des thèmes 100 à 600 et des modules 701 à 703 sont complets. | Reprendre au 704. Continuer par module avec des photos individuelles en couleur au format 4:3. Insérer les scènes utiles dans Complet et Résumé, auprès des passages concernés. [Détail des glossaires](#glossaires-illustrés) |
 | Théorie illustrée par chapitre | Les 14 listes repérées dans les cours du thème 600 ont un tableau de photos auprès du passage correspondant. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Poursuivre la revue des listes dans les autres thèmes. [Tableaux du thème 600](preparation/600-tableaux-illustres-v055.md) |
 | Français clair des exercices | 6 665 énoncés existent en Normal et FALC en CFC, dont 5 221 utilisables en AFP. Il reste 1 959 énoncés distincts à relire, soit 747 calculs, 717 vérifications et 495 mises en situation. Les modules 102 à 104 sont complets. | Reprendre au 702 les 97 derniers calculs des dossiers v005 liés au cours. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
@@ -317,7 +317,11 @@ La révision `logistique-inventaire-illustre-v056` complète le module 701 en AF
 
 Les douze rendus d’impression et six exports PDF du 701 couvrent AFP et CFC en A4 et en double A5. La réserve minimale est de 54,33 px. Les 71 tests de génération passent. Les 76 nouvelles photos des révisions v052 à v056 ont été contrôlées en WebP natif de 1 448 × 1 086 px et leurs empreintes correspondent aux registres.
 
-Il reste 156 notions à illustrer. Le thème 700 en compte 38 à partir du 702, le 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
+La révision `logistique-couts-personnel-illustres-v057` complète les modules 702 et 703 en CFC. Les 22 photos sont utilisées dans les glossaires et les deux versions du cours. Les tableaux comparent les coûts fixes et variables, les valeurs d’un équipement, le salaire et la rémunération, ainsi que les trois piliers. [Registre du 702](preparation/702-illustrations-v004.md) et [registre du 703](preparation/703-illustrations-v004.md).
+
+Les 12 PDF des 702 et 703 couvrent Complet, Résumé et Glossaire en A4 et en double A5. La réserve minimale mesurée est de 39,16 px.
+
+Il reste 134 notions à illustrer. Le thème 700 en compte 16 dans les modules 704 et 705, le 800 en compte 90 et le 900 en compte 28. L’audit lit les visuels de la publication active, y compris les nouvelles versions du glossaire.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 
