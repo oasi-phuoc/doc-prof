@@ -2,23 +2,25 @@
 
 Catalogue de référence au commit `d6aada172`. Les 210 fiches existantes restent accessibles au niveau Simple lors de l’ajout du sélecteur. Les durées correspondent au temps de travail indiqué dans ClairFLE.
 
-| Thème | Fiches actuelles | Nouvelles fiches avancées prévues |
-| --- | ---: | ---: |
-| Origami | 10 | 20 |
-| Peinture | 20 | 20 |
-| Collage | 10 | 20 |
-| Dessin au crayon | 10 | 20 |
-| Quilling | 20 | 20 |
-| Paper layering | 20 | 20 |
-| Cartes pop-up | 20 | 20 |
-| Pâte à sel | 20 | 20 |
-| Créations saisonnières | 20 | 20 |
-| Perspective et espace | 20 | 20 |
-| Ombrage, volume et lumière | 20 | 20 |
-| Paysage en papier déchiré | 20 | 20 |
-| **Total** | **210** | **240** |
+| Thème | Fiches actuelles | Nouvelles fiches simples prévues | Nouvelles fiches avancées prévues |
+| --- | ---: | ---: | ---: |
+| Origami | 10 | [10](origami-simple.md) | 20 |
+| Peinture | 20 | 0 | 20 |
+| Collage | 10 | 0 | 20 |
+| Dessin au crayon | 10 | 0 | 20 |
+| Quilling | 20 | 0 | 20 |
+| Paper layering | 20 | 0 | 20 |
+| Cartes pop-up | 20 | 0 | 20 |
+| Pâte à sel | 20 | 0 | 20 |
+| Créations saisonnières | 20 | 0 | 20 |
+| Perspective et espace | 20 | 0 | 20 |
+| Ombrage, volume et lumière | 20 | 0 | 20 |
+| Paysage en papier déchiré | 20 | 0 | 20 |
+| **Total** | **210** | **10** | **240** |
 
 ## Origami
+
+Les [dix pliages simples supplémentaires](origami-simple.md) portent le niveau Simple à vingt fiches dans le catalogue cible.
 
 | Activité | Identifiant | Niveau à la bascule | Durée | Étapes |
 | --- | --- | --- | ---: | ---: |

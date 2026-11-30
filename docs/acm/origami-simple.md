@@ -1,0 +1,20 @@
+# Complément Origami · Niveau Simple
+
+Le [catalogue actuel](inventaire.md#origami) compte dix pliages. Ces **dix nouvelles fiches simples** portent le niveau à vingt fiches. Les [vingt projets avancés](activites-avancees-pliage-arts-graphiques.md#origami) forment l’autre niveau du thème.
+
+Les modèles simples suivent des plis repérables au bord, au centre ou sur une ligne déjà marquée. Le papier de récupération fin convient à la plupart des modèles. Préparer le carré ou le rectangle avant de commencer. Les états ci-dessous donnent les repères de chaque prototype. Pour une série de plis symétriques, montrer séparément les côtés quand cela aide l’élève. Chaque étape de la fiche reçoit son image à part et sa description en dessous.
+
+| Nº | Activité simple | Matériel et durée | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| 1 | Tête de lapin aux longues oreilles | Un carré, crayon, 15 min | Carré plié en triangle → bande du bord long pliée vers le haut → premier coin remonté vers l’axe → second coin remonté → modèle retourné et haut de la tête aplati → yeux dessinés sous les deux oreilles. |
+| 2 | Baleine de profil à queue relevée | Un carré, crayon, 15 min | Diagonale marquée → premier bord remonté vers la diagonale → second bord aligné → grande pointe de la tête rabattue → modèle fermé le long de l’axe → queue relevée et œil dessiné. |
+| 3 | Bateau classique en papier | Une feuille rectangulaire, 15 min | Feuille ramenée en rectangle plus court → angles du haut descendus vers le milieu → première bande du bas relevée → seconde bande rabattue au revers → triangle ouvert puis aplati en losange → pointes remontées → petit losange aplati → pointes écartées pour ouvrir le bateau. |
+| 4 | Cocotte à quatre volets | Un carré, crayon, 15 min | Centre repéré → quatre pointes rabattues vers le centre → feuille retournée → pointes rabattues au centre de l’autre face → plis d’ouverture marqués → doigts glissés sous les volets → cocotte ouverte. |
+| 5 | Chemise en papier à petit col | Un rectangle, 15 min | Axe de longueur marqué → bords longs pliés vers l’axe → coins du bas ouverts de côté pour les manches → bord opposé plié pour préparer le col → deux coins du col ramenés à l’avant → bas remonté sous le col. |
+| 6 | Fusée plate à deux ailerons | Un rectangle ou carré fin, 15 min | Axe vertical marqué → bords longs rentrés symétriquement → premier coin du haut rabattu vers l’axe → second coin du haut rabattu → aileron gauche écarté → aileron droit écarté → pointe et deux ailerons visibles de face. |
+| 7 | Glace en cornet bicolore | Un carré de deux couleurs ou à verso blanc, 12 min | Carré en losange avec axe marqué → bords inférieurs ramenés vers le milieu → modèle retourné → coin supérieur abaissé pour délimiter la boule → petit pli plus haut pour garder la boule visible → glace à plat avec cornet et boule distincts. |
+| 8 | Crayon de papier à pointe contrastée | Un rectangle coloré sur une face, 12 min | Petite bande du haut repliée → feuille retournée → premier coin du haut ramené à l’axe → second coin ramené → corps replié en longueur → crayon retourné avec bande contrastée et pointe visibles. |
+| 9 | Pingouin de face à ventre clair | Un carré avec deux faces contrastées, crayon, 15 min | Carré clair placé en losange → pointe du bas remontée pour dégager le ventre → premier côté rabattu → second côté rabattu → pointe du haut abaissée pour la tête → yeux et bec ajoutés. |
+| 10 | Maison en papier à toit plié | Un carré bicolore ou de récupération, 15 min | Carré plié en deux → axe du rectangle marqué → bords latéraux ramenés à l’axe → premier rabat du toit ouvert et aplati → second rabat ouvert et aplati → façade et toit de face. |
+
+Pour le bateau et la maison, une vue légèrement de biais permet de voir quelle couche on ouvre. Pour les dessins au crayon, garder la forme finale entière dans le cadre. Vérifier les plis auprès d’un prototype avant de rédiger les consignes numérotées. [Règles de production des images](cahier-des-charges.md#préparation-et-génération-des-images)

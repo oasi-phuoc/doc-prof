@@ -1,6 +1,6 @@
 # Nouveaux thèmes ACM
 
-Chaque tableau propose deux fiches **Simple** et deux fiches **Avancé**. Les durées donnent le temps de travail estimé. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. Les réglages de cadrage, de matériel et d’impression sont dans le [cahier des charges](cahier-des-charges.md).
+Les onze thèmes proposés ont chacun deux fiches **Simple** et deux fiches **Avancé**. Les durées donnent le temps de travail estimé. Dans la dernière colonne, chaque état séparé par une flèche correspond à une image autonome. Les réglages de cadrage, de matériel et d’impression sont dans le [cahier des charges](cahier-des-charges.md).
 
 ## Illusions optiques
 
@@ -56,3 +56,69 @@ Concevoir un objet stable avec des assemblages simples. Employer des cartons et 
 | Pot à crayons en rouleaux solidaires | Simple · 25 min | Deux rouleaux de papier toilette, carton de boîte, ruban adhésif, chutes de papier | Rouleaux posés sur un socle → empreintes des bases tracées → rouleaux fixés côte à côte → un bandeau de papier joint les rouleaux → pot stable vérifié avec quelques crayons. |
 | Pont miniature en carton plié | Avancé · 40 min | Carton fin, trois rouleaux, règle, ciseaux, ruban adhésif | Portée mesurée entre deux appuis → bande d’essai plate → bande pliée en profil rigide → deux appuis alignés → tablier fixé → comparaison avec quelques bouchons comme charge légère. |
 | Abri miniature démontable à encoches | Avancé · 45 min | Carton de boîte, règle, crayon, ciseaux | Gabarits de deux parois tracés → encoches simples coupées depuis le bord → premier montage à blanc → parois et base ajustées → toit posé sur des languettes → abri debout → abri démonté avec les pièces séparées. |
+
+## Animation sur papier
+
+Faire apparaître un mouvement en gardant le même cadrage et en changeant la position ou la forme du sujet. Les fiches simples utilisent deux dessins. Les fiches avancées travaillent le rythme ou la continuité sur plusieurs pages.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Balle qui rebondit sur deux images | Simple · 20 min | Feuille de brouillon, crayon | Feuille pliée en deux → balle dessinée près du sol sur le volet du dessous → balle plus haute dessinée sur le volet du dessus → bord du dessus enroulé sur le crayon → volet déroulé pour tester l’alternance. |
+| Oiseau et branche sur un disque tournant | Simple · 25 min | Carton fin de récupération, crayon, ciseaux, deux bouts de ficelle | Disque découpé → oiseau dessiné au milieu d’une face → branche dessinée sur l’autre face à la hauteur de ses pattes → ficelles attachées de part et d’autre → disque tenu par les ficelles pour vérifier la superposition pendant la rotation. |
+| Folioscope d’un saut et d’une réception | Avancé · 40 min | Douze petites feuilles de récupération de même taille, crayon, pince à dessin | Ligne de sol reportée → pose accroupie → pose du départ → silhouette au sommet → silhouette à la réception → positions intermédiaires ajoutées → pages alignées et feuilletées depuis le même coin. |
+| Fleur animée en boucle | Avancé · 40 min | Chutes de papier de même taille, crayon, pince à dessin | Cadrage et tige reportés → bouton fermé → première ouverture → fleur épanouie → retour vers le bouton → pages intermédiaires placées pour ralentir ou accélérer l’ouverture → pages feuilletées dans l’ordre pour contrôler le raccord de la fin au début. |
+
+## Tissage et tressage
+
+Comprendre comment les brins se croisent et tiennent ensemble. Le niveau avancé demande de suivre un motif décalé ou de stabiliser les bords d’un tissage.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Dessous et dessus en bandes de journal | Simple · 25 min | Papier de brouillon, bandes de journal, ciseaux, règle | Support plié pour découper les fentes → support rouvert avec bord intact → première bande glissée en alternance → deuxième bande glissée en commençant de l’autre côté → bandes rapprochées et alternance vérifiée. |
+| Bracelet tressé à trois brins | Simple · 20 min | Trois bandes de tissu récupéré, ruban adhésif pour maintenir le départ | Brins posés côte à côte → départ maintenu sur la table → brin gauche passé au centre → brin droit passé au centre → tresse allongée par le même geste → extrémités nouées. |
+| Chevron en bandes de papier | Avancé · 40 min | Papier de récupération, deux teintes de bandes, règle, ciseaux | Support fendu → premier rang tissé deux dessus et deux dessous → départ du rang suivant décalé d’une bande → diagonale prolongée → sens du décalage inversé → chevron lisible avec les extrémités fixées. |
+| Petit tissage en tissu sur métier en carton | Avancé · 45 min | Carton de boîte, ficelle, chutes de tissu, ciseaux | Encoches de même pas aux deux bords → fils de chaîne posés → premier rang en tissu passé → changement de tissu avec bout rentré → bords ajustés pour garder la largeur → fils d’extrémité noués avant de libérer le tissage. |
+
+## Bande dessinée sans paroles
+
+Raconter une histoire par les gestes, le cadrage et l’ordre des cases. Employer des personnages inventés et des signes graphiques lisibles sur une photocopie.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Le crayon retrouvé en trois cases | Simple · 20 min | Papier de récupération, crayon, règle | Trois cases tracées → personne qui cherche son crayon → indice visible sous la table → crayon retrouvé → lecture des trois cases avec le même personnage et le même objet. |
+| Gros plan pour montrer un indice | Simple · 25 min | Papier, crayon | Premier plan large d’une situation → carré du cadrage rapproché marqué sur un brouillon → indice redessiné en gros plan → réaction du personnage → trois cases ordonnées pour vérifier la compréhension. |
+| Même scène vue par deux personnages | Avancé · 40 min | Deux feuilles de brouillon, crayon, règle | Plan commun du lieu → première action vue par un personnage → suite de son récit → même événement dessiné depuis l’autre position → objet commun repris → deux récits comparés pour vérifier la continuité. |
+| Préparer une surprise avec un détail discret | Avancé · 40 min | Papier, crayon, gomme | Quatre cases esquissées → détail placé dans la première case → action intermédiaire tracée → révélation dans la dernière case → première case ajustée pour rendre le détail visible → lecture de la planche pour vérifier le lien entre l’indice et la fin. |
+
+## Marionnettes articulées
+
+Fabriquer un personnage qui change de pose. Garder les attaches visibles dans les images de montage. Pour les modèles avancés, montrer séparément la pose de départ, le geste de commande et la pose obtenue.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Personnage à tête pivotante | Simple · 25 min | Carton de boîte, crayon, ciseaux, une attache parisienne | Tête et corps dessinés en pièces séparées → pièces découpées → points de pivot repérés → attache posée → tête tournée pour contrôler le mouvement. |
+| Marionnette qui salue | Simple · 25 min | Carton récupéré, crayon, ciseaux, une attache parisienne | Silhouette et bras découpés séparément → épaule repérée → bras fixé → bras abaissé → bras levé avec la même fixation. |
+| Animal articulé en trois poses | Avancé · 40 min | Carton de boîte, crayon, ciseaux, attaches parisiennes | Corps et segments des pattes tracés → pièces disposées à plat → première patte assemblée → autres articulations ajoutées → animal en appui → animal accroupi → pose de marche vérifiée. |
+| Oiseau à ailes reliées par une tirette | Avancé · 45 min | Carton de récupération, ciseaux, deux attaches parisiennes, ficelle | Corps et ailes découpés → premier pivot posé → second pivot posé → ficelle reliée aux deux ailes au dos → tirette fixée → ailes au repos → ailes ouvertes quand la tirette est actionnée. |
+
+## Sculpture en papier mâché
+
+Construire une forme en superposant des morceaux de journal et une colle à l’eau. Prévoir le séchage séparément. Montrer la même forme d’une couche à l’autre, puis le résultat sec.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Petite coupelle décorative moulée | Simple · 30 min hors séchage | Journal, colle à l’eau, petit bol, pochette de récupération pour protéger le bol | Bol retourné et protégé → bandes de journal préparées → première couche posée → seconde couche croisée → papier sec soulevé du bol → coupelle de biais avec bord régulier. |
+| Plaque en relief de journal froissé | Simple · 25 min hors séchage | Carton de boîte, journal, colle à l’eau | Forme tracée sur le carton → papier froissé placé dans le contour → premiers points fixés → bandes fines posées pour joindre forme et fond → relief sec vu en lumière latérale. |
+| Animal debout sur une armature de journal | Avancé · 50 min hors séchage | Journal, carton, ruban adhésif, colle à l’eau | Masse du corps froissée → pattes de carton fixées → appuis testés sur une table → tête fixée → bandes posées autour des jonctions → surface complétée → animal sec debout sur les quatre appuis. |
+| Relief de vallée en couches de journal | Avancé · 45 min hors séchage | Carton de récupération, journal, colle à l’eau | Cours de la rivière tracé → deux reliefs en papier froissé posés sur les côtés → versants fixés → passages entre les hauteurs lissés sous les bandes → lit de rivière gardé creux → paysage sec vu de biais. |
+
+## Livres d’artiste
+
+Explorer comment le pli, la reliure et l’ordre des pages modifient la lecture. Employer le verso de feuilles usagées et montrer le livre à plat, puis dans les positions utiles à la lecture.
+
+| Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
+| --- | --- | --- | --- |
+| Livre accordéon à quatre volets | Simple · 25 min | Bande de papier de récupération, crayon | Bande préparée → premier pli → plis suivants alternés → quatre volets dessinés → livre déployé dans le sens de lecture. |
+| Petit carnet à deux trous et lien | Simple · 25 min | Feuilles usagées, carton fin, perforatrice, ficelle | Pages pliées → couverture ajustée → emplacement des deux trous repéré → trous alignés dans les pages et la couverture → ficelle nouée → pages tournées pour vérifier la tenue. |
+| Livre accordéon à deux sens de lecture | Avancé · 40 min | Bande de papier de récupération, carton de boîte, crayon, colle | Accordéon plié → première couverture placée → parcours aller dessiné → parcours retour dessiné avec un autre début → seconde couverture posée à l’autre extrémité → première lecture testée → seconde lecture testée depuis l’autre couverture. |
+| Livre à fenêtres décalées | Avancé · 45 min | Chutes de papier, carton fin, crayon, ciseaux, colle | Pages de même taille alignées → première fenêtre dessinée → ouverture réalisée en pliant la feuille pour couper → deux autres fenêtres de tailles différentes découpées → pages reliées au bord → progression de l’image vérifiée en tournant les pages. |
