@@ -138,6 +138,46 @@ async function verifyIncompleteSubject(page) {
   assert.equal((await pdfPages(page)).length, 2)
 }
 
+async function verifyIllustratedChoiceRemoval(page) {
+  const question = page.locator('#activity-editor .tcf-question-editor').nth(1)
+  const choices = question.locator('.tcf-choix-row')
+  const printed = page.locator('.print-only-sheets .worksheet-sheet')
+  const mainImages = printed.first().locator('.tcf-qcm-images').nth(1).locator('img')
+  const original = await mainImages.evaluateAll((images) => images.map((image) => image.getAttribute('src')))
+  assert.equal(original.length, 4)
+  assert.match(original[1], /^data:image\/webp/)
+  const review = question.getByText('Corrigé à vérifier', { exact: true })
+  assert.equal(await review.count(), 0)
+  assert(await choices.nth(1).getByRole('radio').isChecked())
+
+  const remove = button(question, 'Supprimer le choix B')
+  await remove.press('Enter')
+  await choices.nth(1).locator('input[type=radio]:focus').waitFor({ state: 'attached' })
+  assert.equal(await choices.count(), 3)
+  assert.equal(await question.locator('input[type=radio]:checked').count(), 0)
+  await review.waitFor()
+  assert.deepEqual(await mainImages.evaluateAll((images) => images.map((image) => image.getAttribute('src'))),
+    original.filter((_, index) => index !== 1))
+  assert.equal((await pdfPages(page)).length, 1)
+
+  await button(page, 'Annuler').click()
+  assert.equal(await choices.count(), 4)
+  assert(await choices.nth(1).getByRole('radio').isChecked())
+  assert.equal(await review.count(), 0)
+  assert.deepEqual(await mainImages.evaluateAll((images) => images.map((image) => image.getAttribute('src'))), original)
+  await mainImages.nth(1).evaluate((image) => image.decode())
+  const restored = await pdfPages(page)
+  assert.equal(restored.length, 2)
+  assert.equal(await printed.last().locator('.tcf-qcm-images').nth(1).locator('li.is-correct img').getAttribute('src'), original[1])
+
+  await button(page, 'Rétablir').click()
+  await review.waitFor()
+  assert.equal(await mainImages.count(), 3)
+  assert.equal((await pdfPages(page)).length, 1)
+  await button(page, 'Annuler').click()
+  assert.deepEqual(await pdfPages(page), restored)
+}
+
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
 try {
   const context = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
@@ -343,6 +383,7 @@ try {
     assert.equal(await image.getAttribute('src'), expected)
   }
   await verifyPendingCorrection(reopened)
+  await verifyIllustratedChoiceRemoval(reopened)
   await verifyIncompleteSubject(reopened)
   await otherContext.close()
   if (teacher) {

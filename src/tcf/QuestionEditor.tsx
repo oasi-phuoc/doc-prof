@@ -278,17 +278,19 @@ export function QuestionEditor({
                       type="button"
                       className="calli-field-remove"
                       aria-label={`Supprimer le choix ${TCF_LETTRES[i]}`}
-                      onClick={() => {
-                        const removedCorrect = c.correct === true
+                      onClick={(event) => {
+                        const row = event.currentTarget.closest('li')
+                        const adjacent = row?.nextElementSibling ?? row?.previousElementSibling
                         if (q.type_reponse === 'qcm_texte') {
                           const choix = q.choix.filter((_, k) => k !== i)
-                          if (removedCorrect && !live) choix[0] = { ...choix[0]!, correct: true }
+                          if (c.correct === true && !live) choix[0] = { ...choix[0]!, correct: true }
                           onChange({ ...q, choix })
                         } else {
                           const choix = q.choix.filter((_, k) => k !== i)
-                          if (removedCorrect && !live) choix[0] = { ...choix[0]!, correct: true }
+                          if (c.correct === true && !live) choix[0] = { ...choix[0]!, correct: true }
                           onChange({ ...q, choix })
                         }
+                        if (live) adjacent?.querySelector<HTMLInputElement>('input[type="radio"]')?.focus({ preventScroll: true })
                       }}
                     >
                       ×
