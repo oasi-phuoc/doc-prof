@@ -317,6 +317,12 @@ En Grammaire, les audios à questions retrouvent leur banque complète après en
 
 Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie les choix sur les fiches TCF et Grammaire dans Chromium, leur effet sur le contenu et leur conservation dans les recettes. Il vérifie aussi que les points d’une fiche TCF indépendante restent associés aux questions cochées.
 
+#### Tirage par piste en compréhension orale TCF
+
+Sur les séries à pistes courtes ou moyennes, **Tirer cette piste au hasard** remplace la piste choisie et ses questions. Les autres pistes gardent leur contenu et leur barème. Pour LOCK-04, verrouiller une question protège sa piste et toutes les questions qui y sont liées. **Autre série au hasard** renouvelle les pistes disponibles en conservant le nombre de questions par piste. La commande est désactivée lorsque chaque piste est protégée.
+
+Le parcours `tests/mode-libre/tcf-selection-browser.mjs` vérifie un tirage ciblé et un tirage partiel depuis le panneau d’une copie TCF. Il compare l’identifiant, le corrigé et les points du groupe protégé dans la recette enregistrée. Une ancienne fiche à audios courts vérifie aussi la régénération depuis l’aperçu avec une question verrouillée sans numéro d’audio enregistré.
+
 #### Compréhension orale de Grammaire en Vrai ou faux
 
 Le panneau Libre propose **Affirmations de la banque** pour les enregistrements thématiques avec une présentation Vrai ou faux. L’enseignant coche les affirmations à imprimer et peut réinitialiser son choix. L’ordre suit la banque de la piste, les corrections accompagnent les affirmations retenues et le barème compte les lignes affichées. Le passage à Questions garde les énoncés déjà personnalisés. Revenir à Vrai ou faux retrouve la sélection de la même piste.

@@ -67,7 +67,8 @@ import { TransformationEditor } from '@/components/generator/libre/Transformatio
 import { arithmeticActivityId, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { isCalculationProfile, isFigureMeasureProfile, isInlineArithmetic, isTcfLiveProfile, isWordListProfile, liveEditorProfile, opensWithoutOverlay, usesIndependentHalves } from '@/components/generator/libre/profiles'
 import { readSpacingPreferences, spacingPreferenceKey } from '@/components/generator/libre/preferences'
-import { hasTcfCorrectionsToReview, hasTcfLockedQuestions, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
+import { hasTcfCorrectionsToReview, isTcfSubjectIncomplete } from '@/tcf/libre-questions'
+import { canRerollTcfExercise } from '@/tcf/co-regeneration'
 import { canRerollGrammarSelection, generateGrammarSelection } from '@/grammaire/curriculum/generate'
 import { DraftRecovery } from '@/components/generator/libre/DraftRecovery'
 import { useLibreDraft } from '@/components/generator/libre/useLibreDraft'
@@ -821,7 +822,7 @@ export function GeneratorPage({
     ...chromeProps,
     hideChrome,
     onRegenerateBlock: regenerateBlock,
-    canRegenerateBlock: (index: number) => !hasTcfLockedQuestions(pageExerciseBlocks[index]?.tcfExercise),
+    canRegenerateBlock: (index: number) => canRerollTcfExercise(pageExerciseBlocks[index]?.tcfExercise, ctx.isTcf),
     // En mode libre : refresh sous la numérotation du panneau (pas sur le titre Exercice).
     showExerciseRefresh: !libreMode && !frenchAssessment,
   } as const

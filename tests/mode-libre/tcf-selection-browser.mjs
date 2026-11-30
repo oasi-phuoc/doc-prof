@@ -9,6 +9,7 @@ const { tcfSlotByTypeId } = load(root + '/src/tcf/catalog.ts')
 const { tcfSlotBank, tcfBankAllLevels } = load(root + '/src/tcf/loader.ts')
 const { tcfLongAudioEntries, tcfMoyenAudioEntries } = load(root + '/src/tcf/audio-bank.ts')
 const { resolveTcfExercise } = load(root + '/src/tcf/generate.ts')
+const { drawSixCourtsCompose } = load(root + '/src/tcf/draw-series.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { grammarBankFor } = load(root + '/src/grammaire/curriculum/registry.ts')
 const { grammarCoEntries, GRAMMAR_CO_BANK } = load(root + '/src/grammaire/exercises/co-bank.ts')
@@ -114,7 +115,61 @@ try {
   assert.deepEqual(await values(statements(mediumAudio.page)), [
     ...replacementTrack.questionPool.slice(0, 2).map(({ enonce }) => enonce), ...previousQuestions.slice(2),
   ])
+  const mediumPanel = panel(mediumAudio.page)
+  const middleQuestions = mediumPanel.locator('fieldset.tcf-question-editor')
+  const editedMiddle = 'Quel détail est donné dans la deuxième piste ?'
+  await statements(mediumAudio.page).nth(2).fill(editedMiddle)
+  await middleQuestions.nth(2).getByRole('spinbutton', { name: 'Points de la question' }).fill('7')
+  await button(middleQuestions.nth(2), 'Verrouiller la question').click()
+  const beforeTrackDraw = await mediumAudio.save()
+
+  const audioThree = slots.nth(2)
+  await audioThree.selectOption({ label: 'Tirer cette piste au hasard' })
+  const afterSingleDraw = await values(slots)
+  assert.deepEqual(afterSingleDraw.slice(0, 2), beforeTrackDraw.tcfExercise.support.audios.slice(0, 2))
+  assert(!beforeTrackDraw.tcfExercise.support.audios.includes(afterSingleDraw[2]))
+  assert.equal(await statements(mediumAudio.page).nth(2).inputValue(), editedMiddle)
+  assert.equal(await button(middleQuestions.nth(2), 'Question verrouillée').getAttribute('aria-pressed'), 'true')
+
+  const regenerate = button(mediumPanel, 'Autre série au hasard')
+  await regenerate.click()
+  const afterSeriesDraw = await values(slots)
+  assert.equal(afterSeriesDraw[1], afterSingleDraw[1])
+  assert(!afterSingleDraw.includes(afterSeriesDraw[0]))
+  assert(!afterSingleDraw.includes(afterSeriesDraw[2]))
+  assert.equal(new Set(afterSeriesDraw).size, 3)
+  assert(await regenerate.evaluate((control) => control === document.activeElement))
+  const afterTrackDraw = await mediumAudio.save()
+  assert.deepEqual(afterTrackDraw.tcfExercise.questions.filter(({ audio }) => audio === 2),
+    beforeTrackDraw.tcfExercise.questions.filter(({ audio }) => audio === 2))
+  assert.equal(afterTrackDraw.tcfExercise.questions[2].points, 7)
+  await button(middleQuestions.nth(0), 'Verrouiller la question').click()
+  await button(middleQuestions.nth(4), 'Verrouiller la question').click()
+  assert(await regenerate.isDisabled())
   await mediumAudio.page.close()
+
+  const oldShorts = drawSixCourtsCompose('A0-A1', createRng(42))
+  assert(oldShorts)
+  oldShorts.questions = oldShorts.questions.map(({ audio: _audio, ...question }, index) => index === 0
+    ? { ...question, points: 4, libreLocked: true, libreId: 'court-temoin' } : question)
+  const shortAudio = await open([config('tcf-csc', 'tcf-co-ex-1', 'tcf-co', { tcfExercise: oldShorts })])
+  await button(shortAudio.page, 'Fermer le mode libre').click()
+  await button(shortAudio.page, 'Régénérer cet exercice').click()
+  await button(shortAudio.page, 'Mode libre').click()
+  const savedShorts = (await shortAudio.save()).tcfExercise
+  assert.equal(savedShorts.support.audios[0], oldShorts.support.audios[0])
+  assert(savedShorts.support.audios.slice(1).every((track) => !oldShorts.support.audios.includes(track)))
+  assert.deepEqual(savedShorts.questions[0], { ...oldShorts.questions[0], audio: 1 })
+  await shortAudio.page.close()
+
+  const defaultDraw = await open([config('tcf-csc', 'tcf-co-ex-2', 'tcf-co')])
+  await button(defaultDraw.page, 'Fermer le mode libre').click()
+  await button(defaultDraw.page, 'Régénérer cet exercice').click()
+  await button(defaultDraw.page, 'Mode libre').click()
+  const defaultSaved = await defaultDraw.save()
+  assert.equal(defaultSaved.tcfExercise, undefined)
+  assert.notEqual(defaultSaved.tcfAudioPickMode, 'libre')
+  await defaultDraw.page.close()
 
   for (const [type, topic, label] of [
     ['tcf-ce-ex-4', 'tcf-ce', 'Texte de la banque'],

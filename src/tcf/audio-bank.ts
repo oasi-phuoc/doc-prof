@@ -558,6 +558,7 @@ export function applyAudioSlotFromEntry(
   current: TcfExercise,
   entry: TcfAudioEntry,
   slotIndex: number,
+  questionCount?: number,
 ): TcfExercise {
   if (
     (current.type_exercice === 'six_courts' || current.type_exercice === 'trois_moyens') &&
@@ -565,7 +566,7 @@ export function applyAudioSlotFromEntry(
     slotIndex < current.support.audios.length
   ) {
     const audios = current.support.audios.map((audio, i) => (i === slotIndex ? entry.audio : audio))
-    const want = current.type_exercice === 'six_courts' ? 1 : 2
+    const want = questionCount ?? (current.type_exercice === 'six_courts' ? 1 : 2)
     const pool = (entry.questionPool ?? []).slice(0, want)
     if (pool.length === 0) {
       return { ...current, support: { ...current.support, audios } }

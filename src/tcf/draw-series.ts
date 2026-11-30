@@ -102,7 +102,7 @@ export function asQcmTextePrefer(q: TcfQuestion): TcfQuestion {
   return clone
 }
 
-function drawQuestionsInBankOrder(pool: TcfQuestion[], count: number, rng: Rng): TcfQuestion[] {
+export function drawQuestionsInBankOrder(pool: TcfQuestion[], count: number, rng: Rng): TcfQuestion[] {
   const indices = shuffle(rng, pool.map((_, index) => index)).slice(0, count).sort((a, b) => a - b)
   return indices.map((index) => pool[index]!)
 }

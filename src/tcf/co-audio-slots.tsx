@@ -3,6 +3,7 @@
  * (listes déroulantes filtrées sur le même tag).
  */
 import { useMemo } from 'react'
+import { createRng, pick, randomSeed } from '@/math/rng'
 import { resolveTcfAudioReference } from './audio-replacements'
 import {
   tcfCourtAudioEntries,
@@ -131,6 +132,7 @@ export function TcfCoAudioSlotsPicker({
   questionCount,
   pickMode = 'aleatoire',
   manual = false,
+  replaceableTrackCount = 0,
   onPickAudio,
   onChange,
 }: {
@@ -142,6 +144,7 @@ export function TcfCoAudioSlotsPicker({
   /** Défaut Aléatoire : tirage selon le tag ; Libre : menus filtrés sur ce tag. */
   pickMode?: 'aleatoire' | 'libre'
   manual?: boolean
+  replaceableTrackCount?: number
   onPickAudio?: (entry: TcfAudioEntry, index: number) => boolean
   onChange: (patch: {
     tcfAudioSlots?: Array<string | undefined>
@@ -163,7 +166,14 @@ export function TcfCoAudioSlotsPicker({
 
   const current = Array.from({ length: slotCount }, (_, i) => resolveTcfAudioReference(slots?.[i]) ?? '')
 
+  const randomCandidates = pool.filter((entry) => !current.includes(entry.audio))
   const setSlot = (index: number, value: string) => {
+    if (!value && index < replaceableTrackCount) {
+      const atLevel = randomCandidates.filter(({ exercise }) => exercise.niveau === niveau)
+      const candidates = atLevel.length ? atLevel : randomCandidates
+      if (candidates.length) onPickAudio?.(pick(createRng(randomSeed()), candidates), index)
+      return
+    }
     const entry = pool.find(({ audio }) => audio === value)
     if (entry && onPickAudio?.(entry, index)) return
     const next = [...current]
@@ -230,7 +240,9 @@ export function TcfCoAudioSlotsPicker({
                 value={value}
                 onChange={(event) => setSlot(i, event.target.value)}
               >
-                <option value="">Tout</option>
+                <option value="" disabled={i < replaceableTrackCount && randomCandidates.length === 0}>
+                  {i < replaceableTrackCount ? 'Tirer cette piste au hasard' : 'Tout'}
+                </option>
                 {groups.map((g) => (
                   <optgroup key={g.id} label={g.label}>
                     {g.items.map((entry) => (

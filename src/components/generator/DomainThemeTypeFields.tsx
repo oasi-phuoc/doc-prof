@@ -63,10 +63,10 @@ import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { supportsActivityDifficulty } from './activity-settings'
 import { ceArtFor } from '@/tcf/ce-art'
 import { blockItemsForConfig, tcfExerciseOnConfig } from './sheet-items'
-import { applyAudioSlotFromEntry, tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
+import { tcfExerciseAudios, type TcfAudioEntry } from '@/tcf/audio-bank'
+import { isGroupedTcfAudio, replaceTcfAudioTrack } from '@/tcf/co-regeneration'
 import { hasTcfLockedQuestions, identifyTcfQuestions } from '@/tcf/libre-questions'
 import { keepTcfQuestionSettings } from '@/tcf/assessment'
-import { asQcmTextePrefer } from '@/tcf/draw-series'
 
 export type DomainThemeTypeFieldsProps = {
   isJeuxDomain: boolean
@@ -187,15 +187,12 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
       tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
   }
   function changeTcfAudioSlot(entry: TcfAudioEntry, index: number) {
-    if (shownTcf?.type_exercice !== 'six_courts' && shownTcf?.type_exercice !== 'trois_moyens') return false
-    if (index >= shownTcf.support.audios.length) return false
-    if (activeBlock.tcfExercise?.questions.some(({ audio }) => audio === index + 1) &&
+    if (!isGroupedTcfAudio(shownTcf) || index >= shownTcf.support.audios.length) return false
+    if (activeBlock.tcfExercise?.questions.some(({ audio, libreLocked }, position) =>
+      audio === index + 1 || (audio == null && shownTcf.type_exercice === 'six_courts' && (position === index || libreLocked))) &&
         !window.confirm('Remplacer cette piste et ses questions modifiées ou verrouillées ?')) return true
     const current = identifyTcfQuestions(shownTcf)
-    const replacement = applyAudioSlotFromEntry(current, { ...entry,
-      questionPool: entry.questionPool?.map((question) => ({ ...asQcmTextePrefer(question), libreId: crypto.randomUUID() })),
-    }, index)
-    const next = identifyTcfQuestions(replacement)
+    const next = replaceTcfAudioTrack(current, entry, index)
     updatePage({ ...keepTcfQuestionSettings(current, next, activeBlock), tcfExercise: next,
       tcfAudioSlots: tcfExerciseAudios(next), tcfAudioPickMode: 'libre',
       ...(frenchAssessment === 'custom' ? { tcfQuestionPoints: undefined } : {}),
@@ -651,8 +648,10 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   niveau={tcfNiveau}
                   sameLevel={activePage.domain === TCF_B1_DOMAIN}
                   typeId={activeBlock.exerciseType}
-                  slots={shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots}
+                  slots={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios
+                    : shownTcf?.competence === 'CO' ? tcfExerciseAudios(shownTcf) : activeBlock.tcfAudioSlots}
                   manual={libreMode}
+                  replaceableTrackCount={isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios.length : 0}
                   onPickAudio={libreMode ? changeTcfAudioSlot : undefined}
                   questionCount={activeBlock.tcfQuestionCount}
                   pickMode={activeBlock.tcfAudioPickMode ?? 'aleatoire'}

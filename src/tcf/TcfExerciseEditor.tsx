@@ -10,6 +10,7 @@ import { keepTcfQuestionSettings, moveSixCourtsAudio, moveTcfQuestion, standardT
 import { tcfCoConsigneForExercise, tcfCoConsigneForType } from './consignes'
 import { isAssociationAnnonce } from './association-documents'
 import { tcfCoQuestionBank } from './co-questions'
+import { canRerollTcfExercise, isGroupedTcfAudio } from './co-regeneration'
 import {
   applyAssociationDialogueSlot,
   applyAudioSlotFromEntry,
@@ -1405,6 +1406,7 @@ export function TcfExerciseEditor({
   const usesQuestions = (meta?.reponses.length ?? 0) > 0
   const scoresAssociation = assessment === 'custom' && exercise.type_exercice === 'annonce' && isAssociationAnnonce(exercise)
   const isSixCourts = exercise.type_exercice === 'six_courts'
+  const canDrawTracks = live && !hasNativeSource && !placement && !fixedStructure && isGroupedTcfAudio(exercise)
   const audioCount =
     exercise.type_exercice === 'six_courts' || exercise.type_exercice === 'trois_moyens'
       ? exercise.support.audios.length
@@ -1420,12 +1422,12 @@ export function TcfExerciseEditor({
     <div className={`quad-libre-block tcf-editor${isSixCourts ? ' is-six-courts' : ''}`}>
       <div className="libre-item-num-col" style={{ alignItems: 'flex-start', marginBottom: 8 }}>
         <b>{restrictSource ? 'Contenu de l’activité' : isGrammaire ? 'Mode libre' : placement ? 'Exercice TPF' : 'Exercice TCF'}</b>
-        {!restrictSource && <button
+        {(!restrictSource || (assessment === 'custom' && canDrawTracks)) && <button
           type="button"
           className="libre-item-reroll no-print"
           aria-label="Autre série au hasard"
           title="Autre série au hasard"
-          disabled={live && hasTcfLockedQuestions(exercise)}
+          disabled={live && !canRerollTcfExercise(exercise, canDrawTracks)}
           onClick={() => {
             if (live && onReroll) {
               onReroll()
