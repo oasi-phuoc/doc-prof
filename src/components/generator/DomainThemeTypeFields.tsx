@@ -186,7 +186,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     updatePage(libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
       tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
   }
-  const editableAssociation = libreMode && shownTcf?.type_exercice === 'association_images' && shownTcf.support.audios?.length ? shownTcf : undefined
+  const editableAssociation = shownTcf?.type_exercice === 'association_images' && shownTcf.support.audios?.length ? shownTcf : undefined
   const replaceableTracks = isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios : editableAssociation?.support.audios
   function changeTcfAudioSlot(entries: readonly TcfAudioEntry[], index: number) {
     if (editableAssociation && index < (editableAssociation.support.audios?.length ?? 0)) {
