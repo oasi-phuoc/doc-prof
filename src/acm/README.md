@@ -4,6 +4,8 @@ Dans le générateur, choisir **ACM**, puis un **Thème** et une **Activité**. 
 
 Le catalogue compte **210 activités**. Le quilling, le paper layering, les cartes pop-up, la pâte à sel, les créations saisonnières, la perspective, l’ombrage, la peinture et les paysages en papier déchiré ont chacun vingt activités. Le thème Peinture couvre la gouache, l’aquarelle, la peinture au tampon et les empreintes. Le catalogue propose aussi dix activités de dessin au crayon, dix de collage et dix d’origami.
 
+Le [cahier des charges des niveaux et nouveaux thèmes](../../docs/acm/cahier-des-charges.md) répertorie les fiches existantes et les ajouts prévus. Il fixe aussi le format des images à produire et le comportement du sélecteur Simple / Avancé.
+
 ## Photos d’étape
 
 Chaque entrée de `stepImages` correspond à la consigne de même position dans `steps`. Les photos déjà intégrées restent en place. Les entrées avec un champ `brief` affichent **Photo à générer** avec la description du geste ou de l’état à photographier. Les pages gardent la numérotation des étapes et la liste du matériel figure sur la première page.
