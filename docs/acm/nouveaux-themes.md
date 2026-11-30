@@ -48,13 +48,13 @@ Les 40 fiches sont intégrées avec 220 images d’étape. Les élèves expérim
 
 ## Créations en carton de récupération
 
-Concevoir un objet stable avec des assemblages simples. Employer des cartons et rouleaux propres et secs. Adapter les dimensions à la matière disponible et tester d’abord la solidité sur une table.
+Les 40 fiches sont intégrées avec 221 images d’étape. Les élèves fabriquent des supports et de petits mécanismes avec du carton de boîte et des rouleaux propres. Les fiches avancées montrent comment vérifier le mouvement ou ajuster un assemblage. [Fiches et illustrations](catalogues/creations-en-carton-de-recuperation.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
-| Tampon de rouleau à motif répété | Simple · 20 min | Rouleau de papier toilette, papier usagé, peinture à l’eau | Extrémité du rouleau légèrement pincée → bord posé dans une mince couche de peinture → première empreinte → répétition à distance régulière → frise sèche avec le même motif identifiable. |
+| Tampon de rouleau à motif répété | Simple · 20 min | Rouleau de papier toilette, papier usagé, peinture à l’eau | Bord pincé en forme de feuille → bord plongé dans une fine couche de peinture → première empreinte → répétition à distance régulière → frise sèche. |
 | Pot à crayons en rouleaux solidaires | Simple · 25 min | Deux rouleaux de papier toilette, carton de boîte, ruban adhésif, chutes de papier | Rouleaux posés sur un socle → empreintes des bases tracées → rouleaux fixés côte à côte → un bandeau de papier joint les rouleaux → pot stable vérifié avec quelques crayons. |
-| Pont miniature en carton plié | Avancé · 40 min | Carton fin, trois rouleaux, règle, ciseaux, ruban adhésif | Portée mesurée entre deux appuis → bande d’essai plate → bande pliée en profil rigide → deux appuis alignés → tablier fixé → comparaison avec quelques bouchons comme charge légère. |
+| Pont miniature en carton plié | Avancé · 40 min | Carton fin, deux rouleaux, règle, ciseaux, ruban adhésif, trois bouchons | Portée mesurée entre deux appuis → essai de la bande plate avec trois bouchons → bords repliés en U → appuis réalignés → tablier fixé → deuxième essai avec les mêmes bouchons. |
 | Abri miniature démontable à encoches | Avancé · 45 min | Carton de boîte, règle, crayon, ciseaux | Gabarits de deux parois tracés → encoches simples coupées depuis le bord → premier montage à blanc → parois et base ajustées → toit posé sur des languettes → abri debout → abri démonté avec les pièces séparées. |
 
 ## Animation sur papier
