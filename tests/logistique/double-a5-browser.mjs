@@ -31,7 +31,13 @@ async function measureCourse(context, { module, diploma }) {
     await halves.first().waitFor()
     const bounds = await halves.evaluateAll(async (sheets) => {
       await document.fonts.ready
-      await Promise.all(sheets.flatMap((sheet) => [...sheet.querySelectorAll('img')]).map((image) => image.decode()))
+      await Promise.all(sheets.flatMap((sheet) => [...sheet.querySelectorAll('img')]).map(async (image) => {
+        try {
+          await image.decode()
+        } catch (error) {
+          throw new Error(`Image illisible ${new URL(image.currentSrc || image.src).pathname}`, { cause: error })
+        }
+      }))
       return sheets.map((sheet) => {
         const body = sheet.querySelector('.sheet-body').getBoundingClientRect()
         const footer = sheet.querySelector('.doc-footer').getBoundingClientRect()

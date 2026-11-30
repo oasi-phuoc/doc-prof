@@ -202,6 +202,26 @@ Le parcours `tests/mode-libre/layout-browser.mjs` passe sur neuf largeurs en A4 
 
 Les essais de repérage et de symétrie mesurent les images effectivement imprimées. Un repère de lecture de droites nominalement large de 171 mm est ajusté à 168,94 mm pour tenir entre les marges. Les quatre variantes de symétrie atteignent la largeur demandée à 0,6 mm près dans les cas testés.
 
+#### Réception des ateliers de symétrie et des cours de Logistique
+
+La référence intégrée `334f7a7` reprend `fae019a` sur `main`. Les preuves ci-dessous portent sur les ajouts et les scénarios indiqués pour chaque critère du [cahier des charges](cahier-des-charges.md).
+
+| Critère | Vérification |
+|---|---|
+| CAP-01 | L’inventaire recense 5 193 contextes. Les 5 153 générables, dont 618 pilotes, disposent tous d’un profil Libre A4. Il compte aussi 39 contextes masqués et un domaine en attente. |
+| EDIT-02 | Les 40 nouveaux ateliers de symétrie conservent une activité personnalisée dans la recette. Les témoins Renard sur quadrillage et Abeille en reflet vérifient dans Chromium la mise à jour du contenu rendu, l’enregistrement et la réouverture. |
+| EDIT-03 | Deux étapes peuvent avoir le même énoncé. Sur les deux témoins, les déplacer conserve leurs illustrations respectives et l’annulation rétablit l’ordre initial. |
+| LAYOUT-02 | Les deux fiches personnalisées tiennent sur une page A4, sans débordement au pied de page. Les modèles élèves téléchargés sont aussi des PDF A4 d’une page. |
+| LAYOUT-03 | Le rendu d’impression des cours 105 AFP et CFC et 901 et 902 CFC est contrôlé sur 191 pages double A5. Après décodage des images, la réserve minimale est de 29,1 px pour 25 px exigés. |
+
+```sh
+node scripts/audit-mode-libre.mjs /tmp/doc-prof-libre types
+node --test tests/mode-libre/acm.test.mjs
+node tests/mode-libre/acm-browser.mjs acm-symetrie-a-completer-renard-quadrillage
+node tests/mode-libre/acm-browser.mjs acm-symetrie-a-completer-abeille-reflet
+node tests/logistique/double-a5-browser.mjs 105 901 902
+```
+
 ### Société suisse en A4
 
 Le générateur respecte le thème et le type sélectionnés sur chaque fiche de Société suisse. L’ancienne recette sur les devoirs civiques ouvre le thème Participation. Les recettes qui contiennent des questions déjà personnalisées gardent ces questions et leur éditeur.
