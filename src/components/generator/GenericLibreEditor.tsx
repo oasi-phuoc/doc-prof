@@ -302,7 +302,11 @@ export function GenericLibreEditor({
                 <button type="button" className="button small secondary" aria-label={`Dupliquer la question ${index + 1}`}
                   disabled={!addableModules?.some(({ code }) => code === logistiqueQuestionModule(item, logistique.defaultModule))}
                   onClick={() => {
-                    const copy = { ...item, libreId: `log-question-${crypto.randomUUID()}`, libreLocked: undefined, logistiqueRetained: true }
+                    const assessment = item.logistiqueAssessment
+                    const copy = {
+                      ...item, libreId: `log-question-${crypto.randomUUID()}`, libreLocked: undefined, logistiqueRetained: true,
+                      logistiqueAssessment: assessment?.pointsLocked ? { ...assessment, pointsLocked: undefined } : assessment,
+                    }
                     onChangeItems(items.toSpliced(index + 1, 0, copy))
                   }}>Dupliquer</button>
                 {item.logistiqueSource && <button type="button" className="button small secondary"

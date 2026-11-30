@@ -259,6 +259,14 @@ Le scénario LOCK-02 vérifie une fiche d’algèbre de deux pages. Réduire la 
 
 `node tests/mode-libre/layout-browser.mjs` réussit. Le scénario ciblé reproduit l’absence de confirmation sur `81e6c1f`.
 
+#### Tirage et duplication des questions de Logistique
+
+Pour LOCK-01, une évaluation CFC du module 306 comporte dix questions dont trois sont verrouillées et illustrées. Le tirage remplace les sept autres questions. La recette enregistrée confirme que les trois questions protégées gardent leur position, leur identifiant, leur énoncé, leur corrigé, leurs points et leur image. Le bouton de tirage de la banque est désactivé quand toutes les questions sont protégées. Il se réactive lorsqu’une question tirée est déverrouillée.
+
+Pour LOCK-03, une copie reçoit un identifiant propre et reprend les points, le contenu et l’image. Elle démarre avec les verrous de la question et des points désactivés. Après déplacement de l’original, le scénario modifie la copie et lui retire l’image. À la réouverture, l’original garde son identité, ses verrous et son illustration dans la sortie imprimable.
+
+`BASE_URL=http://127.0.0.1:3188 node tests/logistique/libre-locking-browser.mjs` exécute le scénario Chromium avec la banque publiée et une API de sauvegarde simulée. L’aperçu est compilé avec `VITE_FICHES_API_URL=/__libre_fiches`.
+
 #### Choix d’une révision et reprise après expiration de session
 
 | Critère | Vérification |
