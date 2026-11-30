@@ -327,6 +327,7 @@ import { goodsPromptReview } from './banks/marchandises-formulations-v072'
 import { wastePromptReview } from './banks/dechets-formulations-v073'
 import { environmentDataStockPromptReview } from './banks/environnement-donnees-stocks-formulations-v074'
 import { relationTeamPromptReview } from './banks/relation-et-equipe-formulations-v075'
+import { marketCommunicationPromptReview } from './banks/marche-marketing-communication-formulations-v076'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1029,6 +1030,11 @@ const clearRelationTeamWordingPublication: LogistiquePublication = {
   units: reviewLogistiquePrompts(clearEnvironmentDataStockWordingPublication.units, relationTeamPromptReview),
 }
 
+const clearMarketCommunicationWordingPublication: LogistiquePublication = {
+  revision: 'logistique-marche-marketing-communication-formulations-v076',
+  units: reviewLogistiquePrompts(clearRelationTeamWordingPublication.units, marketCommunicationPromptReview),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1184,6 +1190,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearWasteWordingPublication,
   clearEnvironmentDataStockWordingPublication,
   clearRelationTeamWordingPublication,
+  clearMarketCommunicationWordingPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

@@ -1417,6 +1417,7 @@ test('les relectures FALC respectent les diplômes et gardent les données et co
     [['106', '107'], 'logistique-marchandises-formulations-v072', 'logistique-dechets-formulations-v073', 68, 58, 0],
     [['108', '109', '110'], 'logistique-dechets-formulations-v073', 'logistique-environnement-donnees-stocks-formulations-v074', 118, 105, 0],
     [['201', '202', '203'], 'logistique-environnement-donnees-stocks-formulations-v074', 'logistique-relation-equipe-formulations-v075', 115, 100, 0],
+    [['204', '205', '206'], 'logistique-relation-equipe-formulations-v075', 'logistique-marche-marketing-communication-formulations-v076', 132, 112, 0],
   ]) {
     const inScope = (module) => Array.isArray(scope) ? scope.includes(module) : module.startsWith(scope)
     const previous = logistiquePublications.find(({ revision }) => revision === beforeRevision)
