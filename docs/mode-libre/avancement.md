@@ -1,6 +1,6 @@
 # Suivi de la refonte du mode Libre
 
-**Mise à jour le 29 novembre 2026**
+**Mise à jour le 30 novembre 2026**
 
 Le mode Libre est réservé au format A4. Les chiffres de raccordement en double A5 figurant dans l’historique décrivent les versions antérieures. Les contrôles actuels de ce format portent sur l’aperçu, l’impression, l’ouverture des recettes existantes et la conservation du contenu lors du passage d’A4 à double A5.
 
@@ -34,7 +34,7 @@ Dans Chrome, la recette du site de production a vérifié la connexion administr
 | L5 — Grammaire et TCF/TPF | En cours | Théorie et édition de données des dix présentations graduées. CE, CO, PE et PO raccordées en A4. Poursuivre les profils historiques de grammaire, les médias et verrous des activités graduées et la preuve de chaque forme et barème TCF/TPF. |
 | L6 — Société et Logistique AFP/CFC | En cours | Les fiches de Société gardent leur type pendant la génération. Les quatre compétences et le lexique ont des éditeurs dédiés. Les références de Logistique sont éditables en A4. Poursuivre la vérification des activités mixtes et des mesures papier. |
 | L7 — Cas d’échec et ergonomie avancée | En cours | Reprise, isolation, conflit entre onglets et quota vérifiés. Sélection et espacements par activité sur les calculs, préférences d’espacement pour les profils compatibles. Poursuivre les médias et les autres contrôles de présentation. |
-| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
+| L8 — Réception complète | En cours | Recettes témoins, comparaisons écran et PDF, copies des tests de mathématiques et de français, parcours clavier et tactile du panneau. Persistance des images et isolation par compte vérifiées avec le Worker et D1 en local. Les essais en conditions formateur et la réouverture d’une fiche avec média sur un second appareil en production restent à mener. |
 
 À chaque lot, inscrire le commit vérifié, les commandes et leurs résultats, les liens vers les preuves et les éventuels cas bloqués. L’état « validé » correspond à une condition de sortie démontrée.
 
@@ -155,6 +155,34 @@ Le panneau Libre permet de recadrer une illustration de question ou de choix. Le
 `BASE_URL=http://127.0.0.1:3171 node tests/mode-libre/media-browser.mjs` vérifie le recadrage de l’un de deux QCM illustrés qui partagent une source, l’annulation du recadrage au clavier, le déplacement du choix, la confirmation de la correction, la sauvegarde et les images imprimables après réouverture. La touche Tab passe de la banque à l’import, puis au recadrage. À 320 px, les commandes de recadrage tiennent dans le panneau et le contrôle axe-core ciblé passe avec les règles WCAG 2.2 AA.
 
 Le même parcours importe aussi un PNG et vérifie que le rejet d’un fichier illisible conserve l’image appliquée. Un second contexte Chromium ouvre la recette reçue par un serveur simulé et décode le recadrage et l’image importée. La réouverture sur un autre appareil avec le service de fiches en production reste à vérifier.
+
+#### Sauvegarde d’images avec le Worker local
+
+Sur la base `cd55fe6e`, l’inventaire compte 5 113 contextes recensés, dont 5 073 générables et raccordés en mode Libre A4. La recette de médias exécute la sauvegarde et la réouverture contre `clairfle-fiches` sous Wrangler 4.151.1, avec les quatre migrations appliquées à D1 en local. Une nouvelle session Chromium du même compte ouvre la fiche depuis la bibliothèque et décode les images au bon choix, avec le recadrage enregistré. Un autre compte qui possède également le droit TPF ne retrouve pas la fiche dans sa bibliothèque et reçoit une réponse 404 s’il demande sa mise à jour. Le Worker refuse une recette au-delà de 800 000 caractères. Une interruption de synchronisation simulée dans Chromium laisse la version enregistrée intacte et l’image de remplacement est récupérée du brouillon au rechargement.
+
+À 320 px, le recadrage d’un choix illustré prend toute la largeur de la ligne. Les cases de correction et de position fixe passent sur la ligne suivante et les curseurs disposent d’une hauteur de 44 px. Le test axe-core ciblé du recadrage passe avec les règles WCAG 2.2 AA.
+
+Pour reproduire la recette, démarrer le Worker depuis `api/fiches`, avec une base locale dédiée et un mot de passe de test.
+
+```sh
+npm run db:apply:local -- --persist-to /tmp/doc-prof-save04-d1
+npm run dev -- --local --persist-to /tmp/doc-prof-save04-d1 --ip 127.0.0.1 --port 8787 --var ACCESS_ADMIN:libre-media-admin-local
+```
+
+Depuis la racine du dépôt, compiler le client pour cette API locale et démarrer l’aperçu dans un autre terminal. Exécuter ensuite le test Chromium.
+
+```sh
+VITE_FICHES_API_URL=http://127.0.0.1:8787 NODE_OPTIONS=--max-old-space-size=4096 \
+  ./node_modules/.bin/vite build --outDir /tmp/doc-prof-save04-client --emptyOutDir
+./node_modules/.bin/vite preview --outDir /tmp/doc-prof-save04-client --host 127.0.0.1 --port 3172
+```
+
+```sh
+BASE_URL=http://127.0.0.1:3172 LIBRE_MEDIA_WORKER_URL=http://127.0.0.1:8787 \
+  LIBRE_MEDIA_ADMIN=libre-media-admin-local node tests/mode-libre/media-browser.mjs
+```
+
+La preuve locale couvre la liste des fiches, les droits, le refus de sauvegarde et la reprise exigés par SAVE-04. L’essai avec le service de production et un second appareil physique reste ouvert.
 
 `LIBRE_TEST_URL=http://127.0.0.1:3170 node scripts/audit-mode-libre.mjs /tmp/doc-prof-reception performances` mesure trois opérations en Chromium. Le 95ᵉ centile est de 94,93 ms pour la saisie et le corrigé sur une fiche de huit additions, de 601,21 ms pour le recalcul jusqu’à l’image chargée d’une règle graduée, et de 63,18 ms pour la mise à jour et le contrôle de pagination d’un atelier illustré de deux pages. Le focus est conservé sur les 48 saisies. Une exécution précédente avec d’autres tests simultanés a atteint 238,45 ms sur le calcul. La mesure en conditions formateur reste à faire.
 

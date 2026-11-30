@@ -5671,7 +5671,9 @@ textarea.pill-input,
   .side-tool-panel.is-libre .tcf-choix-row{
     flex-wrap:wrap;align-items:stretch
   }
-  .side-tool-panel.is-libre .tcf-choix-row>.pill-input{flex:1 1 100%;min-width:0}
+  .side-tool-panel.is-libre .tcf-choix-row>.pill-input,
+  .side-tool-panel.is-libre .tcf-choix-row>.tcf-image-field:has(.libre-image-crop){flex:1 1 100%;min-width:0}
+  .side-tool-panel.is-libre .libre-image-crop-edges input{min-height:44px}
   .side-tool-panel.is-libre .tcf-image-row,
   .side-tool-panel.is-libre .tcf-audio-row{
     flex-wrap:wrap
