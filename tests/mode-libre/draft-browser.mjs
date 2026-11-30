@@ -140,7 +140,7 @@ async function verifyInvalidMultilineOutput(context) {
   const unfinished = 'Brouillon interrompu.'
   await text.fill(unfinished)
   assert.equal(await text.getAttribute('aria-invalid'), 'true')
-  await list.locator('summary').click()
+  await list.locator(':scope > li > details > summary').click()
   assert.equal(await text.isVisible(), false)
 
   await page.evaluate(() => {

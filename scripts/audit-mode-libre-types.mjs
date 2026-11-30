@@ -231,7 +231,9 @@ export async function auditTypes(server, profile, seed) {
     })),
   )
   const declared = exerciseTypes.map(({ id, topic }) => ({ id, topic, domain: topicById[topic]?.domain ?? null }))
+  const standardTypes = new Set(standard.flatMap(({ types }) => types))
   const unmatchedDeclarations = declared.filter(({ id }) => !reachedTypes.has(id)).map((entry) => {
+    if (standardTypes.has(entry.id)) return { ...entry, reason: 'réservé aux évaluations standard et recensé dans standard' }
     const parsed = entry.domain === 'alphabetisation' ? modules.alphaKinds.parseAlphaType(entry.id)
       : entry.domain === 'soutien-fr' ? modules.soutienKinds.parseSoutienType(entry.id) : undefined
     if (parsed && modules.audioOrder.audioOrderKind(parsed.kind)) {
