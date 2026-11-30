@@ -9,7 +9,8 @@ let browser
 const firstNumber = (page) => page.getByRole('group', { name: 'Calcul 1', exact: true })
   .getByRole('textbox', { name: '1ʳᵉ', exact: true })
 
-function storeAccount(id) {
+function storeAccount(account) {
+  const { id, domains } = typeof account === 'string' ? { id: account, domains: ['algèbre', 'géométrie'] } : account
   localStorage.setItem('clairfle-fiche-sync', 'cfu_test-' + id)
   localStorage.setItem('clairfle-personal-session', JSON.stringify({
     expiresAt: Date.now() + 10_000_000,
@@ -19,7 +20,7 @@ function storeAccount(id) {
       familyName: 'Témoin',
       email: id + '@example.test',
       account: 'partial',
-      domains: ['algèbre', 'géométrie'],
+      domains,
     },
   }))
 }
@@ -105,11 +106,93 @@ async function openLogistiqueEvaluation(context, diploma) {
   return page
 }
 
+async function verifyInvalidMultilineOutput(context) {
+  const page = await context.newPage()
+  const id = 'document-libre'
+  await page.addInitScript(storeAccount, { id, domains: ['grammaire'] })
+  await page.addInitScript((id) => {
+    if (!history.state?.clairfleFiche) history.replaceState({ ...history.state, clairfleFiche: {
+      id, sessionOwner: id, name: 'Document témoin', recipe: {
+        version: 1, seed: 20261127, institutional: {}, evalMode: false, pointsPerQuestion: 1,
+        libreMode: true, libreSnapshot: null, printCorrections: true,
+        pages: [{ domain: 'grammaire', topic: 'gram-se-presenter', gramSubtheme: 'a1',
+          exerciseType: 'gram-ex-a1-ce-texte', grammarActivityId: 'gram-ex-a1-ce-texte',
+          grammarLevel: 'A1', grammarPresentation: 'document-set', grammarDocumentCount: 1,
+          grammarBankRevision: 'a1-ce-texte-2026-11-21.1', grammarPreview: true, count: 1, columns: 1 }],
+      },
+    } }, '')
+  }, id)
+  let saved
+  await page.route(`**/fiches/${id}`, async (route) => {
+    assert.equal(route.request().method(), 'PUT')
+    const { name, recipe } = route.request().postDataJSON()
+    saved = recipe
+    await route.fulfill({ json: { fiche: { id, name, recipe, domains: ['grammaire'],
+      createdAt: '2026-11-27T00:00:00Z', updatedAt: '2026-11-27T00:00:00Z' } } })
+  })
+  await page.goto('/generateur')
+  const list = page.getByRole('list', { name: 'Questions de grammaire' })
+  const text = list.getByRole('textbox', { name: 'Texte du document', exact: true })
+  const paragraph = 'Nous nous retrouvons à quinze heures devant l’atelier.'
+  const applied = `${await text.inputValue()}\n\n${paragraph}`
+  await text.fill(applied)
+  await list.getByText('Corrigé à vérifier', { exact: true }).waitFor()
+  const unfinished = 'Brouillon interrompu.'
+  await text.fill(unfinished)
+  assert.equal(await text.getAttribute('aria-invalid'), 'true')
+  await list.locator('summary').click()
+  assert.equal(await text.isVisible(), false)
+
+  await page.evaluate(() => {
+    window.print = () => {
+      document.documentElement.dataset.printedText = document.querySelector('.print-only-sheets').textContent
+    }
+  })
+  const print = generatorButton(page, 'Imprimer la fiche et le corrigé')
+  async function confirm(button, accept, action) {
+    const asked = page.waitForEvent('dialog')
+    const click = button.click()
+    const dialog = await asked
+    const message = dialog.message()
+    await (accept ? dialog.accept() : dialog.dismiss())
+    await click
+    assert.match(message, /Question 1 · Texte du document contient une saisie invalide/)
+    assert.match(message, /Un corrigé est à vérifier/)
+    assert.match(message, /dernière valeur valide/)
+    assert(message.includes(applied.replace(/\s+/g, ' ').trim().slice(0, 24)))
+    assert.match(message, action)
+  }
+  await confirm(print, false, /imprimer la fiche élève seule/)
+  await list.locator('textarea[aria-invalid="true"]:focus').waitFor()
+  assert.equal(await page.locator('html').getAttribute('data-printed-text'), null)
+  await confirm(print, true, /imprimer la fiche élève seule/)
+  await page.waitForFunction(() => Boolean(document.documentElement.dataset.printedText))
+  const printed = await page.locator('html').getAttribute('data-printed-text')
+  assert(printed.includes(paragraph))
+  assert(!printed.includes(unfinished))
+
+  await confirm(generatorButton(page, 'Enregistrer'), true, /enregistrer la fiche/)
+  const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
+  await generatorButton(save, 'Mettre à jour').click()
+  await save.waitFor({ state: 'detached' })
+  const snapshot = saved.pages[0].grammarSnapshot
+  assert.equal(snapshot.questions[0].unit.text, applied)
+  assert.deepEqual(snapshot.libreCorrectionsPending, [snapshot.questions[0].id])
+  await waitForDraft(page, `fiche-${id}`, 1, id, ([draft]) => Object.values(draft.fields).includes(unfinished))
+  await page.reload()
+  await page.getByText('Brouillon récupéré.', { exact: true }).waitFor()
+  assert.equal(await text.inputValue(), unfinished)
+  assert.equal(await text.getAttribute('data-applied-value'), applied)
+  await page.close()
+  console.log('Texte incomplet, retour au champ, sortie élève et brouillon conservé après enregistrement vérifiés.')
+}
+
 try {
   await server?.listen()
   const baseURL = process.env.BASE_URL ?? 'http://127.0.0.1:' + server.httpServer.address().port
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium' })
   const context = await browser.newContext({ baseURL, viewport: { width: 1366, height: 900 } })
+  await verifyInvalidMultilineOutput(context)
   const page = await context.newPage()
   await page.addInitScript(storeAccount, 'alice')
   await page.goto('/generateur')

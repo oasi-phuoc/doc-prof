@@ -611,22 +611,38 @@ export function GeneratorPage({
     updatePage({ calliText: joinCalliLines(ctx.calliFields.filter((_, i) => i !== index)) })
   }
 
-  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', studentOnly = false) {
-    const field = document.querySelector<HTMLInputElement>('#activity-editor input[data-applied-value][aria-invalid="true"]')
+  function confirmAppliedOutput(action: 'imprimer' | 'enregistrer' | 'copier', includesCorrections = true) {
+    const fields = Array.from(document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      '#activity-editor :is(input, textarea)[data-applied-value][aria-invalid="true"]',
+    ))
+    const field = fields.find((candidate) => candidate === editorFocusRef.current) ??
+      fields.find((candidate) => candidate.getClientRects().length) ?? fields[0]
     const hasInvalidInput = Boolean(field) || Object.keys(transientFields).length > 0
-    if (!hasInvalidInput && !studentOnly) return true
-    const calculation = field?.closest('[role="group"]')?.getAttribute('aria-label')
-    const label = [calculation, field?.getAttribute('aria-label')].filter(Boolean).join(' · ')
+    const correctionExcluded = action === 'imprimer' && includesCorrections && correctionsToReview
+    if (!hasInvalidInput && !correctionExcluded) return true
+    const group = field?.closest('[role="group"]')?.getAttribute('aria-label')
+    const fieldName = field?.getAttribute('aria-label') ?? field?.labels?.[0]?.querySelector('span')?.textContent
+    const label = [group, fieldName].filter(Boolean).join(' · ')
     const details = field ? `${label || 'Un champ'} contient une saisie invalide. `
       : hasInvalidInput ? 'Une activité contient une saisie invalide. ' : ''
-    const correction = studentOnly ? 'Un corrigé est à vérifier. ' : ''
-    const output = studentOnly ? 'la fiche élève seule' : 'la fiche'
-    const value = field ? ` avec la dernière valeur valide (${field.dataset.appliedValue})`
+    const correction = correctionsToReview ? 'Un corrigé est à vérifier. ' : ''
+    const output = action !== 'imprimer' ? 'la fiche'
+      : includesCorrections && !correctionsToReview ? 'la fiche et le corrigé' : 'la fiche élève seule'
+    const applied = field?.dataset.appliedValue?.replace(/\s+/g, ' ').trim() ?? ''
+    const excerpt = applied.length > 120 ? `${applied.slice(0, 120)}…` : applied || 'champ vide'
+    const value = field ? ` avec la dernière valeur valide (${excerpt})`
       : hasInvalidInput ? ' avec les dernières valeurs valides' : ''
     if (window.confirm(`${details}${correction}Voulez-vous ${action} ${output}${value} ?`)) return true
     setLibreView('editor')
     setFooterPanelOpen(false)
-    if (field) requestAnimationFrame(() => field.focus())
+    for (let disclosure = field?.closest('details:not([open])'); disclosure;
+      disclosure = disclosure.parentElement?.closest('details:not([open])')) {
+      disclosure.querySelector<HTMLElement>(':scope > summary')?.click()
+    }
+    requestAnimationFrame(() => {
+      if (field?.getClientRects().length) field.focus()
+      else document.getElementById('activity-editor')?.focus()
+    })
     return false
   }
 
@@ -680,7 +696,7 @@ export function GeneratorPage({
       return
     }
     const studentOnly = correctionsToReview && includesCorrections
-    if (!confirmAppliedOutput('imprimer', studentOnly)) return
+    if (!confirmAppliedOutput('imprimer', includesCorrections)) return
     const release = capture(studentOnly)
     try {
       const printRoot = document.querySelector<HTMLElement>('.print-only-sheets')
