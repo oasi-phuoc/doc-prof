@@ -318,6 +318,7 @@ import { presentationAndNotebookExamples } from './banks/module-807-808-exemples
 import { illustrateLogistiqueComputingLists } from './banks/informatique-listes-illustrees-v064'
 import { reviewLogistiqueComputingWording } from './banks/informatique-formulations-v065'
 import { reviewLogistiqueProjectWording } from './banks/projets-formulations-v066'
+import { illustrateLogistiqueProjects } from './banks/modules-901-902-visuels-v067'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
 import { module805 as guidedDigital805 } from './banks/module-805-v004.generated.ts'
 import { module806 as guidedDigital806 } from './banks/module-806-v004.generated.ts'
@@ -973,6 +974,11 @@ const clearProjectWordingPublication: LogistiquePublication = {
   units: reviewLogistiqueProjectWording(clearComputingWordingPublication.units),
 }
 
+const illustratedProjectsPublication: LogistiquePublication = {
+  revision: 'logistique-projets-illustres-v067',
+  units: illustrateLogistiqueProjects(clearProjectWordingPublication.units),
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1119,6 +1125,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   illustratedComputingListsPublication,
   clearComputingWordingPublication,
   clearProjectWordingPublication,
+  illustratedProjectsPublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

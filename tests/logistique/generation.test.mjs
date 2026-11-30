@@ -538,6 +538,45 @@ test('les listes des cours Distribution, Inventaire et finances et Informatique 
   }
 })
 
+test('les projets illustrent les notions et les tableaux dans les deux versions du cours CFC', () => {
+  const previous = logistiquePublications.find(({ revision }) => revision === 'logistique-projets-formulations-v066')
+  const current = logistiquePublications.find(({ revision }) => revision === 'logistique-projets-illustres-v067')
+  const currentVisual = (src) => /-(?:photo-v014|exemple-v001)\.webp$/.test(src)
+  for (const [module, total, added] of [['901', 12, 11], ['902', 22, 17]]) {
+    const page = config('CFC', module, 'glossaire')
+    const before = generateLogistique({ ...page, logistiqueBankRevision: previous.revision }, 9).items
+    const after = generateLogistique({ ...page, logistiqueBankRevision: current.revision }, 9).items
+    assert.deepEqual(after.map(({ theoryBlock }) => theoryBlock), before.map(({ theoryBlock }) => theoryBlock))
+    const figures = after.map(({ logistiqueGlossaryFigure }) => logistiqueGlossaryFigure)
+    assert.equal(figures.length, total)
+    assert.equal(new Set(figures.map(({ src }) => src)).size, total)
+    assert(figures.every(({ src, alt }) => alt.trim() && /-(?:photo|exemple)-v\d+\.webp$/.test(src) && existsSync(root + '/public' + src)))
+    const newSources = figures.map(({ src }) => src).filter(currentVisual).sort()
+    assert.equal(newSources.length, added)
+    assert.deepEqual(generateLogistique(config('AFP', module, 'glossaire'), 9).items, [])
+
+    const theory = current.units.find(unit => unit.module === module && unit.kind === 'theorie')
+    const earlierTheory = previous.units.find(({ id }) => id === theory.id)
+    for (const field of ['blocks', 'summaryBlocks']) {
+      const blocks = theory[field]
+      const rows = blocks.filter(({ kind }) => kind === 'image-row')
+      assert.deepEqual(blocks.filter(({ kind }) => kind !== 'image-row'), earlierTheory[field])
+      assert.deepEqual(rows.flatMap(({ cells }) => cells.map(({ src }) => src)).filter(currentVisual).sort(), newSources)
+      assert(rows.every(({ cells }) => cells.length <= 3 && cells.every(({ alt, description }) => alt && description)))
+    }
+    let heading = ''
+    const sectionsWithCharts = new Set()
+    const sectionsWithTables = []
+    for (const block of theory.blocks) {
+      if (block.kind === 'heading') heading = block.text
+      if (block.kind === 'image-row') sectionsWithCharts.add(heading)
+      if (block.kind === 'table') sectionsWithTables.push(heading)
+    }
+    assert.equal(sectionsWithTables.length, 2)
+    assert(sectionsWithTables.every(section => sectionsWithCharts.has(section)))
+  }
+})
+
 test('les nouvelles publications conservent le tirage des recettes du thème 600', () => {
   const page = { ...config('AFP', '616', 'maths'), count: 6 }
   const historical = { ...page, logistiqueBankRevision: 'logistique-614-615-616-v001' }

@@ -6,12 +6,12 @@ Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charge
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-projets-formulations-v066`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-projets-illustres-v067`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
-| Illustrations du cours et des glossaires | 1 142 notions sur 1 170 sont illustrées, avec 1 077 photos et 65 exemples. Les glossaires des thèmes 100 à 800 sont complets. | Reprendre les 28 notions des modules 901 et 902. Insérer les visuels auprès des passages concernés dans le cours et le résumé. [Détail des glossaires](#glossaires-illustrés) |
-| Théorie illustrée par chapitre | Les 14 listes du thème 600, les huit du thème 700 et les 47 du thème 800 disposent d’un tableau illustré dans leur section. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Revoir les listes des modules 901 et 902. [Tableaux du 600](preparation/600-tableaux-illustres-v055.md), [du 700](preparation/700-tableaux-illustres-v059.md) et [du 800](preparation/800-tableaux-illustres-v064.md) |
+| Illustrations du cours et des glossaires | Les 1 170 notions des neuf thèmes sont illustrées, avec 1 098 photos et 72 exemples pédagogiques. | Conserver les registres d’illustrations pour les prochaines mises à jour. [Détail des glossaires](#glossaires-illustrés) |
+| Théorie illustrée par chapitre | Les 14 listes du thème 600, les huit du thème 700, les 47 du thème 800 et les quatre tableaux de théorie du 900 disposent d’un tableau illustré dans leur section. Les modules 105, 405 et 408 proposent aussi ces comparaisons illustrées. | Revoir les 56 listes du cours complet dont la section n’a pas encore de tableau illustré. Le thème 100 en compte 12, le 200 en compte 15, le 300 en compte 16 et le 400 en compte 11. Reprendre au module 100. [Tableaux du 600](preparation/600-tableaux-illustres-v055.md), [du 700](preparation/700-tableaux-illustres-v059.md) et [du 800](preparation/800-tableaux-illustres-v064.md) |
 | Français clair des exercices | 7 013 énoncés existent en Normal et FALC en CFC, dont 5 347 utilisables en AFP. Il reste 1 611 énoncés distincts à relire, soit 594 calculs, 598 vérifications et 419 mises en situation. La relecture est complète pour les modules 102 à 104 et pour les thèmes 700 à 900. | Reprendre au module 105 les énoncés des thèmes 100 à 600 encore ouverts. Conserver les nombres, les unités, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -335,7 +335,11 @@ Les révisions `logistique-bureautique-exemples-v063` et `logistique-informatiqu
 
 Les dimensions de 1 448 × 1 086 px et les empreintes des 106 nouveaux visuels ont été vérifiées. Chromium a contrôlé 90 rendus d’impression des cours complets, résumés et glossaires sur les diplômes concernés en A4 et en double A5, dont 51 exports PDF. La réserve minimale mesurée est de 39,16 px.
 
-Il reste 28 notions à illustrer dans le thème 900. L’audit compte séparément les photos et les exemples pédagogiques de la publication active.
+La révision `logistique-projets-illustres-v067` ajoute 21 scènes photographiques et sept exemples pédagogiques aux modules 901 et 902 en CFC. Les exemples montrent le chemin critique, le calcul d’un écart budgétaire et d’un écart de réception, la projection de stock, le coût par colis et le taux de ponctualité. Les 34 notions des deux glossaires sont illustrées. Les quatre tableaux textuels du cours sont accompagnés de visuels dans leur section. [Registre du 901](preparation/901-illustrations-v005.md) et [registre du 902](preparation/902-illustrations-v005.md)
+
+Les 28 nouveaux fichiers WebP individuels mesurent 1 448 × 1 086 px. Leurs empreintes et leur présence dans la galerie ont été vérifiées. Les 73 tests de génération passent. Les 12 PDF des cours complets, résumés et glossaires passent en A4 et en double A5, avec une réserve minimale de 39,16 px.
+
+Les neuf thèmes atteignent 1 170 notions illustrées sur 1 170. L’audit compte séparément les photos et les exemples pédagogiques de la publication active.
 
 La commande `node scripts/prepare-logistique-glossaire.mjs --audit` donne le détail par module et vérifie les chemins, les doublons et les textes alternatifs. Le [registre éditorial des photos](preparation/glossaires-photos-v006.txt) associe chaque nouvelle photo à sa notion exacte.
 
