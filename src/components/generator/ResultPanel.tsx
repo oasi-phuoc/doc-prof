@@ -74,6 +74,7 @@ export type ResultPanelProps = {
     documentTotalPoints: number
     pointsPerQuestion: number
     onRegenerateBlock: (targetBlock: number, half?: 'left' | 'right') => void
+    canRegenerateBlock?: (targetBlock: number) => boolean
     showExerciseRefresh?: boolean
     hideChrome?: boolean
   }

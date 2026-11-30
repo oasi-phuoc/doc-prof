@@ -222,6 +222,24 @@ node tests/mode-libre/acm-browser.mjs acm-symetrie-a-completer-abeille-reflet
 node tests/logistique/double-a5-browser.mjs 105 901 902
 ```
 
+#### Continuité de l’édition, verrous et sauvegarde
+
+| Critère | Vérification |
+|---|---|
+| LIVE-03 | Dans l’addition, changer de page, fermer et rouvrir Libre puis revenir conserve l’identifiant de la question, la saisie incomplète « − » et le corrigé calculé sur la valeur appliquée 29. |
+| LIVE-04 | Un QCM illustré reçoit 20 changements d’énoncé pendant deux imports d’image. Quand le premier fichier finit de décoder en dernier, l’aperçu conserve le second fichier, le dernier énoncé et le focus. Les tirages de questions s’exécutent actuellement de manière synchrone. |
+| LOCK-04 | Sur un courriel de compréhension écrite du TPF, verrouiller une question désactive la régénération depuis le panneau Libre et depuis l’aperçu. Le texte du courriel et les deux questions restent en place. Le déverrouillage réactive la commande. |
+| HIST-02 | Dans l’addition, une annulation inverse toute la saisie effectuée dans le même champ et la première nouvelle édition désactive le rétablissement. Dans les ateliers de symétrie, une seule annulation inverse le déplacement d’une étape avec son image. |
+| SAVE-03 | La même fiche historique puis enrichie passe par le lecteur et l’écrivain du client et le Worker en SQLite local. La seconde réouverture conserve le format double A5, la consigne, l’identifiant, le verrou et l’image. Le client refuse une version de recette inconnue et le Worker répond HTTP 400 avec un message dédié sans écraser la fiche enregistrée. |
+
+```sh
+node tests/mode-libre/layout-browser.mjs
+node tests/mode-libre/structured-browser.mjs
+node --test tests/interactive/fiches-access.test.mjs
+```
+
+Le scénario concurrent utilise la commande `media-browser.mjs` et le Worker D1 local décrits ci-dessus. La suite Accès passe neuf tests. La suite de mise en page couvre aussi 11 configurations et trois recettes historiques de repérage.
+
 ### Société suisse en A4
 
 Le générateur respecte le thème et le type sélectionnés sur chaque fiche de Société suisse. L’ancienne recette sur les devoirs civiques ouvre le thème Participation. Les recettes qui contiennent des questions déjà personnalisées gardent ces questions et leur éditeur.

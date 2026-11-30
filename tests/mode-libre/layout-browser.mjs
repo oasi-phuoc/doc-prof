@@ -237,6 +237,16 @@ async function checkAddition(page) {
   await button(page, 'Rétablir').click()
   assert.equal(number(await correction.textContent()), 29 + right)
 
+  await button(page, 'Annuler').click()
+  await operand.fill('31')
+  assert.equal(number(await correction.textContent()), 31 + right)
+  assert(await button(page, 'Rétablir').isDisabled())
+  await operand.fill('29')
+  await button(page, 'Annuler').click()
+  assert.equal(await correction.textContent(), initialCorrection)
+  await button(page, 'Rétablir').click()
+  assert.equal(number(await correction.textContent()), 29 + right)
+
   await operand.fill('-')
   assert.equal(await operand.getAttribute('aria-invalid'), 'true')
   assert.equal(number(await correction.textContent()), 29 + right)
@@ -291,6 +301,20 @@ async function checkAddition(page) {
   assert.equal(number(await correction.textContent()), 29 + right)
   await button(page, 'Mode libre').click()
   assert.equal(await operand.inputValue(), '29')
+  assert.equal(number(await correction.textContent()), 29 + right)
+
+  const row = page.locator('#activity-editor [data-libre-id]').first()
+  const identity = await row.getAttribute('data-libre-id')
+  assert(identity)
+  await operand.fill('-')
+  await button(page, '+ Page').click()
+  await page.getByRole('button', { name: 'Page 2', exact: true, pressed: true }).waitFor()
+  await button(page, 'Fermer le mode libre').click()
+  await button(page, 'Mode libre').click()
+  await button(page, 'Page 1').click()
+  assert.equal(await row.getAttribute('data-libre-id'), identity)
+  assert.equal(await operand.inputValue(), '-')
+  assert.equal(await operand.getAttribute('data-applied-value'), '29')
   assert.equal(number(await correction.textContent()), 29 + right)
 }
 

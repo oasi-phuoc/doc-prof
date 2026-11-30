@@ -125,7 +125,12 @@ try {
       const base = data('algèbre')
       const original = await h.request('POST', '/fiches', base, 'partial')
       assert.equal(original.status, 201)
-      assert(parseFicheRecipe(original.body.fiche.recipe))
+      const historical = parseFicheRecipe(original.body.fiche.recipe)
+      assert(historical)
+      const route = `/fiches/${original.body.fiche.id}`
+      const rewritten = await h.request('PUT', route, { ...base, recipe: buildFicheRecipe(historical) }, 'partial')
+      assert.equal(rewritten.status, 200)
+      assert.deepEqual(parseFicheRecipe(rewritten.body.fiche.recipe), historical)
       const half = {
         id: 'droite-temoin', instruction: 'Calculez.', items: [
           { layout: 'inline', op: '+', a: 9, b: 7, result: 16, answer: '16', libreId: 'addition-temoin', libreLocked: true },
@@ -139,7 +144,6 @@ try {
         a5RightLibre: half,
       }] })
       assert(enriched)
-      const route = `/fiches/${original.body.fiche.id}`
       const saved = await h.request('PUT', route, { ...base, recipe: buildFicheRecipe(enriched) }, 'partial')
       assert.equal(saved.status, 200)
       const listed = await h.request('GET', '/fiches', undefined, 'partial')
@@ -153,6 +157,13 @@ try {
       assert.equal((await h.request('PUT', route, { ...base, recipe: invalid }, 'partial')).status, 400)
       const ephemeral = { ...saved.body.fiche.recipe, imageOverrides: { '/lib/images/temoin.webp': 'blob:https://exemple.invalid/image' } }
       assert.equal((await h.request('PUT', route, { ...base, recipe: ephemeral }, 'partial')).status, 400)
+      const unknown = { ...saved.body.fiche.recipe, version: 2 }
+      assert.equal(parseFicheRecipe(unknown), null)
+      const rejected = await h.request('PUT', route, { name: 'Tentative incompatible', recipe: unknown }, 'partial')
+      assert.equal(rejected.status, 400)
+      assert.match(rejected.body.error, /version de fiche n’est pas prise en charge/)
+      const refreshed = await h.request('GET', '/fiches', undefined, 'partial')
+      assert.deepEqual(refreshed.body.fiches[0], listed.body.fiches[0])
     } finally { h.close() }
   })
 

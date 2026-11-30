@@ -256,10 +256,40 @@ try {
 
   const choiceCRow = secondQuestion.locator('.tcf-choix-row').nth(2)
   const file = choiceCRow.locator('input[type=file]')
-  await file.setInputFiles({ name: 'illustration.png', mimeType: 'image/png', buffer: Buffer.from(images[3].split(',')[1], 'base64') })
+  await page.evaluate(() => {
+    const decode = window.createImageBitmap.bind(window)
+    const waiting = new Map()
+    window.pendingMedia = waiting
+    window.createImageBitmap = (file, ...args) => {
+      if (!file.name?.startsWith('concurrence-')) return decode(file, ...args)
+      return new Promise((resolve, reject) => {
+        waiting.set(file.name, async () => {
+          waiting.delete(file.name)
+          try { resolve(await decode(file, ...args)) } catch (error) { reject(error) }
+        })
+      })
+    }
+  })
+  await file.setInputFiles({ name: 'concurrence-ancienne.png', mimeType: 'image/png', buffer: Buffer.from(images[2].split(',')[1], 'base64') })
+  await file.setInputFiles({ name: 'concurrence-recente.png', mimeType: 'image/png', buffer: Buffer.from(images[3].split(',')[1], 'base64') })
+  await page.waitForFunction(() => window.pendingMedia.size === 2)
+  const statement = secondQuestion.getByRole('textbox', { name: 'Énoncé', exact: true })
+  await statement.focus()
+  const originalStatement = await statement.inputValue()
+  for (let i = 1; i <= 20; i++) await statement.fill(`${originalStatement} Révision ${i}.`)
+  await page.evaluate(() => window.pendingMedia.get('concurrence-recente.png')())
   const choiceC = page.locator('.a4-frame .tcf-qcm-images img[alt="Choix C"]').nth(1)
   await choiceC.and(page.locator('img[src^="data:image/webp"]')).waitFor()
   const imported = await choiceC.getAttribute('src')
+  await page.evaluate(async () => {
+    await window.pendingMedia.get('concurrence-ancienne.png')()
+    await new Promise(requestAnimationFrame)
+  })
+  assert.equal(await choiceC.getAttribute('src'), imported)
+  assert.match(await statement.inputValue(), /Révision 20\.$/)
+  assert(await statement.evaluate((element) => document.activeElement === element))
+  assert.match(await page.locator('.a4-frame').first().innerText(), /Révision 20\./)
+  await statement.fill(originalStatement)
   await file.setInputFiles({ name: 'illustration.png', mimeType: 'image/png', buffer: Buffer.from('fichier illisible') })
   await choiceCRow.getByText('Ce fichier ne contient pas une image lisible.', { exact: true }).waitFor()
   assert.equal(await choiceC.getAttribute('src'), imported)
