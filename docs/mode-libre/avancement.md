@@ -278,6 +278,8 @@ Le nouveau tirage d’une question indépendante conserve ses points et son stat
 
 Le scénario BATCH-01 attribue 4,5 points à deux questions sélectionnées dans un exercice mêlant additions et soustractions. Le filtre des verrous masque l’une des deux questions dans le panneau et la sélection reste active. Une troisième question sélectionnée reste non notée et une question hors sélection garde ses 7 points. L’évaluation standard ne permet pas ce réglage. Le total imprimé de la copie passe de 12 à 16 points. Pour HIST-01, une seule annulation restaure les barèmes des deux questions. L’annulation et le rétablissement d’un tirage de la sélection restaurent aussi le contenu correspondant dans la fiche imprimable.
 
+Pour LIVE-05, le catalogue fixe le plafond à six questions pour les deux exercices de calcul mixte du TPM. Les tests unitaires comparent ce plafond au nombre de questions que chaque générateur produit. Le témoin Chromium passe de quatre à six questions en gardant les identifiants, l’ordre et le barème des quatre premières. Saisir neuf conserve les six questions. Annuler le retrait conserve les six, puis le confirmer retire uniquement la dernière question déverrouillée et le total imprimé passe de 18 à 17 points.
+
 ### Copies personnalisées des tests de français
 
 Le TPF standard suit la progression CO et CE d’A1 à B1, puis les tâches de production du catalogue. Les TCF CSC, CFR et B1 suivent chacun le déroulé et les barèmes du niveau de leur banque. Les contrôles d’ordre, de quantité et de notation sont accessibles via **Créer une copie personnalisée** dans le panneau Libre.

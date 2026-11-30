@@ -78,6 +78,34 @@ async function checkSelectionPoints(context, standard) {
     assert.deepEqual(await items.allTextContents(), beforeDraw)
     await button(panel, 'Rétablir').click()
     assert.deepEqual(await items.allTextContents(), afterDraw)
+
+    await button(panel, 'Annuler').click()
+    const quantity = panel.getByRole('spinbutton', { name: 'Nombre de questions', exact: true })
+    const editorIds = () => panel.locator('.libre-item-card').evaluateAll((rows) => rows.map((row) => row.dataset.libreId))
+    assert.equal(await quantity.getAttribute('max'), '6')
+    const initialIds = await editorIds()
+    await quantity.fill('6')
+    const expanded = await items.allTextContents()
+    assert.equal(expanded.length, 6)
+    assert.deepEqual(expanded.slice(0, 4), beforeDraw)
+    assert.deepEqual((await editorIds()).slice(0, 4), initialIds)
+    assert.equal(new Set(await editorIds()).size, 6)
+    assert.match(await total.textContent(), /18 pts/)
+    await quantity.fill('9')
+    assert.equal(await quantity.inputValue(), '6')
+    assert.deepEqual(await items.allTextContents(), expanded)
+
+    page.once('dialog', (dialog) => dialog.dismiss())
+    await quantity.fill('5')
+    assert.equal(await quantity.inputValue(), '6')
+    assert.deepEqual(await items.allTextContents(), expanded)
+    page.once('dialog', (dialog) => dialog.accept())
+    await quantity.fill('5')
+    assert.equal(await quantity.inputValue(), '5')
+    assert.deepEqual(await items.allTextContents(), expanded.slice(0, 5))
+    assert.deepEqual((await editorIds()).slice(0, 4), initialIds)
+    assert.equal(await button(panel, 'Verrou de la question 1').getAttribute('aria-pressed'), 'true')
+    assert.match(await total.textContent(), /17 pts/)
   } finally {
     await page.close()
   }
@@ -175,6 +203,7 @@ try {
   await checkSelectionPoints(context, standard)
   console.log('Évaluation standard verrouillée, copie TPM distincte, nouvel ordre et barème vérifiés après réouverture.')
   console.log('Points de la sélection filtrée, questions non notées et historique du tirage en série vérifiés.')
+  console.log('Plafond de la banque TPM et conservation des questions lors du changement de quantité vérifiés.')
 } finally {
   await browser.close()
 }

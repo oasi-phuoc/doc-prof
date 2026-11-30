@@ -5,13 +5,20 @@ import { createServer } from 'vite'
 test('les copies TPM et TCM gardent les tirages, les exercices groupés et le barème à la relecture', async () => {
   const server = await createServer({ server: { middlewareMode: true, hmr: false, ws: false }, appType: 'custom' })
   try {
-    const [tpm, cfr, csc, assessment, { buildWorksheets }, { pageBlocks, setPageBlock }, { parseFicheRecipe }, totals] = await Promise.all([
+    const [tpm, cfr, csc, assessment, { buildPage, buildWorksheets }, catalog, { pageBlocks, setPageBlock }, { parseFicheRecipe }, totals] = await Promise.all([
       server.ssrLoadModule('/src/tpm/test.ts'), server.ssrLoadModule('/src/tcm-cfr/test.ts'),
       server.ssrLoadModule('/src/tcm-csc/pages.ts'), server.ssrLoadModule('/src/tpm/assessment.ts'),
-      server.ssrLoadModule('/src/math/generate.ts'), server.ssrLoadModule('/src/math/page-model.ts'),
+      server.ssrLoadModule('/src/math/generate.ts'), server.ssrLoadModule('/src/math/catalog.ts'),
+      server.ssrLoadModule('/src/math/page-model.ts'),
       server.ssrLoadModule('/src/fiches/recipe.ts'), server.ssrLoadModule('/src/components/generator/generator-derived.ts'),
     ])
     const seed = 42
+    for (const exerciseType of ['tpm-operations', 'tpm-quatre-ops']) {
+      const { topic, maxCount } = catalog.exerciseTypeById[exerciseType]
+      const generated = buildPage({ ...catalog.defaultPage('tpm'), topic, exerciseType, count: 30 }, seed)
+      assert.equal(maxCount, 6)
+      assert.equal(generated.items.length, maxCount)
+    }
     const render = (pages) => buildWorksheets(pages, seed)
     const content = (sheets, index) => sheets.filter((sheet) => sheet.configIndex === index)
       .flatMap((sheet) => sheet.blocks.map(({ exerciseType, instruction, items }) => ({ exerciseType, instruction, items })))
