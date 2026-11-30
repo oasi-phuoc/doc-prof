@@ -16,7 +16,7 @@ try{
  const db=new DatabaseSync(':memory:');db.exec(schema)
  const env={ACCESS_ADMIN:'fixture-admin',ACCESS_FULL:'fixture-full',ACCESS_PARTIAL:'fixture-partial',DB:{prepare(sql){const stmt=db.prepare(sql);let values=[];return{bind(...v){values=v;return this},async run(){return stmt.run(...values)},async all(){return{results:stmt.all(...values)}},async first(){return stmt.get(...values)??null}}}}}
  const request=async(method,path,body,token)=>{const res=await worker.fetch(new Request('https://api.example.test'+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},...(body?{body:JSON.stringify(body)}:{})}),env);return{status:res.status,body:await res.json()}}
- const person=(n)=>({email:`person.${n}@admin.vs.ch`,password:'Valide!88',givenName:'Prénom '+n,familyName:'Nom '+n})
+ const person=(n)=>({email:`person.${n}@admin.vs.ch`,password:'Valide!88',givenName:'Prénom '+n,familyName:'Nom '+n,domains:['algèbre','géométrie','alphabetisation']})
  const register=async n=>request('POST','/users',person(n),'fixture-admin')
  const login=async n=>request('POST','/auth/login',person(n))
  const worksheet=domain=>({name:'Fiche personnelle',recipe:{...recipe,savedBy:'Nom falsifié',pages:[{...recipe.pages[0],domain}],libreSnapshot:null}})
@@ -31,6 +31,11 @@ try{
  await test('admin creation validates identity, password and domains before storing an account',async()=>{
   for(const patch of[{email:'person@outlook.com'},{email:'x@admin.vs.ch.attacker.test'},{email:'x..y@admin.vs.ch'},{password:'Court!1'},{password:'minuscule!1'},{password:'MAJUSCULE!1'},{password:'SansChiffre!'},{password:'SansSpecial1'},{givenName:' '},{familyName:' '.repeat(2)},{domains:['not-a-domain']},{domains:'grammaire'}])assert.equal((await request('POST','/users',{...person('invalid'),...patch},'fixture-admin')).status,400)
   assert.equal((await request('POST','/users',{...person('invalid'),givenName:'a'.repeat(4097)},'fixture-admin')).status,413)
+  for (const domains of [undefined, []]) {
+   const rejected = await request('POST', '/users', { ...person('invalid'), domains }, 'fixture-admin')
+   assert.equal(rejected.status, 400)
+   assert.equal(rejected.body.error, 'Sélectionnez au moins un module.')
+  }
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM users').get().n,0)
  })
  await test('admin-created accounts are immediately active, hashed and cannot gain an admin role',async()=>{
@@ -43,7 +48,7 @@ try{
  const a=await login('a');assert.equal(a.status,200)
  await register('b');const b=await login('b');assert.equal(b.status,200)
  assert.notEqual(db.prepare('SELECT password_salt FROM users WHERE email=?').get(person('a').email).password_salt,db.prepare('SELECT password_salt FROM users WHERE email=?').get(person('b').email).password_salt)
- await test('sessions grant the three minimum domains without allowing self-promotion',async()=>{
+ await test('sessions grant the explicitly selected domains without allowing self-promotion',async()=>{
   assert.deepEqual(new Set(a.body.user.domains),new Set(['algèbre','géométrie','alphabetisation']));assert.equal(a.body.user.account,'partial')
   assert.equal((await request('POST','/fiches',worksheet('grammaire'),a.body.token)).status,403)
   assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),a.body.token)).status,201)
@@ -68,16 +73,28 @@ try{
   assert.equal((await request('PUT','/users/'+id,{domains:['grammaire']},'fixture-admin')).status,200)
   assert.equal((await request('POST','/fiches',worksheet('grammaire'),a.body.token)).status,201)
   assert.equal((await request('POST','/fiches',worksheet('grammaire'),b.body.token)).status,403)
-  const me=await request('GET','/auth/me',null,a.body.token);assert(me.body.user.domains.includes('grammaire'));assert(me.body.user.domains.includes('alphabetisation'))
+  const me=await request('GET','/auth/me',null,a.body.token);assert.deepEqual(me.body.user.domains,['grammaire'])
   assert.equal((await request('GET','/fiches',null,'fixture-admin')).body.fiches.length,3)
  })
- await test('chosen access is applied at creation and minimum access cannot be removed',async()=>{
-  const created=await request('POST','/users',{...person('extra'),domains:['grammaire','grammaire']},'fixture-admin');assert.equal(created.status,201)
-  assert.deepEqual(created.body.user.domains,['algèbre','géométrie','alphabetisation','grammaire'])
-  const extra=await login('extra');assert.equal(extra.status,200);assert.equal((await request('POST','/fiches',worksheet('grammaire'),extra.body.token)).status,201)
-  await request('PUT','/users/'+extra.body.user.id,{domains:[]},'fixture-admin')
-  assert.equal((await request('POST','/fiches',worksheet('grammaire'),extra.body.token)).status,403)
-  assert.equal((await request('POST','/fiches',worksheet('alphabetisation'),extra.body.token)).status,201)
+ await test('un identifiant court donne accès aux modules choisis jusqu’au retrait des droits', async () => {
+  const account = { ...person('extra'), email: 'noexemple@admin.vs.ch', domains: ['grammaire', 'grammaire'] }
+  const created = await request('POST', '/users', account, 'fixture-admin')
+  assert.equal(created.status, 201)
+  assert.deepEqual(created.body.user.domains, ['grammaire'])
+  const connected = await request('POST', '/auth/login', account)
+  assert.equal(connected.status, 200)
+  assert.deepEqual(connected.body.user.domains, ['grammaire'])
+  const token = connected.body.token
+  assert.equal((await request('POST', '/fiches', worksheet('grammaire'), token)).status, 201)
+  for (const domain of ['algèbre', 'géométrie', 'alphabetisation']) {
+   assert.equal((await request('POST', '/fiches', worksheet(domain), token)).status, 403)
+  }
+  const removed = await request('PUT', '/users/' + created.body.user.id, { domains: [] }, 'fixture-admin')
+  assert.equal(removed.status, 200)
+  assert.deepEqual(removed.body.domains, [])
+  assert.deepEqual((await request('GET', '/auth/me', null, token)).body.user.domains, [])
+  assert.deepEqual((await request('GET', '/fiches', null, token)).body.fiches, [])
+  assert.equal((await request('POST', '/fiches', worksheet('grammaire'), token)).status, 403)
  })
  await test('login throttles incorrect passwords and does not activate old pending accounts',async()=>{
   for(let i=0;i<5;i++)assert.equal((await request('POST','/auth/login',{...person('b'),password:'Incorrect!9'})).status,401)

@@ -35,11 +35,11 @@ export function AccessPage({ onSuccess }: { onSuccess: (account: AccessAccount) 
    <p className="eyebrow">Espace enseignant</p><h1>Se connecter</h1>
    <div className="mode-toggle is-3" aria-label="Type de connexion">
     <button type="button" disabled={busy} className={tab === 'login' ? 'active' : ''} onClick={() => changeTab('login')}>Mon compte</button>
-    <button type="button" disabled={busy} className={tab === 'legacy' ? 'active' : ''} onClick={() => changeTab('legacy')}>Admin / accès existant</button>
-    <button type="button" disabled={busy} className={tab === 'logistique' ? 'active' : ''} onClick={() => changeTab('logistique')}>Accès logistique</button>
+    <button type="button" disabled={busy} className={tab === 'legacy' ? 'active' : ''} onClick={() => changeTab('legacy')}>Admin FLE</button>
+    <button type="button" disabled={busy} className={tab === 'logistique' ? 'active' : ''} onClick={() => changeTab('logistique')}>Admin LOG</button>
    </div>
    {tab === 'login' && <><p className="access-lead">Votre compte est créé par l’administrateur. Utilisez l’adresse et le mot de passe qu’il vous a communiqués.</p><label className="access-field"><span>Adresse e-mail professionnelle</span><input name="email" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} required maxLength={254} pattern=".+@[Aa][Dd][Mm][Ii][Nn]\.[Vv][Ss]\.[Cc][Hh]" placeholder="prenom.nom@admin.vs.ch"/></label></>}
-   <label className="access-field"><span>{tab === 'logistique' ? 'Code Logistique' : 'Mot de passe'}</span><input name="password" type="password" autoComplete={tab === 'logistique' ? 'off' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={128}/></label>
+   <label className="access-field"><span>Mot de passe</span><input name="password" type="password" autoComplete={tab === 'logistique' ? 'off' : 'current-password'} value={password} onChange={e => setPassword(e.target.value)} required maxLength={128}/></label>
    {error && <p className="access-error" role="alert">{error}</p>}
    <button className="button full" type="submit" disabled={busy}>{busy ? 'Veuillez patienter…' : 'Continuer vers les fiches'}</button>
    <a className="text-link access-back" href="/">← Retour à l’accueil</a>
