@@ -70,14 +70,14 @@ Les 40 fiches sont intégrées avec 222 illustrations. Les fiches simples utilis
 
 ## Tissage et tressage
 
-Comprendre comment les brins se croisent et tiennent ensemble. Le niveau avancé demande de suivre un motif décalé ou de stabiliser les bords d’un tissage.
+Les 40 fiches sont intégrées avec 221 illustrations. Les activités simples montrent où passer dessus ou dessous avec du papier, du tissu ou de la laine. Les projets avancés associent des motifs décalés à des gestes de finition, comme bloquer une lisière ou replier le bord d’un panier. [Fiches et illustrations](catalogues/tissage-et-tressage.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
-| Dessous et dessus en bandes de journal | Simple · 25 min | Papier de brouillon, bandes de journal, ciseaux, règle | Support plié pour découper les fentes → support rouvert avec bord intact → première bande glissée en alternance → deuxième bande glissée en commençant de l’autre côté → bandes rapprochées et alternance vérifiée. |
-| Bracelet tressé à trois brins | Simple · 20 min | Trois bandes de tissu récupéré, ruban adhésif pour maintenir le départ | Brins posés côte à côte → départ maintenu sur la table → brin gauche passé au centre → brin droit passé au centre → tresse allongée par le même geste → extrémités nouées. |
-| Chevron en bandes de papier | Avancé · 40 min | Papier de récupération, deux teintes de bandes, règle, ciseaux | Support fendu → premier rang tissé deux dessus et deux dessous → départ du rang suivant décalé d’une bande → diagonale prolongée → sens du décalage inversé → chevron lisible avec les extrémités fixées. |
-| Petit tissage en tissu sur métier en carton | Avancé · 45 min | Carton de boîte, ficelle, chutes de tissu, ciseaux | Encoches de même pas aux deux bords → fils de chaîne posés → premier rang en tissu passé → changement de tissu avec bout rentré → bords ajustés pour garder la largeur → fils d’extrémité noués avant de libérer le tissage. |
+| Dessous et dessus en bandes de journal | Simple · 25 min | Papier de brouillon, bandes de journal, ciseaux, règle, crayon | Support plié pour découper les fentes → support rouvert avec bord intact → première bande glissée en alternance → deuxième bande glissée en commençant de l’autre côté → bandes rapprochées et alternance vérifiée. |
+| Bracelet tressé à trois brins | Simple · 20 min | Trois bandes de tissu récupéré, ruban adhésif | Brins posés côte à côte → départ maintenu sur la table → brin gauche passé au centre → brin droit passé au centre → tresse allongée par le même geste → bracelet fermé par un nœud. |
+| Chevron en bandes de papier | Avancé · 40 min | Papier de récupération, deux teintes de bandes, règle, ciseaux, ruban adhésif, crayon | Support fendu → premier rang tissé deux dessus et deux dessous → départ du rang suivant décalé d’une bande → diagonale prolongée → sens du décalage inversé → chevron lisible avec les extrémités fixées. |
+| Petit tissage en tissu sur métier en carton | Avancé · 45 min | Carton de boîte, ficelle, chutes de tissu, ciseaux, règle, ruban adhésif | Encoches de même pas aux deux bords → fils de chaîne posés → premier rang en tissu passé → changement de tissu avec bout rentré → bords ajustés pour garder la largeur → fils d’extrémité noués avant de libérer le tissage. |
 
 ## Bande dessinée sans paroles
 
