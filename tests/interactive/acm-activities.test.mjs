@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { access } from 'node:fs/promises'
+import { access, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { createServer } from 'vite'
@@ -59,6 +59,28 @@ test('Optical illusions offer twenty activities per level with a distinct image 
   const images = activities.flatMap(({ stepImages }) => stepImages)
   assert.ok(images.every((image) => 'src' in image))
   assert.equal(new Set(images.map(({ src }) => src)).size, images.length)
+})
+
+test('Symmetry worksheets pair each activity with its own printable student model', async () => {
+  const activities = catalog.ACM_EXERCISE_TYPES
+    .filter(({ topic }) => topic === 'acm-symetrie-a-completer')
+    .map(({ id }) => catalog.getAcmActivity(id))
+  assert.equal(activities.length, 40)
+  assert.equal(activities.filter(({ level }) => level === 'simple').length, 20)
+  assert.equal(activities.filter(({ level }) => level === 'avance').length, 20)
+  assert.equal(new Set(activities.map(({ title }) => title)).size, 40)
+  assert.equal(new Set(activities.map(({ studentModelPdf }) => studentModelPdf)).size, 40)
+
+  const stepSources = activities.flatMap(({ stepImages }) => stepImages.map(({ src }) => src))
+  assert.ok(stepSources.every((src) => typeof src === 'string'))
+  assert.equal(new Set(stepSources).size, stepSources.length)
+  for (const { studentModelPdf, stepImages } of activities) {
+    assert.match(studentModelPdf, /^\/lib\/images\/acm\/symetrie-[\w-]+\/modele-eleve\.pdf$/)
+    const modelFolder = studentModelPdf.slice(0, studentModelPdf.lastIndexOf('/') + 1)
+    assert.ok(stepImages.every(({ src }) => src.startsWith(modelFolder)))
+    const pdf = await readFile(join('public', studentModelPdf))
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-')
+  }
 })
 
 test('ACM keeps each photo or brief paired with its numbered step across worksheet pages', async () => {

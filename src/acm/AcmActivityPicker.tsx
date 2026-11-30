@@ -50,6 +50,11 @@ export function AcmActivityPicker({ exerciseType, choices, onChange }: {
       ) : (
         <p className="muted" role="status">Aucune activité {level === 'avance' ? 'avancée' : 'simple'} pour ce thème.</p>
       )}
+      {current?.studentModelPdf && (
+        <a className="button small secondary" href={current.studentModelPdf} download={`${current.title}.pdf`}>
+          Télécharger le modèle élève (PDF)
+        </a>
+      )}
     </>
   )
 }
