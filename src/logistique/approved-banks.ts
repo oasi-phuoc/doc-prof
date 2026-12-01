@@ -354,6 +354,7 @@ import { ancienneBanqueTourneesV086 } from './banks/ancienne-banque-cas-v086'
 import { ancienneBanqueVaseV087 } from './banks/ancienne-banque-cas-v087'
 import { ancienneBanqueEmballageV087 } from './banks/ancienne-banque-emballage-v087'
 import { ancienneBanqueEmballageV088 } from './banks/ancienne-banque-emballage-v088'
+import { ancienneBanqueContenantsV089, ancienneBanqueDispoboxV089 } from './banks/ancienne-banque-contenants-v089'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1128,6 +1129,17 @@ const ancienneBanqueV088Publication: LogistiquePublication = {
   units: [...ancienneBanqueV087Publication.units, ...ancienneBanqueEmballageV088],
 }
 
+const theorieBacs602 = photoDistribution602.map((unit): LogistiqueUnit => ({
+  ...unit, revision: '602-v005',
+  blocks: unit.blocks.map((block) => block.kind === 'paragraph' && block.text.startsWith('{g}Restrictions plastique')
+    ? { ...block, text: '{g}Bacs en plastique :{/g} vérifiez la compatibilité du fond avec le convoyeur. Pour un contact avec des aliments, vérifiez l’aptitude et les conditions d’utilisation du bac. La ventilation dépend du produit et du trajet. Contrôlez les retours des bacs réutilisables.' }
+    : block),
+}))
+
+const ancienneBanqueV089Publication = reviewedIllustrationPublication(ancienneBanqueV088Publication, 'logistique-ancienne-banque-v089', [
+  ...theorieBacs602, ...ancienneBanqueContenantsV089, ancienneBanqueDispoboxV089,
+])
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1296,6 +1308,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV086Publication,
   ancienneBanqueV087Publication,
   ancienneBanqueV088Publication,
+  ancienneBanqueV089Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

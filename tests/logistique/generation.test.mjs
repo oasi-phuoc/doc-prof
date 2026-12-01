@@ -202,6 +202,7 @@ test('les résumés illustrés sont distincts du cours et figés dans la recette
           const additions = code === '306' ? [palletPhoto] :
             (view.logistiqueTheoryView === 'resume' ? plan?.summaryVisuals : undefined) ?? plan?.visuals ?? []
           const referenceRevision = code === '408' ? 'logistique-dangers-entrepot-illustres-v043'
+            : code === '602' ? 'logistique-ancienne-banque-v088'
             : ['105', '405'].includes(code) ? 'logistique-pictogrammes-sgh-v033' : undefined
           const retained = referenceRevision
             ? generateLogistique({ ...view, logistiqueBankRevision: referenceRevision }, 7).items
@@ -2171,4 +2172,22 @@ test('le lot v088 réemploie six schémas distincts dans le document de vocabula
   assert.match(source('0908').answer, /traitement thermique.*bois/)
   assert.match(source('0911').answer, /protocole d’essai/)
   assert.equal(source('0940').answer, '120 cm')
+})
+
+test('le lot v089 vérifie le plan de palette et le circuit de réemploi des bacs', () => {
+  const units = validateHistoricalLot('v088', 'v089', 25)
+  const source = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.match(source('0942').calculation, /861 ÷ 600 = 1,435\. 574 ÷ 400 = 1,435/)
+  const plan = source('0953').table.questions
+  assert.match(plan[2].answer, /0,96 m².*0,48 m²/)
+  assert.notEqual(plan[1].figure.src, plan[1].figure.correctionSrc)
+  assert(existsSync(root + '/public' + plan[1].figure.correctionSrc))
+  const cycle = source('0969').table.questions
+  assert.equal(cycle.length, 9)
+  assert.match(cycle[5].answer, /reprend le bac vidé/)
+  assert.match(cycle[6].answer, /nettoie le bac/)
+  assert.equal(cycle[7].answer, 'Pool fermé.')
+  assert.match(source('0972').answer, /ThermoCare Box Cold/)
+  const theory = logistiquePublications.at(-1).units.find(({ id }) => id === 'log-602-theorie-source')
+  assert(theory.blocks.some(({ text }) => text?.includes('La ventilation dépend du produit et du trajet.')))
 })
