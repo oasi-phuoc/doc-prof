@@ -1,0 +1,314 @@
+{
+  "lot": "consultation",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-consultation-01",
+      "niveau": "A1",
+      "titre": "Mal à la tête",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a0-a1/po.json",
+        "exercice": "tcf-a0a1-po-img-chez-le-docteur"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a1/chez-le-docteur-1.webp",
+          "alt": "Une jeune femme assise porte la main à la tempe.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "90ea727817bad9f62ccc985a16c0b509ffdb40db4e96864e2a37c56261c86bcd"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/tcf/po/a1/chez-le-docteur-2.webp",
+          "alt": "La médecin écoute sa réponse.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "9aca6ea656d3d4b8e2805869b081f3d35d66f28dd6e38eb1b870eebaa610e9c1"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/tcf/po/a1/chez-le-docteur-3.webp",
+          "alt": "La médecin lui remet une feuille.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "62e9fa909a33ae4e6567f9e9f0605b2dbee74dbb8b0e0933b972bcd2af32ba29"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/tcf/po/a1/chez-le-docteur-4.webp",
+          "alt": "La patiente sourit en tenant la feuille.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "f1c0a94d2600197eae0d8572f825bda132c94d87b3d9aa42e479bd7f652ff1ac"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-02",
+      "niveau": "A1",
+      "titre": "Le genou après le sport",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-02-01.webp",
+          "alt": "Une personne pose son sac de sport près du siège.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "97dc52672097455a2242783a003a125a92501bdae957fcba39a01d791253a156"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-02-02.webp",
+          "alt": "Elle montre son genou au médecin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "02ba5888ab571e4be99c7066db302402dc58362a78bd73181d96756a65844ddc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-02-03.webp",
+          "alt": "Elle indique un jour sur un calendrier de bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ba0ab191b5afefbdb5388ea2d53ecd8c6a602cfdad7dbfb5f2b4fd27f6637870"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-02-04.webp",
+          "alt": "Elle reprend son sac après l’échange.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c282b7aab11121f29e78c0cf1ee63bc59adbca6a6908ec6fcd314e85c7ccd774"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-03",
+      "niveau": "A1",
+      "titre": "Mal à l’oreille",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-03-01.webp",
+          "alt": "Un patient est assis dans le cabinet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2c5ade973e0badfaf6abcf1399290d31bf9a9c3af4673b6255b5fbc106cd6ff3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-03-02.webp",
+          "alt": "Il désigne son oreille droite.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bff715e05b7d26ba6d26269dd843490c413107f34f8b507760e25d3ed9f20dc0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-03-03.webp",
+          "alt": "Le médecin lui montre le siège d’examen.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a8134a365fdfdc22c1b1d01b88a474196ab34fde29822459f3fb83a90543a439"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-03-04.webp",
+          "alt": "Il s’assoit sur le siège indiqué.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "01b846055a913da59b316d6a212032b4ea0c7f2be80191c3368cb29b1cee273b"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-04",
+      "niveau": "A1",
+      "titre": "Mal au ventre depuis ce matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-04-01.webp",
+          "alt": "Une jeune personne s’installe devant la médecin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b2124a320fc8a3408915476b51c66a01cdb535a7d4a95b0cc1165b0b3a649775"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-04-02.webp",
+          "alt": "Elle pose la main sur son ventre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dfaea79b5cd0c9b928370686b0ffbed5b8ce68e509e2cdedf766b957338d24f8"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-04-03.webp",
+          "alt": "Elle montre le matin sur le support horaire de la fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e73f5f7a34e8fe0f540d1df92dfbeda8145352d88dd355bfb41d638badfafa56"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-04-04.webp",
+          "alt": "La médecin prend une note.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "70f6cc8ad1dda37629f3382a1ca2df175e89c57a6b5dd9371b0b9bd65e0521d5"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-05",
+      "niveau": "A1",
+      "titre": "Mal aux dents chez le dentiste",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-05-01.webp",
+          "alt": "Une femme arrive au fauteuil du dentiste.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ad810f3d2e2c90918c93ec731803fdf22f1f0af35e2bf99620db37bb6c7446e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-05-02.webp",
+          "alt": "Elle touche sa joue gauche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "48c28f13b11942e9dabb1dc6a3cb86bb027c8fa8ce63a4d810687e6674d0fa17"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-05-03.webp",
+          "alt": "Le dentiste montre un modèle de mâchoire.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "33650e290141e704bb78ce0160d3b664ac843d2933b7e24139e515d654f262f3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-consultation-05-04.webp",
+          "alt": "Elle désigne la zone correspondante.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f207bfc521ff01a350dc903ce266e1bae817382602406a73fdf30e9203e3374"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-06",
+      "niveau": "A2",
+      "titre": "Mal de tête et fatigue",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a1-a2/po.json",
+        "exercice": "tcf-a1a2-po-img-medecin"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a2/medecin.webp",
+          "alt": "La médecin écoute une femme assise, les yeux fermés et la main à la tempe, devant le bureau.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "d3170b3fc93921819492c4bdc30ff9429a2e8dc25fb7f676ea695360488982f7"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-07",
+      "niveau": "A2",
+      "titre": "Douleur au dos au travail",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-consultation-07.webp",
+          "alt": "Un magasinier assis désigne le bas de son dos. Son collègue a posé un petit carton près de la chaise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "de29b624b1a3c964560fe868662ce6ce7813dd95fd705b763ca98f13fd0ffe2c"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-08",
+      "niveau": "A2",
+      "titre": "Une épaule qui gêne pour s’habiller",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-consultation-08.webp",
+          "alt": "Une femme tient sa veste sur une épaule. La médecin lui demande de montrer où elle a mal.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3dc4c4c5e0bc5db33089bc9d806283626988fb7e64bf9a2817cbada967dc58f8"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-09",
+      "niveau": "A2",
+      "titre": "La gorge et la voix au cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-consultation-09.webp",
+          "alt": "Une personne montre sa gorge et un cahier de cours sur le bureau du médecin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "67ec744675f270fe3329cceff77165dd24a29944a84a4f7cf76866a0945e0db6"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-consultation-10",
+      "niveau": "A2",
+      "titre": "Les yeux fatigués le soir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-consultation-10.webp",
+          "alt": "Chez l’ophtalmologue, une personne montre ses lunettes et désigne le côté de l’œil qui la gêne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "93f8caed93424802c0af236d803bb152be1c6b605c9c350cfb8bf619b3a67f67"
+        }
+      ]
+    }
+  ]
+}

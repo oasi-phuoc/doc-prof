@@ -63,6 +63,21 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-consultation-09` · A2 | La gorge et la voix au cours | Une personne montre sa gorge et un cahier de cours sur le bureau du médecin | Dites depuis quand vous avez mal, ce qui change quand vous parlez et ce que vous souhaitez demander. | — |
 | `ss-po-consultation-10` · A2 | Les yeux fatigués le soir | Chez l’ophtalmologue, une personne montre ses lunettes et désigne le côté de l’œil qui la gêne | Situez la gêne dans la journée et distinguez ce que vous voyez de ce que vous ressentez. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-consultation-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Mal à la tête · A1 | [1](../../public/lib/images/tcf/po/a1/chez-le-docteur-1.webp) · [2](../../public/lib/images/tcf/po/a1/chez-le-docteur-2.webp) · [3](../../public/lib/images/tcf/po/a1/chez-le-docteur-3.webp) · [4](../../public/lib/images/tcf/po/a1/chez-le-docteur-4.webp) |
+| Le genou après le sport · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-consultation-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-consultation-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-consultation-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-consultation-02-04.webp) |
+| Mal à l’oreille · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-consultation-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-consultation-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-consultation-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-consultation-03-04.webp) |
+| Mal au ventre depuis ce matin · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-consultation-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-consultation-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-consultation-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-consultation-04-04.webp) |
+| Mal aux dents chez le dentiste · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-consultation-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-consultation-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-consultation-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-consultation-05-04.webp) |
+| Mal de tête et fatigue · A2 | [1](../../public/lib/images/tcf/po/a2/medecin.webp) |
+| Douleur au dos au travail · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-consultation-07.webp) |
+| Une épaule qui gêne pour s’habiller · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-consultation-08.webp) |
+| La gorge et la voix au cours · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-consultation-09.webp) |
+| Les yeux fatigués le soir · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-consultation-10.webp) |
+
 <a id="accueil"></a>
 
 ## À l’accueil du cabinet, inscrire et vérifier des informations
