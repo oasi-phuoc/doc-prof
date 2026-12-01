@@ -21,7 +21,7 @@ import { MoneyChangeBoard } from './money-change'
 import { LogistiqueTableView } from './logistique-table'
 import { LogistiqueVisualExerciseView } from './logistique-visual'
 import { formatPointsLabel } from '@/tpm/test'
-import type { MathItem, PreviewMode } from '@/math/types'
+import type { LogistiqueResponseLines, MathItem, PreviewMode } from '@/math/types'
 import {
   computeScale,
   FractionShape,
@@ -661,6 +661,21 @@ function stackedLineAnswer(item: MathItem): string {
   return item.answer ?? ''
 }
 
+function LogistiqueResponseFields({ response, answer, show }: { response: LogistiqueResponseLines; answer: string; show: boolean }) {
+  const line = (value: string, index: number) => (
+    <span key={index} className={`answer-line-field${show ? ' filled' : ''}`}>{show ? value : '\u00a0'}</span>
+  )
+  if (response.kind === 'simple') {
+    const fields = show ? [answer] : Array.from({ length: response.count }, () => '')
+    return <div className="logistique-response-fields">{fields.map(line)}</div>
+  }
+  return <ol className={`logistique-numbered-lines${response.columns === 2 ? ' is-two-columns' : ''}`}>
+    {response.answers.map((value, index) => <li key={index}>
+      {show ? line(value, 0) : Array.from({ length: response.linesPerAnswer ?? 1 }, (_, lineIndex) => line('', lineIndex))}
+    </li>)}
+  </ol>
+}
+
 export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem; mode: PreviewMode; showHelp?: boolean }) {
   const show = mode === 'answers'
   const prompt = item.prompt ?? ''
@@ -719,7 +734,9 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
                 : <>
                   <p>{question.prompt}</p>
                   {figure}
-                  {!question.figure?.correctionSrc && <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? question.answer : '\u00a0'}</span>}
+                  {question.responseLines
+                    ? <LogistiqueResponseFields response={question.responseLines} answer={question.answer} show={show} />
+                    : !question.figure?.correctionSrc && <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? question.answer : '\u00a0'}</span>}
                 </>}
               {show && question.assessment && <p className="logistique-subquestion-criteria">
                 {question.assessment.criteria.map(({ label, points }, criterionIndex) => <Fragment key={criterionIndex}>
@@ -734,17 +751,12 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   }
   const response = item.logistiqueResponseLines
   if (response) {
-    const fields = response.kind === 'numbered' ? response.answers :
-      show ? [item.answer] : Array.from({ length: response.count }, () => '')
-    const line = (value: string) => <span className={`answer-line-field ${show ? 'filled' : ''}`}>{show ? value : '\u00a0'}</span>
     return (
       <div className="prompt-stack logistique-response-lines">
         <LogistiqueIllustratedPrompt item={item} mode={mode}>
           <p className="prompt-stack-text">{prompt}</p>
         </LogistiqueIllustratedPrompt>
-        {response.kind === 'numbered' ? <ol className="logistique-numbered-lines">
-          {fields.map((value, index) => <li key={index}>{line(value)}</li>)}
-        </ol> : fields.map((value, index) => <div key={index}>{line(value)}</div>)}
+        <LogistiqueResponseFields response={response} answer={item.answer} show={show} />
       </div>
     )
   }

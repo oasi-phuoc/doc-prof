@@ -1,5 +1,7 @@
 import { validLogistiqueWording, type LogistiqueWording } from './wording'
 import { logistiqueBloomLevels } from './evaluation'
+import { validLogistiqueResponseLines } from './responses'
+import type { LogistiqueResponseLines } from '@/math/types'
 
 export type LogistiqueTablePresentation =
   | 'tableau-donnees' | 'tableau-dates' | 'tableau-comparaison' | 'tableau-classement' | 'tableau-ordre'
@@ -21,6 +23,7 @@ export type LogistiqueDocumentQuestion = {
   wording?: LogistiqueWording
   figure?: LogistiqueDocumentFigure
   assessment?: LogistiqueQuestionAssessment
+  responseLines?: LogistiqueResponseLines
 } & (
   | { kind?: 'redaction' }
   | { kind: 'choix'; options: string[] }
@@ -78,6 +81,10 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
   const question = value as LogistiqueDocumentQuestion
   if (typeof question.prompt !== 'string' || !question.prompt.trim() || typeof question.answer !== 'string' || !question.answer.trim()) return false
   if (question.wording !== undefined && !validLogistiqueWording(question.wording)) return false
+  if (question.responseLines !== undefined && (
+    question.kind === 'choix' || question.kind === 'calcul' || question.figure?.correctionSrc ||
+    !validLogistiqueResponseLines(question.responseLines)
+  )) return false
   const figure = question.figure
   if (figure !== undefined && (!figure || typeof figure.src !== 'string' ||
     !documentFigurePath.test(figure.src) ||

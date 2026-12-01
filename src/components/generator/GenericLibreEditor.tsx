@@ -8,6 +8,7 @@ import type { LogistiqueType } from '@/logistique/catalog'
 import { LogistiqueImageFields, type LogistiquePhotoChoice } from './LogistiqueImageFields'
 import { LogistiqueGapEditor } from './LogistiqueGapEditor'
 import { LogistiqueTableEditor } from './LogistiqueTableEditor'
+import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
 import { LogistiqueMatchingEditor } from './LogistiqueMatchingEditor'
 import { LogistiqueVisualEditor } from './LogistiqueVisualEditor'
 import { SelectBox } from './SelectBox'
@@ -112,6 +113,7 @@ export function GenericLibreEditor({
       <ul className="libre-item-list" aria-label="Questions">
         {items.map((item, index) => {
           const choice = item.logistiqueChoice
+          const response = item.logistiqueResponseLines
           const casePoints = logistiqueCasePoints(item.logistiqueTable)
           const modulePhotos = logistiquePhotos?.byModule.get(item.logistiqueSource?.module ?? item.logistiqueLocalModule ?? logistiquePhotos.defaultModule) ?? []
           const choosing = replacement && item.libreId === replacement.slot && !item.libreLocked && logistiqueReplacements
@@ -161,30 +163,14 @@ export function GenericLibreEditor({
                   />
                 </label> : null}
               </div>}
-              {item.logistiqueResponseLines?.kind === 'simple' && (
-                <label className="libre-field is-line">
-                  <span>Lignes de rédaction</span>
-                  <input className="libre-line-input" type="number" min={1} max={8}
-                    value={item.logistiqueResponseLines.count} onChange={(event) => {
-                      const count = Number(event.target.value)
-                      if (Number.isInteger(count) && count >= 1 && count <= 8) {
-                        patchItem(index, { logistiqueResponseLines: { kind: 'simple', count } })
-                      }
-                    }} />
-                </label>
-              )}
-              {item.logistiqueResponseLines?.kind === 'numbered' && item.logistiqueResponseLines.answers.map((answer, position) => (
-                <label key={position} className="libre-field is-line">
-                  <span>Réponse {position + 1}</span>
-                  <input className="libre-line-input" value={answer} onChange={(event) => {
-                    const lines = item.logistiqueResponseLines
-                    if (lines?.kind !== 'numbered') return
-                    const answers = lines.answers.with(position, event.target.value)
-                    patchItem(index, { logistiqueResponseLines: { ...lines, answers },
-                      answer: answers.join('\n'), libreCorrectionPending: true })
-                  }} />
-                </label>
-              ))}
+              {response && <LogistiqueResponseEditor response={response}
+                onChange={(logistiqueResponseLines) => patchItem(index, {
+                  logistiqueResponseLines,
+                  ...(logistiqueResponseLines.kind === 'numbered' && response.kind === 'numbered' &&
+                      logistiqueResponseLines.answers !== response.answers && {
+                    answer: logistiqueResponseLines.answers.join('\n'), libreCorrectionPending: true,
+                  }),
+                })} />}
               {item.logistiqueTable && <LogistiqueTableEditor table={item.logistiqueTable}
                 onChange={(logistiqueTable) => patchItem(index, { logistiqueTable, libreCorrectionPending: true,
                   ...(logistiqueTable.questions ? { answer: logistiqueTable.questions.map(({ answer }) => answer).join('\n') } : {}),

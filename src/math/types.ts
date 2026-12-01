@@ -447,7 +447,7 @@ export type LogistiquePresentation = LogistiqueGapMode | LogistiqueResponsePrese
   import('@/logistique/tables').LogistiqueTablePresentation | import('@/logistique/visual-exercises').LogistiqueVisualPresentation
 export type LogistiqueResponseLines =
   | { kind: 'simple'; count: number }
-  | { kind: 'numbered'; answers: string[]; ordered?: boolean }
+  | { kind: 'numbered'; answers: string[]; ordered?: boolean; columns?: 2; linesPerAnswer?: number }
 export type LogistiqueGaps = { answers: string[]; words?: string[]; distractors?: string[] }
 export type LogistiqueGlossaryFigure = { src: string; alt: string; caption?: string }
 export type LogistiqueQuestionImage = {

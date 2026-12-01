@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { logistiqueBloomLevels } from '@/logistique/evaluation'
 import { isLogistiqueChartPresentation, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
+import { LogistiqueResponseEditor } from './LogistiqueResponseEditor'
 
 function move<T>(entries: T[], from: number, to: number): T[] {
   const result = [...entries]
@@ -141,7 +142,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
               const shared = { prompt, answer, points, wording, figure, assessment }
               setQuestion(next === 'calcul' ? { ...shared, kind: 'calcul', calculation: '' }
                 : next === 'choix' ? { ...shared, answer: '', kind: 'choix', options: ['', '', ''] }
-                  : shared)
+                  : { ...shared, responseLines: question.responseLines })
             }}>
               <option value="redaction">Rédaction</option>
               <option value="choix">QCM</option>
@@ -202,7 +203,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
           <textarea className="libre-line-input is-textarea" rows={2} value={question.calculation}
             onChange={(event) => setQuestion({ ...question, calculation: event.target.value })} />
         </label>}
-        <label className="libre-field is-line">
+        {question.responseLines?.kind !== 'numbered' && <label className="libre-field is-line">
           <span>Réponse {index + 1}</span>
           {question.kind === 'choix' ? <select className="libre-line-input" value={question.answer}
             onChange={(event) => setQuestion({ ...question, answer: event.target.value })}>
@@ -210,7 +211,13 @@ export function LogistiqueTableEditor({ table, onChange }: {
             {[...new Set(question.options.filter(Boolean))].map((option) => <option value={option} key={option}>{option}</option>)}
           </select> : <textarea className="libre-line-input is-textarea" rows={2} value={question.answer}
             onChange={(event) => setQuestion({ ...question, answer: event.target.value })} />}
-        </label>
+        </label>}
+        {question.kind !== 'choix' && question.kind !== 'calcul' && !question.figure?.correctionSrc &&
+          <LogistiqueResponseEditor response={question.responseLines ?? { kind: 'simple', count: 1 }}
+            onChange={(responseLines) => setQuestion({ ...question, responseLines,
+              ...(responseLines.kind === 'numbered' && question.responseLines?.kind === 'numbered' &&
+                responseLines.answers !== question.responseLines.answers && { answer: responseLines.answers.join('\n') }),
+            })} />}
         {all.length > 3 && <button type="button" className="button small secondary"
           aria-label={`Retirer la sous-question ${index + 1}`}
           onClick={() => update({ ...value, questions: all.toSpliced(index, 1) })}>Retirer cette sous-question</button>}

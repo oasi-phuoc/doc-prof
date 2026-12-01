@@ -216,6 +216,23 @@
   margin-block-start: .18em;
 }
 
+.logistique-numbered-lines.is-two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .18em 2em;
+}
+
+.logistique-numbered-lines.is-two-columns > li {
+  margin: 0;
+}
+
+.logistique-numbered-lines .answer-line-field,
+.logistique-response-fields .answer-line-field {
+  display: block;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .logistique-narrative-passage {
   margin: 0 0 .45em;
   font-size: calc(13px * var(--app-font-scale, 1));
@@ -452,7 +469,7 @@
   overflow-wrap: anywhere;
 }
 
-.logistique-document-questions li + li {
+.logistique-document-questions > li + li {
   margin-top: 4px;
 }
 

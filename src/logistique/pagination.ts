@@ -3,7 +3,7 @@ import { headingForSlice } from '@/math/page-break-heading'
 import { isWrittenProblem } from '@/math/problem-help'
 import { sliceLogistiqueMatch } from './matching'
 import { isLogistiqueChartPresentation } from './tables'
-import type { MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
+import type { LogistiqueResponseLines, MathItem, WorksheetBlock, WorksheetPage } from '@/math/types'
 
 export type LogistiquePageLayout = {
   a5?: boolean
@@ -20,6 +20,15 @@ const A5_HEADER = 275
 
 function lineCount(text: string, width: number): number {
   return text.split('\n').reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / width)), 0)
+}
+
+function responseLinesHeight(lines: LogistiqueResponseLines, answer: string, width: number, lineHeight: number): number {
+  if (lines.kind === 'simple') return Math.max(lines.count, lineCount(answer, width)) * lineHeight
+  const columns = lines.columns ?? 1
+  const heights = lines.answers.map((text) =>
+    8 + lineHeight * Math.max(lines.linesPerAnswer ?? 1, lineCount(text, width * .83 / columns)))
+  return heights.reduce((total, itemHeight, index) => index % columns === 0
+    ? total + Math.max(itemHeight, ...heights.slice(index + 1, index + columns)) : total, 0)
 }
 
 function splitNarrative(text: string, width: number, limit: number): string[] {
@@ -212,7 +221,9 @@ function height(item: MathItem, a5: boolean, scale: number): number {
   if (table?.questions) {
     const questions = table.questions.reduce((total, question) => {
       const response = 18 * lineCount(question.prompt, width * 1.1) +
-        (question.figure?.correctionSrc ? 0 : 19 * lineCount(question.answer, width * 1.1))
+        (question.figure?.correctionSrc ? 0 : question.responseLines
+          ? responseLinesHeight(question.responseLines, question.answer, width * 1.1, 24)
+          : 19 * lineCount(question.answer, width * 1.1))
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
       const figureHeight = question.figure?.compact ? (a5 ? 77 : 120) : (a5 ? 160 : 210)
@@ -247,9 +258,7 @@ function height(item: MathItem, a5: boolean, scale: number): number {
     return imageHeight + spacing + prompt + 37 * scale + justification
   }
   const lines = item.logistiqueResponseLines
-  const responseHeight = lines?.kind === 'numbered'
-    ? lines.answers.reduce((total, text) => total + (8 + 26 * lineCount(text, width * 0.83)) * scale, 0)
-    : lines?.kind === 'simple' ? Math.max(lines.count * 27 * scale, answer) : answer
+  const responseHeight = lines ? responseLinesHeight(lines, item.answer, width, 27) * scale : answer
   const choicesHeight = item.options?.reduce((total, text) => total + (9 + 23 * lineCount(text, width * 0.8)) * scale, 0) ?? 0
   return imageHeight + tableHeight + narrativeHeight + spacing + prompt + responseHeight + choicesHeight
 }

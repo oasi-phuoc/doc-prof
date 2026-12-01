@@ -1,19 +1,31 @@
 import type { LogistiqueUnit } from '../approved-banks'
 import type { LogistiqueDocumentQuestion, LogistiqueExerciseTable, LogistiqueQuestionAssessment } from '../tables'
+import { formatPointsLabel } from '@/tpm/test'
 
 export type Verification = Extract<LogistiqueUnit, { kind: 'verification' }>
 type Calculation = Extract<LogistiqueUnit, { kind: 'maths' }>
 
 export const deuxDiplomes = ['AFP', 'CFC'] as const
 
+export type CritereHistorique = readonly [points: number, label: string]
+
 export function etapeEvaluee(bloom: LogistiqueQuestionAssessment['bloom'], normal: string, falc: string, answer: string,
-  ...bareme: (readonly [points: number, label: string])[]): LogistiqueDocumentQuestion {
+  ...bareme: CritereHistorique[]): LogistiqueDocumentQuestion {
   const criteria = bareme.map(([points, label]) => ({ points, label }))
   return {
     prompt: normal, wording: { normal, falc }, answer,
     points: criteria.reduce((total, criterion) => total + criterion.points, 0),
     assessment: { bloom, criteria },
   }
+}
+
+export function questionEvaluee<T extends Verification | Calculation>(unit: T, bloom: LogistiqueQuestionAssessment['bloom'],
+  ...bareme: CritereHistorique[]): T {
+  return { ...unit, assessment: {
+    bloom,
+    points: bareme.reduce((total, [points]) => total + points, 0),
+    criteria: bareme.map(([points, label]) => `${formatPointsLabel(points)} pour ${label}`).join('\n'),
+  } }
 }
 
 export function formatsBanqueHistorique(revision: `v${number}`) {
@@ -26,7 +38,8 @@ export function formatsBanqueHistorique(revision: `v${number}`) {
   }
 
   function question(reference: number, module: string, normal: string, falc: string, answer: string,
-    format: Partial<Pick<Verification, 'choice' | 'options' | 'table' | 'numberedAnswers' | 'orderedAnswers' | 'theorySection' | 'photoTask' | 'visualExercise'>> = {},
+    format: Partial<Pick<Verification, 'choice' | 'options' | 'table' | 'numberedAnswers' | 'orderedAnswers' |
+      'responseLineCount' | 'shortAnswers' | 'theorySection' | 'photoTask' | 'visualExercise'>> = {},
     diplomas = deuxDiplomes as LogistiqueUnit['approvedFor']): Verification {
     return { ...source(reference, module, 'verification', normal, falc, diplomas), kind: 'verification', answer, ...format }
   }

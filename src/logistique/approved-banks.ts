@@ -359,6 +359,8 @@ import { ancienneBanqueMarquagesV090 } from './banks/ancienne-banque-marquages-v
 import { ancienneBanqueCasFerroviaireV091 } from './banks/ancienne-banque-cas-ferroviaire-v091'
 import { ancienneBanqueCasProduitsFraisV093 } from './banks/ancienne-banque-cas-produits-frais-v093'
 import { ancienneBanqueCasAutomobileV094 } from './banks/ancienne-banque-cas-automobile-v094'
+import { ancienneBanquePrestationsPostalesV095 } from './banks/ancienne-banque-prestations-postales-v095'
+import { restitutionSixBV095 } from './banks/restitution-logistique-v095'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -390,6 +392,7 @@ import type { GrammarTheoryBlock } from '@/francais/grammar-theory'
 import type { LogistiqueDiploma } from './catalog'
 import { logistiqueGlossaryFigures } from './glossary'
 import type { LogistiqueWording } from './wording'
+import type { LogistiqueAssessment } from './evaluation'
 
 type ReferenceBlock = Exclude<GrammarTheoryBlock, { kind: 'page' }>
 
@@ -400,7 +403,8 @@ type UnitContent =
   | { kind: 'maths'; prompt: string; calculation: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
   | { kind: 'verification'; prompt: string; answer: string; options?: readonly string[]; theorySection?: string;
       gaps?: { answers: readonly string[]; distractors?: readonly string[] }; table?: LogistiqueExerciseTable;
-      numberedAnswers?: readonly string[]; orderedAnswers?: boolean; choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
+      numberedAnswers?: readonly string[]; orderedAnswers?: boolean; responseLineCount?: number; shortAnswers?: true;
+      choice?: LogistiqueChoice; pairs?: readonly LogistiquePair[];
       photoTask?: { presentation: LogistiquePhotoPresentation; image: LogistiqueQuestionImage; lines: number };
       visualExercise?: LogistiqueVisualExercise }
   | { kind: 'situation'; prompt: string; answer: string; theorySection?: string; table?: LogistiqueExerciseTable }
@@ -411,6 +415,7 @@ export type LogistiqueUnit = UnitContent & {
   revision: string
   approvedFor: readonly LogistiqueDiploma[]
   wording?: LogistiqueWording
+  assessment?: LogistiqueAssessment & { points: number }
 }
 
 export type LogistiquePublication = {
@@ -1170,6 +1175,10 @@ const ancienneBanqueV094Publication: LogistiquePublication = {
   units: [...ancienneBanqueV093Publication.units, ancienneBanqueCasAutomobileV094],
 }
 
+const ancienneBanqueV095Publication = reviewedIllustrationPublication(ancienneBanqueV094Publication, 'logistique-ancienne-banque-v095', [
+  ...ancienneBanquePrestationsPostalesV095, restitutionSixBV095,
+])
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1343,6 +1352,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV091Publication,
   ancienneBanqueV093Publication,
   ancienneBanqueV094Publication,
+  ancienneBanqueV095Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

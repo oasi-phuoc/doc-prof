@@ -2252,3 +2252,40 @@ test('le cas du garage v094 conserve les protections, le retour des bacs et l’
   assert.match(questions[17].answer, /hauteur de chute.*masse.*surface.*orientation/)
   assert(questions.every(({ assessment }) => assessment?.bloom))
 })
+
+test('les prestations postales v095 publient leurs réglages de réponse et leur barème', () => {
+  const units = validateHistoricalLot('v094', 'v095', 44)
+  assert(units.every(({ assessment }) => assessment.bloom && assessment.points > 0 && assessment.criteria))
+  for (const diploma of ['CFC', 'AFP']) {
+    const page = config(diploma, '605', 'verification')
+    const type = catalog.logistiqueType(page.exerciseType)
+    const items = logistiqueQuestionItems(type, ['605'])
+    const find = (ref) => items.find(({ logistiqueSource }) => logistiqueSource.id.includes(`pdf-${ref}-v095`))
+    assert.equal(find('1128').answer, 'Six jours ouvrables au maximum')
+    assert.equal(find('1155').answer, 'CHF 10 000')
+    assert.match(find('1162').answer, /2 kg.*CHF 1 000/s)
+    assert.equal(find('1163').answer, 'CHF 5 000')
+    assert.equal(find('1130').logistiqueResponseLines.count, 3)
+    assert.equal(find('1144').logistiqueResponseLines.count, 2)
+    assert.equal(find('1139').logistiqueResponseLines.answers.length, 3)
+    assert.equal(find('1139').logistiqueResponseLines.columns, undefined)
+    assert.equal(find('1148').logistiqueResponseLines.columns, 2)
+    assert.equal(find('1148').points, 1)
+    assert.equal(find('1148').logistiqueAssessment.bloom, 'appliquer')
+    const revised = { ...find('1148'), logistiqueResponseLines: { ...find('1148').logistiqueResponseLines, linesPerAnswer: 2 } }
+    const [saved] = freezeLogistiquePages([{ ...page, libreItems: [revised] }])
+    assert(validLogistiquePages([saved]))
+    assert.deepEqual(buildPage(saved, 30).items[0].logistiqueResponseLines, revised.logistiqueResponseLines)
+    assert(!validLogistiquePages([{ ...saved, libreItems: [{ ...revised,
+      logistiqueResponseLines: { ...revised.logistiqueResponseLines, columns: 3 } }],
+    }]))
+
+    const sixBPage = config(diploma, '103', 'verification')
+    const sixBType = catalog.logistiqueType(sixBPage.exerciseType)
+    const sixB = logistiqueQuestionItems(sixBType, ['103'], undefined, 'lignes-numerotees')
+      .find(({ logistiqueSource }) => logistiqueSource.id === 'log-103-verification-source-2')
+    assert.equal(sixB.logistiqueResponseLines.answers.length, 6)
+    assert.equal(sixB.logistiqueResponseLines.columns, 2)
+    assert.equal(sixB.points, 3)
+  }
+})

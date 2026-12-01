@@ -97,7 +97,9 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
       return [{ logistiqueSource, layout: 'text', prompt: unit.prompt, answer: unit.answer,
         ...(unit.numberedAnswers ? { logistiqueResponseLines: {
           kind: 'numbered', answers: [...unit.numberedAnswers], ordered: unit.orderedAnswers,
-        } } : presentation === 'lignes-simples' ? { logistiqueResponseLines: { kind: 'simple', count: 2 } } : {}),
+          ...(unit.shortAnswers ? { columns: 2 } : {}),
+        } } : unit.responseLineCount || presentation === 'lignes-simples'
+          ? { logistiqueResponseLines: { kind: 'simple', count: unit.responseLineCount ?? 2 } } : {}),
       }]
     case 'situation':
       return [{ logistiqueSource, layout: 'text', prompt: unit.prompt,
@@ -111,8 +113,15 @@ function materializeUnit(unit: LogistiqueUnit, view: PageConfig['logistiqueTheor
 function unitItems(unit: LogistiqueUnit, view: PageConfig['logistiqueTheoryView'], presentation: LogistiquePresentation | undefined,
   presentationRng: Rng | undefined, wording: LogistiqueWordingMode): MathItem[] {
   const items = materializeUnit(unit, view, presentation, presentationRng)
-  if (!unit.wording && !('table' in unit && unit.table?.questions?.some((question) => question.wording))) return items
-  return items.map((item) => applyLogistiqueWording({ ...item, logistiqueWording: unit.wording }, wording))
+  const hasWording = unit.wording || ('table' in unit && unit.table?.questions?.some((question) => question.wording))
+  if (!hasWording && !unit.assessment) return items
+  return items.map((item) => {
+    if (unit.assessment) {
+      const { points, ...logistiqueAssessment } = unit.assessment
+      item = { ...item, points, logistiqueAssessment }
+    }
+    return hasWording ? applyLogistiqueWording({ ...item, logistiqueWording: unit.wording }, wording) : item
+  })
 }
 
 function hasPresentation(unit: LogistiqueUnit, presentation?: LogistiquePresentation): boolean {

@@ -1,4 +1,4 @@
-import type { ExerciseBlock, ExerciseType, LogistiquePhotoPresentation, LogistiquePresentation, LogistiqueQuestionImage, LogistiqueResponseLines, Topic } from '@/math/types'
+import type { ExerciseBlock, ExerciseType, LogistiquePhotoPresentation, LogistiquePresentation, LogistiqueQuestionImage, Topic } from '@/math/types'
 import curriculum from './curriculum.generated.json'
 import { validLogistiqueGaps } from './gaps'
 import { validLogistiqueChoice } from './choices'
@@ -6,6 +6,7 @@ import { validLogistiqueMatching } from './matching'
 import { isLogistiqueTablePresentation, logistiqueCasePoints, validLogistiqueExerciseTable } from './tables'
 import { logistiqueStorySelectionCompatible, validLogistiqueAssessment, validLogistiqueEvaluation } from './evaluation'
 import { validLogistiqueWording } from './wording'
+import { validLogistiqueResponseLines } from './responses'
 import { isLogistiqueVisualPresentation, logistiqueVisualAnswers, validLogistiqueVisualExercise } from './visual-exercises'
 
 import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from './domains'
@@ -187,15 +188,6 @@ export function validLogistiquePresentation(type: LogistiqueType, presentation: 
   return validLogistiqueGapMode(type, presentation)
 }
 
-function validResponseLines(value: unknown): value is LogistiqueResponseLines {
-  if (!value || typeof value !== 'object') return false
-  const lines = value as LogistiqueResponseLines
-  if (lines.kind === 'simple') return Number.isInteger(lines.count) && lines.count >= 1 && lines.count <= 8
-  return lines.kind === 'numbered' && Array.isArray(lines.answers) && lines.answers.length >= 2 && lines.answers.length <= 8 &&
-    lines.answers.every((text) => typeof text === 'string') &&
-    (lines.ordered === undefined || typeof lines.ordered === 'boolean')
-}
-
 export function logistiquePhotoPath(src: unknown, diploma?: LogistiqueDiploma): src is string {
   if (typeof src !== 'string') return false
   const path = /^\/assets\/logistique\/\d{3}\/\d{3}\/(commun|afp|cfc)\/[a-z0-9-]+-photo-v\d+\.webp$/.exec(src)
@@ -282,7 +274,7 @@ export function validLogistiqueCataloguePages(pages: readonly CataloguePage[]): 
         (item?.logistiqueChoice === undefined || (type.kind === 'verification' && validLogistiqueChoice(item))) &&
         (item?.logistiqueMatching === undefined || (type.kind === 'verification' && validLogistiqueMatching(item))) &&
         (item?.logistiqueResponseLines === undefined || (type.kind === 'verification' && item.layout === 'text' &&
-          !item.logistiqueGaps && !item.logistiqueTable && validResponseLines(item.logistiqueResponseLines))) &&
+          !item.logistiqueGaps && !item.logistiqueTable && validLogistiqueResponseLines(item.logistiqueResponseLines))) &&
         (item?.logistiqueTable === undefined || (
           !item.logistiqueGaps && validLogistiqueExerciseTable(item.logistiqueTable) &&
           validLogistiquePresentation(type, item.logistiqueTable.presentation) &&
