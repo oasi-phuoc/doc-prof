@@ -215,7 +215,8 @@ function height(item: MathItem, a5: boolean, scale: number): number {
         (question.figure?.correctionSrc ? 0 : 19 * lineCount(question.answer, width * 1.1))
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
-      const figure = question.figure ? (a5 ? 160 : 210) + lineCount(question.figure.caption, width) * 16 : 0
+      const figureHeight = question.figure?.compact ? (a5 ? 77 : 120) : (a5 ? 160 : 210)
+      const figure = question.figure ? figureHeight + lineCount(question.figure.caption, width) * 16 : 0
       return total + (6 + response + format + figure + (question.points !== undefined ? 15 : 0)) * scale
     }, 0)
     const support = table.supportOnce && item.logistiqueSubquestionOffset ? 24 * scale :

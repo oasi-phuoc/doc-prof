@@ -5,8 +5,8 @@ export type LogistiqueTablePresentation =
   | 'lire-document' | 'corriger-erreurs' | 'justifier-decision' | 'frise-chronologique' | 'cas-mixte' | 'processus-a-completer'
   | 'lire-graphique' | 'completer-graphique'
 export type LogistiqueTableCell = string | { answer: string }
-type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string }
-const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-schema-v\d+\.webp$/
+type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string; compact?: true }
+const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-(?:schema|photo)-v\d+\.webp$/
 
 export type LogistiqueDocumentQuestion = {
   prompt: string
@@ -60,6 +60,7 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
   const figure = question.figure
   if (figure !== undefined && (!figure || typeof figure.src !== 'string' ||
     !documentFigurePath.test(figure.src) ||
+    (figure.compact !== undefined && figure.compact !== true) ||
     (figure.correctionSrc !== undefined && (typeof figure.correctionSrc !== 'string' ||
       !documentFigurePath.test(figure.correctionSrc) || figure.correctionSrc === figure.src)) ||
     typeof figure.alt !== 'string' || !figure.alt.trim() || figure.alt.length > 180 ||

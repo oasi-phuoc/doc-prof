@@ -2165,6 +2165,10 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .logistique-document-figure img{height:auto;max-height:195px}
 .a5-half .logistique-document-figure{width:300px}
 .a5-half .logistique-document-figure img{max-height:145px}
+.logistique-document-figure[data-logistique-compact]{width:205px}
+.logistique-document-figure[data-logistique-compact] img{max-height:105px}
+.a5-half .logistique-document-figure[data-logistique-compact]{width:125px}
+.a5-half .logistique-document-figure[data-logistique-compact] img{max-height:62px}
 .logistique-document-figure + .answer-line-field.filled{white-space:pre-line}
 .mode-toggle-block>b,.custom-header-form>b{font-size:calc(13px * var(--app-font-scale, 1))}
 .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:#f4f2ef}

@@ -353,6 +353,7 @@ import { ancienneBanquePostaleV086 } from './banks/ancienne-banque-postale-v086'
 import { ancienneBanqueTourneesV086 } from './banks/ancienne-banque-cas-v086'
 import { ancienneBanqueVaseV087 } from './banks/ancienne-banque-cas-v087'
 import { ancienneBanqueEmballageV087 } from './banks/ancienne-banque-emballage-v087'
+import { ancienneBanqueEmballageV088 } from './banks/ancienne-banque-emballage-v088'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1122,6 +1123,11 @@ const ancienneBanqueV087Publication: LogistiquePublication = {
   units: [...ancienneBanqueV086Publication.units, ancienneBanqueVaseV087, ...ancienneBanqueEmballageV087],
 }
 
+const ancienneBanqueV088Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v088',
+  units: [...ancienneBanqueV087Publication.units, ...ancienneBanqueEmballageV088],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1289,6 +1295,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV085Publication,
   ancienneBanqueV086Publication,
   ancienneBanqueV087Publication,
+  ancienneBanqueV088Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

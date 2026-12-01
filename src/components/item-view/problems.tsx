@@ -705,6 +705,7 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
               logistiqueSource: item.logistiqueSource, logistiqueLocalModule: item.logistiqueLocalModule }
             const correctionFigure = show ? question.figure?.correctionSrc : undefined
             const figure = question.figure && <figure className="logistique-question-image logistique-document-figure"
+              data-logistique-compact={question.figure.compact}
               data-logistique-correction={correctionFigure ? true : undefined}>
               <WorksheetImage editable={false} applyOverrides={false}
                 src={import.meta.env.BASE_URL + (correctionFigure ?? question.figure.src).slice(1)}

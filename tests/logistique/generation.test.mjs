@@ -1285,7 +1285,7 @@ test('les questions sur photo imposent un support élève et conservent leur pr�
     assert(existsSync(root + '/public' + image.src), unit.id)
     for (const diploma of ['CFC', 'AFP']) {
       const page = { ...config(diploma, unit.module, 'verification'), logistiquePresentation: presentation }
-      const [item] = generateLogistique(page, 20).items
+      const [item] = generateLogistique({ ...page, logistiqueBankRevision: 'logistique-questions-photo-v023' }, 20).items
       assert.equal(item?.logistiqueSource.id, unit.approvedFor.includes(diploma) ? unit.id : undefined)
       assert.equal(generateLogistique({ ...page, logistiqueBankRevision: 'logistique-distribution-illustree-v022' }, 20).bankQuestionCap, 0)
       if (!item) continue
@@ -2158,4 +2158,17 @@ test('le lot v087 conserve l’envoi du vase et la lettre de retour dans un seul
   assert(table.questions[9].figure)
   assert.match(table.questions[12].prompt, /CLRV/)
   assert.match(table.questions[15].answer, /ruban adhésif.*Éviter la ficelle/)
+})
+
+test('le lot v088 réemploie six schémas distincts dans le document de vocabulaire', () => {
+  const units = validateHistoricalLot('v087', 'v088', 52)
+  const source = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  const figures = source('0933').table.questions.map(({ figure }) => figure.src)
+  assert.equal(figures.length, 6)
+  assert.deepEqual(figures, ['0912', '0910', '0901', '0890', '0904', '0921']
+    .map((reference) => source(reference).photoTask.image.src))
+  assert.match(source('0924').answer, /5\. Garder les colis à l’abri/)
+  assert.match(source('0908').answer, /traitement thermique.*bois/)
+  assert.match(source('0911').answer, /protocole d’essai/)
+  assert.equal(source('0940').answer, '120 cm')
 })
