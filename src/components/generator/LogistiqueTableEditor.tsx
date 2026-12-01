@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { logistiqueBloomLevels } from '@/logistique/evaluation'
 import { isLogistiqueChartPresentation, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
 
 function move<T>(entries: T[], from: number, to: number): T[] {
@@ -122,6 +123,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
         ...value, rows: [...value.rows, value.headers.map(() => '')],
       })}>Ajouter une ligne</button>}
       {value.questions?.map((question, index, all) => {
+        const assessment = question.assessment
         const setQuestion = (next: LogistiqueDocumentQuestion) => {
           const figure = next.figure
           const updated = figure?.correctionSrc && next.answer !== question.answer
@@ -136,7 +138,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
             <select className="libre-line-input" value={question.kind ?? 'redaction'} onChange={(event) => {
               const next = event.target.value
               const { prompt, answer, points, wording, figure } = question
-              const shared = { prompt, answer, points, wording, figure }
+              const shared = { prompt, answer, points, wording, figure, assessment }
               setQuestion(next === 'calcul' ? { ...shared, kind: 'calcul', calculation: '' }
                 : next === 'choix' ? { ...shared, answer: '', kind: 'choix', options: ['', '', ''] }
                   : shared)
@@ -149,9 +151,38 @@ export function LogistiqueTableEditor({ table, onChange }: {
           <label className="libre-field is-line">
             <span>Points de la sous-question {index + 1}</span>
             <input className="libre-line-input" type="number" min={0.5} max={20} step={0.5}
+              readOnly={Boolean(assessment)}
               value={Number.isNaN(question.points) ? '' : question.points ?? 1}
               onChange={(event) => setQuestion({ ...question, points: event.target.valueAsNumber })} />
           </label>
+          {assessment && <details>
+            <summary>Bloom et critères de correction</summary>
+            <label className="libre-field is-line">
+              <span>Niveau de Bloom de la sous-question {index + 1}</span>
+              <select className="libre-line-input" value={assessment.bloom} onChange={(event) =>
+                setQuestion({ ...question, assessment: { ...assessment, bloom: event.target.value as typeof assessment.bloom } })}>
+                {Object.entries(logistiqueBloomLevels).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+            </label>
+            {assessment.criteria.map((criterion, position) => <div key={position}>
+              <label className="libre-field is-line">
+                <span>Critère {position + 1}</span>
+                <input className="libre-line-input" value={criterion.label} maxLength={160} onChange={(event) =>
+                  setQuestion({ ...question, assessment: { ...assessment, criteria: assessment.criteria.with(position,
+                    { ...criterion, label: event.target.value }) } })} />
+              </label>
+              <label className="libre-field is-line">
+                <span>Points du critère {position + 1}</span>
+                <input className="libre-line-input" type="number" min={0.5} max={20} step={0.5}
+                  value={Number.isNaN(criterion.points) ? '' : criterion.points}
+                  onChange={(event) => {
+                    const criteria = assessment.criteria.with(position, { ...criterion, points: event.target.valueAsNumber })
+                    setQuestion({ ...question, points: criteria.reduce((total, entry) => total + entry.points, 0),
+                      assessment: { ...assessment, criteria } })
+                  }} />
+              </label>
+            </div>)}
+          </details>}
         </>}
         <label className="libre-field is-line">
           <span>Énoncé {index + 1}</span>

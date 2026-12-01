@@ -465,6 +465,12 @@
   display: none;
 }
 
+.logistique-document-questions .logistique-subquestion-criteria {
+  margin: 4px 0 2px;
+  font-size: .85em;
+  line-height: 1.25;
+}
+
 .is-eval .logistique-subquestion-points {
   display: inline-block;
   margin-block-end: 3px;

@@ -721,6 +721,11 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
                   {figure}
                   {!question.figure?.correctionSrc && <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? question.answer : '\u00a0'}</span>}
                 </>}
+              {show && question.assessment && <p className="logistique-subquestion-criteria">
+                {question.assessment.criteria.map(({ label, points }, criterionIndex) => <Fragment key={criterionIndex}>
+                  {criterionIndex > 0 && ' · '}<strong>{formatPointsLabel(points)}</strong>{' '}{label}
+                </Fragment>)}
+              </p>}
             </li>
           })}
         </ol> : show && item.answer ? <strong className="filled-answer logistique-table-note">{item.answer}</strong> : null}

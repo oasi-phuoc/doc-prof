@@ -1,4 +1,5 @@
 import { validLogistiqueWording, type LogistiqueWording } from './wording'
+import { logistiqueBloomLevels } from './evaluation'
 
 export type LogistiqueTablePresentation =
   | 'tableau-donnees' | 'tableau-dates' | 'tableau-comparaison' | 'tableau-classement' | 'tableau-ordre'
@@ -8,12 +9,18 @@ export type LogistiqueTableCell = string | { answer: string }
 type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string; compact?: true }
 const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-(?:schema|photo)-v\d+\.webp$/
 
+export type LogistiqueQuestionAssessment = {
+  bloom: keyof typeof logistiqueBloomLevels
+  criteria: { label: string; points: number }[]
+}
+
 export type LogistiqueDocumentQuestion = {
   prompt: string
   answer: string
   points?: number
   wording?: LogistiqueWording
   figure?: LogistiqueDocumentFigure
+  assessment?: LogistiqueQuestionAssessment
 } & (
   | { kind?: 'redaction' }
   | { kind: 'choix'; options: string[] }
@@ -49,7 +56,21 @@ export function logistiqueCasePoints(table?: LogistiqueExerciseTable): number | 
 }
 
 export function logistiqueDocumentQuestionLimit(presentation: LogistiqueTablePresentation): number {
-  return presentation === 'cas-mixte' ? 16 : 8
+  return presentation === 'cas-mixte' ? 36 : 8
+}
+
+function validPoints(points: unknown): points is number {
+  return typeof points === 'number' && points >= 0.5 && points <= 20 && Number.isInteger(points * 2)
+}
+
+function validQuestionAssessment(value: unknown, points: number): boolean {
+  if (!value || typeof value !== 'object') return false
+  const { bloom, criteria } = value as Partial<LogistiqueQuestionAssessment>
+  return typeof bloom === 'string' && Object.hasOwn(logistiqueBloomLevels, bloom) &&
+    Array.isArray(criteria) && criteria.length >= 1 && criteria.length <= 8 &&
+    criteria.every((criterion) => criterion && typeof criterion.label === 'string' &&
+      criterion.label.trim() && criterion.label.length <= 160 && validPoints(criterion.points)) &&
+    criteria.reduce((total, criterion) => total + criterion.points, 0) === points
 }
 
 function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is LogistiqueDocumentQuestion {
@@ -65,8 +86,9 @@ function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is 
       !documentFigurePath.test(figure.correctionSrc) || figure.correctionSrc === figure.src)) ||
     typeof figure.alt !== 'string' || !figure.alt.trim() || figure.alt.length > 180 ||
     typeof figure.caption !== 'string' || figure.caption.length > 160)) return false
-  if (!mixed) return question.kind === undefined && question.points === undefined
-  if (typeof question.points !== 'number' || question.points < 0.5 || question.points > 20 || !Number.isInteger(question.points * 2)) return false
+  if (!mixed) return question.kind === undefined && question.points === undefined && question.assessment === undefined
+  if (!validPoints(question.points) ||
+      (question.assessment !== undefined && !validQuestionAssessment(question.assessment, question.points))) return false
   if (question.kind === 'choix') {
     return Array.isArray(question.options) && question.options.length >= 2 && question.options.length <= 4 &&
       question.options.every((option) => typeof option === 'string' && Boolean(option.trim())) &&

@@ -217,7 +217,10 @@ function height(item: MathItem, a5: boolean, scale: number): number {
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
       const figureHeight = question.figure?.compact ? (a5 ? 77 : 120) : (a5 ? 160 : 210)
       const figure = question.figure ? figureHeight + lineCount(question.figure.caption, width) * 16 : 0
-      return total + (6 + response + format + figure + (question.points !== undefined ? 15 : 0)) * scale
+      const criteria = question.assessment
+        ? 6 + 16 * lineCount(question.assessment.criteria.map(({ label, points }) => `${points} pt ${label}`).join(' · '), width)
+        : 0
+      return total + (6 + response + format + figure + criteria + (question.points !== undefined ? 15 : 0)) * scale
     }, 0)
     const support = table.supportOnce && item.logistiqueSubquestionOffset ? 24 * scale :
       imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight)
@@ -314,10 +317,11 @@ export function splitLogistiquePages(
         const compact = mixed || isLogistiqueChartPresentation(table.presentation)
         const scale = a5 ? Math.min(fontScale, compact ? 1 : 1.125) : fontScale
         const limit = budget(0, a5 ? Math.min(fontScale, compact ? 1 : 1.25) : fontScale) - (a5 ? 66 : 55)
+        const a5Continuation = limit + (mixed ? 90 : 40) - (questions.some(({ assessment }) => assessment) ? 32 : 0)
         const fragments: TheoryLayoutSlice[] = []
         let start = 0
         for (let end = 2; end <= questions.length; end++) {
-          const available = start === 0 ? limit : a5 ? limit + (mixed ? 90 : 40) : budget(1) - 55
+          const available = start === 0 ? limit : a5 ? a5Continuation : budget(1) - 55
           if (height({ ...item, logistiqueSubquestionOffset: start,
             logistiqueTable: { ...table, questions: questions.slice(start, end) } }, a5, scale) <= available) continue
           fragments.push({ item, sourceIndex, subquestionRange: { start, end: end - 1 }, isLast: false })

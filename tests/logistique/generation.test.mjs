@@ -2204,3 +2204,24 @@ test('le lot v090 distingue les inscriptions trilingues et la norme de marquage'
   const theory = currentLogistiquePublication.units.find(({ id }) => id === 'log-602-theorie-source')
   assert(theory.blocks.some(({ text }) => text?.includes('ISO 780:2015')))
 })
+
+test('le cas ferroviaire v091 conserve le déroulement et valide chaque barème', () => {
+  const [unit] = validateHistoricalLot('v090', 'v091', 1)
+  const { table } = unit
+  assert.equal(table.supportOnce, true)
+  assert.equal(table.questions.length, 33)
+  assert.equal(table.questions.filter(({ figure }) => figure).length, 10)
+  assert(table.questions.every(({ assessment, points }) =>
+    assessment.bloom && assessment.criteria.reduce((sum, criterion) => sum + criterion.points, 0) === points))
+  assert.equal(table.questions.reduce((sum, { points }) => sum + points, 0), 41.5)
+  assert.match(table.questions[6].answer, /Convention internationale pour la protection des végétaux/)
+  assert.match(table.questions[14].answer, /charges placées au-dessus.*500 kg/)
+  assert.equal(table.questions[23].kind, 'calcul')
+  assert.deepEqual(table.questions[23].assessment.criteria.map(({ points }) => points), [1, 0.5, 0.5])
+  assert.match(table.questions.at(-1).answer, /compression/)
+
+  for (const change of [{ points: 2 }, { assessment: { ...table.questions[0].assessment, bloom: 'inconnu' } }]) {
+    const questions = table.questions.with(0, { ...table.questions[0], ...change })
+    assert(!validLogistiqueExerciseTable({ ...table, questions }))
+  }
+})
