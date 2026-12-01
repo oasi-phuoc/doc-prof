@@ -41,7 +41,9 @@ Les sept banques ordinaires des thèmes d’introduction ont été complétées 
 
 Onze parcours en situation relient les quatre compétences autour d’une démarche du quotidien. Quatre sont proposés au niveau A1 et sept au niveau A2. On peut notamment réserver à l’hôtel, organiser un dépannage, retirer une carte à l’université, visiter un logement, déposer des dons et envoyer un recommandé. [Méthode et accès aux parcours](implementation/parcours-situations.md)
 
-Dans **Grammaire → Conjuguer au présent → Verbes modaux**, le menu **Type** propose **Production orale · Image unique** et **Production orale · 4 images en séquence**. Les deux formats proposent de changer un billet de train ou de s’inscrire à un cours de français. L’image unique revient en deuxième position dans chaque séquence, avec les mêmes personnages et le même décor. Les images numérotées reprennent le rendu TCF CSC et le récit modèle apparaît au corrigé. [Situations et modèles](../../src/grammaire/exercises/communication.ts)
+Dans **Grammaire → Conjuguer au présent → Production orale (PO)**, le champ **Sujet oral** propose les scènes et les séries du sous-thème **Verbes modaux**. Les deux formats proposent de changer un billet de train ou de s’inscrire à un cours de français. L’image unique revient en deuxième position dans chaque séquence, avec les mêmes personnages et le même décor. Le récit modèle apparaît au corrigé. [Situations et modèles](../../src/grammaire/exercises/communication.ts)
+
+Le projet de production orale illustrée étend ce format aux sous-thèmes avec une PO. Les sujets A1 suivent quatre plans successifs et les sujets A2 s’appuient sur une scène. [Cahier des charges](implementation/po-illustree/cahier-des-charges.md) · [Suivi](implementation/po-illustree/suivi.md)
 
 La première banque proposait dix fiches de situation du quotidien pour chacun des seize thèmes de communication. Elles couvraient les transports, les rendez-vous, le logement, les démarches, les achats, les activités et les échanges sociaux. Chaque situation fournit les éléments suivants.
 

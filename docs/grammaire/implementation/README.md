@@ -1,5 +1,7 @@
 # Banques graduées de grammaire A1, A2 et B1
 
+**1er décembre — préparation des PO illustrées.** Le cahier décrit dix situations pour chacun des 56 sous-thèmes ayant une PO dans le catalogue. La réalisation suit le lot Sciences et santé. [Cahier des charges](po-illustree/cahier-des-charges.md) · [Suivi](po-illustree/suivi.md)
+
 **28 novembre.** Les **601 offres des 19 thèmes** sont accessibles directement. Le menu affiche **A1**, **A2** ou **B1** selon la notion. Les fiches enregistrées et les corrections faites en mode Libre se rouvrent avec leur sélection. La mise à disposition permet les corrections manuelles au fil de l’usage. Les relectures enregistrées restent dans le dossier éditorial. [Suivi des offres](reste-a-faire-20261127.csv)
 
 **24 novembre — questions groupées et pagination manuelle :** toutes les questions restent sur la page de l’exercice, même en cas de dépassement. Le bouton de marge ajoute ou annule un saut après chaque question. Cette demande du propriétaire remplace l’ancienne pagination automatique des pilotes. Voir [la règle et les vérifications actuelles](pagination-manuelle-20261124.md).

@@ -9,6 +9,8 @@
 
 **Compléments du 21 novembre 2026 :** les [activités 1 à 20 de Se présenter](lot-suivant-20-activites-se-presenter.md) puis les [activités 21 à 40, famille et questions](lot-21-40-famille-questions.md) précisent les consignes, les banques, les corrections, les dépendances et les critères de recette. Cette préparation documentaire conserve les décisions ci-dessous et les compteurs d’implémentation existants.
 
+**Extension PO illustrée du 1er décembre 2026.** Le lot Sciences et santé précède l’extension à tous les thèmes de Grammaire disposant d’une PO. Chaque sous-thème recensé a dix sujets scénarisés. Les annexes détaillent les quatre images par sujet A1, le cadre unique par sujet A2 et les réemplois TCF. [Cahier des charges de la PO illustrée](po-illustree/cahier-des-charges.md) · [Suivi par thème et sous-thème](po-illustree/suivi.md)
+
 ## 1. Portée et autorité des spécifications
 
 **PER-01.** Le périmètre pédagogique comprend les 19 thèmes et les 98 notions listés intégralement en annexe A. Chaque combinaison notion/niveau précise son objectif et les familles de formats à couvrir. Les affectations de niveau reprises du plan sont conservées, avec l'ajout A2 explicitement choisi pour la comparaison et le superlatif. Pour les notions avancées, rédiger des tâches guidées et soumettre les exemples à la revue pédagogique ; il n'est pas demandé de démontrer une maîtrise autonome de niveau supérieur au niveau affiché.

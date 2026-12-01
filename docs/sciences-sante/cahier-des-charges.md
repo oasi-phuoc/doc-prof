@@ -115,6 +115,10 @@ Le premier lot a commencé avec les fiches du dépôt. Les documents transmis on
 | A2 | Les dix thèmes |
 | B1 | Maladies et symptômes, alimentation, santé mentale, bien-être et mal-être, gestion du stress |
 
+### Extension de la production orale illustrée
+
+Le lot commence par six sous-thèmes de soins. Chacun propose dix sujets, dont cinq à raconter en quatre images A1 et cinq à jouer à partir d’une scène A2. Neuf lots de dix sujets couvrent le reste de Sciences et santé. Les situations précisent les actions à illustrer, le rôle à jouer et les supports TCF à réemployer quand ils correspondent. [Médecin, urgences et pharmacie](po-illustree-soins.md) · [Autres thèmes](po-illustree-autres-themes.md) · [Format et critères](../grammaire/implementation/po-illustree/cahier-des-charges.md) · [Suivi des lots](../grammaire/implementation/po-illustree/suivi.md#sciences-et-santé)
+
 ### Nouvelles séquences du 29 novembre
 
 Les neuf séquences ci-dessous ajoutent chacune une fiche de théorie et une activité dans chaque compétence. Les supports travaillent le même scénario. Les consignes de production donnent les informations nécessaires pour utiliser les fiches seules.

@@ -3,6 +3,8 @@
 P1 désigne les lots prioritaires de théorie en situation. Chaque lot passe successivement par comparaison, révision, contrôles et publication. Le cahier des charges donne les pages et banques candidates.
 Les [activités issues des PDF déjà intégrées](exercices-ajoutes.md) sont listées par thème, avec leur niveau et leur format.
 
+Le lot de productions orales illustrées possède son propre [suivi par sous-thème](../po-illustree/suivi.md) et son [cahier des charges](../po-illustree/cahier-des-charges.md). Il commence par Sciences et santé, puis couvre les thèmes de Grammaire disposant d’une PO.
+
 | Ordre et thème | Pages | Priorité | Tâches | Dépendance | État | Vérifications | Commit |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0. Sources et périmètre | 5–215 | P1 | Ajouter les PDF, cartographier et fixer les critères | Synchronisation `origin/main` | Préparé | Pagination, correspondances initiales, identité des fichiers | `e4b53b421` |

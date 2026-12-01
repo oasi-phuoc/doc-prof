@@ -1,0 +1,186 @@
+# Suivi des productions orales illustrées
+
+Référence du catalogue pour l’inventaire du 1er décembre 2026 · `8c65de0c1`. Le cahier détaille 365 sujets A1, 285 sujets A2 et 60 pistes B1. Les 1 745 emplacements A1/A2 comprennent le réemploi et les créations.
+
+**Mise à jour après chaque lot.** Pour chaque sous-thème, inscrire le nombre de sujets dont les médias ont été vérifiés, le nombre intégré, le résultat observable des vérifications et le commit de publication. Conserver les références de chaque sujet et les preuves de la revue avec son dossier. Les compteurs portent sur les sujets complets.
+
+À l’ouverture, les scénarios sont rédigés et 17 sujets ont une source de réemploi indiquée. Les compteurs suivent leur intégration dans ce projet d’extension.
+
+**Contrôle du cahier du 1er décembre.** Les 71 rubriques ont chacune dix identifiants distincts. Les 56 sous-thèmes de Grammaire correspondent au catalogue actif de PO. Les fichiers des 17 réemplois candidats existent et leur nombre d’images correspond au niveau prévu. Les liens et les ancres du lot ont été vérifiés. Les tests de la banque Grammaire et du catalogue et du mode libre de Sciences et santé passent sur la version de référence.
+
+## Sciences et santé
+
+Vérifier d’abord le rendez-vous A1 et l’ordonnance A2 comme témoins techniques. Compléter ensuite la prise de rendez-vous avant de reprendre les autres sous-thèmes dans l’ordre.
+
+| Sous-thème | Priorité | Sujets A1 / A2 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Prendre, déplacer ou annuler un rendez-vous](../../../sciences-sante/po-illustree-soins.md#rdv) | P1 | 5 / 5 | Lot de départ, vérifier puis brancher le rendez-vous TCF | Scénarisé · médias 0/10 · intégré 0/10 | Ordre des quatre images, appel et créneau confirmé | — |
+| [Chez le médecin, décrire ce qui ne va pas](../../../sciences-sante/po-illustree-soins.md#consultation) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Partie du corps, côté indiqué, durée fournie par le rôle | — |
+| [À l’accueil du cabinet, inscrire et vérifier des informations](../../../sciences-sante/po-illustree-soins.md#accueil) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Prononciation et vérification des données fictives | — |
+| [À l’accueil des urgences](../../../sciences-sante/po-illustree-soins.md#urgences) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Guichet, interlocuteur et chronologie compréhensibles | — |
+| [À la pharmacie, demander un conseil](../../../sciences-sante/po-illustree-soins.md#pharmacie-conseil) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Demande de conseil, relance du rôle, contexte visuel | — |
+| [À la pharmacie, venir avec une ordonnance](../../../sciences-sante/po-illustree-soins.md#pharmacie-ordonnance) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Geste de remise, feuille fictive et demande de précision | — |
+| [Parties du corps](../../../sciences-sante/po-illustree-autres-themes.md#corps) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Côté et partie visibles sans dépendre d’une couleur | — |
+| [Blessures et douleurs](../../../sciences-sante/po-illustree-autres-themes.md#douleurs) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Lieu de la douleur et distinction entre symptôme et événement | — |
+| [Maladies, virus et symptômes](../../../sciences-sante/po-illustree-autres-themes.md#maladies) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Symptômes exprimés, durée et source fictive | — |
+| [Spécialistes de la santé](../../../sciences-sante/po-illustree-autres-themes.md#specialistes) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Rôle et service reconnaissables | — |
+| [Hygiène corporelle](../../../sciences-sante/po-illustree-autres-themes.md#hygiene) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Continuité des gestes et emploi des pronominaux | — |
+| [Alimentation et habitudes alimentaires](../../../sciences-sante/po-illustree-autres-themes.md#alimentation) | P2 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Aliments reconnaissables et quantité cohérente | — |
+| [Santé mentale](../../../sciences-sante/po-illustree-autres-themes.md#sante-mentale) | P2 | 0 / 10 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Rôles fictifs et demande d’écoute | — |
+| [Bien-être et mal-être](../../../sciences-sante/po-illustree-autres-themes.md#bien-etre) | P2 | 0 / 10 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Préférence motivée, deux possibilités lisibles | — |
+| [Gestion du stress](../../../sciences-sante/po-illustree-autres-themes.md#stress) | P2 | 0 / 10 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Difficulté concrète et relance pour organiser la suite | — |
+
+## Grammaire
+
+Reprendre après les lots Sciences et santé. Suivre l’ordre du catalogue et publier un lot vérifié avant le thème suivant. La première intégration grammaticale valide l’accès au sélecteur PO et la persistance. Les sujets d’un même thème restent rattachés à cette entrée, y compris quand plusieurs sous-thèmes sont terminés.
+
+### [Entrer en contact](entrer-contact.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Tu et vous](entrer-contact.md#b1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Tu/vous aligné sur les rôles | — |
+| [Les salutations](entrer-contact.md#b2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Moment et formule de départ | — |
+| [Les remerciements](entrer-contact.md#b3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Motif et réponse au merci | — |
+
+### [Se présenter](se-presenter.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Qui suis-je ?](se-presenter.md#a1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Identité fictive et interaction lisible | — |
+| [Dire sa provenance](se-presenter.md#a6) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Lieu explicite et contraction | — |
+| [Adjectifs de nationalité](se-presenter.md#a3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Accords et nationalité donnée par le rôle | — |
+| [Parler de sa famille](se-presenter.md#famille) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Liens et possessifs explicites | — |
+
+### [Conjuguer au présent](present.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Verbes modaux](present.md#modaux) | P2 | 5 / 5 / 0 | Banque PO par thème · relire les 2 séries A1 existantes et compléter | Scénarisé · médias 0/10 · intégré 0/10 | Cardinalité et continuité des séries existantes | — |
+| [Aller](present.md#aller-destination) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Destination et relance | — |
+| [Verbes pronominaux](present.md#pronominaux) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Sujet, ordre et emploi de se | — |
+
+### [Poser une question](questions.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Questions fermées](questions.md#c1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Question fermée et réponse développée | — |
+| [Questions ouvertes](questions.md#c2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Information attendue et réponse accessible | — |
+| [Questions avec quel](questions.md#c3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Accord de quel avec le nom | — |
+
+### [La phrase exclamative](exclamation.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [La phrase exclamative](exclamation.md#c4) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Intention et exclamation naturelle | — |
+
+### [Parler d’une activité](activite.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Faire une activité](activite.md#d1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Faire de ou jouer à/de | — |
+| [Les pronoms toniques](activite.md#d3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Référent des pronoms toniques | — |
+| [Les verbes pronominaux](activite.md#d2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Étapes et actions pronominales | — |
+
+### [Se situer dans l’espace](espace.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Les prépositions de lieu](espace.md#e1) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Position identifiable à l’image | — |
+| [Autres prépositions et adverbes de lieu](espace.md#e6) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Repères et trajet, du point de vue du rôle | — |
+
+### [Se situer dans le temps](temps.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Le moment](temps.md#e2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Heure ou jour sur la fiche | — |
+| [La durée](temps.md#e3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Durée et point de départ | — |
+| [La fréquence](temps.md#e4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Fréquence donnée par la carte | — |
+| [La succession](temps.md#e5) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ordre des actions | — |
+
+### [Demander et proposer](demander.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Accepter et refuser](demander.md#f3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Accord, refus ou proposition | — |
+| [Pouvoir, devoir, vouloir](demander.md#f2) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Demande ou offre et réponse | — |
+
+### [Décrire](decrire.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Description physique](decrire.md#description-physique) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Description observable | — |
+| [La météo](decrire.md#f4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Phénomène visible et formulation | — |
+| [Les adjectifs qualificatifs](decrire.md#f7) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Détail visible et accord | — |
+| [Les professions](decrire.md#f8) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Métier et gestes du rôle | — |
+| [La comparaison](decrire.md#f9) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ensemble, critère et signe de comparaison | — |
+| [Le superlatif](decrire.md#f13) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Critère et ensemble du superlatif | — |
+
+### [Conseiller quelqu’un](conseiller.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Devoir et pouvoir au conditionnel](conseiller.md#f10) | P2 | 0 / 10 / 0 | Revue des visuels Santé terminée · reprendre les 2 scènes appariées | Scénarisé · médias 0/10 · intégré 0/10 | Conseil poli et relance cohérente | — |
+| [L’impératif](conseiller.md#f11) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Ordre et impératif affirmatif ou négatif | — |
+
+### [Parler des aliments](aliments.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Les quantités](aliments.md#g4) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Unité et quantité explicites | — |
+| [Les articles partitifs](aliments.md#g3) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Article partitif et aliment reconnaissable | — |
+
+### [Parler du passé](passe.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Imparfait ou passé composé](passe.md#imparfait-ou-pc) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Événement et décor | — |
+| [Imparfait](passe.md#imparfait) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Habitude ou état passé | — |
+
+### [Les pronoms](pronoms.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Les pronoms COD](pronoms.md#i4) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Antécédent et reprise par le COD | — |
+| [Les pronoms indéfinis](pronoms.md#i6) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Présence ou absence, référent explicite | — |
+
+### [Parler d’une action](action.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Le présent progressif](action.md#j1) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Sujet et action en cours | — |
+| [Le passé récent](action.md#j2) | P2 | 5 / 5 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Trace de l’action récente | — |
+| [Le gérondif](action.md#j3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Même sujet pour les deux actions | — |
+
+### [Parler de l’avenir](avenir.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Futur proche](avenir.md#futur-proche) | P2 | 10 / 0 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Projet immédiat et verbe à l’infinitif | — |
+| [Futur simple](avenir.md#futur-simple) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Repère temporel et conjugaison | — |
+| [Futur proche ou futur simple](avenir.md#futur-proche-ou-simple) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Intention de chaque formulation | — |
+| [Hypothèse sur le futur](avenir.md#hypothese-futur) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Présent après si et conséquence au futur | — |
+
+### [Parler des faits divers](faits.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Discours direct et indirect](faits.md#j7) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Auteur et fidélité du discours rapporté | — |
+| [Le conditionnel (emploi)](faits.md#j8) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Politesse et demande comprise | — |
+| [L’hypothèse avec si](faits.md#j9) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Condition hypothétique et conséquence | — |
+| [Le conditionnel passé](faits.md#j10) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Contexte passé et conséquence irréalisée | — |
+
+### [S’expliquer et argumenter](argumenter.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Les connecteurs](argumenter.md#k2) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Lien logique entre arguments | — |
+| [Approuver et désapprouver](argumenter.md#k1) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Avis et raison | — |
+
+### [Exprimer quelque chose](exprimer.md)
+
+| Sous-thème | Priorité | Sujets A1 / A2 / B1 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
+| --- | --- | ---: | --- | --- | --- | --- |
+| [Exprimer la cause](exprimer.md#k3) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | Cause donnée et conséquence visible | — |
+| [Exprimer le but](exprimer.md#k5) | P2 | 0 / 10 / 0 | Banque PO par thème · Comparer les PO existantes, préparer les médias | Scénarisé · médias 0/10 · intégré 0/10 | But distinct de la cause | — |
+| [Exprimer l’opposition](exprimer.md#k6) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits opposés | — |
+| [Exprimer la concession](exprimer.md#k7) | Suite B1 | 0 / 0 / 10 | Relire les modèles B1 et cadrer le format | Propositions B1 · cadrage à reprendre | Deux faits compatibles et obstacle exprimé | — |
