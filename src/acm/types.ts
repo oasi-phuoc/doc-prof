@@ -20,6 +20,7 @@ export type AcmTheme =
   | 'tissage-et-tressage'
   | 'bande-dessinee-sans-paroles'
   | 'marionnettes-articulees'
+  | 'sculpture-en-papier-mache'
 
 export type AcmLevel = 'simple' | 'avance'
 
@@ -40,8 +41,10 @@ export type AcmActivity = {
   title: string
   description: string
   minutes: number
+  drying?: string
   materials: string[]
   studentModelPdf?: string
+  tutorialVideo?: { src: string; captions: string }
   steps: string[]
   stepImages?: Array<AcmStepImage | null>
 }

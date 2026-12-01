@@ -1,4 +1,5 @@
-.acm-tutorial-launch {
+.acm-tutorial-launch,
+.acm-tutorial .button {
   min-height: 44px;
 }
 
@@ -17,33 +18,17 @@
   background: #24193a88;
 }
 
-.acm-tutorial-heading,
-.acm-tutorial-actions,
-.acm-tutorial-select {
+.acm-tutorial-heading {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.acm-tutorial-heading,
-.acm-tutorial-actions {
   justify-content: space-between;
-}
-
-.acm-tutorial-actions {
-  flex-wrap: wrap;
-  margin-top: 14px;
+  gap: 10px;
 }
 
 .acm-tutorial-heading h2 {
   margin: 0;
   font-size: clamp(1rem, 3vw, 1.3rem);
   overflow-wrap: anywhere;
-}
-
-.acm-tutorial .button,
-.acm-tutorial-select select {
-  min-height: 44px;
 }
 
 .acm-tutorial video {
@@ -56,37 +41,10 @@
   border-radius: 8px;
 }
 
-.acm-tutorial-select select {
-  padding: 0 8px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-.acm-tutorial-status progress {
-  width: 100%;
-}
-
-.acm-tutorial-transcript {
+.acm-tutorial-download {
+  display: inline-flex;
+  align-items: center;
   margin-top: 14px;
-}
-
-.acm-tutorial-transcript summary {
-  min-height: 44px;
-  align-content: center;
-  color: var(--purple);
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.acm-tutorial-transcript li {
-  margin-bottom: 8px;
-}
-
-.acm-tutorial-transcript small {
-  display: block;
-  color: var(--muted);
 }
 
 @media print {

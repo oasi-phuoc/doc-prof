@@ -57,7 +57,9 @@ export function AcmActivityPicker({ exerciseType, choices, onChange, showTutoria
           Télécharger le modèle élève (PDF)
         </a>
       )}
-      {current && showTutorial && <AcmTutorialButton activity={current} />}
+      {current?.tutorialVideo && showTutorial && (
+        <AcmTutorialButton key={current.id} title={current.title} {...current.tutorialVideo} />
+      )}
     </>
   )
 }

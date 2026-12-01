@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ImageField } from '@/tcf/fields'
 import { AcmTutorialButton } from './AcmTutorialButton'
+import { getAcmActivity } from './catalog'
 import type { AcmActivity, AcmStepImage } from './types'
 
 function AddEntry({ label, action, add }: { label: string; action: string; add: (text: string) => void }) {
@@ -36,6 +37,7 @@ export function AcmLibreEditor({ activity, id, fields, writeField, onChange }: {
   onChange: (activity: AcmActivity) => void
 }) {
   const illustrations = activity.steps.map((_, index) => activity.stepImages?.[index] ?? null)
+  const original = getAcmActivity(activity.id)
   const update = (patch: Partial<AcmActivity>) => onChange({ ...activity, ...patch })
   const keyFor = (field: string) => `${id}:acm:${field}`
 
@@ -111,7 +113,9 @@ export function AcmLibreEditor({ activity, id, fields, writeField, onChange }: {
         <textarea className="libre-line-input is-textarea" rows={2} value={activity.description}
           onChange={(event) => update({ description: event.target.value })} />
       </label>
-      <AcmTutorialButton activity={activity} />
+      {original?.tutorialVideo && (
+        <AcmTutorialButton title={original.title} label="Voir le geste de la fiche d’origine en vidéo" {...original.tutorialVideo} />
+      )}
 
       <details className="libre-theory-block">
         <summary>Matériel</summary>
