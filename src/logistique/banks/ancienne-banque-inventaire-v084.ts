@@ -1,0 +1,110 @@
+import type { LogistiqueUnit } from '../approved-banks'
+import { formatsBanqueHistorique } from './ancienne-banque-formats'
+
+const { classement, multiple, qcm, question } = formatsBanqueHistorique('v084')
+
+const inventaire = 'Un relevé daté des éléments vérifiés, avec leur quantité ou leur valeur selon l’objectif. En entrepôt, on relève les références et les quantités réellement présentes puis on les rapproche du stock enregistré.'
+const trace = 'Conserver le relevé initial. Documenter la valeur corrigée, le motif, la date et la personne qui a validé la correction selon la procédure.'
+const delai = 'Dix ans à compter de la fin de l’exercice pour les pièces justificatives comptables visées par l’article 958f CO.'
+const bilan = 'Chaque poste du bilan et de l’annexe doit être justifié par un inventaire ou d’une autre manière. La méthode doit permettre de justifier les montants de clôture.'
+const echantillon = 'Compter une partie des unités ou des références selon une méthode définie. Par exemple, sélectionner des emplacements au hasard dans un ensemble homogène puis appliquer la méthode prévue pour estimer l’écart. Un cas isolé ne suffit pas à extrapoler.'
+
+type Formulation = [reference: number, normal: string, falc: string, answer: string]
+const questions: Formulation[] = [
+  [632, 'Définissez la prise d’inventaire et indiquez ce qu’elle mesure dans un entrepôt.',
+    'L’équipe fait un inventaire du dépôt. Que compte-t-elle ? À quoi compare-t-elle ses résultats ?', inventaire],
+  [633, 'Distinguez les actifs et les passifs présentés au bilan. Donnez un exemple pour chacun.',
+    'Dans un bilan, donnez un exemple de ce que l’entreprise possède. Donnez un exemple de somme qu’elle doit.',
+    'Actifs : par exemple une créance, un bien ou un stock. Les passifs du bilan regroupent les capitaux étrangers, dont les dettes, et les capitaux propres. Exemple de dette : une facture fournisseur ouverte.'],
+  [634, 'Indiquez le rôle d’un relevé des stocks à l’ouverture d’une activité, à la clôture et lors d’une cessation.',
+    'Pourquoi relever le stock quand le dépôt ouvre, quand l’entreprise ferme ses comptes ou quand l’activité s’arrête ? Donnez un but par situation.',
+    'À l’ouverture, établir une situation de départ. À la clôture, justifier les stocks qui figurent dans les comptes. À la cessation, établir les quantités et valeurs à traiter. Les exigences applicables dépendent de la situation.'],
+  [635, 'Citez trois causes d’écart entre l’enregistrement du stock et les mouvements réels.',
+    'Le nombre indiqué par le logiciel ne correspond pas au comptage. Donnez trois erreurs possibles dans la saisie.',
+    'Par exemple une quantité erronée, un mouvement oublié ou un mouvement saisi deux fois.'],
+  [637, 'Expliquez le principe d’un inventaire à jour fixe et proposez une date d’exemple.',
+    'L’équipe choisit un jour précis pour compter tout le stock. Comment appelle-t-on ce type de comptage ? Donnez une date possible.',
+    'Un inventaire à jour fixe. Par exemple, compter le 31 décembre pour un exercice qui clôture ce jour-là, avec une procédure pour les mouvements en cours.'],
+  [638, 'Citez cinq causes susceptibles d’expliquer un stock réel inférieur au stock théorique.',
+    'Vous comptez moins de pièces que le logiciel. Donnez cinq raisons possibles.',
+    'Par exemple une réception enregistrée en trop, une expédition non saisie, de la casse non enregistrée, une perte de matière et des pièces rangées ailleurs sans transfert enregistré.'],
+  [640, 'Indiquez la conséquence pénale possible d’une falsification intentionnelle d’un document d’inventaire lorsqu’elle réunit les conditions du faux dans les titres.',
+    'Une personne change volontairement un relevé pour tromper quelqu’un. Une sanction pénale est-elle possible ? Expliquez.',
+    'Selon les faits, une falsification peut constituer un faux dans les titres. L’article 251 du Code pénal prévoit notamment une peine pécuniaire ou une peine privative de liberté si ses conditions sont réunies.'],
+  [641, 'Définissez un inventaire par échantillonnage et illustrez-le par une méthode de sélection.',
+    'Au lieu de tout compter, vous comptez une partie du stock. Comment choisissez-vous cette partie ? Donnez un exemple.', echantillon],
+  [642, 'Comment corriger une erreur confirmée après la mise au propre d’un relevé d’inventaire ?',
+    'Le relevé est terminé. Vous trouvez une erreur et vous la vérifiez. Comment la corrigez-vous pour que l’équipe puisse suivre le changement ?', trace],
+  [644, 'Quel texte fédéral encadre la comptabilité et la justification des postes du bilan au moyen d’un inventaire ?',
+    'Dans quel texte suisse cherche-t-on les règles de comptabilité et de justification de l’inventaire ?',
+    'Le Code des obligations, notamment les articles 957 et suivants et l’article 958c alinéa 2.'],
+  [645, 'Distinguez le comptage à jour fixe, l’inventaire tournant et l’inventaire par sondage.',
+    'Nommez la méthode quand on compte tout à une date, quand on compte différentes zones pendant l’année et quand on compte seulement un échantillon.',
+    'À jour fixe : comptage organisé à une date. Tournant : comptages successifs qui couvrent les zones ou références prévues au fil de l’exercice. Par sondage : estimation à partir d’un échantillon selon une méthode justifiée.'],
+  [646, 'Quel terme désigne la quantité constatée lors du comptage ?',
+    'Vous comptez 42 pièces dans le casier. Quel est le nom de cette quantité réellement présente ?',
+    'Le stock physique, aussi appelé stock réel.'],
+  [647, 'Pour justifier son bilan complet, que doit faire une entreprise soumise à la comptabilité selon le Code des obligations ?',
+    'Une entreprise établit un bilan complet selon le Code des obligations. Que doit-elle montrer pour justifier les montants de son bilan ?', bilan],
+  [648, 'Quel inconvénient d’organisation peut présenter un inventaire complet à jour fixe ?',
+    'L’équipe veut tout compter le même jour. Donnez une difficulté possible pour le travail habituel du dépôt.',
+    'Mobiliser beaucoup de personnes sur un temps court. Il peut être nécessaire de décaler ou d’interrompre certaines entrées et sorties pour fiabiliser le relevé.'],
+  [649, 'À quel moment l’entreprise doit-elle justifier les stocks figurant dans ses comptes annuels ? Un comptage tournant est-il compatible avec cet objectif ?',
+    'Quand l’entreprise ferme ses comptes de l’année, elle doit expliquer les quantités du bilan. Peut-elle préparer ce résultat avec des comptages pendant l’année ?',
+    'Les stocks doivent être justifiés à chaque clôture annuelle. Des comptages tournants peuvent y contribuer si les relevés et les mouvements permettent de justifier les quantités de clôture.'],
+  [651, 'Quel terme désigne la quantité de stock enregistrée dans le logiciel ou les livres avant rapprochement avec le comptage ?',
+    'Vous lisez 48 pièces dans le logiciel, puis vous devez les compter. Quel est le nom des 48 pièces affichées ?',
+    'Le stock théorique, ou stock comptable selon le contexte.'],
+  [652, 'Que signifie délimiter un périmètre de comptage lors d’un inventaire tournant ? Donnez un exemple.',
+    'Vous comptez une partie du dépôt aujourd’hui. Comment indiquez-vous la partie à compter pour éviter de passer deux fois au même endroit ?',
+    'Fixer les emplacements ou les références inclus dans le comptage. Par exemple, compter uniquement les allées B et C, du premier au dernier emplacement marqué, le mardi matin.'],
+  [653, 'Comment nomme-t-on l’opération de comptage et de relevé des stocks ?',
+    'Comment appelle-t-on le fait de compter le stock et d’écrire les nombres trouvés ?',
+    'La prise d’inventaire. Enregistrer les quantités relevées constitue la saisie des résultats.'],
+  [654, 'Combien de temps la règle générale impose-t-elle de conserver les relevés d’inventaire qui constituent des pièces justificatives comptables ?',
+    'Le relevé sert de preuve pour les comptes. Combien d’années faut-il le garder ? À partir de quand ?', delai],
+  [657, 'Citez un avantage d’un comptage complet à jour fixe pour rapprocher stock physique et stock comptable.',
+    'Tout le dépôt est compté le même jour. En quoi cela aide-t-il à comparer les quantités au logiciel ?',
+    'Les quantités se rapportent à une même date. Le rapprochement est facilité si les mouvements proches du comptage sont maîtrisés. La précision dépend aussi de la qualité du comptage.'],
+]
+
+export const ancienneBanqueInventaireV084: LogistiqueUnit[] = [
+  ...questions.map(([id, normal, falc, answer]) => question(id, '701', normal, falc, answer)),
+  qcm(636, '701', 'Quel synonyme correspond au stock physique ?',
+    'Le personnel compte réellement les pièces. Quel est l’autre nom de ce stock ?',
+    'Stock réel.', ['Stock théorique.', 'Stock réel.', 'Seuil d’alerte.']),
+  classement(639, '701', 'Information', 'Distinguez les deux quantités d’un rapprochement d’inventaire et les deux catégories d’éléments du bilan.',
+    'Pour chaque ligne, choisissez le bon mot parmi stock physique, stock théorique, actif et passif.', [
+      ['Quantité comptée dans le dépôt', 'Stock physique.'],
+      ['Quantité enregistrée dans le logiciel', 'Stock théorique.'],
+      ['Stock de marchandises à l’actif du bilan', 'Actif.'],
+      ['Dette envers un fournisseur', 'Passif.'],
+    ]),
+  multiple(643, '701', 'Sélectionnez les affirmations exactes sur les stocks et la traçabilité du relevé.',
+    'Cochez les phrases justes. Pensez à ce que vous comptez, à ce que le logiciel affiche et à la façon de garder les preuves.', [
+      'Le stock physique correspond aux unités relevées.',
+      'Le stock théorique correspond aux quantités enregistrées.',
+      'Une correction validée laisse une trace.',
+      'Une archive électronique conforme peut servir de preuve.',
+    ], [
+      'Le stock physique correspond aux unités relevées.',
+      'Le stock théorique correspond aux quantités enregistrées.',
+      'Une correction validée laisse une trace.',
+      'Une archive électronique conforme peut servir de preuve.',
+      'Le comptage à jour fixe exige toujours de fermer l’entreprise.',
+      'Les dettes sont des actifs.',
+    ]),
+  classement(650, '701', 'Élément à classer', 'Rattachez chaque donnée comptable ou logistique à sa catégorie.',
+    'Lisez les quatre lignes. Écrivez actif, passif, stock physique ou stock théorique.', [
+      ['Facture fournisseur à payer', 'Passif.'],
+      ['46 cartons enregistrés dans le logiciel', 'Stock théorique.'],
+      ['Créance envers un client', 'Actif.'],
+      ['43 cartons comptés en rayon', 'Stock physique.'],
+    ]),
+  qcm(655, '701', 'Dans quel texte trouve-t-on l’obligation de justifier les postes du bilan et de l’annexe ?',
+    'Choisissez le texte de loi suisse où vous trouvez cette règle de comptabilité.',
+    'Code des obligations.', ['Code de la route.', 'Code de conduite interne.', 'Code des obligations.']),
+  qcm(656, '701', 'Quel synonyme correspond au stock comptable avant inventaire ?',
+    'Le logiciel donne un nombre avant le comptage. Comment appelle-t-on cette quantité ?',
+    'Stock théorique.', ['Stock physique.', 'Stock théorique.', 'Stock maximal.']),
+]

@@ -2100,3 +2100,21 @@ test('le lot v083 garde les huit mouvements de stock et les soldes dans l’ordr
   assert.match(table.questions[4].answer, /0 · 5 250.*\nSoldes : 0 · 0 · 0 · 20 550 · 20 550/)
   assert.match(table.questions[7].answer, /0 · 3 000.*\nSoldes : 0 · 10 000 · 0 · 10 050 · 20 050/)
 })
+
+test('le lot v084 garde les quatorze mouvements du registre et trois schémas indépendants', () => {
+  const units = validateHistoricalLot('v083', 'v084', 61)
+  const get = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.equal(new Set(['0596', '0597', '0598'].map((id) => get(id).photoTask.image.src)).size, 3)
+  assert.match(get('0622').answer, /Disponible et total : inchangés/)
+  const { table } = get('0630')
+  assert.equal(table.supportOnce, true)
+  assert.equal(table.questions.length, 14)
+  const pairs = table.questions.map(({ answer }) => [...answer.matchAll(/([\d ]+) pièces/g)]
+    .map(([, value]) => Number(value.replaceAll(' ', ''))))
+  assert.deepEqual(pairs, [
+    [25000, 30800], [28900, 29800], [23300, 24100], [19750, 21000],
+    [11150, 12400], [7150, 21400], [3700, 14900], [8500, 10700],
+    [1850, 4700], [6250, 21700], [5900, 20700], [12100, 12300],
+    [17500, 18200], [10000, 11000],
+  ])
+})
