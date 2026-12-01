@@ -1,6 +1,6 @@
 # Cahier des charges ACM · Niveaux et nouveaux thèmes
 
-Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Les neuf premiers lots sont intégrés dans ClairFLE, avec 40 fiches illustrées chacun. **Symétrie à compléter** comporte aussi 40 modèles élèves A4. [Catalogue complet et suivi](catalogues/README.md)
+Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées chacun**. Chaque fiche a une séquence numérotée et une demande de génération par image. Les dix premiers lots sont intégrés dans ClairFLE, avec 40 fiches illustrées chacun. **Symétrie à compléter** comporte aussi 40 modèles élèves A4. [Catalogue complet et suivi](catalogues/README.md)
 
 ## Inventaire et volume prévu
 
@@ -17,10 +17,11 @@ Le catalogue cible compte **23 thèmes avec 20 fiches simples et 20 avancées ch
 | Lot intégré · Tissage et tressage | 1 | 20 | 20 | 40 |
 | Lot intégré · Bande dessinée sans paroles | 1 | 20 | 20 | 40 |
 | Lot intégré · Marionnettes articulées | 1 | 20 | 20 | 40 |
-| Deux autres nouveaux thèmes | 2 | 40 | 40 | 80 |
+| Lot intégré · Sculpture en papier mâché | 1 | 20 | 20 | 40 |
+| Nouveau thème · Livres d’artiste | 1 | 20 | 20 | 40 |
 | **Catalogue cible** | **23** | **460** | **460** | **920** |
 
-**570 fiches sont intégrées et illustrées**. **350 fiches restent à réaliser**, dont 70 simples et 280 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
+**610 fiches sont intégrées et illustrées**. **310 fiches restent à réaliser**, dont 50 simples et 260 avancées. Les ajouts aux thèmes de départ comprennent 10 nouvelles fiches simples en origami, 10 en collage, 10 en dessin au crayon et 20 fiches avancées par thème. Le niveau « Simple » conserve l’accès aux 210 fiches de départ. Quand une technique se prête aux deux niveaux, chaque niveau a ses propres consignes et son propre résultat attendu.
 
 - [Inventaire des 210 fiches de départ](inventaire.md)
 - [20 fiches avancées par thème · Origami, Peinture, Collage et Dessin](activites-avancees-pliage-arts-graphiques.md)
@@ -61,15 +62,15 @@ Les fiches de symétrie demandent aussi un modèle élève imprimable à taille 
 
 Pour l’origami et le carton, une photo du prototype convient si elle permet de mieux distinguer les couches qu’une image générée. Pour les dessins à compléter, préparer le modèle trait par trait avec un axe stable, puis en exporter une version imprimable et les visuels des étapes. Le [guide ACM](../../src/acm/README.md) décrit les formats et les règles de mise en page actuels.
 
-## Tutoriels vidéo
+## Démonstrations vidéo
 
-Chaque fiche intégrée ouvre un tutoriel vidéo illustré depuis **Voir la vidéo**. Afficher le matériel et les consignes dans le même ordre que la fiche. Associer chaque consigne à l’image correspondante et reprendre les flèches de pliage. Prévoir un temps de lecture adapté à la longueur du texte. Le tutoriel est silencieux et se télécharge en WebM.
+Filmer ou animer les gestes de chaque activité. Montrer le matériel au début, puis les mains, les outils et la transformation en cours. En origami, garder visibles le bord de référence, les épaisseurs et la position des doigts pendant le pli. En peinture, suivre le pinceau quand il prend la couleur, touche le support et laisse une trace. Garder le même papier ou objet entre les plans.
 
-Vérifier le passage d’une étape à l’autre depuis le lecteur, la pause et le téléchargement. Ouvrir le tutoriel après avoir modifié une fiche en mode Libre et contrôler que les étapes reflètent la fiche affichée. Imprimer la fiche pour vérifier que la présentation reste lisible. [Guide d’utilisation des vidéos](../../src/acm/README.md#vidéos-pas-à-pas)
+Vérifier la correspondance avec la fiche, la lecture, les sous-titres et le téléchargement du MP4. Ajouter **Voir le geste en vidéo** lorsque la démonstration est intégrée. [Guide ACM](../../src/acm/README.md#démonstrations-vidéo)
 
 ## Lots de réalisation et réception
 
-1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les neuf premiers lots sont intégrés et vérifiés. Le prochain lot est « Sculpture en papier mâché ».
+1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les dix premiers lots sont intégrés et vérifiés. Le prochain lot est « Livres d’artiste ».
 2. Vérifier la série complète avant l’intégration de chaque fiche. Pour chaque activité, tenir à jour les états « spécifiée », « prototype contrôlé », « visuels contrôlés » et « intégrée ». Renseigner le commit d’intégration et les vérifications du thème avant de passer au suivant.
 3. Vérifier le filtre sur un même thème et après un changement de thème. Ouvrir une fiche existante enregistrée, une fiche avancée, une fiche personnalisée en mode Libre et un thème sans activité pour le niveau choisi.
 4. Tester la génération avec `tests/interactive/acm-activities.test.mjs` et `tests/mode-libre/acm.test.mjs`, puis dans le navigateur avec `tests/mode-libre/acm-browser.mjs`. Vérifier deux cartes sur la largeur, la description sous la bonne image, les suites de page et la lisibilité en noir et blanc. Ouvrir le modèle de symétrie sans afficher la moitié à reproduire.

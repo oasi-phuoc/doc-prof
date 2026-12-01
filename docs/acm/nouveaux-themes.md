@@ -103,7 +103,7 @@ Les 40 fiches sont intégrées avec 222 illustrations. Les premiers projets mont
 
 ## Sculpture en papier mâché
 
-Construire une forme en superposant des morceaux de journal et une colle à l’eau. Prévoir le séchage séparément. Montrer la même forme d’une couche à l’autre, puis le résultat sec.
+Les 40 fiches sont intégrées avec 222 maquettes numériques. Les premières activités montrent comment croiser des couches, approcher d’un bord ou démouler une forme. Les projets avancés traitent les raccords, les cavités et les appuis. Chaque fiche indique séparément le temps de travail et les périodes de séchage. [Fiches, séchage et illustrations](catalogues/sculpture-en-papier-mache.md)
 
 | Activité | Niveau et durée | Matériel | États à montrer dans l’ordre |
 | --- | --- | --- | --- |
