@@ -8,14 +8,6 @@ Compléter un dessin en reportant des distances de part et d’autre d’un axe.
 
 Chaque fiche propose le dessin à compléter en PDF A4, à imprimer à taille réelle. Les tracés originaux utilisent le même axe et les mêmes distances dans tout le déroulé. Les liens des étapes donnent les visuels et les consignes de ClairFLE. [Guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images)
 
-## Vidéos
-
-Les 20 fiches simples et les 20 fiches avancées proposent une démonstration avec des sous-titres en français. Le crayon suit le dessin d’origine, des premiers repères jusqu’à la vérification des deux côtés de l’axe.
-
-- Compter les carreaux depuis l’axe pour placer l’autre oreille, puis tracer la joue et le museau. [Demi-tête de renard sur quadrillage](../../../public/lib/videos/acm/symetrie-renard-quadrillage.mp4)
-- Poser la règle perpendiculairement à un axe oblique pour placer les points du reflet. [Pont et reflet avec axe oblique](../../../public/lib/videos/acm/symetrie-pont-axe-oblique.mp4)
-- Retrouver les pièces jumelles de part et d’autre de l’axe, puis redessiner et colorier les cases manquantes. [Mosaïque symétrique](../../../public/lib/videos/acm/symetrie-mosaique-cases.mp4)
-
 ## Simple
 
 ### Demi-tête de renard sur quadrillage

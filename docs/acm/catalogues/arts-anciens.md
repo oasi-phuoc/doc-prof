@@ -8,14 +8,6 @@ Découvrir des gestes et des principes visuels à partir de compositions origina
 
 Le repère historique de chaque fiche est accompagné de sa source. Les modèles d’atelier ont été dessinés pour suivre la transformation du même objet d’une image à l’autre. [Guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images)
 
-## Vidéos
-
-Les 20 fiches simples et les 20 fiches avancées proposent une démonstration avec des sous-titres en français.
-
-- Découper les petits carrés et les poser en rangées autour du centre. [Rosace de tesselles](../../../public/lib/videos/acm/arts-anciens-rosace-tesselles.mp4)
-- Appuyer le bord d’un peigne dans la pâte et répéter les empreintes. [Empreinte au peigne](../../../public/lib/videos/acm/arts-anciens-empreinte-peigne.mp4)
-- Dérouler la bande pour dessiner la frise, puis l’enrouler autour du cylindre. [Frise sur cylindre](../../../public/lib/videos/acm/arts-anciens-frise-sur-cylindre.mp4)
-
 ## Simple
 
 ### Frise géométrique inspirée des vases grecs

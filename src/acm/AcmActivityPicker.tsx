@@ -1,16 +1,14 @@
 import { useState } from 'react'
 import { SelectBox } from '@/components/generator/SelectBox'
 import { getAcmActivity } from './catalog'
-import { AcmTutorialButton } from './AcmTutorialButton'
 import type { AcmLevel } from './types'
 
 const labels: Record<AcmLevel, string> = { simple: 'Simple', avance: 'Avancé' }
 
-export function AcmActivityPicker({ exerciseType, choices, onChange, showTutorial = true }: {
+export function AcmActivityPicker({ exerciseType, choices, onChange }: {
   exerciseType: string
   choices: ReadonlyArray<{ id: string; label: string }>
   onChange: (typeId: string) => void
-  showTutorial?: boolean
 }) {
   const current = getAcmActivity(exerciseType)
   const [filter, setFilter] = useState<{ exerciseType: string; level: AcmLevel }>()
@@ -56,9 +54,6 @@ export function AcmActivityPicker({ exerciseType, choices, onChange, showTutoria
         <a className="button small secondary" href={current.studentModelPdf} download={`${current.title}.pdf`}>
           Télécharger le modèle élève (PDF)
         </a>
-      )}
-      {current?.tutorialVideo && showTutorial && (
-        <AcmTutorialButton key={current.id} title={current.title} {...current.tutorialVideo} />
       )}
     </>
   )

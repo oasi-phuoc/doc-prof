@@ -62,18 +62,6 @@ Les fiches de symétrie demandent aussi un modèle élève imprimable à taille 
 
 Pour l’origami et le carton, une photo du prototype convient si elle permet de mieux distinguer les couches qu’une image générée. Pour les dessins à compléter, préparer le modèle trait par trait avec un axe stable, puis en exporter une version imprimable et les visuels des étapes. Le [guide ACM](../../src/acm/README.md) décrit les formats et les règles de mise en page actuels.
 
-## Démonstrations vidéo
-
-Pour les vidéos animées, reprendre le rendu peint semi-réaliste des illustrations TCF de ClairFLE. Utiliser une lumière diffuse, des ombres douces et des textures qui permettent de reconnaître le papier, le tissu et les outils. Choisir un décor d’atelier sobre et cadrer assez près pour voir les doigts, les points de contact et les changements de forme.
-
-Filmer ou animer les gestes de chaque activité. Montrer le matériel au début, puis les mains, les outils et la transformation en cours. En origami, garder visibles le bord de référence, les épaisseurs et la position des doigts pendant le pli. En peinture, suivre le pinceau quand il prend la couleur, touche le support et laisse une trace. Garder le même papier ou objet entre les plans.
-
-En modelage et en papier mâché, montrer la pression des doigts, le recouvrement des couches et la séparation du moule et de la pièce. Indiquer le temps écoulé lors d’une coupe qui passe d’un état humide à un état sec. Pour les mécanismes, montrer la commande et la pièce mobile dans le même plan quand c’est possible.
-
-Vérifier la correspondance avec la fiche, la lecture, les sous-titres et le téléchargement du MP4. Ajouter **Voir le geste en vidéo** lorsque la démonstration est intégrée. [Guide ACM](../../src/acm/README.md#démonstrations-vidéo)
-
-Traiter les vidéos par thème et compter les activités disponibles, simples et avancées, dans le suivi. [Tableau des lots](catalogues/README.md)
-
 ## Lots de réalisation et réception
 
 1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les dix premiers lots sont intégrés et vérifiés. Le prochain lot est « Livres d’artiste ».

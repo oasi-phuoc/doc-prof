@@ -8,14 +8,6 @@ Reproduire des effets d’optique et vérifier ce que les formes, les mesures et
 
 Ouvrir le [guide de génération](../cahier-des-charges.md#préparation-et-génération-des-images) avant de lancer un lot. Envoyer une seule demande à la fois et exporter un WebP horizontal par numéro. Reprendre l’image approuvée de l’étape précédente comme référence. Les textes des consignes se placent sous les visuels dans ClairFLE.
 
-## Vidéos
-
-Les 20 fiches simples et les 20 fiches avancées proposent une démonstration avec des sous-titres en français. Dans ClairFLE, ouvrir la fiche puis choisir **Voir le geste en vidéo**.
-
-- Aligner la règle sur deux segments pour vérifier qu’ils mesurent tous deux 10 cm. [Flèches et longueurs trompeuses](../../../public/lib/videos/acm/illusion-longueurs.mp4)
-- Tracer le contour d’une main, puis prolonger les traits droits par des arcs à l’intérieur de la silhouette. [Main en relief](../../../public/lib/videos/acm/illusion-main-relief.mp4)
-- Faire glisser le calque et le tourner pour changer la largeur des bandes. [Moiré de deux trames](../../../public/lib/videos/acm/illusion-moire.mp4)
-
 ## Simple
 
 ### Flèches et longueurs trompeuses

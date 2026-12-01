@@ -44,7 +44,6 @@ export type AcmActivity = {
   drying?: string
   materials: string[]
   studentModelPdf?: string
-  tutorialVideo?: { src: string; captions: string }
   steps: string[]
   stepImages?: Array<AcmStepImage | null>
 }
