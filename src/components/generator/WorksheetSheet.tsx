@@ -607,7 +607,7 @@ export function WorksheetSheet({
                   const printableItem = theorySlice?.theoryBlock ? { ...item, theoryBlock: theorySlice.theoryBlock }
                     : item.logistiqueMatching && subquestionRange ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
                     : item.logistiqueTable && subquestionRange ? { ...item, logistiqueSubquestionOffset: subquestionRange.start,
-                      logistiqueTable: item.logistiqueTable.presentation === 'processus-a-completer'
+                      logistiqueTable: !item.logistiqueTable.questions
                       ? { ...item.logistiqueTable, rows: item.logistiqueTable.rows.slice(subquestionRange.start, subquestionRange.end) }
                       : { ...item.logistiqueTable,
                         title: subquestionRange.start ? `${item.logistiqueTable.title} (suite)` : item.logistiqueTable.title,

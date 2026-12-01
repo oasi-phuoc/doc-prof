@@ -210,7 +210,7 @@ export function logistiqueVisualPath(src: unknown, diploma?: LogistiqueDiploma):
 function validLogistiqueQuestionImage(image: unknown, diploma: LogistiqueDiploma): image is LogistiqueQuestionImage {
   if (!image || typeof image !== 'object' || Array.isArray(image)) return false
   const { src, alt, caption, placement, visibility, width } = image as Partial<LogistiqueQuestionImage>
-  return logistiquePhotoPath(src, diploma) &&
+  return logistiqueVisualPath(src, diploma) &&
     typeof alt === 'string' && alt.length <= 180 &&
     typeof caption === 'string' && caption.length <= 160 &&
     (width === 100 || width === 140 || width === 180) &&

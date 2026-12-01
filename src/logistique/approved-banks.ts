@@ -332,6 +332,11 @@ import { salesSupportPromptReview, salesSupportQuestionReview } from './banks/av
 import { illustrateFoundationChapters } from './banks/fondations-chapitres-illustres-v078'
 import { ancienneBanqueQuestions } from './banks/ancienne-banque-questions-v079'
 import { ancienneBanqueCas } from './banks/ancienne-banque-cas-v079'
+import { ancienneBanqueMesures } from './banks/ancienne-banque-metrologie-v080'
+import { ancienneBanqueSupports, ancienneBanqueManutention } from './banks/ancienne-banque-manutention-v080'
+import { ancienneBanqueIdentification } from './banks/ancienne-banque-identification-v080'
+import { ancienneBanqueConservation } from './banks/ancienne-banque-conservation-v080'
+import { ancienneBanqueAppel } from './banks/ancienne-banque-cas-v080'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1054,6 +1059,15 @@ const ancienneBanquePublication: LogistiquePublication = {
   units: [...illustratedFoundationChaptersPublication.units, ...ancienneBanqueQuestions, ...ancienneBanqueCas],
 }
 
+const ancienneBanqueV080Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v080',
+  units: [
+    ...ancienneBanquePublication.units,
+    ...ancienneBanqueMesures, ...ancienneBanqueSupports, ...ancienneBanqueManutention,
+    ...ancienneBanqueIdentification, ...ancienneBanqueConservation, ancienneBanqueAppel,
+  ],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1213,6 +1227,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearSalesSupportWordingPublication,
   illustratedFoundationChaptersPublication,
   ancienneBanquePublication,
+  ancienneBanqueV080Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

@@ -290,8 +290,8 @@ export function splitLogistiquePages(
       const theory = item.theoryBlock
       const table = item.logistiqueTable
       const pairCount = item.logistiqueMatching ? item.vocabPairs?.length ?? 0 : 0
-      if (table?.presentation === 'processus-a-completer' && table.rows.length > 4 &&
-          height(item, a5, fontScale) > budget(0, a5 ? Math.min(fontScale, 1) : fontScale) - 70) {
+      if (table && (table.presentation === 'processus-a-completer' || table.presentation === 'tableau-donnees') &&
+          table.rows.length > 4 && height(item, a5, fontScale) > budget(0, a5 ? Math.min(fontScale, 1) : fontScale) - 70) {
         const middle = Math.ceil(table.rows.length / 2)
         return [
           { item, sourceIndex, subquestionRange: { start: 0, end: middle }, isLast: false },
@@ -382,7 +382,7 @@ export function splitLogistiquePages(
       const printable = theoryBlock ? { ...item, theoryBlock }
         : subquestionRange && item.logistiqueMatching ? sliceLogistiqueMatch(item, subquestionRange.start, subquestionRange.end)
         : subquestionRange && item.logistiqueTable ? { ...item,
-          logistiqueTable: item.logistiqueTable.presentation === 'processus-a-completer'
+          logistiqueTable: !item.logistiqueTable.questions
             ? { ...item.logistiqueTable, rows: item.logistiqueTable.rows.slice(subquestionRange.start, subquestionRange.end) }
             : { ...item.logistiqueTable, questions: item.logistiqueTable.questions?.slice(subquestionRange.start, subquestionRange.end) },
           logistiqueSubquestionOffset: subquestionRange.start }

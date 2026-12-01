@@ -135,7 +135,7 @@ function eligibleUnits(type: LogistiqueType, units: readonly LogistiqueUnit[], m
   const matching = units.filter((unit) =>
     codes.has(unit.module) && unit.kind === type.kind && unit.approvedFor.includes(type.diploma) &&
     (unit.kind !== 'verification' || (
-      (!unit.photoTask || logistiquePhotoPath(unit.photoTask.image.src, type.diploma)) &&
+      (!unit.photoTask || logistiqueVisualPath(unit.photoTask.image.src, type.diploma)) &&
       (!unit.visualExercise || validLogistiqueVisualExercise(unit.visualExercise, (src) => logistiqueVisualPath(src, type.diploma)))
     )) &&
     hasPresentation(unit, presentation),

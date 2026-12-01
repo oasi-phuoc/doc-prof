@@ -1,7 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
 import { renderEnonceText } from '@/components/tcf/TcfQuestions'
 import { Fragment, type ReactNode } from 'react'
-import { logistiquePhotoPath } from '@/logistique/catalog'
+import { logistiqueVisualPath } from '@/logistique/catalog'
 import { theorySpacerDivisor, type GrammarTheoryBlock } from '@/francais/grammar-theory'
 import {
   TheoryFlow,
@@ -41,7 +41,7 @@ import {
 
 export function LogistiqueIllustratedPrompt({ item, mode, children }: { item: MathItem; mode: PreviewMode; children: ReactNode }) {
   const image = item.logistiqueImage
-  if (!image || (image.visibility === 'answers' && mode !== 'answers') || !logistiquePhotoPath(image.src)) return children
+  if (!image || (image.visibility === 'answers' && mode !== 'answers') || !logistiqueVisualPath(image.src)) return children
   const figure = (
     <figure className="logistique-question-image" style={{ width: image.width }}>
       <WorksheetImage editable={false} applyOverrides={false} src={import.meta.env.BASE_URL + image.src.slice(1)} alt={image.alt} />

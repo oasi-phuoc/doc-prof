@@ -660,13 +660,13 @@ test('les tableaux de données et de dates renvoient au cours et gardent le tira
     const before = { ...usual, logistiqueBankRevision: 'logistique-glossaires-illustres-v003' }
     const after = { ...usual, logistiqueBankRevision: 'logistique-tableaux-v007' }
     assert.deepEqual(generateLogistique(after, 12), generateLogistique(before, 12))
-    const page = { ...usual, logistiquePresentation: presentation }
+    const page = { ...usual, logistiquePresentation: presentation, logistiqueBankRevision: 'logistique-tableaux-v007' }
     const { items, bankQuestionCap } = generateLogistique(page, 12)
     assert.equal(bankQuestionCap, 4)
     assert.equal(items.length, 4)
     assert(items.every(({ logistiqueTable }) => validLogistiqueExerciseTable(logistiqueTable)))
     const type = catalog.logistiqueType(page.exerciseType)
-    assert.equal(logistiqueQuestionItems(type, [code], undefined, presentation).length, 4)
+    assert.equal(logistiqueQuestionItems(type, [code], after.logistiqueBankRevision, presentation).length, 4)
     assert.equal(logistiqueQuestionItems(type, [code], before.logistiqueBankRevision, presentation).length, 0)
     const headings = new Set(generateLogistique(config(diploma, code, 'theorie'), 12).items
       .map(({ theoryBlock }) => theoryBlock.text))
@@ -1994,4 +1994,62 @@ test('les longues listes A5 se poursuivent en gardant chaque entrée entière', 
   assert(pages.length > 1)
   const fragments = pages.flatMap((page) => page.blocks[0].logistiqueTheorySlices)
   assert.deepEqual(fragments.flatMap(({ theoryBlock }) => theoryBlock.items), list.items)
+})
+
+test('le lot v080 de la banque historique conserve ses références, ses versions et ses supports individuels', () => {
+  const archived = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v079')
+  const revision = 'logistique-ancienne-banque-v080'
+  const publication = logistiquePublications.find((entry) => entry.revision === revision)
+  const units = publication.units.filter((unit) => unit.revision === 'ancienne-banque-v080')
+  const publishedIds = new Set(archived.units.map(({ id }) => id))
+  assert.equal(units.length, 255)
+  assert.equal(new Set(units.map(({ id }) => id.match(/pdf-(\d+)-v080$/)?.[1])).size, units.length)
+  for (const unit of units) {
+    assert(!publishedIds.has(unit.id), unit.id)
+    assert.notEqual(unit.wording.normal, unit.wording.falc, unit.id)
+    assert.deepEqual(unit.approvedFor, ['AFP', 'CFC'])
+    const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ??
+      (unit.choice?.kind === 'multiple' ? 'qcm-multiple' : unit.options ? 'qcm' : unit.numberedAnswers ? 'lignes-numerotees' : undefined)
+    for (const diploma of unit.approvedFor) {
+      const page = config(diploma, unit.module, unit.kind)
+      const type = catalog.logistiqueType(page.exerciseType)
+      assert(type, unit.id)
+      const item = logistiqueQuestionItems(type, [unit.module], revision, presentation)
+        .find(({ logistiqueSource }) => logistiqueSource.id === unit.id)
+      const register = diploma === 'AFP' ? 'falc' : 'normal'
+      assert.equal(item?.prompt, unit.wording[register], unit.id)
+      if (item.logistiqueTable) assert(validLogistiqueExerciseTable(item.logistiqueTable), unit.id)
+      if (unit.table?.questions) {
+        assert.deepEqual(item.logistiqueTable.questions.map(({ prompt }) => prompt),
+          unit.table.questions.map(({ wording }) => wording[register]))
+      }
+      const figures = (item.logistiqueTable?.questions ?? []).flatMap(({ figure }) => figure ? [figure.src] : [])
+      if (item.logistiqueImage) figures.push(item.logistiqueImage.src)
+      assert.equal(new Set(figures).size, figures.length, unit.id)
+      assert(figures.every((src) => existsSync(root + '/public' + src)), unit.id)
+      const [saved] = freezeLogistiquePages([{ ...page, logistiquePresentation: presentation, libreItems: [item] }])
+      assert(validLogistiquePages([JSON.parse(JSON.stringify(saved))]), unit.id)
+    }
+  }
+  const lookup = (id) => units.find((unit) => unit.id.includes(`pdf-${id}-`))
+  const call = lookup('2091').table
+  assert.equal(call.presentation, 'cas-mixte')
+  assert.equal(call.supportOnce, true)
+  assert.equal(call.questions.length, 5)
+  assert.match(call.questions[1].answer, /Fait.*Expression de soi.*Relation.*Appel/)
+  assert.equal(lookup('0329').table.questions.filter(({ figure }) => figure).length, 4)
+  assert.match(lookup('0169').answer, /98,87 g/)
+  assert.match(lookup('0237').answer, /1 500 kg/)
+  assert.match(lookup('0340').answer, /32 mm.*19 mm/)
+})
+
+test('un tableau de conversion historique long conserve ses lignes et son en-tête lors du découpage A5', () => {
+  const page = config('AFP', '308', 'maths')
+  const item = logistiqueQuestionItems(catalog.logistiqueType(page.exerciseType), ['308'], 'logistique-ancienne-banque-v080', 'tableau-donnees')
+    .find(({ logistiqueSource }) => logistiqueSource.id.includes('pdf-0213-'))
+  const block = { title: 'Conversions', items: [item], exerciseIndex: 1, exerciseType: page.exerciseType }
+  const sheets = splitLogistiquePages({ items: [item], blocks: [block] }, { a5: true })
+  const ranges = sheets.flatMap(({ blocks }) => blocks.flatMap((entry) => entry.logistiqueTheorySlices.map(({ subquestionRange }) => subquestionRange)))
+  assert(ranges.length > 1)
+  assert.deepEqual(ranges.flatMap(({ start, end }) => item.logistiqueTable.rows.slice(start, end)), item.logistiqueTable.rows)
 })

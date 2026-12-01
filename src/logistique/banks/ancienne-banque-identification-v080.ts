@@ -1,0 +1,115 @@
+import type { LogistiqueUnit } from '../approved-banks'
+import type { LogistiqueDocumentQuestion } from '../tables'
+import { multiple, qcm, question, type Verification } from './ancienne-banque-formats-v080'
+
+const codes = [
+  { file: 'a', name: 'Aztec', alt: 'Un petit motif de carrés concentriques est au centre du symbole.' },
+  { file: 'b', name: 'Code QR', alt: 'Trois grands carrés de repérage occupent trois coins du symbole.' },
+  { file: 'c', name: 'EAN-13', alt: 'Des barres verticales de largeurs différentes apparaissent au-dessus de chiffres.' },
+  { file: 'd', name: 'Data Matrix', alt: 'Deux bords pleins en angle délimitent un carré formé de petites cases.' },
+]
+
+function lireCodes(reference: number, association: boolean): Verification {
+  const ordre = association ? [1, 0, 2, 3] : [0, 1, 2, 3]
+  const noms = 'Data Matrix, EAN-13, Aztec, code QR'
+  const questions: LogistiqueDocumentQuestion[] = ordre.map((codeIndex, index) => {
+    const { file, name, alt } = codes[codeIndex]!
+    const demande = association ? 'Choisissez le nom dans le tableau.' : 'Écrivez le nom exact du code.'
+    return {
+      prompt: `Identifiez le symbole ${index + 1}. ${demande}`,
+      wording: { normal: `Identifiez le symbole ${index + 1}. ${demande}`, falc: `Regardez l’image ${index + 1}. ${demande}` },
+      answer: name,
+      figure: { src: `/assets/logistique/800/801/commun/log-801-reperes-code-${file}-schema-v080.webp`, alt, caption: '' },
+    }
+  })
+  return question(reference, '801', 'Identifiez les quatre symbologies d’après leurs repères graphiques.',
+    'Regardez les quatre images, une à la fois. Lisez la consigne sous chaque image.',
+    questions.map(({ answer }, index) => `${index + 1}. ${answer}`).join('\n'), {
+      table: { presentation: 'lire-document', title: 'Identification des symboles', headers: ['Images', 'Instruction'],
+        rows: [['1 à 4', association ? noms : 'Un nom différent pour chaque symbole']], questions },
+    })
+}
+
+export const ancienneBanqueIdentification: LogistiqueUnit[] = [
+  multiple(314, '801', 'Quelles affirmations sont exactes à propos du symbole EAN-13 ?',
+    'Cochez chaque phrase juste sur le code EAN-13.',
+    ['Il représente un GTIN de 13 chiffres.', 'Le dernier chiffre est un chiffre de contrôle.'],
+    ['Il représente un GTIN de 13 chiffres.', 'Les deux premiers chiffres servent au contrôle.', 'Le dernier chiffre est un chiffre de contrôle.', 'Ce code est réservé aux articles suisses.']),
+  multiple(315, '801', 'Quelles fonctions peuvent s’appuyer sur la lecture d’un EAN-13 intégré à un logiciel de stock ?',
+    'Le magasin relie son logiciel de stock au code-barres. Cochez les actions que le logiciel peut faire après la lecture du code.',
+    ['Identifier l’article lors d’un mouvement.', 'Déclencher un réapprovisionnement si le logiciel le prévoit.'],
+    ['Identifier l’article lors d’un mouvement.', 'Déclencher un réapprovisionnement si le logiciel le prévoit.', 'Reconnaître la personne à qui un colis a été livré grâce au seul code article.', 'Garantir qu’aucun article ne sera volé.']),
+  question(316, '801', 'Quel risque de confidentialité peut présenter une étiquette RFID lisible au-delà de la zone prévue ?',
+    'Une étiquette répond par radio. Quel problème peut arriver si quelqu’un la lit sans autorisation ?',
+    'Une lecture non autorisée peut révéler des identifiants. Si ces identifiants sont reliés ailleurs à des données personnelles, ils peuvent permettre un suivi.'),
+  question(317, '801', 'Donnez trois usages distincts d’un système d’identification par radiofréquence.',
+    'Nommez trois situations où une puce RFID peut servir.',
+    'Par exemple compter des articles en stock, identifier les supports au passage d’un portail logistique et valider un titre de transport sans contact.'),
+  qcm(318, '801', 'Quel symbole bidimensionnel se caractérise par une cible centrale de carrés concentriques ?',
+    'Un lecteur doit reconnaître un code. Le code a une cible faite de carrés en son centre. Quel est son nom ?',
+    'Aztec', ['EAN-13', 'Aztec', 'Code QR']),
+  question(319, '801', 'Quel avantage de capacité offre une symbologie 2D par rapport à une symbologie linéaire classique dans une surface comparable ?',
+    'Un code 2D utilise des cases sur plusieurs lignes. Quel est son avantage par rapport à un code fait de barres sur une ligne ?',
+    'Il peut encoder davantage d’information grâce à une disposition des modules sur deux axes. La capacité dépend du symbole et de sa taille.'),
+  qcm(320, '801', 'Dans un atelier d’expédition, quel symbole correspond au repère en L formé de deux bords pleins ?',
+    'Sur le colis, deux bords noirs du code forment un L. Quel est ce code ?', 'Data Matrix',
+    ['Code QR', 'Data Matrix', 'EAN-13']),
+  question(321, '801', 'Décrivez la lecture d’un code QR avec un téléphone, de l’ouverture du lecteur à l’exploitation du contenu.',
+    'Vous lisez un code QR avec votre téléphone. Indiquez quatre étapes.',
+    'Ouvrir le lecteur ou l’appareil photo. Cadrer le code. Attendre la reconnaissance. Lire le résultat et vérifier la destination affichée avant d’ouvrir un lien.'),
+  question(322, '801', 'Quel symbole 2D se prête au marquage direct de petites pièces et présente un repère en L ?',
+    'Une petite pièce porte un code carré. Deux bords pleins forment un L. Quel est le nom de ce code ?',
+    'Data Matrix. Il peut être imprimé ou marqué directement sur la pièce selon le procédé.'),
+  qcm(323, '801', 'Quel nom donne-t-on au symbole 2D à motif central concentrique utilisé sur certains billets de transport ?',
+    'Le billet de l’exercice porte un code à petits carrés concentriques au milieu. Choisissez le vrai nom du code.',
+    'Aztec', ['Aztex', 'Aztec', 'Aztek']),
+  question(324, '801', 'Citez trois apports de la lecture des codes-barres pour un flux informatisé.',
+    'Donnez trois avantages du code-barres quand on reçoit, range ou vend des articles.',
+    'Par exemple accélérer l’identification, réduire les erreurs de saisie et mettre à jour les mouvements de stock dans le logiciel.'),
+  question(325, '801', 'Comment un code-barres linéaire représente-t-il une donnée ?',
+    'À quoi servent les barres et les espaces du code que vous voyez sur un produit ?',
+    'Leur succession et leur largeur constituent un motif lisible de façon optique. La symbologie détermine comment le motif représente les données.'),
+  question(326, '801', 'Décrivez les trois étapes reliant la lecture d’un article en caisse à l’affichage du prix.',
+    'Expliquez en trois étapes comment le prix s’affiche après la lecture du code d’un article.',
+    'Le lecteur décode l’identifiant. La caisse consulte sa base d’articles avec cet identifiant. Elle affiche le prix associé et l’enregistre pour le ticket.'),
+  question(327, '801', 'Quels avantages opérationnels apporte la RFID dans une installation logistique adaptée ? Citez-en trois.',
+    'Vous installez des lecteurs RFID dans le dépôt. Donnez trois avantages possibles.',
+    'Lire des étiquettes sans visée optique directe, lire plusieurs étiquettes compatibles dans la même zone et enregistrer automatiquement certains passages.'),
+  question(328, '801', 'Nommez trois symbologies pouvant servir à identifier des marchandises. Laquelle lit-on souvent sur un article en caisse ?',
+    'Nommez trois sortes de codes imprimés sur des marchandises. Dites lequel vous voyez souvent à la caisse.',
+    'Par exemple EAN-13, GS1-128 et Data Matrix. EAN-13 est un exemple fréquent à la caisse du commerce de détail.'),
+  lireCodes(329, false),
+  lireCodes(330, true),
+  question(331, '801', 'Comparez RFID et code-barres selon le mode de lecture, la visibilité nécessaire et la lecture simultanée.',
+    'Comparez une étiquette RFID et un code-barres. Comment les lit-on ? Faut-il les voir ? Peut-on lire plusieurs étiquettes à la fois ?',
+    'RFID : lecture radio sans visée optique, lecture de plusieurs tags possible selon le matériel. Code-barres : lecture optique, symbole visible pour le lecteur, lecture simultanée possible avec certains systèmes d’imagerie. Les deux technologies peuvent encoder des identifiants uniques.'),
+  question(332, '801', 'Expliquez le rôle du tag et du lecteur dans un système RFID.',
+    'L’étiquette RFID contient une puce. Expliquez ce que fait l’étiquette et ce que fait le lecteur.',
+    'L’étiquette mémorise des données, dont un identifiant. Le lecteur échange des signaux radio avec elle et récupère les données selon le protocole.'),
+  question(333, '801', 'Développez le sigle SSCC et indiquez ce qu’il identifie.',
+    'Que veut dire SSCC ? À quoi sert ce numéro sur un colis ou une palette ?',
+    'Serial Shipping Container Code. Le SSCC identifie individuellement une unité logistique.'),
+  qcm(334, '801', 'Quel est le développement de l’abréviation SSCC ?', 'Cochez le nom anglais complet de SSCC.',
+    'Serial Shipping Container Code', ['Serial Shipping Container Code', 'Standard Service Carrier Code', 'Storage Shipping Case Class']),
+  question(335, '801', 'Citez trois domaines où un code GS1-128 peut transmettre des données logistiques comme le lot ou le SSCC.',
+    'Le code GS1-128 peut donner, par exemple, le numéro d’un lot. Donnez trois métiers où on peut l’utiliser.',
+    'Par exemple dans l’agroalimentaire, la distribution de matériel médical et la logistique de produits chimiques. GS1-128 est le nom actuel de la symbologie appelée UCC/EAN-128 dans l’ancienne banque.'),
+  question(336, '801', 'Citez trois applications de Data Matrix en dehors du tri postal.',
+    'Donnez trois exemples où on peut utiliser un code Data Matrix en dehors de la poste.',
+    'Par exemple marquer des composants automobiles, identifier des appareils médicaux et assurer le suivi de cartes électroniques sur une ligne de fabrication.'),
+  question(337, '801', 'Développez RFID en anglais et donnez son sens en français.',
+    'RFID est un mot abrégé en anglais. Quel est son nom complet ? Que signifie ce nom en français ?',
+    'Radio Frequency Identification, c’est-à-dire identification par radiofréquence.'),
+  question(338, '801', 'Définissez un code alphanumérique et donnez un exemple simple.',
+    'Un code peut mélanger des lettres et des chiffres. Comment appelle-t-on ce type de code ? Écrivez un exemple.',
+    'Un code alphanumérique. Exemple : A21B.'),
+  question(339, '801', 'Sur une unité palettisée haute de 1,20 m, indiquez les distances de pose du symbole logistique GS1 par rapport à la base et à un bord vertical.',
+    'La palette chargée mesure 1,20 m de haut. À quelle hauteur placez-vous le code-barres GS1 ? Quelle distance laissez-vous avec le bord de côté ?',
+    'Entre 400 mm et 800 mm au-dessus de la base de la palette. Prévoir au moins 50 mm depuis un bord vertical, zones blanches du symbole comprises. Deux étiquettes identiques sont recommandées sur deux faces.'),
+  question(340, '801', 'Pour un carton d’expédition, indiquez la hauteur cible du bas du symbole GS1 et la distance minimale au bord vertical.',
+    'Vous collez un code-barres GS1 sur le côté d’un carton. À quelle hauteur placez-vous le bas du code ? Quelle distance gardez-vous avec le bord de côté ?',
+    'Le bas du symbole vise 32 mm au-dessus de la base naturelle du carton. Prévoir au moins 19 mm depuis le bord vertical, zones blanches comprises.'),
+  question(341, '801', 'Un GTIN commence par 76. Cette observation permet-elle de confirmer la fabrication en Suisse ? Justifiez.',
+    'Le numéro sous le code-barres commence par 76. Cela prouve-t-il que le produit a été fabriqué en Suisse ? Expliquez.',
+    'Le préfixe seul ne suffit pas. Il renseigne sur l’allocation du numéro dans le système GS1. Vérifier la mention d’origine ou les documents du produit.'),
+]
