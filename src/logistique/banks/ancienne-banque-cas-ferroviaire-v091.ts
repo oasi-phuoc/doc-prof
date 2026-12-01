@@ -1,18 +1,6 @@
 import type { LogistiqueUnit } from '../approved-banks'
-import type { LogistiqueDocumentQuestion, LogistiqueQuestionAssessment } from '../tables'
-import { deuxDiplomes } from './ancienne-banque-formats'
-
-type Bloom = LogistiqueQuestionAssessment['bloom']
-type Critere = readonly [points: number, label: string]
-
-function etape(bloom: Bloom, normal: string, falc: string, answer: string, ...bareme: Critere[]): LogistiqueDocumentQuestion {
-  const criteria = bareme.map(([points, label]) => ({ points, label }))
-  return {
-    prompt: normal, wording: { normal, falc }, answer,
-    points: criteria.reduce((total, criterion) => total + criterion.points, 0),
-    assessment: { bloom, criteria },
-  }
-}
+import type { LogistiqueDocumentQuestion } from '../tables'
+import { deuxDiplomes, etapeEvaluee as etape } from './ancienne-banque-formats'
 
 function dessin(file: string, alt: string) {
   return { src: `/assets/logistique/600/602/commun/log-602-rail-${file}-schema-v091.webp`, alt, caption: '', compact: true as const }

@@ -2225,3 +2225,16 @@ test('le cas ferroviaire v091 conserve le déroulement et valide chaque barème'
     assert(!validLogistiqueExerciseTable({ ...table, questions }))
   }
 })
+
+test('le cas des produits frais v093 conserve le circuit du bac et les contrôles d’emballage', () => {
+  const [unit] = validateHistoricalLot('v091', 'v093', 1)
+  const { questions } = unit.table
+  assert.equal(questions.length, 22)
+  assert.equal(questions.reduce((sum, { points }) => sum + points, 0), 27)
+  assert.match(questions[5].answer, /Commander les bacs.*Recevoir les bacs vides/)
+  assert.match(questions[6].answer, /livre le bac.*nettoie/)
+  assert.equal(questions[8].answer, 'Ruban adhésif pour colis.')
+  assert.match(questions[13].answer, /Huit colis.*neuf colis/)
+  assert.match(questions[16].answer, /contact alimentaire/)
+  assert(questions.every(({ assessment }) => assessment?.bloom))
+})

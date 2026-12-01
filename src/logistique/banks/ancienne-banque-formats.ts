@@ -1,10 +1,20 @@
 import type { LogistiqueUnit } from '../approved-banks'
-import type { LogistiqueExerciseTable } from '../tables'
+import type { LogistiqueDocumentQuestion, LogistiqueExerciseTable, LogistiqueQuestionAssessment } from '../tables'
 
 export type Verification = Extract<LogistiqueUnit, { kind: 'verification' }>
 type Calculation = Extract<LogistiqueUnit, { kind: 'maths' }>
 
 export const deuxDiplomes = ['AFP', 'CFC'] as const
+
+export function etapeEvaluee(bloom: LogistiqueQuestionAssessment['bloom'], normal: string, falc: string, answer: string,
+  ...bareme: (readonly [points: number, label: string])[]): LogistiqueDocumentQuestion {
+  const criteria = bareme.map(([points, label]) => ({ points, label }))
+  return {
+    prompt: normal, wording: { normal, falc }, answer,
+    points: criteria.reduce((total, criterion) => total + criterion.points, 0),
+    assessment: { bloom, criteria },
+  }
+}
 
 export function formatsBanqueHistorique(revision: `v${number}`) {
   function source(reference: number, module: string, kind: 'maths' | 'verification', normal: string, falc: string,
