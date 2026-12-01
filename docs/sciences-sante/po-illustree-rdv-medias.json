@@ -1,0 +1,314 @@
+{
+  "lot": "rdv",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-rdv-01",
+      "niveau": "A1",
+      "titre": "Appeler pour un contrôle",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a0-a1/po.json",
+        "exercice": "tcf-a0a1-po-img-prendre-rendez-vous"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp",
+          "alt": "Une dame décroche le téléphone du salon.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "451f089374ae2f53c3fd68542ae12f25f1bea94d420f42ab7a34ab8e8b0702a7"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/tcf/po/a1/prendre-rendez-vous-2.webp",
+          "alt": "Elle formule sa demande.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "476b90f64fb5766fcd1eecd6bad287e85a2cc82b3be494c0c72a9043dfe4a4f5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/tcf/po/a1/prendre-rendez-vous-3.webp",
+          "alt": "Elle écrit le créneau proposé.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "aab369862ff86e15cd2b08833273b7dd5b20c43c8a44021e260a29212c420841"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/tcf/po/a1/prendre-rendez-vous-4.webp",
+          "alt": "Elle raccroche, carnet ouvert.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "bea3c477a63532b5373063ea5cd498af84e9b3a73e18ad72c569dfcfb9632a2a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-02",
+      "niveau": "A1",
+      "titre": "Au guichet pour un contrôle de la vue",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-02-01.webp",
+          "alt": "Un homme entre dans le hall d’un centre de santé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b5b5b199de98a6787f693cf65d0b049691e91115614863aab1898c68258c46ae"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-02-02.webp",
+          "alt": "Il salue l’assistante au guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "74d56704ea50a5f9d818573f7c0370bc4322dc9babc8667f4f5648ca44209b79"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-02-03.webp",
+          "alt": "Elle montre son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "74a2902b62938af56b4ab2060c0035bc6ad7ebc2f47d728febdeaeaa97cf6771"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-02-04.webp",
+          "alt": "Il range la carte de rendez-vous.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "67d5b3b1b1896d1599a7c8d1cd9f338d02abf78fa369f550a99439cc2a77c819"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-03",
+      "niveau": "A1",
+      "titre": "Décaler le rendez-vous du matin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-03-01.webp",
+          "alt": "Une étudiante compare ses cahiers et le calendrier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ed508ca59c0026a601caa83d54857ba465975383b0f49d19c68ded9c63d224a3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-03-02.webp",
+          "alt": "Elle appelle le cabinet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "667f0f842d35bc00fc9c82147dc9be91f1b7e784bd9ddcc7a8f4c5591fe9beed"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-03-03.webp",
+          "alt": "La secrétaire montre deux cases de l’après-midi dans son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8deb220b7a5fc3028bc39008c2d9de5434fdbf5768686040ecc555310642b0a2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-03-04.webp",
+          "alt": "L’étudiante entoure le nouveau créneau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ac8b02ae89e64216f246651805a49c262550775394102f5de1b7c7b438c0dc19"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-04",
+      "niveau": "A1",
+      "titre": "Prévenir qu’on ne peut pas venir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-04-01.webp",
+          "alt": "Un homme en tenue de travail ouvre son carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "75703d3d343e49bf3de29d65b5530057b6674246cb78766fd27eefa3394d0c12"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-04-02.webp",
+          "alt": "Il appelle depuis la salle de pause.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3f0088ee59f6278f6fba6dca34a5ed6deacfe5ed67cf4e5a9bef66e725b59920"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-04-03.webp",
+          "alt": "L’assistante barre son créneau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b2ffd51ec2bcb90984f5ca0fd903f4193f002e30cf0ba1f926ba4ddbd9e6a648"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-04-04.webp",
+          "alt": "Il enlève le rappel de son calendrier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8053c52fe7e705a0e6982512bd25975a5433569d63e86c44dccaa28210007fd4"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-05",
+      "niveau": "A1",
+      "titre": "Demander l’adresse du cabinet",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-05-01.webp",
+          "alt": "Une femme appelle avec une carte du quartier sur la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "79dd44123f3ec37a57bc807f4d07dba16a7a2915f9be380a7b0a8847d0472306"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-05-02.webp",
+          "alt": "L’employé regarde le plan affiché au cabinet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f941cdb49cc135579d213c01e312e323c8e890e02327ff4b5c599a2b6cac835"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-05-03.webp",
+          "alt": "Elle montre l’arrêt du bus sur sa carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ca28a5a5a1fdc6128adbe7e2ee4b2642439c2d102c7876a95a6e4f5c2711575b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-rdv-05-04.webp",
+          "alt": "Elle note le repère près du téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "62d98a4377adccf36793541c03b72b733cd59a9d8ca01db63e3b33aa1abb5e08"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-06",
+      "niveau": "A2",
+      "titre": "Négocier un créneau au téléphone",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a1-a2/po.json",
+        "exercice": "tcf-a1a2-po-img-rendez-vous"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a2/rendez-vous.webp",
+          "alt": "Dans son salon, une dame tient le combiné et un stylo au-dessus de son carnet, près des lunettes.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "2ed5c577f42c245cc12aa7c56a2040d2141e372f446eef624ae042541be55202"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-07",
+      "niveau": "A2",
+      "titre": "Rendez-vous sur deux sites possibles",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-rdv-07.webp",
+          "alt": "À l’accueil du centre, une secrétaire montre un plan avec deux bâtiments et deux cartes à un usager.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d52ba72a2ad81b0b0663df2f521bf778d02b5a3b3c9b272c701fbeb2c7fe8dc6"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-08",
+      "niveau": "A2",
+      "titre": "Demander un accueil accessible",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-rdv-08.webp",
+          "alt": "Devant le comptoir, une personne en fauteuil parle avec l’assistant qui montre sur le plan une entrée avec rampe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9836bdd3e97fd9e47f9f4247330fd9150ba477a32e8626c5f2ad38f9060f49d"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-09",
+      "niveau": "A2",
+      "titre": "Appeler pour un proche qui est là",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-rdv-09.webp",
+          "alt": "Un homme tient le téléphone près de sa tante, qui lui montre son carnet ouvert.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ed8dc93940c18d748dbd3b388f0ba72198f455e59149b9058e23035afb49d3fe"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-rdv-10",
+      "niveau": "A2",
+      "titre": "Confirmer après un message du cabinet",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-rdv-10.webp",
+          "alt": "Une personne réécoute son téléphone, deux créneaux entourés sur un carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "23b63f3bd6a5408721df3acb66cf33389a82231a8b26e977b07975046faf8c1c"
+        }
+      ]
+    }
+  ]
+}

@@ -27,6 +27,21 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-rdv-09` · A2 | Appeler pour un proche qui est là | Un homme tient le téléphone près de sa tante, qui lui montre son carnet ouvert | Dites pour qui vous appelez, transmettez une préférence et demandez ce qu’il faut apporter. | — |
 | `ss-po-rdv-10` · A2 | Confirmer après un message du cabinet | Une personne réécoute son téléphone, deux créneaux entourés sur un carnet | Rappelez pour vérifier lequel est confirmé et demandez un message de confirmation. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-rdv-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Appeler pour un contrôle · A1 | [1](../../public/lib/images/tcf/po/a1/prendre-rendez-vous-1.webp) · [2](../../public/lib/images/tcf/po/a1/prendre-rendez-vous-2.webp) · [3](../../public/lib/images/tcf/po/a1/prendre-rendez-vous-3.webp) · [4](../../public/lib/images/tcf/po/a1/prendre-rendez-vous-4.webp) |
+| Au guichet pour un contrôle de la vue · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-rdv-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-rdv-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-rdv-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-rdv-02-04.webp) |
+| Décaler le rendez-vous du matin · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-rdv-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-rdv-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-rdv-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-rdv-03-04.webp) |
+| Prévenir qu’on ne peut pas venir · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-rdv-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-rdv-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-rdv-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-rdv-04-04.webp) |
+| Demander l’adresse du cabinet · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-rdv-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-rdv-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-rdv-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-rdv-05-04.webp) |
+| Négocier un créneau au téléphone · A2 | [1](../../public/lib/images/tcf/po/a2/rendez-vous.webp) |
+| Rendez-vous sur deux sites possibles · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-rdv-07.webp) |
+| Demander un accueil accessible · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-rdv-08.webp) |
+| Appeler pour un proche qui est là · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-rdv-09.webp) |
+| Confirmer après un message du cabinet · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-rdv-10.webp) |
+
 <a id="consultation"></a>
 
 ## Chez le médecin, décrire ce qui ne va pas

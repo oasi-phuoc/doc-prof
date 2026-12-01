@@ -14,7 +14,7 @@ Vérifier d’abord le rendez-vous A1 et l’ordonnance A2 comme témoins techni
 
 | Sous-thème | Priorité | Sujets A1 / A2 | Dépendance et prochaine tâche | État | Vérification propre au lot | Commit de publication |
 | --- | --- | ---: | --- | --- | --- | --- |
-| [Prendre, déplacer ou annuler un rendez-vous](../../../sciences-sante/po-illustree-soins.md#rdv) | P1 | 5 / 5 | Lot de départ, vérifier puis brancher le rendez-vous TCF | Scénarisé · médias 0/10 · intégré 0/10 | Ordre des quatre images, appel et créneau confirmé | — |
+| [Prendre, déplacer ou annuler un rendez-vous](../../../sciences-sante/po-illustree-soins.md#rdv) | P1 | 5 / 5 | Brancher les sujets dans le générateur | [Médias contrôlés 10/10](../../../sciences-sante/po-illustree-rdv-medias.json) · intégré 0/10 | Ordre des quatre images, appel et créneau confirmé | — |
 | [Chez le médecin, décrire ce qui ne va pas](../../../sciences-sante/po-illustree-soins.md#consultation) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Partie du corps, côté indiqué, durée fournie par le rôle | — |
 | [À l’accueil du cabinet, inscrire et vérifier des informations](../../../sciences-sante/po-illustree-soins.md#accueil) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Produire et relire les séries | Scénarisé · médias 0/10 · intégré 0/10 | Prononciation et vérification des données fictives | — |
 | [À l’accueil des urgences](../../../sciences-sante/po-illustree-soins.md#urgences) | P1 | 5 / 5 | Format Santé vérifié au lot rdv · Confirmer le réemploi ou produire la série | Scénarisé · médias 0/10 · intégré 0/10 | Guichet, interlocuteur et chronologie compréhensibles | — |
