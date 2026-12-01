@@ -1317,8 +1317,8 @@ test('les associations et classements gardent les paires en changeant de tirage 
       const read = (exercise) => new Map(exercise.photos.map(({ src, target }) => [src, target]))
       const letterOrders = new Set()
       for (const seed of [6, 13, 29, 43, 109, 293, 1821, 4053]) {
-        const [item] = generateLogistique(page, seed).items
-        const [falc] = generateLogistique({ ...page, logistiqueWordingMode: 'falc' }, seed).items
+        const [item] = generateLogistique(page, seed, [unit]).items
+        const [falc] = generateLogistique({ ...page, logistiqueWordingMode: 'falc' }, seed, [unit]).items
         assert.deepEqual(item.logistiqueVisualExercise, falc.logistiqueVisualExercise, unit.id)
         assert.deepEqual(read(item.logistiqueVisualExercise), read(unit.visualExercise), unit.id)
         assert.equal(falc.prompt, unit.wording.falc)
@@ -1346,7 +1346,7 @@ test('les trois activités du 105 reprennent une fois chacun des neuf pictogramm
       : [])
     const uses = []
     for (const logistiquePresentation of ['associer-photos-termes', 'associer-photos-definitions', 'classer-photos']) {
-      const cfg = { ...config(diploma, '105', 'verification'), logistiquePresentation }
+      const cfg = { ...config(diploma, '105', 'verification'), logistiquePresentation, logistiqueBankRevision: 'logistique-exercices-sgh-v039' }
       const [item] = generateLogistique(cfg, 25).items
       assert(item.logistiqueWording?.falc && item.logistiqueWording?.normal)
       assert(item.logistiqueVisualExercise.photos.every(({ src }) => existsSync(root + '/public' + src)))
@@ -1996,19 +1996,21 @@ test('les longues listes A5 se poursuivent en gardant chaque entrée entière', 
   assert.deepEqual(fragments.flatMap(({ theoryBlock }) => theoryBlock.items), list.items)
 })
 
-test('le lot v080 de la banque historique conserve ses références, ses versions et ses supports individuels', () => {
-  const archived = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v079')
-  const revision = 'logistique-ancienne-banque-v080'
+function validateHistoricalLot(prior, lot, count) {
+  const archived = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${prior}`)
+  const revision = `logistique-ancienne-banque-${lot}`
   const publication = logistiquePublications.find((entry) => entry.revision === revision)
-  const units = publication.units.filter((unit) => unit.revision === 'ancienne-banque-v080')
+  const units = publication.units.filter((unit) => unit.revision === `ancienne-banque-${lot}`)
   const publishedIds = new Set(archived.units.map(({ id }) => id))
-  assert.equal(units.length, 255)
-  assert.equal(new Set(units.map(({ id }) => id.match(/pdf-(\d+)-v080$/)?.[1])).size, units.length)
+  assert.equal(units.length, count)
+  const sourceRefs = units.map(({ id }) => id.match(/pdf-(\d+)-v\d+$/)?.[1])
+  assert(sourceRefs.every(Boolean))
+  assert.equal(new Set(sourceRefs).size, units.length)
   for (const unit of units) {
     assert(!publishedIds.has(unit.id), unit.id)
     assert.notEqual(unit.wording.normal, unit.wording.falc, unit.id)
     assert.deepEqual(unit.approvedFor, ['AFP', 'CFC'])
-    const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ??
+    const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ?? unit.visualExercise?.presentation ??
       (unit.choice?.kind === 'multiple' ? 'qcm-multiple' : unit.options ? 'qcm' : unit.numberedAnswers ? 'lignes-numerotees' : undefined)
     for (const diploma of unit.approvedFor) {
       const page = config(diploma, unit.module, unit.kind)
@@ -2024,6 +2026,7 @@ test('le lot v080 de la banque historique conserve ses références, ses version
           unit.table.questions.map(({ wording }) => wording[register]))
       }
       const figures = (item.logistiqueTable?.questions ?? []).flatMap(({ figure }) => figure ? [figure.src] : [])
+      figures.push(...(item.logistiqueVisualExercise?.photos ?? []).map(({ src }) => src))
       if (item.logistiqueImage) figures.push(item.logistiqueImage.src)
       assert.equal(new Set(figures).size, figures.length, unit.id)
       assert(figures.every((src) => existsSync(root + '/public' + src)), unit.id)
@@ -2031,6 +2034,11 @@ test('le lot v080 de la banque historique conserve ses références, ses version
       assert(validLogistiquePages([JSON.parse(JSON.stringify(saved))]), unit.id)
     }
   }
+  return units
+}
+
+test('le lot v080 de la banque historique conserve ses références, ses versions et ses supports individuels', () => {
+  const units = validateHistoricalLot('v079', 'v080', 255)
   const lookup = (id) => units.find((unit) => unit.id.includes(`pdf-${id}-`))
   const call = lookup('2091').table
   assert.equal(call.presentation, 'cas-mixte')
@@ -2052,4 +2060,19 @@ test('un tableau de conversion historique long conserve ses lignes et son en-tê
   const ranges = sheets.flatMap(({ blocks }) => blocks.flatMap((entry) => entry.logistiqueTheorySlices.map(({ subquestionRange }) => subquestionRange)))
   assert(ranges.length > 1)
   assert.deepEqual(ranges.flatMap(({ start, end }) => item.logistiqueTable.rows.slice(start, end)), item.logistiqueTable.rows)
+})
+
+test('le lot v081 conserve les onze étapes de formation et les données de calcul corrigées', () => {
+  const units = validateHistoricalLot('v080', 'v081', 90)
+  const lookup = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  const { table } = lookup('2080')
+  assert.equal(table.presentation, 'cas-mixte')
+  assert.equal(table.supportOnce, true)
+  assert.equal(table.questions.length, 11)
+  assert.match(table.questions[0].answer, /émetteur.*message.*récepteur/)
+  assert.match(table.questions[10].answer, /à choix multiples/)
+  assert.match(lookup('0434').answer, /20,00 m³/)
+  assert.match(lookup('0450').answer, /5 117,32 dm³/)
+  assert.match(lookup('0464').answer, /3 318 081,20/)
+  assert.match(lookup('0472').answer, /riz.*sucre.*blé panifiable/)
 })
