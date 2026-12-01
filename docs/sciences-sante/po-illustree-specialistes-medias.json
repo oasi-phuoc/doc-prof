@@ -1,0 +1,314 @@
+{
+  "lot": "specialistes",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-specialistes-01",
+      "niveau": "A1",
+      "titre": "Trouver le cabinet dentaire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-01-01.webp",
+          "alt": "Une femme observe le plan du centre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fc2be18d69092123050ff5b7dec21583576c8ebcad720219e94879dc8179c08f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-01-02.webp",
+          "alt": "Elle montre son rendez-vous au guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "995cd675b892b4b57e4cad3f8ae213b57b5e6bd6d8fe07af61798c7dc235b6e0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-01-03.webp",
+          "alt": "L’employé pointe un couloir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ac3ef419eb3cb0b3aa75bbc7e294795408510e390ebde3b0e40d13f9a6e47e34"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-01-04.webp",
+          "alt": "Elle suit la direction.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "dc426dde9c647ac4b3b5c2d0e06c246190aef9a6a79dccc1cdcfc567d156ecd0"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-02",
+      "niveau": "A1",
+      "titre": "Faire examiner sa vue chez l’ophtalmologue",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-02-01.webp",
+          "alt": "Une personne arrive au cabinet avec son étui à lunettes.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3f25c45d846f84a9ae22a0b7c153e01b3821fcc6b58c35453e2a3993e3fdc4d0"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-02-02.webp",
+          "alt": "Elle montre sa carte de rendez-vous à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f49bb2a3d0f6775b46be5752ff1ac24625f94ec00adac70c5452ab67d4b02fe5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-02-03.webp",
+          "alt": "L’ophtalmologue l’accueille près de l’appareil d’examen des yeux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "47362a248e9164342e3551485f85ecb2f8df2d6c60e2702702ce509a74d9cb01"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-02-04.webp",
+          "alt": "La personne pose son étui sur la table et s’installe près de l’appareil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e8cd254f7761153f16e2d38d39803868383b8022408c468ec18af1aa3ed36789"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-03",
+      "niveau": "A1",
+      "titre": "Accompagner un enfant chez la pédiatre",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a0-a1/po.json",
+        "exercice": "tcf-a0a1-po-img-chez-le-pediatre"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a1/chez-le-pediatre-1.webp",
+          "alt": "Un père tient sa petite fille sur ses genoux face à la pédiatre.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "a7e5ca1c082419440ff6a7d388c674eed55658226bf62f8c9f9fef0f7c27f11f"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/tcf/po/a1/chez-le-pediatre-2.webp",
+          "alt": "La pédiatre désigne le ventre d’un ours dessiné.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "1366e799e4a6e343cbe82209beb549232fde87c3e2a7fe057fa89793d77fd2d9"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/tcf/po/a1/chez-le-pediatre-3.webp",
+          "alt": "Elle s’adresse au père, l’index levé.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "53a92cde692e1d352f8aa262efb5b51b58d7d0115b9f891a3aec4557a88d7447"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/tcf/po/a1/chez-le-pediatre-4.webp",
+          "alt": "Le père et sa fille sourient à la pédiatre.",
+          "largeur": 1536,
+          "hauteur": 1024,
+          "sha256": "45be9f12cf478ca02a1aa18f6602c9469a1f95561c30397b0416c9a607a0441d"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-04",
+      "niveau": "A1",
+      "titre": "Rencontrer le médecin de famille du centre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-04-01.webp",
+          "alt": "Une personne consulte un annuaire simplifié sur le mur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "24798529dc34c10c4471be86b0d68ee0913df02158ba739043b2cb015987c38b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-04-02.webp",
+          "alt": "Elle indique la photo d’un professionnel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "55ecc9afc5465a051262459c6f477532fc3d95b1c957f469548eda0a37d90425"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-04-03.webp",
+          "alt": "L’employé lui montre une salle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3811486e8e9443345cbaad3c6c24ffa53009ac1805bf76ce902590c7129f9a79"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-04-04.webp",
+          "alt": "Elle salue le médecin à la porte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2b8065f51948c666fa10965a1559623202affa6f9587599db98098d3b148bb39"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-05",
+      "niveau": "A1",
+      "titre": "Se rendre à sa séance de physiothérapie",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-05-01.webp",
+          "alt": "Un adulte présente sa fiche de rendez-vous à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8f1b9f3527d9f06dedf61a88d6999fec78f8e15df19c9900fcbbeb2cd0aff27a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-05-02.webp",
+          "alt": "L’assistante indique un couloir sur le plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8b9b55fd8c730091a90c3e44cf777e6d96d9a008c44ea99e4cf0c0ca55ea3b8f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-05-03.webp",
+          "alt": "Le physiothérapeute l’accueille dans une salle avec un tapis et une barre d’appui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b8a17de8c8bbd0f4fc1f0013b13271daf0e906323ebdcccecb6dfdf89c7ea444"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-specialistes-05-04.webp",
+          "alt": "L’adulte pose son sac sur le banc que le physiothérapeute lui indique.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ced8b2be6518a6a9a65e71a1447e9c718593ec3009f62aab1002908a0b85832f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-06",
+      "niveau": "A2",
+      "titre": "Choisir une monture chez l’opticien",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a1-a2/po.json",
+        "exercice": "tcf-a1a2-po-img-opticien"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a2/opticien.webp",
+          "alt": "Dans le magasin, une cliente essaie une monture devant un miroir pendant que l’opticien l’aide à choisir.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "4d7601bbbdaac0af79288864c042d542eb0cdb18bed04c8f6e7ec342d9261398"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-07",
+      "niveau": "A2",
+      "titre": "Faire ajuster un appareil auditif",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-specialistes-07.webp",
+          "alt": "Une audioprothésiste présente un petit appareil auditif à un homme assis près de son étui ouvert. Il montre son oreille et écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "96b4c2be8d4e55cde178faa286a764bbabedd8383cbde2307c89693f2674b1fd"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-08",
+      "niveau": "A2",
+      "titre": "Un premier rendez-vous chez la logopédiste",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-specialistes-08.webp",
+          "alt": "Une logopédiste et un jeune adulte sont assis face à face avec des cartes illustrées de gestes et d’objets. La logopédiste en montre une.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ae3a287352e8e0613e96f6c2acca13f2a8d115e7db2ae7b608900f443a08b767"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-09",
+      "niveau": "A2",
+      "titre": "Dire où une chaussure gêne chez le podologue",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-specialistes-09.webp",
+          "alt": "Un patient assis montre du doigt le côté de sa chaussure. Le podologue écoute, près d’un modèle simple du pied. Le geste reste visible et les deux pieds restent chaussés.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3068bade19d314fb6b876883facbe5226f36d1d851e704bf80cc89facdee5f28"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-specialistes-10",
+      "niveau": "A2",
+      "titre": "Parler de ses horaires de repas à une diététicienne",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-specialistes-10.webp",
+          "alt": "Une diététicienne et un jeune adulte comparent un agenda ouvert et des cartes illustrant trois repas, assis à une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "268e01e9e716536b8b48777067846497bb16953911cdd39dff1370ee974b9e89"
+        }
+      ]
+    }
+  ]
+}

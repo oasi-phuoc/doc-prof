@@ -90,6 +90,21 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-specialistes-09` · A2 | Dire où une chaussure gêne chez le podologue | Un patient assis montre du doigt le côté de sa chaussure. Le podologue écoute, près d’un modèle simple du pied. Le geste reste visible et les deux pieds restent chaussés | Indiquez le côté gênant et expliquez à quel moment vous le sentez. Demandez de reformuler la suite du rendez-vous. | — |
 | `ss-po-specialistes-10` · A2 | Parler de ses horaires de repas à une diététicienne | Une diététicienne et un jeune adulte comparent un agenda ouvert et des cartes illustrant trois repas, assis à une table | Comparez les horaires de deux journées fictives. Demandez comment préparer le prochain échange. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-specialistes-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Trouver le cabinet dentaire · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-specialistes-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-specialistes-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-specialistes-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-specialistes-01-04.webp) |
+| Faire examiner sa vue chez l’ophtalmologue · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-specialistes-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-specialistes-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-specialistes-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-specialistes-02-04.webp) |
+| Accompagner un enfant chez la pédiatre · A1 | [1](../../public/lib/images/tcf/po/a1/chez-le-pediatre-1.webp) · [2](../../public/lib/images/tcf/po/a1/chez-le-pediatre-2.webp) · [3](../../public/lib/images/tcf/po/a1/chez-le-pediatre-3.webp) · [4](../../public/lib/images/tcf/po/a1/chez-le-pediatre-4.webp) |
+| Rencontrer le médecin de famille du centre · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-specialistes-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-specialistes-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-specialistes-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-specialistes-04-04.webp) |
+| Se rendre à sa séance de physiothérapie · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-specialistes-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-specialistes-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-specialistes-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-specialistes-05-04.webp) |
+| Choisir une monture chez l’opticien · A2 | [1](../../public/lib/images/tcf/po/a2/opticien.webp) |
+| Faire ajuster un appareil auditif · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-specialistes-07.webp) |
+| Un premier rendez-vous chez la logopédiste · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-specialistes-08.webp) |
+| Dire où une chaussure gêne chez le podologue · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-specialistes-09.webp) |
+| Parler de ses horaires de repas à une diététicienne · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-specialistes-10.webp) |
+
 <a id="hygiene"></a>
 
 ## Hygiène corporelle
