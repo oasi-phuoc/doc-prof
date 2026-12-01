@@ -32,6 +32,14 @@ Pour **Symétrie à compléter**, le bouton **Télécharger le modèle élève (
 
 **Voir le geste en vidéo** apparaît lorsqu’une démonstration est disponible pour la fiche. Elle montre le matériel et les gestes dans l’ordre, avec une piste de sous-titres en français. Le lecteur permet de mettre en pause et de télécharger le fichier MP4. En mode Libre, la démonstration suit les étapes de la fiche d’origine.
 
+Les trois premières démonstrations sont des animations 3D originales. Chaque geste est montré en cours de réalisation.
+
+- Les doigts rabattent le papier et appuient le long du pli. [Tête de chien en origami](../../public/lib/videos/acm/tete-de-chien-en-origami.mp4)
+- Le pinceau trace la branche, puis le coton-tige dépose les fleurs. [Branche en fleurs au coton-tige](../../public/lib/videos/acm/branche-en-fleurs-au-coton-tige.mp4)
+- Les doigts lissent les deux couches croisées et démoulent la coque après séchage. [Petite coupelle décorative](../../public/lib/videos/acm/petite-coupelle-decorative.mp4)
+
+Renseigner `tutorialVideo.src` et `tutorialVideo.captions` dans la fiche une fois le MP4 et la piste française validés. Les fichiers sont dans `public/lib/videos/acm`.
+
 ## Sources d’inspiration
 
 - Pliages traditionnels et gobelet en papier. [Origami Guide](https://origami.guide/howto/origami-step-by-step/), [Japan Society](https://www.japansociety.org.uk/rsn/lessons/resources/RSN-Resources-OrigamiCup.pdf).

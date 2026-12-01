@@ -5,6 +5,10 @@
     "title": "Tête de chien en origami",
     "description": "Plie un carré pour former deux oreilles tombantes.",
     "minutes": 10,
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/tete-de-chien-en-origami.mp4",
+      "captions": "/lib/videos/acm/tete-de-chien-en-origami.vtt"
+    },
     "materials": [
       "1 carré de papier",
       "1 crayon ou 1 feutre"
@@ -1169,6 +1173,10 @@
     "title": "Branche en fleurs au coton-tige",
     "description": "Fais de petites fleurs avec des points de peinture.",
     "minutes": 20,
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/branche-en-fleurs-au-coton-tige.mp4",
+      "captions": "/lib/videos/acm/branche-en-fleurs-au-coton-tige.vtt"
+    },
     "materials": [
       "1 feuille un peu épaisse",
       "De la gouache",
@@ -29456,6 +29464,10 @@
     "description": "Moule une petite coupelle décorative en croisant deux couches de journal.",
     "minutes": 30,
     "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/petite-coupelle-decorative.mp4",
+      "captions": "/lib/videos/acm/petite-coupelle-decorative.vtt"
+    },
     "materials": [
       "Journal",
       "Colle à l’eau",
