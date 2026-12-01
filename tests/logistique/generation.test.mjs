@@ -2146,3 +2146,16 @@ test('le lot v086 distingue les catégories postales et sépare les recettes des
   assert.match(table.questions[1].answer, /5,35.*50/)
   assert.match(table.questions[2].answer, /50,91.*−CHF 44,65/)
 })
+
+test('le lot v087 conserve l’envoi du vase et la lettre de retour dans un seul cas', () => {
+  const units = validateHistoricalLot('v086', 'v087', 10)
+  const { table } = units.find(({ id }) => id.includes('pdf-0849-'))
+  assert.equal(table.supportOnce, true)
+  assert.equal(table.questions.length, 16)
+  assert.match(table.questions[3].answer, /non réservé/)
+  assert.match(table.questions[6].answer, /Sion à Vétroz.*Vétroz à Frauenfeld/)
+  assert.match(table.questions[9].answer, /voie 8.*étape 2/)
+  assert(table.questions[9].figure)
+  assert.match(table.questions[12].prompt, /CLRV/)
+  assert.match(table.questions[15].answer, /ruban adhésif.*Éviter la ficelle/)
+})
