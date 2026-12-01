@@ -2238,3 +2238,17 @@ test('le cas des produits frais v093 conserve le circuit du bac et les contrôle
   assert.match(questions[16].answer, /contact alimentaire/)
   assert(questions.every(({ assessment }) => assessment?.bloom))
 })
+
+test('le cas du garage v094 conserve les protections, le retour des bacs et l’analyse des chutes', () => {
+  const [unit] = validateHistoricalLot('v093', 'v094', 1)
+  const { table } = unit
+  const { questions } = table
+  assert.equal(table.supportOnce, true)
+  assert.equal(questions.length, 18)
+  assert.equal(questions.reduce((sum, { points }) => sum + points, 0), 29.5)
+  assert.match(questions[6].answer, /chocs.*barrière à l’humidité.*emballage ESD/)
+  assert.match(questions[10].answer, /Convention internationale pour la protection des végétaux/)
+  assert.match(questions[15].answer, /livre le bac.*nettoie/)
+  assert.match(questions[17].answer, /hauteur de chute.*masse.*surface.*orientation/)
+  assert(questions.every(({ assessment }) => assessment?.bloom))
+})
