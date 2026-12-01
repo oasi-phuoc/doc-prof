@@ -35,7 +35,8 @@ export function AcmActivityView({ activity, stepOffset = 0 }: { activity: AcmAct
       {stepOffset === 0 && (
         <div className="acm-materials">
           <h3>Matériel</h3>
-          <span className="acm-duration">Environ {activity.minutes} min</span>
+          <span className="acm-duration">Environ {activity.minutes} min{activity.drying && ' de travail'}</span>
+          {activity.drying && <p className="acm-drying"><strong>Séchage</strong> · {activity.drying}</p>}
           <ul>
             {activity.materials.map((material, index) => <li key={index}>{material}</li>)}
           </ul>

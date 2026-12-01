@@ -29447,5 +29447,1911 @@
         "alt": "Au dos, les deux liens changent d’angle et entraînent le bras et la jambe."
       }
     ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-coupelle-moulee",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Petite coupelle décorative moulée",
+    "description": "Moule une petite coupelle décorative en croisant deux couches de journal.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Journal",
+      "Colle à l’eau",
+      "Petit bol à parois lisses",
+      "Pochette de récupération"
+    ],
+    "steps": [
+      "Retourne un petit bol à parois lisses. Recouvre l’extérieur avec la pochette et rabats-la sous le bol.",
+      "Déchire des bandes de journal d’environ deux doigts de large. Prépare un peu de colle à l’eau.",
+      "Enduis une bande de colle et pose-la du dessus vers le bord. Fais chevaucher les bandes suivantes pour couvrir le bol.",
+      "Pose la deuxième couche dans un autre sens. Presse les bandes du centre vers les bords pour chasser l’air.",
+      "Laisse durcir à l’air. Quand le papier est sec et ferme, décolle doucement la coque et retire la pochette.",
+      "Retourne la coupelle. Laisse l’intérieur finir de sécher si nécessaire, puis vérifie que le bord est régulier."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-01.webp",
+        "alt": "Un bol renversé est recouvert d’une pochette débordante."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-02.webp",
+        "alt": "Plusieurs bandes sont prêtes à côté du bol et de la colle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-03.webp",
+        "alt": "Les premières bandes suivent la courbe du moule et laissent une zone de protection visible."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-04.webp",
+        "alt": "Des bandes qui font le tour croisent les bandes de la première couche."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-05.webp",
+        "alt": "La coque sèche se soulève au-dessus du moule protégé."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coupelle-moulee/etape-06.webp",
+        "alt": "La coupelle est debout et sa paroi intérieure est visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-plaque-relief-journal-froisse",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Plaque en relief de journal froissé",
+    "description": "Fais ressortir la forme d’une fleur avec du journal froissé sur un carton.",
+    "minutes": 25,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de boîte",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Dessine une forme large, comme une fleur à cinq pétales, au milieu du carton.",
+      "Froisse un morceau de journal. Aplatis-le et place-le à l’intérieur du contour.",
+      "Fixe le papier au carton avec quelques petits bouts de journal encollés. Commence aux extrémités des pétales.",
+      "Pose de petites bandes sur les raccords et lisse-les du relief vers le carton. Laisse apparaître la forme des pétales.",
+      "Laisse sécher à plat. Oriente le carton vers une lumière de côté pour mieux voir le relief."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-relief-journal-froisse/etape-01.webp",
+        "alt": "Un contour de fleur est tracé au crayon."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-relief-journal-froisse/etape-02.webp",
+        "alt": "Le papier froissé remplit la fleur en laissant le trait apparent par endroits."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-relief-journal-froisse/etape-03.webp",
+        "alt": "Des points de papier collé retiennent les bords du relief."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-relief-journal-froisse/etape-04.webp",
+        "alt": "Les bandes fines relient la fleur au support et suivent le contour."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-relief-journal-froisse/etape-05.webp",
+        "alt": "Le relief sec de la fleur est visible en vue basse grâce aux ombres."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-poisson-relief-carton",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Poisson en relief sur carton",
+    "description": "Donne du volume au corps d’un poisson et garde sa nageoire bien distincte.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de boîte",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un poisson de profil sur le carton. Fais un grand corps et une nageoire de queue bien visible.",
+      "Froisse du journal en boule, puis aplatis un côté. Place le volume au milieu du corps.",
+      "Fixe le ventre avec une première bande encollée. Fais descendre ses bouts sur le carton.",
+      "Croise les bandes autour du ventre. Presse bien leurs bords sur le carton en suivant la forme du poisson.",
+      "Laisse sécher à plat. Dessine un œil au crayon et regarde le poisson de biais."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poisson-relief-carton/etape-01.webp",
+        "alt": "Le corps du poisson et l’angle de sa queue sont dessinés."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poisson-relief-carton/etape-02.webp",
+        "alt": "Le ventre en papier froissé s’arrête avant la nageoire."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poisson-relief-carton/etape-03.webp",
+        "alt": "Une bande retient le ventre et la nageoire reste dégagée."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poisson-relief-carton/etape-04.webp",
+        "alt": "Les bandes moulent le ventre en relief et la queue reste plate."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poisson-relief-carton/etape-05.webp",
+        "alt": "Le ventre ressort et le contour de la queue est visible de côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-pomme-journal-froisse",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Pomme en boule de journal",
+    "description": "Façonne une pomme légère avec un petit creux au sommet et un fond plat.",
+    "minutes": 25,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Ruban adhésif en papier",
+      "Colle à l’eau",
+      "Chute de carton"
+    ],
+    "steps": [
+      "Froisse du journal en boule. Aplatis un côté sur le carton, puis tiens la forme avec un ruban de papier.",
+      "Appuie avec le pouce au sommet pour former un petit creux. Garde le bas à plat.",
+      "Colle des bandes étroites du sommet vers le bas. Fais chevaucher légèrement leurs bords.",
+      "Pose une seconde couche dans l’autre sens. Presse de petits morceaux autour du creux pour garder sa forme.",
+      "Laisse sécher. Pose la pomme sur son fond plat pour vérifier qu’elle tient. Tu peux ajouter une petite tige de papier roulé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pomme-journal-froisse/etape-01.webp",
+        "alt": "La boule de journal est maintenue par du ruban et repose sur une face aplatie."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pomme-journal-froisse/etape-02.webp",
+        "alt": "La flèche montre où creuser le sommet de la pomme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pomme-journal-froisse/etape-03.webp",
+        "alt": "Plusieurs bandes suivent la forme ronde jusqu’en bas."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pomme-journal-froisse/etape-04.webp",
+        "alt": "Les morceaux se croisent tout autour du creux."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pomme-journal-froisse/etape-05.webp",
+        "alt": "La pomme sèche tient sur sa base et porte une petite tige."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-cloche-moulee-gobelet",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Cloche moulée sur un gobelet",
+    "description": "Moule une cloche décorative sur un gobelet propre qui se démoule facilement.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Gobelet propre",
+      "Pochette de récupération",
+      "Journal",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Choisis un gobelet dont l’ouverture est plus large que le fond. Retourne-le et protège-le avec la pochette.",
+      "Prépare des bandes assez longues pour aller du fond du gobelet à sa grande ouverture.",
+      "Colle les bandes sur le dessus et la paroi, en descendant jusqu’au bord.",
+      "Croise de petites bandes sur la première couche. Rabats un dernier rang près du bord, en laissant l’ouverture libre.",
+      "Quand la coque est sèche, retire le gobelet et la pochette. Pose la cloche sur son ouverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-cloche-moulee-gobelet/etape-01.webp",
+        "alt": "Le gobelet est renversé et sa protection dépasse sous le bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-cloche-moulee-gobelet/etape-02.webp",
+        "alt": "Les bandes déchirées ont à peu près la hauteur du moule."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-cloche-moulee-gobelet/etape-03.webp",
+        "alt": "La première couche couvre le haut et presque toute la paroi."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-cloche-moulee-gobelet/etape-04.webp",
+        "alt": "Le rebord est épaissi par des bandes courtes qui font le tour."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-cloche-moulee-gobelet/etape-05.webp",
+        "alt": "La coque tient debout sur son bord, après démoulage."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-lune-plaque-crateres",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Plaque de lune avec cratères",
+    "description": "Fabrique un disque lunaire avec trois cratères qui gardent leur creux.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de boîte",
+      "Journal",
+      "Colle à l’eau",
+      "2 bouchons",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace et découpe un disque en carton. Marque trois emplacements de tailles différentes.",
+      "Roule trois anneaux de journal et pose chaque anneau sur son repère.",
+      "Fixe chaque anneau avec de petites bandes encollées. Rabats-les de chaque côté du bourrelet en gardant le centre vide.",
+      "Recouvre deux bouchons de papier sec. Utilise le bord qui convient pour lisser doucement l’intérieur des cratères et retire le bouchon aussitôt.",
+      "Laisse sécher à plat. Éclaire la lune de côté pour faire ressortir les trois creux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-plaque-crateres/etape-01.webp",
+        "alt": "Trois cercles sont repérés sur le disque."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-plaque-crateres/etape-02.webp",
+        "alt": "Trois rouleaux ronds entourent des creux de tailles différentes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-plaque-crateres/etape-03.webp",
+        "alt": "Les bandes suivent les bords de chaque cratère sans fermer son centre."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-plaque-crateres/etape-04.webp",
+        "alt": "Un bouchon protégé aide à égaliser le bord intérieur."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-plaque-crateres/etape-05.webp",
+        "alt": "Les reliefs font de petites ombres autour des cratères secs."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-nid-bandes-base-ronde",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Nid de bandes sur base ronde",
+    "description": "Assemble deux anneaux de papier pour construire un petit nid creux.",
+    "minutes": 30,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton rond",
+      "Journal",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Pose le carton rond sur la table. Il servira de fond au nid.",
+      "Roule du journal pour former un boudin. Courbe-le en anneau tout près du bord du disque.",
+      "Prépare un deuxième anneau un peu plus court. Pose-le sur le premier, vers l’intérieur.",
+      "Colle les deux anneaux avec de petites bandes qui passent de l’un à l’autre. Laisse le centre dégagé.",
+      "Laisse sécher en gardant le fond à plat. Vérifie que tu vois le fond et les deux rangées depuis le côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nid-bandes-base-ronde/etape-01.webp",
+        "alt": "Un disque de carton est posé à plat."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nid-bandes-base-ronde/etape-02.webp",
+        "alt": "Le premier anneau suit le bord du fond."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nid-bandes-base-ronde/etape-03.webp",
+        "alt": "L’anneau du haut est légèrement plus petit."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nid-bandes-base-ronde/etape-04.webp",
+        "alt": "Plusieurs bandes joignent les deux rangées sans remplir le nid."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nid-bandes-base-ronde/etape-05.webp",
+        "alt": "Le nid sec est ouvert et son fond reste visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-montagne-isolee",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Petite montagne isolée",
+    "description": "Monte une petite montagne en gardant un pied large et un sommet qui se tient.",
+    "minutes": 25,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Froisse le journal en un volume plus large en bas qu’en haut. Pose-le sur le carton et donne une pointe au sommet.",
+      "Encolle une première bande. Pars du sommet et plaque ses bouts vers la base.",
+      "Recouvre les autres pentes. Fais chevaucher les bandes et rabats leurs bouts sur le socle.",
+      "Colle de petits morceaux au sommet. Presse doucement pour adoucir la pointe.",
+      "Laisse sécher à plat. Regarde la montagne de biais et vérifie que son pied tient sur le socle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-montagne-isolee/etape-01.webp",
+        "alt": "La masse froissée a deux pentes visibles et un pied large."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-montagne-isolee/etape-02.webp",
+        "alt": "Une bande descend de chaque côté de la pointe vers le carton."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-montagne-isolee/etape-03.webp",
+        "alt": "Les bandes suivent les pentes sans les niveler."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-montagne-isolee/etape-04.webp",
+        "alt": "De courtes bandes épousent la partie la plus haute."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-montagne-isolee/etape-05.webp",
+        "alt": "La montagne sèche garde son volume, avec une base régulière."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-coquille-trois-nervures",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Coquille bombée à trois nervures",
+    "description": "Fabrique une coquille avec trois côtes en relief et des creux entre elles.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine une coquille évasée sur le carton et découpe son contour.",
+      "Roule trois petites tiges de journal. Pose-les en éventail, du côté étroit vers le côté large.",
+      "Fixe les tiges avec quelques petits morceaux encollés. Garde leur hauteur au milieu.",
+      "Colle des bandes fines entre les tiges. Presse dans les creux et ajuste les bandes au bord de la coquille.",
+      "Attends que le papier soit sec. Oriente la coquille vers une lumière de côté pour distinguer les trois côtes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquille-trois-nervures/etape-01.webp",
+        "alt": "Le contour de la coquille s’élargit en éventail."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquille-trois-nervures/etape-02.webp",
+        "alt": "Les trois rouleaux s’écartent en suivant la forme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquille-trois-nervures/etape-03.webp",
+        "alt": "Quelques bandes courtes retiennent chaque nervure contre le carton."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquille-trois-nervures/etape-04.webp",
+        "alt": "Les bandes tapissent les intervalles entre les nervures."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquille-trois-nervures/etape-05.webp",
+        "alt": "Trois nervures sèches font une ombre légère sur les creux."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-pendentif-carton-papier",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Pendentif large en carton et papier",
+    "description": "Réalise un grand pendentif décoratif en papier avec un trou qui reste dégagé.",
+    "minutes": 25,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Colle à l’eau",
+      "Perforatrice",
+      "Ficelle",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Découpe un disque ou un ovale de la taille de ta paume. Marque le haut du pendentif.",
+      "Perfore à l’endroit marqué. Laisse une marge de carton entre le trou et le bord.",
+      "Colle de petites bandes sur le bord extérieur. Approche du trou avec des morceaux plus étroits.",
+      "Lisse une couche mince sur chaque face. Garde le trou libre en repliant les bouts de papier à l’intérieur du bord.",
+      "Attends que la pièce soit bien sèche. Glisse la ficelle dans le trou et noue ses extrémités."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pendentif-carton-papier/etape-01.webp",
+        "alt": "La pièce est ronde avec un repère près du haut."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pendentif-carton-papier/etape-02.webp",
+        "alt": "Le trou est ouvert et entouré de carton."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pendentif-carton-papier/etape-03.webp",
+        "alt": "Des bandes recouvrent le bord et contournent le trou."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pendentif-carton-papier/etape-04.webp",
+        "alt": "La surface est lissée et le petit trou reste ouvert."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pendentif-carton-papier/etape-05.webp",
+        "alt": "Une boucle de ficelle traverse le pendentif sec."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-brique-aretes-douces",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Brique décorative à arêtes douces",
+    "description": "Habille une petite boîte pour obtenir une brique décorative aux angles arrondis.",
+    "minutes": 25,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Petite boîte de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Ruban de papier"
+    ],
+    "steps": [
+      "Ferme la boîte vide avec un bout de ruban. Pose-la à plat et repère ses coins.",
+      "Encolle une bande de journal et pose-la sur une grande face. Fais dépasser ses bouts sur les faces voisines.",
+      "Pose de petits morceaux de papier en travers des coins. Presse-les autour de l’angle.",
+      "Recouvre les autres faces. Lisse les arêtes avec une bande mince, puis laisse sécher avant de retourner la boîte.",
+      "Quand toutes les faces sont sèches, regarde la brique de biais. Deux faces et leur arête doivent se distinguer."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-brique-aretes-douces/etape-01.webp",
+        "alt": "La petite boîte rectangulaire est fermée."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-brique-aretes-douces/etape-02.webp",
+        "alt": "Des bandes passent sur le dessus et redescendent au bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-brique-aretes-douces/etape-03.webp",
+        "alt": "De petits raccords couvrent les coins de la boîte."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-brique-aretes-douces/etape-04.webp",
+        "alt": "La brique est recouverte et les arêtes sont adoucies."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-brique-aretes-douces/etape-05.webp",
+        "alt": "La brique sèche est montrée avec deux faces et les coins."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-pate-papier-tampon-texture",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Tampon de texture dans une pâte de papier",
+    "description": "Imprime des anneaux dans une fine couche de pâte de journal.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Journal",
+      "Eau",
+      "Colle à l’eau",
+      "Chute de carton",
+      "Rouleau de carton propre"
+    ],
+    "steps": [
+      "Déchire le journal en très petits morceaux. Humidifie-les, puis presse-les pour enlever l’excès d’eau.",
+      "Mélange le papier à un peu de colle à l’eau. La pâte doit se tenir quand tu la presses.",
+      "Étale une couche fine et régulière sur le carton. Garde une marge sèche sur les côtés.",
+      "Presse le bord du rouleau à trois endroits. Incline-le un peu à chaque essai et relève-le avant de recommencer.",
+      "Laisse sécher à plat. Regarde quelles empreintes restent les plus visibles à la lumière rasante."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pate-papier-tampon-texture/etape-01.webp",
+        "alt": "Des petits morceaux de journal légèrement humides sont réunis."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pate-papier-tampon-texture/etape-02.webp",
+        "alt": "Le mélange compact est prêt à étaler."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pate-papier-tampon-texture/etape-03.webp",
+        "alt": "Le carton porte une couche mince de pâte."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pate-papier-tampon-texture/etape-04.webp",
+        "alt": "Trois marques se dessinent, avec des anneaux plus ou moins ovales."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-pate-papier-tampon-texture/etape-05.webp",
+        "alt": "La plaque sèche montre les marques et l’espace entre elles."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-visage-relief-sans-moule",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Petit visage en relief sans moule",
+    "description": "Fais ressortir les joues et le nez d’un visage avec trois volumes de journal.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace un grand ovale sur le carton. Marque la place des deux joues et du nez.",
+      "Froisse deux boules de même taille. Aplatis-les et place-les aux positions des joues.",
+      "Courbe un petit rouleau de journal. Place-le entre les joues pour dessiner le nez.",
+      "Colle de fines bandes sur les bords de chaque relief. Remonte vers le sommet sans écraser les formes.",
+      "Laisse sécher à plat. Dessine quelques traits pour les yeux et la bouche si tu veux, puis regarde de biais."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-visage-relief-sans-moule/etape-01.webp",
+        "alt": "L’ovale donne la forme du visage et délimite les futures bosses."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-visage-relief-sans-moule/etape-02.webp",
+        "alt": "Deux masses basses sont posées côte à côte."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-visage-relief-sans-moule/etape-03.webp",
+        "alt": "Le nez est plus allongé que les deux joues."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-visage-relief-sans-moule/etape-04.webp",
+        "alt": "Le papier raccorde chaque relief au fond en gardant sa forme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-visage-relief-sans-moule/etape-05.webp",
+        "alt": "Les deux joues et le nez se distinguent par leur hauteur."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-etoile-pointes-souples",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Étoile plate aux pointes souples",
+    "description": "Recouvre une étoile de carton en gardant ses cinq pointes faciles à reconnaître.",
+    "minutes": 25,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Ciseaux",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace une étoile à cinq pointes. Garde les pointes assez larges pour y coller du papier.",
+      "Découpe l’étoile et arrondis très légèrement le bout de chaque pointe.",
+      "Pose une première bande encollée. Pars du milieu et avance vers une pointe.",
+      "Fais la même chose pour les autres pointes. Rabats les bouts au dos et lisse les plis avec les doigts.",
+      "Laisse sécher sur une surface plate et retourne la pièce quand la première face est sèche. Vérifie le contour."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-etoile-pointes-souples/etape-01.webp",
+        "alt": "L’étoile est tracée avec cinq pointes espacées."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-etoile-pointes-souples/etape-02.webp",
+        "alt": "Les petites courbes remplacent les bouts fragiles."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-etoile-pointes-souples/etape-03.webp",
+        "alt": "La première bande suit la forme d’une seule pointe."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-etoile-pointes-souples/etape-04.webp",
+        "alt": "Les cinq pointes sont couvertes et leur contour reste visible."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-etoile-pointes-souples/etape-05.webp",
+        "alt": "L’étoile sèche a cinq pointes bien formées."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-poule-ronde-crete-carton",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Poule ronde à crête de carton",
+    "description": "Construis une poule légère et laisse sa crête bien visible.",
+    "minutes": 30,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Carton fin",
+      "Colle à l’eau",
+      "Ruban adhésif en papier",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Froisse le journal pour faire un corps arrondi. Aplatis son dessous en le pressant sur la table.",
+      "Découpe une crête de carton avec une patte en bas. Fixe-la sur la petite boule de journal qui forme la tête.",
+      "Colle de petites bandes autour de la tête et au pied de la crête. Laisse les pointes dépasser.",
+      "Recouvre le corps et lisse les bandes. Laisse le dessus de la crête visible.",
+      "Laisse sécher. Vérifie de profil que la crête tient. Ajoute au besoin un petit bec et des yeux au crayon."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poule-ronde-crete-carton/etape-01.webp",
+        "alt": "Le corps arrondi tient sur un fond plat."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poule-ronde-crete-carton/etape-02.webp",
+        "alt": "La crête est fixée avec une petite patte, au-dessus du corps."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poule-ronde-crete-carton/etape-03.webp",
+        "alt": "Les bandes consolident la jonction entre les parties."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poule-ronde-crete-carton/etape-04.webp",
+        "alt": "Le corps est recouvert et la crête reste dégagée."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-poule-ronde-crete-carton/etape-05.webp",
+        "alt": "La poule sèche tient à plat et la crête reste dressée."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-galet-leger-deux-couches",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Galet léger à deux couches",
+    "description": "Fais un galet plat et léger en croisant deux couches de papier.",
+    "minutes": 25,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Ruban adhésif en papier",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Froisse plusieurs morceaux de journal. Serre-les en un ovale aplati et arrondis les bords.",
+      "Fixe le bord avec un ruban de papier. Lisse le ruban pour garder un profil mince.",
+      "Colle des bandes étroites en suivant le même sens. Rabats les bouts sur l’autre face.",
+      "Place une deuxième couche en tournant le sens des bandes d’un quart de tour. Lisse les bords.",
+      "Attends que le galet soit sec. Regarde-le de biais pour comparer son épaisseur au milieu et au bord."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-leger-deux-couches/etape-01.webp",
+        "alt": "Le papier serré forme un ovale bas."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-leger-deux-couches/etape-02.webp",
+        "alt": "Le ruban tient les plis le long du bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-leger-deux-couches/etape-03.webp",
+        "alt": "Les premières bandes descendent des côtés du galet."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-leger-deux-couches/etape-04.webp",
+        "alt": "Les bandes de dessus croisent celles de la première couche."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-leger-deux-couches/etape-05.webp",
+        "alt": "Le galet sec reste mince, avec des bords arrondis."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-mini-colline-sentier-creux",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Mini-colline et sentier en creux",
+    "description": "Dessine un sentier qui reste visible entre deux petites pentes.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de boîte",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace deux lignes courbes parallèles. Le passage entre elles sera le sentier.",
+      "Froisse deux longs rouleaux. Place-en un de chaque côté du sentier.",
+      "Fixe les rouleaux au carton avec du journal encollé. Arrête les bandes avant le chemin.",
+      "Colle une bande fine au fond du chemin. Lisse-la en suivant les courbes.",
+      "Laisse sécher à plat. Observe le chemin de biais pour vérifier que ses deux bouts sont ouverts."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-mini-colline-sentier-creux/etape-01.webp",
+        "alt": "Les deux traits dessinent un chemin continu sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-mini-colline-sentier-creux/etape-02.webp",
+        "alt": "Deux pentes bordent le chemin tracé."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-mini-colline-sentier-creux/etape-03.webp",
+        "alt": "Les versants sont recouverts et le passage reste creux."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-mini-colline-sentier-creux/etape-04.webp",
+        "alt": "Une bande continue souligne le tracé du chemin."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-mini-colline-sentier-creux/etape-05.webp",
+        "alt": "Le sentier traverse le relief sec entre les deux hauteurs."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-lune-croissante-socle",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Lune croissante sur socle rond",
+    "description": "Monte une lune en carton sur un socle assez large pour la faire tenir.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Dessine et découpe un croissant. Garde une languette sous la pointe du bas pour fixer la lune.",
+      "Découpe un socle rond. Pose la languette au milieu du socle et repère sa place.",
+      "Redresse le croissant. Fixe la languette avec du ruban sur le socle.",
+      "Colle de petites bandes sur les deux faces. Laisse les pointes fines et consolide le pied.",
+      "Laisse sécher. Pose le décor sur une surface plate et regarde si la lune tient toute seule."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-croissante-socle/etape-01.webp",
+        "alt": "Le croissant est découpé et sa languette est visible."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-croissante-socle/etape-02.webp",
+        "alt": "La languette repose bien à plat sur le socle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-croissante-socle/etape-03.webp",
+        "alt": "Le ruban maintient le croissant debout."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-croissante-socle/etape-04.webp",
+        "alt": "Les bandes épousent le croissant des deux côtés."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lune-croissante-socle/etape-05.webp",
+        "alt": "Le croissant sec tient sur le socle et sa courbe est bien visible."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-plaque-empreinte-feuille",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Plaque d’empreinte de feuille",
+    "description": "Garde l’empreinte d’une feuille et de ses nervures dans la pâte de papier.",
+    "minutes": 30,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Journal",
+      "Colle à l’eau",
+      "Eau",
+      "Carton",
+      "Feuille tombée avec des nervures visibles"
+    ],
+    "steps": [
+      "Humidifie de petits morceaux de journal. Presse-les, puis mélange-les avec un peu de colle.",
+      "Étale une couche fine sur le carton. Aplanis-la avant de poser la feuille.",
+      "Pose la feuille avec les nervures contre la pâte. Presse sur toute la surface sans faire glisser la feuille.",
+      "Soulève un bord et décolle la feuille doucement. Vérifie la trace du contour et de la nervure centrale.",
+      "Laisse sécher à plat. Éclaire le côté de la plaque pour observer les nervures imprimées."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-empreinte-feuille/etape-01.webp",
+        "alt": "Les morceaux encollés forment une pâte assez ferme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-empreinte-feuille/etape-02.webp",
+        "alt": "La pâte couvre le carton en laissant une petite marge."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-empreinte-feuille/etape-03.webp",
+        "alt": "La feuille repose sur la pâte humide, prête à imprimer son relief."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-empreinte-feuille/etape-04.webp",
+        "alt": "La feuille se soulève et l’empreinte reste sur la plaque."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-plaque-empreinte-feuille/etape-05.webp",
+        "alt": "La plaque sèche montre la forme de la feuille et ses nervures."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-galerie-trois-bosses",
+    "theme": "sculpture-en-papier-mache",
+    "level": "simple",
+    "title": "Galerie de trois petites bosses",
+    "description": "Compare trois bosses de tailles différentes sur une même plaque.",
+    "minutes": 25,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Marque trois centres espacés sur le carton. Laisse plus de place autour de la future grande bosse.",
+      "Froisse une petite, une moyenne et une grande boule. Aplatis leur dessous pour les poser facilement.",
+      "Pose les masses sur les centres. Colle-les avec quelques petits morceaux de papier encollés.",
+      "Couvre chaque bosse de petites bandes. Laisse du carton visible entre les bosses.",
+      "Laisse sécher à plat. Regarde de côté et compare les trois hauteurs."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galerie-trois-bosses/etape-01.webp",
+        "alt": "Trois centres et trois contours sont dessinés sur la base."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galerie-trois-bosses/etape-02.webp",
+        "alt": "Les trois masses sont séparées et n’ont pas la même hauteur."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galerie-trois-bosses/etape-03.webp",
+        "alt": "Les trois volumes sont fixés à leurs places."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galerie-trois-bosses/etape-04.webp",
+        "alt": "Les bandes se rabattent autour de chaque dôme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galerie-trois-bosses/etape-05.webp",
+        "alt": "Trois dômes secs sont séparés par des intervalles plats."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-animal-quatre-appuis",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Animal debout sur une armature de journal",
+    "description": "Équilibre un petit animal sur quatre pattes, puis renforce la jonction des morceaux.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Carton de récupération",
+      "Ruban adhésif en papier",
+      "Colle à l’eau",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Froisse du journal en un ovale pour former le corps. Serre-le assez pour qu’il garde sa forme.",
+      "Découpe quatre pattes dans le carton. Plie un petit pied en bas de chaque patte et fixe les pattes sous le corps avec du ruban.",
+      "Pose l’animal sur une table. Ajuste une patte à la fois pour que les quatre pieds touchent la surface.",
+      "Ajoute une petite boule pour la tête et un morceau plus petit pour le museau. Fixe-les sans décentrer le poids.",
+      "Renforce le cou et le départ des pattes avec de courtes bandes encollées.",
+      "Recouvre le reste du corps. Ajoute une queue légère en papier roulé et lisse les bandes autour des pattes.",
+      "Attends que toutes les faces soient sèches. Remets l’animal sur la table et contrôle ses quatre appuis."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-01.webp",
+        "alt": "Un ovale de papier froissé forme le corps."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-02.webp",
+        "alt": "Quatre pattes sont fixées avec un appui plat sous chacune."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-03.webp",
+        "alt": "Les quatre pieds reposent sur le même plan."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-04.webp",
+        "alt": "La tête et le museau sont montés au-dessus des pattes avant."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-05.webp",
+        "alt": "Les bandes font le tour des raccords et laissent les pattes séparées."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-06.webp",
+        "alt": "L’animal est recouvert, avec une queue et des oreilles bien dégagées."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-animal-quatre-appuis/etape-07.webp",
+        "alt": "L’animal sec est debout, avec quatre pieds posés à plat."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-vallee-relief-couches",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Relief de vallée en couches de journal",
+    "description": "Façonne deux versants autour d’une rivière en creux qui traverse toute la base.",
+    "minutes": 45,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le cours de la rivière d’un bord à l’autre du carton. Laisse assez d’espace entre les deux rives.",
+      "Fais deux reliefs de journal froissé. Pose-les de chaque côté en gardant une rive plus haute que l’autre.",
+      "Fixe les versants avec des bandes encollées. Rabats les bouts sur la base, le long des rives.",
+      "Lisse les raccords entre les hauteurs avec des morceaux plus fins. Garde des changements de pente visibles.",
+      "Recouvre le fond d’une couche très fine si tu veux. Fais glisser un doigt le long de la rivière pour vérifier la continuité du creux.",
+      "Laisse sécher à plat. Observe de biais et vérifie que les versants se détachent de la rivière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-01.webp",
+        "alt": "Deux traits souples dessinent le futur lit de la rivière."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-02.webp",
+        "alt": "Les masses de papier encadrent le passage."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-03.webp",
+        "alt": "Les bandes retiennent les versants sans traverser la rivière."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-04.webp",
+        "alt": "Les bandes se croisent sur les pentes et épousent les raccords."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-05.webp",
+        "alt": "Le lit de la rivière est visible d’un bout à l’autre."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vallee-relief-couches/etape-06.webp",
+        "alt": "La vallée sèche montre deux versants et un passage continu au milieu."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-coque-ovoide-deux-moities",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Coque ovoïde en deux moitiés assemblées",
+    "description": "Assemble deux demi-coques de même taille pour faire un œuf creux en papier.",
+    "minutes": 50,
+    "drying": "Trois séchages à l’air. Prévois 24 à 48 h par séchage, puis vérifie chaque raccord.",
+    "materials": [
+      "Petit bol lisse",
+      "Pochette récupérée",
+      "Journal",
+      "Colle à l’eau",
+      "Ruban de papier",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Protège le bol retourné avec la pochette. Couvre-le de deux couches croisées pour former la première moitié.",
+      "Laisse sécher, puis retire la première moitié. Prépare une deuxième coque sur le même bol pour retrouver le même bord.",
+      "Après séchage, rapproche les deux bords face à face. Coupe seulement les parties qui empêchent les bords de se rejoindre.",
+      "Ferme le volume et pose trois bouts de ruban espacés sur le raccord.",
+      "Recouvre la jonction de petites bandes croisées. Tourne le volume pour faire tout le tour.",
+      "Laisse sécher le raccord. Fais tourner le volume et vérifie que la jonction est solide et régulière."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-01.webp",
+        "alt": "Une première coque humide épouse le moule protégé."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-02.webp",
+        "alt": "Une demi-coque sèche est posée à côté de la deuxième, encore sur le moule."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-03.webp",
+        "alt": "Les deux moitiés ont des ouvertures de même taille."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-04.webp",
+        "alt": "Trois points maintiennent les moitiés dans le même axe."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-05.webp",
+        "alt": "Le raccord entre les deux coques est recouvert de bandes qui se chevauchent."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coque-ovoide-deux-moities/etape-06.webp",
+        "alt": "Le volume sec garde une ligne médiane peu marquée."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-galet-creux-ouverture",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Galet ouvert et cavité intérieure",
+    "description": "Fabrique une paroi légère autour d’un cœur en papier qu’on retire après séchage.",
+    "minutes": 50,
+    "drying": "Prévois 24 à 48 h par séchage. Vérifie que la pièce est ferme avant de reprendre.",
+    "materials": [
+      "Journal",
+      "Chute de carton",
+      "Colle à l’eau",
+      "Pochette souple récupérée"
+    ],
+    "steps": [
+      "Forme un galet en journal froissé et enveloppe-le dans la pochette. Marque la face qui restera ouverte.",
+      "Couvre la face bombée avec des bandes encollées. Laisse toute la face du dessous ouverte pour retirer le moule.",
+      "Pose plusieurs bandes courtes en U sur le bord. Garde l’ouverture large.",
+      "Attends que la coque soit sèche. Retourne-la. Resserre le cœur froissé et retire-le avec la pochette par l’ouverture.",
+      "Pose une dernière bande fine à l’intérieur du bord. Presse-la sans appuyer sur la paroi.",
+      "Laisse sécher cette bande. Éclaire de biais pour voir la paroi et le fond du creux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-01.webp",
+        "alt": "Le papier froissé sert de moule et la protection dépasse."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-02.webp",
+        "alt": "La coque couvre la partie bombée et s’arrête au bord de l’ouverture."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-03.webp",
+        "alt": "Le bord est épaissi avec de petites bandes qui l’enveloppent."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-04.webp",
+        "alt": "La coque est creuse et le cœur en journal est à côté."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-05.webp",
+        "alt": "Une bande suit l’intérieur et consolide le bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-galet-creux-ouverture/etape-06.webp",
+        "alt": "La cavité sèche et la paroi restent visibles de côté."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-arche-autoportante",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Petite arche autoportante",
+    "description": "Assemble deux arches identiques et habille le passage en gardant ses deux ouvertures libres.",
+    "minutes": 45,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Ruban adhésif en papier",
+      "Colle à l’eau",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace une arche sur le carton et découpe-la. Utilise-la pour tracer et découper une seconde forme identique.",
+      "Relie les deux faces avec de petites bandes de carton. Garde le même écart à droite et à gauche.",
+      "Courbe une bande fine à l’intérieur du passage. Fixe-la aux deux bords de l’ouverture.",
+      "Renforce le bas avec une bande encollée à chaque pied. Plie les bandes autour des raccords.",
+      "Recouvre les autres faces et lisse les bords de l’ouverture. Passe le doigt dans l’arche pour vérifier que le passage reste libre.",
+      "Laisse sécher sur les pieds. Regarde à hauteur du passage pour vérifier qu’il est entièrement dégagé."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-01.webp",
+        "alt": "Deux faces d’arche ont les mêmes pieds et la même ouverture."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-02.webp",
+        "alt": "Les faces se tiennent debout, parallèles grâce aux entretoises."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-03.webp",
+        "alt": "Le plafond du passage suit la courbe entre les deux faces."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-04.webp",
+        "alt": "Les pieds sont reliés aux parois par des bandes de papier."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-05.webp",
+        "alt": "La voûte est couverte et les deux entrées sont ouvertes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-arche-autoportante/etape-06.webp",
+        "alt": "L’arche sèche tient seule et une lumière traverse son ouverture."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-buste-imaginaire-socle",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Buste imaginaire à volume en retrait",
+    "description": "Monte un buste équilibré et ajoute de petits reliefs au nez et au menton.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Carton",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Fixe un volume large de journal froissé sur une base de carton. Ce volume forme les épaules.",
+      "Roule un morceau de journal pour le cou. Attache-le au milieu des épaules avec du ruban.",
+      "Fixe une boule ovale au-dessus du cou. Vérifie que le poids reste au-dessus du milieu de la base.",
+      "Ajoute deux petits volumes. Fais ressortir le nez devant le visage et place le menton sous la bouche.",
+      "Croise de petites bandes sur les jonctions du cou, du nez et du menton. Lisse-les en suivant leur forme.",
+      "Laisse sécher debout. Vérifie que le socle est stable et regarde de côté pour repérer les reliefs du visage."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-01.webp",
+        "alt": "Les épaules sont centrées sur un socle large."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-02.webp",
+        "alt": "Le cou est vertical et centré."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-03.webp",
+        "alt": "La tête est placée dans l’axe du socle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-04.webp",
+        "alt": "Le nez et le menton se distinguent sur le volume de la tête."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-05.webp",
+        "alt": "Les raccords sont consolidés et les reliefs gardent leur hauteur."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-buste-imaginaire-socle/etape-06.webp",
+        "alt": "Le buste sec tient debout sur ses épaules et son socle."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-champignon-pied-chapeau",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Champignon à pied et chapeau séparés",
+    "description": "Fabrique le pied et le chapeau séparément, puis relie-les par des languettes.",
+    "minutes": 45,
+    "drying": "Prévois 24 à 48 h par séchage. Vérifie que la pièce est ferme avant de reprendre.",
+    "materials": [
+      "Journal",
+      "Tube en carton",
+      "Petit bol lisse",
+      "Pochette récupérée",
+      "Colle à l’eau",
+      "Carton",
+      "Ruban adhésif",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Protège le petit bol retourné. Forme le chapeau en croisant deux couches de journal encollé sur le dessus.",
+      "Fixe le tube debout sur un socle rond. Habille le pied de fines bandes et garde le haut accessible.",
+      "Quand les deux pièces sont sèches, démoule le chapeau. Trouve le milieu de son intérieur.",
+      "Coupe de petites languettes au sommet du tube et plie-les vers l’extérieur. Place-les sous le milieu du chapeau.",
+      "Fixe le chapeau par-dessous. Colle de courtes bandes sur la jonction entre le pied et le chapeau.",
+      "Laisse sécher debout. Penche-toi pour voir la jonction sous le chapeau et vérifie que le socle reste stable."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-01.webp",
+        "alt": "Les bandes épousent le bol jusqu’au bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-02.webp",
+        "alt": "Le tube forme le pied et tient sur sa base."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-03.webp",
+        "alt": "Le pied et le chapeau creux sont séparés."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-04.webp",
+        "alt": "Les languettes ouvertes offrent plusieurs points d’appui."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-05.webp",
+        "alt": "Les petits raccords consolident le haut du pied."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-champignon-pied-chapeau/etape-06.webp",
+        "alt": "Le champignon sec tient avec son chapeau centré."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-coquillage-deux-valves",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Coquillage ouvert en deux valves",
+    "description": "Réalise deux coquilles nervurées et rassemble-les avec une charnière de papier.",
+    "minutes": 50,
+    "drying": "Prévois 24 à 48 h par séchage. Vérifie que la pièce est ferme avant de reprendre.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Colle à l’eau",
+      "Ruban adhésif en papier",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace deux formes identiques en éventail et découpe-les dans le carton. Garde un bord court pour la charnière.",
+      "Pose trois rouleaux de papier sur chaque forme. Oriente-les en éventail.",
+      "Colle de petites bandes entre les nervures. Presse dans les creux sans les remplir.",
+      "Laisse sécher les deux pièces. Rapproche leurs bords courts et fixe une charnière de papier au ruban.",
+      "Habille les bords intérieurs avec des bandes fines. Laisse la charnière souple et ouvre un peu le coquillage.",
+      "Laisse sécher entrouvert. Observe les reliefs et la jonction depuis le côté."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-01.webp",
+        "alt": "Deux gabarits de coquille ont le même bord arrière."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-02.webp",
+        "alt": "Trois nervures s’écartent du bord arrière sur chaque valve."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-03.webp",
+        "alt": "Les bandes relient les rouleaux et gardent les creux visibles."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-04.webp",
+        "alt": "Les deux valves sèches sont reliées au même bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-05.webp",
+        "alt": "La paroi intérieure est lissée et le pli reste libre."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-coquillage-deux-valves/etape-06.webp",
+        "alt": "Le coquillage sec laisse voir ses côtes et la charnière."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-architecture-trois-cubes-creuses",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Architecture de trois cubes creusés",
+    "description": "Assemble trois petites boîtes ouvertes pour créer une sculpture traversée par la lumière.",
+    "minutes": 50,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "3 petites boîtes en carton",
+      "Journal",
+      "Colle à l’eau",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Prépare deux ouvertures par boîte. Assemble des bandes de carton autour de chaque ouverture pour garder les bords solides.",
+      "Place les trois boîtes l’une derrière l’autre et décale-les un peu. Vérifie que leurs ouvertures se superposent en partie.",
+      "Relie les deux premières boîtes avec du ruban. Regarde à travers avant de fixer le dernier cube.",
+      "Renforce le joint et les bords des ouvertures avec des bandes de journal. Rabats les bouts autour des bords.",
+      "Relie le troisième cube et couvre son joint. Vérifie que le passage reste visible depuis l’entrée.",
+      "Laisse sécher. Oriente la sculpture vers une lumière de l’autre côté et regarde par l’ouverture."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-01.webp",
+        "alt": "Chaque cube est ouvert sur deux faces opposées."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-02.webp",
+        "alt": "Les trois cubes laissent un passage de lumière lorsqu’ils sont alignés de biais."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-03.webp",
+        "alt": "Le premier raccord est tenu en haut et sur le côté."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-04.webp",
+        "alt": "Les bandes épousent les raccords et laissent les ouvertures libres."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-05.webp",
+        "alt": "Le troisième cube prolonge le passage sans le fermer."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-architecture-trois-cubes-creuses/etape-06.webp",
+        "alt": "On voit la traversée des trois cadres jusque dans la dernière boîte."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-sommet-deux-pentes",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Sommet pointu et deux pentes sculptées",
+    "description": "Fais une arête qui sépare une pente courte d’une pente plus douce.",
+    "minutes": 45,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Ruban adhésif",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Froisse une masse de journal. Pose-la au milieu de la base en gardant assez de place sur les côtés.",
+      "Allonge un côté avec un boudin de papier et fixe-le au ruban. Ce côté descendra plus doucement.",
+      "Pince doucement le sommet pour former une arête. Suis-la du regard jusqu’aux deux bords.",
+      "Colle des bandes du sommet jusqu’aux pieds des pentes. Appuie de chaque côté de l’arête.",
+      "Lisse une face. Sur l’autre, garde des marques régulières en posant les bandes fines dans le même sens.",
+      "Laisse sécher sur le socle. Observe la sculpture de biais pour comparer les deux pentes."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-01.webp",
+        "alt": "Le premier volume monte au milieu de son socle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-02.webp",
+        "alt": "Un nouveau morceau étire l’une des pentes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-03.webp",
+        "alt": "Un repère montre où les deux versants se rejoignent."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-04.webp",
+        "alt": "Les bandes suivent l’arête et descendent sur les deux pentes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-05.webp",
+        "alt": "Un versant est lisse et l’autre porte des stries."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-sommet-deux-pentes/etape-06.webp",
+        "alt": "Les deux versants secs sont différents et l’arête se détache."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-terrain-relief-quatre-strates",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Relief en strates d’un terrain imaginaire",
+    "description": "Représente quatre hauteurs comme des marches de terrain autour d’un sommet.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le contour du terrain sur le carton. Dessine quatre courbes fermées, de la plus grande à la plus petite.",
+      "Monte la première couronne en journal froissé. Ferme-la et fixe-la le long du contour le plus large.",
+      "Ajoute le niveau suivant. Laisse une petite marche entre son bord et celui du premier niveau.",
+      "Monte les deux dernières hauteurs de la même façon. Essaie de garder des marches de hauteur voisine.",
+      "Colle de fines bandes sur les surfaces. Presse-les dans chaque angle pour garder les marches nettes.",
+      "Laisse sécher à plat. Regarde de biais et compte les quatre changements de hauteur."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-01.webp",
+        "alt": "Quatre lignes irrégulières s’emboîtent sur le carton."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-02.webp",
+        "alt": "Le premier niveau suit la ligne extérieure."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-03.webp",
+        "alt": "Deux couronnes superposées laissent une marche visible."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-04.webp",
+        "alt": "Quatre niveaux mènent progressivement au sommet."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-05.webp",
+        "alt": "Les bandes épousent les replats et les petits murs entre les niveaux."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-terrain-relief-quatre-strates/etape-06.webp",
+        "alt": "Les quatre niveaux sont visibles sur le terrain sec."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-oiseau-sur-perchoir",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Oiseau au perchoir fixé en équilibre",
+    "description": "Fais tenir un oiseau de papier sur son perchoir avec deux appuis bien fixés.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Carton de récupération",
+      "Papier roulé",
+      "Ruban adhésif",
+      "Colle à l’eau"
+    ],
+    "steps": [
+      "Monte un petit perchoir entre deux supports de carton. Appuie-le sur un socle assez large.",
+      "Froisse le corps en ovale. Place-le au-dessus du perchoir en le soutenant provisoirement avec une petite boîte.",
+      "Fixe deux pattes en carton sous le corps et rabats leur bout autour du perchoir. Tiens ces bouts au ruban.",
+      "Ajoute la tête, les ailes et une queue légère. Garde le corps équilibré au-dessus de ses pattes.",
+      "Colle des bandes courtes aux jonctions, puis couvre le reste de l’oiseau. Laisse la cale pendant le séchage.",
+      "Quand tout est dur et sec, retire la cale. Vérifie que l’oiseau tient par ses deux pattes et que le socle reste stable."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-01.webp",
+        "alt": "La barre repose sur deux cartons au-dessus du socle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-02.webp",
+        "alt": "La cale maintient le corps pendant le montage."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-03.webp",
+        "alt": "Les deux pattes rejoignent la barre et la cale reste en place."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-04.webp",
+        "alt": "Les nouvelles pièces sont montées autour du corps sans le déplacer."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-05.webp",
+        "alt": "Les raccords sont recouverts, notamment près des pattes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-oiseau-sur-perchoir/etape-06.webp",
+        "alt": "L’oiseau sec reste seul sur le perchoir."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-vague-volume-bord-releve",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Vague en volume avec bord relevé",
+    "description": "Courbe une lame de carton pour garder une ouverture sous la crête d’une vague.",
+    "minutes": 50,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Crayon",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Trace une ligne sur le socle pour le pied de la vague. Garde de la place devant pour le creux.",
+      "Courbe une bande de carton et fixe son bas sur la ligne à l’aide de deux pattes. Oriente le haut vers l’avant.",
+      "Ajoute du papier froissé aux extrémités pour soutenir la courbe. Laisse un passage vide au milieu.",
+      "Colle des bandes fines le long du bord du haut. Rabats leurs bouts sur les deux faces.",
+      "Ajoute des bandes qui traversent la lame du pied à la crête. Lisse-les sans pousser la courbe vers le bas.",
+      "Laisse sécher debout. Regarde de biais pour vérifier que le creux reste visible sous la crête."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-01.webp",
+        "alt": "La ligne repère la base de la vague."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-02.webp",
+        "alt": "La bande monte, puis se recourbe au-dessus du socle."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-03.webp",
+        "alt": "Les côtés soutiennent la forme et le dessous reste ouvert."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-04.webp",
+        "alt": "La crête est habillée de bandes courtes."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-05.webp",
+        "alt": "Les deux directions de papier solidifient la forme."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-vague-volume-bord-releve/etape-06.webp",
+        "alt": "La vague sèche avance au-dessus d’une ouverture."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-lampe-sculpture-ajouree",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Lampe sculptée en carton décoratif",
+    "description": "Monte une sculpture en forme de lampe avec un abat-jour ajouré.",
+    "minutes": 50,
+    "drying": "Prévois 24 à 48 h par séchage. Vérifie que la pièce est ferme avant de reprendre.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Ciseaux",
+      "Ruban adhésif"
+    ],
+    "steps": [
+      "Assemble un socle large et un tube de carton pour faire le pied. Redresse le tube au milieu du socle.",
+      "Découpe des bandes pour assembler un grand anneau et un anneau plus petit. Garde un bord intérieur bien net.",
+      "Relie les deux anneaux par trois bandes rigides. Laisse un espace libre entre chaque bande.",
+      "Recouvre les côtés en carton avec de petites bandes de journal. Replie les bouts autour des bords pour garder les jours ouverts.",
+      "Une fois l’abat-jour sec, fixe-le au pied par de petites pattes de carton. Vérifie que le pied est droit.",
+      "Laisse sécher les raccords. Regarde de côté pour compter les ouvertures et voir si le socle tient à plat."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-01.webp",
+        "alt": "Le pied droit est soutenu par une base large."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-02.webp",
+        "alt": "Deux anneaux ouverts forment les bords de l’abat-jour."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-03.webp",
+        "alt": "Trois montants relient les deux anneaux et laissent passer la lumière."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-04.webp",
+        "alt": "Les montants sont entourés de papier et les trois espaces restent libres."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-05.webp",
+        "alt": "Le haut est fixé au centre, avec les pattes près du pied."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-lampe-sculpture-ajouree/etape-06.webp",
+        "alt": "La sculpture décorative sèche tient sur le pied et ses jours sont visibles."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-nacelle-trois-liens",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Nacelle suspendue par trois liens",
+    "description": "Suspends une petite coque par trois liens pour garder son bord à l’horizontale.",
+    "minutes": 50,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Petit bol lisse",
+      "Pochette de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Ficelle",
+      "Perforatrice"
+    ],
+    "steps": [
+      "Protège le bol retourné et forme une première couche croisée. Appuie près du bord du bol pour que le papier le suive.",
+      "Pose une deuxième couche. Double le bord à trois emplacements régulièrement espacés.",
+      "Quand la coque est sèche, démoule-la. Perfore un trou dans chaque zone doublée, avec une marge autour.",
+      "Noues-y trois ficelles de même longueur. Garde une longueur libre pour ajuster leurs nœuds.",
+      "Réunis les trois bouts libres. Soulève un peu la coque et remonte ou descends un nœud si un côté penche.",
+      "Suspends la nacelle à faible hauteur pour la regarder. Vérifie de côté que le bord reste presque horizontal."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-01.webp",
+        "alt": "La première couche épouse le bol protégé."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-02.webp",
+        "alt": "Trois zones renforcées sont réparties autour de la coque."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-03.webp",
+        "alt": "Les trois trous se trouvent dans les parties épaisses."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-04.webp",
+        "alt": "Trois ficelles séparées tiennent à la coque."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-05.webp",
+        "alt": "Les fils se rejoignent au-dessus du centre de la coque."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-nacelle-trois-liens/etape-06.webp",
+        "alt": "La nacelle est stable et ses trois fils portent le même bord."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-masque-relief-creux-yeux",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Masque-relief sur une base de carton",
+    "description": "Monte le relief d’un masque décoratif en gardant les orbites creuses.",
+    "minutes": 50,
+    "drying": "Prévois 24 à 48 h par séchage. Vérifie que la pièce est ferme avant de reprendre.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace le contour du masque. Dessine les deux orbites et repère les pommettes sous les yeux.",
+      "Pose deux petits volumes de journal froissé sur les pommettes. Garde les orbites vides.",
+      "Fixe un rouleau plus étroit entre les yeux pour faire l’arête du nez.",
+      "Pose de fines bandes autour des volumes. Contourne les yeux et presse les bandes sur le carton.",
+      "Après un premier séchage, ajoute une couche mince au bord du masque. Refais sécher à plat.",
+      "Regarde le masque sec de biais. La lumière fait une ombre dans les deux creux."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-01.webp",
+        "alt": "Le masque et les contours des deux yeux sont tracés."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-02.webp",
+        "alt": "Les deux bosses sont placées sous les repères des yeux."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-03.webp",
+        "alt": "Le nez ressort entre les deux creux."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-04.webp",
+        "alt": "Les bandes suivent les reliefs sans combler les deux orbites."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-05.webp",
+        "alt": "Le bord est égalisé avec quelques bandes plus fines."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-masque-relief-creux-yeux/etape-06.webp",
+        "alt": "Le nez, les pommettes et les orbites restent distincts."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-tour-trois-anneaux-retrait",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Tour à trois anneaux en retrait",
+    "description": "Superpose trois anneaux et garde un petit rebord visible entre deux étages.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton fin",
+      "Journal",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Forme un anneau avec une bande large de carton. Ferme-le au ruban et fixe-le sur le socle.",
+      "Fabrique deux autres anneaux, chacun un peu plus petit. Pose-les à côté pour vérifier leurs tailles.",
+      "Fixe l’anneau moyen sur le grand, centré et un peu en retrait du bord.",
+      "Place un petit tube de carton au centre. Aligne le dernier anneau autour du tube et fixe-le.",
+      "Pose de fines bandes de journal sur les parois. Presse-les dans les angles pour garder les ressauts.",
+      "Laisse sécher debout. Observe de biais et vérifie que tous les étages tiennent au-dessus du même socle."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-01.webp",
+        "alt": "Le grand anneau est centré sur la base."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-02.webp",
+        "alt": "Trois tailles de carton se distinguent avant le montage."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-03.webp",
+        "alt": "Une marche sépare les deux premiers étages."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-04.webp",
+        "alt": "Les trois anneaux entourent le même axe."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-05.webp",
+        "alt": "Le papier épouse les tailles et chaque marche reste lisible."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-tour-trois-anneaux-retrait/etape-06.webp",
+        "alt": "La tour sèche montre ses trois anneaux et les changements de diamètre."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-livre-incline-socle",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Livre incliné sculpté sur un seul socle",
+    "description": "Sculpte un livre ouvert et garde la pliure lisible entre ses deux pans.",
+    "minutes": 50,
+    "drying": "24 à 48 h à l’air. Attends que le papier soit sec et ferme.",
+    "materials": [
+      "Carton récupéré",
+      "Journal",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Ciseaux"
+    ],
+    "steps": [
+      "Prépare deux panneaux rectangulaires de carton. Ils représentent les deux pans du livre.",
+      "Relie un bord de chaque panneau avec du ruban. Plie doucement le long de cette ligne.",
+      "Pose le livre sur un socle. Ajoute une cale large derrière le bord du haut pour garder le livre légèrement incliné.",
+      "Colle de fines bandes sur les bords. Superpose-les pour suggérer la tranche de plusieurs feuilles.",
+      "Lisse les deux surfaces. Suis la pliure centrale avec un doigt pour qu’elle reste marquée.",
+      "Laisse sécher sur le socle. Regarde de biais et vérifie que les deux surfaces restent lisibles."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-01.webp",
+        "alt": "Les deux cartons ont la même taille et sont disposés à plat."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-02.webp",
+        "alt": "La pliure centrale relie les deux pans."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-03.webp",
+        "alt": "Une cale arrière laisse le bas et le socle en appui."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-04.webp",
+        "alt": "Les bords épaissis dessinent les tranches des pages."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-05.webp",
+        "alt": "Le papier suit le pli qui sépare les pans."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-livre-incline-socle/etape-06.webp",
+        "alt": "Le livre sec présente deux pans inclinés et une pliure nette."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-colline-percee-petit-pont",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Colline percée et petit pont en relief",
+    "description": "Construis un petit passage traversant sous une colline et renforce le pont au-dessus.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Carton de récupération",
+      "Journal",
+      "Colle à l’eau",
+      "Ruban adhésif",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Découpe deux arcs en carton. Espace-les et aligne leurs ouvertures pour former les entrées du tunnel.",
+      "Fixe une traverse au-dessus des deux arcs. Laisse les pattes du pont s’appuyer sur le carton.",
+      "Appuie du papier froissé sur les côtés du tunnel. Donne une pente aux deux côtés sans remplir le passage.",
+      "Habille la colline avec des bandes encollées. Presse près des joints et garde les deux entrées ouvertes.",
+      "Renforce les deux bords du petit pont avec des bandes étroites. Souligne son trajet au-dessus du creux.",
+      "Laisse sécher à plat. Regarde à hauteur de l’entrée pour vérifier que la lumière traverse le tunnel."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-01.webp",
+        "alt": "Les deux arcs sont parallèles et assez écartés."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-02.webp",
+        "alt": "Une bande relie le haut de l’entrée à celui de la sortie."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-03.webp",
+        "alt": "Les pentes s’ajoutent de chaque côté de l’arche."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-04.webp",
+        "alt": "Les bandes couvrent la surface et contournent les deux arcs."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-05.webp",
+        "alt": "Deux fines bandes suivent les bords de la traverse."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-colline-percee-petit-pont/etape-06.webp",
+        "alt": "Le relief sec garde son arche et le petit pont au-dessus."
+      }
+    ]
+  },
+  {
+    "id": "acm-sculpture-en-papier-mache-rocher-arete-renforcee",
+    "theme": "sculpture-en-papier-mache",
+    "level": "avance",
+    "title": "Rocher au bord fragile renforcé par bandes",
+    "description": "Fais ressortir une arête de rocher et renforce son surplomb avec deux couches croisées.",
+    "minutes": 50,
+    "drying": "2 à 3 jours à l’air, selon l’épaisseur. Prolonge si le papier reste souple.",
+    "materials": [
+      "Journal",
+      "Carton de récupération",
+      "Ruban adhésif",
+      "Colle à l’eau",
+      "Ciseaux",
+      "Crayon"
+    ],
+    "steps": [
+      "Trace la silhouette de la base sur le carton. Garde un espace au bord pour rabattre les bandes.",
+      "Froisse le corps du rocher. Aplatis son pied et élargis-le pour qu’il tienne sur le carton.",
+      "Découpe une arête de carton. Glisse-la sous le surplomb et fixe-la au ruban.",
+      "Pose une première couche de bandes le long de l’arête. Rabats chaque bande sur ses deux faces.",
+      "Croise une seconde couche. Lisse les bandes de l’arête vers le pied sans arrondir le relief.",
+      "Laisse sécher debout. Regarde de biais et vérifie que le bord dépasse encore et que le socle est stable."
+    ],
+    "stepImages": [
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-01.webp",
+        "alt": "Le dessin repère le pied irrégulier du rocher."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-02.webp",
+        "alt": "Le rocher a un appui large sous sa partie haute."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-03.webp",
+        "alt": "Une petite pièce de carton donne une arête au-dessus du bord."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-04.webp",
+        "alt": "Les premières bandes longent l’arête et rejoignent la face du rocher."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-05.webp",
+        "alt": "Les nouvelles bandes traversent les précédentes et consolident la base."
+      },
+      {
+        "src": "/lib/images/acm/sculpture-en-papier-mache-rocher-arete-renforcee/etape-06.webp",
+        "alt": "Le rocher sec tient à plat et son arête reste visible."
+      }
+    ]
   }
 ]

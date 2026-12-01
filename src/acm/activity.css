@@ -22,6 +22,7 @@
   --app-font-scale: min(var(--sheet-font-scale, 1), 1);
 }
 .a5-half .acm-activity { --acm-photo-height: 175px; }
+.a5-half .acm-activity:has(.acm-drying) { --acm-photo-height: 146px; }
 
 .acm-materials {
   display: grid;
@@ -51,6 +52,12 @@
 .acm-duration {
   color: var(--acm-accent);
   font-weight: 700;
+  font-size: .8em;
+}
+
+.acm-drying {
+  grid-column: 1 / -1;
+  margin: 0;
   font-size: .8em;
 }
 
