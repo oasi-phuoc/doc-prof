@@ -36,6 +36,7 @@ Les démonstrations sont des animations originales au rendu peint semi-réaliste
 
 - Dans les 40 illusions optiques, les mains tracent les motifs, déplacent les gabarits et vérifient les longueurs ou les superpositions. [Illusions optiques](../../docs/acm/catalogues/illusions-optiques.md#vidéos)
 - Dans les 40 exercices de symétrie, les mains reportent les points de l’autre côté de l’axe, tracent la partie à compléter et comparent les deux côtés. [Symétrie à compléter](../../docs/acm/catalogues/symetrie-a-completer.md#vidéos)
+- Dans les 40 activités d’arts anciens, les démonstrations montrent comment placer les tesselles, imprimer un motif ou peindre et assembler les matériaux. [Arts anciens](../../docs/acm/catalogues/arts-anciens.md#vidéos)
 - Les doigts rabattent le papier et appuient le long du pli. [Tête de chien en origami](../../public/lib/videos/acm/tete-de-chien-en-origami.mp4)
 - Le pinceau trace la branche, puis le coton-tige dépose les fleurs. [Branche en fleurs au coton-tige](../../public/lib/videos/acm/branche-en-fleurs-au-coton-tige.mp4)
 - Les doigts lissent les deux couches croisées et démoulent la coque après séchage. [Petite coupelle décorative](../../public/lib/videos/acm/petite-coupelle-decorative.mp4)

@@ -16887,6 +16887,10 @@
   },
   {
     "id": "acm-arts-anciens-frise-vases-grecs",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-frise-vases-grecs.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-frise-vases-grecs.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Frise géométrique inspirée des vases grecs",
@@ -16930,6 +16934,10 @@
   },
   {
     "id": "acm-arts-anciens-rosace-tesselles",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-rosace-tesselles.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-rosace-tesselles.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Rosace de petits carrés inspirée des mosaïques romaines",
@@ -16974,6 +16982,10 @@
   },
   {
     "id": "acm-arts-anciens-main-en-reserve",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-main-en-reserve.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-main-en-reserve.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Main en réserve inspirée des parois préhistoriques",
@@ -17019,6 +17031,10 @@
   },
   {
     "id": "acm-arts-anciens-bison-art-parietal",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-bison-art-parietal.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-bison-art-parietal.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Bison au trait inspiré de l’art pariétal",
@@ -17061,6 +17077,10 @@
   },
   {
     "id": "acm-arts-anciens-empreinte-peigne",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-empreinte-peigne.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-empreinte-peigne.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Empreinte barbelée sur une réplique de pot",
@@ -17104,6 +17124,10 @@
   },
   {
     "id": "acm-arts-anciens-tablette-cuneiforme",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-tablette-cuneiforme.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-tablette-cuneiforme.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Tablette aux petits coins en argile simulée",
@@ -17145,6 +17169,10 @@
   },
   {
     "id": "acm-arts-anciens-disque-estampe",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-disque-estampe.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-disque-estampe.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Disque estampé sur pâte souple",
@@ -17187,6 +17215,10 @@
   },
   {
     "id": "acm-arts-anciens-profil-egypte",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-profil-egypte.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-profil-egypte.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Profil et pas inspirés des peintures égyptiennes",
@@ -17229,6 +17261,10 @@
   },
   {
     "id": "acm-arts-anciens-bandes-papyrus",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-bandes-papyrus.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-bandes-papyrus.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Support à bandes croisées inspiré du papyrus",
@@ -17273,6 +17309,10 @@
   },
   {
     "id": "acm-arts-anciens-cartouche-signes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-cartouche-signes.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-cartouche-signes.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Cartouche décoratif à signes inventés",
@@ -17315,6 +17355,10 @@
   },
   {
     "id": "acm-arts-anciens-poisson-figure-noire",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-poisson-figure-noire.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-poisson-figure-noire.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Poisson noir sur fond terre cuite",
@@ -17357,6 +17401,10 @@
   },
   {
     "id": "acm-arts-anciens-vague-tesselles",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-vague-tesselles.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-vague-tesselles.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Vague romaine en tesselles de carton",
@@ -17401,6 +17449,10 @@
   },
   {
     "id": "acm-arts-anciens-medaillon-frottage",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-medaillon-frottage.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-medaillon-frottage.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Médaillon de monnaie au frottage",
@@ -17443,6 +17495,10 @@
   },
   {
     "id": "acm-arts-anciens-bordure-manuscrit",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-bordure-manuscrit.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-bordure-manuscrit.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Bordure de manuscrit en points et feuilles",
@@ -17485,6 +17541,10 @@
   },
   {
     "id": "acm-arts-anciens-vitrail-feuille",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-vitrail-feuille.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-vitrail-feuille.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Vitrail de papier en trois couleurs",
@@ -17529,6 +17589,10 @@
   },
   {
     "id": "acm-arts-anciens-etoile-quatre-branches",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-etoile-quatre-branches.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-etoile-quatre-branches.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Motif de carreau à étoile à quatre branches",
@@ -17571,6 +17635,10 @@
   },
   {
     "id": "acm-arts-anciens-bambou-pinceau",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-bambou-pinceau.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-bambou-pinceau.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Bambou à l’encre en pressions de pinceau",
@@ -17613,6 +17681,10 @@
   },
   {
     "id": "acm-arts-anciens-frise-textile-andin",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-frise-textile-andin.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-frise-textile-andin.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Bordure en escaliers inspirée de textiles andins",
@@ -17655,6 +17727,10 @@
   },
   {
     "id": "acm-arts-anciens-tampon-feuille-carton",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-tampon-feuille-carton.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-tampon-feuille-carton.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Tampon de carton à motif végétal",
@@ -17701,6 +17777,10 @@
   },
   {
     "id": "acm-arts-anciens-arche-voussoirs",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-arche-voussoirs.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-arche-voussoirs.vtt"
+    },
     "theme": "arts-anciens",
     "level": "simple",
     "title": "Arche de papier et voussoirs rayonnants",
@@ -17744,6 +17824,10 @@
   },
   {
     "id": "acm-arts-anciens-lettrine-vegetale",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-lettrine-vegetale.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-lettrine-vegetale.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Lettre enluminée à bordure végétale",
@@ -17797,6 +17881,10 @@
   },
   {
     "id": "acm-arts-anciens-profil-bas-relief",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-profil-bas-relief.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-profil-bas-relief.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Relief de profil inspiré des frises antiques",
@@ -17846,6 +17934,10 @@
   },
   {
     "id": "acm-arts-anciens-vase-figure-rouge",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-vase-figure-rouge.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-vase-figure-rouge.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Vase peint en réserve à figure rouge",
@@ -17894,6 +17986,10 @@
   },
   {
     "id": "acm-arts-anciens-frise-sur-cylindre",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-frise-sur-cylindre.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-frise-sur-cylindre.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Décor d’un vase développé en bande",
@@ -17943,6 +18039,10 @@
   },
   {
     "id": "acm-arts-anciens-oiseau-mosaique",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-oiseau-mosaique.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-oiseau-mosaique.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Modèle de mosaïque en rangées qui épousent le motif",
@@ -17992,6 +18092,10 @@
   },
   {
     "id": "acm-arts-anciens-panneau-faux-marbre",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-panneau-faux-marbre.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-panneau-faux-marbre.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Panneau mural peint en fausses dalles",
@@ -18041,6 +18145,10 @@
   },
   {
     "id": "acm-arts-anciens-frise-fragments",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-frise-fragments.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-frise-fragments.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Fragment de frise reconstitué par raccords",
@@ -18090,6 +18198,10 @@
   },
   {
     "id": "acm-arts-anciens-gravure-frottage",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-gravure-frottage.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-gravure-frottage.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Plaque gravée dans un carton tendre",
@@ -18138,6 +18250,10 @@
   },
   {
     "id": "acm-arts-anciens-textile-losanges-comptes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-textile-losanges-comptes.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-textile-losanges-comptes.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Tissu de papier à motifs en losanges comptés",
@@ -18187,6 +18303,10 @@
   },
   {
     "id": "acm-arts-anciens-entrelacs-manuscrit",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-entrelacs-manuscrit.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-entrelacs-manuscrit.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Entrelacs de manuscrit avec passages alternés",
@@ -18235,6 +18355,10 @@
   },
   {
     "id": "acm-arts-anciens-pavement-octogones",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-pavement-octogones.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-pavement-octogones.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Pavement de carreaux à octogones et carrés",
@@ -18283,6 +18407,10 @@
   },
   {
     "id": "acm-arts-anciens-etoile-deux-carres",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-etoile-deux-carres.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-etoile-deux-carres.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Étoile sur grille de deux carrés tournés",
@@ -18332,6 +18460,10 @@
   },
   {
     "id": "acm-arts-anciens-sceau-cylindre",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-sceau-cylindre.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-sceau-cylindre.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Frise estampée sur bande de pâte",
@@ -18380,6 +18512,10 @@
   },
   {
     "id": "acm-arts-anciens-ruelle-bas-relief",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-ruelle-bas-relief.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-ruelle-bas-relief.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Relief de ruelle en cartons superposés",
@@ -18430,6 +18566,10 @@
   },
   {
     "id": "acm-arts-anciens-impression-barque",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-impression-barque.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-impression-barque.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Affiche au trait inspirée de l’impression sur bois",
@@ -18481,6 +18621,10 @@
   },
   {
     "id": "acm-arts-anciens-rouleau-vallee-brume",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-rouleau-vallee-brume.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-rouleau-vallee-brume.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Rouleau illustré en trois distances",
@@ -18530,6 +18674,10 @@
   },
   {
     "id": "acm-arts-anciens-registres-egyptiens",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-registres-egyptiens.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-registres-egyptiens.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Profil et légende sur deux registres",
@@ -18578,6 +18726,10 @@
   },
   {
     "id": "acm-arts-anciens-chapiteau-volutes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-chapiteau-volutes.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-chapiteau-volutes.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Chapiteau dessiné avec volutes en miroir",
@@ -18626,6 +18778,10 @@
   },
   {
     "id": "acm-arts-anciens-arcade-peinte",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-arcade-peinte.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-arcade-peinte.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Poteaux et faux joints d’une arcade peinte",
@@ -18675,6 +18831,10 @@
   },
   {
     "id": "acm-arts-anciens-engobe-reserve",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/arts-anciens-engobe-reserve.mp4",
+      "captions": "/lib/videos/acm/arts-anciens-engobe-reserve.vtt"
+    },
     "theme": "arts-anciens",
     "level": "avance",
     "title": "Carreau à engobe simulé et motif en réserve",

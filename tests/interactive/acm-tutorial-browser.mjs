@@ -8,6 +8,8 @@ const samples = [
   { id: 'acm-illusions-optiques-main-relief', motion: [3.11, 3.54, 4.21], cues: 13 },
   { id: 'acm-symetrie-a-completer-renard-quadrillage', motion: [5.19, 5.42, 5.88], cues: 6 },
   { id: 'acm-symetrie-a-completer-pont-axe-oblique', motion: [5.08, 5.44, 5.97], cues: 7 },
+  { id: 'acm-arts-anciens-frise-vases-grecs', motion: [2.64, 3.10, 3.53], cues: 6 },
+  { id: 'acm-arts-anciens-frise-sur-cylindre', motion: [2.12, 2.56, 3.01], cues: 6 },
   { id: 'acm-origami-chien', motion: [3.42, 4.07, 4.71], cues: 7 },
   { id: 'acm-sculpture-en-papier-mache-coupelle-moulee', motion: [6.23, 6.81, 7.23], cues: 6 },
   { id: 'acm-peinture-branche-fleurie', motion: [3.14, 4.05, 4.97], cues: 7 },

@@ -1,0 +1,27 @@
+WEBVTT
+
+00:00:01.041 --> 00:00:09.875
+Trace une grille de carrés de même taille.
+
+00:00:09.875 --> 00:00:12.958
+Sur le carré du milieu, marque la même
+distance de chaque coin. Relie les marques
+
+00:00:12.958 --> 00:00:16.000
+pour couper les angles.
+
+00:00:16.000 --> 00:00:24.833
+Reproduis l’octogone dans les carrés voisins.
+Garde le même écart aux coins.
+
+00:00:24.833 --> 00:00:31.083
+Dessine les petits carrés de liaison entre les
+grands octogones.
+
+00:00:31.083 --> 00:00:39.916
+Colorie les formes avec trois tons. Laisse des
+joints clairs.
+
+00:00:39.916 --> 00:00:43.958
+Vérifie que les joints suivent un trajet
+continu entre les formes.
