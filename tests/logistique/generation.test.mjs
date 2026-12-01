@@ -1062,7 +1062,7 @@ test('les formats de comparaison, classement et ordre conservent les données et
     assert(validLogistiqueExerciseTable(unit.table), unit.id)
     for (const diploma of unit.approvedFor) {
       const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation }
-      const draw = generateLogistique(page, 23)
+      const draw = generateLogistique(page, 23, [unit])
       assert.equal(draw.bankQuestionCap, 1, unit.id)
       assert.deepEqual(draw.items[0].logistiqueTable, unit.table)
       assert(validLogistiquePages([{ ...page, libreItems: draw.items }]))
@@ -1079,7 +1079,7 @@ test('les choix multiples et les verdicts restent exacts dans le tirage et dans 
     const presentation = unit.choice.kind === 'multiple' ? 'qcm-multiple' : 'vrai-faux'
     for (const diploma of ['CFC', 'AFP']) {
       const page = { ...config(diploma, unit.module, 'verification'), logistiquePresentation: presentation }
-      const result = generateLogistique(page, 43)
+      const result = generateLogistique(page, 43, [unit])
       assert.equal(result.bankQuestionCap, Number(unit.approvedFor.includes(diploma)))
       if (!result.bankQuestionCap) continue
       const [item] = result.items
@@ -2085,4 +2085,18 @@ test('le lot v082 distingue les sites postaux, ferroviaires et aéroportuaires e
   assert.match(lookup('0502').answer, /Bâle-Mulhouse se trouve en France/)
   assert.match(lookup('0534').answer, /dernier entré, premier sorti/)
   assert.match(lookup('0556').answer, /même couloir/)
+})
+
+test('le lot v083 garde les huit mouvements de stock et les soldes dans l’ordre', () => {
+  const units = validateHistoricalLot('v082', 'v083', 36)
+  const lookup = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.match(lookup('0563').answer, /1,69 m.*Quatre niveaux/)
+  assert.match(lookup('0578').answer, /dernier entré, premier sorti/)
+  const { table } = lookup('0595')
+  assert.equal(table.presentation, 'cas-mixte')
+  assert.equal(table.supportOnce, true)
+  assert.equal(table.questions.length, 8)
+  assert.match(table.questions[0].answer, /5 000 · 0.*\nSoldes : 0 · 5 000 · 0 · 25 000 · 30 000/)
+  assert.match(table.questions[4].answer, /0 · 5 250.*\nSoldes : 0 · 0 · 0 · 20 550 · 20 550/)
+  assert.match(table.questions[7].answer, /0 · 3 000.*\nSoldes : 0 · 10 000 · 0 · 10 050 · 20 050/)
 })
