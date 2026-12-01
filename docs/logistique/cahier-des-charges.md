@@ -405,14 +405,23 @@ Exemple : « Vous commencez votre journée chez EnterSite. Une livraison est att
 | Évaluer | Choisir un fournisseur à partir de critères donnés et justifier la décision. |
 | Créer | Concevoir un plan de préparation qui répond à plusieurs contraintes. |
 
-| Travail attendu | Barème proposé |
-|---|---|
-| Citer des éléments du cours | **0,5 point par élément correct et distinct.** Par exemple, quatre éléments valent 2 points. Le corrigé indique les variantes acceptables. |
-| Donner une définition | **1 point** pour le sens attendu, avec les formulations équivalentes prévues au corrigé. |
-| Réfléchir et justifier une conclusion ou un choix | **2 points** par défaut, dont 1 point pour la conclusion ou le choix et 1 point pour l’argument pertinent. Adapter les critères à la tâche. |
-| Résoudre un calcul courant | **2 points** par défaut, dont 1 point pour la démarche et le développement et 1 point pour le résultat, avec l’unité et l’arrondi lorsque l’énoncé les demande. Évaluer les deux critères séparément. |
+Le barème se construit à partir des éléments que l’élève doit montrer dans sa réponse. Deux questions du même niveau de Bloom peuvent avoir des totaux différents. Pour une même compétence et les mêmes exigences, une reformulation FALC conserve le barème.
 
-Pour un exercice plus complexe, détailler les éléments, étapes ou critères qui justifient un barème différent. Le corrigé indique les critères, les points partiels et les variantes acceptables. La somme des points partiels correspond exactement au total annoncé. L’élève voit le total par question selon les réglages existants. L’enseignant peut modifier ou verrouiller les points d’une question. Une redistribution vers un total cible s’applique aux points modifiables par demi-point, avec contrôle de faisabilité et de cohérence du corrigé. Les modifications manuelles restent enregistrées lors du remplacement d’un autre item.
+| Travail attendu | Barème de référence | Crédit partiel |
+|---|---:|---|
+| Reconnaître une réponse, associer ou compléter des éléments indépendants | **0,5 point par réponse attendue** | Attribuer les points par réponse. Si un QCM à choix multiples donne du crédit partiel, préciser la règle de notation dans la consigne. |
+| Citer des éléments du cours | **0,5 point par élément correct et distinct** | Accepter les formulations équivalentes. Compter une répétition une seule fois. |
+| Donner une définition | **1 point** | Si deux idées essentielles peuvent être évaluées séparément, prévoir 0,5 point pour chacune. Accepter les reformulations qui gardent le sens attendu. |
+| Expliquer une cause, un effet ou une différence | **2 points** | Attribuer 1 point au fait pertinent et 1 point au lien expliqué. |
+| Tirer et justifier une conclusion ou un choix | **2 points** pour une réponse courte, **3 à 4 points** pour une analyse à plusieurs critères | Prévoir 1 point pour la conclusion ou le choix et 1 point pour sa justification. Ajouter des points si la consigne évalue aussi une comparaison, une contrainte ou un contrôle concret. |
+| Résoudre un calcul courant | **2 points** | Attribuer 1 point à la démarche visible et 1 point au résultat. Si l’unité est évaluée séparément, répartir ce dernier point entre la valeur et l’unité à raison de 0,5 point chacune. |
+| Résoudre un calcul à plusieurs étapes ou avec interprétation | **3 à 5 points** | Répartir les points entre les étapes significatives, le résultat et, si elle est demandée, son interprétation. |
+
+**Règles de correction.** Accepter toute méthode mathématiquement valide. Une erreur de calcul laisse le crédit de la démarche correcte. Si une valeur erronée est réutilisée, attribuer le crédit de l’étape suivante lorsque le raisonnement est cohérent avec cette valeur. Une question qui demande une justification doit le dire dans sa consigne. Dans un cas suivi, additionner les points des sous-questions. Une synthèse reçoit ses propres points si la consigne la demande et que le corrigé précise ce qu’elle évalue.
+
+Avec 56 pièces reçues et 5 bloquées, le calcul du stock disponible vaut 2 points. Soustraire les pièces bloquées des pièces reçues vaut 1 point et obtenir 51 pièces vaut 1 point. L’élève qui pose correctement 56 − 5 et obtient 52 pièces reçoit le point de démarche.
+
+Le corrigé indique les critères, les points partiels et les variantes acceptables. La somme des points partiels correspond exactement au total annoncé. L’élève voit le total par question selon les réglages existants. L’enseignant peut modifier ou verrouiller les points d’une question. Une redistribution vers un total cible s’applique aux points modifiables par demi-point, avec contrôle de faisabilité et de cohérence du corrigé. Les modifications manuelles restent enregistrées lors du remplacement d’un autre item.
 
 #### 3.11.4 Durée et équilibre pédagogique
 
@@ -1725,7 +1734,7 @@ Exécuter les tests sur les deux diplômes avec des fixtures approuvées, puis s
 | EV9-T05 | Modifier une donnée partagée ; mettre à jour les références, résultats et corrigés dépendants ; détecter annexe manquante, incohérence et impossibilité de recalcul. |
 | EV9-T06 | Protéger un passage reformulé et une question ; régénération compatible les préserve ; conflit explicite si la modification exige de les réécrire. |
 | EV9-T07 | Annuler/rétablir une adaptation de scénario restaure en une opération passages, données, corrigés et barèmes affectés. |
-| EV9-T08 | Vérifier les métadonnées Bloom distinctes de la difficulté, les points proposés modifiables, le total et les sous-totaux exacts, les critères de correction et protections. |
+| EV9-T08 | Vérifier que Bloom et difficulté sont renseignés séparément, que les barèmes sont modifiables ou verrouillables et que les sous-totaux correspondent aux critères. Contrôler les six B à 3 points, la démarche notée séparément du résultat dans un calcul et le total obtenu par addition des sous-questions d’un cas. |
 | EV9-T09 | Cible de points impossible avec des points verrouillés : écart visible, aucune redistribution silencieuse. |
 | EV9-T10 | Vérifier le temps estimé : lecture commune comptée une fois, temps d'items et marge, recalcul après remplacement, durée cible impossible signalée. |
 | EV9-T11 | Bilan enseignant exact par module, format, objectif et Bloom ; couverture et états de correction lisibles ; pas de métadonnées de correction sur la fiche élève. |
