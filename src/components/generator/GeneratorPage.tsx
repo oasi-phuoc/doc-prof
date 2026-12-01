@@ -56,7 +56,7 @@ import {
 import {
   sheetTotalPoints as computeSheetTotalPoints,
   topicsForDomain,
-  typeChoicesForBlock,
+  typeMenuChoicesForBlock,
 } from '@/components/generator/generator-derived'
 import { deriveBlockContext } from '@/components/generator/generator-block-context'
 import { useQuestionsOverflow } from '@/components/generator/useQuestionsOverflow'
@@ -384,7 +384,7 @@ export function GeneratorPage({
     id: arithmeticActivityId(activeBlock, seed, pageIndex, safeBlockIndex, reservedActivityIds, editableHalf),
   } : undefined
   const available = topicsForDomain(activePage.domain, activeBlock.exerciseType)
-  const typeChoices = typeChoicesForBlock(activePage.domain, activeBlock)
+  const typeChoices = typeMenuChoicesForBlock(activePage.domain, activeBlock)
   const firstExerciseNo = exerciseStartIndex(pages, pageIndex)
   const sheetTotalPoints = useMemo(
     () => computeSheetTotalPoints(previewWorksheets, pointsPerQuestion),

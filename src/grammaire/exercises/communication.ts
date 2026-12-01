@@ -94,6 +94,11 @@ export function hasGrammarCommunication(subId: string, kindId: string): boolean 
   return isCommunicationKind(kindId) && GRAM_COMMUNICATION_GROUPS.some((group) => group.subId === subId)
 }
 
+export function grammarCommunicationSupports(subId: string, kindId: CommunicationKind) {
+  if (isOralVisualKind(kindId)) return oralVisualScenes[subId] ?? []
+  return GRAM_COMMUNICATION_GROUPS.find((group) => group.subId === subId)?.variants ?? []
+}
+
 export function isGrammarOralVisualType(typeId: string): boolean {
   const parsed = parseGramExerciseType(typeId)
   return Boolean(parsed && isOralVisualKind(parsed.kindId) && hasGrammarCommunication(parsed.subId, parsed.kindId))
@@ -115,11 +120,13 @@ export function buildGrammarCommunication(opts: {
   typeId: string
   rng: Rng
   count: number
+  supportId?: string
 }): TcfExercise | undefined {
   if (isOralVisualKind(opts.kindId)) {
     const scenes = oralVisualScenes[opts.subId]
     if (!scenes?.length) return undefined
-    const scene = pick(opts.rng, scenes)
+    const scene = opts.supportId ? scenes.find(({ id }) => id === opts.supportId) : pick(opts.rng, scenes)
+    if (!scene) return undefined
     const sequence = opts.kindId === 'communication-po-sequence'
     return {
       id: `gram-${opts.typeId}-${scene.id}`,
@@ -139,10 +146,12 @@ export function buildGrammarCommunication(opts: {
   }
   const group = GRAM_COMMUNICATION_GROUPS.find((candidate) => candidate.subId === opts.subId)
   if (!group) return undefined
-  const variant = pick(opts.rng, group.variants)
+  const variant = opts.supportId ? group.variants.find(({ id }) => id === opts.supportId) : pick(opts.rng, group.variants)
+  if (!variant) return undefined
   const id = `gram-${opts.typeId}-${variant.id}`
   if (opts.kindId === 'communication-ce') {
-    const questions: TcfQuestion[] = variant.questions.slice(0, Math.max(1, opts.count)).map((row) => ({
+    const selected = opts.supportId ? variant.questions : variant.questions.slice(0, Math.max(1, opts.count))
+    const questions: TcfQuestion[] = selected.map((row) => ({
       enonce: row.enonce,
       type_reponse: 'qcm_texte',
       melanger: true,

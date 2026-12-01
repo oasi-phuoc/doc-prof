@@ -366,7 +366,7 @@ export function QuestionsColumnsFields(props: QuestionsColumnsFieldsProps) {
                 <option value="falc">FALC</option>
               </SelectBox>}
               {mathAssessment === 'standard' || !supportsActivityQuestionCount(activeBlock.exerciseType, questionMin, maxQuestions) ||
-              activeBlock.grammarPresentation==='document-set' || grammarAudioOnly || isPhraseChart ||
+              activeBlock.grammarPresentation==='document-set' || activeBlock.grammarSupportId || grammarAudioOnly || isPhraseChart ||
               (canChooseGrammarStatements && (libreMode || activeBlock.grammarCoStatementSelection)) ||
               isVocabLearn ||
               isGramTheory ||

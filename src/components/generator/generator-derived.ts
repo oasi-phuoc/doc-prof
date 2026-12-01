@@ -50,6 +50,7 @@ import {
 } from '@/grammaire/exercises'
 import { GRAM_EXERCISE_KINDS } from '@/grammaire/exercises/kinds'
 import { GRAMMAR_NEW_PILOT_TYPES, GRAMMAR_ACTIVE_BANKS, grammarBanksForType } from '@/grammaire/curriculum/registry'
+import { grammarSkillMenuChoices } from '@/grammaire/exercises/skill-banks'
 import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
@@ -188,6 +189,11 @@ export function typeChoicesForBlock(
   const practice = block.topic === 'figures' && savedType?.topic === 'vues-solides'
     ? [...choices, savedType] : choices
   return theory ? [theory, ...practice.filter((type) => type.id !== theoryId)] : practice
+}
+
+export function typeMenuChoicesForBlock(domain: Domain, block: Pick<ExerciseBlock, 'exerciseType' | 'topic' | 'track'>) {
+  const types = typeChoicesForBlock(domain, block)
+  return domain === 'grammaire' ? grammarSkillMenuChoices(block.topic, types) : types
 }
 
 type MaxQuestionsFlags = {

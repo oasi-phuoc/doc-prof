@@ -8,6 +8,7 @@ const {load,root}=require('../../scripts/gattegno-loader.cjs')
 const {resolveGramSubthemeAll,buildGrammairePracticeTypes}=load(root+'/src/grammaire/exercises/catalog-exercises.ts')
 const types=buildGrammairePracticeTypes()
 const {GRAMMAIRE_TOPICS}=load(root+'/src/grammaire/catalog.ts')
+const {grammarSkillGroupForType}=load(root+'/src/grammaire/exercises/skill-banks.ts')
 const base=process.env.GRAMMAR_TEST_URL??'http://127.0.0.1:5192'
 const evidence=process.env.GRAMMAR_QA_DIR??join(root,'docs/grammaire/implementation/pagination-manuelle-20261124-proofs')
 mkdirSync(evidence,{recursive:true})
@@ -35,7 +36,8 @@ try{
  ]){
   await page.emulateMedia({media:'screen'});await page.goto(base+'/generateur',{waitUntil:'domcontentloaded',timeout:120000})
   await choose('Domaine','Grammaire');await choose('Thème',GRAMMAIRE_TOPICS.find(t=>t.id===topic).label)
-  await choose('Sous-thème',resolveGramSubthemeAll(topic,id).label);await choose('Type d’exercice',types.find(t=>t.id===id).label)
+  await choose('Sous-thème',resolveGramSubthemeAll(topic,id).label)
+  await choose('Type d’exercice',grammarSkillGroupForType(topic,id)?.menuType.label??types.find(t=>t.id===id).label)
   if(level)await choose('Niveau de grammaire',level)
   if(p==='gap')await page.getByRole('button',{name:'Lacune',exact:true}).click()
   const count=page.getByLabel(reading?'Nombre de textes':p==='scenario-set'?'Nombre de situations':'Nombre de questions',{exact:true});await count.fill(reading?'2':'6');await count.blur()

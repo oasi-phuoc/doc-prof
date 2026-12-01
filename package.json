@@ -64,6 +64,7 @@
     "check:interactive:secrets": "node scripts/interactive-secrets.mjs",
     "test:grammar:baseline": "node scripts/grammar-baseline.cjs",
     "test:grammar:levels": "node scripts/test-grammar-levels.cjs",
+    "test:grammar:supports": "node scripts/test-grammar-supports.cjs",
     "test:grammar:contracts": "node scripts/test-grammar-contracts.cjs",
     "test:grammar:contracts:browser": "node tests/grammar/contracts-browser.mjs",
     "test:grammar:present-g3": "node scripts/test-grammar-present-g3.cjs",

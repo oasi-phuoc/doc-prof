@@ -723,11 +723,14 @@ export function LibreActivityEditor({
           onRegenerate={grammarCanRegenerate ? (id) => onRegenerateBlock?.(safeBlockIndex, undefined, id) : undefined}
           onChange={(grammarSnapshot) => {
             const reading = grammarSnapshot.presentation === 'document-set'
-            if (!reading && grammarSnapshot.questions.length === activeBlock.count) {
+            const keepSupport = !activeBlock.grammarSupportId ||
+              grammarSnapshot.questions.length === 1 && grammarSnapshot.questions[0]?.id === activeBlock.grammarSupportId
+            if (keepSupport && !reading && grammarSnapshot.questions.length === activeBlock.count) {
               updatePage({ grammarSnapshot, libreItems: undefined, libreInstruction: undefined })
               return
             }
-            const amount = reading ? { grammarDocumentCount: grammarSnapshot.questions.length } : { count: grammarSnapshot.questions.length }
+            const quantity = reading ? { grammarDocumentCount: grammarSnapshot.questions.length } : { count: grammarSnapshot.questions.length }
+            const amount = keepSupport ? quantity : { ...quantity, grammarSupportId: undefined }
             const cutIds = grammarCutIds(grammarSnapshot)
             updatePage({ ...amount,
               grammarSnapshot: { ...grammarSnapshot, requestKey: grammarRequestKey({ ...activeBlock, ...amount }) },

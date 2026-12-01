@@ -15,10 +15,12 @@ import { PhraseCategoryControls } from './PhraseCategoryControls'
 import { PhraseImageLabelControls } from './PhraseImageLabelControls'
 import { GrammarCoLevelControl } from './GrammarCoLevelControl'
 import { GrammarLevelControl } from './GrammarLevelControl'
+import { canChangeGrammarSupport, grammarSupportChange, GrammarSupportPicker } from './GrammarSupportPicker'
 import { grammarBankFor } from '@/grammaire/curriculum/registry'
 import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/grammaire/exercises/co-bank'
+import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import { isNegativePhraseTheme, isPhraseThemeId } from '@/francais/phrase-themes'
 import { phraseSelection } from '@/francais/phrase-options'
 import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
@@ -235,6 +237,8 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     updatePage(applyType(type, activeBlock))
   }
   const grammarCoTheme = grammarCoThemeForType(activeBlock.exerciseType)
+  const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
+  const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
   const schoolAudios = vieScolaireAudiosForType(activeBlock.exerciseType)
   const fixedListening = isSocieteCoType(activeBlock.exerciseType) || schoolAudios.length > 0
   const selectedSchoolAudio = schoolAudios.find((audio) => audio.id === activeBlock.grammarCoAudioId) ?? schoolAudios[0]
@@ -504,13 +508,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     if (type && value !== activeBlock.exerciseType) updatePage(applyType(type, activeBlock))
                   }}
                 />
-              ) : isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 ? null : (
+              ) : isTpmLike || frenchAssessment || visibleTypeChoices.length <= 1 && !grammarSkill ? null : (
               <SelectBox
                 label={isTcf ? 'Exercice' : 'Type d’exercice'}
-                value={activeBlock.exerciseType}
+                value={grammarSkill?.menuType.id ?? activeBlock.exerciseType}
                 onChange={(value) => {
-                  const type = exerciseTypeById[value]
-                  if (!type || value === activeBlock.exerciseType) return
+                  const groupedType = isGrammaireDomain ? grammarTypeForMenu(activeBlock.topic, value, gramSubtheme?.id) : undefined
+                  const type = groupedType ?? exerciseTypeById[value]
+                  if (!type || type.id === activeBlock.exerciseType || value === grammarSkill?.menuType.id) return
                   if (placementTask && tpfPlacementTask(value)) {
                     changeTopic(type.topic, value)
                     return
@@ -581,12 +586,14 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
               {isGrammaireDomain && showGrammarCoLevel ? (
                 <GrammarCoLevelControl
                   value={grammarCoLevel}
-                  a1Available={grammarCoEntries(grammarCoTheme.id,'A1').length>0}
-                  a2Available={grammarCoEntries(grammarCoTheme.id,'A2').length>0}
-                  onChange={grammarCoLevel=>updatePage({
-                    ...clearLibreContentFreeze(),grammarCoLevel,grammarCoAudioId:undefined,tcfExercise:undefined,
-                    tcfBankId:undefined,tcfFormModes:undefined,tcfPageBreakAfter:undefined,
-                  })}
+                  a1Available={grammarCoBank.some(({ supports }) => supports.some(support => support.level === 'A1'))}
+                  a2Available={grammarCoBank.some(({ supports }) => supports.some(support => support.level === 'A2'))}
+                  onChange={level => {
+                    const eligible = grammarCoBank.filter(({ supports }) => supports.some(support => support.level === level))
+                    const row = eligible.find(({ source }) => source.subthemeId === grammarCoTheme.subId) ?? eligible[0]
+                    const support = row?.supports.find(support => support.level === level)
+                    if (row && support && canChangeGrammarSupport(activeBlock)) updatePage(grammarSupportChange(activeBlock, row.source, support))
+                  }}
                 />
               ) : null}
               {mathTheoryTopic(activeBlock.exerciseType) && (
@@ -597,17 +604,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
-              {isGrammaireDomain && showGrammarCoLevel && grammarCoAudios.length > 1 ? (
-                <SelectBox label="Audio" value={selectedGrammarCoAudio?.exercise.id ?? ''}
-                  onChange={grammarCoAudioId=>updatePage({
-                    ...clearLibreContentFreeze(),grammarCoAudioId,tcfExercise:undefined,
-                    tcfBankId:undefined,tcfFormModes:undefined,tcfPageBreakAfter:undefined,
-                  })}>
-                  {grammarCoAudios.map(entry=>(
-                    <option key={entry.exercise.id} value={entry.exercise.id}>{entry.source.filename.replace('.mp3','').replace(/^piste_?/,'Piste ')}</option>
-                  ))}
-                </SelectBox>
-              ) : null}
+              {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
               {selectedSchoolAudio && schoolAudios.length > 1 ? (
                 <SelectBox label="Audio" value={selectedSchoolAudio.id}
                   onChange={(grammarCoAudioId) => updatePage({

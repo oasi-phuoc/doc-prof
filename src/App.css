@@ -71,6 +71,7 @@ body { font-size: 16px; }
 }
 .select-control:hover{border-color:#c5ccd8}
 .select-control:focus,.select-box.open .select-control{border-color:#8b93a3;box-shadow:0 0 0 3px #8b93a322}
+select.select-control{text-overflow:ellipsis}
 .select-control-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:4px}
 .select-caret{
   position:absolute;right:16px;top:50%;width:8px;height:8px;margin-top:-6px;

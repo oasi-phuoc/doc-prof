@@ -254,6 +254,7 @@ export function applyType(type: ExerciseType, prev?: ExerciseBlock): Partial<Exe
     grammarActivityId: undefined,
     grammarPresentation: undefined,
     grammarBankRevision: undefined,
+    grammarSupportId: undefined,
     grammarSnapshot: undefined,
     grammarPreview: undefined,
     grammarDocumentCount: undefined,

@@ -1113,6 +1113,8 @@ export type ExerciseBlock = {
   grammarActivityId?: string
   grammarPresentation?: import('@/grammaire/curriculum/types').GrammarPresentation
   grammarBankRevision?: string
+  /** Document ou sujet explicitement choisi dans la banque de grammaire. */
+  grammarSupportId?: string
   grammarSnapshot?: import('@/grammaire/curriculum/types').GrammarSnapshot
   /** Explicit opt-in to editorial pilots, never a claim of teacher approval. */
   grammarPreview?: boolean

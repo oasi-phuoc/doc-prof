@@ -4,12 +4,13 @@ import { isTransformationExercise } from '@/math/coord-transformations'
 import { hasLockedItems } from '@/components/generator/libre/flat-items'
 import type { SpacingPreferences } from '@/components/generator/libre/preferences'
 import { grammarCoTypeId } from '@/grammaire/exercises/co-themes'
+import { grammarSkillGroupForType, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
 import type { Dispatch, SetStateAction } from 'react'
 import { useEffect } from 'react'
 import {
   accountCanAccessDomain,
 } from '@/access'
-import { typeChoicesForBlock } from '@/components/generator/generator-derived'
+import { typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
 import { applyType, isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
 import {
   defaultPage,
@@ -146,18 +147,25 @@ export function usePageNavigation({
       activePage.domain === 'géométrie' ||
       isLogistiqueDomain(activePage.domain) ||
       isTpfFamilyDomain(activePage.domain)
-        ? typeChoicesForBlock(activePage.domain, activeBlock)
+        ? typeMenuChoicesForBlock(activePage.domain, activeBlock)
         : typesForTopic(
             activeBlock.topic,
             activePage.domain === 'français' ? (activeBlock.track ?? 'voc') : undefined,
           )
-    const currentIdx = currentTypes.findIndex((type) => type.id === activeBlock.exerciseType)
+    const skill = activePage.domain === 'grammaire' ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
+    const currentId = skill?.menuType.id ?? activeBlock.exerciseType
+    const currentIdx = currentTypes.findIndex((type) => type.id === currentId)
     // Grammaire : on avance dans le sous-thème actif. Au dernier type, on reste dessus.
-    const nextType =
+    const nextChoice =
       currentIdx >= 0
         ? currentTypes[Math.min(currentIdx + 1, currentTypes.length - 1)]
         : currentTypes[0] ?? firstTypeFor(activePage.domain, activeBlock.topic, activeBlock.track)
-    if (!nextType) return null
+    if (!nextChoice) return null
+    const nextType = activePage.domain === 'grammaire'
+      ? (nextChoice.id === skill?.menuType.id ? exerciseTypeById[activeBlock.exerciseType] : undefined)
+        ?? grammarTypeForMenu(activeBlock.topic, nextChoice.id, resolveGramSubthemeAll(activeBlock.topic, activeBlock.exerciseType)?.id)
+        ?? nextChoice
+      : nextChoice
     const fields = applyType(nextType, activeBlock)
     const isSoutienNext = nextType.topic.startsWith('soutien-')
     const count = isSoutienNext
@@ -183,6 +191,11 @@ export function usePageNavigation({
       grammarCoAudioId: fields.grammarCoAudioId,
       grammarCoFormat: fields.grammarCoFormat,
       grammarCoStatementSelection: fields.grammarCoStatementSelection,
+      grammarActivityId: fields.grammarActivityId,
+      grammarLevel: fields.grammarLevel,
+      grammarPresentation: fields.grammarPresentation,
+      grammarBankRevision: fields.grammarBankRevision,
+      grammarDocumentCount: fields.grammarDocumentCount,
       grammarVocabRecall: fields.grammarVocabRecall,
       completionPresentation: fields.completionPresentation,
       problemDraftGrids: isProblemExercise(nextType.id)

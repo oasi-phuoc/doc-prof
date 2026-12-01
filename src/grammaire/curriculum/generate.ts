@@ -19,7 +19,8 @@ export function grammarRequestKey(block: ExerciseBlock): string {
     presentation:block.grammarPresentation,revision:block.grammarBankRevision,count:grammarSelectionCount(block),
     documentCount:block.grammarPresentation==='document-set'?block.grammarDocumentCount:undefined,
     preview:block.grammarPreview===true,polarity:block.phrasePolarity??'positive',
-    excluded:Object.entries(block.phraseCategories??{}).filter(([,value])=>value===false).map(([key])=>key).sort()})
+    excluded:Object.entries(block.phraseCategories??{}).filter(([,value])=>value===false).map(([key])=>key).sort(),
+    support:block.grammarSupportId})
 }
 export function grammarSelectionCount(block: ExerciseBlock): number {
   return block.grammarPresentation==='document-set' ? block.grammarDocumentCount??0 : block.count
@@ -51,11 +52,13 @@ export function grammarCutIds(snapshot: GrammarSnapshot): Set<string> {
 }
 
 export function canRerollGrammarSelection(snapshot: GrammarSnapshot, block: ExerciseBlock): boolean {
+  if (block.grammarSupportId) return false
   const bank = grammarBankFor(snapshot.activityId, snapshot.level, snapshot.bankRevision)
   return Boolean(bank && eligible(bank, block).length > snapshot.questions.length)
 }
 
 export function rerollGrammarSelection(snapshot: GrammarSnapshot, block: ExerciseBlock, seed: number, targets?: ReadonlySet<string>): GrammarSnapshot {
+  if (block.grammarSupportId) return snapshot
   const bank = grammarBankFor(snapshot.activityId, snapshot.level, snapshot.bankRevision)
   if (!bank) return snapshot
   const used = new Set(snapshot.questions.map(({ id }) => id))
@@ -74,7 +77,9 @@ export function rerollGrammarSelection(snapshot: GrammarSnapshot, block: Exercis
 }
 export function grammarEligibleCount(block: ExerciseBlock): number {
   const bank=block.grammarLevel?grammarBankFor(block.exerciseType,block.grammarLevel,block.grammarBankRevision):undefined
-  return bank && block.grammarPresentation && bank.presentations.includes(block.grammarPresentation) ? eligible(bank,block).length : 0
+  if (!bank || !block.grammarPresentation || !bank.presentations.includes(block.grammarPresentation)) return 0
+  const pool = eligible(bank,block)
+  return block.grammarSupportId ? Number(pool.some(({ id }) => id === block.grammarSupportId)) : pool.length
 }
 
 function invalid(message: string): never { throw new GrammarCurriculumError('GRAMMAR_CONFIG_INVALID',message) }
@@ -85,12 +90,15 @@ export function generateGrammarSelection(block: ExerciseBlock, seed: number): Gr
   if (!block.grammarLevel || !block.grammarActivityId || !block.grammarPresentation || !block.grammarBankRevision ||
     block.grammarActivityId!==block.exerciseType || !Number.isSafeInteger(count) || count<1 || count>(documents?20:50) || !Number.isFinite(seed))
     invalid(`Choisissez une activité, un niveau et un mode de réponse grammaticaux disponibles (${documents?'1 à 20 textes':'1 à 50 questions'}).`)
+  if (block.grammarSupportId && count !== 1) invalid('Un support sélectionné correspond à un seul document ou sujet.')
   const key=grammarRequestKey(block)
   if (block.grammarSnapshot!==undefined) {
     if (!isGrammarSnapshot(block.grammarSnapshot)) throw new GrammarCurriculumError('GRAMMAR_SNAPSHOT_INVALID','La sélection grammaticale sauvegardée est invalide. Conservez le fichier et régénérez explicitement cet exercice.')
     const s=block.grammarSnapshot
     if (s.activityId!==block.grammarActivityId || s.level!==block.grammarLevel || s.presentation!==block.grammarPresentation || s.bankRevision!==block.grammarBankRevision)
       invalid('Les paramètres et la sélection sauvegardée diffèrent. Régénérez cet exercice pour appliquer le changement.')
+    if (block.grammarSupportId && s.questions[0]?.id !== block.grammarSupportId)
+      invalid('Le support et la sélection sauvegardée diffèrent. Sélectionnez de nouveau le document ou le sujet.')
     if (s.seed===seed && s.requestKey===key && s.questions.length===count) return s
   }
   const current=grammarBankFor(block.exerciseType,block.grammarLevel)
@@ -99,7 +107,10 @@ export function generateGrammarSelection(block: ExerciseBlock, seed: number): Gr
   const bank=grammarBankFor(block.exerciseType,block.grammarLevel,block.grammarBankRevision)
   if (!bank)
     throw new GrammarCurriculumError('GRAMMAR_BANK_REVISION_MISSING','Cette révision de banque n’est plus disponible. Choisissez explicitement la banque actuelle pour régénérer.')
-  const pool=eligible(bank,block)
+  const available=eligible(bank,block)
+  const pool=block.grammarSupportId ? available.filter(({ id }) => id === block.grammarSupportId) : available
+  if (block.grammarSupportId && !pool.length)
+    throw new GrammarCurriculumError('GRAMMAR_SUPPORT_UNAVAILABLE','Ce document ou sujet n’est plus disponible dans la banque. Sélectionnez un autre support.')
   if (count>pool.length) throw new GrammarCurriculumError('GRAMMAR_CAPACITY_EXCEEDED',
     `Ces paramètres permettent ${pool.length} ${documents?'texte':'question'}${pool.length===1?'':'s'}. Réduisez le nombre ou modifiez explicitement les filtres.`)
   const rng=createRng(seed)

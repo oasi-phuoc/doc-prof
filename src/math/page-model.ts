@@ -55,6 +55,7 @@ export function blockFromPage(page: PageConfig): ExerciseBlock {
     grammarActivityId: page.grammarActivityId,
     grammarPresentation: page.grammarPresentation,
     grammarBankRevision: page.grammarBankRevision,
+    grammarSupportId: page.grammarSupportId,
     grammarSnapshot: page.grammarSnapshot,
     grammarPreview: page.grammarPreview,
     grammarDocumentCount: page.grammarDocumentCount,
@@ -140,8 +141,15 @@ export function pageAsConfig(page: PageConfig, block: ExerciseBlock): PageConfig
     grammarVocabRecall: block.grammarVocabRecall, completionPresentation: block.completionPresentation,
     grammarLevel:block.grammarLevel,grammarActivityId:block.grammarActivityId,grammarPresentation:block.grammarPresentation,
     grammarBankRevision:block.grammarBankRevision,grammarSnapshot:block.grammarSnapshot,grammarPreview:block.grammarPreview,
+    grammarSupportId: block.grammarSupportId,
     grammarDocumentCount:block.grammarDocumentCount,grammarPageBreakAfterQuestionIds:block.grammarPageBreakAfterQuestionIds,
     grammarScenarioExercises: block.grammarScenarioExercises,
+    ...(page.domain === 'grammaire' ? {
+      tcfExercise: block.tcfExercise,
+      tcfFormModes: block.tcfFormModes,
+      tcfPageBreakAfter: block.tcfPageBreakAfter,
+      tcfQuestionPageBreakBefore: block.tcfQuestionPageBreakBefore,
+    } : {}),
     realMapId: block.realMapId, realMapColumns: block.realMapColumns, realMapRows: block.realMapRows,
     realMapNotation: block.realMapNotation, realMapQuestionCount: block.realMapQuestionCount,
     mathTheoryStepNumbering: block.mathTheoryStepNumbering, extraBlocks:undefined }

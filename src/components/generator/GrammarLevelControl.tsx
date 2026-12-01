@@ -24,18 +24,19 @@ export function GrammarLevelControl({block,readingQuestionCount,onChange}:{
     {(!newOnly || banks.length>1) && <SelectBox label="Niveau de grammaire" value={block.grammarLevel??'legacy'} onChange={value=>{
       const next=banks.find(b=>b.level===value)
       change(next?{grammarLevel:next.level,grammarActivityId:next.activityId,grammarBankRevision:next.revision,
+        grammarSupportId:undefined,
         grammarPresentation:next.presentations.includes(block.grammarPresentation!)?block.grammarPresentation:next.presentations[0],
         grammarPreview:undefined,columns:1,tcfExercise:undefined,tcfFormModes:undefined,tcfPageBreakAfter:undefined,
         grammarDocumentCount:next.presentations.includes('document-set')?block.grammarDocumentCount??1:undefined,
         count:block.grammarLevel?Math.min(50,block.count):next.presentations.some(p=>p==='open-written'||p==='open-oral')?1:Math.min(4,block.count)}:
-        {grammarLevel:undefined,grammarActivityId:undefined,grammarPresentation:undefined,grammarBankRevision:undefined,grammarPreview:undefined,grammarDocumentCount:undefined})
+        {grammarLevel:undefined,grammarActivityId:undefined,grammarPresentation:undefined,grammarBankRevision:undefined,grammarSupportId:undefined,grammarPreview:undefined,grammarDocumentCount:undefined})
     }}>
       {!newOnly?<option value="legacy">Banque actuelle</option>:null}
       {banks.map(b=><option key={b.level} value={b.level}>{b.level}</option>)}
     </SelectBox>}
     {bank?<>
       {block.grammarPresentation==='document-set'?<>
-        {bank.units.length > 1 && <label className="select-shell">
+        {!block.grammarSupportId && bank.units.length > 1 && <label className="select-shell">
           <span>Nombre de textes</span>
           <input className="pill-input" type="number" min={1} max={Math.min(20,bank.units.length)} step={1} value={block.grammarDocumentCount??1}
             onChange={event=>{

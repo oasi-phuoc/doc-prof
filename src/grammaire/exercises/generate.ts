@@ -40,12 +40,17 @@ export function tryGenerateGrammaireExerciseBlock(
 
   if (isCommunicationKind(parsed.kindId)) {
     const exercise = buildGrammarCommunication({
-      subId: parsed.subId, kindId: parsed.kindId, typeId, rng, count: config.count,
+      subId: parsed.subId, kindId: parsed.kindId, typeId, rng, count: config.count, supportId: config.grammarSupportId,
     })
     if (exercise) return {
       instruction: exercise.consigne ?? kind.instruction,
       items: grammarExerciseItems(exercise, rng, config.tcfFormModes),
       bankQuestionCap: communicationQuestionCap(parsed.subId, parsed.kindId),
+    }
+    if (config.grammarSupportId) return {
+      instruction: 'Choisissez un support dans la banque.',
+      items: [{ layout: 'text', prompt: 'Ce support n’est plus disponible.', answer: '' }],
+      bankQuestionCap: 0,
     }
   }
 
