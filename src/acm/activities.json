@@ -14884,6 +14884,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-renard-quadrillage",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-renard-quadrillage.mp4",
+      "captions": "/lib/videos/acm/symetrie-renard-quadrillage.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Demi-tête de renard sur quadrillage",
@@ -14927,6 +14931,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-visage-quadrillage",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-visage-quadrillage.mp4",
+      "captions": "/lib/videos/acm/symetrie-visage-quadrillage.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Demi-visage avec repères sur la grille",
@@ -14975,6 +14983,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-chat-moustaches",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-chat-moustaches.mp4",
+      "captions": "/lib/videos/acm/symetrie-chat-moustaches.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Demi-tête de chat aux moustaches courtes",
@@ -15018,6 +15030,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-panda-taches",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-panda-taches.mp4",
+      "captions": "/lib/videos/acm/symetrie-panda-taches.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Panda avec deux taches autour des yeux",
@@ -15061,6 +15077,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-grenouille-yeux",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-grenouille-yeux.mp4",
+      "captions": "/lib/videos/acm/symetrie-grenouille-yeux.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Grenouille aux yeux hauts",
@@ -15104,6 +15124,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-ecureuil-oreilles",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-ecureuil-oreilles.mp4",
+      "captions": "/lib/videos/acm/symetrie-ecureuil-oreilles.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Tête d’écureuil et oreilles touffues",
@@ -15147,6 +15171,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-papillon-taches",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-papillon-taches.mp4",
+      "captions": "/lib/videos/acm/symetrie-papillon-taches.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Papillon avec taches en miroir",
@@ -15190,6 +15218,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-libellule-ailes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-libellule-ailes.mp4",
+      "captions": "/lib/videos/acm/symetrie-libellule-ailes.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Libellule et paire d’ailes longues",
@@ -15233,6 +15265,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-scarabee-elytres",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-scarabee-elytres.mp4",
+      "captions": "/lib/videos/acm/symetrie-scarabee-elytres.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Scarabée et points sur les élytres",
@@ -15276,6 +15312,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-tulipe-pointes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-tulipe-pointes.mp4",
+      "captions": "/lib/videos/acm/symetrie-tulipe-pointes.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Tulipe à trois pointes",
@@ -15319,6 +15359,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-chene-nervures",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-chene-nervures.mp4",
+      "captions": "/lib/videos/acm/symetrie-chene-nervures.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Feuille de chêne et nervures",
@@ -15362,6 +15406,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-fleur-petales",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-fleur-petales.mp4",
+      "captions": "/lib/videos/acm/symetrie-fleur-petales.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Fleur à pétales ronds",
@@ -15405,6 +15453,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-vase-anses",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-vase-anses.mp4",
+      "captions": "/lib/videos/acm/symetrie-vase-anses.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Vase à deux anses",
@@ -15448,6 +15500,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-clef-anneau",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-clef-anneau.mp4",
+      "captions": "/lib/videos/acm/symetrie-clef-anneau.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Clef à anneau symétrique",
@@ -15491,6 +15547,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-fusee-hublot",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-fusee-hublot.mp4",
+      "captions": "/lib/videos/acm/symetrie-fusee-hublot.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Fusée et hublot de face",
@@ -15534,6 +15594,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-masque-bicolore",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-masque-bicolore.mp4",
+      "captions": "/lib/videos/acm/symetrie-masque-bicolore.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Masque bicolore et contours d’yeux",
@@ -15577,6 +15641,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-lunettes-pont",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-lunettes-pont.mp4",
+      "captions": "/lib/videos/acm/symetrie-lunettes-pont.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Lunettes avec un pont étroit",
@@ -15620,6 +15688,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-fenetre-volets",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-fenetre-volets.mp4",
+      "captions": "/lib/videos/acm/symetrie-fenetre-volets.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Fenêtre aux deux volets",
@@ -15663,6 +15735,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-sapin-etages",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-sapin-etages.mp4",
+      "captions": "/lib/videos/acm/symetrie-sapin-etages.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Sapin aux branches étagées",
@@ -15706,6 +15782,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-bateau-fanion",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-bateau-fanion.mp4",
+      "captions": "/lib/videos/acm/symetrie-bateau-fanion.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "simple",
     "title": "Bateau de face et fanion double",
@@ -15749,6 +15829,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-visage-hachures",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-visage-hachures.mp4",
+      "captions": "/lib/videos/acm/symetrie-visage-hachures.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Demi-visage sans grille, avec hachures",
@@ -15798,6 +15882,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-chouette-plumes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-chouette-plumes.mp4",
+      "captions": "/lib/videos/acm/symetrie-chouette-plumes.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Demi-tête de chouette avec motifs et valeurs",
@@ -15846,6 +15934,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-visage-boucles",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-visage-boucles.mp4",
+      "captions": "/lib/videos/acm/symetrie-visage-boucles.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Demi-visage aux cheveux bouclés",
@@ -15895,6 +15987,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-loup-trois-valeurs",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-loup-trois-valeurs.mp4",
+      "captions": "/lib/videos/acm/symetrie-loup-trois-valeurs.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Loup de face en trois valeurs",
@@ -15944,6 +16040,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-chauve-souris-membranes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-chauve-souris-membranes.mp4",
+      "captions": "/lib/videos/acm/symetrie-chauve-souris-membranes.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Chauve-souris et membranes à reporter",
@@ -15993,6 +16093,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-coleoptere-reflet",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-coleoptere-reflet.mp4",
+      "captions": "/lib/videos/acm/symetrie-coleoptere-reflet.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Coléoptère aux reflets interrompus",
@@ -16042,6 +16146,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-quai-reflet",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-quai-reflet.mp4",
+      "captions": "/lib/videos/acm/symetrie-quai-reflet.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Paysage d’un quai reflété dans l’eau",
@@ -16091,6 +16199,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-pont-axe-oblique",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-pont-axe-oblique.mp4",
+      "captions": "/lib/videos/acm/symetrie-pont-axe-oblique.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Pont et reflet avec axe oblique sur la feuille",
@@ -16140,6 +16252,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-profils-face-a-face",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-profils-face-a-face.mp4",
+      "captions": "/lib/videos/acm/symetrie-profils-face-a-face.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Portrait en profil et son profil inversé",
@@ -16189,6 +16305,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-rosace-deux-axes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-rosace-deux-axes.mp4",
+      "captions": "/lib/videos/acm/symetrie-rosace-deux-axes.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Fenêtre en rosace à deux axes",
@@ -16238,6 +16358,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-pavage-diagonal",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-pavage-diagonal.mp4",
+      "captions": "/lib/videos/acm/symetrie-pavage-diagonal.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Pavement géométrique sur une diagonale",
@@ -16287,6 +16411,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-abeille-reflet",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-abeille-reflet.mp4",
+      "captions": "/lib/videos/acm/symetrie-abeille-reflet.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Abeille de profil et reflet sur axe horizontal",
@@ -16335,6 +16463,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-mosaique-cases",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-mosaique-cases.mp4",
+      "captions": "/lib/videos/acm/symetrie-mosaique-cases.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Mosaïque symétrique avec pièces manquantes",
@@ -16384,6 +16516,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-eventail-tiges",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-eventail-tiges.mp4",
+      "captions": "/lib/videos/acm/symetrie-eventail-tiges.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Éventail dessiné autour de l’axe",
@@ -16433,6 +16569,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-grille-entrelacs",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-grille-entrelacs.mp4",
+      "captions": "/lib/videos/acm/symetrie-grille-entrelacs.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Grille décorative à feuilles entrelacées",
@@ -16482,6 +16622,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-engrenage-creux",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-engrenage-creux.mp4",
+      "captions": "/lib/videos/acm/symetrie-engrenage-creux.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Dessin d’engrenage et creux mesurés",
@@ -16531,6 +16675,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-fougere-folioles",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-fougere-folioles.mp4",
+      "captions": "/lib/videos/acm/symetrie-fougere-folioles.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Fougère à folioles de tailles graduées",
@@ -16580,6 +16728,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-portail-ogive",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-portail-ogive.mp4",
+      "captions": "/lib/videos/acm/symetrie-portail-ogive.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Portail pointu et remplissage répété",
@@ -16629,6 +16781,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-visage-masque-chevron",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-visage-masque-chevron.mp4",
+      "captions": "/lib/videos/acm/symetrie-visage-masque-chevron.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Visage masqué et bandes obliques",
@@ -16678,6 +16834,10 @@
   },
   {
     "id": "acm-symetrie-a-completer-robot-articulations",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/symetrie-robot-articulations.mp4",
+      "captions": "/lib/videos/acm/symetrie-robot-articulations.vtt"
+    },
     "theme": "symetrie-a-completer",
     "level": "avance",
     "title": "Robot à compléter avec repères minimaux",
