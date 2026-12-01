@@ -153,6 +153,7 @@ try {
     assert.equal(await sheets.locator('.tcf-audio-cadre-q').count(), 5)
     await gameControl(page, 'Corrigé (cliquer pour fiche élève)').click()
     await screenshot(sheets.nth(1), `/tmp/tcf-audio-cut-${domain}-${width}.png`)
+    if (await showPreview.isVisible()) await showPreview.click()
     await page.getByRole('button', { name: 'Enregistrer', exact: true }).click()
     const save = page.getByRole('dialog', { name: 'Enregistrer la fiche' })
     await save.getByRole('textbox', { name: 'Enregistré par', exact: true }).fill('Enseignante témoin')
