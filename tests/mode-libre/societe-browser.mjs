@@ -19,17 +19,17 @@ try {
   for (const { expected, grammarCoFormat, ...selection } of cases) {
     const page = await context.newPage()
     let saved
-    await page.addInitScript(({ selection, grammarCoFormat }) => {
+    await page.addInitScript(({ selection, grammarCoFormat, printCorrections }) => {
       localStorage.setItem('clairfle-fiche-sync', 'libre-test-only')
       if (history.state?.clairfleFiche) return
       history.replaceState({ ...history.state, clairfleFiche: {
         id: 'fixture', name: 'Société témoin',
         recipe: { version: 1, seed: 42, institutional: {}, evalMode: false, pointsPerQuestion: 1,
-          libreMode: false, libreSnapshot: null, printCorrections: Boolean(grammarCoFormat),
+          libreMode: false, libreSnapshot: null, printCorrections,
           pages: [{ domain: 'société', ...selection, grammarCoFormat, difficulty: 'moyen', count: 1, columns: 1 }],
         },
       } }, '')
-    }, { selection, grammarCoFormat })
+    }, { selection, grammarCoFormat, printCorrections: Boolean(grammarCoFormat) || expected.endsWith('-ce') })
     await page.route('**/fiches/fixture', async (route) => {
       assert.equal(route.request().method(), 'PUT')
       const { recipe, name } = route.request().postDataJSON()
@@ -49,6 +49,17 @@ try {
     const instruction = panel.getByRole('textbox', { name: 'Consigne (sinon consigne du type)', exact: true })
     await instruction.fill('Consigne Société personnalisée')
     assert.match(await print.textContent(), /Consigne Société personnalisée/)
+    if (expected.endsWith('-ce')) {
+      await panel.getByText('Exercice valide.', { exact: true }).waitFor()
+      await page.evaluate(() => {
+        window.print = () => {
+          const sheets = document.querySelectorAll('.print-only-sheets .worksheet-sheet')
+          document.documentElement.dataset.printedSheets = String(sheets.length)
+        }
+      })
+      await button(page, 'Imprimer la fiche et le corrigé').click()
+      await page.locator('html[data-printed-sheets="2"]').waitFor({ state: 'attached' })
+    }
     await button(page, 'Annuler').click()
     assert.equal(await print.textContent(), before)
     await button(page, 'Rétablir').click()
@@ -58,6 +69,11 @@ try {
       await question.getByRole('textbox', { name: 'Énoncé', exact: true }).fill('Comment transmettre un avis au quartier ?')
       assert.match(await print.textContent(), /Comment transmettre un avis au quartier/)
       await button(question, 'Confirmer le corrigé').click()
+      const binaryQuestion = panel.locator('.tcf-question-editor').nth(1)
+      await binaryQuestion.getByRole('textbox', { name: 'Choix B', exact: true }).fill('')
+      assert.match(await print.textContent(), /Complétez la question ou le support avant d’imprimer/)
+      await button(page, 'Annuler').click()
+      assert.match(await print.textContent(), /Comment transmettre un avis au quartier/)
     }
     if (grammarCoFormat) {
       const statements = panel.getByRole('region', { name: 'Affirmations vrai ou faux' })
@@ -110,7 +126,7 @@ try {
   await archive.locator('#activity-editor .generic-libre-editor').getByRole('textbox', { name: 'Énoncé', exact: true })
     .fill('Énoncé modifié de la fiche archivée.')
   assert.match(await archiveText.textContent(), /Énoncé modifié de la fiche archivée/)
-  console.log('Société suisse : ancienne recette, CE, CO, vrai ou faux, PE et PO conservés après édition et réouverture.')
+  console.log('Société suisse : impression après édition, ancienne recette, CE, CO, vrai ou faux, PE et PO vérifiés.')
 } finally {
   await browser.close()
 }

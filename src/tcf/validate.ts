@@ -8,7 +8,7 @@ import {
   tcfCompletTranscriptions,
 } from './complet-audio'
 import { tcfAudioSequence, tcfAudioSrc, tcfImageSrc } from './media'
-import { TCF_IMAGES_A_COCHER, TCF_QCM_MAX, TCF_QCM_MIN } from './templates'
+import { hasTcfChoiceCount, TCF_IMAGES_A_COCHER, TCF_QCM_MAX, TCF_QCM_MIN } from './templates'
 import type { TcfExercise, TcfQuestion } from './types'
 
 export type TcfValidation = { errors: string[]; warnings: string[] }
@@ -58,7 +58,7 @@ function validateQuestion(q: TcfQuestion, label: string, errors: string[]) {
     return
   }
   const choix = q.choix
-  if (choix.length < TCF_QCM_MIN || choix.length > TCF_QCM_MAX) {
+  if (!hasTcfChoiceCount(q)) {
     errors.push(`${label} : un QCM a ${TCF_QCM_MIN} ou ${TCF_QCM_MAX} choix (actuellement ${choix.length}).`)
   }
   const ids = choix.map((c) => c.id)

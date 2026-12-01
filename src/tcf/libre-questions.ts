@@ -1,5 +1,5 @@
 import { tcfBankQuestionKey, tcfQuestionKey } from './ce-questions'
-import { TCF_QCM_MAX, TCF_QCM_MIN } from './templates'
+import { hasTcfChoiceCount } from './templates'
 import type { TcfExercise, TcfQuestion } from './types'
 import { validateTcfExercise } from './validate'
 
@@ -22,7 +22,7 @@ export function identifyTcfQuestions(exercise: TcfExercise, source?: TcfExercise
 function hasQuestionContent(question: TcfQuestion): boolean {
   if (!question.enonce.trim()) return false
   if (question.type_reponse === 'lignes') return true
-  return question.choix.length >= TCF_QCM_MIN && question.choix.length <= TCF_QCM_MAX &&
+  return hasTcfChoiceCount(question) &&
     question.choix.every((choice) => ('texte' in choice ? choice.texte : choice.image).trim().length > 0)
 }
 

@@ -3,6 +3,8 @@ import type {
   TcfExercise,
   TcfNiveau,
   TcfQuestion,
+  TcfQuestionQcmImage,
+  TcfQuestionQcmTexte,
   TcfTypeExercice,
   TcfTypeReponse,
 } from './types'
@@ -13,6 +15,14 @@ export const TCF_LETTRES_SITUATIONS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'] a
 export const TCF_QCM_MIN = 3
 export const TCF_QCM_MAX = 4
 export const TCF_IMAGES_A_COCHER = 5
+
+export function hasTcfChoiceCount(question: TcfQuestionQcmTexte | TcfQuestionQcmImage): boolean {
+  const count = question.choix.length
+  if (count >= TCF_QCM_MIN && count <= TCF_QCM_MAX) return true
+  if (count !== 2 || question.type_reponse !== 'qcm_texte') return false
+  const labels = question.choix.map(({ texte }) => texte.trim().toLowerCase())
+  return labels.includes('vrai') && labels.includes('faux')
+}
 
 /** Id lisible : tcf-a0a1-ce-001. */
 export function tcfExerciseId(niveau: TcfNiveau, competence: TcfCompetence, rang: number): string {
