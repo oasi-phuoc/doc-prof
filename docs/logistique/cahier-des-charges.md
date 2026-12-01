@@ -623,6 +623,14 @@ Cible indicative de 50 unités : 20 questions ouvertes, 10 QCM à quatre proposi
 
 **Taxonomie de Bloom (proposition éditoriale).** En CFC, viser par banque de 50 : 10 mémoriser, 15 comprendre, 10 appliquer, 8 analyser, 5 évaluer, 2 créer. En AFP : 15 mémoriser, 15 comprendre, 12 appliquer, 5 analyser, 2 évaluer, 1 créer lorsque pertinent. Il s'agit de cibles, pas de niveaux réglementaires ; adapter et documenter en fonction du programme. Les questions difficiles AFP évaluent le transfert de compétences AFP, jamais des notions réservées CFC. Le filtre Bloom est indépendant de la difficulté. Utiliser un verbe d'action mesurable et un critère de réponse ; les niveaux sont renseignés pour chaque unité, sans classification automatique non vérifiée.
 
+#### Restitution des connaissances
+
+Prévoir une famille « Restitution des connaissances » dans Vérification des connaissances. L’enseignant peut la choisir dans le générateur et en mode Libre. Les consignes demandent de nommer une notion, de donner une définition ou de citer un nombre précis d’éléments du cours. Les activités de restitution directe utilisent une question autonome. L’AFP dispose d’une consigne FALC et le CFC d’une formulation professionnelle.
+
+Pour une liste, afficher le nombre demandé et une ligne numérotée par élément. Le corrigé indique les éléments attendus, les formulations équivalentes et les points de chaque élément. L’ordre est libre lorsque la consigne porte sur une liste de notions. Un élément correct répété compte une seule fois. En évaluation, le barème total correspond à la somme des points prévus pour les éléments attendus.
+
+La question de référence du module 103 demande de citer les six B de la logistique dans l’ordre de son choix. La fiche élève donne six lignes. Le corrigé attribue un point à chaque élément attendu, sur six points au total. Il retient bonne marchandise, bonne quantité, bonne qualité, bon moment, bon endroit et bon prix, avec « coût adapté au service » comme variante conforme au cours.
+
 ### 5.2 bis — Présentations des réponses et textes à compléter (obligatoires)
 
 Le **type** reste « Vérification des connaissances » (ou la sous-question d’une situation / l’entraînement de glossaire). Le **format pédagogique** de l’unité (question ouverte, QCM, texte à trous…) et sa **présentation sur la fiche** sont deux informations différentes. Les sélecteurs de présentation reprennent le style des contrôles existants de Grammaire et TCF, dans le panneau de paramètres de l’activité et, lorsque compatible, par question dans le mode Libre. Aucun sixième type ni nouveau rendu de page.
@@ -816,6 +824,8 @@ Les révisions de banque précédentes restent disponibles pour les fiches enreg
 4. Rédiger les unités manquantes et leurs corrections ensemble. Contrôler l'autonomie des supports et la diversité des raisonnements. Comparer les nouvelles unités avec les banques voisines et avec le diplôme correspondant.
 5. Revoir chaque unité et chaque vue d'éligibilité (AFP/CFC) indépendamment ; lancer tests et génération d'épreuves PDF. Enregistrer le déficit réel et les dérogations.
 6. Publier seulement les révisions approuvées. Les drafts générés ou relus automatiquement ne valent pas validation enseignante. Ne jamais appeler un service d'IA pendant la génération de fiche.
+
+La reprise de la banque historique reste prioritaire. Pour chaque module repris, retravailler les anciennes questions du PDF et revoir les questions déjà disponibles dans Doc-Prof au regard du cours actuel. Vérifier le module de destination, l’éligibilité AFP et CFC, les données et le corrigé, puis adapter la consigne. Garder ensemble les étapes d’un même cas et reconstruire individuellement les visuels nécessaires. Compléter la banque avec les questions de restitution qui manquent, en s’appuyant sur les objectifs du module. L’index conserve la référence de chaque question historique et son lien avec l’exercice publié ou son équivalent.
 
 ## 6. Migration des contenus et corrigés : procédure obligatoire
 
