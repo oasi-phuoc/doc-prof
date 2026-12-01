@@ -1,17 +1,17 @@
 # Avancement du cahier des charges Logistique CFC et AFP
 
-**Mis à jour le 30 novembre 2026**
+**Mis à jour le 1er décembre 2026**
 
 Référence de réalisation dans le [cahier des charges v2.16](cahier-des-charges.md). Révision Doc-Prof de départ `0a23f9287`. Révision EPCAS `ac2ceeae3ba7944fb4d24a7de103d41d3da98e1f`.
 
 ## Reprise du chantier
 
-Repartir de `origin/main`. La publication active est `logistique-avant-vente-vente-sav-formulations-v077`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
+Repartir de `origin/main`. La publication active est `logistique-fondations-chapitres-illustres-v078`. Les fiches existantes conservent la révision qu’elles ont enregistrée. Les nouveaux lots passent dans le générateur commun et sont publiés après contrôle. [Publications de banque](../../src/logistique/approved-banks.ts).
 
 | Chantier | État vérifié | Prochaine reprise |
 |---|---|---|
 | Illustrations du cours et des glossaires | Les 1 170 notions des neuf thèmes sont illustrées, avec 1 098 photos et 72 exemples pédagogiques. | Conserver les registres d’illustrations pour les prochaines mises à jour. [Détail des glossaires](#glossaires-illustrés) |
-| Théorie illustrée par chapitre | Les 54 listes restantes des thèmes 100 à 400 sont illustrées en AFP et CFC. Chaque liste du cours complet se trouve désormais dans une section avec tableau illustré. | Maintenir cette couverture lors des révisions de théorie. [Tableaux du thème 100](preparation/100-tableaux-illustres-v068.md), [du thème 200](preparation/200-tableaux-illustres-v069.md), [du thème 300](preparation/300-tableaux-illustres-v070.md) et [du thème 400](preparation/400-tableaux-illustres-v071.md) |
+| Théorie illustrée par chapitre | Les listes des thèmes 100 à 400 sont illustrées. Le cours complet de huit modules du thème 100 reçoit 18 nouvelles scènes individuelles en AFP et CFC. | Poursuivre la relecture des passages qui gagneraient à être illustrés. [Tableaux du thème 100](preparation/100-tableaux-illustres-v068.md), [du thème 200](preparation/200-tableaux-illustres-v069.md), [du thème 300](preparation/300-tableaux-illustres-v070.md) et [du thème 400](preparation/400-tableaux-illustres-v071.md) |
 | Français clair des exercices | 7 600 énoncés existent en Normal et FALC en CFC, dont 5 852 utilisables en AFP. Il reste 1 024 énoncés distincts à relire, soit 377 calculs, 389 vérifications et 258 mises en situation. La relecture est complète pour les thèmes 100, 200 et 700 à 900. | Reprendre au module 301. Poursuivre par thème complet en conservant les données, les notions techniques et les corrigés. [Détail des formulations](#reformulation-en-français-clair) |
 | Activités visuelles et évaluations | Les associations et classements sont actifs. Les QCM à choix illustrés couvrent les modules 105, 405, 408 et 608. La sélection mixte est disponible pour les questions indépendantes. Trois trames d’histoire suivie sont disponibles dans les deux diplômes. | Étendre les QCM illustrés et les trames d’histoire suivie. Poursuivre la sélection mixte dans les trames et la combinaison de formats dans une activité. [Lots L1c à L1f](#avancement-par-lot) |
 | Théorie numérique | Le 804 couvre l’ENT et l’accès à Word. Les 805 à 809 appliquent le style pratique et illustré pour Word, Excel, PowerPoint, OneNote et le poste de contrôle. | Inclure ces modules dans les contrôles de non-régression de l’habillage lors d’une modification de la mise en page. [Relecture du guide et mise en page](#habillage-des-photos-dans-la-théorie). |
@@ -157,6 +157,8 @@ Révision `logistique-theories-101-306-407-409-v002`. Les 17 insertions WebP en 
 Les 80 modules CFC et 63 modules AFP ont chacun un cours **Complet** et un **Résumé**. Les dossiers éditoriaux `*-v002.json` recensent les titres d’ancrage, légendes et textes alternatifs des 176 insertions. Elles utilisent 73 mises en scène photoréalistes distinctes et sept schémas en couleur. Les contrôles Chromium couvrent 286 parcours A4 dans les deux versions, en tenant compte de l’éligibilité de chaque diplôme. Les 715 combinaisons des autres types conservent le contenu de la publication `logistique-901-v001`.
 
 ## Relecture des illustrations par chapitre
+
+La révision `logistique-fondations-chapitres-illustres-v078` ajoute 18 photos individuelles aux modules 100, 102 à 107 et 110. Les scènes montrent la réception d’une marchandise fragile, la circulation internationale des biens, les contrôles d’une commande, le stockage, les étapes de transformation, le tri des matières et la lecture d’une fiche article. Les figures sont placées près du texte correspondant. Dix d’entre elles figurent aussi dans le résumé. [Registre des 18 scènes](preparation/100-chapitres-illustres-v078.md)
 
 Le thème 100 reprend 12 listes dans sept modules. Les photographies du glossaire et dix exemples pédagogiques montrent notamment les trois échelles de la logistique, le traitement des déchets, le suivi d’un objectif environnemental et le parcours des marchandises. Les 56 rendus AFP et CFC sur le cours et le résumé passent en A4 et en double A5, dont 14 PDF exportés. La réserve minimale est de 29,08 px. [Registre du thème 100](preparation/100-tableaux-illustres-v068.md)
 

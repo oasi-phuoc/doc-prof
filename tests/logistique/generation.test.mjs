@@ -1874,6 +1874,33 @@ test('le 103 place les objectifs avant les activités et illustre les 6 + 2 B s�
   }
 })
 
+test('les nouvelles photos de fondations sont individuelles et ancrées sans modifier le cours', () => {
+  const previous = 'logistique-avant-vente-vente-sav-formulations-v077'
+  const modules = [
+    ['100', 1, 1], ['102', 6, 1], ['103', 1, 1], ['104', 4, 4],
+    ['105', 3, 1], ['106', 1, 1], ['107', 1, 0], ['110', 1, 1],
+  ]
+  const isNewPhoto = (block) => block.kind === 'image' && block.src.endsWith('-photo-v078.webp')
+  for (const [code, courseCount, summaryCount] of modules) {
+    for (const diploma of ['AFP', 'CFC']) {
+      for (const [logistiqueTheoryView, count] of [['complet', courseCount], ['resume', summaryCount]]) {
+        const page = { ...config(diploma, code, 'theorie'), logistiqueTheoryView }
+        const current = generateLogistique(page, 7).items.map(({ theoryBlock }) => theoryBlock)
+        const archived = generateLogistique({ ...page, logistiqueBankRevision: previous }, 7)
+          .items.map(({ theoryBlock }) => theoryBlock)
+        assert.deepEqual(current.filter((block) => !isNewPhoto(block)), archived, code)
+        const photos = current.filter(isNewPhoto)
+        assert.equal(new Set(photos.map(({ src }) => src)).size, count, code)
+        for (const photo of photos) {
+          assert(existsSync(`${root}/public${photo.src}`), photo.src)
+          assert(photo.alt && photo.caption && photo.logistiquePlacement, photo.src)
+          assert.equal(current[current.indexOf(photo) + 1]?.kind, 'paragraph', photo.src)
+        }
+      }
+    }
+  }
+})
+
 test('les paragraphes continuent à habiller la même photo jusqu’au saut de page explicite', () => {
   const items = [
     { kind: 'image', src: '/assets/logistique/log-101-ambre-photo-v003.webp', alt: 'Ambre',
