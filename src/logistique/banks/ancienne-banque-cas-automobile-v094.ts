@@ -4,7 +4,7 @@ import { deuxDiplomes, etapeEvaluee as etape } from './ancienne-banque-formats'
 const introduction = 'AutoTech Garage prépare des pièces de rechange. Vous choisissez leur emballage, puis organisez le stockage et l’envoi.'
 const surface = 'Mieux utiliser la surface sans débord.'
 
-export const ancienneBanqueCasAutomobileV094: LogistiqueUnit = {
+export const ancienneBanqueCasAutomobileV094: Extract<LogistiqueUnit, { kind: 'situation' }> = {
   id: 'log-602-cas-pieces-automobiles-pdf-1075-v094', module: '602', revision: 'ancienne-banque-v094',
   kind: 'situation', approvedFor: deuxDiplomes, prompt: introduction, answer: '',
   wording: {

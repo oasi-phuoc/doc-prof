@@ -43,7 +43,9 @@ export function reviewableLogistiqueAnswer(item: MathItem): boolean {
   if (item.logistiqueVisualExercise) return completeLogistiquePrompt(item) && item.answer === logistiqueVisualAnswers(item.logistiqueVisualExercise)
   if (item.logistiqueMatching) return completeLogistiquePrompt(item) && validLogistiqueMatching(item)
   if (item.logistiqueTable && item.calcAnswer === undefined) {
-    return completeLogistiquePrompt(item) && validLogistiqueExerciseTable(item.logistiqueTable)
+    return completeLogistiquePrompt(item) && validLogistiqueExerciseTable(item.logistiqueTable) &&
+      (item.logistiqueTable.questions?.every(({ responseLines }) =>
+        responseLines?.kind !== 'numbered' || responseLines.answers.every((answer) => answer.trim())) ?? true)
   }
   if (item.logistiqueChoice) {
     const choice = item.logistiqueChoice

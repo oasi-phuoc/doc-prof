@@ -2289,3 +2289,41 @@ test('les prestations postales v095 publient leurs réglages de réponse et leur
     assert.equal(sixB.points, 3)
   }
 })
+
+test('les trois cas v096 gardent leurs consignes et leurs barèmes avec les lignes ajustées', () => {
+  const prior = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v095')
+  const revised = logistiquePublications.find(({ revision }) => revision === 'logistique-ancienne-banque-v096')
+  const cases = revised.units.filter(({ revision }) => revision === 'ancienne-banque-v096')
+  assert.equal(cases.length, 3)
+  for (const unit of cases) {
+    const original = prior.units.find(({ id }) => id === unit.id)
+    assert(validLogistiqueExerciseTable(unit.table))
+    assert.deepEqual(unit.table.questions.map(({ responseLines, ...question }) => question), original.table.questions)
+    for (const diploma of ['CFC','AFP']) {
+      const page = { ...config(diploma, '602', 'situation'), logistiquePresentation: 'cas-mixte' }
+      const type = catalog.logistiqueType(page.exerciseType)
+      const [item] = logistiqueQuestionItems(type, ['602'], revised.revision, 'cas-mixte')
+        .filter(({ logistiqueSource }) => logistiqueSource.id === unit.id)
+      assert.equal(item.logistiqueTable.questions.some(({ responseLines }) => responseLines?.columns === 2), true)
+      const [saved] = freezeLogistiquePages([{ ...page, libreItems: [item] }])
+      assert(validLogistiquePages([saved]))
+      assert.deepEqual(buildPage(saved, 30).items[0].logistiqueTable, item.logistiqueTable)
+    }
+  }
+  const railway = cases.find(({ id }) => id.includes('1025'))
+  assert.equal(railway.table.questions[18].responseLines.answers.length, 5)
+  assert.equal(railway.table.questions[18].responseLines.columns, undefined)
+  assert.equal(railway.table.questions[21].responseLines.count, 3)
+  assert.equal(railway.table.questions[23].kind, 'calcul')
+  assert.equal(railway.table.questions[29].responseLines.linesPerAnswer, 2)
+  const page = config('AFP', '602', 'situation')
+  const type = catalog.logistiqueType(page.exerciseType)
+  const railwayItem = logistiqueQuestionItems(type, ['602'], revised.revision, 'cas-mixte')
+    .find(({ logistiqueSource }) => logistiqueSource.id === railway.id)
+  assert(reviewableLogistiqueAnswer(railwayItem))
+  const cited = railwayItem.logistiqueTable.questions[18]
+  const unanswered = { ...cited, responseLines: { ...cited.responseLines, answers: [...cited.responseLines.answers, ''] } }
+  assert(!reviewableLogistiqueAnswer({ ...railwayItem, logistiqueTable: {
+    ...railwayItem.logistiqueTable, questions: railwayItem.logistiqueTable.questions.with(18, unanswered),
+  } }))
+})

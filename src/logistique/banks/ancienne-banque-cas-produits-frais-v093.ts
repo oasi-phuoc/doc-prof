@@ -12,7 +12,7 @@ function repere(file: string, alt: string, normal: string, falc: string, answer:
 const normal = 'Le Coin Frais reçoit des commandes en ligne. Vous préparez les produits frais, puis organisez leur stockage et leur livraison.'
 const fermeture = 'Ruban adhésif pour colis.'
 
-export const ancienneBanqueCasProduitsFraisV093: LogistiqueUnit = {
+export const ancienneBanqueCasProduitsFraisV093: Extract<LogistiqueUnit, { kind: 'situation' }> = {
   id: 'log-602-cas-produits-frais-pdf-1058-v093', module: '602', revision: 'ancienne-banque-v093',
   kind: 'situation', approvedFor: deuxDiplomes, prompt: normal, answer: '',
   wording: {

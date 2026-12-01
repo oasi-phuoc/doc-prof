@@ -17,7 +17,7 @@ const titre = 'Expédier des pièces de rechange ferroviaires'
 const norme = 'ISO 780:2015'
 const introduction = 'Depuis la Suisse, vous préparez des pièces pour un atelier ferroviaire en Chine.'
 
-export const ancienneBanqueCasFerroviaireV091: LogistiqueUnit = {
+export const ancienneBanqueCasFerroviaireV091: Extract<LogistiqueUnit, { kind: 'situation' }> = {
   id: 'log-602-cas-expedition-ferroviaire-pdf-1025-v091', module: '602', revision: 'ancienne-banque-v091',
   kind: 'situation', approvedFor: deuxDiplomes, prompt: introduction, answer: '',
   wording: {
