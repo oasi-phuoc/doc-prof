@@ -13006,6 +13006,10 @@
   },
   {
     "id": "acm-illusions-optiques-longueurs",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-longueurs.mp4",
+      "captions": "/lib/videos/acm/illusion-longueurs.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Flèches et longueurs trompeuses",
@@ -13048,6 +13052,10 @@
   },
   {
     "id": "acm-illusions-optiques-spirale",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-spirale.mp4",
+      "captions": "/lib/videos/acm/illusion-spirale.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Spirale qui a l’air de tourner",
@@ -13095,6 +13103,10 @@
   },
   {
     "id": "acm-illusions-optiques-main-relief",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-main-relief.mp4",
+      "captions": "/lib/videos/acm/illusion-main-relief.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Main en relief par illusion de lignes",
@@ -13148,6 +13160,10 @@
   },
   {
     "id": "acm-illusions-optiques-triangle-impossible",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-triangle-impossible.mp4",
+      "captions": "/lib/videos/acm/illusion-triangle-impossible.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Triangle impossible à trois poutres",
@@ -13216,6 +13232,10 @@
   },
   {
     "id": "acm-illusions-optiques-cercles-voisins",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-cercles-voisins.mp4",
+      "captions": "/lib/videos/acm/illusion-cercles-voisins.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Cercles de même taille, entourages différents",
@@ -13260,6 +13280,10 @@
   },
   {
     "id": "acm-illusions-optiques-rails",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-rails.mp4",
+      "captions": "/lib/videos/acm/illusion-rails.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux traverses égales entre des rails",
@@ -13302,6 +13326,10 @@
   },
   {
     "id": "acm-illusions-optiques-longueur-t",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-longueur-t.mp4",
+      "captions": "/lib/videos/acm/illusion-longueur-t.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux traits de même longueur dans un T",
@@ -13339,6 +13367,10 @@
   },
   {
     "id": "acm-illusions-optiques-bandes-courbes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-bandes-courbes.mp4",
+      "captions": "/lib/videos/acm/illusion-bandes-courbes.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux bandes courbes qui paraissent de tailles différentes",
@@ -13382,6 +13414,10 @@
   },
   {
     "id": "acm-illusions-optiques-cercles-emboites",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-cercles-emboites.mp4",
+      "captions": "/lib/videos/acm/illusion-cercles-emboites.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Même cercle dans deux cadres ronds",
@@ -13426,6 +13462,10 @@
   },
   {
     "id": "acm-illusions-optiques-gris-fonds",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-gris-fonds.mp4",
+      "captions": "/lib/videos/acm/illusion-gris-fonds.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Un même gris sur deux fonds",
@@ -13469,6 +13509,10 @@
   },
   {
     "id": "acm-illusions-optiques-triangle-blanc",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-triangle-blanc.mp4",
+      "captions": "/lib/videos/acm/illusion-triangle-blanc.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Triangle blanc dans les vides",
@@ -13507,6 +13551,10 @@
   },
   {
     "id": "acm-illusions-optiques-cube-reversible",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-cube-reversible.mp4",
+      "captions": "/lib/videos/acm/illusion-cube-reversible.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Cube qui se retourne dans le regard",
@@ -13544,6 +13592,10 @@
   },
   {
     "id": "acm-illusions-optiques-vase-visages",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-vase-visages.mp4",
+      "captions": "/lib/videos/acm/illusion-vase-visages.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Vase blanc et deux visages de profil",
@@ -13582,6 +13634,10 @@
   },
   {
     "id": "acm-illusions-optiques-hachures-inclinees",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-hachures-inclinees.mp4",
+      "captions": "/lib/videos/acm/illusion-hachures-inclinees.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Parallèles qui semblent pencher",
@@ -13619,6 +13675,10 @@
   },
   {
     "id": "acm-illusions-optiques-mur-carrele",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-mur-carrele.mp4",
+      "captions": "/lib/videos/acm/illusion-mur-carrele.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Mur carrelé aux lignes trompeuses",
@@ -13662,6 +13722,10 @@
   },
   {
     "id": "acm-illusions-optiques-grille-intersections",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-grille-intersections.mp4",
+      "captions": "/lib/videos/acm/illusion-grille-intersections.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Apparitions grises aux croisements",
@@ -13705,6 +13769,10 @@
   },
   {
     "id": "acm-illusions-optiques-diagonale-cachee",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-diagonale-cachee.mp4",
+      "captions": "/lib/videos/acm/illusion-diagonale-cachee.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Diagonale cachée derrière une bande",
@@ -13742,6 +13810,10 @@
   },
   {
     "id": "acm-illusions-optiques-carre-losange",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-carre-losange.mp4",
+      "captions": "/lib/videos/acm/illusion-carre-losange.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Carré droit, carré tourné",
@@ -13780,6 +13852,10 @@
   },
   {
     "id": "acm-illusions-optiques-moitie-reperes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-moitie-reperes.mp4",
+      "captions": "/lib/videos/acm/illusion-moitie-reperes.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux moitiés dont une est graduée",
@@ -13817,6 +13893,10 @@
   },
   {
     "id": "acm-illusions-optiques-traits-cadres",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-traits-cadres.mp4",
+      "captions": "/lib/videos/acm/illusion-traits-cadres.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux traits égaux dans des cadres inclinés",
@@ -13854,6 +13934,10 @@
   },
   {
     "id": "acm-illusions-optiques-rayons-courbure",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-rayons-courbure.mp4",
+      "captions": "/lib/videos/acm/illusion-rayons-courbure.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Deux lignes droites devant des rayons",
@@ -13892,6 +13976,10 @@
   },
   {
     "id": "acm-illusions-optiques-disque-raye",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-disque-raye.mp4",
+      "captions": "/lib/videos/acm/illusion-disque-raye.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "simple",
     "title": "Disque qui semble se détacher du fond",
@@ -13930,6 +14018,10 @@
   },
   {
     "id": "acm-illusions-optiques-tables-tournees",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-tables-tournees.mp4",
+      "captions": "/lib/videos/acm/illusion-tables-tournees.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Deux plateaux identiques qui paraissent différents",
@@ -13973,6 +14065,10 @@
   },
   {
     "id": "acm-illusions-optiques-cadre-impossible",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-cadre-impossible.mp4",
+      "captions": "/lib/videos/acm/illusion-cadre-impossible.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Cadre impossible à quatre angles",
@@ -14025,6 +14121,10 @@
   },
   {
     "id": "acm-illusions-optiques-disque-masque",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-disque-masque.mp4",
+      "captions": "/lib/videos/acm/illusion-disque-masque.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Disque à reconstituer derrière cinq bandes",
@@ -14068,6 +14168,10 @@
   },
   {
     "id": "acm-illusions-optiques-damier-ombre",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-damier-ombre.mp4",
+      "captions": "/lib/videos/acm/illusion-damier-ombre.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Deux gris identiques dans un damier à l’ombre",
@@ -14111,6 +14215,10 @@
   },
   {
     "id": "acm-illusions-optiques-bords-degrades",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-bords-degrades.mp4",
+      "captions": "/lib/videos/acm/illusion-bords-degrades.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Deux plages égales et un bord dégradé",
@@ -14154,6 +14262,10 @@
   },
   {
     "id": "acm-illusions-optiques-bandes-tons",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-bandes-tons.mp4",
+      "captions": "/lib/videos/acm/illusion-bandes-tons.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Bandes de gris et liserés perçus",
@@ -14202,6 +14314,10 @@
   },
   {
     "id": "acm-illusions-optiques-gris-rayures",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-gris-rayures.mp4",
+      "captions": "/lib/videos/acm/illusion-gris-rayures.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Deux gris au milieu de rayures opposées",
@@ -14245,6 +14361,10 @@
   },
   {
     "id": "acm-illusions-optiques-bosses-creux",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-bosses-creux.mp4",
+      "captions": "/lib/videos/acm/illusion-bosses-creux.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Bosses et creux selon le sens de la feuille",
@@ -14287,6 +14407,10 @@
   },
   {
     "id": "acm-illusions-optiques-damier-bombe",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-damier-bombe.mp4",
+      "captions": "/lib/videos/acm/illusion-damier-bombe.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Damier bombé au milieu",
@@ -14330,6 +14454,10 @@
   },
   {
     "id": "acm-illusions-optiques-coeur-de-biais",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-coeur-de-biais.mp4",
+      "captions": "/lib/videos/acm/illusion-coeur-de-biais.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Cœur allongé qui se redresse de biais",
@@ -14372,6 +14500,10 @@
   },
   {
     "id": "acm-illusions-optiques-lettres-retournees",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-lettres-retournees.mp4",
+      "captions": "/lib/videos/acm/illusion-lettres-retournees.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "ON et NO par rotation",
@@ -14414,6 +14546,10 @@
   },
   {
     "id": "acm-illusions-optiques-vagues-alternance",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-vagues-alternance.mp4",
+      "captions": "/lib/videos/acm/illusion-vagues-alternance.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Vagues à deux lectures dans le même pavage",
@@ -14456,6 +14592,10 @@
   },
   {
     "id": "acm-illusions-optiques-moire",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-moire.mp4",
+      "captions": "/lib/videos/acm/illusion-moire.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Moiré de deux trames sur papier fin",
@@ -14499,6 +14639,10 @@
   },
   {
     "id": "acm-illusions-optiques-anneau-contrastes",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-anneau-contrastes.mp4",
+      "captions": "/lib/videos/acm/illusion-anneau-contrastes.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Couronnes contrastées à mouvement apparent",
@@ -14547,6 +14691,10 @@
   },
   {
     "id": "acm-illusions-optiques-portrait-en-taches",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-portrait-en-taches.mp4",
+      "captions": "/lib/videos/acm/illusion-portrait-en-taches.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Portrait qui se lit à distance",
@@ -14589,6 +14737,10 @@
   },
   {
     "id": "acm-illusions-optiques-fleche-en-reserve",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-fleche-en-reserve.mp4",
+      "captions": "/lib/videos/acm/illusion-fleche-en-reserve.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Flèche sans trait dans une réserve",
@@ -14632,6 +14784,10 @@
   },
   {
     "id": "acm-illusions-optiques-anneau-fonds",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-anneau-fonds.mp4",
+      "captions": "/lib/videos/acm/illusion-anneau-fonds.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Anneau continu puis séparé sur deux fonds",
@@ -14676,6 +14832,10 @@
   },
   {
     "id": "acm-illusions-optiques-personnes-couloir",
+    "tutorialVideo": {
+      "src": "/lib/videos/acm/illusion-personnes-couloir.mp4",
+      "captions": "/lib/videos/acm/illusion-personnes-couloir.vtt"
+    },
     "theme": "illusions-optiques",
     "level": "avance",
     "title": "Deux silhouettes identiques dans un couloir",

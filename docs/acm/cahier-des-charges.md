@@ -72,6 +72,8 @@ En modelage et en papier mâché, montrer la pression des doigts, le recouvremen
 
 Vérifier la correspondance avec la fiche, la lecture, les sous-titres et le téléchargement du MP4. Ajouter **Voir le geste en vidéo** lorsque la démonstration est intégrée. [Guide ACM](../../src/acm/README.md#démonstrations-vidéo)
 
+Traiter les vidéos par thème et compter les activités disponibles, simples et avancées, dans le suivi. [Tableau des lots](catalogues/README.md)
+
 ## Lots de réalisation et réception
 
 1. Suivre l’ordre du [tableau par thème](catalogues/README.md). Les dix premiers lots sont intégrés et vérifiés. Le prochain lot est « Livres d’artiste ».

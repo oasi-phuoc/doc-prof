@@ -4,6 +4,8 @@ import { createServer } from 'vite'
 import activities from '../../src/acm/activities.json' with { type: 'json' }
 
 const samples = [
+  { id: 'acm-illusions-optiques-longueurs', motion: [2.32, 2.88, 3.37], cues: 9 },
+  { id: 'acm-illusions-optiques-main-relief', motion: [3.11, 3.54, 4.21], cues: 13 },
   { id: 'acm-origami-chien', motion: [3.42, 4.07, 4.71], cues: 7 },
   { id: 'acm-sculpture-en-papier-mache-coupelle-moulee', motion: [6.23, 6.81, 7.23], cues: 6 },
   { id: 'acm-peinture-branche-fleurie', motion: [3.14, 4.05, 4.97], cues: 7 },
@@ -106,7 +108,7 @@ try {
   assert.equal(await page.getByRole('button', { name: 'Voir la vidéo', exact: true }).count(), 0)
   assert.equal(await page.locator('.acm-tutorial video').count(), 0)
   assert.deepEqual(errors, [])
-  console.log('ACM · Lecteur MP4, mouvement sur les trois démonstrations, sous-titres, impression et fiche d’origine vérifiés.')
+  console.log(`ACM · Lecture et mouvement vérifiés sur ${samples.length} démonstrations. Sous-titres, impression et fiche d’origine vérifiés.`)
 } finally {
   await browser?.close()
   await server.close()
