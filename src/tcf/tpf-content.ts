@@ -9,7 +9,13 @@ const FORMULAIRE: TcfPeFormulaire = {
   competence: 'PE',
   type_exercice: 'formulaire',
   niveau: 'A0-A1',
-  consigne: 'Vous inscrivez Lina Morel à un atelier de dessin. Lina est née le 12 septembre 2010. Son téléphone est le 079 555 12 34. Elle choisit l’atelier du mercredi.',
+  consigne: [
+    'Lina Morel veut suivre un cours de dessin.',
+    'Lina est née le 12 septembre 2010.',
+    'Son numéro de téléphone est le 079 555 12 34.',
+    'Lina veut venir le mercredi.',
+    'Remplissez le formulaire pour Lina.',
+  ].join('\n'),
   questions: [],
   support: {
     titre: 'Inscription à un atelier de dessin',

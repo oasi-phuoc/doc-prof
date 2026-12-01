@@ -124,7 +124,7 @@ export function switchQuestionForm(q: TcfQuestion, next: TcfTypeReponse): TcfQue
   const target = formes[next] ?? extractActiveForme(emptyTcfQuestion(next))
   delete formes[next]
   const nextFormes = Object.keys(formes).length ? formes : undefined
-  return asQuestion(
+  const question = asQuestion(
     {
       enonce: q.enonce,
       audio: q.audio,
@@ -136,6 +136,7 @@ export function switchQuestionForm(q: TcfQuestion, next: TcfTypeReponse): TcfQue
     next,
     target,
   )
+  return q.sourceKey ? { ...question, sourceKey: q.sourceKey } : question
 }
 
 /** Résout la question pour une forme active (génération fiche). */

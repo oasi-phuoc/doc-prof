@@ -23,7 +23,8 @@ function checkReviewed(questions, facts, source, context) {
   assert.equal(new Set(facts.map((f) => normalize(f.correct_answer))).size, facts.length, context)
   questions.forEach((q, index) => {
     const fact = facts[index]
-    assert.equal(q.enonce, fact.question, context)
+    if (q.sourceKey) assert.equal(q.sourceKey, `${q.type_reponse}|${fact.question.trim()}`, context)
+    else assert.equal(q.enonce, fact.question, context)
     const choices = textForm(q)?.choix ?? []
     assert.equal(choices.filter((c) => c.correct).length, 1, context)
     assert.equal(choices.find((c) => c.correct)?.texte, fact.correct_answer, context)

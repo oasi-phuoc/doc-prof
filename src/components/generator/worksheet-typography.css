@@ -1,7 +1,8 @@
-/* Optional worksheet font; license and pinned source in public/fonts/worksheet/. */
+/* Police des fiches. Licence et source dans public/fonts/worksheet/. */
 @font-face{font-family:'Didact Gothic';src:url('/fonts/worksheet/didact-gothic-v1.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 /* La police de la fiche change la famille seulement. Le gras et l’italique restent synthétisés si la fonte n’a pas ces graisses. */
-.worksheet-sheet,.a5-half{font-family:var(--sheet-font-family,'DM Sans',Arial,sans-serif);font-synthesis:weight style}
+.worksheet-sheet,.a5-half{font-family:var(--sheet-font-family);font-synthesis:weight style}
+.worksheet-sheet :is(.doc-header,.sheet-footer){font-family:'DM Sans',Arial,sans-serif}
 .worksheet-sheet .syllable-col-label,
 .worksheet-sheet .syllable-table--script .syllable-table-cell,
 .worksheet-sheet .eq-corr-phase,
@@ -20,7 +21,7 @@
 .worksheet-sheet .phrase-verb-prompt,
 .worksheet-sheet .game-series-label,
 .worksheet-sheet .loto-panel-theme-label{font-family:inherit}
-.tcf-ce-doc .tcf-assoc-people,.tcf-ce-doc .tcf-assoc-people-title{font-family:var(--sheet-font-family,'DM Sans',Arial,sans-serif)}
+.tcf-ce-doc .tcf-assoc-people,.tcf-ce-doc .tcf-assoc-people-title{font-family:var(--sheet-font-family)}
 .a4-frame .worksheet-sheet .tcf-audio-cadre-q>.tcf-question-page-chip{top:var(--tcf-audio-text-nudge,0);left:calc(100% + var(--tcf-audio-body-pad-x,3mm) + 1.5px + var(--ex-pad-x) + 2px);right:auto}
 
 /* Cotes HTML : aucune réduction de police lors du redimensionnement du SVG. */

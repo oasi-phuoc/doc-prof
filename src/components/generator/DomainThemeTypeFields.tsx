@@ -653,7 +653,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   <option value="true-false">Vrai ou faux</option>
                 </SelectBox>
               ) : null}
-              {(libreMode && ceSupport && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont ?? 'arial'} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
+              {(libreMode && ceSupport && !ceShowsImage) || placementTask?.competence === 'CE' ? <TcfCeTextFontControl value={activeBlock.tcfCeTextFont} onChange={tcfCeTextFont => updatePage({ tcfCeTextFont })} /> : null}
               {activePage.domain === 'tcf-csc' && ceCanUseImage ? (
                 <TcfCeFormatControl value={activeBlock.tcfCeFormat ?? 'texte'}
                   onChange={(tcfCeFormat) => updatePage({ tcfCeFormat, libreItems: undefined })} />

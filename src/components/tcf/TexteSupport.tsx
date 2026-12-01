@@ -144,7 +144,7 @@ function MotsBanque({ mots }: { mots?: string[] }) {
 
 /** Support de l’exercice : document à lire, audio, images, consignes de production. */
 export function TexteSupport({ exercise: ex, mode, ceFormat = 'texte', ceTextFont }: { exercise: TcfExercise; mode: PreviewMode; ceFormat?: 'texte' | 'image'; ceTextFont?: CeTextFontId }) {
-  const ceDoc = (children: ReactNode) => <div className="tcf-ce-doc" style={ex.competence === 'CE' ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
+  const ceDoc = (children: ReactNode) => <div className="tcf-ce-doc" style={ex.competence === 'CE' && ceTextFont ? { fontFamily: textFontFamily(ceTextFont) } : undefined}>{children}</div>
   const banque = <MotsBanque mots={ex.mots_banque} />
   if (ceFormat === 'image' && ex.competence === 'CE' && ceArtFor(ex)) return <CePoster exercise={ex} />
   switch (ex.type_exercice) {

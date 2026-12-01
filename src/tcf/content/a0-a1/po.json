@@ -8,34 +8,40 @@
     "scene": "Entretien dirigé",
     "support": {
       "questions": [
-        "Bonjour ! Comment vous appelez-vous ?",
-        "Quel est votre nom de famille ? Comment ça s’écrit ?",
-        "Quel âge avez-vous ?",
+        "Quel est votre prénom ?",
+        "Quel est votre nom de famille ?",
+        "Comment écrire votre nom de famille ?",
+        "Quel âge est-ce que vous avez ?",
         "Quelle est votre nationalité ?",
         "Vous venez de quel pays ?",
-        "Où habitez-vous ?",
+        "Où est-ce que vous habitez ?",
         "Vous habitez avec qui ?",
-        "Vous avez des enfants ? des frères et sœurs ?",
-        "Quelles langues parlez-vous ?",
+        "Vous avez des enfants ?",
+        "Vous avez des frères ou des sœurs ?",
+        "Quelles langues est-ce que vous parlez ?",
         "Quel est votre numéro de téléphone ?",
-        "Qu’est-ce que vous faites dans la vie ?",
-        "Comment venez-vous au cours ?",
+        "Quel est votre travail ?",
+        "Comment est-ce que vous venez au cours ?",
         "Qu’est-ce que vous aimez faire le week-end ?",
-        "Quel est votre plat préféré ?",
-        "Pourquoi apprenez-vous le français ?",
+        "Quel plat aimez-vous le plus ?",
+        "Pourquoi est-ce que vous apprenez le français ?",
         "Qu’est-ce que vous faites après le cours ?"
       ],
       "echanges": [
         {
-          "question": "Bonjour ! Comment vous appelez-vous ?",
-          "reponse": "Bonjour. Je m’appelle Nora Benali."
+          "question": "Quel est votre prénom ?",
+          "reponse": "Je m’appelle Nora."
         },
         {
-          "question": "Quel est votre nom de famille ? Comment ça s’écrit ?",
-          "reponse": "Benali. B, E, N, A, L, I."
+          "question": "Quel est votre nom de famille ?",
+          "reponse": "Mon nom de famille est Benali."
         },
         {
-          "question": "Quel âge avez-vous ?",
+          "question": "Comment écrire votre nom de famille ?",
+          "reponse": "B, E, N, A, L, I."
+        },
+        {
+          "question": "Quel âge est-ce que vous avez ?",
           "reponse": "J’ai trente-quatre ans."
         },
         {
@@ -47,7 +53,7 @@
           "reponse": "Je viens du Maroc, de la ville de Fès."
         },
         {
-          "question": "Où habitez-vous ?",
+          "question": "Où est-ce que vous habitez ?",
           "reponse": "J’habite à Renens, dans un petit appartement au troisième étage."
         },
         {
@@ -55,11 +61,15 @@
           "reponse": "J’habite avec mon mari et ma fille."
         },
         {
-          "question": "Vous avez des enfants ? des frères et sœurs ?",
-          "reponse": "J’ai une fille de huit ans. J’ai aussi un frère, il vit encore au Maroc."
+          "question": "Vous avez des enfants ?",
+          "reponse": "Oui, j’ai une fille."
         },
         {
-          "question": "Quelles langues parlez-vous ?",
+          "question": "Vous avez des frères ou des sœurs ?",
+          "reponse": "Oui, j’ai un frère."
+        },
+        {
+          "question": "Quelles langues est-ce que vous parlez ?",
           "reponse": "Je parle l’arabe et le français. Je comprends un peu l’anglais."
         },
         {
@@ -67,11 +77,11 @@
           "reponse": "Je peux vous l’écrire. C’est plus simple que de l’épeler."
         },
         {
-          "question": "Qu’est-ce que vous faites dans la vie ?",
+          "question": "Quel est votre travail ?",
           "reponse": "Je suis aide-soignante. Je travaille dans une maison de retraite, du lundi au vendredi."
         },
         {
-          "question": "Comment venez-vous au cours ?",
+          "question": "Comment est-ce que vous venez au cours ?",
           "reponse": "Je prends le bus, puis je marche dix minutes. Le trajet dure environ une demi-heure."
         },
         {
@@ -79,11 +89,11 @@
           "reponse": "Le samedi, je vais au marché. Le dimanche, je me promène au bord du lac avec ma fille."
         },
         {
-          "question": "Quel est votre plat préféré ?",
+          "question": "Quel plat aimez-vous le plus ?",
           "reponse": "J’aime beaucoup le tajine de légumes, avec du pain."
         },
         {
-          "question": "Pourquoi apprenez-vous le français ?",
+          "question": "Pourquoi est-ce que vous apprenez le français ?",
           "reponse": "Pour parler avec les parents de l’école et pour mieux comprendre mon travail."
         },
         {
@@ -116,14 +126,14 @@
             "/lib/images/tcf/qcm-audit/audit-context-examen-reussi.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez l’école ?",
-            "Aimez-vous l’école ?",
-            "Qui aime l’école avec vous ?",
-            "Quand est-ce que vous parlez de l’école ?",
-            "Où allez-vous pour l’école ?",
-            "Comment est-ce que vous organisez l’école ?",
-            "Combien de temps consacrez-vous à l’école ?",
-            "Quel moment préférez-vous pour l’école ?"
+            "Où est votre école ?",
+            "Comment allez-vous à l’école ?",
+            "À quelle heure commencent les cours ?",
+            "Quelle matière aimez-vous ?",
+            "Avec qui travaillez-vous en classe ?",
+            "Où mangez-vous à midi ?",
+            "Quand finissent les cours ?",
+            "Quelle activité faites-vous après l’école ?"
           ]
         },
         {
@@ -139,14 +149,14 @@
             "/lib/images/tcf/qcm-audit/co834-pique-nique-parc-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les loisirs ?",
-            "Aimez-vous les loisirs ?",
-            "Qui aime les loisirs avec vous ?",
-            "Quand est-ce que vous parlez des loisirs ?",
-            "Où allez-vous pour les loisirs ?",
-            "Comment est-ce que vous organisez les loisirs ?",
-            "Combien de temps consacrez-vous aux loisirs ?",
-            "Quel moment préférez-vous pour les loisirs ?"
+            "Qu’est-ce que vous aimez faire ?",
+            "Est-ce que vous lisez ?",
+            "Quel film aimez-vous ?",
+            "Est-ce que vous écoutez de la musique ?",
+            "Avec qui faites-vous des activités ?",
+            "Est-ce que vous jouez à des jeux ?",
+            "Où allez-vous le week-end ?",
+            "Qu’est-ce que vous faites le dimanche ?"
           ]
         },
         {
@@ -162,14 +172,14 @@
             "/lib/images/tcf/qcm-audit/co306-escaliers-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez la maison ?",
-            "Aimez-vous la maison ?",
-            "Qui aime la maison avec vous ?",
-            "Quand est-ce que vous parlez de la maison ?",
-            "Où allez-vous pour la maison ?",
-            "Comment est-ce que vous organisez la maison ?",
-            "Combien de temps consacrez-vous à la maison ?",
-            "Quel moment préférez-vous pour la maison ?"
+            "Où habitez-vous ?",
+            "Avec qui habitez-vous ?",
+            "Combien de pièces y a-t-il chez vous ?",
+            "Quelle pièce aimez-vous le plus ?",
+            "Est-ce que vous avez un balcon ?",
+            "Qu’est-ce que vous faites chez vous le soir ?",
+            "Quel meuble aimez-vous ?",
+            "Est-ce que vous avez un jardin ?"
           ]
         },
         {
@@ -185,14 +195,14 @@
             "/lib/images/tcf/qcm-audit/co306-terrasse-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez au restaurant ?",
-            "Aimez-vous au restaurant ?",
-            "Qui aime au restaurant avec vous ?",
-            "Quand est-ce que vous parlez de au restaurant ?",
-            "Où allez-vous pour au restaurant ?",
-            "Comment est-ce que vous organisez au restaurant ?",
-            "Combien de temps consacrez-vous à au restaurant ?",
-            "Quel moment préférez-vous pour au restaurant ?"
+            "Est-ce que vous aimez manger au restaurant ?",
+            "Avec qui allez-vous au restaurant ?",
+            "Quelle boisson choisissez-vous ?",
+            "Quel plat prenez-vous ?",
+            "Est-ce que vous prenez un dessert ?",
+            "Combien coûte le repas ?",
+            "Comment payez-vous ?",
+            "Quel restaurant aimez-vous ?"
           ]
         },
         {
@@ -208,14 +218,14 @@
             "/lib/images/tcf/qcm-audit/vocab-randonnee.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les vacances ?",
-            "Aimez-vous les vacances ?",
-            "Qui aime les vacances avec vous ?",
-            "Quand est-ce que vous parlez des vacances ?",
-            "Où allez-vous pour les vacances ?",
-            "Comment est-ce que vous organisez les vacances ?",
-            "Combien de temps consacrez-vous aux vacances ?",
-            "Quel moment préférez-vous pour les vacances ?"
+            "Où allez-vous en vacances ?",
+            "Avec qui partez-vous ?",
+            "Comment voyagez-vous ?",
+            "Combien de jours partez-vous ?",
+            "Où dormez-vous ?",
+            "Qu’est-ce que vous visitez ?",
+            "Quel temps fait-il ?",
+            "Quand rentrez-vous ?"
           ]
         },
         {
@@ -231,14 +241,14 @@
             "/lib/images/tcf/qcm-audit/vocab-course.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez le sport ?",
-            "Aimez-vous le sport ?",
-            "Qui aime le sport avec vous ?",
-            "Quand est-ce que vous parlez du sport ?",
-            "Où allez-vous pour le sport ?",
-            "Comment est-ce que vous organisez le sport ?",
-            "Combien de temps consacrez-vous au sport ?",
-            "Quel moment préférez-vous pour le sport ?"
+            "Quel sport aimez-vous ?",
+            "Où faites-vous du sport ?",
+            "Avec qui faites-vous du sport ?",
+            "Quand faites-vous du sport ?",
+            "Est-ce que vous nagez ?",
+            "Est-ce que vous jouez au foot ?",
+            "Quel sport regardez-vous ?",
+            "Est-ce que vous faites du vélo ?"
           ]
         },
         {
@@ -254,14 +264,14 @@
             "/lib/images/tcf/qcm-audit/vocab-enfants.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez la famille ?",
-            "Aimez-vous la famille ?",
-            "Qui aime la famille avec vous ?",
-            "Quand est-ce que vous parlez de la famille ?",
-            "Où allez-vous pour la famille ?",
-            "Comment est-ce que vous organisez la famille ?",
-            "Combien de temps consacrez-vous à la famille ?",
-            "Quel moment préférez-vous pour la famille ?"
+            "Avec qui habitez-vous ?",
+            "Vous avez des frères ?",
+            "Vous avez des sœurs ?",
+            "Où habite votre famille ?",
+            "Quand voyez-vous votre famille ?",
+            "Quel repas aimez-vous faire ensemble ?",
+            "Qu’est-ce que vous faites en famille le dimanche ?",
+            "Est-ce que vous téléphonez à votre famille ?"
           ]
         },
         {
@@ -277,14 +287,14 @@
             "/lib/images/tcf/qcm-audit/co306-arret-bus-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les transports ?",
-            "Aimez-vous les transports ?",
-            "Qui aime les transports avec vous ?",
-            "Quand est-ce que vous parlez des transports ?",
-            "Où allez-vous pour les transports ?",
-            "Comment est-ce que vous organisez les transports ?",
-            "Combien de temps consacrez-vous aux transports ?",
-            "Quel moment préférez-vous pour les transports ?"
+            "Est-ce que vous prenez le bus ?",
+            "À quelle heure est le prochain train ?",
+            "Où achetez-vous votre billet ?",
+            "Combien coûte le billet ?",
+            "Quel bus prenez-vous ?",
+            "À quel arrêt descendez-vous ?",
+            "Est-ce que vous allez à pied au travail ?",
+            "Où est la gare ?"
           ]
         },
         {
@@ -300,14 +310,14 @@
             "/lib/images/tcf/qcm-audit/co834-boulangerie-dessinee.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez la ville ?",
-            "Aimez-vous la ville ?",
-            "Qui aime la ville avec vous ?",
-            "Quand est-ce que vous parlez de la ville ?",
-            "Où allez-vous pour la ville ?",
-            "Comment est-ce que vous organisez la ville ?",
-            "Combien de temps consacrez-vous à la ville ?",
-            "Quel moment préférez-vous pour la ville ?"
+            "Dans quelle ville habitez-vous ?",
+            "Où est la mairie ?",
+            "Où aimez-vous vous promener ?",
+            "Quel parc aimez-vous ?",
+            "Où faites-vous vos courses ?",
+            "Est-ce qu’il y a un cinéma ?",
+            "Comment allez-vous au centre-ville ?",
+            "Quelle rue connaissez-vous bien ?"
           ]
         },
         {
@@ -323,14 +333,14 @@
             "/lib/images/tcf/po/a1/magasin-chaussure-1.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les courses ?",
-            "Aimez-vous les courses ?",
-            "Qui aime les courses avec vous ?",
-            "Quand est-ce que vous parlez des courses ?",
-            "Où allez-vous pour les courses ?",
-            "Comment est-ce que vous organisez les courses ?",
-            "Combien de temps consacrez-vous aux courses ?",
-            "Quel moment préférez-vous pour les courses ?"
+            "Où faites-vous vos courses ?",
+            "Qu’est-ce que vous achetez au marché ?",
+            "Quel fruit aimez-vous ?",
+            "Combien coûte le pain ?",
+            "Quand faites-vous vos courses ?",
+            "Avec qui allez-vous au magasin ?",
+            "Est-ce que vous payez par carte ?",
+            "À quelle heure ferme le magasin ?"
           ]
         },
         {
@@ -346,14 +356,14 @@
             "/lib/images/tcf/qcm-audit/co306-pluie-vent-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez la météo ?",
-            "Aimez-vous la météo ?",
-            "Qui aime la météo avec vous ?",
-            "Quand est-ce que vous parlez de la météo ?",
-            "Où allez-vous pour la météo ?",
-            "Comment est-ce que vous organisez la météo ?",
-            "Combien de temps consacrez-vous à la météo ?",
-            "Quel moment préférez-vous pour la météo ?"
+            "Quel temps fait-il aujourd’hui ?",
+            "Est-ce qu’il pleut ?",
+            "Est-ce qu’il neige ?",
+            "Combien de degrés fait-il ?",
+            "Est-ce qu’il y a du vent ?",
+            "Quel temps fait-il en été chez vous ?",
+            "Quelle saison aimez-vous ?",
+            "Qu’est-ce que vous faites quand il pleut ?"
           ]
         },
         {
@@ -369,14 +379,14 @@
             "/lib/images/tcf/qcm-audit/vocab-boulanger.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez le travail ?",
-            "Aimez-vous le travail ?",
-            "Qui aime le travail avec vous ?",
-            "Quand est-ce que vous parlez du travail ?",
-            "Où allez-vous pour le travail ?",
-            "Comment est-ce que vous organisez le travail ?",
-            "Combien de temps consacrez-vous au travail ?",
-            "Quel moment préférez-vous pour le travail ?"
+            "Quel est votre travail ?",
+            "Où travaillez-vous ?",
+            "Quels jours travaillez-vous ?",
+            "À quelle heure commencez-vous ?",
+            "À quelle heure finissez-vous ?",
+            "Comment allez-vous au travail ?",
+            "Avec qui travaillez-vous ?",
+            "Où mangez-vous à midi ?"
           ]
         },
         {
@@ -392,14 +402,14 @@
             "/lib/images/tcf/qcm-audit/vocab-thermometre.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez la santé ?",
-            "Aimez-vous la santé ?",
-            "Qui aime la santé avec vous ?",
-            "Quand est-ce que vous parlez de la santé ?",
-            "Où allez-vous pour la santé ?",
-            "Comment est-ce que vous organisez la santé ?",
-            "Combien de temps consacrez-vous à la santé ?",
-            "Quel moment préférez-vous pour la santé ?"
+            "Comment allez-vous ?",
+            "Où avez-vous mal ?",
+            "Depuis quand avez-vous mal ?",
+            "Est-ce que vous toussez ?",
+            "Est-ce que vous avez de la fièvre ?",
+            "Où est la pharmacie ?",
+            "Quand voyez-vous le médecin ?",
+            "Comment prenez-vous ce médicament ?"
           ]
         },
         {
@@ -415,14 +425,14 @@
             "/lib/images/tcf/qcm-audit/co306-cabinet-veterinaire-dessine.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les animaux ?",
-            "Aimez-vous les animaux ?",
-            "Qui aime les animaux avec vous ?",
-            "Quand est-ce que vous parlez des animaux ?",
-            "Où allez-vous pour les animaux ?",
-            "Comment est-ce que vous organisez les animaux ?",
-            "Combien de temps consacrez-vous aux animaux ?",
-            "Quel moment préférez-vous pour les animaux ?"
+            "Quel animal aimez-vous ?",
+            "Est-ce que vous avez un chat ?",
+            "Est-ce que vous avez un chien ?",
+            "Comment s’appelle votre animal ?",
+            "Quel âge a votre animal ?",
+            "Qu’est-ce que votre animal mange ?",
+            "Où promenez-vous votre chien ?",
+            "Quels animaux voyez-vous à la ferme ?"
           ]
         },
         {
@@ -437,14 +447,14 @@
             "/lib/images/tcf/qcm-audit/audit-context-cadeau-recu.webp"
           ],
           "exemples_questions": [
-            "Est-ce que vous aimez les fêtes ?",
-            "Aimez-vous les fêtes ?",
-            "Qui aime les fêtes avec vous ?",
-            "Quand est-ce que vous parlez des fêtes ?",
-            "Où allez-vous pour les fêtes ?",
-            "Comment est-ce que vous organisez les fêtes ?",
-            "Combien de temps consacrez-vous aux fêtes ?",
-            "Quel moment préférez-vous pour les fêtes ?"
+            "Quand est votre anniversaire ?",
+            "Avec qui fêtez-vous votre anniversaire ?",
+            "Où est la fête ?",
+            "À quelle heure commence la fête ?",
+            "Quel cadeau aimez-vous ?",
+            "Est-ce que vous préparez un gâteau ?",
+            "Quelle musique aimez-vous pour la fête ?",
+            "Qu’est-ce que vous mangez à la fête ?"
           ]
         }
       ]
@@ -467,10 +477,11 @@
         "/lib/images/tcf/po/a1/a-l-ecole-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
-        "Qu’est-ce que la jeune fille montre à l’enseignante ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce que la fille montre à sa professeure ?",
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune fille avec un sac à dos arrive dans le couloir de l’école ; l’enseignante a les bras croisés. Ensuite, la jeune fille explique pourquoi elle est en retard. Puis, elle montre un message sur son téléphone. À la fin, l’enseignante sourit et montre la salle de classe.",
       "je_suis": "l’enseignante",
@@ -491,7 +502,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Pourquoi êtes-vous en retard ?"
+          "texte": "Pourquoi est-ce que vous êtes en retard ?"
         },
         {
           "locuteur": "eleve",
@@ -544,10 +555,11 @@
         "/lib/images/tcf/po/a1/a-l-hotel-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
-        "Combien de personnes il y a dans la famille ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Combien de personnes y a-t-il dans la famille ?",
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une famille arrive à la réception de l’hôtel avec une valise : un père, une mère et deux enfants. Ensuite, la réceptionniste montre un plan de l’hôtel. Puis, elle lève le doigt et explique où est la chambre. À la fin, elle donne une clé au père.",
       "je_suis": "la réceptionniste",
@@ -621,10 +633,11 @@
         "/lib/images/tcf/po/a1/a-la-bibliotheque-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la jeune femme a dans les mains ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme avec un sac à dos arrive au comptoir de la bibliothèque avec trois livres, et la bibliothécaire dit bonjour. Ensuite, elle donne les livres à la bibliothécaire. Puis, la bibliothécaire scanne les livres et la jeune femme montre sa carte. À la fin, la bibliothécaire rend la carte et la jeune femme dit merci.",
       "je_suis": "la bibliothécaire",
@@ -698,10 +711,11 @@
         "/lib/images/tcf/po/a1/a-la-boucherie-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’il y a dans la vitrine ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une cliente montre de la viande dans la vitrine de la boucherie. Ensuite, le boucher en blouse blanche lui montre un morceau de bœuf. Puis, il emballe la viande dans du papier blanc. À la fin, il donne le paquet à la cliente.",
       "je_suis": "le boucher",
@@ -775,10 +789,11 @@
         "/lib/images/tcf/po/a1/a-la-boulangerie-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que le père achète ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un père et ses deux enfants arrivent dans une boulangerie, et la boulangère dit bonjour. Ensuite, le père montre un pain dans la vitrine. Puis, la boulangère donne un sac de petits pains au père. À la fin, la famille part avec le sac et la boulangère dit au revoir.",
       "je_suis": "la boulangère",
@@ -852,10 +867,11 @@
         "/lib/images/tcf/po/a1/a-la-gare-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la dame âgée a dans la main ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une dame âgée arrive au guichet de la gare et dit bonjour à l’employée. Ensuite, elle ouvre son porte-monnaie et elle parle avec l’employée. Puis, l’employée lui donne un billet de train. À la fin, la dame a son billet et l’employée dit au revoir.",
       "je_suis": "l’employée de la gare",
@@ -929,10 +945,11 @@
         "/lib/images/tcf/po/a1/a-la-poste-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’il y a sur le comptoir ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme est au guichet de la poste avec un colis et l’employée lui dit bonjour. Ensuite, l’employée prend le colis. Puis, elle pèse le colis sur une balance et elle écrit dessus. À la fin, elle donne un reçu à l’homme.",
       "je_suis": "l’employée de la poste",
@@ -1006,10 +1023,11 @@
         "/lib/images/tcf/po/a1/accident-velo-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est la jeune fille ?",
         "Qui vient l’aider ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune fille est assise par terre, à côté de son vélo. Elle a mal au genou. Ensuite, elle téléphone à sa mère. Puis, la mère arrive et regarde le genou de sa fille. À la fin, la jeune fille tient son vélo et elle sourit avec sa mère.",
       "je_suis": "votre mère",
@@ -1083,10 +1101,11 @@
         "/lib/images/tcf/po/a1/arret-de-bus-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que l’homme a dans les mains ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un plan parle à un jeune homme à un arrêt de bus, et le jeune homme montre la direction. Ensuite, le jeune homme réfléchit. Puis, il regarde sa montre et il montre l’heure. À la fin, le jeune homme part et l’homme dit au revoir.",
       "je_suis": "un passant",
@@ -1160,10 +1179,11 @@
         "/lib/images/tcf/po/a1/au-cafe-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est la femme ?",
         "Qu’est-ce que la serveuse apporte ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme est assise à la terrasse d’un café avec une limonade, et la serveuse arrive avec une coupe de glace. Ensuite, la serveuse pose la glace sur la table. Puis, la femme est très contente et la serveuse dit « Bon appétit ! ». À la fin, la femme mange la glace et la serveuse sourit.",
       "je_suis": "la serveuse",
@@ -1237,10 +1257,11 @@
         "/lib/images/tcf/po/a1/au-cinema-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la jeune femme achète ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme et une jeune femme arrivent à la caisse du cinéma et ils disent bonjour à la caissière. Ensuite, la jeune femme donne sa carte bancaire pour payer. Puis la caissière lui donne deux billets. À la fin, les deux jeunes vont vers la salle de cinéma avec leurs billets.",
       "je_suis": "la caissière",
@@ -1314,10 +1335,11 @@
         "/lib/images/tcf/po/a1/au-commissariat-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que le policier fait ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme arrive au poste de police et elle explique son problème à un policier. Ensuite, le policier est assis derrière le bureau et il écrit sur une feuille. Puis il lève le doigt et il explique quelque chose à la jeune femme. À la fin, ils se disent au revoir avec la main.",
       "je_suis": "le policier",
@@ -1391,10 +1413,11 @@
         "/lib/images/tcf/po/a1/au-marche-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’il y a sur le stand ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme avec un sac arrive à un stand de fruits et légumes et elle montre les pommes au vendeur. Ensuite, le vendeur prend une pomme rouge et il la montre à la cliente. Puis il met les pommes sur la balance. À la fin, il donne un sachet de pommes à la cliente.",
       "je_suis": "le vendeur",
@@ -1468,10 +1491,11 @@
         "/lib/images/tcf/po/a1/au-restaurant-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que le serveur fait ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme et un homme sont assis à une table et ils regardent la carte. Ensuite, la femme commande et le serveur écrit la commande sur un petit carnet. Puis le serveur apporte une assiette avec de la viande et de la salade. À la fin, la femme est contente et elle remercie le serveur.",
       "je_suis": "le serveur",
@@ -1545,10 +1569,11 @@
         "/lib/images/tcf/po/a1/aux-urgences-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que l’homme a au bras ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec le bras en écharpe arrive à l’accueil des urgences et il parle à une infirmière. Ensuite, l’infirmière lève le doigt et elle lui pose une question. Puis elle écrit sur une feuille. À la fin, elle montre une salle avec le bras et l’homme lève le pouce pour dire d’accord.",
       "je_suis": "l’infirmière de l’accueil",
@@ -1622,10 +1647,11 @@
         "/lib/images/tcf/po/a1/chez-le-coiffeur-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la coiffeuse fait ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une cliente est assise dans un salon de coiffure et elle explique à la coiffeuse ce qu’elle veut. Ensuite, la coiffeuse tient un peigne et elle pose une question à la cliente. Puis, la coiffeuse coupe les cheveux de la cliente avec des ciseaux. À la fin, la cliente a les cheveux courts, elle est contente et la coiffeuse lève le pouce.",
       "je_suis": "le coiffeur ou la coiffeuse",
@@ -1699,10 +1725,11 @@
         "/lib/images/tcf/po/a1/chez-le-docteur-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la médecin donne à la patiente ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme est assise dans un cabinet médical et elle a mal à la tête. Ensuite, elle explique son problème et la médecin lui pose des questions. Puis, la médecin lui donne une ordonnance. À la fin, la patiente sourit et elle dit merci à la médecin.",
       "je_suis": "la médecin",
@@ -1776,10 +1803,11 @@
         "/lib/images/tcf/po/a1/chez-le-pediatre-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Qui est avec la petite fille ?",
         "Qu’est-ce que la pédiatre montre ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un papa est assis dans le cabinet de la pédiatre avec sa petite fille sur les genoux, et la pédiatre leur dit bonjour. Ensuite, la pédiatre montre le dessin d’un ours et elle montre le ventre avec un stylo. Puis, la pédiatre lève le doigt et elle donne un conseil au papa. À la fin, tout le monde sourit.",
       "je_suis": "la pédiatre",
@@ -1853,10 +1881,11 @@
         "/lib/images/tcf/po/a1/controle-train-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Qui est l’homme en uniforme ?",
         "Qu’est-ce que le voyageur donne ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme est assis dans le train près de la fenêtre et le contrôleur arrive. Ensuite, le voyageur donne son billet et sa carte d’identité au contrôleur. Puis, le contrôleur regarde le billet et la carte. À la fin, le contrôleur sourit et les deux hommes se saluent de la main.",
       "je_suis": "le contrôleur",
@@ -1930,10 +1959,11 @@
         "/lib/images/tcf/po/a1/coupure-courant-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Quel est le problème ?",
         "Qu’est-ce que l’électricien fait ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme est dans sa cuisine, il fait sombre et la lampe ne marche pas. Ensuite, elle téléphone à un électricien. Puis, l’électricien répare le tableau électrique et la femme regarde. À la fin, la lampe marche, l’électricien lève le pouce et la femme est contente.",
       "je_suis": "l’électricien",
@@ -2007,10 +2037,11 @@
         "/lib/images/tcf/po/a1/fuite-d-eau-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est la femme ?",
         "Quel est le problème ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme voit de l’eau sous l’évier de sa cuisine et elle téléphone. Ensuite, elle parle au téléphone avec une plombière. Puis la plombière répare le tuyau avec une clé. À la fin, le tuyau est réparé et la femme remercie la plombière.",
       "je_suis": "la plombière",
@@ -2084,10 +2115,11 @@
         "/lib/images/tcf/po/a1/inscription-club-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que le jeune homme veut faire ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme avec un sac de sport arrive à l’accueil d’un club de karaté et il dit bonjour ; au fond, des personnes font du karaté. Ensuite, il pose une question à la femme derrière le comptoir. Puis la femme explique les cours ; il y a un formulaire sur le comptoir. À la fin, la femme donne le formulaire au jeune homme et il est content.",
       "je_suis": "la responsable de l’accueil",
@@ -2161,10 +2193,11 @@
         "/lib/images/tcf/po/a1/magasin-chaussure-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que l’homme fait ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme est assis dans un magasin de chaussures et la vendeuse lui montre des chaussures noires. Ensuite, il essaie une chaussure et la vendeuse regarde la taille. Puis il marche avec les chaussures et la vendeuse lève le pouce. À la fin, la vendeuse lui donne la boîte : il achète les chaussures.",
       "je_suis": "la vendeuse",
@@ -2238,10 +2271,11 @@
         "/lib/images/tcf/po/a1/pause-cafe-travail-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les deux femmes ?",
         "Qu’est-ce qu’elles boivent ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme prend du café à la machine. Ensuite, les deux femmes boivent un café et elles parlent. Puis elles prennent leur sac et une femme regarde sa montre : la pause est finie. À la fin, elles se disent au revoir, une tasse à la main.",
       "je_suis": "votre collègue",
@@ -2315,10 +2349,11 @@
         "/lib/images/tcf/po/a1/mot-de-passe-oublie-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Quel est le problème du jeune homme ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme est devant un ordinateur portable : il a oublié son mot de passe. Ensuite, une femme lui explique quelque chose. Puis la femme tape un nouveau mot de passe sur le clavier. À la fin, ça marche : le jeune homme est très content et la femme lève le pouce.",
       "je_suis": "la responsable informatique de l’école",
@@ -2392,10 +2427,11 @@
         "/lib/images/tcf/po/a1/prendre-rendez-vous-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est la dame âgée ?",
         "À qui est-ce qu’elle téléphone ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une dame âgée est assise à la table de son salon et elle prend le téléphone. Ensuite, elle parle avec la secrétaire du cabinet médical. Puis la dame et la secrétaire écrivent l’heure du rendez-vous. À la fin, la dame raccroche et elle est contente.",
       "je_suis": "la secrétaire du cabinet médical",
@@ -2469,10 +2505,11 @@
         "/lib/images/tcf/po/a1/recherche-logement-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que l’employée montre ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme est assis dans une agence immobilière et une employée l’accueille. Ensuite, l’employée montre le plan d’un appartement avec un stylo. Puis elle montre la photo d’un immeuble. À la fin, l’homme sourit et l’employée dit au revoir.",
       "je_suis": "l’employée de l’agence immobilière",
@@ -2546,10 +2583,11 @@
         "/lib/images/tcf/po/a1/renouveler-permis-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que le jeune homme donne ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme arrive au guichet avec son passeport et un formulaire. Ensuite, il donne son passeport, le formulaire et une photo à l’employée. Puis l’employée regarde les documents et le jeune homme attend. À la fin, l’employée lui rend le passeport et il dit au revoir.",
       "je_suis": "l’employée du contrôle des habitants",
@@ -2623,10 +2661,11 @@
         "/lib/images/tcf/po/a1/telephone-docteur-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est le jeune homme ?",
         "À qui est-ce qu’il téléphone ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme malade est assis sur le canapé et il téléphone. Ensuite, il explique au médecin qu’il a mal à la gorge. Puis le médecin donne des conseils et le jeune homme les écrit. À la fin, il relit sa feuille et il sourit.",
       "je_suis": "le médecin",
@@ -2700,10 +2739,11 @@
         "/lib/images/tcf/po/a1/visite-hopital-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la jeune fille apporte ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune fille arrive dans une chambre d’hôpital avec des fleurs. Ensuite, elle donne le bouquet à la femme dans le lit. Puis la femme tient les fleurs et elle est contente. À la fin, les fleurs sont dans un vase et elles se tiennent la main.",
       "je_suis": "l’infirmier ou l’infirmière",
@@ -2777,10 +2817,11 @@
         "/lib/images/tcf/po/a1/a1v-001-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans une petite épicerie et dit bonjour à l’épicier. Ensuite, elle montre une bouteille de lait sur le comptoir et demande le prix. Puis, l’épicier pose un pot de confiture à côté du lait, du pain et du fromage. À la fin, la femme donne un billet à l’épicier et les courses sont dans un sac en papier.",
       "je_suis": "l’épicier",
@@ -2865,10 +2906,11 @@
         "/lib/images/tcf/po/a1/a1v-002-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une boutique de cadeaux et parle avec la vendeuse. Ensuite, la vendeuse lui montre un grand livre de photos. Puis, l’homme tient une tasse et la vendeuse lui montre une boîte de chocolats. À la fin, l’homme paie par carte et le cadeau est dans un paquet rouge.",
       "je_suis": "le vendeur",
@@ -2953,10 +2995,11 @@
         "/lib/images/tcf/po/a1/a1v-003-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, il neige dehors et une femme a froid aux mains dans une boutique de vêtements. Ensuite, elle essaie des gants noirs et le vendeur lui montre d’autres gants et un bonnet. Puis, la femme porte un bonnet bleu et le vendeur lui montre une écharpe. À la fin, la femme porte le bonnet et les gants et elle paie à la caisse.",
       "je_suis": "le vendeur",
@@ -3038,10 +3081,11 @@
         "/lib/images/tcf/po/a1/a1v-004-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive au marché et dit bonjour à la marchande. Ensuite, il montre les tomates et la marchande prend une tomate dans sa main. Puis, la marchande pèse des carottes sur une balance. À la fin, l’homme donne un billet à la marchande et son sac est plein de légumes et de fruits.",
       "je_suis": "la marchande",
@@ -3123,10 +3167,11 @@
         "/lib/images/tcf/po/a1/a1v-005-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans un magasin d’informatique avec son vieil ordinateur sous le bras. Ensuite, elle montre un ordinateur portable sur le comptoir, elle hésite. Puis, elle prend une souris dans la main et le vendeur lui montre un casque. À la fin, elle paie par carte et elle sourit.",
       "je_suis": "le vendeur",
@@ -3208,10 +3253,11 @@
         "/lib/images/tcf/po/a1/a1v-006-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans une librairie et parle au libraire. Ensuite, le libraire lui montre une bande dessinée avec beaucoup d’images. Puis, elle a deux livres dans les mains, mais elle ne prend pas le gros dictionnaire. À la fin, elle paie avec des billets à la caisse.",
       "je_suis": "le libraire",
@@ -3293,10 +3339,11 @@
         "/lib/images/tcf/po/a1/a1v-007-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme montre une grande table en bois à la vendeuse. Ensuite, la vendeuse lui montre une petite table blanche. Puis, il regarde une lampe de bureau noire. À la fin, il paie par carte à la caisse.",
       "je_suis": "la vendeuse",
@@ -3378,10 +3425,11 @@
         "/lib/images/tcf/po/a1/a1v-008-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une papeterie et parle à la vendeuse. Ensuite, la vendeuse lui donne des cahiers et un paquet de stylos. Puis, elle montre un cartable rouge, mais il dit non. À la fin, il paie avec un billet et la vendeuse met le matériel dans un sac.",
       "je_suis": "la vendeuse",
@@ -3460,10 +3508,11 @@
         "/lib/images/tcf/po/a1/a1v-009-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme parle au vendeur devant le mur de chaussures. Ensuite, le vendeur lui montre des chaussures de course bleues. Puis, elle est assise avec les chaussures et le vendeur lui montre un short noir. À la fin, elle paie par carte à la caisse.",
       "je_suis": "le vendeur",
@@ -3545,10 +3594,11 @@
         "/lib/images/tcf/po/a1/a1v-010-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme est assis au restaurant et la serveuse arrive. Ensuite, il montre un plat sur la carte et la serveuse note la commande. Puis, il mange un rösti avec un œuf et la serveuse apporte une tarte aux pommes. À la fin, il donne de l’argent à la serveuse pour payer l’addition.",
       "je_suis": "la serveuse",
@@ -3630,10 +3680,11 @@
         "/lib/images/tcf/po/a1/a1v-011-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme arrive à la réception d’un hôtel avec sa valise et dit bonjour au réceptionniste. Ensuite, le réceptionniste lui montre une brochure avec un lit, une douche, un petit-déjeuner et le wifi. Puis, la femme montre deux doigts pour réserver deux nuits, et le réceptionniste tape sur le clavier. À la fin, elle paie par carte et le réceptionniste lui donne la carte de la chambre.",
       "je_suis": "le réceptionniste",
@@ -3715,10 +3766,11 @@
         "/lib/images/tcf/po/a1/a1v-012-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un sac de sport parle à l’employée au guichet de la piscine, et son ami attend derrière. Ensuite, l’employée montre l’horloge pour expliquer les heures d’ouverture. Puis, les deux amis sont devant le guichet et l’homme montre deux doigts : il veut deux entrées. À la fin, il donne un billet de banque à l’employée pour payer.",
       "je_suis": "l’employé de la piscine",
@@ -3797,10 +3849,11 @@
         "/lib/images/tcf/po/a1/a1v-013-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre au centre de loisirs et l’employé lui dit bonjour. Ensuite, l’employé montre les photos des activités au mur : du théâtre, du dessin, du tennis et de la danse. Puis, la femme montre une photo pour choisir une activité, et l’employé écrit sur une feuille. À la fin, elle paie l’inscription par carte.",
       "je_suis": "l’employé du centre de loisirs",
@@ -3879,10 +3932,11 @@
         "/lib/images/tcf/po/a1/a1v-014-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive à la billetterie et dit bonjour à la caissière. Ensuite, la caissière montre les affiches des concerts et l’homme réfléchit. Puis, il regarde le plan de la salle sur l’écran et il choisit une place. À la fin, il paie par carte et la caissière lui donne son billet.",
       "je_suis": "le caissier",
@@ -3964,10 +4018,11 @@
         "/lib/images/tcf/po/a1/a1v-015-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un grand sac à dos arrive à l’accueil du camping et dit bonjour à l’employée. Ensuite, l’employée montre les douches et la prise électrique. Puis, elle montre la piscine du camping et l’homme est content. À la fin, il paie avec des billets de banque.",
       "je_suis": "l’employé du camping",
@@ -4046,10 +4101,11 @@
         "/lib/images/tcf/po/a1/a1v-016-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme arrive à la billetterie du théâtre et elle dit bonjour à l’employé. Ensuite, l’employé montre les affiches des pièces au mur. Puis, la femme choisit une pièce et l’employé prépare le billet sur l’ordinateur. À la fin, la femme paie et l’employé lui donne son billet.",
       "je_suis": "l’employé de la billetterie",
@@ -4128,10 +4184,11 @@
         "/lib/images/tcf/po/a1/a1v-017-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un étudiant arrive à la caisse de la cafétéria et il regarde sa montre. Ensuite, il montre les sandwichs et le caissier lui présente deux sandwichs. Puis, il met un sandwich, un jus d’orange et un muffin sur le plateau. À la fin, l’étudiant est pressé et le caissier lui dit au revoir.",
       "je_suis": "le caissier de la cafétéria",
@@ -4210,10 +4267,11 @@
         "/lib/images/tcf/po/a1/a1s-001-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme est dans une boutique de décoration et le vendeur l’accueille. Ensuite, elle montre un poster de montagne au mur. Puis, le vendeur lui montre une lampe rouge, mais elle hésite. À la fin, elle paie par carte et le poster est sur le comptoir.",
       "je_suis": "le vendeur",
@@ -4293,10 +4351,11 @@
         "/lib/images/tcf/po/a1/a1s-002-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans un magasin de sacs et la vendeuse lui montre les étagères. Ensuite, la vendeuse lui montre un sac à dos bleu et il touche le tissu. Puis, il y a trois sacs à dos sur le comptoir et l’homme choisit le noir. À la fin, il paie par carte et la vendeuse sourit.",
       "je_suis": "la vendeuse",
@@ -4381,10 +4440,11 @@
         "/lib/images/tcf/po/a1/a1s-003-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un panier arrive devant un stand de fruits et légumes au marché. Ensuite, la marchande pèse des pommes sur la balance. Puis, l’homme montre les tomates et la marchande met des tomates dans un sac en papier. À la fin, l’homme donne un billet à la marchande et son panier est plein.",
       "je_suis": "la marchande",
@@ -4472,10 +4532,11 @@
         "/lib/images/tcf/po/a1/a1s-004-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une boulangerie et dit bonjour à la vendeuse. Ensuite, la vendeuse montre les sandwichs et les parts de tarte dans la vitrine. Puis, elle prépare un menu : un sandwich, une canette et une part de tarte. À la fin, l’homme paie avec sa carte et la vendeuse lui donne un sac en papier.",
       "je_suis": "la vendeuse",
@@ -4560,10 +4621,11 @@
         "/lib/images/tcf/po/a1/a1s-005-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans une papeterie et parle au vendeur. Ensuite, le vendeur montre les tubes de peinture et les pinceaux sur l’étagère. Puis, la femme prend une boîte de peinture et le vendeur lui montre trois pinceaux et un bloc de papier. À la fin, la femme paie avec des billets et ses achats sont dans un sac.",
       "je_suis": "le vendeur",
@@ -4640,10 +4702,11 @@
         "/lib/images/tcf/po/a1/a1s-006-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme entre dans une librairie et parle au libraire. Ensuite, le libraire lui montre un guide de la ville avec de belles photos. Puis, la femme regarde un livre de cuisine et garde le guide avec elle. À la fin, le libraire fait un paquet cadeau et la femme paie avec sa carte.",
       "je_suis": "le libraire",
@@ -4728,10 +4791,11 @@
         "/lib/images/tcf/po/a1/a1s-007-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une pâtisserie et dit bonjour au vendeur. Ensuite, le vendeur montre le gâteau au chocolat et la tarte aux fruits, et l’homme réfléchit. Puis, l’homme choisit le gâteau au chocolat et le vendeur le met dans une boîte. À la fin, l’homme paie avec sa carte et le vendeur lui donne la boîte.",
       "je_suis": "le vendeur",
@@ -4805,10 +4869,11 @@
         "/lib/images/tcf/po/a1/a1s-008-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans une boutique de souvenirs au bord du lac et parle à la vendeuse. Ensuite, la vendeuse lui montre deux boîtes de chocolats, une petite et une grande. Puis, elle montre un tee-shirt bleu et l’homme le regarde. À la fin, l’homme donne un billet et la vendeuse lui rend la monnaie.",
       "je_suis": "la vendeuse",
@@ -4893,10 +4958,11 @@
         "/lib/images/tcf/po/a1/a1s-009-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme entre dans une boutique de cadeaux et dit bonjour au vendeur. Ensuite, le vendeur lui montre un stylo. Puis, elle prend un stylo bleu et regarde un carnet. À la fin, elle paie avec des billets et le paquet cadeau est prêt sur le comptoir.",
       "je_suis": "le vendeur",
@@ -4978,10 +5044,11 @@
         "/lib/images/tcf/po/a1/a1s-010-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme entre dans un magasin de vêtements et parle à la vendeuse. Ensuite, la vendeuse lui montre un pantalon de ski noir et un pantalon bleu. Puis, il regarde le pantalon bleu et des gants noirs devant le miroir. À la fin, il paie par carte à la caisse.",
       "je_suis": "la vendeuse",
@@ -5010,7 +5077,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Quelle taille faites-vous ?"
+          "texte": "Quelle taille est-ce que vous faites ?"
         },
         {
           "locuteur": "eleve",
@@ -5063,10 +5130,11 @@
         "/lib/images/tcf/po/a1/a1s-011-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans un magasin de jeux et parle au vendeur. Ensuite, le vendeur lui montre une grande boîte de jeu et un petit jeu de cartes. Puis, elle regarde le jeu de cartes avec le vendeur. À la fin, le vendeur fait un paquet cadeau et elle paie avec un billet.",
       "je_suis": "le vendeur",
@@ -5148,10 +5216,11 @@
         "/lib/images/tcf/po/a1/a1s-012-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un jeune homme entre dans un magasin de sport et dit bonjour à la vendeuse. Ensuite, il essaie des chaussures de football noires. Puis, la vendeuse lui montre un polo de sport bleu. À la fin, il paie à la caisse avec des billets.",
       "je_suis": "la vendeuse",
@@ -5233,10 +5302,11 @@
         "/lib/images/tcf/po/a1/a1s-013-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre chez le fleuriste et parle à la fleuriste. Ensuite, il montre les roses jaunes. Puis, la fleuriste prépare un grand bouquet de roses jaunes avec un ruban. À la fin, il paie par carte et la fleuriste lui donne le bouquet.",
       "je_suis": "la fleuriste",
@@ -5318,10 +5388,11 @@
         "/lib/images/tcf/po/a1/a1s-014-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune fille entre dans un musée et le vendeur de billets lui dit bonjour. Ensuite, elle pose une question et le vendeur montre la salle avec les tableaux et une statue. Puis elle sort son porte-monnaie et le vendeur lui donne un billet. À la fin, elle part voir l’exposition avec son billet et elle dit au revoir.",
       "je_suis": "le vendeur de billets",
@@ -5395,10 +5466,11 @@
         "/lib/images/tcf/po/a1/a1s-015-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive au guichet de la patinoire et dit bonjour à la vendeuse. Ensuite, il montre l’affiche du match de hockey et pose une question. Puis la vendeuse montre un plan de la patinoire et l’homme choisit une place. À la fin, l’homme paie en espèces et la vendeuse sourit.",
       "je_suis": "la vendeuse de billets",
@@ -5475,10 +5547,11 @@
         "/lib/images/tcf/po/a1/a1s-016-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une dame arrive à l’office du tourisme et l’employé l’accueille avec un sourire. Ensuite, l’employé montre une brochure avec des photos de la vieille ville et d’un bateau sur le lac. Puis la dame choisit la visite de la vieille ville et l’employé écrit sur l’ordinateur. À la fin, la dame paie avec un billet de banque.",
       "je_suis": "l’employé de l’office du tourisme",
@@ -5552,10 +5625,11 @@
         "/lib/images/tcf/po/a1/a1s-017-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une jeune femme arrive à la billetterie et montre les affiches des concerts. Ensuite, le vendeur lui répond et montre l’affiche avec la guitare. Puis elle demande deux billets avec deux doigts et le vendeur pose deux billets sur le comptoir. À la fin, elle paie avec sa carte et le vendeur lui donne les billets.",
       "je_suis": "le vendeur",
@@ -5640,10 +5714,11 @@
         "/lib/images/tcf/po/a1/a1s-018-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme avec un sac de sport arrive à l’accueil du club et l’employée lui dit bonjour. Ensuite, l’employée montre la salle de basket derrière la vitre. Puis l’homme remplit une fiche d’inscription et l’employée lui explique. À la fin, l’homme paie avec sa carte et ils sourient.",
       "je_suis": "l’employée du club",
@@ -5717,10 +5792,11 @@
         "/lib/images/tcf/po/a1/a1s-019-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une élève arrive au secrétariat de l’école et dit bonjour à la secrétaire. Ensuite, la secrétaire montre une feuille avec quatre activités : cinéma, théâtre, dessin et musique. Puis l’élève choisit le théâtre et la secrétaire écrit sur un formulaire. À la fin, l’élève paie avec un billet et la secrétaire lui donne un reçu.",
       "je_suis": "la secrétaire",
@@ -5802,10 +5878,11 @@
         "/lib/images/tcf/po/a1/a1s-020-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme entre dans un café et va au comptoir ; le serveur lui dit bonjour. Ensuite, le serveur montre les croissants et les tartines dans la vitrine, et le client demande le prix. Puis le client est assis à une table et le serveur apporte un chocolat chaud, un jus d’orange et une tartine de confiture. À la fin, le client paie avec sa carte au comptoir.",
       "je_suis": "le serveur",
@@ -5890,10 +5967,11 @@
         "/lib/images/tcf/po/a1/a1s-021-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme arrive seule au restaurant ; elle montre un doigt et le serveur lui montre une table. Ensuite, elle est assise, elle regarde la carte et elle choisit un plat ; le serveur écrit la commande. Puis elle mange du poulet avec des frites et le serveur apporte un morceau de gâteau au chocolat. À la fin, elle donne de l’argent au serveur pour payer l’addition.",
       "je_suis": "le serveur",
@@ -5978,10 +6056,11 @@
         "/lib/images/tcf/po/a1/a1s-022-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme arrive au guichet de la poste et parle à l’employé. Ensuite, elle prend une carte postale et demande le prix. Puis l’employé pose trois cartes postales, des timbres et une enveloppe sur le comptoir. À la fin, la femme paie et elle garde les cartes et l’enveloppe dans sa main.",
       "je_suis": "l’employé de la poste",
@@ -6063,10 +6142,11 @@
         "/lib/images/tcf/po/a1/a1s-023-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive au guichet du métro ; sa femme et ses deux enfants attendent derrière lui. Ensuite, l’employée montre trois titres de transport sur le comptoir et l’homme réfléchit. Puis l’homme lève la main pour dire combien de personnes il y a, et l’employée tape sur son clavier. À la fin, l’homme paie avec sa carte bancaire.",
       "je_suis": "l’employée du guichet",
@@ -6140,10 +6220,11 @@
         "/lib/images/tcf/po/a1/a1s-024-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce que la femme choisit ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme en veste jaune entre dans un magasin de vélos, au bord du lac, et elle dit bonjour au loueur. Ensuite, le loueur lui montre les vélos : un vélo de ville, un VTT et un tandem. Puis, la femme et le loueur prennent deux vélos pour la promenade. À la fin, la femme paie avec sa carte et elle donne sa carte d’identité.",
       "je_suis": "le loueur de vélos",
@@ -6225,10 +6306,11 @@
         "/lib/images/tcf/po/a1/a1s-025-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où est l’homme ?",
         "Qu’est-ce qu’il emprunte ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme en pull bleu arrive à l’accueil de la médiathèque et il dit bonjour à l’employé. Ensuite, il remplit une fiche d’inscription et il montre sa carte d’identité. Puis, il choisit des livres et un DVD dans les rayons. À la fin, il est au comptoir avec ses livres et il paie sa carte de membre.",
       "je_suis": "l’employé de la médiathèque",
@@ -6302,10 +6384,11 @@
         "/lib/images/tcf/po/a1/formulaire-admin-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme entre dans la commune et regarde le guichet. Ensuite, elle parle à l’employé et tient un formulaire. Puis, elle remplit le document avec un stylo pendant que l’employé montre où écrire. À la fin, elle rend le formulaire rempli.",
       "je_suis": "l’employé de la commune",
@@ -6368,10 +6451,11 @@
         "/lib/images/tcf/po/a1/billet-bus-automate-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, un homme arrive à l’arrêt de bus et regarde l’automate. Ensuite, il paie avec sa carte. Puis, il prend son ticket. À la fin, il monte dans le bus avec son billet.",
       "je_suis": "un passant",
@@ -6430,10 +6514,11 @@
         "/lib/images/tcf/po/a1/distributeur-billets-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une femme arrive devant le distributeur. Ensuite, elle met sa carte. Puis, elle tape son code. À la fin, elle retire des billets et les range dans son portefeuille.",
       "je_suis": "un agent de la banque",
@@ -6492,10 +6577,11 @@
         "/lib/images/tcf/po/a1/cabine-essayage-4.webp"
       ],
       "questions": [
-        "Qu’est-ce que vous voyez ?",
+        "Que voyez-vous sur les images ?",
         "Où sont les personnes ?",
         "Qu’est-ce qu’elles font ?",
-        "Que se passe-t-il au début, puis à la fin ?"
+        "Qu’est-ce qui se passe sur la première image ?",
+        "Qu’est-ce qui se passe sur la dernière image ?"
       ],
       "description_modele": "D’abord, une cliente entre dans le magasin. Ensuite, elle prend un vêtement avec l’aide de la vendeuse. Puis, elle entre dans la cabine d’essayage. À la fin, elle sort et montre le vêtement à la vendeuse.",
       "je_suis": "la vendeuse",

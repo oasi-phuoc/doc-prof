@@ -10,7 +10,7 @@
     "support": {
       "expediteur": "Samir",
       "sms_recu": "Bonjour ! Samedi, je fais un repas chez moi à midi. Tu viens ? Dis-moi si tu peux apporter quelque chose.",
-      "consigne": "Répondez à Samir.",
+      "consigne": "Écrivez une réponse à Samir.",
       "nb_mots": {
         "min": 20,
         "max": 40
@@ -18,7 +18,8 @@
       "reponse_modele": "Bonjour Samir, merci pour l’invitation ! Oui, je viens samedi à midi. J’apporte un dessert et une bouteille de jus de pomme. À samedi !"
     },
     "questions": [],
-    "consigne_supplementaire": "Dites si vous venez et ce que vous apportez."
+    "consigne_supplementaire": "Dites si vous venez.\nDites ce que vous apportez.",
+    "consigne": "Lisez le message de Samir."
   },
   {
     "id": "tcf-a1j-s1-pe-1",
@@ -28,7 +29,7 @@
     "theme": "Test blanc A1 Junior · série 1 · Concours de chant",
     "scenario": "loisirs",
     "scene": "Le concours de chant",
-    "consigne": "Votre professeur de musique vous propose de vous inscrire à un concours de chant. Remplissez le formulaire.",
+    "consigne": "Votre professeur de musique vous parle d’un concours de chant. Vous voulez participer.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Concours de chant",
@@ -59,7 +60,7 @@
           "corrige": "Numéro, rue, code postal et ville"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Adresse électronique complète (avec @)"
         },
@@ -84,7 +85,7 @@
           "corrige": "Ex. : de la guitare, du piano… (ou « aucun »)"
         },
         {
-          "label": "Quel est votre chanteur ou votre chanteuse préféré(e) ?",
+          "label": "Quel chanteur ou quelle chanteuse aimez-vous le plus ?",
           "type": "texte",
           "corrige": "Réponse personnelle"
         }
@@ -101,10 +102,10 @@
     "theme": "Test blanc A1 Junior · série 1 · Repas chez moi",
     "scenario": "fetes",
     "scene": "Le repas entre amis",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous invitez un ami à venir dîner chez vous. Écrivez un message de 40 mots.",
+      "consigne": "Invitez un ami à manger chez vous. Écrivez un message.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -115,7 +116,7 @@
       "reponse_modele": "Salut Karim,\nJe t’invite à dîner chez moi samedi à 19 heures. J’habite au 5 rue du Lac. Je t’explique le chemin : tu prends le bus 2 et tu descends à l’arrêt « Gare ». Ma maison est blanche, à côté de la boulangerie. Qu’est-ce que tu aimes manger ? Tu aimes le poulet ?\nÀ samedi !\nAmina"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous lui donnez le jour et l’heure.\nVous lui expliquez comment trouver votre maison.\nVous lui demandez ce qu’il aime manger."
+    "consigne_supplementaire": "Donnez le jour et l’heure.\nDites comment aller chez vous.\nDemandez ce que votre ami aime manger."
   },
   {
     "id": "tcf-a1j-s2-pe-1",
@@ -125,7 +126,7 @@
     "theme": "Test blanc A1 Junior · série 2 · Mon correspondant",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Vous voulez vous inscrire sur un site Internet pour trouver un correspondant francophone. Remplissez le formulaire.",
+    "consigne": "Vous voulez trouver une personne qui parle français pour échanger des messages. Inscrivez-vous sur le site.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "www.mon-correspondant.com",
@@ -151,7 +152,7 @@
           "corrige": "Réponse personnelle (ex. : la Suisse)"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Adresse électronique complète (avec @)"
         },
@@ -166,7 +167,7 @@
           "corrige": "Ex. : la danse, les jeux vidéo…"
         },
         {
-          "label": "Chanteur / chanteuse préféré(e) :",
+          "label": "Le chanteur ou la chanteuse que vous aimez le plus :",
           "type": "texte",
           "corrige": "Réponse personnelle"
         },
@@ -193,10 +194,10 @@
     "theme": "Test blanc A1 Junior · série 2 · Mon meilleur ami",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous envoyez un message à votre correspondant(e) français(e). Écrivez un message de 40 mots.",
+      "consigne": "Écrivez à votre ami en France.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -207,7 +208,7 @@
       "reponse_modele": "Salut Lucas,\nJe te parle de mon meilleur ami. Il s’appelle Samir et il a 14 ans. Il est grand et brun, il a les yeux noirs. Il est drôle et gentil. Le mercredi, nous jouons au football ensemble et le week-end, nous allons à la piscine.\nÀ bientôt !\nYonas"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous lui parlez de votre meilleur(e) ami(e).\nVous décrivez votre meilleur(e) ami(e).\nVous dites quelles activités vous faites ensemble."
+    "consigne_supplementaire": "Donnez le prénom de votre meilleur ami ou de votre meilleure amie.\nDécrivez cette personne.\nDites ce que vous faites ensemble."
   },
   {
     "id": "tcf-a1j-s3-pe-1",
@@ -217,7 +218,7 @@
     "theme": "Test blanc A1 Junior · série 3 · Jeu ciné",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Vous participez à un jeu pour gagner des places de cinéma gratuites. Complétez le formulaire d’inscription.",
+    "consigne": "Vous participez à un jeu. Vous pouvez gagner des places de cinéma.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Jeu ciné",
@@ -258,17 +259,17 @@
           "corrige": "Réponse personnelle"
         },
         {
-          "label": "Acteur / actrice préféré(e) :",
+          "label": "L’acteur ou l’actrice que vous aimez le plus :",
           "type": "texte",
           "corrige": "Réponse personnelle"
         },
         {
-          "label": "Nom du cinéma où vous allez généralement :",
+          "label": "Nom du cinéma où vous allez le plus souvent :",
           "type": "texte",
           "corrige": "Réponse personnelle (ou « je ne vais pas au cinéma »)"
         },
         {
-          "label": "Avec qui allez-vous au cinéma généralement ?",
+          "label": "Avec qui allez-vous souvent au cinéma ?",
           "type": "texte",
           "corrige": "Ex. : avec mes amis, avec ma famille…"
         }
@@ -285,10 +286,10 @@
     "theme": "Test blanc A1 Junior · série 3 · Cadeau pour le professeur",
     "scenario": "magasins",
     "scene": "Le cadeau",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous écrivez un message à un(e) ami(e) pour aller acheter un cadeau pour votre professeur de français. Écrivez un message de 40 mots.",
+      "consigne": "Vous voulez acheter un cadeau pour votre professeur de français. Écrivez à un ami.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -299,7 +300,7 @@
       "reponse_modele": "Salut Sara,\nC’est bientôt la fin de l’année. Tu veux venir avec moi acheter un cadeau pour notre professeur de français ? Je vais au centre commercial samedi après-midi, à 14 heures. Quel cadeau est-ce qu’on achète ? Des fleurs, un livre ou du chocolat ?\nÀ samedi !\nNadia"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous lui proposez de venir avec vous.\nVous lui dites où et quand vous allez.\nVous lui demandez quel cadeau acheter."
+    "consigne_supplementaire": "Proposez à votre ami de venir avec vous.\nDonnez le lieu et le moment du rendez-vous.\nDemandez quel cadeau vous pouvez acheter."
   },
   {
     "id": "tcf-a1-s1-pe-1",
@@ -309,7 +310,7 @@
     "theme": "Test blanc A1 · série 1 · Abonnement sportif",
     "scenario": "loisirs",
     "scene": "Le club de sport",
-    "consigne": "Vous voulez faire du sport après l’école et vous devez remplir ce formulaire d’abonnement.",
+    "consigne": "Vous voulez faire du sport après l’école. Vous voulez prendre un abonnement.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Votre fiche d’abonnement",
@@ -330,7 +331,7 @@
           "corrige": "Réponse personnelle (ex. : afghane, érythréenne…)"
         },
         {
-          "label": "Adresse électronique :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Adresse électronique complète (avec @)"
         },
@@ -340,7 +341,7 @@
           "corrige": "Numéro complet"
         },
         {
-          "label": "Sport pratiqué :",
+          "label": "Quel sport faites-vous ?",
           "type": "texte",
           "corrige": "Ex. : la natation, le football…"
         },
@@ -360,7 +361,7 @@
           "corrige": "Ex. : 2"
         },
         {
-          "label": "N° de téléphone d’un médecin :",
+          "label": "Numéro de téléphone de votre médecin :",
           "type": "texte",
           "corrige": "Numéro complet"
         }
@@ -377,10 +378,10 @@
     "theme": "Test blanc A1 · série 1 · Bonne année",
     "scenario": "fetes",
     "scene": "Le Nouvel An",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous recevez une carte de vos amis français : « Bonne année ! Meilleurs vœux. Amitiés de France. Karine et Léo ». Vous répondez à vos amis. Écrivez un message de 40 mots.",
+      "consigne": "Karine et Léo vous écrivent « Bonne année ! Meilleurs vœux. Amitiés de France. » Répondez à vos amis.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -391,7 +392,7 @@
       "reponse_modele": "Chers Karine et Léo,\nMerci pour votre carte ! Bonne année à vous aussi et meilleurs vœux. Venez me voir à Sion ! Vous pouvez venir du 10 au 15 juillet ou en août. Nous pouvons visiter la vieille ville, faire une promenade en montagne et manger une raclette.\nÀ bientôt !\nSamira"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous souhaitez une bonne année à vos amis.\nVous les invitez à venir dans votre ville.\nVous leur proposez des dates et des activités."
+    "consigne_supplementaire": "Souhaitez une bonne année à vos amis.\nInvitez vos amis dans votre ville.\nProposez des dates.\nProposez des activités."
   },
   {
     "id": "tcf-a1-s1-pe-3",
@@ -401,7 +402,7 @@
     "theme": "Test blanc A1 · série 1 · Basket au parc",
     "scenario": "loisirs",
     "scene": "Le sport",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Un ami vous propose de jouer au basket au parc.",
@@ -420,7 +421,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Ça te dit d’aller faire du basket au parc ?"
+          "texte": "Tu veux jouer au basket au parc ?"
         },
         {
           "locuteur": "eleve",
@@ -464,7 +465,7 @@
     "theme": "Test blanc A1 · série 2 · À l’hôtel",
     "scenario": "vacances",
     "scene": "À l’hôtel",
-    "consigne": "Vous allez en vacances en Allemagne. Vous arrivez à l’hôtel et vous devez remplir ce formulaire.",
+    "consigne": "Vous êtes en vacances en Allemagne. Vous arrivez à l’hôtel.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche de l’hôtel",
@@ -490,12 +491,12 @@
           "corrige": "Réponse personnelle (ex. : afghane, érythréenne…)"
         },
         {
-          "label": "Adresse électronique :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Adresse électronique complète (avec @)"
         },
         {
-          "label": "Situation familiale :",
+          "label": "Situation de famille :",
           "type": "texte",
           "corrige": "Ex. : célibataire, marié(e)…"
         },
@@ -532,17 +533,17 @@
     "theme": "Test blanc A1 · série 2 · Carte postale",
     "scenario": "vacances",
     "scene": "La carte postale",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous êtes en vacances à la montagne, en Allemagne. Vous écrivez une carte postale à un(e) ami(e). Écrivez un message de 40 mots.",
+      "consigne": "Vous êtes en vacances à la montagne, en Allemagne. Écrivez une carte postale à un ami.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Chère Lina,\nComment vas-tu ? Moi, je suis en vacances à la montagne, en Allemagne, avec ma sœur et mon mari. Il fait beau et un peu froid. Le matin, nous marchons dans la forêt et l’après-midi, nous visitons les villages. Le soir, nous mangeons au restaurant.\nBisous,\nAmina"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous prenez de ses nouvelles.\nVous dites où et avec qui vous êtes.\nVous parlez de vos activités."
+    "consigne_supplementaire": "Demandez à votre ami comment il va.\nDites où vous êtes.\nDites avec qui vous êtes.\nDites ce que vous faites."
   },
   {
     "id": "tcf-a1-s2-pe-3",
@@ -552,7 +553,7 @@
     "theme": "Test blanc A1 · série 2 · Aux urgences",
     "scenario": "sante",
     "scene": "Aux urgences",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes aux urgences. Vous avez eu un accident de vélo.",
@@ -615,7 +616,7 @@
     "theme": "Test blanc A1 · série 3 · Club de remise en forme",
     "scenario": "loisirs",
     "scene": "Le club de sport",
-    "consigne": "Vous voulez vous inscrire dans un club de sports. Remplissez la fiche de renseignements.",
+    "consigne": "Vous voulez faire du sport dans un club.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Club de remise en forme — Inscription",
@@ -646,7 +647,7 @@
           "corrige": "Un numéro de mobile (ex. : 079 123 45 67)"
         },
         {
-          "label": "Email :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Adresse électronique complète (avec @)"
         },
@@ -666,7 +667,7 @@
           "corrige": "Ex. : 65 kg"
         },
         {
-          "label": "Sport(s) préféré(s) :",
+          "label": "Sports préférés :",
           "type": "texte",
           "corrige": "Ex. : la natation, le football"
         }
@@ -683,10 +684,10 @@
     "theme": "Test blanc A1 · série 3 · Vacances entre amis",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous êtes en vacances chez des amis. Vous écrivez un courriel à un(e) ami(e). Écrivez un message de 40 mots.",
+      "consigne": "Vous passez vos vacances chez des amis. Écrivez un e-mail à un ami.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -697,7 +698,7 @@
       "reponse_modele": "Salut Karim,\nComment vas-tu ? Moi, je vais très bien. Je suis en vacances à Lausanne chez mes amis Sara et Yonas. Le matin, nous nous promenons au bord du lac. L’après-midi, nous faisons du vélo ou nous visitons des musées. Le soir, nous cuisinons ensemble.\nÀ bientôt,\nMariam"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous prenez de ses nouvelles.\nVous lui dites avec qui vous êtes.\nVous lui décrivez les activités que vous faites."
+    "consigne_supplementaire": "Demandez à votre ami comment il va.\nDites avec qui vous êtes.\nDites ce que vous faites."
   },
   {
     "id": "tcf-a1-s4-pe-1",
@@ -707,7 +708,7 @@
     "theme": "Test blanc A1 · série 4 · Demande de visa",
     "scenario": "vacances",
     "scene": "La demande de visa",
-    "consigne": "Vous voulez voyager en France. Remplissez cette demande de visa.",
+    "consigne": "Vous voulez voyager en France. Vous avez besoin d’un visa.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Demande de visa pour touriste",
@@ -775,17 +776,17 @@
     "theme": "Test blanc A1 · série 4 · Carte postale de la mer",
     "scenario": "vacances",
     "scene": "La carte postale",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous êtes en vacances à la mer. Vous écrivez une carte postale à un(e) ami(e). Écrivez un message de 40 mots.",
+      "consigne": "Vous êtes en vacances au bord de la mer. Écrivez une carte postale à un ami.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Chère Fatima,\nComment vas-tu ? Moi, je suis en vacances à la mer, en Italie. Le matin, je nage et je joue au ballon sur la plage. L’après-midi, je visite la ville et je mange une glace. Il fait très chaud et le ciel est bleu.\nBisous,\nSonia"
     },
     "questions": [],
-    "consigne_supplementaire": "Vous prenez de ses nouvelles.\nVous lui racontez ce que vous faites.\nVous lui décrivez le temps qu’il fait."
+    "consigne_supplementaire": "Demandez à votre ami comment il va.\nRacontez ce que vous faites.\nDites quel temps il fait."
   },
   {
     "id": "tcf-a1p-s4-pe-1",
@@ -795,7 +796,7 @@
     "theme": "Préparation A1 · série 4 · Fiche d’hôtel",
     "scenario": "vacances",
     "scene": "À l’hôtel",
-    "consigne": "Vous êtes en vacances en France. Vous remplissez ce formulaire dans un hôtel.",
+    "consigne": "Vous êtes en vacances en France. Vous arrivez à l’hôtel.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche client",
@@ -816,7 +817,7 @@
           "corrige": "Une nationalité (ex. : afghane, érythréenne), pas le nom du pays"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Une adresse électronique (ex. : nom@mail.ch)"
         },
@@ -841,7 +842,7 @@
           "corrige": "Ex. : 079 123 45 67"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Le nom d’une profession"
         },
@@ -863,10 +864,10 @@
     "theme": "Préparation A1 · série 4 · Invitation au cinéma",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous écrivez un message à un ami pour l’inviter à aller au cinéma ce week-end. Vous lui parlez des films que vous regardez ensemble. (40 mots minimum)",
+      "consigne": "Écrivez à un ami.\nInvitez-le au cinéma ce week-end.\nParlez des films que vous aimez regarder ensemble.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -883,7 +884,7 @@
     "theme": "Préparation A1 · série 3 · Fiche d’hôtel",
     "scenario": "vacances",
     "scene": "À l’hôtel",
-    "consigne": "Vous êtes en vacances en France. Vous remplissez ce formulaire dans un hôtel.",
+    "consigne": "Vous êtes en vacances en France. Vous arrivez à l’hôtel.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche client",
@@ -904,7 +905,7 @@
           "corrige": "Une nationalité (ex. : afghane, érythréenne), pas le nom du pays"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Une adresse électronique (ex. : nom@mail.ch)"
         },
@@ -929,7 +930,7 @@
           "corrige": "Ex. : 079 123 45 67"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Le nom d’une profession"
         },
@@ -951,10 +952,10 @@
     "theme": "Préparation A1 · série 3 · Invitation dans mon pays",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre lettre.",
+    "consigne": "Écrivez votre réponse.",
     "points": 15,
     "support": {
-      "consigne": "Vous écrivez une lettre à un ami français pour l’inviter dans votre pays pendant les vacances. Vous lui parlez des activités que vous pouvez faire ensemble. (40 mots minimum)",
+      "consigne": "Écrivez une lettre à un ami français.\nInvitez-le à passer ses vacances dans votre pays.\nDites ce que vous pouvez faire ensemble.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -971,7 +972,7 @@
     "theme": "Test blanc A1 tout public · série A · Vacances à Paris",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Vous êtes en Suisse et vous partez en vacances à Paris, en France. Vous remplissez ce formulaire pour votre assistante sociale.",
+    "consigne": "Vous partez de Suisse pour passer des vacances à Paris. Donnez le formulaire à votre assistante sociale.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Formulaire de départ en vacances",
@@ -1021,7 +1022,7 @@
           "corrige": "Un nombre (ex. : 7 jours)"
         },
         {
-          "label": "Adresse électronique :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "Une adresse électronique (ex. : nom@mail.ch)"
         }
@@ -1038,7 +1039,7 @@
     "theme": "Test blanc A1 tout public · série A · À la pharmacie",
     "scenario": "sante",
     "scene": "À la pharmacie",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 10,
     "support": {
       "situation": "Vous avez mal à la tête. Vous entrez dans une pharmacie.",
@@ -1057,7 +1058,7 @@
         },
         {
           "locuteur": "examinateur",
-          "texte": "Où avez-vous mal ?"
+          "texte": "Où est-ce que vous avez mal ?"
         },
         {
           "locuteur": "eleve",
@@ -1101,7 +1102,7 @@
     "theme": "Test blanc A1 tout public · série B · Cours de musique",
     "scenario": "loisirs",
     "scene": "Le cours de musique",
-    "consigne": "Vous êtes en Suisse et vous voulez prendre des cours de musique. Vous remplissez ce formulaire pour votre assistante sociale.",
+    "consigne": "Vous habitez en Suisse. Vous voulez prendre des cours de musique. Donnez le formulaire à votre assistante sociale.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Inscription aux cours de musique",
@@ -1173,7 +1174,7 @@
     "theme": "Test blanc A1 tout public · série B · À l’arrêt de bus",
     "scenario": "transports",
     "scene": "À l’arrêt de bus",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 10,
     "support": {
       "situation": "Vous êtes à l’arrêt de bus. Une personne vous demande des informations.",
@@ -1236,7 +1237,7 @@
     "theme": "TCF A1.1-A1 scolaire · semestre 1 · Cours de natation à Sion",
     "scenario": "lieux-publics",
     "scene": "À la piscine",
-    "consigne": "Vous vous inscrivez à un cours de natation à la piscine de Sion. Remplissez le formulaire.",
+    "consigne": "Vous voulez apprendre à nager à la piscine de Sion.\nRemplissez le formulaire.",
     "points": 9,
     "support": {
       "titre": "École de natation — Bulletin d’inscription",
@@ -1257,7 +1258,7 @@
           "corrige": "Un code postal suisse à 4 chiffres (ex. : 1950)"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Une ville ou un village (ex. : Sion)"
         },
@@ -1289,7 +1290,7 @@
     "theme": "TCF A1.1-A1 scolaire · semestre 1 · Mon week-end",
     "scenario": "loisirs",
     "scene": "Le week-end",
-    "consigne": "Vous écrivez à un ami. Vous lui parlez des 5 choses que vous aimez faire le week-end. Vous pouvez vous aider de l’image.",
+    "consigne": "Écrivez un message à un ami.",
     "points": 5,
     "support": {
       "image": "",
@@ -1300,7 +1301,7 @@
         "/lib/images/vocabulaire/actions/cuisiner.webp",
         "/lib/images/vocabulaire/loisirs/promenade.webp"
       ],
-      "consigne": "Écrivez à un ami. Commencez par « Salut, » et écrivez 5 choses que vous aimez faire le week-end (une par ligne).",
+      "consigne": "Commencez par « Salut, ».\nÉcrivez 5 choses que vous aimez faire le week-end.\nÉcrivez une chose par ligne.\nVous pouvez regarder les images.",
       "nb_mots": {
         "min": 15,
         "max": 40
@@ -1318,7 +1319,7 @@
     "theme": "TCF A1.1-A1 scolaire · semestre 1 · Au magasin de vêtements",
     "scenario": "magasins",
     "scene": "Au magasin de vêtements",
-    "consigne": "Vous allez dans un magasin de vêtements. Vous achetez des habits.",
+    "consigne": "Vous achetez des vêtements.",
     "points": 5,
     "support": {
       "image": "",
@@ -1329,7 +1330,7 @@
         "/lib/images/vocabulaire/vetements/t-shirt.webp",
         "/lib/images/vocabulaire/vetements/chaussures.webp"
       ],
-      "consigne": "Qu’est-ce que vous achetez ? Écrivez 5 mots.",
+      "consigne": "Quels vêtements achetez-vous ?\nÉcrivez 5 mots.",
       "nb_mots": {
         "min": 5,
         "max": 10
@@ -1347,7 +1348,7 @@
     "theme": "TCF A1.1-A1 scolaire · semestre 1 · Tu as l’air malade",
     "scenario": "sante",
     "scene": "La maladie",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 6,
     "support": {
       "situation": "Vous rencontrez un ami. Vous ne vous sentez pas bien.",
@@ -1410,10 +1411,10 @@
     "theme": "La soirée chez Camille",
     "scenario": "fetes",
     "scene": "La fête",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Votre amie Camille organise une soirée samedi chez elle, à Lausanne. Vous lui écrivez pour dire ce que vous allez apporter. Vous décrivez le plat ou le dessert que vous préparez. (40 mots minimum)",
+      "consigne": "Camille organise une soirée samedi chez elle, à Lausanne. Écrivez-lui un message.\nDites ce que vous allez apporter.\nDécrivez le plat ou le dessert que vous préparez.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1430,10 +1431,10 @@
     "theme": "Carte postale de Zurich",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous passez quelques jours de vacances à Zurich. Vous écrivez une carte postale à un ami romand. Vous dites où vous logez, combien de temps vous restez, ce que vous visitez et quel temps il fait. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances à Zurich. Écrivez une carte postale à un ami.\nOù dormez-vous ?\nCombien de jours restez-vous ?\nQu’est-ce que vous visitez ?\nQuel temps fait-il ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1450,10 +1451,10 @@
     "theme": "La carte de vœux",
     "scenario": "fetes",
     "scene": "Le Nouvel An",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Le 31 décembre, vous écrivez une carte de vœux à votre voisine de Fribourg. Vous lui souhaitez une bonne année et vous racontez un projet que vous avez pour les mois à venir. (40 mots minimum)",
+      "consigne": "Le 31 décembre, écrivez une carte à votre voisine de Fribourg.\nSouhaitez-lui une bonne année.\nParlez d’un projet pour les prochains mois.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1470,10 +1471,10 @@
     "theme": "Mes 25 ans",
     "scenario": "fetes",
     "scene": "L’anniversaire",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous fêtez vos 25 ans dans un restaurant de Genève. Vous écrivez à un collègue pour l’inviter. Vous donnez le jour, l’heure, l’adresse et le thème de la soirée (par exemple : « tout en blanc »). Vous lui dites aussi ce qu’il peut apporter. (40 mots minimum)",
+      "consigne": "Vous fêtez vos 25 ans dans un restaurant de Genève. Invitez un collègue.\nDonnez le jour et l’heure.\nÉcrivez l’adresse du restaurant.\nDonnez le thème de la fête, par exemple « Tous en blanc ».\nDites ce que votre collègue peut apporter.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1490,10 +1491,10 @@
     "theme": "Le cours de dessin",
     "scenario": "loisirs",
     "scene": "Le cours de dessin",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous commencez un cours de dessin à Neuchâtel. Vous écrivez un courriel à une amie de Berne. Vous lui dites quels jours vous avez cours et avec qui vous dessinez. Vous lui demandez si elle aime le dessin. (40 mots minimum)",
+      "consigne": "Vous commencez un cours de dessin à Neuchâtel. Écrivez un e-mail à une amie de Berne.\nQuels jours avez-vous cours ?\nAvec qui dessinez-vous ?\nDemandez à votre amie si elle aime le dessin.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1510,10 +1511,10 @@
     "theme": "Lettre au correspondant",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant de Bâle. Vous lui présentez vos amis, vos activités préférées et ce que vous aimez manger. Vous lui posez trois questions sur ses loisirs. (40 mots minimum)",
+      "consigne": "Écrivez à votre ami de Bâle.\nPrésentez vos amis.\nDites ce que vous aimez faire.\nDites ce que vous aimez manger.\nPosez trois questions sur ses loisirs.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1530,10 +1531,10 @@
     "theme": "Vacances à Lugano",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous êtes en vacances à Lugano. Vous envoyez un message à une amie de Sion. Vous racontez ce que vous visitez, où vous mangez et ce que vous achetez. Vous lui demandez comment elle va. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances à Lugano. Écrivez à une amie de Sion.\nQu’est-ce que vous visitez ?\nOù mangez-vous ?\nQu’est-ce que vous achetez ?\nDemandez-lui comment elle va.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1550,10 +1551,10 @@
     "theme": "Premier jour à l’université",
     "scenario": "ecole",
     "scene": "L’université",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "C’est votre premier jour à l’Université de Fribourg. Le soir, vous écrivez à un ami de Lausanne. Vous parlez de vos cours et de vos professeurs. Vous lui demandez ce qu’il fait ce week-end. (40 mots minimum)",
+      "consigne": "C’est votre premier jour à l’Université de Fribourg. Le soir, écrivez à un ami de Lausanne.\nParlez de vos cours.\nParlez de vos professeurs.\nDemandez à votre ami ce qu’il fait ce week-end.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1570,10 +1571,10 @@
     "theme": "Le nouveau travail à Zurich",
     "scenario": "travail",
     "scene": "Le nouveau travail",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous venez de commencer un nouveau travail à Zurich. Vous écrivez un courriel à une amie de Genève. Vous lui parlez de votre bureau et de vos collègues. Vous prenez de ses nouvelles. (40 mots minimum)",
+      "consigne": "Vous commencez un nouveau travail à Zurich. Écrivez un e-mail à une amie de Genève.\nDécrivez votre bureau.\nParlez des personnes avec qui vous travaillez.\nDemandez à votre amie comment elle va.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1590,10 +1591,10 @@
     "theme": "Une semaine à Lucerne",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous avez passé une semaine à Lucerne. Vous écrivez une carte postale à votre correspondant de Neuchâtel pour raconter vos journées et ce que vous avez fait. (40 mots minimum)",
+      "consigne": "Vous avez passé une semaine à Lucerne. Écrivez une carte postale à votre ami de Neuchâtel.\nRacontez ce que vous avez fait.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1610,10 +1611,10 @@
     "theme": "Message à une sportive",
     "scenario": "loisirs",
     "scene": "La personne admirée",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez un message à un chanteur ou à une sportive suisse que vous admirez. Vous vous présentez, vous dites pourquoi vous l’appréciez et ce que vous préférez chez lui ou chez elle. (40 mots minimum)",
+      "consigne": "Choisissez un chanteur ou une sportive de Suisse que vous aimez. Écrivez-lui un message.\nPrésentez-vous.\nDites pourquoi vous aimez cette personne.\nDites ce que vous aimez le plus chez cette personne.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1630,10 +1631,10 @@
     "theme": "Une soirée à la maison",
     "scenario": "loisirs",
     "scene": "La soirée entre amis",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez un ami de Morges à passer la soirée chez vous. Vous lui proposez deux ou trois activités à faire ensemble. (40 mots minimum)",
+      "consigne": "Invitez un ami de Morges à passer la soirée chez vous.\nProposez deux ou trois activités à faire ensemble.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1650,10 +1651,10 @@
     "theme": "Balade à vélo",
     "scenario": "loisirs",
     "scene": "La balade à vélo",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous habitez à Vevey. Vous écrivez à un ami pour proposer une balade à vélo au bord du lac. Vous indiquez le prix de la location des vélos, le lieu et l’heure du rendez-vous, et la durée de la balade. (40 mots minimum)",
+      "consigne": "Vous habitez à Vevey. Invitez un ami à faire du vélo au bord du lac.\nCombien coûte la location d’un vélo ?\nOù et à quelle heure est le rendez-vous ?\nCombien de temps dure la balade ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1670,10 +1671,10 @@
     "theme": "Vacances à Verbier",
     "scenario": "vacances",
     "scene": "À la montagne",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous passez vos vacances d’hiver à Verbier, dans un chalet. Vous écrivez une carte postale à un ami romand. Vous dites avec qui vous êtes, pour combien de temps vous avez loué le chalet, ce que vous faites et quel temps il fait. (40 mots minimum)",
+      "consigne": "Vous passez l’hiver en vacances à Verbier. Vous louez un chalet. Écrivez une carte postale à un ami.\nAvec qui êtes-vous ?\nPour combien de jours avez-vous loué le chalet ?\nQu’est-ce que vous faites ?\nQuel temps fait-il ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1690,10 +1691,10 @@
     "theme": "Invitation d’un client",
     "scenario": "travail",
     "scene": "Le repas d’affaires",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous travaillez à Genève. Vous écrivez un courriel à un client pour l’inviter à déjeuner, puis à visiter votre entreprise. Vous donnez le nom du restaurant, le lieu et l’heure du rendez-vous. Vous demandez s’il vient seul ou accompagné. (40 mots minimum)",
+      "consigne": "Vous travaillez à Genève. Écrivez un e-mail à un client.\nInvitez-le à manger à midi.\nProposez-lui ensuite de visiter votre entreprise.\nDonnez le nom du restaurant.\nDonnez le lieu et l’heure du rendez-vous.\nDemandez-lui s’il vient seul.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1710,10 +1711,10 @@
     "theme": "Les courses pour ce soir",
     "scenario": "maison",
     "scene": "Les courses",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous laissez un message à votre colocataire pour lui demander de faire les courses. Vous dites ce qui manque à la maison et ce dont vous avez besoin pour ce soir. (40 mots minimum)",
+      "consigne": "Écrivez un message à la personne qui habite avec vous. Demandez-lui de faire les courses.\nQu’est-ce qui manque à la maison ?\nDe quoi avez-vous besoin pour ce soir ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1730,10 +1731,10 @@
     "theme": "Repas avec les collègues",
     "scenario": "maison",
     "scene": "Le repas entre amis",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez vos collègues à manger chez vous à Yverdon. Vous annoncez le menu que vous allez préparer et vous donnez l’adresse et l’heure du repas. (40 mots minimum)",
+      "consigne": "Invitez vos collègues à manger chez vous à Yverdon.\nDites ce que vous allez préparer.\nDonnez votre adresse.\nDonnez l’heure du repas.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1750,10 +1751,10 @@
     "theme": "Le nouveau poste",
     "scenario": "travail",
     "scene": "Le nouveau travail",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous venez de changer de travail à Lausanne. Vous écrivez à une amie de Neuchâtel pour lui expliquer ce que vous faites maintenant et ce que vous aimez dans ce nouveau poste. (40 mots minimum)",
+      "consigne": "Vous avez un nouveau travail à Lausanne. Écrivez à une amie de Neuchâtel.\nQu’est-ce que vous faites dans ce travail ?\nQu’est-ce que vous aimez dans ce travail ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1770,10 +1771,10 @@
     "theme": "Une personne admirée",
     "scenario": "loisirs",
     "scene": "La personne admirée",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Sur un forum de Suisse romande, vous parlez d’une personne que vous admirez (artiste, sportif, écrivain…). Vous la décrivez (son apparence, son caractère) et vous dites pourquoi vous l’appréciez. (40 mots minimum)",
+      "consigne": "Écrivez sur un site de discussion en Suisse romande. Choisissez une personne que vous aimez beaucoup.\nDécrivez son visage, ses vêtements ou sa taille.\nDites comment est cette personne avec les autres.\nDites pourquoi vous l’aimez.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1790,10 +1791,10 @@
     "theme": "Le nouveau quartier",
     "scenario": "maison",
     "scene": "Le logement",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous venez d’emménager dans un nouveau quartier de Sion. Vous écrivez à un ami pour décrire ce quartier : la rue, votre logement et les magasins qui se trouvent près de chez vous. (40 mots minimum)",
+      "consigne": "Vous habitez dans un nouveau quartier à Sion. Écrivez à un ami.\nDécrivez votre rue.\nDécrivez votre logement.\nParlez des magasins près de chez vous.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1810,10 +1811,10 @@
     "theme": "Un film au cinéma",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous sortez du cinéma. Vous écrivez à une amie pour parler du film que vous avez vu : le titre, les acteurs, ce que vous avez aimé. Vous lui demandez quel est son film préféré. (40 mots minimum)",
+      "consigne": "Vous venez de voir un film. Écrivez à une amie.\nDonnez le titre du film.\nParlez des acteurs.\nDites ce que vous avez aimé.\nDemandez à votre amie quel film elle préfère.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1830,10 +1831,10 @@
     "theme": "Mon film préféré",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Sur un forum de cinéma, vous écrivez quelques lignes pour présenter votre film préféré : son titre, ses acteurs, l’année de sortie et le genre. (40 mots minimum)",
+      "consigne": "Présentez votre film préféré sur un site où on parle de cinéma.\nDonnez le titre et le nom des acteurs.\nDonnez l’année de sortie.\nDites quel type de film c’est.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1850,10 +1851,10 @@
     "theme": "Réviser l’examen A1",
     "scenario": "ecole",
     "scene": "L’examen",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous apprenez le français à Genève et vous préparez l’examen A1. Vous écrivez à un camarade de classe pour proposer de réviser ensemble. Vous dites où, quand et avec qui. Vous lui demandez d’apporter son livre. (40 mots minimum)",
+      "consigne": "Vous apprenez le français à Genève. Vous préparez l’examen A1. Écrivez à une personne de votre classe.\nProposez de travailler ensemble.\nDites où, quand et avec qui vous allez travailler.\nDemandez-lui d’apporter son livre.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1870,10 +1871,10 @@
     "theme": "Réviser à l’université",
     "scenario": "ecole",
     "scene": "L’examen",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Les examens de fin d’année arrivent à l’Université de Lausanne. Vous écrivez à un camarade pour lui donner rendez-vous (lieu, jour, heure) et réviser ensemble. Vous dites dans quelle matière vous avez besoin d’aide. (40 mots minimum)",
+      "consigne": "Les examens approchent à l’Université de Lausanne. Écrivez à une personne de votre classe.\nProposez de travailler ensemble.\nDonnez le lieu, le jour et l’heure du rendez-vous.\nDans quelle matière avez-vous besoin d’aide ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1890,10 +1891,10 @@
     "theme": "Commande au supermarché",
     "scenario": "magasins",
     "scene": "L’achat en ligne",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez un courriel à un supermarché de Suisse pour commander des produits à livrer chez vous. Vous indiquez ce dont vous avez besoin. (40 mots minimum)",
+      "consigne": "Écrivez un e-mail à un supermarché en Suisse.\nDemandez une livraison à la maison.\nÉcrivez les produits que vous voulez commander.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1910,10 +1911,10 @@
     "theme": "Se présenter au correspondant",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre nouveau correspondant suisse pour vous présenter. Vous racontez ce que vous aimez faire pendant les vacances. (40 mots minimum)",
+      "consigne": "Écrivez à votre nouvel ami en Suisse.\nPrésentez-vous.\nDites ce que vous aimez faire en vacances.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1930,10 +1931,10 @@
     "theme": "Invitation à manger",
     "scenario": "travail",
     "scene": "Au bureau",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous travaillez à Genève. Vous laissez un mot sur le bureau d’un collègue pour l’inviter à manger. Vous dites où, à quelle heure et quel plat vous voulez prendre. Vous lui demandez de vous téléphoner pour confirmer. (40 mots minimum)",
+      "consigne": "Vous travaillez à Genève. Laissez un mot sur le bureau d’un collègue.\nInvitez-le à manger. Donnez le lieu et l’heure.\nDites quel plat vous voulez manger.\nDemandez-lui de vous appeler pour dire s’il vient.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1950,10 +1951,10 @@
     "theme": "Le nouveau musée",
     "scenario": "loisirs",
     "scene": "Au musée",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Un nouveau musée vient d’ouvrir dans votre ville. Vous écrivez à une amie pour l’inviter à la visite de ce dimanche. Vous donnez l’heure du rendez-vous et le prix du billet. Vous lui demandez ce qu’elle veut faire après. (40 mots minimum)",
+      "consigne": "Un musée ouvre dans votre ville. Invitez une amie à le visiter dimanche.\nDonnez l’heure du rendez-vous.\nDonnez le prix du billet.\nDemandez-lui ce qu’elle veut faire après.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1970,10 +1971,10 @@
     "theme": "Un week-end à Berne",
     "scenario": "loisirs",
     "scene": "Le week-end",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous voulez passer un week-end à Berne. Vous écrivez un courriel à un ami pour lui proposer de venir avec vous. Vous donnez les jours de départ et de retour et vous proposez des activités sur place. (40 mots minimum)",
+      "consigne": "Écrivez un e-mail à un ami. Invitez-le à passer un week-end avec vous à Berne.\nQuel jour partez-vous ?\nQuel jour rentrez-vous ?\nProposez des activités à Berne.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -1990,10 +1991,10 @@
     "theme": "Le barbecue",
     "scenario": "maison",
     "scene": "Les voisins",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous laissez un mot dans la boîte aux lettres de votre voisin pour l’inviter à un barbecue. Vous dites qui sera là, quel jour et à quelle heure. Vous donnez votre numéro de téléphone et la date limite pour répondre. (40 mots minimum)",
+      "consigne": "Laissez un mot dans la boîte aux lettres de votre voisin. Invitez-le à un barbecue.\nDites qui vient.\nDonnez le jour et l’heure.\nDonnez votre numéro de téléphone.\nDites jusqu’à quel jour il peut répondre.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2010,10 +2011,10 @@
     "theme": "La nouvelle école",
     "scenario": "ecole",
     "scene": "La nouvelle école",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous venez de déménager dans une nouvelle ville et de changer d’école. Vous écrivez à un ami pour parler de votre nouvelle école et de ce que vous y faites. (40 mots minimum)",
+      "consigne": "Vous habitez dans une nouvelle ville. Vous avez changé d’école. Écrivez à un ami.\nDécrivez votre nouvelle école.\nDites ce que vous faites dans cette école.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2030,10 +2031,10 @@
     "theme": "Un week-end chez moi",
     "scenario": "loisirs",
     "scene": "Le week-end",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez votre correspondant à passer un week-end chez vous. Vous lui proposez plusieurs activités. (40 mots minimum)",
+      "consigne": "Écrivez à votre ami. Invitez-le à passer un week-end chez vous.\nProposez plusieurs activités à faire ensemble.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2050,10 +2051,10 @@
     "theme": "Anniversaire au cinéma",
     "scenario": "fetes",
     "scene": "L’anniversaire",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "C’est bientôt l’anniversaire d’une amie. Vous lui écrivez un courriel pour l’inviter au cinéma. Vous proposez un rendez-vous (jour, lieu, heure), vous dites quels films passent et vous demandez ce qu’elle veut faire après. (40 mots minimum)",
+      "consigne": "C’est bientôt l’anniversaire d’une amie. Écrivez-lui un e-mail pour l’inviter au cinéma.\nProposez un jour, un lieu et une heure.\nDites quels films passent.\nDemandez-lui ce qu’elle veut faire après.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2070,10 +2071,10 @@
     "theme": "Le cours de théâtre",
     "scenario": "loisirs",
     "scene": "Au théâtre",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous voulez faire du théâtre à Genève. Vous écrivez à un ami pour lui proposer de vous inscrire ensemble. Vous dites où se trouve l’école, comment y aller et quel jour a lieu le cours. Vous lui demandez de répondre aujourd’hui. (40 mots minimum)",
+      "consigne": "Vous voulez faire du théâtre à Genève. Écrivez à un ami.\nProposez-lui de s’inscrire avec vous.\nOù est l’école ?\nComment aller à l’école ?\nQuel jour est le cours ?\nDemandez-lui de répondre aujourd’hui.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2090,10 +2091,10 @@
     "theme": "Se présenter en classe",
     "scenario": "ecole",
     "scene": "Le cours de langue",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous suivez un cours de français de trois semaines à Lausanne. Pour le premier jour, votre professeur vous demande un petit texte de présentation. Vous parlez de vous, de votre famille et de ce que vous aimez. (40 mots minimum)",
+      "consigne": "Vous commencez un cours de français de trois semaines à Lausanne. Écrivez un petit texte pour le premier jour.\nPrésentez-vous.\nParlez de votre famille.\nDites ce que vous aimez.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2110,7 +2111,7 @@
     "theme": "Inscription au club de sport",
     "scenario": "loisirs",
     "scene": "Le club de sport",
-    "consigne": "Vous voulez vous inscrire dans un club de sport en Suisse. Remplissez la fiche d’inscription.",
+    "consigne": "Vous voulez vous inscrire dans un club de sport en Suisse.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche d’inscription – club sportif",
@@ -2151,7 +2152,7 @@
           "corrige": "68 kg"
         },
         {
-          "label": "Problème de santé à signaler :",
+          "label": "Est-ce que vous avez un problème de santé ?",
           "type": "texte",
           "corrige": "Aucun"
         },
@@ -2178,7 +2179,7 @@
     "theme": "Le jeu « Tous au quiz »",
     "scenario": "radio",
     "scene": "Le jeu télévisé",
-    "consigne": "Vous voulez participer à une émission de jeux à la télévision suisse. Remplissez le formulaire.",
+    "consigne": "Vous voulez jouer à un jeu à la télévision suisse.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Jeu « Tous au quiz »",
@@ -2194,7 +2195,7 @@
           "corrige": "2 juillet 1990"
         },
         {
-          "label": "Vivez-vous seul(e) ou en famille ?",
+          "label": "Est-ce que vous vivez seul(e) ou en famille ?",
           "type": "texte",
           "corrige": "En famille"
         },
@@ -2204,17 +2205,17 @@
           "corrige": "Neuchâtel"
         },
         {
-          "label": "Qui de votre famille viendra vous encourager ?",
+          "label": "Qui vient de votre famille pour vous encourager ?",
           "type": "texte",
           "corrige": "Ma sœur et mes parents"
         },
         {
-          "label": "Quel est votre plat préféré ?",
+          "label": "Quel plat aimez-vous le plus ?",
           "type": "texte",
           "corrige": "La fondue"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Infirmier / infirmière"
         },
@@ -2236,7 +2237,7 @@
     "theme": "Abonnement au magazine",
     "scenario": "actualite",
     "scene": "L’abonnement au magazine",
-    "consigne": "Vous voulez recevoir un magazine suisse chez vous. Remplissez le bulletin d’abonnement.",
+    "consigne": "Vous voulez recevoir un magazine suisse chez vous.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Le Monde en bref – magazine d’actualité",
@@ -2267,7 +2268,7 @@
           "corrige": "alex.morel@mail.ch"
         },
         {
-          "label": "Comment voulez-vous payer ?",
+          "label": "Comment est-ce que vous voulez payer ?",
           "type": "texte",
           "corrige": "Par carte bancaire"
         },
@@ -2277,7 +2278,7 @@
           "corrige": "Le sport et les voyages"
         },
         {
-          "label": "En quelle langue voulez-vous lire le magazine ?",
+          "label": "En quelle langue est-ce que vous voulez lire le magazine ?",
           "type": "texte",
           "corrige": "En français"
         },
@@ -2299,7 +2300,7 @@
     "theme": "Fiche d’hôtel",
     "scenario": "vacances",
     "scene": "À l’hôtel",
-    "consigne": "Vous arrivez dans un hôtel à Lucerne. À la réception, remplissez la fiche de police.",
+    "consigne": "Vous arrivez à l’hôtel à Lucerne. La personne à l’accueil vous donne un formulaire.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Hôtel du Lac – fiche de séjour",
@@ -2362,7 +2363,7 @@
     "theme": "Abonnement CFF",
     "scenario": "transports",
     "scene": "À la gare",
-    "consigne": "Vous travaillez en Suisse et vous prenez le train chaque jour. Pour un abonnement CFF, remplissez ce formulaire en lettres majuscules.",
+    "consigne": "Vous prenez le train tous les jours pour aller au travail en Suisse. Vous voulez un abonnement CFF.\nRemplissez le formulaire.\nÉcrivez en lettres majuscules.",
     "points": 10,
     "support": {
       "titre": "CFF – demande d’abonnement",
@@ -2378,7 +2379,7 @@
           "corrige": "14 03 1995"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "COMPTABLE"
         },
@@ -2393,7 +2394,7 @@
           "corrige": "ALEX.MOREL@MAIL.CH"
         },
         {
-          "label": "Employeur :",
+          "label": "Nom de votre entreprise :",
           "type": "texte",
           "corrige": "BANQUE DU LAC"
         },
@@ -2430,7 +2431,7 @@
     "theme": "Adoption d’un animal",
     "scenario": "vie-quotidienne",
     "scene": "Les animaux",
-    "consigne": "Vous voulez adopter un chat ou un chien dans un refuge de Suisse. Remplissez ce formulaire.",
+    "consigne": "Vous voulez adopter un chat ou un chien. Vous allez dans un refuge pour animaux en Suisse.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Refuge pour animaux – demande d’adoption",
@@ -2451,7 +2452,7 @@
           "corrige": "Rue de Lausanne 25"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "1700 Fribourg"
         },
@@ -2481,7 +2482,7 @@
           "corrige": "Gris"
         },
         {
-          "label": "Avez-vous déjà vécu avec un animal ?",
+          "label": "Est-ce que vous avez déjà vécu avec un animal ?",
           "type": "texte",
           "corrige": "Oui, avec un chien."
         }
@@ -2498,7 +2499,7 @@
     "theme": "Location de voiture",
     "scenario": "transports",
     "scene": "La voiture",
-    "consigne": "Vous voulez louer une voiture pendant vos vacances en Suisse. Remplissez le contrat de location.",
+    "consigne": "Vous êtes en vacances en Suisse. Vous voulez louer une voiture.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Contrat de location de voiture",
@@ -2519,7 +2520,7 @@
           "corrige": "Rue du Rhône 12"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "1204 Genève"
         },
@@ -2566,7 +2567,7 @@
     "theme": "Dossier de logement",
     "scenario": "maison",
     "scene": "Le logement",
-    "consigne": "Vous cherchez un appartement à Genève. Remplissez ce dossier de candidature.",
+    "consigne": "Vous cherchez un appartement à Genève.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Dossier de candidature – logement",
@@ -2582,7 +2583,7 @@
           "corrige": "17 avril 1991"
         },
         {
-          "label": "Adresse actuelle :",
+          "label": "Adresse où vous habitez :",
           "type": "texte",
           "corrige": "Chemin des Roses 9, 2000 Neuchâtel"
         },
@@ -2602,17 +2603,17 @@
           "corrige": "alex.morel@mail.ch"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Vendeur / vendeuse"
         },
         {
-          "label": "Revenu mensuel :",
+          "label": "Combien gagnez-vous par mois ?",
           "type": "texte",
           "corrige": "4 800 francs"
         },
         {
-          "label": "Date souhaitée pour emménager :",
+          "label": "Quand voulez-vous entrer dans le logement ?",
           "type": "date",
           "corrige": "1er octobre"
         }
@@ -2629,7 +2630,7 @@
     "theme": "Permis de circulation",
     "scenario": "transports",
     "scene": "La voiture",
-    "consigne": "Vous vivez en Suisse et vous achetez une voiture. Remplissez cette demande de permis de circulation*.",
+    "consigne": "Vous achetez une voiture en Suisse. Vous demandez le permis de circulation*.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Service des automobiles – demande de permis de circulation",
@@ -2650,7 +2651,7 @@
           "corrige": "Réponse personnelle"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Cuisinier / cuisinière"
         },
@@ -2660,12 +2661,12 @@
           "corrige": "Avenue de la Gare 10"
         },
         {
-          "label": "NPA :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "1003"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Lausanne"
         },
@@ -2680,7 +2681,7 @@
           "corrige": "Bleue"
         },
         {
-          "label": "La voiture est-elle à votre nom ?",
+          "label": "Est-ce que la voiture est à votre nom ?",
           "type": "texte",
           "corrige": "Oui"
         }
@@ -2697,7 +2698,7 @@
     "theme": "Assurance ménage",
     "scenario": "maison",
     "scene": "Le logement",
-    "consigne": "Vous emménagez dans un nouveau logement en Suisse et vous voulez l’assurer. Remplissez ce formulaire.",
+    "consigne": "Vous avez un nouveau logement en Suisse. Vous voulez prendre une assurance pour ce logement.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Assurance ménage – demande d’assurance",
@@ -2728,7 +2729,7 @@
           "corrige": "Marié(e), deux enfants"
         },
         {
-          "label": "Profession :",
+          "label": "Travail :",
           "type": "texte",
           "corrige": "Employé(e) de commerce"
         },
@@ -2765,17 +2766,17 @@
     "theme": "Vacances dans un centre sportif",
     "scenario": "vacances",
     "scene": "Au bord du lac",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous passez des vacances dans un centre sportif au bord du lac de Neuchâtel. Vous envoyez une carte postale à un ami suisse pour lui dire où vous êtes et quels sports vous pratiquez. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances dans un centre de sport, près du lac de Neuchâtel. Écrivez une carte postale à un ami suisse.\nDites où vous êtes.\nQuels sports faites-vous ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Salut Luca,\nJe passe une super semaine dans un centre sportif au bord du lac de Neuchâtel. Le matin, je fais de la voile sur le lac et l’après-midi, je joue au tennis avec d’autres jeunes. Le soir, on nage ou on fait du vélo. Il fait beau et chaud. À bientôt !\nAlex"
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Vous êtes dans un centre sportif, parlez donc des sports que vous faites."
+    "consigne_supplementaire": "Parlez des sports que vous faites."
   },
   {
     "id": "delf-a1s-pe-002",
@@ -2785,10 +2786,10 @@
     "theme": "Vacances chez ma cousine",
     "scenario": "vacances",
     "scene": "Les vacances en famille",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous passez vos vacances chez votre cousine à Sion. Vous écrivez un courriel à un ami suisse pour lui raconter vos journées. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances chez votre cousine à Sion. Écrivez un e-mail à un ami suisse.\nRacontez ce que vous faites pendant la journée.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2809,17 +2810,17 @@
     "theme": "Vacances au bord du lac Léman",
     "scenario": "vacances",
     "scene": "Au bord du lac",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous êtes en vacances au bord du lac Léman. Vous écrivez une carte postale à une amie suisse pour lui dire ce que vous faites, qui est avec vous et quel temps il fait. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances au bord du lac Léman. Écrivez une carte postale à une amie suisse.\nQu’est-ce que vous faites ?\nQui est avec vous ?\nQuel temps fait-il ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Chère Julie,\nJe suis en vacances à Montreux, au bord du lac Léman, avec mes parents et mon petit frère. Il fait très beau et chaud : 28 degrés ! Le matin, on se baigne dans le lac. L’après-midi, on fait du vélo ou on visite le château de Chillon. Je t’embrasse,\nNoa"
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Dites dans quelle ville vous êtes au bord du lac et quelles activités vous faites."
+    "consigne_supplementaire": "Donnez le nom de la ville.\nDites ce que vous faites."
   },
   {
     "id": "delf-a1s-pe-004",
@@ -2829,10 +2830,10 @@
     "theme": "Vacances au camping",
     "scenario": "vacances",
     "scene": "Au camping",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous passez vos vacances dans un camping près de Lugano. Vous envoyez un message à un ami suisse pour lui dire où vous êtes, ce que vous faites, avec qui vous êtes et quel temps il fait. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances dans un camping près de Lugano. Écrivez à un ami suisse.\nOù êtes-vous ?\nQu’est-ce que vous faites ?\nAvec qui êtes-vous ?\nQuel temps fait-il ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2853,10 +2854,10 @@
     "theme": "Un cours de musique",
     "scenario": "loisirs",
     "scene": "Le cours de musique",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous suivez un cours de musique à Lausanne. Vous écrivez un courriel à un ami suisse pour lui dire ce que vous faites pendant les cours et avec qui vous apprenez. (40 mots minimum)",
+      "consigne": "Vous prenez des cours de musique à Lausanne. Écrivez un e-mail à un ami suisse.\nQu’est-ce que vous faites en cours ?\nAvec qui apprenez-vous la musique ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2877,17 +2878,17 @@
     "theme": "Une carte postale à mon professeur",
     "scenario": "vacances",
     "scene": "Le voyage",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous êtes en vacances en Suisse. Vous écrivez une carte postale à votre professeur de français pour lui dire avec qui vous voyagez et ce que vous visitez. (40 mots minimum)",
+      "consigne": "Vous êtes en vacances en Suisse. Écrivez une carte postale à votre professeur de français.\nAvec qui voyagez-vous ?\nQu’est-ce que vous visitez ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Chère Madame,\nJe vous écris de Suisse. Je voyage avec mes parents et ma sœur. Nous avons visité Genève et son jet d’eau, puis Berne et sa vieille ville. Demain, nous allons à Lucerne pour voir le lac et le pont en bois. Le pays est très beau. Je vous souhaite de bonnes vacances.\nCamille"
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Vous écrivez à votre professeur, utilisez donc le « vous » et un langage soigné."
+    "consigne_supplementaire": "Écrivez « vous » quand vous parlez à votre professeur."
   },
   {
     "id": "delf-a1s-pe-007",
@@ -2897,10 +2898,10 @@
     "theme": "Ma présentation",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "C’est votre premier message à votre correspondant suisse. Vous vous présentez et vous lui parlez de votre famille. (40 mots minimum)",
+      "consigne": "Écrivez pour la première fois à votre ami en Suisse.\nPrésentez-vous.\nParlez de votre famille.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2921,10 +2922,10 @@
     "theme": "Ma ville",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant suisse pour lui présenter la ville où vous habitez et lui expliquer ce qu’on peut y faire. (40 mots minimum)",
+      "consigne": "Écrivez à votre ami en Suisse.\nPrésentez la ville où vous habitez.\nDites ce qu’on peut faire dans cette ville.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2945,10 +2946,10 @@
     "theme": "Mes goûts et mes activités",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant suisse pour lui parler de ce que vous aimez et de vos activités préférées. Vous lui posez aussi des questions sur ses loisirs. (40 mots minimum)",
+      "consigne": "Écrivez à votre ami en Suisse.\nDites ce que vous aimez.\nParlez de vos activités préférées.\nPosez des questions sur ses loisirs.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2959,7 +2960,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Vous pouvez parler de votre plat préféré, de votre couleur favorite, etc."
+    "consigne_supplementaire": "Vous pouvez parler de votre plat préféré ou de votre couleur préférée."
   },
   {
     "id": "delf-a1s-pe-010",
@@ -2969,10 +2970,10 @@
     "theme": "Mon chanteur préféré",
     "scenario": "loisirs",
     "scene": "La musique",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant suisse pour lui présenter votre chanteur ou votre chanteuse préféré(e). (40 mots minimum)",
+      "consigne": "Écrivez à votre ami en Suisse.\nPrésentez le chanteur ou la chanteuse que vous aimez le plus.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -2983,7 +2984,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Donnez son nom, décrivez-le ou décrivez-la et citez le titre de quelques chansons."
+    "consigne_supplementaire": "Donnez le nom de cette personne.\nDécrivez cette personne.\nDonnez le titre de quelques chansons."
   },
   {
     "id": "delf-a1s-pe-011",
@@ -2993,10 +2994,10 @@
     "theme": "Mon acteur préféré",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant suisse pour lui présenter votre acteur ou votre actrice préféré(e). (40 mots minimum)",
+      "consigne": "Écrivez à votre ami en Suisse.\nPrésentez l’acteur ou l’actrice que vous aimez le plus.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3007,7 +3008,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Donnez son nom, décrivez-le ou décrivez-la et dites dans quels films vous l’avez vu(e)."
+    "consigne_supplementaire": "Donnez le nom de cette personne.\nDécrivez cette personne.\nDonnez le nom des films où vous avez vu cette personne."
   },
   {
     "id": "delf-a1s-pe-012",
@@ -3017,10 +3018,10 @@
     "theme": "Invitation au cinéma",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous proposez à un ami de Genève d’aller au cinéma avec vous. Vous lui écrivez un courriel pour lui donner le titre du film, l’heure et le lieu du rendez-vous. (40 mots minimum)",
+      "consigne": "Invitez un ami de Genève au cinéma. Écrivez-lui un e-mail.\nDonnez le titre du film.\nDonnez l’heure et le lieu du rendez-vous.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3031,7 +3032,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : N’oubliez aucune des trois informations demandées."
+    "consigne_supplementaire": "Donnez les trois informations."
   },
   {
     "id": "delf-a1s-pe-013",
@@ -3041,10 +3042,10 @@
     "theme": "Mon anniversaire",
     "scenario": "fetes",
     "scene": "L’anniversaire",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous fêtez votre anniversaire et vous voulez inviter une amie suisse. Vous lui écrivez pour lui dire quand et où aura lieu la fête et ce qu’elle peut apporter. (40 mots minimum)",
+      "consigne": "C’est votre anniversaire. Écrivez à une amie suisse pour l’inviter.\nQuand est la fête ?\nOù est la fête ?\nDites-lui ce qu’elle peut apporter.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3065,10 +3066,10 @@
     "theme": "Au centre commercial",
     "scenario": "magasins",
     "scene": "Au centre commercial",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous allez faire des achats dans un centre commercial de Fribourg. Vous écrivez à un ami suisse pour lui proposer de vous accompagner. Vous lui dites comment vous y allez et à quelle heure vous vous retrouvez. (40 mots minimum)",
+      "consigne": "Vous allez faire des achats dans un centre commercial de Fribourg. Écrivez à un ami suisse pour l’inviter.\nDites comment vous allez au centre commercial.\nÀ quelle heure est le rendez-vous ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3089,10 +3090,10 @@
     "theme": "Un week-end chez moi",
     "scenario": "fetes",
     "scene": "L’invitation",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez un ami suisse à passer le week-end chez vous. Vous lui écrivez pour lui dire quand vous vous retrouvez et pour lui proposer des activités. (40 mots minimum)",
+      "consigne": "Écrivez à un ami suisse. Invitez-le à passer le week-end chez vous.\nDites quand vous vous retrouvez.\nProposez des activités.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3103,7 +3104,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Pour parler de vos projets, vous pouvez utiliser le futur proche."
+    "consigne_supplementaire": "Pour vos projets, vous pouvez écrire « Je vais… »."
   },
   {
     "id": "delf-a1s-pe-016",
@@ -3113,10 +3114,10 @@
     "theme": "Chez mes grands-parents",
     "scenario": "vie-quotidienne",
     "scene": "La famille",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez un ami suisse à venir avec vous chez vos grands-parents. Vous lui écrivez pour dire où ils habitent, quand vous partez et comment vous voyagez. (40 mots minimum)",
+      "consigne": "Écrivez à un ami suisse. Invitez-le chez vos grands-parents avec vous.\nOù habitent vos grands-parents ?\nQuand partez-vous ?\nComment voyagez-vous ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3137,10 +3138,10 @@
     "theme": "Invitation à un spectacle",
     "scenario": "loisirs",
     "scene": "Le spectacle",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous invitez un ami suisse à un spectacle. Vous lui écrivez pour dire de quel spectacle il s’agit, qui vient avec vous et à quelle heure vous vous retrouvez. (40 mots minimum)",
+      "consigne": "Écrivez à un ami suisse pour l’inviter à un spectacle.\nQuel est le spectacle ?\nQui vient avec vous ?\nÀ quelle heure est le rendez-vous ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3161,10 +3162,10 @@
     "theme": "Une journée à l’école",
     "scenario": "ecole",
     "scene": "La journée d’école",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez une lettre à votre correspondant suisse pour lui décrire une journée ordinaire dans votre école. (40 mots minimum)",
+      "consigne": "Écrivez une lettre à votre ami en Suisse.\nRacontez une journée à votre école.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3181,10 +3182,10 @@
     "theme": "Sortie avec ma classe",
     "scenario": "ecole",
     "scene": "La sortie scolaire",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous écrivez à votre correspondant suisse pour lui raconter une sortie que votre classe va faire prochainement : où vous allez, quand et ce que vous allez y faire. (40 mots minimum)",
+      "consigne": "Votre classe va faire une sortie. Écrivez à votre ami en Suisse.\nOù allez-vous ?\nQuand partez-vous ?\nQu’est-ce que vous allez faire ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3195,7 +3196,7 @@
       }
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Utilisez le futur proche."
+    "consigne_supplementaire": "Utilisez « Je vais… » ou « Nous allons… »."
   },
   {
     "id": "delf-a1s-pe-020",
@@ -3205,17 +3206,17 @@
     "theme": "Ma nouvelle école",
     "scenario": "ecole",
     "scene": "La nouvelle école",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Vous venez d’arriver dans une nouvelle école de Berne. Vous écrivez un court texte pour la décrire. (40 mots minimum)",
+      "consigne": "Vous avez une nouvelle école à Berne.\nÉcrivez un petit texte pour décrire cette école.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Ma nouvelle école est grande et moderne. Il y a vingt salles de classe, une bibliothèque et une salle informatique. On peut lire ou faire ses devoirs à la bibliothèque. Il y a aussi un gymnase pour le sport et une cantine pour manger à midi. Dans la cour, on joue au basket pendant la récréation."
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Parlez des différents endroits de l’école et de ce que vous pouvez y faire."
+    "consigne_supplementaire": "Présentez les endroits de votre école.\nDites ce que vous pouvez y faire."
   },
   {
     "id": "delf-a1s-pe-021",
@@ -3225,17 +3226,17 @@
     "theme": "Mon enseignant préféré",
     "scenario": "ecole",
     "scene": "En classe",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Votre professeur de français vous demande de présenter votre enseignant préféré. (40 mots minimum)",
+      "consigne": "Écrivez un texte sur le professeur que vous aimez le plus.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Mon enseignant préféré s’appelle M. Favre. Il est grand, il a les cheveux gris et il porte des lunettes. Il enseigne l’histoire. J’aime ses cours parce qu’il raconte des histoires passionnantes. Il est patient et très drôle. Il nous aide quand nous ne comprenons pas. Avec lui, l’histoire est facile !"
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Décrivez-le, dites quelle matière il enseigne et expliquez pourquoi vous l’appréciez."
+    "consigne_supplementaire": "Décrivez votre professeur.\nDites quelle matière il enseigne.\nDites pourquoi vous l’aimez."
   },
   {
     "id": "delf-a1s-pe-022",
@@ -3245,17 +3246,17 @@
     "theme": "Ma matière préférée",
     "scenario": "ecole",
     "scene": "En classe",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Votre professeur de français vous demande de parler de votre matière préférée. (40 mots minimum)",
+      "consigne": "Écrivez un texte sur la matière que vous aimez le plus à l’école.\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Ma matière préférée, c’est la biologie. J’ai cours le mardi et le jeudi matin, avec Mme Morel. J’aime cette matière parce que j’adore les animaux et les plantes. En classe, nous faisons des expériences et nous regardons de petites choses au microscope. Plus tard, je voudrais être vétérinaire."
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Dites de quelle matière il s’agit, quand vous avez cours et pourquoi vous l’aimez."
+    "consigne_supplementaire": "Donnez le nom de la matière.\nDites quand vous avez cours.\nDites pourquoi vous aimez cette matière."
   },
   {
     "id": "delf-a1s-pe-023",
@@ -3265,10 +3266,10 @@
     "theme": "La cantine de mon école",
     "scenario": "ecole",
     "scene": "À la cantine",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Votre professeur de français vous demande de parler de la cantine de votre école. Dites avec quels camarades vous mangez, à quelle heure et si vous aimez les repas. (40 mots minimum)",
+      "consigne": "Écrivez un texte sur la cantine de votre école.\nAvec qui mangez-vous ?\nÀ quelle heure mangez-vous ?\nEst-ce que vous aimez les repas ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
@@ -3285,17 +3286,17 @@
     "theme": "Les activités de mon école",
     "scenario": "ecole",
     "scene": "Les activités de l’école",
-    "consigne": "Lisez la situation et écrivez votre message.",
+    "consigne": "Écrivez votre réponse.",
     "points": 10,
     "support": {
-      "consigne": "Votre professeur de français vous demande de présenter les activités proposées dans votre école. Dites si vous participez à un club, quand il a lieu et ce que vous y faites. (40 mots minimum)",
+      "consigne": "Écrivez un texte sur les activités de votre école.\nEst-ce que vous participez à un club ?\nQuand est le club ?\nQu’est-ce que vous faites au club ?\nÉcrivez au moins 40 mots.",
       "nb_mots": {
         "min": 40
       },
       "reponse_modele": "Dans mon école, il y a beaucoup d’activités : un club de théâtre, un club de cinéma, du basket et une chorale. Je participe au club de théâtre. Il a lieu le mercredi après-midi, de 14 h à 16 h. Nous apprenons des textes et nous jouons de petites pièces. En juin, nous faisons un spectacle pour les parents."
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Vous pouvez choisir un club sportif ou artistique (cinéma, lecture, théâtre…)."
+    "consigne_supplementaire": "Vous pouvez choisir un club de sport, de cinéma, de lecture ou de théâtre."
   },
   {
     "id": "delf-a1s-pe-025",
@@ -3305,7 +3306,7 @@
     "theme": "Centre de fitness",
     "scenario": "loisirs",
     "scene": "Le club de sport",
-    "consigne": "Vous habitez à Lausanne et vous voulez vous abonner à un centre de fitness. Remplissez la fiche d’inscription.",
+    "consigne": "Vous habitez à Lausanne. Vous voulez vous inscrire à un club de fitness.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Centre de fitness Alpha",
@@ -3326,12 +3327,12 @@
           "corrige": "Avenue de la Gare 12"
         },
         {
-          "label": "NPA (code postal) :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "1003"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Lausanne"
         },
@@ -3346,14 +3347,14 @@
           "corrige": "Musculation et natation"
         },
         {
-          "label": "Jour(s) de venue :",
+          "label": "Quels jours venez-vous ?",
           "type": "texte",
           "corrige": "Le mercredi et le samedi"
         }
       ]
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Les situations se déroulent le plus souvent en Suisse romande. Donnez donc une adresse suisse.\nConseil : Vous pouvez inventer votre identité. Votre copie doit rester anonyme : ne remplissez pas la ligne du nom.\nConseil : Vous pouvez écrire la date de naissance en chiffres ou en lettres."
+    "consigne_supplementaire": "Donnez une adresse en Suisse.\nVous pouvez inventer vos informations.\nLaissez la case « Nom » vide.\nÉcrivez la date de naissance en chiffres ou en lettres."
   },
   {
     "id": "delf-a1s-pe-026",
@@ -3363,7 +3364,7 @@
     "theme": "Club de jeux de société",
     "scenario": "loisirs",
     "scene": "Le jeu de société",
-    "consigne": "Vous voulez rejoindre le club de jeux de société de votre ville, à Fribourg. Remplissez le formulaire.",
+    "consigne": "Vous voulez vous inscrire au club de jeux de société de Fribourg.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Club des joueurs de Fribourg",
@@ -3384,7 +3385,7 @@
           "corrige": "Rue de Lausanne 25, 1700 Fribourg"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "noa.j@mail.ch"
         },
@@ -3399,14 +3400,14 @@
           "corrige": "Le vendredi soir"
         },
         {
-          "label": "Voulez-vous participer aux tournois du week-end ?",
+          "label": "Est-ce que vous voulez participer aux tournois du week-end ?",
           "type": "texte",
           "corrige": "Oui"
         }
       ]
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : « Adresse complète » signifie : rue et numéro, NPA et localité. Vous pouvez inventer une adresse à Fribourg."
+    "consigne_supplementaire": "Écrivez le numéro, la rue, le code postal et la ville.\nVous pouvez inventer une adresse à Fribourg."
   },
   {
     "id": "delf-a1s-pe-027",
@@ -3416,7 +3417,7 @@
     "theme": "Camp de vacances",
     "scenario": "vacances",
     "scene": "Le camp de vacances",
-    "consigne": "Vous voulez vous inscrire à un camp de vacances pour adolescents en Valais. Remplissez le formulaire.",
+    "consigne": "Vous voulez vous inscrire à un camp de vacances pour les jeunes en Valais.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Camp des Cimes",
@@ -3442,12 +3443,12 @@
           "corrige": "Rue du Simplon 8"
         },
         {
-          "label": "NPA :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "1920"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Martigny"
         },
@@ -3479,7 +3480,7 @@
       ]
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : On vous demande votre nationalité (au féminin si vous êtes une fille), pas votre pays."
+    "consigne_supplementaire": "Écrivez votre nationalité, par exemple « espagnol » ou « espagnole ».\nUtilisez la forme au féminin si vous êtes une fille."
   },
   {
     "id": "delf-a1s-pe-028",
@@ -3489,7 +3490,7 @@
     "theme": "Club de volleyball",
     "scenario": "loisirs",
     "scene": "Le club de sport",
-    "consigne": "Vous voulez vous inscrire dans un club de volleyball à Sion. Remplissez le formulaire.",
+    "consigne": "Vous voulez vous inscrire dans un club de volleyball à Sion.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Volley Club de Sion",
@@ -3510,17 +3511,17 @@
           "corrige": "Avenue de France 15"
         },
         {
-          "label": "NPA :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "1950"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Sion"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "alex.v@mail.ch"
         },
@@ -3530,7 +3531,7 @@
           "corrige": "079 456 78 90"
         },
         {
-          "label": "Depuis combien d’années jouez-vous au volleyball ?",
+          "label": "Depuis combien d’années est-ce que vous jouez au volleyball ?",
           "type": "texte",
           "corrige": "Depuis deux ans"
         },
@@ -3557,7 +3558,7 @@
     "theme": "Centre de loisirs",
     "scenario": "loisirs",
     "scene": "Le centre de loisirs",
-    "consigne": "Vous voulez vous inscrire aux activités du centre de loisirs de votre quartier, à Genève. Remplissez la fiche.",
+    "consigne": "Vous habitez à Genève. Vous voulez faire des activités dans votre quartier.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Centre de loisirs des Pâquis",
@@ -3578,12 +3579,12 @@
           "corrige": "Rue de Berne 30"
         },
         {
-          "label": "NPA :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "1201"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Genève"
         },
@@ -3603,14 +3604,14 @@
           "corrige": "Le dessin"
         },
         {
-          "label": "Jour(s) de présence :",
+          "label": "Quels jours venez-vous ?",
           "type": "texte",
           "corrige": "Le mercredi après-midi"
         }
       ]
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Deux activités sont demandées, donnez-les toutes les deux et complétez chaque ligne."
+    "consigne_supplementaire": "Écrivez deux activités.\nÉcrivez une activité sur chaque ligne."
   },
   {
     "id": "delf-a1s-pe-030",
@@ -3620,7 +3621,7 @@
     "theme": "Jeux en ligne",
     "scenario": "loisirs",
     "scene": "Les jeux vidéo",
-    "consigne": "Vous voulez créer un compte sur un site de jeux en ligne. Remplissez le formulaire.",
+    "consigne": "Vous voulez créer un compte sur un site de jeux en ligne.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Jeux en ligne",
@@ -3641,7 +3642,7 @@
           "corrige": "Française"
         },
         {
-          "label": "Pays de résidence :",
+          "label": "Pays où vous habitez :",
           "type": "texte",
           "corrige": "France"
         },
@@ -3678,7 +3679,7 @@
       ]
     },
     "questions": [],
-    "consigne_supplementaire": "Conseil : Ici, on demande l’adresse dans votre pays : vous pouvez donner la vôtre ou en inventer une.\nConseil : Le « pseudo » est le nom que vous utilisez pour jouer en ligne."
+    "consigne_supplementaire": "Écrivez une adresse dans votre pays. Vous pouvez inventer cette adresse.\nLe pseudo est le nom que vous utilisez dans le jeu."
   },
   {
     "id": "delf-a1s-pe-031",
@@ -3688,7 +3689,7 @@
     "theme": "École de voile",
     "scenario": "loisirs",
     "scene": "Le cours de voile",
-    "consigne": "Vous habitez à Neuchâtel et vous voulez prendre des cours de voile sur le lac. Remplissez le formulaire.",
+    "consigne": "Vous habitez à Neuchâtel. Vous voulez prendre des cours de voile sur le lac.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "École de voile du lac",
@@ -3709,12 +3710,12 @@
           "corrige": "Rue du Seyon 5"
         },
         {
-          "label": "NPA :",
+          "label": "Code postal :",
           "type": "texte",
           "corrige": "2000"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "Neuchâtel"
         },
@@ -3724,12 +3725,12 @@
           "corrige": "079 789 01 23"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "leo.n@mail.ch"
         },
         {
-          "label": "Savez-vous nager ?",
+          "label": "Est-ce que vous savez nager ?",
           "type": "texte",
           "corrige": "Oui"
         },
@@ -3756,7 +3757,7 @@
     "theme": "Site de recettes",
     "scenario": "maison",
     "scene": "La recette",
-    "consigne": "Vous voulez vous inscrire sur un site suisse de recettes de cuisine. Remplissez le formulaire.",
+    "consigne": "Vous voulez vous inscrire sur un site suisse de recettes de cuisine.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Inscription — recettes.ch",
@@ -3777,7 +3778,7 @@
           "corrige": "Chemin des Fleurs 7"
         },
         {
-          "label": "Localité :",
+          "label": "Ville ou village :",
           "type": "texte",
           "corrige": "1110 Morges"
         },
@@ -3792,17 +3793,17 @@
           "corrige": "079 890 12 34"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "camille.r@mail.ch"
         },
         {
-          "label": "À quel moment cuisinez-vous ?",
+          "label": "À quel moment est-ce que vous cuisinez ?",
           "type": "texte",
           "corrige": "Le week-end"
         },
         {
-          "label": "Avec qui cuisinez-vous ?",
+          "label": "Avec qui est-ce que vous cuisinez ?",
           "type": "texte",
           "corrige": "Avec ma mère"
         },
@@ -3824,7 +3825,7 @@
     "theme": "Club de bandes dessinées",
     "scenario": "loisirs",
     "scene": "Le club de BD",
-    "consigne": "Vous voulez vous inscrire au club de bandes dessinées de votre ville, à Lausanne. Remplissez la fiche.",
+    "consigne": "Vous habitez à Lausanne. Vous voulez vous inscrire au club de bandes dessinées.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Club BD — fiche d’inscription",
@@ -3855,7 +3856,7 @@
           "corrige": "079 901 23 45"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "malik.b@mail.ch"
         },
@@ -3865,7 +3866,7 @@
           "corrige": "Astérix"
         },
         {
-          "label": "Combien de BD lisez-vous par mois ?",
+          "label": "Combien de bandes dessinées lisez-vous par mois ?",
           "type": "texte",
           "corrige": "Quatre"
         },
@@ -3892,7 +3893,7 @@
     "theme": "Questionnaire du correspondant",
     "scenario": "vie-quotidienne",
     "scene": "Le correspondant",
-    "consigne": "Votre correspondant suisse vous envoie un questionnaire pour mieux vous connaître. Remplissez-le.",
+    "consigne": "Votre ami en Suisse veut mieux vous connaître. Il vous envoie des questions.\nRépondez aux questions.",
     "points": 10,
     "support": {
       "titre": "Qui es-tu ?",
@@ -3960,7 +3961,7 @@
     "theme": "École de chant",
     "scenario": "loisirs",
     "scene": "Le cours de musique",
-    "consigne": "Vous voulez prendre des cours de chant à Genève. Remplissez le formulaire.",
+    "consigne": "Vous voulez prendre des cours de chant à Genève.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "École de chant du Léman",
@@ -3981,7 +3982,7 @@
           "corrige": "079 012 34 56"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "emma.c@mail.ch"
         },
@@ -3996,12 +3997,12 @@
           "corrige": "Réponse personnelle"
         },
         {
-          "label": "Avez-vous déjà chanté dans un groupe ?",
+          "label": "Est-ce que vous avez déjà chanté dans un groupe ?",
           "type": "texte",
           "corrige": "Non"
         },
         {
-          "label": "Jouez-vous d’un instrument ? Lequel ?",
+          "label": "De quel instrument jouez-vous ?",
           "type": "texte",
           "corrige": "Oui, du piano"
         },
@@ -4037,7 +4038,7 @@
     "theme": "Job d’été au camping",
     "scenario": "travail",
     "scene": "Le job d’été",
-    "consigne": "Vous cherchez un petit job d’été dans un camping près de Montreux. Remplissez le formulaire de candidature.",
+    "consigne": "Vous cherchez un travail pour l’été dans un camping près de Montreux.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Camping de la Riviera — candidature job d’été",
@@ -4068,7 +4069,7 @@
           "corrige": "0470 12 34 56"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "theo.b@mail.be"
         },
@@ -4078,7 +4079,7 @@
           "corrige": "Je suis sérieux"
         },
         {
-          "label": "Avez-vous déjà travaillé ?",
+          "label": "Est-ce que vous avez déjà travaillé ?",
           "type": "texte",
           "corrige": "Oui"
         },
@@ -4088,7 +4089,7 @@
           "corrige": "J’ai aidé dans une boulangerie"
         },
         {
-          "label": "Mois de disponibilité :",
+          "label": "Quel mois pouvez-vous travailler ?",
           "type": "texte",
           "corrige": "Juillet"
         }
@@ -4105,7 +4106,7 @@
     "theme": "Inscription à l’école",
     "scenario": "ecole",
     "scene": "La nouvelle école",
-    "consigne": "Vous arrivez dans une école de Berne. Remplissez la fiche d’inscription.",
+    "consigne": "Vous arrivez dans une école de Berne. Vous devez vous inscrire.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche d’inscription — École du Tilleul",
@@ -4173,7 +4174,7 @@
     "theme": "Fiche de renseignements",
     "scenario": "ecole",
     "scene": "La nouvelle école",
-    "consigne": "Vous venez d’arriver dans une nouvelle école à Lausanne. Votre maître de classe vous demande de remplir une fiche de renseignements.",
+    "consigne": "Vous arrivez dans une nouvelle école à Lausanne. Votre professeur vous donne une fiche.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Fiche de renseignements",
@@ -4246,7 +4247,7 @@
     "theme": "Inscription à la cantine",
     "scenario": "ecole",
     "scene": "À la cantine",
-    "consigne": "Vous êtes élève à Fribourg. Remplissez la fiche d’inscription à la cantine scolaire.",
+    "consigne": "Vous êtes élève à Fribourg. Vous voulez manger à la cantine de l’école.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Inscription à la cantine",
@@ -4267,7 +4268,7 @@
           "corrige": "M. Rossier"
         },
         {
-          "label": "Avez-vous des allergies ?",
+          "label": "Est-ce que vous avez des allergies ?",
           "type": "texte",
           "corrige": "Oui"
         },
@@ -4277,7 +4278,7 @@
           "corrige": "Aux noix"
         },
         {
-          "label": "Quels jours mangez-vous à la cantine ?",
+          "label": "Quels jours est-ce que vous mangez à la cantine ?",
           "type": "texte",
           "corrige": "Le lundi, le mardi et le jeudi"
         }
@@ -4294,7 +4295,7 @@
     "theme": "Cours d’appui en ligne",
     "scenario": "ecole",
     "scene": "Les devoirs",
-    "consigne": "Vous voulez vous inscrire à un site suisse de cours d’appui en ligne. Remplissez le formulaire.",
+    "consigne": "Vous voulez recevoir de l’aide pour l’école sur un site suisse.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Appui scolaire — www.appuiscolaire.ch",
@@ -4310,7 +4311,7 @@
           "corrige": "11 novembre 2011"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "nora.a@mail.ch"
         },
@@ -4335,7 +4336,7 @@
           "corrige": "Le dessin"
         },
         {
-          "label": "Matière dans laquelle vous avez besoin d’aide :",
+          "label": "Dans quelle matière avez-vous besoin d’aide ?",
           "type": "texte",
           "corrige": "Les mathématiques"
         },
@@ -4362,7 +4363,7 @@
     "theme": "École de langues",
     "scenario": "ecole",
     "scene": "Le cours de langue",
-    "consigne": "Vous voulez suivre un cours de langues dans une école de Zurich. Remplissez la fiche d’inscription.",
+    "consigne": "Vous voulez prendre un cours de langues dans une école à Zurich.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "École de langues de la Limmat",
@@ -4398,7 +4399,7 @@
           "corrige": "+39 333 123 4567"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "lucas.m@mail.it"
         },
@@ -4430,7 +4431,7 @@
     "theme": "Club photo",
     "scenario": "ecole",
     "scene": "Les activités de l’école",
-    "consigne": "Vous voulez rejoindre le club de photographie de votre école. Remplissez le formulaire.",
+    "consigne": "Vous voulez participer au club de photo de votre école.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Club photo",
@@ -4451,7 +4452,7 @@
           "corrige": "079 333 44 55"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "zoe.p@mail.ch"
         },
@@ -4471,7 +4472,7 @@
           "corrige": "Réponse personnelle"
         },
         {
-          "label": "Combien de photos prenez-vous par semaine ?",
+          "label": "Combien de photos est-ce que vous prenez par semaine ?",
           "type": "texte",
           "corrige": "Environ trente"
         },
@@ -4498,7 +4499,7 @@
     "theme": "Voyage de fin d’année",
     "scenario": "ecole",
     "scene": "La sortie scolaire",
-    "consigne": "Vous êtes élève à Lausanne et vous voulez participer au voyage de fin d’année. Remplissez le formulaire d’inscription.",
+    "consigne": "Vous êtes élève à Lausanne. Vous voulez participer au voyage de fin d’année.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Voyage scolaire — fiche d’inscription",
@@ -4519,7 +4520,7 @@
           "corrige": "Chemin de Bellevue 3, 1005 Lausanne"
         },
         {
-          "label": "Courriel :",
+          "label": "E-mail :",
           "type": "texte",
           "corrige": "adam.l@mail.ch"
         },
@@ -4529,7 +4530,7 @@
           "corrige": "079 444 55 66"
         },
         {
-          "label": "Personne à contacter en cas d’urgence :",
+          "label": "Qui peut-on appeler en cas d’urgence ?",
           "type": "texte",
           "corrige": "Mon père, M. Diaz"
         },
@@ -4544,7 +4545,7 @@
           "corrige": "La France et l’Espagne"
         },
         {
-          "label": "Langue(s) parlée(s) :",
+          "label": "Langues parlées :",
           "type": "texte",
           "corrige": "Français et espagnol"
         }
@@ -4561,7 +4562,7 @@
     "theme": "Cours de hockey sur glace",
     "scenario": "ecole",
     "scene": "Le cours de sport",
-    "consigne": "Vous êtes dans une école de Genève et vous voulez suivre un cours de hockey sur glace. Remplissez la fiche d’inscription.",
+    "consigne": "Vous êtes dans une école de Genève. Vous voulez suivre un cours de hockey sur glace.\nRemplissez le formulaire.",
     "points": 10,
     "support": {
       "titre": "Hockey sur glace",
@@ -4597,12 +4598,12 @@
           "corrige": "38"
         },
         {
-          "label": "Quels sports pratiquez-vous déjà ?",
+          "label": "Quels sports est-ce que vous pratiquez déjà ?",
           "type": "texte",
           "corrige": "Le football et le ski"
         },
         {
-          "label": "Savez-vous patiner ?",
+          "label": "Est-ce que vous savez patiner ?",
           "type": "texte",
           "corrige": "Oui, un peu"
         }
@@ -4619,7 +4620,7 @@
     "theme": "TCF CSC · Texte à compléter · La carte postale",
     "scenario": "vacances",
     "scene": "La carte postale",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4660,7 +4661,7 @@
     "theme": "TCF CSC · Texte à compléter · Le chemin du conservatoire",
     "scenario": "loisirs",
     "scene": "Le chemin du conservatoire",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4701,7 +4702,7 @@
     "theme": "TCF CSC · Texte à compléter · Au marché",
     "scenario": "magasins",
     "scene": "Au marché",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4742,7 +4743,7 @@
     "theme": "TCF CSC · Texte à compléter · La matinée à l’école",
     "scenario": "ecole",
     "scene": "La matinée à l’école",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4783,7 +4784,7 @@
     "theme": "TCF CSC · Texte à compléter · Chez le médecin",
     "scenario": "sante",
     "scene": "Chez le médecin",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4824,7 +4825,7 @@
     "theme": "TCF CSC · Texte à compléter · Le week-end en famille",
     "scenario": "vie-quotidienne",
     "scene": "Le week-end en famille",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4865,7 +4866,7 @@
     "theme": "TCF CSC · Texte à compléter · Voyage en train",
     "scenario": "transports",
     "scene": "Voyage en train",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4906,7 +4907,7 @@
     "theme": "TCF CSC · Texte à compléter · Invitation à dîner",
     "scenario": "fetes",
     "scene": "Invitation à dîner",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4947,7 +4948,7 @@
     "theme": "TCF CSC · Texte à compléter · À la plage",
     "scenario": "vacances",
     "scene": "À la plage",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -4988,7 +4989,7 @@
     "theme": "TCF CSC · Texte à compléter · Courses au supermarché",
     "scenario": "magasins",
     "scene": "Courses au supermarché",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5029,7 +5030,7 @@
     "theme": "TCF CSC · Texte à compléter · Le sport du mardi",
     "scenario": "loisirs",
     "scene": "Le sport du mardi",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5070,7 +5071,7 @@
     "theme": "TCF CSC · Texte à compléter · Dans mon appartement",
     "scenario": "maison",
     "scene": "Dans mon appartement",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5111,7 +5112,7 @@
     "theme": "TCF CSC · Texte à compléter · Le jour de pluie",
     "scenario": "vie-quotidienne",
     "scene": "Le jour de pluie",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5152,7 +5153,7 @@
     "theme": "TCF CSC · Texte à compléter · Visite au zoo",
     "scenario": "loisirs",
     "scene": "Visite au zoo",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5193,7 +5194,7 @@
     "theme": "TCF CSC · Texte à compléter · Le petit-déjeuner",
     "scenario": "vie-quotidienne",
     "scene": "Le petit-déjeuner",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5234,7 +5235,7 @@
     "theme": "TCF CSC · Texte à compléter · À la bibliothèque",
     "scenario": "lieux-publics",
     "scene": "À la bibliothèque",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5275,7 +5276,7 @@
     "theme": "TCF CSC · Texte à compléter · Le premier jour de travail",
     "scenario": "travail",
     "scene": "Le premier jour de travail",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5316,7 +5317,7 @@
     "theme": "TCF CSC · Texte à compléter · Anniversaire surprise",
     "scenario": "fetes",
     "scene": "Anniversaire surprise",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5357,7 +5358,7 @@
     "theme": "TCF CSC · Texte à compléter · Le camping",
     "scenario": "vacances",
     "scene": "Le camping",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5398,7 +5399,7 @@
     "theme": "TCF CSC · Texte à compléter · Chez le coiffeur",
     "scenario": "vie-quotidienne",
     "scene": "Chez le coiffeur",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5439,7 +5440,7 @@
     "theme": "TCF CSC · Texte à compléter · Le bus du matin",
     "scenario": "transports",
     "scene": "Le bus du matin",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5480,7 +5481,7 @@
     "theme": "TCF CSC · Texte à compléter · Recette de salade",
     "scenario": "vie-quotidienne",
     "scene": "Recette de salade",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5521,7 +5522,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours de musique",
     "scenario": "ecole",
     "scene": "Le cours de musique",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5562,7 +5563,7 @@
     "theme": "TCF CSC · Texte à compléter · À la pharmacie",
     "scenario": "sante",
     "scene": "À la pharmacie",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5603,7 +5604,7 @@
     "theme": "TCF CSC · Texte à compléter · Jardinage",
     "scenario": "maison",
     "scene": "Jardinage",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5644,7 +5645,7 @@
     "theme": "TCF CSC · Texte à compléter · Soirée cinéma",
     "scenario": "loisirs",
     "scene": "Soirée cinéma",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5685,7 +5686,7 @@
     "theme": "TCF CSC · Texte à compléter · Déménagement",
     "scenario": "maison",
     "scene": "Déménagement",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5726,7 +5727,7 @@
     "theme": "TCF CSC · Texte à compléter · Le match de basket",
     "scenario": "loisirs",
     "scene": "Le match de basket",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5767,7 +5768,7 @@
     "theme": "TCF CSC · Texte à compléter · Visite à la ferme",
     "scenario": "vacances",
     "scene": "Visite à la ferme",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5808,7 +5809,7 @@
     "theme": "TCF CSC · Texte à compléter · La lessive",
     "scenario": "vie-quotidienne",
     "scene": "La lessive",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5849,7 +5850,7 @@
     "theme": "TCF CSC · Texte à compléter · Rendez-vous à la poste",
     "scenario": "lieux-publics",
     "scene": "Rendez-vous à la poste",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5890,7 +5891,7 @@
     "theme": "TCF CSC · Texte à compléter · Le goûter",
     "scenario": "vie-quotidienne",
     "scene": "Le goûter",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5931,7 +5932,7 @@
     "theme": "TCF CSC · Texte à compléter · En avion",
     "scenario": "voyage",
     "scene": "En avion",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -5972,7 +5973,7 @@
     "theme": "TCF CSC · Texte à compléter · Cours de dessin",
     "scenario": "ecole",
     "scene": "Cours de dessin",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6013,7 +6014,7 @@
     "theme": "TCF CSC · Texte à compléter · Le pique-nique",
     "scenario": "loisirs",
     "scene": "Le pique-nique",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6054,7 +6055,7 @@
     "theme": "TCF CSC · Texte à compléter · Réparer le vélo",
     "scenario": "transports",
     "scene": "Réparer le vélo",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6095,7 +6096,7 @@
     "theme": "TCF CSC · Texte à compléter · Soirée pizza",
     "scenario": "fetes",
     "scene": "Soirée pizza",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6136,7 +6137,7 @@
     "theme": "TCF CSC · Texte à compléter · Le chat de la maison",
     "scenario": "maison",
     "scene": "Le chat de la maison",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6177,7 +6178,7 @@
     "theme": "TCF CSC · Texte à compléter · À la boulangerie",
     "scenario": "magasins",
     "scene": "À la boulangerie",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6218,7 +6219,7 @@
     "theme": "TCF CSC · Texte à compléter · Leçon de natation",
     "scenario": "loisirs",
     "scene": "Leçon de natation",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6259,7 +6260,7 @@
     "theme": "TCF CSC · Texte à compléter · Tempête d’hiver",
     "scenario": "vie-quotidienne",
     "scene": "Tempête d’hiver",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6300,7 +6301,7 @@
     "theme": "TCF CSC · Texte à compléter · Visite du musée",
     "scenario": "loisirs",
     "scene": "Visite du musée",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6341,7 +6342,7 @@
     "theme": "TCF CSC · Texte à compléter · Le supermarché bio",
     "scenario": "magasins",
     "scene": "Le supermarché bio",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6382,7 +6383,7 @@
     "theme": "TCF CSC · Texte à compléter · Réveil du matin",
     "scenario": "vie-quotidienne",
     "scene": "Réveil du matin",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6423,7 +6424,7 @@
     "theme": "TCF CSC · Texte à compléter · Le restaurant",
     "scenario": "loisirs",
     "scene": "Le restaurant",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6464,7 +6465,7 @@
     "theme": "TCF CSC · Texte à compléter · Le jardin public",
     "scenario": "lieux-publics",
     "scene": "Le jardin public",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6505,7 +6506,7 @@
     "theme": "TCF CSC · Texte à compléter · Préparer le cartable",
     "scenario": "ecole",
     "scene": "Préparer le cartable",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6546,7 +6547,7 @@
     "theme": "TCF CSC · Texte à compléter · Le concert",
     "scenario": "loisirs",
     "scene": "Le concert",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6587,7 +6588,7 @@
     "theme": "TCF CSC · Texte à compléter · Journée à la montagne",
     "scenario": "vacances",
     "scene": "Journée à la montagne",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6628,7 +6629,7 @@
     "theme": "TCF CSC · Texte à compléter · Le chien du voisin",
     "scenario": "vie-quotidienne",
     "scene": "Le chien du voisin",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6669,7 +6670,7 @@
     "theme": "TCF CSC · Texte à compléter · Atelier cuisine",
     "scenario": "ecole",
     "scene": "Atelier cuisine",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6710,7 +6711,7 @@
     "theme": "TCF CSC · Texte à compléter · La nouvelle robe",
     "scenario": "magasins",
     "scene": "La nouvelle robe",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6751,7 +6752,7 @@
     "theme": "TCF CSC · Texte à compléter · Le feu rouge",
     "scenario": "transports",
     "scene": "Le feu rouge",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6792,7 +6793,7 @@
     "theme": "TCF CSC · Texte à compléter · La fête de l’école",
     "scenario": "ecole",
     "scene": "La fête de l’école",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6833,7 +6834,7 @@
     "theme": "TCF CSC · Texte à compléter · Le potager",
     "scenario": "maison",
     "scene": "Le potager",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6874,7 +6875,7 @@
     "theme": "TCF CSC · Texte à compléter · Urgence dentaire",
     "scenario": "sante",
     "scene": "Urgence dentaire",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6915,7 +6916,7 @@
     "theme": "TCF CSC · Texte à compléter · Le bateau",
     "scenario": "vacances",
     "scene": "Le bateau",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6956,7 +6957,7 @@
     "theme": "TCF CSC · Texte à compléter · Le bricolage",
     "scenario": "maison",
     "scene": "Le bricolage",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -6997,7 +6998,7 @@
     "theme": "TCF CSC · Texte à compléter · Le goûter d’anniversaire",
     "scenario": "fetes",
     "scene": "Le goûter d’anniversaire",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7038,7 +7039,7 @@
     "theme": "TCF CSC · Texte à compléter · Le métro",
     "scenario": "transports",
     "scene": "Le métro",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7079,7 +7080,7 @@
     "theme": "TCF CSC · Texte à compléter · La salade de fruits",
     "scenario": "vie-quotidienne",
     "scene": "La salade de fruits",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7120,7 +7121,7 @@
     "theme": "TCF CSC · Texte à compléter · Le nouveau téléphone",
     "scenario": "vie-quotidienne",
     "scene": "Le nouveau téléphone",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7161,7 +7162,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours de géographie",
     "scenario": "ecole",
     "scene": "Le cours de géographie",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7202,7 +7203,7 @@
     "theme": "TCF CSC · Texte à compléter · La boulangerie du village",
     "scenario": "magasins",
     "scene": "La boulangerie du village",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7243,7 +7244,7 @@
     "theme": "TCF CSC · Texte à compléter · Le spa et la détente",
     "scenario": "sante",
     "scene": "Le spa et la détente",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7284,7 +7285,7 @@
     "theme": "TCF CSC · Texte à compléter · Le match de tennis",
     "scenario": "loisirs",
     "scene": "Le match de tennis",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7325,7 +7326,7 @@
     "theme": "TCF CSC · Texte à compléter · La chambre d’hôtel",
     "scenario": "voyage",
     "scene": "La chambre d’hôtel",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7366,7 +7367,7 @@
     "theme": "TCF CSC · Texte à compléter · Le marché aux fleurs",
     "scenario": "magasins",
     "scene": "Le marché aux fleurs",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7407,7 +7408,7 @@
     "theme": "TCF CSC · Texte à compléter · Le nettoyage de printemps",
     "scenario": "maison",
     "scene": "Le nettoyage de printemps",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7448,7 +7449,7 @@
     "theme": "TCF CSC · Texte à compléter · La sortie vélo",
     "scenario": "loisirs",
     "scene": "La sortie vélo",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7489,7 +7490,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours d’anglais",
     "scenario": "ecole",
     "scene": "Le cours d’anglais",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7530,7 +7531,7 @@
     "theme": "TCF CSC · Texte à compléter · Le pique-nique sous la pluie",
     "scenario": "loisirs",
     "scene": "Le pique-nique sous la pluie",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7571,7 +7572,7 @@
     "theme": "TCF CSC · Texte à compléter · La fête nationale",
     "scenario": "fetes",
     "scene": "La fête nationale",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7612,7 +7613,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours de yoga",
     "scenario": "sante",
     "scene": "Le cours de yoga",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7653,7 +7654,7 @@
     "theme": "TCF CSC · Texte à compléter · Acheter des chaussures",
     "scenario": "magasins",
     "scene": "Acheter des chaussures",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7694,7 +7695,7 @@
     "theme": "TCF CSC · Texte à compléter · Le jardin zoologique aquatique",
     "scenario": "loisirs",
     "scene": "Le jardin zoologique aquatique",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7735,7 +7736,7 @@
     "theme": "TCF CSC · Texte à compléter · Le petit frère",
     "scenario": "vie-quotidienne",
     "scene": "Le petit frère",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7776,7 +7777,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours d’informatique",
     "scenario": "ecole",
     "scene": "Le cours d’informatique",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7817,7 +7818,7 @@
     "theme": "TCF CSC · Texte à compléter · La randonnée",
     "scenario": "vacances",
     "scene": "La randonnée",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7858,7 +7859,7 @@
     "theme": "TCF CSC · Texte à compléter · Le marché de Noël",
     "scenario": "fetes",
     "scene": "Le marché de Noël",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7899,7 +7900,7 @@
     "theme": "TCF CSC · Texte à compléter · La lessive du week-end",
     "scenario": "vie-quotidienne",
     "scene": "La lessive du week-end",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7940,7 +7941,7 @@
     "theme": "TCF CSC · Texte à compléter · Le premier emploi",
     "scenario": "travail",
     "scene": "Le premier emploi",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -7981,7 +7982,7 @@
     "theme": "TCF CSC · Texte à compléter · Le goûter à l’école",
     "scenario": "ecole",
     "scene": "Le goûter à l’école",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8022,7 +8023,7 @@
     "theme": "TCF CSC · Texte à compléter · La visite chez grand-mère",
     "scenario": "vie-quotidienne",
     "scene": "La visite chez grand-mère",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8063,7 +8064,7 @@
     "theme": "TCF CSC · Texte à compléter · Le stade",
     "scenario": "loisirs",
     "scene": "Le stade",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8104,7 +8105,7 @@
     "theme": "TCF CSC · Texte à compléter · La salle de sport",
     "scenario": "sante",
     "scene": "La salle de sport",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8145,7 +8146,7 @@
     "theme": "TCF CSC · Texte à compléter · Le ferry",
     "scenario": "voyage",
     "scene": "Le ferry",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8186,7 +8187,7 @@
     "theme": "TCF CSC · Texte à compléter · Le magasin de jouets",
     "scenario": "magasins",
     "scene": "Le magasin de jouets",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8227,7 +8228,7 @@
     "theme": "TCF CSC · Texte à compléter · Le lever du soleil",
     "scenario": "vacances",
     "scene": "Le lever du soleil",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8268,7 +8269,7 @@
     "theme": "TCF CSC · Texte à compléter · La classe de sciences",
     "scenario": "ecole",
     "scene": "La classe de sciences",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8309,7 +8310,7 @@
     "theme": "TCF CSC · Texte à compléter · Le barbecue",
     "scenario": "fetes",
     "scene": "Le barbecue",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8350,7 +8351,7 @@
     "theme": "TCF CSC · Texte à compléter · Le taxi",
     "scenario": "transports",
     "scene": "Le taxi",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8391,7 +8392,7 @@
     "theme": "TCF CSC · Texte à compléter · Le cours de théâtre",
     "scenario": "loisirs",
     "scene": "Le cours de théâtre",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8432,7 +8433,7 @@
     "theme": "TCF CSC · Texte à compléter · La chambre d’ami",
     "scenario": "maison",
     "scene": "La chambre d’ami",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8473,7 +8474,7 @@
     "theme": "TCF CSC · Texte à compléter · Le magasin de fruits",
     "scenario": "magasins",
     "scene": "Le magasin de fruits",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8514,7 +8515,7 @@
     "theme": "TCF CSC · Texte à compléter · L’orage",
     "scenario": "vie-quotidienne",
     "scene": "L’orage",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8555,7 +8556,7 @@
     "theme": "TCF CSC · Texte à compléter · Le musée des enfants",
     "scenario": "loisirs",
     "scene": "Le musée des enfants",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8596,7 +8597,7 @@
     "theme": "TCF CSC · Texte à compléter · Le petit-déjeuner à l’hôtel",
     "scenario": "voyage",
     "scene": "Le petit-déjeuner à l’hôtel",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8637,7 +8638,7 @@
     "theme": "TCF CSC · Texte à compléter · La leçon de maths",
     "scenario": "ecole",
     "scene": "La leçon de maths",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8678,7 +8679,7 @@
     "theme": "TCF CSC · Texte à compléter · Le jardin d’enfants",
     "scenario": "vie-quotidienne",
     "scene": "Le jardin d’enfants",
-    "consigne": "Complétez le texte à l’aide des images. Écrivez les mots correctement.",
+    "consigne": "Regardez les images.\nÉcrivez un mot dans chaque trou.",
     "tags": [
       "mots-cles"
     ],
@@ -8719,7 +8720,7 @@
     "theme": "Dialogue · Au marché",
     "scenario": "magasins",
     "scene": "Au marché",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes au marché. Vous voulez acheter des pommes.",
@@ -8782,7 +8783,7 @@
     "theme": "Dialogue · Chez le docteur",
     "scenario": "sante",
     "scene": "Chez le docteur",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes chez le médecin. Vous avez mal à la gorge.",
@@ -8845,7 +8846,7 @@
     "theme": "Dialogue · Un café avec un ami",
     "scenario": "fetes",
     "scene": "Un café entre amis",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Un ami vous invite à prendre un café.",
@@ -8908,7 +8909,7 @@
     "theme": "Dialogue · Inviter au cinéma",
     "scenario": "loisirs",
     "scene": "Au cinéma",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous voulez inviter un ami au cinéma samedi.",
@@ -8971,7 +8972,7 @@
     "theme": "Dialogue · À la boulangerie",
     "scenario": "magasins",
     "scene": "À la boulangerie",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous entrez dans une boulangerie. Vous voulez du pain.",
@@ -9034,7 +9035,7 @@
     "theme": "Dialogue · Au supermarché",
     "scenario": "magasins",
     "scene": "Au supermarché",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous cherchez le lait au supermarché.",
@@ -9097,7 +9098,7 @@
     "theme": "Dialogue · À la gare",
     "scenario": "transports",
     "scene": "À la gare",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes à la gare. Vous voulez un billet pour Lausanne.",
@@ -9160,7 +9161,7 @@
     "theme": "Dialogue · Au café",
     "scenario": "loisirs",
     "scene": "Au café",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes au café. Vous voulez boire quelque chose.",
@@ -9223,7 +9224,7 @@
     "theme": "Dialogue · Chez le dentiste",
     "scenario": "sante",
     "scene": "Chez le dentiste",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous avez mal à une dent. Vous êtes chez le dentiste.",
@@ -9286,7 +9287,7 @@
     "theme": "Dialogue · À la bibliothèque",
     "scenario": "ecole",
     "scene": "À la bibliothèque",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous voulez emprunter un livre à la bibliothèque.",
@@ -9349,7 +9350,7 @@
     "theme": "Dialogue · Au magasin de vêtements",
     "scenario": "magasins",
     "scene": "Au magasin de vêtements",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes dans un magasin de vêtements. Vous voulez un t-shirt.",
@@ -9412,7 +9413,7 @@
     "theme": "Dialogue · À la poste",
     "scenario": "lieux-publics",
     "scene": "À la poste",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes à la poste. Vous voulez envoyer une lettre.",
@@ -9475,7 +9476,7 @@
     "theme": "Dialogue · À la cantine",
     "scenario": "ecole",
     "scene": "À la cantine",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes à la cantine de l’école. Vous voulez manger.",
@@ -9538,7 +9539,7 @@
     "theme": "Dialogue · Chez le coiffeur",
     "scenario": "vie-quotidienne",
     "scene": "Chez le coiffeur",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous voulez vous faire couper les cheveux.",
@@ -9601,7 +9602,7 @@
     "theme": "Dialogue · Au kiosque",
     "scenario": "magasins",
     "scene": "Au kiosque",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes au kiosque. Vous voulez un journal.",
@@ -9664,7 +9665,7 @@
     "theme": "Dialogue · À la piscine",
     "scenario": "loisirs",
     "scene": "À la piscine",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous voulez nager à la piscine. Vous demandez un billet.",
@@ -9727,7 +9728,7 @@
     "theme": "Dialogue · Demander son chemin",
     "scenario": "lieux-publics",
     "scene": "Dans la rue",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous êtes dans la rue. Vous demandez le chemin de la gare.",
@@ -9790,7 +9791,7 @@
     "theme": "Dialogue · Rendez-vous au parc",
     "scenario": "loisirs",
     "scene": "Rendez-vous au parc",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous retrouvez un ami au parc.",
@@ -9853,7 +9854,7 @@
     "theme": "Dialogue · À l’hôtel",
     "scenario": "vacances",
     "scene": "À l’hôtel",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous arrivez à l’hôtel. Vous avez une réservation.",
@@ -9916,7 +9917,7 @@
     "theme": "Dialogue · Prendre des nouvelles",
     "scenario": "vie-quotidienne",
     "scene": "Au téléphone",
-    "consigne": "Complétez le dialogue.",
+    "consigne": "Lisez le dialogue.\nÉcrivez les réponses qui manquent.",
     "points": 5,
     "support": {
       "situation": "Vous téléphonez à un ami pour prendre de ses nouvelles.",

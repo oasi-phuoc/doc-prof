@@ -32,6 +32,8 @@ export type TcfQuestionFormes = {
 }
 
 type TcfQuestionBase = {
+  /** Identité dans la banque, conservée lors d’une reformulation éditoriale. */
+  sourceKey?: string
   /** Occurrence locale de la question dans une fiche en édition. */
   libreId?: string
   libreSourceKey?: string

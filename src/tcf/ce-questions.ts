@@ -4,7 +4,7 @@ export const TCF_CE_DEFAULT_QUESTIONS = 5
 
 /** Empreinte de la question, conservée quand son énoncé ou sa piste change. */
 export function tcfBankQuestionKey(q: TcfQuestion): string {
-  return q.libreSourceKey ?? `${q.type_reponse}|${q.enonce.trim()}`
+  return q.libreSourceKey ?? q.sourceKey ?? `${q.type_reponse}|${q.enonce.trim()}`
 }
 
 export function tcfQuestionKey(q: TcfQuestion): string {

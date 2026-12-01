@@ -11,6 +11,8 @@ try {
   const { limitTcfCeQuestions } = await vite.ssrLoadModule('/src/tcf/ce-questions.ts')
   const { buildTpfFamilyTestPages, resolveTcfExercise } = await vite.ssrLoadModule('/src/tcf/generate.ts')
   const { tcfBank, tcfExerciseById, tcfSlotBank } = await vite.ssrLoadModule('/src/tcf/loader.ts')
+  const { tcfQuestionKey, tcfSelectedBankQuestions, toggleTcfBankQuestion } = await vite.ssrLoadModule('/src/tcf/ce-questions.ts')
+  const { switchQuestionForm } = await vite.ssrLoadModule('/src/tcf/formes.ts')
   const { tcfSlotByTypeId } = await vite.ssrLoadModule('/src/tcf/catalog.ts')
   const { tcfGroupId } = await vite.ssrLoadModule('/src/tcf/sources.ts')
   const { createRng } = await vite.ssrLoadModule('/src/math/rng.ts')
@@ -156,6 +158,21 @@ try {
     assert.match(textFontFamily('marelle'), /Marelle/)
     assert.match(textFontFamily('playwrite'), /Playwrite/)
     assert.match(textFontFamily('gothic'), /Didact Gothic/)
+    assert.match(textFontFamily(), /Didact Gothic/)
+  })
+
+  await test('reworded A1 questions keep the selection of an older worksheet', async () => {
+    const bank = tcfExerciseById('tcf-a0a1-ce-001')
+    const question = bank.questions.find(q => q.sourceKey === 'qcm_texte|Comment Léa voyage-t-elle ?')
+    assert.equal(question.enonce, 'Quel transport prend Léa ?')
+    const previous = { ...question, sourceKey: undefined, enonce: 'Comment Léa voyage-t-elle ?' }
+    const exercise = { ...bank, questions: [previous] }
+    assert.deepEqual(tcfSelectedBankQuestions(exercise, bank), [question])
+    assert.deepEqual(toggleTcfBankQuestion(exercise, bank, question, false), [])
+    assert.equal(tcfQuestionKey(switchQuestionForm(question, 'lignes')), tcfQuestionKey(previous))
+    const template = JSON.parse(await readFile('docs/interactive/demo-source-recipe.json', 'utf8'))
+    const recipe = buildFicheRecipe({ ...template, pages: [{ ...base, tcfExercise: bank }] })
+    assert.equal(parseFicheRecipe(JSON.parse(JSON.stringify(recipe))).pages[0].tcfExercise.questions[1].sourceKey, question.sourceKey)
   })
 
   await test('optional geometric worksheet font is vendored with its license and checksum', async () => {
