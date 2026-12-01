@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isLogistiqueChartPresentation, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
+import { isLogistiqueChartPresentation, logistiqueDocumentQuestionLimit, validLogistiqueExerciseTable, type LogistiqueDocumentQuestion, type LogistiqueExerciseTable } from '@/logistique/tables'
 
 function move<T>(entries: T[], from: number, to: number): T[] {
   const result = [...entries]
@@ -122,7 +122,12 @@ export function LogistiqueTableEditor({ table, onChange }: {
         ...value, rows: [...value.rows, value.headers.map(() => '')],
       })}>Ajouter une ligne</button>}
       {value.questions?.map((question, index, all) => {
-        const setQuestion = (next: LogistiqueDocumentQuestion) => update({ ...value, questions: all.with(index, next) })
+        const setQuestion = (next: LogistiqueDocumentQuestion) => {
+          const figure = next.figure
+          const updated = figure?.correctionSrc && next.answer !== question.answer
+            ? { ...next, figure: { ...figure, correctionSrc: undefined } } : next
+          update({ ...value, questions: all.with(index, updated) })
+        }
         return <fieldset key={index}>
         <legend>Sous-question {index + 1}</legend>
         {mixed && <>
@@ -130,10 +135,11 @@ export function LogistiqueTableEditor({ table, onChange }: {
             <span>Format de la sous-question {index + 1}</span>
             <select className="libre-line-input" value={question.kind ?? 'redaction'} onChange={(event) => {
               const next = event.target.value
-              const { prompt, answer, points } = question
-              setQuestion(next === 'calcul' ? { prompt, answer, points, kind: 'calcul', calculation: '' }
-                : next === 'choix' ? { prompt, answer: '', points, kind: 'choix', options: ['', '', ''] }
-                  : { prompt, answer, points })
+              const { prompt, answer, points, wording, figure } = question
+              const shared = { prompt, answer, points, wording, figure }
+              setQuestion(next === 'calcul' ? { ...shared, kind: 'calcul', calculation: '' }
+                : next === 'choix' ? { ...shared, answer: '', kind: 'choix', options: ['', '', ''] }
+                  : shared)
             }}>
               <option value="redaction">Rédaction</option>
               <option value="choix">QCM</option>
@@ -179,7 +185,7 @@ export function LogistiqueTableEditor({ table, onChange }: {
           onClick={() => update({ ...value, questions: all.toSpliced(index, 1) })}>Retirer cette sous-question</button>}
       </fieldset>
       })}
-      {value.questions && value.questions.length < 8 && <button type="button" className="button small secondary"
+      {value.questions && value.questions.length < logistiqueDocumentQuestionLimit(value.presentation) && <button type="button" className="button small secondary"
         onClick={() => update({ ...value, questions: [...value.questions!, { prompt: '', answer: '', ...(mixed ? { points: 1 } : {}) }] })}>Ajouter une sous-question</button>}
       {!valid && <small role="status" className="access-error">{chart
         ? 'Indiquez un titre, des catégories distinctes et des valeurs entières de 0 à 9 999. La fiche conserve le dernier graphique valide.'

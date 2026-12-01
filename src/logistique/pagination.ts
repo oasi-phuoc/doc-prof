@@ -211,12 +211,16 @@ function height(item: MathItem, a5: boolean, scale: number): number {
   if (table?.presentation === 'completer-graphique') return imageHeight + prompt + tableHeight + chartHeight + 16
   if (table?.questions) {
     const questions = table.questions.reduce((total, question) => {
-      const response = 18 * lineCount(question.prompt, width * 1.1) + 19 * lineCount(question.answer, width * 1.1)
+      const response = 18 * lineCount(question.prompt, width * 1.1) +
+        (question.figure?.correctionSrc ? 0 : 19 * lineCount(question.answer, width * 1.1))
       const format = question.kind === 'calcul' ? (a5 ? 97 : 154) + 19 * Math.max(0, lineCount(question.calculation, width) - 2)
         : question.kind === 'choix' ? 24 + 14 * Math.max(0, ...question.options.map((option) => lineCount(option, width * .27) - 1)) : 0
-      return total + (6 + response + format + (question.points !== undefined ? 15 : 0)) * scale
+      const figure = question.figure ? (a5 ? 160 : 210) + lineCount(question.figure.caption, width) * 16 : 0
+      return total + (6 + response + format + figure + (question.points !== undefined ? 15 : 0)) * scale
     }, 0)
-    return imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight) + questions + 22 * scale
+    const support = table.supportOnce && item.logistiqueSubquestionOffset ? 24 * scale :
+      imageHeight + prompt * 0.85 + (chart ? chartHeight : tableHeight)
+    return support + questions + 22 * scale
   }
   if (isWrittenProblem(item)) {
     // Même un énoncé court conserve la grille, le trait et leurs espacements.
@@ -311,7 +315,8 @@ export function splitLogistiquePages(
         let start = 0
         for (let end = 2; end <= questions.length; end++) {
           const available = start === 0 ? limit : a5 ? limit + (mixed ? 90 : 40) : budget(1) - 55
-          if (height({ ...item, logistiqueTable: { ...table, questions: questions.slice(start, end) } }, a5, scale) <= available) continue
+          if (height({ ...item, logistiqueSubquestionOffset: start,
+            logistiqueTable: { ...table, questions: questions.slice(start, end) } }, a5, scale) <= available) continue
           fragments.push({ item, sourceIndex, subquestionRange: { start, end: end - 1 }, isLast: false })
           start = end - 1
         }
@@ -379,7 +384,8 @@ export function splitLogistiquePages(
         : subquestionRange && item.logistiqueTable ? { ...item,
           logistiqueTable: item.logistiqueTable.presentation === 'processus-a-completer'
             ? { ...item.logistiqueTable, rows: item.logistiqueTable.rows.slice(subquestionRange.start, subquestionRange.end) }
-            : { ...item.logistiqueTable, questions: item.logistiqueTable.questions?.slice(subquestionRange.start, subquestionRange.end) } }
+            : { ...item.logistiqueTable, questions: item.logistiqueTable.questions?.slice(subquestionRange.start, subquestionRange.end) },
+          logistiqueSubquestionOffset: subquestionRange.start }
         : detachedNarratives.has(sourceIndex) ? { ...item, logistiqueNarrative: undefined } : item
       const base = height(printable, a5, a5 && item.logistiqueTable?.questions ? Math.min(fontScale, 1.125) : fontScale)
       if (!evaluation || item.layout === 'theory' || item.noPoints) return base

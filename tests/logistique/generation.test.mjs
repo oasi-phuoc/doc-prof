@@ -838,7 +838,7 @@ test('les deux présentations des textes à trous gardent le même tirage et la 
       const without = generateLogistique({ ...page, logistiqueGapMode: 'sans-liste' }, 27)
       const withWords = { ...page, logistiqueGapMode: 'avec-liste' }
       const withList = generateLogistique(withWords, 27)
-      assert.equal(withList.bankQuestionCap, 3)
+      assert.equal(withList.bankQuestionCap, code === '105' ? 4 : 3)
       const keys = (result) => result.items.map(({ logistiqueSource, prompt, logistiqueGaps }) =>
         [logistiqueSource.id, prompt, logistiqueGaps.answers])
       assert.deepEqual(keys(withList), keys(without))
@@ -1031,7 +1031,8 @@ test('les réponses simples, les listes numérotées et les QCM tirent les unit�
     assert(course?.blocks.some((block) => block.kind === 'heading' && block.text === unit.theorySection), unit.id)
     for (const diploma of unit.approvedFor) {
       const presentation = unit.options ? 'qcm' : 'lignes-numerotees'
-      const page = { ...config(diploma, unit.module, 'verification'), logistiquePresentation: presentation }
+      const page = { ...config(diploma, unit.module, 'verification'), logistiquePresentation: presentation,
+        logistiqueBankRevision: 'logistique-fondations-chapitres-illustres-v078' }
       const result = generateLogistique(page, 37)
       assert.equal(result.bankQuestionCap, 1)
       assert.equal(result.items[0].logistiqueSource.id, unit.id)
@@ -1899,6 +1900,49 @@ test('les nouvelles photos de fondations sont individuelles et ancrées sans mod
       }
     }
   }
+})
+
+test('la banque historique propose les versions AFP et CFC et conserve les cas en un seul tirage', () => {
+  const prior = 'logistique-fondations-chapitres-illustres-v078'
+  const previous = logistiquePublications.find(({ revision }) => revision === prior)
+  const imported = currentLogistiquePublication.units.filter(({ revision }) => revision === 'ancienne-banque-v079')
+  const ids = new Set(previous.units.map(({ id }) => id))
+  assert(imported.length > 60)
+  assert(imported.every(({ id }) => !ids.has(id)))
+  for (const entry of imported) {
+    for (const diploma of entry.approvedFor) {
+      const page = config(diploma, entry.module, entry.kind)
+      const type = catalog.logistiqueType(page.exerciseType)
+      assert(type, entry.id)
+      const presentation = entry.table?.presentation ??
+        (entry.gaps ? 'sans-liste' : entry.choice?.kind === 'multiple' ? 'qcm-multiple' :
+          entry.options ? 'qcm' : entry.numberedAnswers ? 'lignes-numerotees' : undefined)
+      const current = logistiqueQuestionItems(type, [entry.module], undefined, presentation)
+      const item = current.find(({ logistiqueSource }) => logistiqueSource.id === entry.id)
+      assert.equal(item?.prompt, entry.wording[diploma === 'AFP' ? 'falc' : 'normal'], entry.id)
+      assert(!logistiqueQuestionItems(type, [entry.module], prior, presentation).some(({ logistiqueSource }) => logistiqueSource.id === entry.id))
+      if (!entry.table?.questions) continue
+      assert.equal(item.logistiqueTable.questions.length, entry.table.questions.length)
+      assert(validLogistiqueExerciseTable(item.logistiqueTable))
+      assert.deepEqual(item.logistiqueTable.questions.map(({ prompt }) => prompt),
+        entry.table.questions.map(({ wording }) => wording[diploma === 'AFP' ? 'falc' : 'normal']))
+      const [saved] = freezeLogistiquePages([{ ...page, logistiquePresentation: 'cas-mixte', libreItems: [item] }])
+      assert(validLogistiquePages([JSON.parse(JSON.stringify(saved))]), entry.id)
+      for (const question of item.logistiqueTable.questions) {
+        if (!question.figure) continue
+        assert(existsSync(root + '/public' + question.figure.src))
+        if (question.figure.correctionSrc) assert(existsSync(root + '/public' + question.figure.correctionSrc))
+      }
+    }
+  }
+  for (const [code, count] of [['408', 5], ['603', 12], ['604', 15]]) {
+    const unit = imported.find(({ module, kind }) => module === code && kind === 'situation')
+    assert.equal(unit?.table.questions.length, count, code)
+  }
+  const calc = (id) => imported.find((entry) => entry.id.includes(`pdf-${id}-`))
+  assert.equal(calc('0035').answer, 'CHF 86,25')
+  assert.match(calc('0038').answer, /466,67 %/)
+  assert.match(calc('0040').answer, /CHF 121,34/)
 })
 
 test('les paragraphes continuent à habiller la même photo jusqu’au saut de page explicite', () => {

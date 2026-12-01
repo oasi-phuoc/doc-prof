@@ -690,23 +690,35 @@ export function StackedPrompt({ item, mode, showHelp = false }: { item: MathItem
   if (item.logistiqueTable) {
     const questions = item.logistiqueTable.questions
     const offset = item.logistiqueSubquestionOffset ?? 0
+    const continuation = item.logistiqueTable.supportOnce && offset > 0
     return (
       <div className={`prompt-stack${questions ? ' logistique-document-exercise' : ''}${item.logistiqueTable.presentation === 'cas-mixte' ? ' logistique-mixed-case' : ''}`}>
-        <LogistiqueIllustratedPrompt item={item} mode={mode}>
-          <p className="prompt-stack-text">{prompt}</p>
-        </LogistiqueIllustratedPrompt>
-        <LogistiqueTableView table={item.logistiqueTable} mode={mode} offset={offset} />
+        {continuation ? <p className="prompt-stack-text">{item.logistiqueTable.title}</p> : <>
+          <LogistiqueIllustratedPrompt item={item} mode={mode}>
+            <p className="prompt-stack-text">{prompt}</p>
+          </LogistiqueIllustratedPrompt>
+          <LogistiqueTableView table={item.logistiqueTable} mode={mode} offset={offset} />
+        </>}
         {questions ? <ol type="a" start={offset + 1} className="logistique-document-questions">
           {questions.map((question, index) => {
             const part: MathItem = { layout: 'text', prompt: question.prompt, answer: question.answer,
               logistiqueSource: item.logistiqueSource, logistiqueLocalModule: item.logistiqueLocalModule }
+            const correctionFigure = show ? question.figure?.correctionSrc : undefined
+            const figure = question.figure && <figure className="logistique-question-image logistique-document-figure"
+              data-logistique-correction={correctionFigure ? true : undefined}>
+              <WorksheetImage editable={false} applyOverrides={false}
+                src={import.meta.env.BASE_URL + (correctionFigure ?? question.figure.src).slice(1)}
+                alt={correctionFigure ? question.answer : question.figure.alt} />
+              {question.figure.caption && <figcaption>{question.figure.caption}</figcaption>}
+            </figure>
             return <li key={index}>
               {question.points !== undefined && <small className="logistique-subquestion-points">{formatPointsLabel(question.points)}</small>}
-              {question.kind === 'choix' ? <SelectPillsRow item={{ ...part, layout: 'select', options: question.options }} mode={mode} />
-                : question.kind === 'calcul' ? <ProblemBlock item={{ ...part, calcAnswer: question.calculation }} mode={mode} />
+              {question.kind === 'choix' ? <>{figure}<SelectPillsRow item={{ ...part, layout: 'select', options: question.options }} mode={mode} /></>
+                : question.kind === 'calcul' ? <>{figure}<ProblemBlock item={{ ...part, calcAnswer: question.calculation }} mode={mode} /></>
                 : <>
                   <p>{question.prompt}</p>
-                  <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? question.answer : '\u00a0'}</span>
+                  {figure}
+                  {!question.figure?.correctionSrc && <span className={`answer-line-field${show ? ' filled' : ''}`}>{show ? question.answer : '\u00a0'}</span>}
                 </>}
             </li>
           })}

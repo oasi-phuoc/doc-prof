@@ -2159,6 +2159,11 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .logistique-question-image figcaption{margin-top:4px;font-size:.78em;line-height:1.22;overflow-wrap:anywhere}
 .a5-half .logistique-question-image{margin-block:0 2px;padding:.8mm}
 .a5-half .logistique-question-image img{max-height:62px}
+.logistique-document-figure{width:360px}
+.logistique-document-figure img{height:auto;max-height:195px}
+.a5-half .logistique-document-figure{width:300px}
+.a5-half .logistique-document-figure img{max-height:145px}
+.logistique-document-figure + .answer-line-field.filled{white-space:pre-line}
 .mode-toggle-block>b,.custom-header-form>b{font-size:calc(13px * var(--app-font-scale, 1))}
 .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:#f4f2ef}
 .mode-toggle button{border:0;border-radius:9px;padding:10px 8px;background:transparent;color:var(--muted);font-size:calc(13px * var(--app-font-scale, 1));font-weight:700}

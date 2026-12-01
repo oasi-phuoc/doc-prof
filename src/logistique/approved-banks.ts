@@ -330,6 +330,8 @@ import { relationTeamPromptReview } from './banks/relation-et-equipe-formulation
 import { marketCommunicationPromptReview } from './banks/marche-marketing-communication-formulations-v076'
 import { salesSupportPromptReview, salesSupportQuestionReview } from './banks/avant-vente-vente-sav-formulations-v077'
 import { illustrateFoundationChapters } from './banks/fondations-chapitres-illustres-v078'
+import { ancienneBanqueQuestions } from './banks/ancienne-banque-questions-v079'
+import { ancienneBanqueCas } from './banks/ancienne-banque-cas-v079'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1047,6 +1049,11 @@ const illustratedFoundationChaptersPublication: LogistiquePublication = {
   units: illustrateFoundationChapters(clearSalesSupportWordingPublication.units),
 }
 
+const ancienneBanquePublication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v079',
+  units: [...illustratedFoundationChaptersPublication.units, ...ancienneBanqueQuestions, ...ancienneBanqueCas],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1205,6 +1212,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   clearMarketCommunicationWordingPublication,
   clearSalesSupportWordingPublication,
   illustratedFoundationChaptersPublication,
+  ancienneBanquePublication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

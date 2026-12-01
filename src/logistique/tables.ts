@@ -5,7 +5,16 @@ export type LogistiqueTablePresentation =
   | 'lire-document' | 'corriger-erreurs' | 'justifier-decision' | 'frise-chronologique' | 'cas-mixte' | 'processus-a-completer'
   | 'lire-graphique' | 'completer-graphique'
 export type LogistiqueTableCell = string | { answer: string }
-export type LogistiqueDocumentQuestion = { prompt: string; answer: string; points?: number; wording?: LogistiqueWording } & (
+type LogistiqueDocumentFigure = { src: string; alt: string; caption: string; correctionSrc?: string }
+const documentFigurePath = /^\/assets\/logistique\/\d{3}\/\d{3}\/commun\/[a-z0-9-]+-schema-v\d+\.webp$/
+
+export type LogistiqueDocumentQuestion = {
+  prompt: string
+  answer: string
+  points?: number
+  wording?: LogistiqueWording
+  figure?: LogistiqueDocumentFigure
+} & (
   | { kind?: 'redaction' }
   | { kind: 'choix'; options: string[] }
   | { kind: 'calcul'; calculation: string }
@@ -17,6 +26,7 @@ export type LogistiqueExerciseTable = {
   rows: LogistiqueTableCell[][]
   title?: string
   questions?: LogistiqueDocumentQuestion[]
+  supportOnce?: true
 }
 
 export function isLogistiqueTablePresentation(value: unknown): value is LogistiqueTablePresentation {
@@ -38,11 +48,22 @@ export function logistiqueCasePoints(table?: LogistiqueExerciseTable): number | 
   return table?.presentation === 'cas-mixte' ? table.questions?.reduce((total, question) => total + (question.points ?? 0), 0) : undefined
 }
 
+export function logistiqueDocumentQuestionLimit(presentation: LogistiqueTablePresentation): number {
+  return presentation === 'cas-mixte' ? 16 : 8
+}
+
 function isLogistiqueDocumentQuestion(value: unknown, mixed: boolean): value is LogistiqueDocumentQuestion {
   if (!value || typeof value !== 'object') return false
   const question = value as LogistiqueDocumentQuestion
   if (typeof question.prompt !== 'string' || !question.prompt.trim() || typeof question.answer !== 'string' || !question.answer.trim()) return false
   if (question.wording !== undefined && !validLogistiqueWording(question.wording)) return false
+  const figure = question.figure
+  if (figure !== undefined && (!figure || typeof figure.src !== 'string' ||
+    !documentFigurePath.test(figure.src) ||
+    (figure.correctionSrc !== undefined && (typeof figure.correctionSrc !== 'string' ||
+      !documentFigurePath.test(figure.correctionSrc) || figure.correctionSrc === figure.src)) ||
+    typeof figure.alt !== 'string' || !figure.alt.trim() || figure.alt.length > 180 ||
+    typeof figure.caption !== 'string' || figure.caption.length > 160)) return false
   if (!mixed) return question.kind === undefined && question.points === undefined
   if (typeof question.points !== 'number' || question.points < 0.5 || question.points > 20 || !Number.isInteger(question.points * 2)) return false
   if (question.kind === 'choix') {
@@ -61,8 +82,9 @@ function isLogistiqueTableCell(value: unknown): value is LogistiqueTableCell {
 
 export function validLogistiqueExerciseTable(value: unknown): value is LogistiqueExerciseTable {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
-  const { presentation, headers, rows, title, questions } = value as Partial<LogistiqueExerciseTable>
+  const { presentation, headers, rows, title, questions, supportOnce } = value as Partial<LogistiqueExerciseTable>
   if (!isLogistiqueTablePresentation(presentation) ||
+      (supportOnce !== undefined && (supportOnce !== true || presentation !== 'cas-mixte')) ||
       !Array.isArray(headers) || headers.length < 2 || !headers.every((entry) => typeof entry === 'string' && entry.trim()) ||
       !Array.isArray(rows) || !rows.length ||
       !rows.every((row) => Array.isArray(row) && row.length === headers.length && row.every(isLogistiqueTableCell))) {
@@ -77,7 +99,7 @@ export function validLogistiqueExerciseTable(value: unknown): value is Logistiqu
   if (isLogistiqueDocumentPresentation(presentation)) {
     const mixed = presentation === 'cas-mixte'
     return typeof title === 'string' && Boolean(title.trim()) && rows.every((row) => row.every((cell) => typeof cell === 'string')) &&
-      Array.isArray(questions) && questions.length >= 3 && questions.length <= 8 && questions.every((question) =>
+      Array.isArray(questions) && questions.length >= 3 && questions.length <= logistiqueDocumentQuestionLimit(presentation) && questions.every((question) =>
         isLogistiqueDocumentQuestion(question, mixed)) &&
       (!mixed || new Set(questions.map(({ kind }) => kind ?? 'redaction')).size >= 2)
   }
