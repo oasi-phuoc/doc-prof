@@ -32,7 +32,7 @@ Pour **Symétrie à compléter**, le bouton **Télécharger le modèle élève (
 
 **Voir le geste en vidéo** apparaît lorsqu’une démonstration est disponible pour la fiche. Elle montre le matériel et les gestes dans l’ordre, avec une piste de sous-titres en français. Le lecteur permet de mettre en pause et de télécharger le fichier MP4. En mode Libre, la démonstration suit les étapes de la fiche d’origine.
 
-Les trois premières démonstrations sont des animations 3D originales. Chaque geste est montré en cours de réalisation.
+Les trois premières démonstrations sont des animations originales au rendu peint semi-réaliste, inspiré des illustrations TCF. La lumière douce et les textures aident à distinguer les doigts, le papier et les outils pendant chaque geste.
 
 - Les doigts rabattent le papier et appuient le long du pli. [Tête de chien en origami](../../public/lib/videos/acm/tete-de-chien-en-origami.mp4)
 - Le pinceau trace la branche, puis le coton-tige dépose les fleurs. [Branche en fleurs au coton-tige](../../public/lib/videos/acm/branche-en-fleurs-au-coton-tige.mp4)
