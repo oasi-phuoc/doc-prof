@@ -2076,3 +2076,13 @@ test('le lot v081 conserve les onze étapes de formation et les données de calc
   assert.match(lookup('0464').answer, /3 318 081,20/)
   assert.match(lookup('0472').answer, /riz.*sucre.*blé panifiable/)
 })
+
+test('le lot v082 distingue les sites postaux, ferroviaires et aéroportuaires et utilise une carte par exercice', () => {
+  const units = validateHistoricalLot('v081', 'v082', 57)
+  const maps = units.filter(({ photoTask }) => photoTask?.image.src.includes('-carte-'))
+  assert.equal(new Set(maps.map(({ photoTask }) => photoTask.image.src)).size, 4)
+  const lookup = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.match(lookup('0502').answer, /Bâle-Mulhouse se trouve en France/)
+  assert.match(lookup('0534').answer, /dernier entré, premier sorti/)
+  assert.match(lookup('0556').answer, /même couloir/)
+})

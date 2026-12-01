@@ -2160,6 +2160,7 @@ html.is-margin-symmetric .print-only-sheets .worksheet-sheet.sheet-even .draft-g
 .logistique-question-image figcaption{margin-top:4px;font-size:.78em;line-height:1.22;overflow-wrap:anywhere}
 .a5-half .logistique-question-image{margin-block:0 2px;padding:.8mm}
 .a5-half .logistique-question-image img{max-height:62px}
+.a5-half .logistique-illustrated-prompt.is-avant .logistique-question-image img{max-height:99px}
 .logistique-document-figure{width:360px}
 .logistique-document-figure img{height:auto;max-height:195px}
 .a5-half .logistique-document-figure{width:300px}
