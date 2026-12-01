@@ -355,6 +355,7 @@ import { ancienneBanqueVaseV087 } from './banks/ancienne-banque-cas-v087'
 import { ancienneBanqueEmballageV087 } from './banks/ancienne-banque-emballage-v087'
 import { ancienneBanqueEmballageV088 } from './banks/ancienne-banque-emballage-v088'
 import { ancienneBanqueContenantsV089, ancienneBanqueDispoboxV089 } from './banks/ancienne-banque-contenants-v089'
+import { ancienneBanqueMarquagesV090 } from './banks/ancienne-banque-marquages-v090'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1129,7 +1130,7 @@ const ancienneBanqueV088Publication: LogistiquePublication = {
   units: [...ancienneBanqueV087Publication.units, ...ancienneBanqueEmballageV088],
 }
 
-const theorieBacs602 = photoDistribution602.map((unit): LogistiqueUnit => ({
+const theorieBacs602 = photoDistribution602.map((unit): Extract<LogistiqueUnit, { kind: 'theorie' }> => ({
   ...unit, revision: '602-v005',
   blocks: unit.blocks.map((block) => block.kind === 'paragraph' && block.text.startsWith('{g}Restrictions plastique')
     ? { ...block, text: '{g}Bacs en plastique :{/g} vérifiez la compatibilité du fond avec le convoyeur. Pour un contact avec des aliments, vérifiez l’aptitude et les conditions d’utilisation du bac. La ventilation dépend du produit et du trajet. Contrôlez les retours des bacs réutilisables.' }
@@ -1138,6 +1139,17 @@ const theorieBacs602 = photoDistribution602.map((unit): LogistiqueUnit => ({
 
 const ancienneBanqueV089Publication = reviewedIllustrationPublication(ancienneBanqueV088Publication, 'logistique-ancienne-banque-v089', [
   ...theorieBacs602, ...ancienneBanqueContenantsV089, ancienneBanqueDispoboxV089,
+])
+
+const theorieMarquages602 = theorieBacs602.map((unit): LogistiqueUnit => ({
+  ...unit, revision: '602-v006',
+  blocks: unit.blocks.map((block) => block.kind === 'paragraph' && block.text.startsWith('Symboles de sensibilité')
+    ? { ...block, text: 'La norme {g}ISO 780:2015{/g} décrit les symboles de manutention et de stockage des colis de distribution. {g}DIN EN ISO 780{/g} est la référence de son adoption allemande.' }
+    : block),
+}))
+
+const ancienneBanqueV090Publication = reviewedIllustrationPublication(ancienneBanqueV089Publication, 'logistique-ancienne-banque-v090', [
+  ...theorieMarquages602, ...ancienneBanqueMarquagesV090,
 ])
 
 export const logistiquePublications: readonly LogistiquePublication[] = [
@@ -1309,6 +1321,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV087Publication,
   ancienneBanqueV088Publication,
   ancienneBanqueV089Publication,
+  ancienneBanqueV090Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!

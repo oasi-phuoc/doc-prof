@@ -2191,3 +2191,16 @@ test('le lot v089 vérifie le plan de palette et le circuit de réemploi des bac
   const theory = logistiquePublications.at(-1).units.find(({ id }) => id === 'log-602-theorie-source')
   assert(theory.blocks.some(({ text }) => text?.includes('La ventilation dépend du produit et du trajet.')))
 })
+
+test('le lot v090 distingue les inscriptions trilingues et la norme de marquage', () => {
+  const units = validateHistoricalLot('v089', 'v090', 24)
+  const source = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  const { rows } = source('1002').table
+  assert.equal(rows.length, 8)
+  assert(rows.every((row) => row.filter((cell) => typeof cell !== 'string').length === 1))
+  assert.deepEqual(rows[0], [{ answer: 'Zerbrechlich' }, 'Fragile', 'Fragile'])
+  assert.match(source('1023').answer, /^Verre\./)
+  assert.match(source('0978').answer, /International Organization for Standardization/)
+  const theory = currentLogistiquePublication.units.find(({ id }) => id === 'log-602-theorie-source')
+  assert(theory.blocks.some(({ text }) => text?.includes('ISO 780:2015')))
+})
