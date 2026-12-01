@@ -171,6 +171,21 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-pharmacie-conseil-09` · A2 | Comprendre une information du comptoir | Une personne et une pharmacienne regardent ensemble une petite notice. La personne montre un passage | Demandez le sens d’un mot puis reformulez l’information donnée dans le jeu. | — |
 | `ss-po-pharmacie-conseil-10` · A2 | Distinguer conseil et orientation | Une personne approche du comptoir avec un carnet et un téléphone. Le pharmacien l’écoute | Décrivez ce qui a changé et demandez à quel professionnel vous adresser. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-pharmacie-conseil-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Demander conseil pour la gorge · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-04.webp) |
+| Expliquer un rhume · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-04.webp) |
+| Demander où trouver un thermomètre · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-04.webp) |
+| Poser une question pour un proche · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-04.webp) |
+| Demander de répéter · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-04.webp) |
+| Demander conseil pour un bébé · A2 | [1](../../public/lib/images/tcf/po/a2/pharmacie.webp) |
+| Décrire deux symptômes différents · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-conseil-07.webp) |
+| Signaler une allergie connue du rôle · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-conseil-08.webp) |
+| Comprendre une information du comptoir · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-conseil-09.webp) |
+| Distinguer conseil et orientation · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-conseil-10.webp) |
+
 <a id="pharmacie-ordonnance"></a>
 
 ## À la pharmacie, venir avec une ordonnance

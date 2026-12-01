@@ -1,0 +1,312 @@
+{
+  "lot": "pharmacie-conseil",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/sante/po/a1/ss-po-accueil-01-02.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-pharmacie-conseil-01",
+      "niveau": "A1",
+      "titre": "Demander conseil pour la gorge",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-01.webp",
+          "alt": "Un adulte entre dans la pharmacie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a762bfa6d1340f46aa7df2c7c884db62cf2b2fd877ffd72a92dbfa92965ea554"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-02.webp",
+          "alt": "Il indique sa gorge au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e4d1a1f3f5c42d9fa35c3725e11a1b771ef48ba98890f56988a2fe70e5e971b"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-03.webp",
+          "alt": "Le pharmacien lui pose une question.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e0b201457e5b3b239f7349c8f0636f0897d8cf633ac5416be62b9330b67e0a0d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-01-04.webp",
+          "alt": "L’adulte écoute et remercie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "430c6bcbc90a3c94eda8c68208d7cc5683fa9814d765e3a177bb6f48026df68b"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-02",
+      "niveau": "A1",
+      "titre": "Expliquer un rhume",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-01.webp",
+          "alt": "Une cliente arrive avec un paquet de mouchoirs.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5bba10fd93e859a6fa4d84841f7d9cb223228084b7bf216e4d9a48032e92e092"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-02.webp",
+          "alt": "Elle parle avec la pharmacienne.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "be57bb13fcb4b61716dde01727d51298ca2040b584a6eeb1342990362be71d79"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-03.webp",
+          "alt": "La pharmacienne demande depuis quand.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cd90bba43a7bba49c0fce21687ad4eae4c7b5a0b872a619b9ffbae805cb66ab2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-02-04.webp",
+          "alt": "La cliente répond en montrant le jour sur sa carte de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f99391f82a106c462bc5c057229de5cf600fc4fbf7f72187f8b68f42fa23af39"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-03",
+      "niveau": "A1",
+      "titre": "Demander où trouver un thermomètre",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-01.webp",
+          "alt": "Un usager regarde des rayons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d3f83f1ed93b4c2177dc1e03af00968aaebff0f5b6ca8fd254ad8e9ae6e930eb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-02.webp",
+          "alt": "Il aborde l’employée au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "72a49743e96d39998695ac29eeb888e76b5dc2d1ceced02a9c75b332bea4752b"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-03.webp",
+          "alt": "Elle montre l’étagère d’accessoires.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6267fadd4a7c515a394a87f77f8bdbca1dc0c4c7531366b9743497642c5befd9"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-03-04.webp",
+          "alt": "Il tient un thermomètre emballé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4e579ff2336ef13d136d433c53563157fea6f337d192550b093bf89e94496d4a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-04",
+      "niveau": "A1",
+      "titre": "Poser une question pour un proche",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-01.webp",
+          "alt": "Un adulte se présente au comptoir avec un carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "13dd105a6b44487407043a5b18c3fd7126cf441196785d89886e465dec1a0d10"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-02.webp",
+          "alt": "Il montre une note de sa carte de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d348eec0fa17ef7017c6276d67ebe082aa21de7a6b48291fd60564ca9dc8faad"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-03.webp",
+          "alt": "Le pharmacien lui demande pour qui c’est.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7825d7306e6733c0c9658716fa0f8c3b942c8255c62fb64985d5b7f8392c6726"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-04-04.webp",
+          "alt": "Il répond en désignant son proche à côté de lui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6926dc470e7c8afa20ab7193c6aa5392daf7193c7d18f174d7fd17ba07985bcc"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-05",
+      "niveau": "A1",
+      "titre": "Demander de répéter",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-01.webp",
+          "alt": "Une femme parle au comptoir en tenant un mouchoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f2c7879a4d179d64df654f5fc5ebc46b4fc7a9fa044d0afc046114fc9efe7263"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-02.webp",
+          "alt": "Le pharmacien lui répond.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9f8fac1c416af565c90985533b4e7819fcf19c46d63a7f35667dd9077788fbde"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-03.webp",
+          "alt": "Elle fait un geste pour lui demander de répéter.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9b470ef8598d28b50436aa903ae4a308f46bc2e7cb31ddc768aa0100fd9a4875"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-conseil-05-04.webp",
+          "alt": "Elle répète le mot qu’elle a compris.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "643583c56a7903587ce83636a69b1582f5e1266dddb5e2824fe412b2a07b1f20"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-06",
+      "niveau": "A2",
+      "titre": "Demander conseil pour un bébé",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a1-a2/po.json",
+        "exercice": "tcf-a1a2-po-img-pharmacie"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a2/pharmacie.webp",
+          "alt": "Au comptoir, un parent porte un bébé. La pharmacienne écoute avec une feuille et une boîte fermée devant elle.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "313cddc43eac68b160cae15d6e9b09af2ffd6958d356ef5b9a600bb8dd72fea5"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-07",
+      "niveau": "A2",
+      "titre": "Décrire deux symptômes différents",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-conseil-07.webp",
+          "alt": "Une patiente indique sa gorge et garde un mouchoir à la main, devant le pharmacien.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "40ddaa6e92e2c8e7c9f173bcabb8d90c4b6066152b2518e3ccbcc863482e59ae"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-08",
+      "niveau": "A2",
+      "titre": "Signaler une allergie connue du rôle",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-conseil-08.webp",
+          "alt": "Un client montre au pharmacien une carte fictive et une boîte fermée sur le comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6e506c4c9e5764152639cfec0854d8607790c6873530795048045f67c3d3c9e6"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-09",
+      "niveau": "A2",
+      "titre": "Comprendre une information du comptoir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-conseil-09.webp",
+          "alt": "Une personne et une pharmacienne regardent ensemble une petite notice. La personne montre un passage.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0a147bc475c112737764dce5fe944b6904891f2ddf83f578c4609c670831b66c"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-conseil-10",
+      "niveau": "A2",
+      "titre": "Distinguer conseil et orientation",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-conseil-10.webp",
+          "alt": "Une personne approche du comptoir avec un carnet et un téléphone. Le pharmacien l’écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8e3efc21d518b8babfe996c5fa1d1de0c948e620bb06f67cc30a69fe48406ffc"
+        }
+      ]
+    }
+  ]
+}
