@@ -135,6 +135,21 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-urgences-09` · A2 | Comprendre le prochain déplacement | Un usager accompagné regarde un plan de l’accueil. L’agent pointe un second comptoir | Demandez où aller ensuite et à qui transmettre la fiche fictive. | — |
 | `ss-po-urgences-10` · A2 | Dire quelle information manque | Un accompagnant cherche une carte dans une pochette ouverte pendant qu’un agent l’écoute | Indiquez ce que vous savez, signalez la donnée qui manque et demandez si vous pouvez la donner plus tard. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-urgences-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Arriver avec le bras en écharpe · A1 | [1](../../public/lib/images/tcf/po/a1/aux-urgences-1.webp) · [2](../../public/lib/images/tcf/po/a1/aux-urgences-2.webp) · [3](../../public/lib/images/tcf/po/a1/aux-urgences-3.webp) · [4](../../public/lib/images/tcf/po/a1/aux-urgences-4.webp) |
+| Douleur à la cheville après une chute · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-urgences-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-urgences-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-urgences-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-urgences-02-04.webp) |
+| Accompagner son frère · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-urgences-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-urgences-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-urgences-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-urgences-03-04.webp) |
+| Demander quel accueil utiliser · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-urgences-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-urgences-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-urgences-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-urgences-04-04.webp) |
+| Redire l’heure de la chute · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-urgences-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-urgences-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-urgences-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-urgences-05-04.webp) |
+| Malaise raconté par un accompagnant · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-urgences-06.webp) |
+| Un poignet douloureux après l’entraînement · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-urgences-07.webp) |
+| Expliquer une gêne qui change · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-urgences-08.webp) |
+| Comprendre le prochain déplacement · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-urgences-09.webp) |
+| Dire quelle information manque · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-urgences-10.webp) |
+
 <a id="pharmacie-conseil"></a>
 
 ## À la pharmacie, demander un conseil

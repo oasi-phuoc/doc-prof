@@ -1,0 +1,312 @@
+{
+  "lot": "urgences",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/sante/po/a1/ss-po-accueil-01-02.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-urgences-01",
+      "niveau": "A1",
+      "titre": "Arriver avec le bras en écharpe",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a0-a1/po.json",
+        "exercice": "tcf-a0a1-po-img-aux-urgences"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a1/aux-urgences-1.webp",
+          "alt": "Un homme au bras en écharpe arrive devant une infirmière.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "934b71e5bb7ac57415af4d41f664b27ffc590d645ccb8919bf8543dc12563c5a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/tcf/po/a1/aux-urgences-2.webp",
+          "alt": "Elle lui pose une question.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "dbd13e14e5d598c82f66f8e04740a55143538adaceb382ce730ece846e991fbf"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/tcf/po/a1/aux-urgences-3.webp",
+          "alt": "Elle écrit sur une feuille.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "f51dcb00bec70244e07a5ffdc1153b19c184b0091088c12c624c2999bb556f40"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/tcf/po/a1/aux-urgences-4.webp",
+          "alt": "Elle lui indique une salle.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "b9961c4af0e4fbb859f54f3d62f905829d0207642bc4a6e2117a8d51448a62fd"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-02",
+      "niveau": "A1",
+      "titre": "Douleur à la cheville après une chute",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-02-01.webp",
+          "alt": "Une personne arrive avec une amie et pose doucement le pied.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "218b0bc74f169281207e194d23f24d40f330ea823fa1e8a685d9ca0de8f651d6"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-02-02.webp",
+          "alt": "Elle indique sa cheville au guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "71063a1c4d75e4d98384faaf85c0f1681809a6ca9f12c8336d4e561bfc99a0ef"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-02-03.webp",
+          "alt": "L’agent lui demande son nom.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b27481ce9bd84ff9a0d0eb092b4e9a43d6c1d8ea5908c459fbeed784deeaf673"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-02-04.webp",
+          "alt": "Il lui montre un siège.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5a21cc7352defe41e0da7f99f7025dbc85e1d56f79d1861ffaeecfd848423160"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-03",
+      "niveau": "A1",
+      "titre": "Accompagner son frère",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-03-01.webp",
+          "alt": "Deux jeunes arrivent à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1cc0118d005326ec99023c79030797d94630c09bee42cdde6e65bc00bb12b47d"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-03-02.webp",
+          "alt": "L’une indique son frère assis.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d37f46d8f1e4db79e77edeef39fb714e07f78c02f43168a29b04488b36f9516d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-03-03.webp",
+          "alt": "Elle donne son nom à l’infirmier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "df5eab3ebbe895be139a7431d0e9ca35cc04090eb839017b95e9d7a901243a2c"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-03-04.webp",
+          "alt": "Elle s’assoit près de lui.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5a9bb349b1ae2ea8b37b8a2452b4e2aeaf097ac01e9f5f23c270ceb195eef48a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-04",
+      "niveau": "A1",
+      "titre": "Demander quel accueil utiliser",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-04-01.webp",
+          "alt": "Une femme s’arrête devant deux couloirs à l’entrée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7d71b1c5e8d816ba2c48604fcdc93dbc44b81ef0573a82e0de51d8cf8776ba12"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-04-02.webp",
+          "alt": "Elle montre son avant-bras tenu contre elle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "47e3a7be71bd5729f0013d0cd37a76995922c346eed5ddb896212047d97adc6d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-04-03.webp",
+          "alt": "Un agent indique le guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "84b900608f96eb87b86693e502749977a7c855288570c450b44daa0b25953280"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-04-04.webp",
+          "alt": "Elle arrive au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ddc5d24232ce5797b758d2d17a5050ea5593dadc58db1ba11fe06ff8af65f492"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-05",
+      "niveau": "A1",
+      "titre": "Redire l’heure de la chute",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-05-01.webp",
+          "alt": "Une personne avec un genou douloureux s’appuie au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a30fcc4e541238bae265c4907773999c17ba9cecdfde38974d4415eb6ebbf792"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-05-02.webp",
+          "alt": "L’infirmier pose une question et montre l’horloge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "955c8922c1f6f3187668bbf5cda4e7cdb10b82edb3118996ddcd273b877559fc"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-05-03.webp",
+          "alt": "La personne indique l’heure sur sa carte de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "300fc4475436fef4b94c9ca6e356659e7f19e57be745ce5a7691d1faadcd1916"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-urgences-05-04.webp",
+          "alt": "L’infirmier note sa réponse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "93317fb49eabbb1f032c8e74f5988082c7a3accfa04549b5e352a070a5f2e783"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-06",
+      "niveau": "A2",
+      "titre": "Malaise raconté par un accompagnant",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-urgences-06.webp",
+          "alt": "Un homme parle à l’infirmière au comptoir à côté d’une amie assise, consciente et calme.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bc6cfa6a6c9f85dadd765333f5fb630e7f11d7a8655bef1b5f0b48c41a497a18"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-07",
+      "niveau": "A2",
+      "titre": "Un poignet douloureux après l’entraînement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-urgences-07.webp",
+          "alt": "Une sportive soutient son poignet au comptoir, le sac d’entraînement au sol.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fa46ebdaa1a450cec37df8f520dd29cdcd20fb83d46e36cf8c2760625cc9de9a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-08",
+      "niveau": "A2",
+      "titre": "Expliquer une gêne qui change",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-urgences-08.webp",
+          "alt": "Une patiente assise désigne le bas de sa jambe. L’infirmier prend des notes au guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "51fe5ca1d12e9ced511a528da80076617373bf9826091e06945cfeb255a63928"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-09",
+      "niveau": "A2",
+      "titre": "Comprendre le prochain déplacement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-urgences-09.webp",
+          "alt": "Un usager accompagné regarde un plan de l’accueil. L’agent pointe un second comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1b03d79c5fe07bd9f435a6e5b6337c6edab4bdd70737439d38173b924a974aaf"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-urgences-10",
+      "niveau": "A2",
+      "titre": "Dire quelle information manque",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-urgences-10.webp",
+          "alt": "Un accompagnant cherche une carte dans une pochette ouverte pendant qu’un agent l’écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9c73eb57289c2975775c0d7cbe50b03f63d0539c4236121a80c1c8fcdb019153"
+        }
+      ]
+    }
+  ]
+}
