@@ -1,0 +1,310 @@
+{
+  "lot": "accueil",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-accueil-01",
+      "niveau": "A1",
+      "titre": "Première inscription au cabinet",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-01-01.webp",
+          "alt": "Une personne arrive avec une pochette.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "679fbecd0b1e9cd463822339555048c9a22c3c09151b0e9f91c71f4af474ebff"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-01-02.webp",
+          "alt": "L’assistante tend une fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5e19fa966d61685b510156e7c42d23d9bb54c289f2f5c54174f36a5dac57411b"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-01-03.webp",
+          "alt": "La personne indique les lignes à remplir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0ea5a203142dcb987bd9627214a718eaa88661afea4ccf4aec55c6a6142fd94e"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-01-04.webp",
+          "alt": "Elle rend la fiche au guichet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d0fa4ea695cf0a9da86cbbe19c0b8da4749146e266f51574e2fe5fa8b3e28973"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-02",
+      "niveau": "A1",
+      "titre": "Épeler son nom",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-02-01.webp",
+          "alt": "Un patient se présente devant un écran tourné vers l’employé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "487ac1f9f64a7905f37435e2708407f7e4547b8a919b8133de7940a392e79fed"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-02-02.webp",
+          "alt": "L’employé incline la tête pour demander de répéter.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "980c0158c222f6cbd1ee40c34dd7c7f704589760dd5c3b8ff8cc3ddbcf0bf3ac"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-02-03.webp",
+          "alt": "Le patient épelle lentement.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "816edc7ead01074927823105c41ca1d2291f0472f3cf8b789b25402f116ecd61"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-02-04.webp",
+          "alt": "L’employé confirme en pointant la fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "19c0f0937db27a8d062510f7b516c1b10608196119f2a72e9cd523162a66dd52"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-03",
+      "niveau": "A1",
+      "titre": "Présenter la carte d’assurance",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-03-01.webp",
+          "alt": "Une femme ouvre son portefeuille à l’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "aa76edb0b2709d3baf8273cf59db64ea9be18cadc90ee25088715f9fc1ebfb19"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-03-02.webp",
+          "alt": "Elle montre une carte sans inscriptions.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8838b73584e3fbc38732d4695545616ebb222bae9afa340894c4a953311133a5"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-03-03.webp",
+          "alt": "L’employée vérifie la carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6ba3645d8418bd1c5efb41d5f45cc2b6154d6bcf8820c295bd4f0ddec183932a"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-03-04.webp",
+          "alt": "La femme la range.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "0850e03aa9eff2dfedbe9e5a6dcf99e1ce6afa9d5f095a5c7acdbec7a4ed74b5"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-04",
+      "niveau": "A1",
+      "titre": "Dire qu’on a rendez-vous",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-04-01.webp",
+          "alt": "Une personne entre dans la salle d’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "39b889c64f31d368add89a5b2a3ef284a3ad10ffeb80f969a2634387316490b3"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-04-02.webp",
+          "alt": "Elle tend une carte de rendez-vous.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f5e1064335b490f5d3824f3fbc1a8c2542b2bacd80f8703a72e4e5e78a4d647"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-04-03.webp",
+          "alt": "La secrétaire montre l’horloge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7f460d24bc1fda7691fbcf33a433600c44cd42df34ad12146ff8e05e6d24f630"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-04-04.webp",
+          "alt": "Elle indique où s’asseoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3a6703200017ba123f4672e3e369e20d761391acf8b4d20a799372fb1bb18d73"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-05",
+      "niveau": "A1",
+      "titre": "Laisser un numéro de téléphone",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-05-01.webp",
+          "alt": "Un homme arrive avec son portable.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9230908a7c602bbe7a2a0af986c1975a4b953bb25253cc834533356c713e4a73"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-05-02.webp",
+          "alt": "L’employé montre le champ du téléphone sur la fiche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9b179ee8bc830844275983a39b131cadcf6b5c1a6db1212c8e4785eb9d8b3510"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-05-03.webp",
+          "alt": "L’homme dicte son numéro de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c80ebc4491af4e02159047da7e3b4e1747e71d49de0bc4faca3701214fd07a37"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-accueil-05-04.webp",
+          "alt": "Il confirme après la lecture de l’employé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e158b3c1164e0d2ebd699c6a4eb5e90091ca04dc8e452745d446f95b650f0665"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-06",
+      "niveau": "A2",
+      "titre": "Corriger une adresse",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-accueil-06.webp",
+          "alt": "Une patiente montre une ligne d’une fiche tournée vers elle. L’assistante tient un stylo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "fe9bf5bd86069b2e6bc0cb92602447680bcec86a40041d40238227349a54d4fa"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-07",
+      "niveau": "A2",
+      "titre": "Arriver avec un peu de retard",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-accueil-07.webp",
+          "alt": "Un usager montre sa montre au guichet. La secrétaire consulte un agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "93f93c5a6c278a3f3582254af14bfb206ab6e04e98ada8a3d393e5096d0d5a30"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-08",
+      "niveau": "A2",
+      "titre": "Distinguer deux rendez-vous",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-accueil-08.webp",
+          "alt": "Au comptoir, un employé pose deux cartes de forme identique devant un homme accompagné d’une proche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "78f5ce934c69e45cd7db809d5e631b548702a10dbf5e8fb2a3d73c5be7185ac3"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-09",
+      "niveau": "A2",
+      "titre": "Demander de l’aide avec le formulaire",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-accueil-09.webp",
+          "alt": "Une étudiante pointe deux cases d’une fiche sur le comptoir. L’employé se tourne vers le document.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4bd640985e086db94d54dbfd87f5dfa7b1d99633051dc23bffa95e0267217c49"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-accueil-10",
+      "niveau": "A2",
+      "titre": "Trouver la bonne salle d’attente",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-accueil-10.webp",
+          "alt": "Une personne montre sa carte de rendez-vous. L’assistante indique deux couloirs distincts sur un plan.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c2ebd54541a8381e0156f9acb2bd516a5e12844a544a2ec8de85ac7452236653"
+        }
+      ]
+    }
+  ]
+}

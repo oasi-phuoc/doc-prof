@@ -99,6 +99,21 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-accueil-09` · A2 | Demander de l’aide avec le formulaire | Une étudiante pointe deux cases d’une fiche sur le comptoir. L’employé se tourne vers le document | Demandez ce que veut dire un champ et reformulez l’explication. | — |
 | `ss-po-accueil-10` · A2 | Trouver la bonne salle d’attente | Une personne montre sa carte de rendez-vous. L’assistante indique deux couloirs distincts sur un plan | Vérifiez le service et reformulez le chemin jusqu’à la salle d’attente. | — |
 
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-accueil-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Première inscription au cabinet · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-accueil-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-accueil-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-accueil-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-accueil-01-04.webp) |
+| Épeler son nom · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-accueil-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-accueil-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-accueil-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-accueil-02-04.webp) |
+| Présenter la carte d’assurance · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-accueil-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-accueil-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-accueil-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-accueil-03-04.webp) |
+| Dire qu’on a rendez-vous · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-accueil-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-accueil-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-accueil-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-accueil-04-04.webp) |
+| Laisser un numéro de téléphone · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-accueil-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-accueil-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-accueil-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-accueil-05-04.webp) |
+| Corriger une adresse · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-accueil-06.webp) |
+| Arriver avec un peu de retard · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-accueil-07.webp) |
+| Distinguer deux rendez-vous · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-accueil-08.webp) |
+| Demander de l’aide avec le formulaire · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-accueil-09.webp) |
+| Trouver la bonne salle d’attente · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-accueil-10.webp) |
+
 <a id="urgences"></a>
 
 ## À l’accueil des urgences
