@@ -1263,7 +1263,7 @@ test('les applications 300 à 600 suivent le cours, le programme du diplôme et 
     assert(validLogistiqueExerciseTable(unit.table), unit.id)
     for (const diploma of ['CFC', 'AFP']) {
       const page = { ...config(diploma, unit.module, unit.kind), logistiquePresentation: unit.table.presentation }
-      const [item] = generateLogistique(page, 20).items
+      const [item] = generateLogistique(page, 20, [unit]).items
       assert.equal(item?.logistiqueSource.id, unit.approvedFor.includes(diploma) ? unit.id : undefined)
       assert.equal(generateLogistique({ ...page, logistiqueBankRevision: 'logistique-graphiques-v018' }, 20).bankQuestionCap, 0)
       if (!item) continue
@@ -2132,4 +2132,17 @@ test('le lot v085 distingue les parcours de préparation et les réseaux de dist
   const page = { ...config('CFC', '604', 'verification'), logistiqueWordingMode: 'falc', logistiquePresentation: 'decrire-photo' }
   const [item] = generateLogistique(page, 43, [get('0731')]).items
   assert.equal(item.prompt, get('0731').wording.falc)
+})
+
+test('le lot v086 distingue les catégories postales et sépare les recettes des coûts de tournée', () => {
+  const units = validateHistoricalLot('v085', 'v086', 82, (code) => code === '604' ? ['CFC'] : ['AFP', 'CFC'])
+  const get = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.match(get('0820').answer, /50 g.*20 kg.*30 kg/)
+  assert.match(get('0807').answer, /22 581,775 millions/)
+  assert.match(get('0830').answer, /8\. Traitement manuel/)
+  const { table } = get('0848')
+  assert.equal(table.supportOnce, true)
+  assert.match(table.questions[0].answer, /60,91/)
+  assert.match(table.questions[1].answer, /5,35.*50/)
+  assert.match(table.questions[2].answer, /50,91.*−CHF 44,65/)
 })
