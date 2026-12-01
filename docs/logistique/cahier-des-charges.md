@@ -93,7 +93,7 @@ Les objectifs, quotas, filtres de difficulté, politique d'accès et découpage 
 
 | ID | Exigence impérative V2.9 — conception des évaluations |
 |---|---|
-| PER-31 | Dans les deux domaines, privilégier la conception d'évaluations dans le générateur existant : sélection mixte (tirage automatique et choix/remplacement manuel), deux formats narratifs (histoire suivie ou questions indépendantes), barème proposé selon Bloom et estimation automatique de la durée. |
+| PER-31 | Dans les deux domaines, privilégier la conception d’évaluations dans le générateur existant avec la sélection mixte, les histoires suivies et questions indépendantes, la classification de Bloom, le barème par critère et l’estimation de la durée. |
 | PER-32 | En mode Histoire, contextualiser les questions dans une trame professionnelle cohérente rédigée en « vous » ; ajuster automatiquement les passages et données dépendantes après toute modification pertinente. Le mode Libre permet de modifier manuellement tous les passages, y compris après une adaptation automatique, et de protéger les modifications. |
 | PER-33 | Réutiliser le système commun de sauvegarde et de modèles de fiches, sans créer de bibliothèque parallèle. Enregistrer soit une évaluation à l'identique, soit une configuration réutilisable permettant un nouveau tirage explicite. |
 | PER-34 | Respecter le cahier des charges de refonte du mode Libre : aperçu actualisé sans bouton Valider, annuler/rétablir, verrouillage, récupération des brouillons, réglages pertinents uniquement. La taille de l'A4, l'identité EPCA de la fiche, les six types de catalogue et le reste de l'interface restent inchangés. |
@@ -394,18 +394,25 @@ Exemple : « Vous commencez votre journée chez EnterSite. Une livraison est att
 
 #### 3.11.3 Barème selon Bloom et difficulté réelle
 
-**EV9-09.** Chaque unité évaluable et sous-question possède un niveau de Bloom validé, un niveau de difficulté distinct, un barème proposé et des critères de correction. Ne pas déduire Bloom uniquement d'un verbe ou du format. Une question difficile AFP demeure dans le programme AFP. Les points augmentent en principe avec les exigences cognitives, mais tiennent aussi compte du nombre de réponses attendues, des étapes de raisonnement, de l'autonomie, des critères observables et du temps de réalisation.
+**EV9-09.** Attribuer à chaque question et sous-question évaluable un niveau de Bloom lors de la relecture des anciennes banques et de la création des nouvelles questions, en AFP et en CFC. Le niveau correspond à l’opération attendue pour réussir la tâche. La difficulté et le barème sont renseignés séparément. Les étapes d’un même cas peuvent relever de niveaux différents.
 
-| Bloom | Exemple de tâche | Fourchette indicative modifiable |
-|---|---|---:|
-| Mémoriser | Nommer une notion | 1–2 pts |
-| Comprendre | Expliquer une différence | 2–3 pts |
-| Appliquer | Résoudre un calcul contextualisé | 3–4 pts |
-| Analyser | Interpréter des écarts | 4–6 pts |
-| Évaluer | Comparer et justifier un choix | 5–8 pts |
-| Créer | Proposer une organisation argumentée | 6–10 pts |
+| Niveau de Bloom | Exemple en logistique |
+|---|---|
+| Mémoriser | Citer les six B ou restituer la définition d’un stock de sécurité. |
+| Comprendre | Expliquer le rôle du stock de sécurité avec ses propres mots. |
+| Appliquer | Calculer le stock disponible à partir des données d’une fiche. |
+| Analyser | Examiner les mouvements de stock pour expliquer l’origine d’un écart. |
+| Évaluer | Choisir un fournisseur à partir de critères donnés et justifier la décision. |
+| Créer | Concevoir un plan de préparation qui répond à plusieurs contraintes. |
 
-Ces fourchettes sont des propositions pédagogiques propres au projet, non une règle de la taxonomie ni du référentiel suisse. Les barèmes existants validés constituent un point de départ. Permettre l'édition par question, sous-question et critère, ainsi que le verrouillage de points. Afficher le total réel et les sous-totaux en direct ; ne pas écraser un barème manuel lors d'un nouveau tirage d'un autre item. Les points partiels doivent s'additionner exactement au maximum annoncé. Si l'enseignant fixe un total cible, proposer une sélection ou une redistribution explicite des seuls points non verrouillés, avec contrôle de faisabilité et de granularité (entiers ou demi-points proposés). Ne pas masquer un écart ni attribuer arbitrairement des points à une consigne non évaluée. L'élève voit les points par question selon les réglages existants ; le corrigé précise le détail des critères et les variantes acceptables.
+| Travail attendu | Barème proposé |
+|---|---|
+| Citer des éléments du cours | **0,5 point par élément correct et distinct.** Par exemple, quatre éléments valent 2 points. Le corrigé indique les variantes acceptables. |
+| Donner une définition | **1 point** pour le sens attendu, avec les formulations équivalentes prévues au corrigé. |
+| Réfléchir et justifier une conclusion ou un choix | **2 points** par défaut, dont 1 point pour la conclusion ou le choix et 1 point pour l’argument pertinent. Adapter les critères à la tâche. |
+| Résoudre un calcul courant | **2 points** par défaut, dont 1 point pour la démarche et le développement et 1 point pour le résultat, avec l’unité et l’arrondi lorsque l’énoncé les demande. Évaluer les deux critères séparément. |
+
+Pour un exercice plus complexe, détailler les éléments, étapes ou critères qui justifient un barème différent. Le corrigé indique les critères, les points partiels et les variantes acceptables. La somme des points partiels correspond exactement au total annoncé. L’élève voit le total par question selon les réglages existants. L’enseignant peut modifier ou verrouiller les points d’une question. Une redistribution vers un total cible s’applique aux points modifiables par demi-point, avec contrôle de faisabilité et de cohérence du corrigé. Les modifications manuelles restent enregistrées lors du remplacement d’un autre item.
 
 #### 3.11.4 Durée et équilibre pédagogique
 
@@ -629,7 +636,7 @@ Prévoir une famille « Restitution des connaissances » dans Vérification des 
 
 Pour une liste, afficher le nombre demandé et une ligne numérotée par élément. Le corrigé indique les éléments attendus, les formulations équivalentes et les points de chaque élément. L’ordre est libre lorsque la consigne porte sur une liste de notions. Un élément correct répété compte une seule fois. En évaluation, le barème total correspond à la somme des points prévus pour les éléments attendus.
 
-La question de référence du module 103 demande de citer les six B de la logistique dans l’ordre de son choix. La fiche élève donne six lignes. Le corrigé attribue un point à chaque élément attendu, sur six points au total. Il retient bonne marchandise, bonne quantité, bonne qualité, bon moment, bon endroit et bon prix, avec « coût adapté au service » comme variante conforme au cours.
+La question de référence du module 103 demande de citer les six B de la logistique dans l’ordre de son choix. Elle relève du niveau « Mémoriser ». La fiche élève donne six lignes. Le corrigé attribue 0,5 point par élément correct et distinct, sur 3 points. Il retient bonne marchandise, bonne quantité, bonne qualité, bon moment, bon endroit et bon prix, avec « coût adapté au service » comme variante conforme au cours.
 
 ### 5.2 bis — Présentations des réponses et textes à compléter (obligatoires)
 
