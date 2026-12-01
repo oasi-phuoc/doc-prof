@@ -3011,7 +3011,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la forme du verbe au subjonctif présent et réécrivez la phrase entière."
+      "correct": "Corrigez la forme du verbe au subjonctif présent et réécrivez la phrase complète."
     },
     "units": [
       {
@@ -4476,7 +4476,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Lisez la situation puis rédigez deux phrases en respectant l’amorce proposée."
+      "open-written": "Lisez la situation.\nÉcrivez deux phrases en respectant l’amorce proposée."
     },
     "units": [
       {
@@ -4644,7 +4644,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un trajet partagé\nLes parents organisent le déplacement de leurs enfants. Ils veulent éviter que les enfants voyagent séparément.",
-        "task": "Rédigez une note au club pour expliquer le souhait des parents. Écrivez deux phrases, dont une au subjonctif présent avec « Les parents veulent que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une note au club pour expliquer le souhait des parents. Écrivez deux phrases, dont une au subjonctif présent avec « Les parents veulent que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Les parents veulent que leurs enfants prennent le bus ensemble. Ils préfèrent un trajet commun pour tout le groupe."
@@ -4764,7 +4764,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un avis personnel\nVous animez une réunion de quartier. Vous voulez entendre l’avis de chaque personne, même si les opinions sont différentes.",
-        "task": "Rédigez une invitation à participer au débat en utilisant l’amorce proposée. Écrivez deux phrases, dont une au subjonctif présent avec « Nous souhaitons que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une invitation à participer au débat en utilisant l’amorce proposée. Écrivez deux phrases, dont une au subjonctif présent avec « Nous souhaitons que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Nous souhaitons que chaque participant dise ce qu’il pense pendant la réunion. Des opinions différentes peuvent enrichir la discussion."
@@ -4924,7 +4924,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un accueil autonome\nPlusieurs bénévoles vont accueillir le public. Les organisateurs veulent que le groupe sache orienter les visiteurs sans aide permanente.",
-        "task": "Rédigez une note destinée aux bénévoles sur l’objectif de leur préparation. Écrivez deux phrases, dont une au subjonctif présent avec « Les organisateurs veulent que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une note destinée aux bénévoles sur l’objectif de leur préparation. Écrivez deux phrases, dont une au subjonctif présent avec « Les organisateurs veulent que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Les organisateurs veulent que vous soyez capables d’orienter les visiteurs. Une visite des lieux aidera tout le monde à se repérer."
@@ -5084,7 +5084,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une indication peu claire\nVous pensez avoir donné une indication simple. Votre partenaire ne la comprend pas et cela vous étonne.",
-        "task": "Exprimez votre étonnement dans un message, puis proposez de reprendre l’explication. Écrivez deux phrases, dont une au subjonctif présent avec « C’est étonnant que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Exprimez votre étonnement dans un message.\nProposez de reprendre l’explication. Écrivez deux phrases, dont une au subjonctif présent avec « C’est étonnant que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "C’est étonnant que tu ne comprennes pas cette indication. Nous pouvons reprendre l’explication avec un exemple."
@@ -5164,7 +5164,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un retour rassurant\nUne personne vous annonce une amélioration de sa santé. Vous lui répondez avec soulagement et lui conseillez de prendre son temps.",
-        "task": "Rédigez une réponse attentive à cette personne. Écrivez deux phrases, dont une au subjonctif présent avec « C’est rassurant que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une réponse attentive à cette personne. Écrivez deux phrases, dont une au subjonctif présent avec « C’est rassurant que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "C’est rassurant que vous alliez mieux aujourd’hui. Prenez encore le temps de vous reposer."
@@ -5324,7 +5324,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une présence appréciée\nUn ami vient régulièrement à l’atelier de lecture. Vous appréciez sa présence et les échanges en petit groupe.",
-        "task": "Rédigez un message amical pour exprimer ce plaisir. Écrivez deux phrases, dont une au subjonctif présent avec « C’est agréable que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez un message amical pour exprimer ce plaisir. Écrivez deux phrases, dont une au subjonctif présent avec « C’est agréable que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "C’est agréable que tu viennes à l’atelier de lecture. Les échanges sont plus riches à plusieurs."
@@ -5364,7 +5364,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un formulaire à reprendre\nUne erreur oblige le destinataire à remplir de nouveau un formulaire. Vous regrettez ce travail supplémentaire.",
-        "task": "Rédigez un court message d’excuse au destinataire. Écrivez deux phrases, dont une au subjonctif présent avec « Je regrette que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez un court message d’excuse au destinataire. Écrivez deux phrases, dont une au subjonctif présent avec « Je regrette que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Je regrette que vous deviez reprendre tout le formulaire. Je vais vérifier les informations avant le prochain envoi."
@@ -5444,7 +5444,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un apprentissage encourageant\nLes apprenants réussissent les activités à leur rythme. Vous souhaitez souligner ce progrès sans comparer les personnes.",
-        "task": "Rédigez une appréciation destinée à l’équipe pédagogique. Écrivez deux phrases, dont une au subjonctif présent avec « Il est encourageant que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une appréciation destinée à l’équipe pédagogique. Écrivez deux phrases, dont une au subjonctif présent avec « Il est encourageant que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il est encourageant que les apprenants réussissent les activités à leur rythme. Chaque personne peut avancer sans être comparée aux autres."
@@ -5484,7 +5484,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une proposition refusée\nLa mairie refuse la proposition de votre association. Votre groupe veut exprimer son regret tout en gardant le dialogue ouvert.",
-        "task": "Rédigez un message collectif qui exprime ce regret. Écrivez deux phrases, dont une au subjonctif présent avec « Nous regrettons que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez un message collectif qui exprime ce regret. Écrivez deux phrases, dont une au subjonctif présent avec « Nous regrettons que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Nous regrettons que la mairie refuse notre proposition. Nous expliquerons notre projet plus précisément."
@@ -5684,7 +5684,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un travail individuel\nLe professeur veut d’abord observer les démarches personnelles. Les élèves compareront leurs réponses seulement après l’exercice.",
-        "task": "Rédigez une explication destinée aux familles. Écrivez deux phrases, dont une au subjonctif présent avec « Il faut que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une explication destinée aux familles. Écrivez deux phrases, dont une au subjonctif présent avec « Il faut que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il faut que les élèves fassent l’exercice individuellement. Nous pourrons ensuite comparer les démarches."
@@ -5724,7 +5724,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tenir les engagements\nVotre équipe organise un événement avec des bénévoles. Elle doit respecter les engagements pris envers eux.",
-        "task": "Rédigez une note interne sur cette obligation. Écrivez deux phrases, dont une au subjonctif présent avec « Il est essentiel que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une note interne sur cette obligation. Écrivez deux phrases, dont une au subjonctif présent avec « Il est essentiel que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il est essentiel que notre équipe tienne ses engagements envers les bénévoles. La confiance du groupe dépend aussi de notre organisation."
@@ -5804,7 +5804,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un train à prendre\nVous devez quitter une réunion avant sa fin pour rentrer en train. Vous expliquez cette contrainte à votre collègue.",
-        "task": "Rédigez un message pour expliquer cette contrainte. Écrivez deux phrases, dont une au subjonctif présent avec « Il faut que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez un message pour expliquer cette contrainte. Écrivez deux phrases, dont une au subjonctif présent avec « Il faut que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il faut que je prenne le train de dix-sept heures. Je ne pourrai donc pas rester jusqu’à la fin de la réunion."
@@ -5884,7 +5884,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des informations lisibles\nVous préparez un formulaire papier avec un groupe. Les informations doivent pouvoir être lues facilement par le secrétariat.",
-        "task": "Rédigez une consigne adressée au groupe. Écrivez deux phrases, dont une au subjonctif présent avec « Il est préférable que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une consigne adressée au groupe. Écrivez deux phrases, dont une au subjonctif présent avec « Il est préférable que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il est préférable que vous écriviez les informations lisiblement. Le secrétariat pourra ainsi traiter les formulaires sans difficulté."
@@ -6004,7 +6004,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un calendrier trop serré\nLe calendrier du projet semble très serré. Vous exprimez un doute sur la possibilité de tout réaliser avant vendredi.",
-        "task": "Rédigez une remarque pour l’équipe de projet. Écrivez deux phrases, dont une au subjonctif présent avec « Je doute que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une remarque pour l’équipe de projet. Écrivez deux phrases, dont une au subjonctif présent avec « Je doute que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Je doute que ce plan soit réalisable avant vendredi. Nous devons revoir les délais ensemble."
@@ -6124,7 +6124,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une solution discutée\nPlusieurs participants rencontrent des difficultés avec une solution proposée. Vous doutez qu’elle convienne à tout le groupe.",
-        "task": "Rédigez un avis constructif à l’équipe. Écrivez deux phrases, dont une au subjonctif présent avec « Je ne crois pas que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez un avis constructif à l’équipe. Écrivez deux phrases, dont une au subjonctif présent avec « Je ne crois pas que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Je ne crois pas que cette solution convienne à tout le monde. Nous pouvons chercher une autre solution ensemble."
@@ -6244,7 +6244,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La réouverture des inscriptions\nLe calendrier n’a pas été confirmé. Vous estimez peu probable une réouverture des inscriptions cette semaine.",
-        "task": "Rédigez une réponse prudente à une personne intéressée. Écrivez deux phrases, dont une au subjonctif présent avec « Il est peu probable que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une réponse prudente à une personne intéressée. Écrivez deux phrases, dont une au subjonctif présent avec « Il est peu probable que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il est peu probable que les inscriptions rouvrent avant la fin de la semaine. Le calendrier n’a pas encore été confirmé."
@@ -6284,7 +6284,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des compétences à vérifier\nLe CV d’un candidat ne précise pas son expérience avec les logiciels du service. Vous exprimez un doute et proposez une vérification pratique.",
-        "task": "Rédigez une remarque professionnelle fondée sur ces informations. Écrivez deux phrases, dont une au subjonctif présent avec « Je doute que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une remarque professionnelle fondée sur ces informations. Écrivez deux phrases, dont une au subjonctif présent avec « Je doute que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Je doute que ce candidat connaisse tous les logiciels utilisés ici. Un essai pratique pourrait préciser ses compétences."
@@ -6364,7 +6364,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une comparaison délicate\nDeux méthodes donnent des résultats proches. Votre groupe risque de ne pas voir immédiatement la différence.",
-        "task": "Rédigez une remarque à l’animateur de la démonstration. Écrivez deux phrases, dont une au subjonctif présent avec « Il n’est pas évident que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Écrivez une remarque à l’animateur de la démonstration. Écrivez deux phrases, dont une au subjonctif présent avec « Il n’est pas évident que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il n’est pas évident que nous voyions la différence au premier coup d’œil. Un exemple détaillé nous aidera à comparer."
@@ -6564,7 +6564,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La permanence du samedi\nDes habitantes travaillent pendant les heures d’ouverture habituelles. Elles demandent à la commune de garder une permanence le samedi matin.",
-        "task": "Dans le compte rendu de la réunion, indiquez ce que demandent ces habitantes. Écrivez deux phrases, dont une au subjonctif présent avec « Les habitantes demandent que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Dans le compte rendu de la réunion, dites ce que demandent ces habitantes. Écrivez deux phrases, dont une au subjonctif présent avec « Les habitantes demandent que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Les habitantes demandent que la commune maintienne une permanence le samedi matin. Certaines ne peuvent pas venir en semaine."
@@ -6684,7 +6684,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Brancher les deux câbles\nLe matériel doit rester près de la prise fixe. Les deux câbles doivent atteindre la table placée au milieu de la salle.",
-        "task": "Dans une note à l’équipe, indiquez la condition à respecter avant l’installation. Écrivez deux phrases, dont une au subjonctif présent avec « Il est indispensable que ». Ajoutez une explication ou une suite adaptée à la situation.",
+        "task": "Dans une note à l’équipe, donnez la condition à respecter avant l’installation. Écrivez deux phrases, dont une au subjonctif présent avec « Il est indispensable que ». Ajoutez une explication ou une suite adaptée à la situation.",
         "writeLines": 6,
         "answers": [
           "Il est indispensable que ces deux câbles soient assez longs pour atteindre la table. La prise ne peut pas être déplacée."

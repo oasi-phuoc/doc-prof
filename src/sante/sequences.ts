@@ -138,7 +138,7 @@ function sequenceActivities(sequence: Sequence): SanteActivity[] {
 
   if (ce) {
     const id = idFor('ce')
-    const instruction = 'Lisez le document, puis répondez aux questions.'
+    const instruction = 'Lisez le texte. Répondez aux questions.'
     const exercise: TcfCeAnnonce = {
       id: `sante-${id}`, niveau, competence: 'CE', type_exercice: 'annonce', scene: ce.title,
       support: { titre: ce.title, texte: ce.text, image: null },
@@ -149,7 +149,7 @@ function sequenceActivities(sequence: Sequence): SanteActivity[] {
 
   if (co) {
     const id = idFor('co')
-    const instruction = 'Écoutez deux fois le document, puis répondez aux questions.'
+    const instruction = 'Écoutez le message deux fois. Répondez aux questions.'
     const exercise: TcfCoComplet = {
       id: `sante-${id}`, niveau, competence: 'CO', type_exercice: 'complet', scene: co.title,
       support: { audio: `/lib/audio/sante/${co.slug}.mp3`, transcription: co.text },
@@ -196,7 +196,7 @@ const appointmentForm: TcfPeFormulaire = {
   competence: 'PE',
   type_exercice: 'formulaire',
   scene: 'La fiche d’accueil',
-  consigne: 'Inès Yilmaz a rendez-vous jeudi 3 décembre à 10 h. Elle a mal à la main depuis hier. Complétez la fiche pour ce personnage.',
+  consigne: 'Inès Yilmaz a rendez-vous jeudi 3 décembre à 10 h.\nElle a mal à la main depuis hier.\nRemplissez la fiche pour Inès.',
   points: 5,
   questions: [],
   support: {
@@ -206,7 +206,7 @@ const appointmentForm: TcfPeFormulaire = {
       { label: 'Nom', type: 'texte', corrige: 'Yilmaz' },
       { label: 'Date du rendez-vous', type: 'texte', corrige: 'Jeudi 3 décembre' },
       { label: 'Heure du rendez-vous', type: 'texte', corrige: '10 h' },
-      { label: 'Motif de la visite', type: 'texte', corrige: 'Mal à la main depuis hier' },
+      { label: 'Pourquoi Inès vient-elle ?', type: 'texte', corrige: 'Mal à la main depuis hier' },
     ],
   },
 }

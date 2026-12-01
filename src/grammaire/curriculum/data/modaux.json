@@ -1496,7 +1496,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase entière."
+      "order": "Remettez les mots dans l’ordre. Écrivez toute la phrase."
     },
     "units": [
       {
@@ -3756,7 +3756,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant le verbe au présent."
+      "correct": "Corrigez le verbe au présent. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -6890,7 +6890,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la bibliothécaire. Objectif : Demander l’autorisation d’emprunter le roman. Employez un verbe modal au présent. Le partenaire relance : « Quand faut-il le rendre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la bibliothécaire. Objectif : Demander l’autorisation d’emprunter le roman. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quand faut-il le rendre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -6930,7 +6930,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission d’ouvrir la fenêtre. Employez un verbe modal au présent. Le partenaire relance : « Pourquoi ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission d’ouvrir la fenêtre. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Pourquoi ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -6970,7 +6970,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission de téléphoner à vos parents. Employez un verbe modal au présent. Le partenaire relance : « Quel message voulez-vous donner ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission de téléphoner à vos parents. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel message voulez-vous donner ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7010,7 +7010,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne qui sert le repas. Objectif : Exprimer votre choix pour le repas. Employez un verbe modal au présent. Le partenaire relance : « Quels légumes aimez-vous ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne qui sert le repas. Objectif : Exprimer votre choix pour le repas. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quels légumes aimez-vous ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7050,7 +7050,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le responsable de stage. Objectif : Demander si le casque est obligatoire. Employez un verbe modal au présent. Le partenaire relance : « Où peut-on le trouver ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le responsable de stage. Objectif : Demander si le casque est obligatoire. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où peut-on le trouver ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7090,7 +7090,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander l’autorisation de partir cinq minutes plus tôt. Employez un verbe modal au présent. Le partenaire relance : « À quelle heure part le train ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander l’autorisation de partir cinq minutes plus tôt. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « À quelle heure part le train ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7130,7 +7130,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer votre souhait d’activité. Employez un verbe modal au présent. Le partenaire relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer votre souhait d’activité. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « À quelle heure ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7170,7 +7170,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer votre aide pour préparer le gâteau. Employez un verbe modal au présent. Le partenaire relance : « De quoi as-tu besoin ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer votre aide pour préparer le gâteau. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « De quoi as-tu besoin ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7210,7 +7210,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du club. Objectif : Exprimer votre souhait et demander les démarches. Employez un verbe modal au présent. Le partenaire relance : « Quand voulez-vous commencer ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du club. Objectif : Exprimer votre souhait et demander les démarches. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quand voulez-vous commencer ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7250,7 +7250,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un voyageur. Objectif : Demander si vous pouvez vous asseoir. Employez un verbe modal au présent. Le partenaire relance : « Où allez-vous ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un voyageur. Objectif : Demander si vous pouvez vous asseoir. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où allez-vous ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7290,7 +7290,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le secrétariat médical. Objectif : Demander un rendez-vous à partir de seize heures. Employez un verbe modal au présent. Le partenaire relance : « Quel jour êtes-vous libre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le secrétariat médical. Objectif : Demander un rendez-vous à partir de seize heures. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel jour êtes-vous libre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7330,7 +7330,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander s’il faut signer la carte. Employez un verbe modal au présent. Le partenaire relance : « Où faut-il signer ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander s’il faut signer la carte. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où faut-il signer ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7370,7 +7370,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Demander de l’aide pour réparer le vélo. Employez un verbe modal au présent. Le partenaire relance : « Quel est le problème ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Demander de l’aide pour réparer le vélo. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel est le problème ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7410,7 +7410,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer une sortie au musée. Employez un verbe modal au présent. Le partenaire relance : « Comment y aller ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer une sortie au musée. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Comment y aller ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7450,7 +7450,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander si vous devez couper les légumes. Employez un verbe modal au présent. Le partenaire relance : « Quel outil faut-il utiliser ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander si vous devez couper les légumes. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel outil faut-il utiliser ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7490,7 +7490,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander à emprunter son dictionnaire. Employez un verbe modal au présent. Le partenaire relance : « Quel mot cherches-tu ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander à emprunter son dictionnaire. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel mot cherches-tu ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7530,7 +7530,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de les accompagner. Employez un verbe modal au présent. Le partenaire relance : « Par où commencer ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de les accompagner. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Par où commencer ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7570,7 +7570,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le secrétariat de l’école. Objectif : Demander l’autorisation d’utiliser l’imprimante. Employez un verbe modal au présent. Le partenaire relance : « Combien d’exemplaires ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le secrétariat de l’école. Objectif : Demander l’autorisation d’utiliser l’imprimante. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Combien d’exemplaires ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7610,7 +7610,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander qui doit signer le formulaire. Employez un verbe modal au présent. Le partenaire relance : « Quand faut-il le rendre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander qui doit signer le formulaire. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quand faut-il le rendre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7650,7 +7650,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de chanter. Employez un verbe modal au présent. Le partenaire relance : « Quelle chanson ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de chanter. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quelle chanson ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7690,7 +7690,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander s’il faut fermer la porte. Employez un verbe modal au présent. Le partenaire relance : « Et les fenêtres ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander s’il faut fermer la porte. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Et les fenêtres ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7730,7 +7730,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander si vous pouvez acheter le billet aujourd’hui. Employez un verbe modal au présent. Le partenaire relance : « À quelle heure voulez-vous partir ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander si vous pouvez acheter le billet aujourd’hui. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « À quelle heure voulez-vous partir ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7770,7 +7770,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission de prendre une photo. Employez un verbe modal au présent. Le partenaire relance : « Qui prend la photo ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander la permission de prendre une photo. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Qui prend la photo ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7810,7 +7810,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne à la poste. Objectif : Demander s’il faut écrire l’adresse sur le colis. Employez un verbe modal au présent. Le partenaire relance : « Où mettre le nom ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne à la poste. Objectif : Demander s’il faut écrire l’adresse sur le colis. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où mettre le nom ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7850,7 +7850,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait d’aller au lac. Employez un verbe modal au présent. Le partenaire relance : « Avec qui ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait d’aller au lac. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Avec qui ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7890,7 +7890,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander à travailler sur son ordinateur. Employez un verbe modal au présent. Le partenaire relance : « Pendant combien de temps ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander à travailler sur son ordinateur. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Pendant combien de temps ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7930,7 +7930,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le secrétariat. Objectif : Demander si vous pouvez changer l’heure. Employez un verbe modal au présent. Le partenaire relance : « Quel autre jour êtes-vous libre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le secrétariat. Objectif : Demander si vous pouvez changer l’heure. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel autre jour êtes-vous libre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -7970,7 +7970,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander ce qu’il faut apporter. Employez un verbe modal au présent. Le partenaire relance : « Et une serviette ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander ce qu’il faut apporter. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Et une serviette ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8010,7 +8010,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un voisin. Objectif : Proposer votre aide. Employez un verbe modal au présent. Le partenaire relance : « Où faut-il les poser ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un voisin. Objectif : Proposer votre aide. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où faut-il les poser ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8050,7 +8050,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un parent. Objectif : Exprimer votre souhait d’apprendre la guitare. Employez un verbe modal au présent. Le partenaire relance : « Quel jour pour le cours ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un parent. Objectif : Exprimer votre souhait d’apprendre la guitare. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel jour pour le cours ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8090,7 +8090,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander ce que vous devez apporter. Employez un verbe modal au présent. Le partenaire relance : « Pour combien de personnes ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander ce que vous devez apporter. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Pour combien de personnes ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8130,7 +8130,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : une personne à la poste. Objectif : Demander si vous pouvez acheter un timbre. Employez un verbe modal au présent. Le partenaire relance : « Pour quel pays ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : une personne à la poste. Objectif : Demander si vous pouvez acheter un timbre. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Pour quel pays ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8170,7 +8170,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le responsable de stage. Objectif : Demander l’autorisation de faire une pause. Employez un verbe modal au présent. Le partenaire relance : « Combien de temps ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le responsable de stage. Objectif : Demander l’autorisation de faire une pause. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Combien de temps ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8210,7 +8210,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait de voir un film. Employez un verbe modal au présent. Le partenaire relance : « Quel film ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait de voir un film. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel film ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8250,7 +8250,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le responsable de l’atelier. Objectif : Demander s’il faut ranger les outils. Employez un verbe modal au présent. Le partenaire relance : « Où les mettre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le responsable de l’atelier. Objectif : Demander s’il faut ranger les outils. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où les mettre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8290,7 +8290,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil. Objectif : Demander où vous pouvez obtenir le document. Employez un verbe modal au présent. Le partenaire relance : « Quel document apporter ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil. Objectif : Demander où vous pouvez obtenir le document. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel document apporter ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8330,7 +8330,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de planter des fleurs. Employez un verbe modal au présent. Le partenaire relance : « Quelles fleurs ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de planter des fleurs. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quelles fleurs ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8370,7 +8370,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du musée. Objectif : Demander s’il faut laisser le sac au vestiaire. Employez un verbe modal au présent. Le partenaire relance : « Comment le récupérer ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du musée. Objectif : Demander s’il faut laisser le sac au vestiaire. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Comment le récupérer ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8410,7 +8410,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander s’il faut indiquer votre nouvelle adresse. Employez un verbe modal au présent. Le partenaire relance : « Dans quelle case ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne au guichet. Objectif : Demander s’il faut indiquer votre nouvelle adresse. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Dans quelle case ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8450,7 +8450,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Proposer une sortie à vélo. Employez un verbe modal au présent. Le partenaire relance : « Quel trajet ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Proposer une sortie à vélo. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel trajet ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8490,7 +8490,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : une personne à l’arrêt. Objectif : Demander quel bus vous pouvez prendre pour la gare. Employez un verbe modal au présent. Le partenaire relance : « Où faut-il descendre ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : une personne à l’arrêt. Objectif : Demander quel bus vous pouvez prendre pour la gare. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Où faut-il descendre ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8530,7 +8530,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander si vous pouvez travailler avec un camarade. Employez un verbe modal au présent. Le partenaire relance : « Quelle est la difficulté ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander si vous pouvez travailler avec un camarade. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quelle est la difficulté ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8570,7 +8570,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la bibliothécaire. Objectif : Demander s’il faut rendre le livre aujourd’hui. Employez un verbe modal au présent. Le partenaire relance : « Peut-on garder le livre plus longtemps ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la bibliothécaire. Objectif : Demander s’il faut rendre le livre aujourd’hui. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Peut-on garder le livre plus longtemps ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8610,7 +8610,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer d’écrire le message d’information. Employez un verbe modal au présent. Le partenaire relance : « Quelles informations ajouter ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Proposer d’écrire le message d’information. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quelles informations ajouter ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8650,7 +8650,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de participer au dessin. Employez un verbe modal au présent. Le partenaire relance : « Quel matériel apporter ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Exprimer votre souhait de participer au dessin. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quel matériel apporter ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8690,7 +8690,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne qui vous accueille. Objectif : Demander si vous pouvez essayer la veste. Employez un verbe modal au présent. Le partenaire relance : « Quelle taille ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne qui vous accueille. Objectif : Demander si vous pouvez essayer la veste. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Quelle taille ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8730,7 +8730,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander s’il faut laver les verres. Employez un verbe modal au présent. Le partenaire relance : « Qui fait les assiettes ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un camarade. Objectif : Demander s’il faut laver les verres. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Qui fait les assiettes ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8770,7 +8770,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du foyer. Objectif : Demander l’autorisation de charger votre téléphone. Employez un verbe modal au présent. Le partenaire relance : « Avez-vous un chargeur ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : la personne à l’accueil du foyer. Objectif : Demander l’autorisation de charger votre téléphone. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Avez-vous un chargeur ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8810,7 +8810,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait de jouer aux cartes. Employez un verbe modal au présent. Le partenaire relance : « Avec qui ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : un ami. Objectif : Exprimer votre souhait de jouer aux cartes. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « Avec qui ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8850,7 +8850,7 @@
           }
         ],
         "explanation": "Exemple possible, non exclusif. L’enseignant apprécie le sens, la conjugaison et l’adaptation au destinataire ; aucune note automatique.",
-        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander s’il faut attendre devant l’entrée. Employez un verbe modal au présent. Le partenaire relance : « À quelle heure repart-on ? » Répondez-lui.",
+        "task": "Votre partenaire joue le rôle suivant : le professeur. Objectif : Demander s’il faut attendre devant l’entrée. Utilisez un verbe modal au présent. Votre partenaire pose cette question : « À quelle heure repart-on ? » Répondez-lui.",
         "writeLines": 0,
         "source": {
           "path": "src/grammaire/curriculum/data/modaux.json",
@@ -8909,9 +8909,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Quand faut-il le rendre ?",
+          "Quand le rendre ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -8973,7 +8973,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Pourquoi ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9037,7 +9037,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel message voulez-vous donner ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9101,7 +9101,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quels légumes aimez-vous ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9165,9 +9165,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Où peut-on le trouver ?",
+          "Où est-ce qu’on peut le trouver ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -9229,7 +9229,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "À quelle heure part le train ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9293,7 +9293,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "À quelle heure ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9357,7 +9357,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "De quoi as-tu besoin ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9421,7 +9421,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quand voulez-vous commencer ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9485,7 +9485,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Où allez-vous ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9549,7 +9549,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel jour êtes-vous libre ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9613,9 +9613,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Où faut-il signer ?",
+          "Où signer ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -9677,7 +9677,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel est le problème ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9741,7 +9741,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Comment y aller ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9805,9 +9805,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Quel outil faut-il utiliser ?",
+          "Quel outil utiliser ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -9869,7 +9869,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel mot cherches-tu ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9933,7 +9933,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Par où commencer ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -9997,7 +9997,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Combien d’exemplaires ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10061,9 +10061,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Quand faut-il le rendre ?",
+          "Quand le rendre ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -10125,7 +10125,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quelle chanson ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10189,7 +10189,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Et les fenêtres ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10253,7 +10253,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "À quelle heure voulez-vous partir ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10317,7 +10317,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Qui prend la photo ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10381,7 +10381,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Où mettre le nom ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10445,7 +10445,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Avec qui ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10509,7 +10509,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Pendant combien de temps ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10573,7 +10573,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel autre jour êtes-vous libre ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10637,7 +10637,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Et une serviette ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10701,9 +10701,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Où faut-il les poser ?",
+          "Où les poser ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -10765,7 +10765,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel jour pour le cours ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10829,7 +10829,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Pour combien de personnes ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10893,7 +10893,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Pour quel pays ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -10957,7 +10957,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Combien de temps ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11021,7 +11021,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel film ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11085,7 +11085,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Où les mettre ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11149,7 +11149,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel document apporter ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11213,7 +11213,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quelles fleurs ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11277,7 +11277,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Comment le récupérer ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11341,7 +11341,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Dans quelle case ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11405,7 +11405,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel trajet ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11469,9 +11469,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Où faut-il descendre ?",
+          "Où descendre ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -11533,7 +11533,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quelle est la difficulté ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11597,9 +11597,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "Peut-on garder le livre plus longtemps ?",
+          "Est-ce qu’on peut garder le livre plus longtemps ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -11661,7 +11661,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quelles informations ajouter ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11725,7 +11725,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quel matériel apporter ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11789,7 +11789,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Quelle taille ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11853,7 +11853,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Qui fait les assiettes ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11917,7 +11917,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Avez-vous un chargeur ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -11981,7 +11981,7 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
           "Avec qui ?",
           "Quelle solution choisissez-vous ensemble ?"
@@ -12045,9 +12045,9 @@
             "text": "Bonjour ! Parlons de cette situation."
           }
         ],
-        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Employez pouvoir, devoir ou vouloir au présent. A répond à la relance.",
+        "task": "Jouez l’échange. A fait sa demande ou sa proposition ; B répond et donne une condition ou une précision. Utilisez pouvoir, devoir ou vouloir au présent. A répond à la question suivante.",
         "followUps": [
-          "À quelle heure repart-on ?",
+          "À quelle heure est-ce qu’on repart ?",
           "Quelle solution choisissez-vous ensemble ?"
         ],
         "rubric": [
@@ -12119,7 +12119,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-001-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Emprunter deux livres."
@@ -12157,7 +12157,7 @@
           },
           {
             "id": "modaux-a1-reading-001-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le club veut préparer une rencontre de lecture."
@@ -12186,7 +12186,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-002-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Prendre des photos sans flash."
@@ -12224,7 +12224,7 @@
           },
           {
             "id": "modaux-a1-reading-002-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Nous voulons voir les tableaux du premier étage."
@@ -12253,7 +12253,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-003-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Utiliser les légumes de la table."
@@ -12291,7 +12291,7 @@
           },
           {
             "id": "modaux-a1-reading-003-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le groupe veut préparer une soupe."
@@ -12320,7 +12320,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-004-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Utiliser les crayons de l’atelier."
@@ -12358,7 +12358,7 @@
           },
           {
             "id": "modaux-a1-reading-004-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Les élèves veulent exposer leurs dessins dans le couloir."
@@ -12387,7 +12387,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-005-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Venir au club le mercredi."
@@ -12425,7 +12425,7 @@
           },
           {
             "id": "modaux-a1-reading-005-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "L’équipe veut préparer un match pour samedi."
@@ -12454,7 +12454,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-006-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Prendre le train de neuf heures."
@@ -12492,7 +12492,7 @@
           },
           {
             "id": "modaux-a1-reading-006-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Nous voulons arriver avant midi."
@@ -12521,7 +12521,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-007-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Inviter un ami."
@@ -12559,7 +12559,7 @@
           },
           {
             "id": "modaux-a1-reading-007-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "La classe veut préparer un goûter."
@@ -12588,7 +12588,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-008-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Utiliser l’ordinateur pendant vingt minutes."
@@ -12626,7 +12626,7 @@
           },
           {
             "id": "modaux-a1-reading-008-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le responsable veut garder la salle propre."
@@ -12655,7 +12655,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-009-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Photographier les fleurs."
@@ -12693,7 +12693,7 @@
           },
           {
             "id": "modaux-a1-reading-009-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le jardinier veut protéger les plantes."
@@ -12722,7 +12722,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-010-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Apporter son vélo."
@@ -12760,7 +12760,7 @@
           },
           {
             "id": "modaux-a1-reading-010-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le groupe veut suivre la piste du lac."
@@ -12789,7 +12789,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-011-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Demander de l’aide au responsable."
@@ -12827,7 +12827,7 @@
           },
           {
             "id": "modaux-a1-reading-011-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "L’équipe veut terminer une étagère."
@@ -12856,7 +12856,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-012-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Laisser son sac au vestiaire."
@@ -12894,7 +12894,7 @@
           },
           {
             "id": "modaux-a1-reading-012-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le club veut organiser une course dimanche."
@@ -12923,7 +12923,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-013-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Essayer une guitare au club."
@@ -12961,7 +12961,7 @@
           },
           {
             "id": "modaux-a1-reading-013-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Les musiciens veulent jouer à la fête de l’école."
@@ -12990,7 +12990,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-014-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Venir mardi à dix heures."
@@ -13028,7 +13028,7 @@
           },
           {
             "id": "modaux-a1-reading-014-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le service veut compléter votre dossier."
@@ -13057,7 +13057,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-015-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Apporter un petit sac."
@@ -13095,7 +13095,7 @@
           },
           {
             "id": "modaux-a1-reading-015-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le groupe veut marcher jusqu’au lac."
@@ -13124,7 +13124,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-016-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Choisir un jeu de cartes."
@@ -13162,7 +13162,7 @@
           },
           {
             "id": "modaux-a1-reading-016-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Les membres veulent organiser un tournoi."
@@ -13191,7 +13191,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-017-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Lire les journaux sur place."
@@ -13229,7 +13229,7 @@
           },
           {
             "id": "modaux-a1-reading-017-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "L’équipe veut accueillir une classe cet après-midi."
@@ -13258,7 +13258,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-018-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Choisir un repas sans viande."
@@ -13296,7 +13296,7 @@
           },
           {
             "id": "modaux-a1-reading-018-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "La cuisine veut préparer les repas à midi."
@@ -13325,7 +13325,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-019-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Photographier les objets de la classe."
@@ -13363,7 +13363,7 @@
           },
           {
             "id": "modaux-a1-reading-019-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "Le groupe veut créer une affiche."
@@ -13392,7 +13392,7 @@
         "questions": [
           {
             "id": "modaux-a1-reading-020-q1",
-            "prompt": "Le texte indique une possibilité. Laquelle ?",
+            "prompt": "Qu’est-ce qui est possible dans le texte ?",
             "response": "choice",
             "answers": [
               "Apporter un livre pour le trajet."
@@ -13430,7 +13430,7 @@
           },
           {
             "id": "modaux-a1-reading-020-q3",
-            "prompt": "Quel est le souhait exprimé ?",
+            "prompt": "Quel souhait la personne exprime ?",
             "response": "short",
             "answers": [
               "La classe veut visiter la ville à pied."

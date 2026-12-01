@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte le sujet et la construction demandée.",
-      "gap": "Complétez avec le groupe verbal entier selon le verbe et la construction indiqués."
+      "choice": "Regardez le sujet. Choisissez le groupe verbal avec la construction demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal avec la construction demandée."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne en conservant les faits, les rôles et les repères temporels."
+      "transform": "Respectez la consigne. Dites la même chose avec d’autres mots. Gardez les faits, les rôles et les repères de temps."
     },
     "units": [
       {
@@ -1920,7 +1920,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il pleut demain. Conséquence prévue : je prends le bus.",
         "cue": "La pluie de demain est une possibilité. Dans ce cas, la personne qui parle prendra le bus. Verbe ciblé : pleuvoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il pleut demain, je prendrai le bus."
         ],
@@ -1938,7 +1938,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu as le temps. Conséquence prévue : tu viens à la visite demain.",
         "cue": "Tu viendras à la visite demain à condition d’avoir du temps. Verbe ciblé : avoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu as le temps, tu viendras à la visite."
         ],
@@ -1956,7 +1956,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle est libre lundi. Conséquence prévue : elle participe à la réunion.",
         "cue": "Elle participera à la réunion lundi si elle est libre. Verbe ciblé : être.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle est libre, elle participera à la réunion."
         ],
@@ -1974,7 +1974,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il finit son travail. Conséquence prévue : il sort avec ses amis samedi.",
         "cue": "Il sortira avec ses amis samedi s’il finit son travail. Verbe ciblé : finir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il finit son travail, il sortira samedi."
         ],
@@ -1992,7 +1992,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il fait beau dimanche. Conséquence prévue : nous allons au parc.",
         "cue": "Nous irons au parc dimanche si le soleil est présent. Verbe ciblé : faire.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il fait beau, nous irons au parc dimanche."
         ],
@@ -2010,7 +2010,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la responsable accepte. Conséquence prévue : vous utilisez la salle demain.",
         "cue": "Vous utiliserez la salle demain si la responsable accepte. Verbe ciblé : accepter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la responsable accepte, vous utiliserez la salle."
         ],
@@ -2028,7 +2028,7 @@
         "kind": "transform",
         "prompt": "Condition possible : ils arrivent avant neuf heures. Conséquence prévue : ils prennent le train.",
         "cue": "Ils prendront le train s’ils arrivent à la gare avant neuf heures. Verbe ciblé : arriver.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’ils arrivent avant neuf heures, ils prendront le train."
         ],
@@ -2046,7 +2046,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la bibliothèque ouvre samedi. Conséquence prévue : elles empruntent les livres.",
         "cue": "Elles emprunteront les livres si la bibliothèque ouvre samedi. Verbe ciblé : ouvrir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la bibliothèque ouvre, elles emprunteront les livres."
         ],
@@ -2064,7 +2064,7 @@
         "kind": "transform",
         "prompt": "Condition possible : je peux venir vendredi. Conséquence prévue : j’accepte l’invitation.",
         "cue": "La personne qui parle acceptera l’invitation si elle peut venir vendredi. Verbe ciblé : pouvoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si je peux venir vendredi, j’accepterai l’invitation."
         ],
@@ -2082,7 +2082,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu connais les horaires. Conséquence prévue : tu réserves un billet pour Lyon.",
         "cue": "Tu réserveras un billet pour Lyon si tu connais les horaires. Verbe ciblé : connaître.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu connais les horaires, tu réserveras un billet."
         ],
@@ -2100,7 +2100,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle retrouve le numéro. Conséquence prévue : elle appelle sa sœur.",
         "cue": "Elle appellera sa sœur si elle retrouve son numéro. Verbe ciblé : retrouver.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle retrouve le numéro, elle appellera sa sœur."
         ],
@@ -2118,7 +2118,7 @@
         "kind": "transform",
         "prompt": "Condition possible : son ami vient avec lui. Conséquence prévue : il fait du vélo demain.",
         "cue": "Il fera du vélo demain si son ami vient avec lui. Verbe ciblé : venir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si son ami vient, il fera du vélo demain."
         ],
@@ -2136,7 +2136,7 @@
         "kind": "transform",
         "prompt": "Condition possible : nous rentrons avant midi. Conséquence prévue : nous préparons le repas ensemble.",
         "cue": "Nous préparerons le repas ensemble si nous rentrons avant midi. Verbe ciblé : rentrer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si nous rentrons avant midi, nous préparerons le repas."
         ],
@@ -2154,7 +2154,7 @@
         "kind": "transform",
         "prompt": "Condition possible : vous recevez la liste des participants. Conséquence prévue : vous envoyez le compte rendu.",
         "cue": "Vous enverrez le compte rendu si vous recevez la liste des participants. Verbe ciblé : recevoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si vous recevez la liste, vous enverrez le compte rendu."
         ],
@@ -2172,7 +2172,7 @@
         "kind": "transform",
         "prompt": "Condition possible : ils comprennent la demande. Conséquence prévue : ils répondent au message.",
         "cue": "Ils répondront au message s’ils comprennent la demande. Verbe ciblé : comprendre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’ils comprennent la demande, ils répondront au message."
         ],
@@ -2190,7 +2190,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elles ont leur matériel de dessin. Conséquence prévue : elles participent à l’atelier.",
         "cue": "Elles participeront à l’atelier si elles ont leur matériel de dessin. Verbe ciblé : avoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elles ont le matériel, elles participeront à l’atelier."
         ],
@@ -2208,7 +2208,7 @@
         "kind": "transform",
         "prompt": "Condition possible : je trouve la bonne pièce. Conséquence prévue : je répare la lampe.",
         "cue": "La personne qui parle réparera la lampe si elle trouve la bonne pièce. Verbe ciblé : trouver.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si je trouve la bonne pièce, je réparerai la lampe."
         ],
@@ -2226,7 +2226,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu passes au marché demain. Conséquence prévue : tu achètes des fruits.",
         "cue": "Tu achèteras des fruits si tu passes au marché demain. Verbe ciblé : passer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu passes au marché, tu achèteras des fruits."
         ],
@@ -2244,7 +2244,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle finit son devoir avant vingt heures. Conséquence prévue : elle voit le film.",
         "cue": "Elle verra le film si elle finit son devoir avant vingt heures. Verbe ciblé : finir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle finit avant vingt heures, elle verra le film."
         ],
@@ -2262,7 +2262,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le ciel est clair. Conséquence prévue : il prend une photo du lac.",
         "cue": "Il prendra une photo du lac si le ciel est clair. Verbe ciblé : être.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le ciel est clair, il prendra une photo du lac."
         ],
@@ -2280,7 +2280,7 @@
         "kind": "transform",
         "prompt": "Condition possible : les inscriptions commencent lundi. Conséquence prévue : nous nous inscrivons au cours.",
         "cue": "Nous nous inscrirons au cours si les inscriptions commencent lundi. Verbe ciblé : commencer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si les inscriptions commencent lundi, nous nous inscrirons."
         ],
@@ -2298,7 +2298,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le train a du retard. Conséquence prévue : vous prévenez le guide.",
         "cue": "Vous préviendrez le guide si le train a du retard. Verbe ciblé : avoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le train a du retard, vous préviendrez le guide."
         ],
@@ -2316,7 +2316,7 @@
         "kind": "transform",
         "prompt": "Condition possible : leurs parents sont d’accord. Conséquence prévue : ils jouent au parc.",
         "cue": "Ils joueront au parc si leurs parents sont d’accord. Verbe ciblé : être.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si leurs parents sont d’accord, ils joueront au parc."
         ],
@@ -2334,7 +2334,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elles peuvent répéter vendredi. Conséquence prévue : elles jouent au concert.",
         "cue": "Elles joueront au concert si elles peuvent répéter vendredi. Verbe ciblé : pouvoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elles peuvent répéter vendredi, elles joueront au concert."
         ],
@@ -2352,7 +2352,7 @@
         "kind": "transform",
         "prompt": "Condition possible : j’ai assez d’argent. Conséquence prévue : j’achète le livre.",
         "cue": "La personne qui parle achètera le livre si elle a assez d’argent. Verbe ciblé : avoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si j’ai assez d’argent, j’achèterai le livre."
         ],
@@ -2370,7 +2370,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il pleut demain. Conséquence prévue : je prends le bus pour l’école.",
         "cue": "La personne qui parle prendra le bus pour l’école s’il pleut demain. Verbe ciblé : prendre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il pleut demain, je prendrai le bus."
         ],
@@ -2388,7 +2388,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu as le temps samedi. Conséquence prévue : tu viens à la visite au musée.",
         "cue": "Tu viendras à la visite au musée si tu as le temps samedi. Verbe ciblé : venir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu as le temps, tu viendras à la visite."
         ],
@@ -2406,7 +2406,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle est libre mardi. Conséquence prévue : elle participe à la réunion.",
         "cue": "Elle participera à la réunion mardi si elle est libre. Verbe ciblé : participer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle est libre, elle participera à la réunion."
         ],
@@ -2424,7 +2424,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il finit son travail. Conséquence prévue : il sort avec ses amis dimanche.",
         "cue": "Il sortira avec ses amis dimanche s’il finit son travail. Verbe ciblé : sortir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il finit son travail, il sortira dimanche."
         ],
@@ -2442,7 +2442,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il fait beau dimanche. Conséquence prévue : nous allons au parc.",
         "cue": "Nous irons au parc dimanche s’il fait beau. Verbe ciblé : aller.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il fait beau, nous irons au parc dimanche."
         ],
@@ -2460,7 +2460,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la responsable accepte. Conséquence prévue : vous utilisez la salle pour l’atelier.",
         "cue": "Vous utiliserez la salle pour l’atelier si la responsable accepte. Verbe ciblé : utiliser.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la responsable accepte, vous utiliserez la salle."
         ],
@@ -2478,7 +2478,7 @@
         "kind": "transform",
         "prompt": "Condition possible : ils arrivent avant neuf heures à la gare. Conséquence prévue : ils prennent le train.",
         "cue": "Ils prendront le train s’ils arrivent avant neuf heures à la gare. Verbe ciblé : prendre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’ils arrivent avant neuf heures, ils prendront le train."
         ],
@@ -2496,7 +2496,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la bibliothèque ouvre samedi. Conséquence prévue : elles empruntent des romans.",
         "cue": "Elles emprunteront des romans si la bibliothèque ouvre samedi. Verbe ciblé : emprunter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la bibliothèque ouvre, elles emprunteront des romans."
         ],
@@ -2514,7 +2514,7 @@
         "kind": "transform",
         "prompt": "Condition possible : je peux venir vendredi. Conséquence prévue : j’accepte l’invitation à dîner.",
         "cue": "La personne qui parle acceptera l’invitation à dîner si elle peut venir vendredi. Verbe ciblé : accepter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si je peux venir vendredi, j’accepterai l’invitation."
         ],
@@ -2532,7 +2532,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu connais les horaires. Conséquence prévue : tu réserves un billet pour Genève.",
         "cue": "Tu réserveras un billet pour Genève si tu connais les horaires. Verbe ciblé : réserver.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu connais les horaires, tu réserveras un billet."
         ],
@@ -2550,7 +2550,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle retrouve le numéro dans son carnet. Conséquence prévue : elle appelle sa sœur.",
         "cue": "Elle appellera sa sœur si elle retrouve le numéro dans son carnet. Verbe ciblé : appeler.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle retrouve le numéro, elle appellera sa sœur."
         ],
@@ -2568,7 +2568,7 @@
         "kind": "transform",
         "prompt": "Condition possible : son frère vient avec lui. Conséquence prévue : il fait du vélo demain.",
         "cue": "Il fera du vélo demain si son frère vient avec lui. Verbe ciblé : faire.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si son frère vient, il fera du vélo demain."
         ],
@@ -2586,7 +2586,7 @@
         "kind": "transform",
         "prompt": "Condition possible : nous rentrons avant midi. Conséquence prévue : nous préparons une soupe.",
         "cue": "Nous préparerons une soupe si nous rentrons avant midi. Verbe ciblé : préparer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si nous rentrons avant midi, nous préparerons une soupe."
         ],
@@ -2604,7 +2604,7 @@
         "kind": "transform",
         "prompt": "Condition possible : vous recevez la liste. Conséquence prévue : vous envoyez le compte rendu à la responsable.",
         "cue": "Vous enverrez le compte rendu à la responsable si vous recevez la liste. Verbe ciblé : envoyer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si vous recevez la liste, vous enverrez le compte rendu."
         ],
@@ -2622,7 +2622,7 @@
         "kind": "transform",
         "prompt": "Condition possible : ils comprennent la demande. Conséquence prévue : ils répondent au courriel demain.",
         "cue": "Ils répondront au courriel demain s’ils comprennent la demande. Verbe ciblé : répondre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’ils comprennent la demande, ils répondront au courriel."
         ],
@@ -2640,7 +2640,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elles ont le matériel. Conséquence prévue : elles participent à l’atelier de dessin.",
         "cue": "Elles participeront à l’atelier de dessin si elles ont le matériel. Verbe ciblé : participer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elles ont le matériel, elles participeront à l’atelier."
         ],
@@ -2658,7 +2658,7 @@
         "kind": "transform",
         "prompt": "Condition possible : je trouve la bonne pièce au magasin. Conséquence prévue : je répare la lampe.",
         "cue": "La personne qui parle réparera la lampe si elle trouve la bonne pièce au magasin. Verbe ciblé : réparer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si je trouve la bonne pièce, je réparerai la lampe."
         ],
@@ -2676,7 +2676,7 @@
         "kind": "transform",
         "prompt": "Condition possible : tu passes au marché. Conséquence prévue : tu achètes des fruits demain.",
         "cue": "Tu achèteras des fruits demain si tu passes au marché. Verbe ciblé : acheter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si tu passes au marché, tu achèteras des fruits."
         ],
@@ -2694,7 +2694,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elle finit son devoir avant vingt heures. Conséquence prévue : elle voit le film à la maison.",
         "cue": "Elle verra le film à la maison si elle finit son devoir avant vingt heures. Verbe ciblé : voir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elle finit avant vingt heures, elle verra le film."
         ],
@@ -2712,7 +2712,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le ciel est clair dimanche. Conséquence prévue : il prend une photo du lac.",
         "cue": "Il prendra une photo du lac si le ciel est clair dimanche. Verbe ciblé : prendre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le ciel est clair, il prendra une photo."
         ],
@@ -2730,7 +2730,7 @@
         "kind": "transform",
         "prompt": "Condition possible : les inscriptions commencent lundi. Conséquence prévue : nous nous inscrivons au cours de français.",
         "cue": "Nous nous inscrirons au cours de français si les inscriptions commencent lundi. Verbe ciblé : s’inscrire.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si les inscriptions commencent lundi, nous nous inscrirons au cours."
         ],
@@ -2748,7 +2748,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le train a du retard. Conséquence prévue : vous prévenez le guide par téléphone.",
         "cue": "Vous préviendrez le guide par téléphone si le train a du retard. Verbe ciblé : prévenir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le train a du retard, vous préviendrez le guide."
         ],
@@ -2766,7 +2766,7 @@
         "kind": "transform",
         "prompt": "Condition possible : leurs parents sont d’accord. Conséquence prévue : ils jouent au parc cet après-midi.",
         "cue": "Ils joueront au parc cet après-midi si leurs parents sont d’accord. Verbe ciblé : jouer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si leurs parents sont d’accord, ils joueront au parc."
         ],
@@ -2784,7 +2784,7 @@
         "kind": "transform",
         "prompt": "Condition possible : elles peuvent répéter vendredi. Conséquence prévue : elles jouent du piano au concert.",
         "cue": "Elles joueront du piano au concert si elles peuvent répéter vendredi. Verbe ciblé : jouer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si elles peuvent répéter vendredi, elles joueront au concert."
         ],
@@ -2802,7 +2802,7 @@
         "kind": "transform",
         "prompt": "Condition possible : j’ai assez d’argent. Conséquence prévue : j’achète le livre à la librairie.",
         "cue": "La personne qui parle achètera le livre à la librairie si elle a assez d’argent. Verbe ciblé : acheter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si j’ai assez d’argent, j’achèterai le livre."
         ],
@@ -2820,7 +2820,7 @@
         "kind": "transform",
         "prompt": "Condition possible : il reste une place. Conséquence prévue : je propose au voisin de venir avec nous.",
         "cue": "Un voisin cherche une place dans la voiture de notre groupe. S’il reste une place, je lui proposerai de venir avec nous. Verbe ciblé : rester.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "S’il reste une place, je lui proposerai de venir avec nous."
         ],
@@ -2838,7 +2838,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la commune nous prête la salle. Conséquence prévue : nous installons les tables le matin.",
         "cue": "Un concours se prépare. Nous installerons les tables le matin si la commune nous prête la salle. Verbe ciblé : prêter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la commune nous prête la salle, nous installerons les tables le matin."
         ],
@@ -2856,7 +2856,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le centre accepte d’exposer les dessins. Conséquence prévue : les artistes apportent leurs dessins.",
         "cue": "Des artistes attendent la réponse du centre. Ils apporteront leurs dessins si le centre accepte de les exposer. Verbe ciblé : accepter.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le centre accepte de les exposer, les artistes apporteront leurs dessins."
         ],
@@ -2874,7 +2874,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la livraison arrive ce matin. Conséquence prévue : la responsable distribue le matériel avant la pause.",
         "cue": "La responsable attend du matériel. Si la livraison arrive ce matin, elle le distribuera avant la pause. Verbe ciblé : arriver.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la livraison arrive ce matin, la responsable distribuera le matériel avant la pause."
         ],
@@ -2892,7 +2892,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le local reste ouvert. Conséquence prévue : nous reprenons l’inventaire des outils cet après-midi.",
         "cue": "Nous reprendrons l’inventaire des outils cet après-midi, à condition que le local reste ouvert. Verbe ciblé : rester.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le local reste ouvert, nous reprendrons l’inventaire cet après-midi."
         ],
@@ -2910,7 +2910,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le club ouvre la petite patinoire. Conséquence prévue : les jeunes peuvent patiner dimanche.",
         "cue": "Le groupe de jeunes pourra patiner dimanche si le club ouvre la petite patinoire. Verbe ciblé : pouvoir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le club ouvre la petite patinoire, les jeunes pourront patiner dimanche."
         ],
@@ -2928,7 +2928,7 @@
         "kind": "transform",
         "prompt": "Condition possible : les étiquettes sont imprimées avant midi. Conséquence prévue : je finis de préparer les sachets dans l’après-midi.",
         "cue": "Si les étiquettes sont imprimées avant midi, je finirai de préparer les sachets dans l’après-midi. Verbe ciblé : finir.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si les étiquettes sont imprimées avant midi, je finirai de préparer les sachets dans l’après-midi."
         ],
@@ -2946,7 +2946,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le vent se lève. Conséquence prévue : les musiciens déplacent leur concert dans la salle du centre.",
         "cue": "Le vent pourrait se lever. Dans ce cas, les musiciens déplaceront leur concert dans la salle du centre. Verbe ciblé : déplacer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le vent se lève, les musiciens déplaceront leur concert dans la salle du centre."
         ],
@@ -2964,7 +2964,7 @@
         "kind": "transform",
         "prompt": "Condition possible : la table se libère. Conséquence prévue : nous prenons notre repas près de la fenêtre.",
         "cue": "Nous attendons une table près de la fenêtre. Si elle se libère, nous prendrons notre repas à cet endroit. Verbe ciblé : prendre.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si la table se libère, nous prendrons notre repas près de la fenêtre."
         ],
@@ -2982,7 +2982,7 @@
         "kind": "transform",
         "prompt": "Condition possible : le brouillard se dissipe. Conséquence prévue : la guide montre le phare pendant la visite.",
         "cue": "La météo peut changer. Si le brouillard se dissipe, la guide montrera le phare pendant la visite. Verbe ciblé : montrer.",
-        "directive": "Employez le présent après si de condition et le futur simple dans la conséquence. Reliez la condition et sa conséquence par si, sans présenter la condition comme certaine.",
+        "directive": "Reliez la condition et la conséquence avec si. Mettez le présent après si. Mettez la conséquence au futur simple. La condition est possible.",
         "answers": [
           "Si le brouillard se dissipe, la guide montrera le phare pendant la visite."
         ],
@@ -3048,7 +3048,7 @@
             "text": "Que ferez-vous en cas de pluie demain ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel transport est prévu ?"
         ],
@@ -3103,7 +3103,7 @@
             "text": "À quelle condition viendras-tu à la visite ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand a lieu la visite ?"
         ],
@@ -3158,7 +3158,7 @@
             "text": "À quelle condition participera-t-elle ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour a lieu la réunion ?"
         ],
@@ -3213,9 +3213,9 @@
             "text": "À quelle condition sortira-t-il samedi ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Avec qui sortira-t-il ?"
+          "Avec qui est-ce qu’il sortira ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3268,7 +3268,7 @@
             "text": "Quel est votre plan s’il fait beau ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -3323,7 +3323,7 @@
             "text": "À quelle condition utiliserez-vous la salle ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -3378,9 +3378,9 @@
             "text": "À quelle condition prendront-ils le train ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Où doivent-ils arriver ?"
+          "Où est-ce qu’ils doivent arriver ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3433,7 +3433,7 @@
             "text": "À quelle condition emprunteront-elles les livres ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -3488,7 +3488,7 @@
             "text": "À quelle condition accepterez-vous ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour quel jour est l’invitation ?"
         ],
@@ -3543,7 +3543,7 @@
             "text": "À quelle condition réserveras-tu ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour quelle destination ?"
         ],
@@ -3598,9 +3598,9 @@
             "text": "À quelle condition appellera-t-elle ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Qui appellera-t-elle ?"
+          "Qui est-ce qu’elle appellera ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3653,7 +3653,7 @@
             "text": "À quelle condition fera-t-il du vélo ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -3708,7 +3708,7 @@
             "text": "À quelle condition préparerez-vous le repas ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Ensemble ou séparément ?"
         ],
@@ -3763,9 +3763,9 @@
             "text": "À quelle condition enverrez-vous le document ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "De quelle liste s’agit-il ?"
+          "De quelle liste est-ce qu’il s’agit ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3818,9 +3818,9 @@
             "text": "À quelle condition répondront-ils ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "À quel support répondront-ils ?"
+          "À quel support est-ce qu’ils répondront ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3873,7 +3873,7 @@
             "text": "À quelle condition participeront-elles ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel matériel est nécessaire ?"
         ],
@@ -3928,7 +3928,7 @@
             "text": "À quelle condition ferez-vous la réparation ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel objet ?"
         ],
@@ -3983,7 +3983,7 @@
             "text": "À quelle condition achèteras-tu des fruits ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -4038,9 +4038,9 @@
             "text": "À quelle condition verra-t-elle le film ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Quel travail doit-elle finir ?"
+          "Quel travail est-ce qu’elle doit finir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4093,7 +4093,7 @@
             "text": "À quelle condition prendra-t-il la photo ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel lieu montrera la photo ?"
         ],
@@ -4148,7 +4148,7 @@
             "text": "À quelle condition vous inscrirez-vous ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour est prévu pour l’ouverture ?"
         ],
@@ -4203,7 +4203,7 @@
             "text": "À quelle condition préviendrez-vous le guide ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel transport utilisez-vous ?"
         ],
@@ -4258,7 +4258,7 @@
             "text": "À quelle condition joueront-ils au parc ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Qui doit être d’accord ?"
         ],
@@ -4313,9 +4313,9 @@
             "text": "À quelle condition joueront-elles au concert ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Quel jour répéteront-elles ?"
+          "Quel jour est-ce qu’elles répéteront ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4368,7 +4368,7 @@
             "text": "À quelle condition achèterez-vous le livre ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel achat est prévu ?"
         ],
@@ -4423,7 +4423,7 @@
             "text": "Que ferez-vous s’il pleut demain ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour aller où ?"
         ],
@@ -4478,7 +4478,7 @@
             "text": "Que feras-tu si tu as le temps ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel lieu visiterez-vous ?"
         ],
@@ -4533,7 +4533,7 @@
             "text": "Que fera-t-elle si elle est libre ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -4588,7 +4588,7 @@
             "text": "Que fera-t-il s’il finit son travail ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Avec qui ?"
         ],
@@ -4643,7 +4643,7 @@
             "text": "Que ferez-vous s’il fait beau ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -4698,7 +4698,7 @@
             "text": "Que ferez-vous si la responsable accepte ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour quelle activité ?"
         ],
@@ -4753,7 +4753,7 @@
             "text": "Que feront-ils s’ils arrivent à temps ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Avant quelle heure ?"
         ],
@@ -4808,7 +4808,7 @@
             "text": "Que feront-elles si la bibliothèque ouvre ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel jour ?"
         ],
@@ -4863,7 +4863,7 @@
             "text": "Que ferez-vous si vous pouvez venir ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour quel repas est l’invitation ?"
         ],
@@ -4918,7 +4918,7 @@
             "text": "Que feras-tu si tu connais les horaires ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pour quelle ville ?"
         ],
@@ -4973,9 +4973,9 @@
             "text": "Que fera-t-elle si elle retrouve le numéro ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Dans quel support cherche-t-elle ?"
+          "Dans quel support est-ce qu’elle cherche ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5028,7 +5028,7 @@
             "text": "Que fera-t-il si son frère vient ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -5083,7 +5083,7 @@
             "text": "Que ferez-vous si vous rentrez à temps ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel plat ?"
         ],
@@ -5138,7 +5138,7 @@
             "text": "Que ferez-vous si vous recevez la liste ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "À qui enverrez-vous le document ?"
         ],
@@ -5193,9 +5193,9 @@
             "text": "Que feront-ils s’ils comprennent la demande ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Quand répondront-ils ?"
+          "Quand est-ce qu’ils répondront ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5248,7 +5248,7 @@
             "text": "Que feront-elles si elles ont le matériel ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel atelier ?"
         ],
@@ -5303,7 +5303,7 @@
             "text": "Que ferez-vous si vous trouvez la pièce ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Où cherchez-vous la pièce ?"
         ],
@@ -5358,7 +5358,7 @@
             "text": "Que feras-tu si tu passes au marché ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -5413,7 +5413,7 @@
             "text": "Que fera-t-elle si elle finit à temps ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -5468,7 +5468,7 @@
             "text": "Que fera-t-il si le ciel est clair ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel lieu montrera la photo ?"
         ],
@@ -5523,7 +5523,7 @@
             "text": "Que ferez-vous si les inscriptions commencent ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel cours ?"
         ],
@@ -5578,7 +5578,7 @@
             "text": "Que ferez-vous en cas de retard ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Par quel moyen ?"
         ],
@@ -5633,7 +5633,7 @@
             "text": "Que feront-ils si leurs parents acceptent ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -5688,7 +5688,7 @@
             "text": "Que feront-elles si elles peuvent répéter ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel instrument ?"
         ],
@@ -5743,7 +5743,7 @@
             "text": "Que ferez-vous si vous avez assez d’argent ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Dans quel commerce ?"
         ],
@@ -5798,7 +5798,7 @@
             "text": "Que ferez-vous si une place reste libre ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "À qui proposerez-vous cette place ?"
         ],
@@ -5853,7 +5853,7 @@
             "text": "Quand installerez-vous les tables si la salle est prêtée ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Qui doit prêter la salle ?"
         ],
@@ -5908,9 +5908,9 @@
             "text": "Que feront les artistes si le centre accepte ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Que veulent-ils exposer ?"
+          "Qu’est-ce qu’ils veulent exposer ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5963,9 +5963,9 @@
             "text": "Dans quel cas le matériel sera-t-il distribué avant la pause ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "À quel moment la livraison doit-elle arriver ?"
+          "À quel moment est-ce que la livraison doit arriver ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6018,7 +6018,7 @@
             "text": "Quand reprendrez-vous l’inventaire ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Sur quels objets porte l’inventaire ?"
         ],
@@ -6073,9 +6073,9 @@
             "text": "Que pourront faire les jeunes en cas d’ouverture ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Quel jour iront-ils patiner ?"
+          "Quel jour est-ce qu’ils iront patiner ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6128,9 +6128,9 @@
             "text": "Que ferez-vous si les étiquettes sont prêtes à midi ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il imprimer ?"
+          "Qu’est-ce qu’il faut imprimer ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6183,9 +6183,9 @@
             "text": "Que feront les musiciens si le vent se lève ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Où le concert aura-t-il lieu ?"
+          "Où est-ce que le concert aura lieu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6238,7 +6238,7 @@
             "text": "Où mangerez-vous si la table se libère ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelle place attendez-vous ?"
         ],
@@ -6293,7 +6293,7 @@
             "text": "Quel monument la guide montrera-t-elle si le temps s’éclaircit ?"
           }
         ],
-        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la relance, puis échangez les rôles.",
+        "task": "Reliez la condition possible et sa conséquence : si + présent, puis futur simple. Répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Qu’est-ce qui peut gêner la visite ?"
         ],
@@ -6336,7 +6336,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez les faits selon la situation, puis répondez à la relance."
+      "open-oral": "Exprimez les faits selon la situation.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -6353,7 +6353,7 @@
         "answers": [
           "S’il pleut demain, je prendrai le bus.\nRéponse à la relance : Le bus."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel transport est prévu ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel transport est prévu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6385,7 +6385,7 @@
         "answers": [
           "Si tu as le temps, tu viendras à la visite.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand a lieu la visite ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand a lieu la visite ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6417,7 +6417,7 @@
         "answers": [
           "Si elle est libre, elle participera à la réunion.\nRéponse à la relance : Lundi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour a lieu la réunion ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour a lieu la réunion ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6449,7 +6449,7 @@
         "answers": [
           "S’il finit son travail, il sortira samedi.\nRéponse à la relance : Avec ses amis."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Avec qui sortira-t-il ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Avec qui sortira-t-il ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6481,7 +6481,7 @@
         "answers": [
           "S’il fait beau, nous irons au parc dimanche.\nRéponse à la relance : Dimanche."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6513,7 +6513,7 @@
         "answers": [
           "Si la responsable accepte, vous utiliserez la salle.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6545,7 +6545,7 @@
         "answers": [
           "S’ils arrivent avant neuf heures, ils prendront le train.\nRéponse à la relance : À la gare."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Où doivent-ils arriver ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Où doivent-ils arriver ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6577,7 +6577,7 @@
         "answers": [
           "Si la bibliothèque ouvre, elles emprunteront les livres.\nRéponse à la relance : Samedi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6609,7 +6609,7 @@
         "answers": [
           "Si je peux venir vendredi, j’accepterai l’invitation.\nRéponse à la relance : Pour vendredi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour quel jour est l’invitation ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel jour est l’invitation ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6641,7 +6641,7 @@
         "answers": [
           "Si tu connais les horaires, tu réserveras un billet.\nRéponse à la relance : Lyon."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle destination ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle destination ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6673,7 +6673,7 @@
         "answers": [
           "Si elle retrouve le numéro, elle appellera sa sœur.\nRéponse à la relance : Sa sœur."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Qui appellera-t-elle ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Qui appellera-t-elle ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6705,7 +6705,7 @@
         "answers": [
           "Si son ami vient, il fera du vélo demain.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6737,7 +6737,7 @@
         "answers": [
           "Si nous rentrons avant midi, nous préparerons le repas.\nRéponse à la relance : Ensemble."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Ensemble ou séparément ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Ensemble ou séparément ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6769,7 +6769,7 @@
         "answers": [
           "Si vous recevez la liste, vous enverrez le compte rendu.\nRéponse à la relance : De la liste des participants."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « De quelle liste s’agit-il ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « De quelle liste s’agit-il ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6801,7 +6801,7 @@
         "answers": [
           "S’ils comprennent la demande, ils répondront au message.\nRéponse à la relance : Au message."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « À quel support répondront-ils ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « À quel support répondront-ils ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6833,7 +6833,7 @@
         "answers": [
           "Si elles ont le matériel, elles participeront à l’atelier.\nRéponse à la relance : Le matériel de dessin."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel matériel est nécessaire ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel matériel est nécessaire ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6865,7 +6865,7 @@
         "answers": [
           "Si je trouve la bonne pièce, je réparerai la lampe.\nRéponse à la relance : La lampe."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel objet ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6897,7 +6897,7 @@
         "answers": [
           "Si tu passes au marché, tu achèteras des fruits.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6929,7 +6929,7 @@
         "answers": [
           "Si elle finit avant vingt heures, elle verra le film.\nRéponse à la relance : Son devoir."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel travail doit-elle finir ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel travail doit-elle finir ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6961,7 +6961,7 @@
         "answers": [
           "Si le ciel est clair, il prendra une photo du lac.\nRéponse à la relance : Le lac."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu montrera la photo ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu montrera la photo ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6993,7 +6993,7 @@
         "answers": [
           "Si les inscriptions commencent lundi, nous nous inscrirons.\nRéponse à la relance : Lundi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour est prévu pour l’ouverture ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour est prévu pour l’ouverture ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7025,7 +7025,7 @@
         "answers": [
           "Si le train a du retard, vous préviendrez le guide.\nRéponse à la relance : Le train."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel transport utilisez-vous ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel transport utilisez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7057,7 +7057,7 @@
         "answers": [
           "Si leurs parents sont d’accord, ils joueront au parc.\nRéponse à la relance : Leurs parents."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Qui doit être d’accord ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Qui doit être d’accord ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7089,7 +7089,7 @@
         "answers": [
           "Si elles peuvent répéter vendredi, elles joueront au concert.\nRéponse à la relance : Vendredi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour répéteront-elles ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour répéteront-elles ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7121,7 +7121,7 @@
         "answers": [
           "Si j’ai assez d’argent, j’achèterai le livre.\nRéponse à la relance : Le livre."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel achat est prévu ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel achat est prévu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7153,7 +7153,7 @@
         "answers": [
           "S’il pleut demain, je prendrai le bus.\nRéponse à la relance : À l’école."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour aller où ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour aller où ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7185,7 +7185,7 @@
         "answers": [
           "Si tu as le temps, tu viendras à la visite.\nRéponse à la relance : Le musée."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu visiterez-vous ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu visiterez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7217,7 +7217,7 @@
         "answers": [
           "Si elle est libre, elle participera à la réunion.\nRéponse à la relance : Mardi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7249,7 +7249,7 @@
         "answers": [
           "S’il finit son travail, il sortira dimanche.\nRéponse à la relance : Avec ses amis."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Avec qui ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Avec qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7281,7 +7281,7 @@
         "answers": [
           "S’il fait beau, nous irons au parc dimanche.\nRéponse à la relance : Dimanche."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7313,7 +7313,7 @@
         "answers": [
           "Si la responsable accepte, vous utiliserez la salle.\nRéponse à la relance : Pour l’atelier."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle activité ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7345,7 +7345,7 @@
         "answers": [
           "S’ils arrivent avant neuf heures, ils prendront le train.\nRéponse à la relance : Avant neuf heures."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Avant quelle heure ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Avant quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7377,7 +7377,7 @@
         "answers": [
           "Si la bibliothèque ouvre, elles emprunteront des romans.\nRéponse à la relance : Samedi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7409,7 +7409,7 @@
         "answers": [
           "Si je peux venir vendredi, j’accepterai l’invitation.\nRéponse à la relance : Pour le dîner."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour quel repas est l’invitation ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel repas est l’invitation ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7441,7 +7441,7 @@
         "answers": [
           "Si tu connais les horaires, tu réserveras un billet.\nRéponse à la relance : Genève."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle ville ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle ville ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7473,7 +7473,7 @@
         "answers": [
           "Si elle retrouve le numéro, elle appellera sa sœur.\nRéponse à la relance : Dans son carnet."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Dans quel support cherche-t-elle ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel support cherche-t-elle ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7505,7 +7505,7 @@
         "answers": [
           "Si son frère vient, il fera du vélo demain.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7537,7 +7537,7 @@
         "answers": [
           "Si nous rentrons avant midi, nous préparerons une soupe.\nRéponse à la relance : Une soupe."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel plat ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel plat ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7569,7 +7569,7 @@
         "answers": [
           "Si vous recevez la liste, vous enverrez le compte rendu.\nRéponse à la relance : À la responsable."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « À qui enverrez-vous le document ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « À qui enverrez-vous le document ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7601,7 +7601,7 @@
         "answers": [
           "S’ils comprennent la demande, ils répondront au courriel.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand répondront-ils ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand répondront-ils ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7633,7 +7633,7 @@
         "answers": [
           "Si elles ont le matériel, elles participeront à l’atelier.\nRéponse à la relance : L’atelier de dessin."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel atelier ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel atelier ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7665,7 +7665,7 @@
         "answers": [
           "Si je trouve la bonne pièce, je réparerai la lampe.\nRéponse à la relance : Au magasin."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Où cherchez-vous la pièce ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Où cherchez-vous la pièce ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7697,7 +7697,7 @@
         "answers": [
           "Si tu passes au marché, tu achèteras des fruits.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7729,7 +7729,7 @@
         "answers": [
           "Si elle finit avant vingt heures, elle verra le film.\nRéponse à la relance : À la maison."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7761,7 +7761,7 @@
         "answers": [
           "Si le ciel est clair, il prendra une photo.\nRéponse à la relance : Le lac."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu montrera la photo ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu montrera la photo ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7793,7 +7793,7 @@
         "answers": [
           "Si les inscriptions commencent lundi, nous nous inscrirons au cours.\nRéponse à la relance : Le cours de français."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel cours ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel cours ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7825,7 +7825,7 @@
         "answers": [
           "Si le train a du retard, vous préviendrez le guide.\nRéponse à la relance : Par téléphone."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Par quel moyen ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Par quel moyen ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7857,7 +7857,7 @@
         "answers": [
           "Si leurs parents sont d’accord, ils joueront au parc.\nRéponse à la relance : Cet après-midi."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7889,7 +7889,7 @@
         "answers": [
           "Si elles peuvent répéter vendredi, elles joueront au concert.\nRéponse à la relance : Le piano."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel instrument ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel instrument ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7921,7 +7921,7 @@
         "answers": [
           "Si j’ai assez d’argent, j’achèterai le livre.\nRéponse à la relance : À la librairie."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Dans quel commerce ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel commerce ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7953,7 +7953,7 @@
         "answers": [
           "S’il reste une place, je lui proposerai de venir avec nous.\nRéponse à la relance : À un voisin."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « À qui proposerez-vous cette place ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « À qui proposerez-vous cette place ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7985,7 +7985,7 @@
         "answers": [
           "Si la commune nous prête la salle, nous installerons les tables le matin.\nRéponse à la relance : La commune."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Qui doit prêter la salle ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Qui doit prêter la salle ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8017,7 +8017,7 @@
         "answers": [
           "Si le centre accepte de les exposer, les artistes apporteront leurs dessins.\nRéponse à la relance : Leurs dessins."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Que veulent-ils exposer ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Que veulent-ils exposer ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8049,7 +8049,7 @@
         "answers": [
           "Si la livraison arrive ce matin, la responsable distribuera le matériel avant la pause.\nRéponse à la relance : Ce matin."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « À quel moment la livraison doit-elle arriver ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment la livraison doit-elle arriver ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8081,7 +8081,7 @@
         "answers": [
           "Si le local reste ouvert, nous reprendrons l’inventaire cet après-midi.\nRéponse à la relance : Sur les outils."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Sur quels objets porte l’inventaire ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Sur quels objets porte l’inventaire ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8113,7 +8113,7 @@
         "answers": [
           "Si le club ouvre la petite patinoire, les jeunes pourront patiner dimanche.\nRéponse à la relance : Dimanche."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quel jour iront-ils patiner ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quel jour iront-ils patiner ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8145,7 +8145,7 @@
         "answers": [
           "Si les étiquettes sont imprimées avant midi, je finirai de préparer les sachets dans l’après-midi.\nRéponse à la relance : Les étiquettes des sachets."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Que faut-il imprimer ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Que faut-il imprimer ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8177,7 +8177,7 @@
         "answers": [
           "Si le vent se lève, les musiciens déplaceront leur concert dans la salle du centre.\nRéponse à la relance : Dans la salle du centre."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Où le concert aura-t-il lieu ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Où le concert aura-t-il lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8209,7 +8209,7 @@
         "answers": [
           "Si la table se libère, nous prendrons notre repas près de la fenêtre.\nRéponse à la relance : La table près de la fenêtre."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Quelle place attendez-vous ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Quelle place attendez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8241,7 +8241,7 @@
         "answers": [
           "Si le brouillard se dissipe, la guide montrera le phare pendant la visite.\nRéponse à la relance : Le brouillard."
         ],
-        "task": "Employez le présent après si de condition et le futur simple dans la conséquence. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui peut gêner la visite ? »",
+        "task": "Utilisez le présent après si de condition et le futur simple dans la conséquence. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui peut gêner la visite ? »",
         "writeLines": 0,
         "rubric": [
           {

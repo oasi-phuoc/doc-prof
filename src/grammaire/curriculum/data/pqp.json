@@ -1596,7 +1596,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -1613,7 +1613,7 @@
         "answers": [
           "Quand le groupe est arrivé, j’avais préparé le repas."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le groupe est arrivé, j’avais préparé le repas."
       },
@@ -1631,7 +1631,7 @@
         "answers": [
           "Quand le prix a augmenté, tu avais acheté ton billet."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le prix a augmenté, tu avais acheté ton billet."
       },
@@ -1649,7 +1649,7 @@
         "answers": [
           "Quand l’orage a commencé, elle avait fermé la porte."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand l’orage a commencé, elle avait fermé la porte."
       },
@@ -1667,7 +1667,7 @@
         "answers": [
           "Quand le message est arrivé, nous étions partis du centre."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le message est arrivé, nous étions partis du centre."
       },
@@ -1685,7 +1685,7 @@
         "answers": [
           "À l’ouverture du magasin, vous aviez écrit la liste."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : À l’ouverture du magasin, vous aviez écrit la liste."
       },
@@ -1703,7 +1703,7 @@
         "answers": [
           "Quand le secrétariat a appelé, ils avaient reçu le courrier."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le secrétariat a appelé, ils avaient reçu le courrier."
       },
@@ -1721,7 +1721,7 @@
         "answers": [
           "Avant la visite, j’avais rangé la salle."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Avant la visite, j’avais rangé la salle."
       },
@@ -1739,7 +1739,7 @@
         "answers": [
           "Tu n’as pas pu ouvrir parce que tu avais perdu la clé."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Tu n’as pas pu ouvrir parce que tu avais perdu la clé."
       },
@@ -1757,7 +1757,7 @@
         "answers": [
           "Au début de la réunion, elle avait lu le dossier."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début de la réunion, elle avait lu le dossier."
       },
@@ -1775,7 +1775,7 @@
         "answers": [
           "Quand l’événement a été annoncé, nous avions réservé la salle."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand l’événement a été annoncé, nous avions réservé la salle."
       },
@@ -1793,7 +1793,7 @@
         "answers": [
           "Au début du stage, vous aviez fini la formation."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début du stage, vous aviez fini la formation."
       },
@@ -1811,7 +1811,7 @@
         "answers": [
           "Quand ils ont rangé les outils, ils les avaient nettoyés auparavant."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand ils ont rangé les outils, ils les avaient nettoyés auparavant."
       },
@@ -1829,7 +1829,7 @@
         "answers": [
           "Au moment du départ, j’avais appris l’adresse."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au moment du départ, j’avais appris l’adresse."
       },
@@ -1847,7 +1847,7 @@
         "answers": [
           "Quand le reçu a été envoyé, tu avais payé la facture."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le reçu a été envoyé, tu avais payé la facture."
       },
@@ -1865,7 +1865,7 @@
         "answers": [
           "Avant la fermeture, elle avait pris une photo."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Avant la fermeture, elle avait pris une photo."
       },
@@ -1883,7 +1883,7 @@
         "answers": [
           "Quand le technicien est arrivé, nous avions ouvert la fenêtre."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le technicien est arrivé, nous avions ouvert la fenêtre."
       },
@@ -1901,7 +1901,7 @@
         "answers": [
           "Au début de la tâche, vous aviez compris la consigne."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début de la tâche, vous aviez compris la consigne."
       },
@@ -1919,7 +1919,7 @@
         "answers": [
           "Quand le courant a été coupé, ils avaient prévenu l’équipe."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le courant a été coupé, ils avaient prévenu l’équipe."
       },
@@ -1937,7 +1937,7 @@
         "answers": [
           "Quand les bagages ont été livrés, j’étais arrivée à l’hôtel."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les bagages ont été livrés, j’étais arrivée à l’hôtel."
       },
@@ -1955,7 +1955,7 @@
         "answers": [
           "Quand la pluie a commencé, tu étais rentré chez toi."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand la pluie a commencé, tu étais rentré chez toi."
       },
@@ -1973,7 +1973,7 @@
         "answers": [
           "Quand le contrôle a eu lieu, elle était sortie du bâtiment."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le contrôle a eu lieu, elle était sortie du bâtiment."
       },
@@ -1991,7 +1991,7 @@
         "answers": [
           "Quand la nuit est tombée, nous étions revenues au village."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand la nuit est tombée, nous étions revenues au village."
       },
@@ -2009,7 +2009,7 @@
         "answers": [
           "Quand le discours a commencé, vous étiez entré dans la salle."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le discours a commencé, vous étiez entré dans la salle."
       },
@@ -2027,7 +2027,7 @@
         "answers": [
           "Quand les portes ont ouvert, elles étaient montées à l’étage."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les portes ont ouvert, elles étaient montées à l’étage."
       },
@@ -2045,7 +2045,7 @@
         "answers": [
           "Quand le voisin a demandé de l’aide, j’avais promis de l’aider."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le voisin a demandé de l’aide, j’avais promis de l’aider."
       },
@@ -2063,7 +2063,7 @@
         "answers": [
           "Quand le serveur est passé, tu avais choisi ton dessert."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le serveur est passé, tu avais choisi ton dessert."
       },
@@ -2081,7 +2081,7 @@
         "answers": [
           "Avant l’impression, elle avait corrigé le texte."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Avant l’impression, elle avait corrigé le texte."
       },
@@ -2099,7 +2099,7 @@
         "answers": [
           "Au début de la visioconférence, nous avions rétabli la connexion."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début de la visioconférence, nous avions rétabli la connexion."
       },
@@ -2117,7 +2117,7 @@
         "answers": [
           "Quand les clés ont été remises, vous aviez signé le contrat."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les clés ont été remises, vous aviez signé le contrat."
       },
@@ -2135,7 +2135,7 @@
         "answers": [
           "Avant de ranger les cartons, ils avaient vérifié leur contenu."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Avant de ranger les cartons, ils avaient vérifié leur contenu."
       },
@@ -2153,7 +2153,7 @@
         "answers": [
           "Quand le car est parti, j’avais bu mon thé."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le car est parti, j’avais bu mon thé."
       },
@@ -2171,7 +2171,7 @@
         "answers": [
           "Quand tu as fermé l’application, tu avais sauvegardé le fichier."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand tu as fermé l’application, tu avais sauvegardé le fichier."
       },
@@ -2189,7 +2189,7 @@
         "answers": [
           "Quand elle a écrit le compte rendu, elle avait visité le musée."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand elle a écrit le compte rendu, elle avait visité le musée."
       },
@@ -2207,7 +2207,7 @@
         "answers": [
           "Au départ de la sortie, nous avions réparé les vélos."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au départ de la sortie, nous avions réparé les vélos."
       },
@@ -2225,7 +2225,7 @@
         "answers": [
           "Quand les affiches ont été imprimées, vous aviez changé l’horaire."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les affiches ont été imprimées, vous aviez changé l’horaire."
       },
@@ -2243,7 +2243,7 @@
         "answers": [
           "Au début des travaux, ils avaient dessiné le plan."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début des travaux, ils avaient dessiné le plan."
       },
@@ -2261,7 +2261,7 @@
         "answers": [
           "Quand j’ai réservé le train, j’avais reçu l’invitation."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand j’ai réservé le train, j’avais reçu l’invitation."
       },
@@ -2279,7 +2279,7 @@
         "answers": [
           "Quand on a appelé ton nom, tu étais descendue à l’accueil."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand on a appelé ton nom, tu étais descendue à l’accueil."
       },
@@ -2297,7 +2297,7 @@
         "answers": [
           "Quand elle est partie au magasin, elle avait fait la liste."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand elle est partie au magasin, elle avait fait la liste."
       },
@@ -2315,7 +2315,7 @@
         "answers": [
           "Quand les invités sont arrivés, nous avions mis la table."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les invités sont arrivés, nous avions mis la table."
       },
@@ -2333,7 +2333,7 @@
         "answers": [
           "Quand le quai a changé, vous étiez reparties vers la sortie."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le quai a changé, vous étiez reparties vers la sortie."
       },
@@ -2351,7 +2351,7 @@
         "answers": [
           "Au début du jeu, ils avaient distribué le matériel."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début du jeu, ils avaient distribué le matériel."
       },
@@ -2369,7 +2369,7 @@
         "answers": [
           "Avant la fin de l’appel, j’avais noté l’adresse."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Avant la fin de l’appel, j’avais noté l’adresse."
       },
@@ -2387,7 +2387,7 @@
         "answers": [
           "Quand l’eau a été coupée, tu avais arrosé le potager."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand l’eau a été coupée, tu avais arrosé le potager."
       },
@@ -2405,7 +2405,7 @@
         "answers": [
           "Quand le message a été envoyé, elle avait traduit le texte."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le message a été envoyé, elle avait traduit le texte."
       },
@@ -2423,7 +2423,7 @@
         "answers": [
           "Quand les inscriptions ont ouvert, nous étions arrivés sur place."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand les inscriptions ont ouvert, nous étions arrivés sur place."
       },
@@ -2441,7 +2441,7 @@
         "answers": [
           "Quand le dernier courriel a été envoyé, vous aviez quitté le bureau."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand le dernier courriel a été envoyé, vous aviez quitté le bureau."
       },
@@ -2459,7 +2459,7 @@
         "answers": [
           "Quand l’imprimante est tombée en panne, ils avaient imprimé les billets."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand l’imprimante est tombée en panne, ils avaient imprimé les billets."
       },
@@ -2477,7 +2477,7 @@
         "answers": [
           "Au début de la réunion, je n’avais lu pas encore le dossier."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Au début de la réunion, je n’avais lu pas encore le dossier."
       },
@@ -2495,7 +2495,7 @@
         "answers": [
           "Quand on a appelé, tu n’avais fini pas encore le travail."
         ],
-        "directive": "Réécrivez le récit avec le plus-que-parfait pour le fait antérieur et un repère au passé, selon la chronologie donnée.",
+        "directive": "Réécrivez le récit. Utilisez le plus-que-parfait pour le fait qui arrive avant l’autre. Gardez le repère au passé et l’ordre des actions.",
         "responseLines": 2,
         "explanation": "Auxiliaire à l’imparfait + participe passé. Le contexte place ce fait, ou son absence à la négation, avant le repère passé. Modèle : Quand on a appelé, tu n’avais fini pas encore le travail."
       }
@@ -2521,7 +2521,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Écrivez selon les faits et les contraintes de la situation. Le corrigé propose un modèle possible."
+      "open-written": "Lisez la situation et les consignes. Écrivez votre réponse. Le corrigé donne un exemple."
     },
     "units": [
       {

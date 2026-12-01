@@ -19,7 +19,7 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez avec vos informations ou une identité fictive."
+      "gap": "Complétez avec vos informations. Vous pouvez aussi inventer les informations."
     },
     "units": [
       {
@@ -37,7 +37,7 @@
         },
         "kind": "personal-gap",
         "information": "prénom",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -72,7 +72,7 @@
         },
         "kind": "personal-gap",
         "information": "ville",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -107,7 +107,7 @@
         },
         "kind": "personal-gap",
         "information": "âge",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -142,7 +142,7 @@
         },
         "kind": "personal-gap",
         "information": "langue ou langues",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -177,7 +177,7 @@
         },
         "kind": "personal-gap",
         "information": "activité ou métier",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -212,7 +212,7 @@
         },
         "kind": "personal-gap",
         "information": "prénom utilisé",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -247,7 +247,7 @@
         },
         "kind": "personal-gap",
         "information": "pays de résidence",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -282,7 +282,7 @@
         },
         "kind": "personal-gap",
         "information": "adresse fictive",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -317,7 +317,7 @@
         },
         "kind": "personal-gap",
         "information": "nom d’école fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -352,7 +352,7 @@
         },
         "kind": "personal-gap",
         "information": "quartier fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -387,7 +387,7 @@
         },
         "kind": "personal-gap",
         "information": "langue de lecture",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -422,7 +422,7 @@
         },
         "kind": "personal-gap",
         "information": "établissement fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -457,7 +457,7 @@
         },
         "kind": "personal-gap",
         "information": "prénom",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -492,7 +492,7 @@
         },
         "kind": "personal-gap",
         "information": "pseudonyme fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -527,7 +527,7 @@
         },
         "kind": "personal-gap",
         "information": "lieu de stage fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -562,7 +562,7 @@
         },
         "kind": "personal-gap",
         "information": "âge",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -597,7 +597,7 @@
         },
         "kind": "personal-gap",
         "information": "langue utilisée",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -632,7 +632,7 @@
         },
         "kind": "personal-gap",
         "information": "service ou équipe",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -667,7 +667,7 @@
         },
         "kind": "personal-gap",
         "information": "langues utilisées",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -702,7 +702,7 @@
         },
         "kind": "personal-gap",
         "information": "métier ou activité fictive",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -737,7 +737,7 @@
         },
         "kind": "personal-gap",
         "information": "instrument avec sa préposition",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -772,7 +772,7 @@
         },
         "kind": "personal-gap",
         "information": "classe ou groupe fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -807,7 +807,7 @@
         },
         "kind": "personal-gap",
         "information": "nom de famille fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -842,7 +842,7 @@
         },
         "kind": "personal-gap",
         "information": "point de départ",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -877,7 +877,7 @@
         },
         "kind": "personal-gap",
         "information": "loisir",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -912,7 +912,7 @@
         },
         "kind": "personal-gap",
         "information": "groupe",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -947,7 +947,7 @@
         },
         "kind": "personal-gap",
         "information": "métier ou domaine",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -982,7 +982,7 @@
         },
         "kind": "personal-gap",
         "information": "type de film",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1017,7 +1017,7 @@
         },
         "kind": "personal-gap",
         "information": "prénom du badge",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1052,7 +1052,7 @@
         },
         "kind": "personal-gap",
         "information": "ville d’origine",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1087,7 +1087,7 @@
         },
         "kind": "personal-gap",
         "information": "association fictive",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1122,7 +1122,7 @@
         },
         "kind": "personal-gap",
         "information": "horaire du cours",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1157,7 +1157,7 @@
         },
         "kind": "personal-gap",
         "information": "rôle",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1192,7 +1192,7 @@
         },
         "kind": "personal-gap",
         "information": "classe",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1227,7 +1227,7 @@
         },
         "kind": "personal-gap",
         "information": "activité avec son complément",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1262,7 +1262,7 @@
         },
         "kind": "personal-gap",
         "information": "niveau",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1297,7 +1297,7 @@
         },
         "kind": "personal-gap",
         "information": "âge",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1332,7 +1332,7 @@
         },
         "kind": "personal-gap",
         "information": "jour disponible",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1367,7 +1367,7 @@
         },
         "kind": "personal-gap",
         "information": "heure",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1402,7 +1402,7 @@
         },
         "kind": "personal-gap",
         "information": "prénom utilisé",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1437,7 +1437,7 @@
         },
         "kind": "personal-gap",
         "information": "projet",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1472,7 +1472,7 @@
         },
         "kind": "personal-gap",
         "information": "ville",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1507,7 +1507,7 @@
         },
         "kind": "personal-gap",
         "information": "langue de travail",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1542,7 +1542,7 @@
         },
         "kind": "personal-gap",
         "information": "personnage fictif",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1577,7 +1577,7 @@
         },
         "kind": "personal-gap",
         "information": "activité",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1612,7 +1612,7 @@
         },
         "kind": "personal-gap",
         "information": "objet ou projet",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1647,7 +1647,7 @@
         },
         "kind": "personal-gap",
         "information": "type de livres",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1682,7 +1682,7 @@
         },
         "kind": "personal-gap",
         "information": "niveau",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1717,7 +1717,7 @@
         },
         "kind": "personal-gap",
         "information": "instrument avec sa préposition",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -1752,7 +1752,7 @@
         },
         "kind": "personal-gap",
         "information": "groupe",
-        "task": "Complétez avec vos informations ou une identité fictive.",
+        "task": "Complétez avec vos informations. Vous pouvez aussi inventer les informations.",
         "rubric": [
           {
             "id": "tache",
@@ -8081,7 +8081,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Complétez le formulaire. Vous pouvez utiliser une identité fictive."
+      "open-written": "Complétez le formulaire. Vous pouvez utiliser une identité inventée."
     },
     "units": [
       {
@@ -8098,7 +8098,7 @@
           "partition": "A1 — contexte cours-dessin, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez à votre premier cours de dessin. Un camarade vous accueille. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez à votre premier cours de dessin. Un camarade vous accueille. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-cours-dessin-f1",
@@ -8155,7 +8155,7 @@
           "partition": "A1 — contexte bibliotheque, source rédigée"
         },
         "kind": "form",
-        "task": "Vous demandez une carte à la bibliothèque. La personne à l’accueil vérifie votre ville. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous demandez une carte à la bibliothèque. La personne à l’accueil vérifie votre ville. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-bibliotheque-f1",
@@ -8219,7 +8219,7 @@
           "partition": "A1 — contexte club-foot, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez votre nouvelle équipe de football. Un joueur vous demande votre âge. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez votre nouvelle équipe de football. Un joueur vous demande votre âge. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-foot-f1",
@@ -8284,7 +8284,7 @@
           "partition": "A1 — contexte atelier-langues, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à un atelier de conversation. Vous expliquez les langues que vous utilisez. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à un atelier de conversation. Vous expliquez les langues que vous utilisez. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-langues-f1",
@@ -8341,7 +8341,7 @@
           "partition": "A1 — contexte stage-cuisine, source rédigée"
         },
         "kind": "form",
-        "task": "Vous commencez un stage en cuisine. La responsable veut connaître votre activité. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous commencez un stage en cuisine. La responsable veut connaître votre activité. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-cuisine-f1",
@@ -8405,7 +8405,7 @@
           "partition": "A1 — contexte chorale, source rédigée"
         },
         "kind": "form",
-        "task": "Vous entrez dans une chorale. Une chanteuse vous demande votre prénom. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous entrez dans une chorale. Une chanteuse vous demande votre prénom. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-chorale-f1",
@@ -8469,7 +8469,7 @@
           "partition": "A1 — contexte echange-classe, source rédigée"
         },
         "kind": "form",
-        "task": "Vous préparez un échange de classe. Votre correspondant vous demande votre pays de résidence. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous préparez un échange de classe. Votre correspondant vous demande votre pays de résidence. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-echange-classe-f1",
@@ -8533,7 +8533,7 @@
           "partition": "A1 — contexte velo, source rédigée"
         },
         "kind": "form",
-        "task": "Vous vous inscrivez à une sortie à vélo. Un membre du groupe vous demande votre adresse email. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous vous inscrivez à une sortie à vélo. Un membre du groupe vous demande votre adresse email. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-velo-f1",
@@ -8597,7 +8597,7 @@
           "partition": "A1 — contexte atelier-photo, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rejoignez un atelier photo. L’animateur vous demande le nom de votre école. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rejoignez un atelier photo. L’animateur vous demande le nom de votre école. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-photo-f1",
@@ -8654,7 +8654,7 @@
           "partition": "A1 — contexte maison-quartier, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez un voisin à la maison de quartier. Vous indiquez votre quartier. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez un voisin à la maison de quartier. Vous donnez votre quartier. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-maison-quartier-f1",
@@ -8718,7 +8718,7 @@
           "partition": "A1 — contexte club-lecture, source rédigée"
         },
         "kind": "form",
-        "task": "Vous ouvrez une séance du club de lecture. Vous présentez votre langue de lecture. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous ouvrez une séance du club de lecture. Vous présentez votre langue de lecture. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-lecture-f1",
@@ -8782,7 +8782,7 @@
           "partition": "A1 — contexte theatre, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à votre première répétition. Vous dites votre activité scolaire. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à votre première répétition. Vous dites votre activité scolaire. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-theatre-f1",
@@ -8839,7 +8839,7 @@
           "partition": "A1 — contexte club-natation, source rédigée"
         },
         "kind": "form",
-        "task": "Vous allez à votre première séance de natation. L’entraîneur vérifie votre prénom. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous allez à votre première séance de natation. L’entraîneur vérifie votre prénom. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-natation-f1",
@@ -8904,7 +8904,7 @@
           "partition": "A1 — contexte tournoi-jeux, source rédigée"
         },
         "kind": "form",
-        "task": "Vous créez votre badge pour un tournoi de jeux. Vous choisissez un pseudonyme. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous créez votre badge pour un tournoi de jeux. Vous choisissez un pseudonyme. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-tournoi-jeux-f1",
@@ -8961,7 +8961,7 @@
           "partition": "A1 — contexte stage-jardin, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans une équipe de jardinage. Vous indiquez votre lieu de stage. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans une équipe de jardinage. Vous donnez votre lieu de stage. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-jardin-f1",
@@ -9025,7 +9025,7 @@
           "partition": "A1 — contexte club-danse, source rédigée"
         },
         "kind": "form",
-        "task": "Vous faites connaissance avec une partenaire de danse. Vous indiquez votre âge. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous faites connaissance avec une partenaire de danse. Vous donnez votre âge. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-danse-f1",
@@ -9090,7 +9090,7 @@
           "partition": "A1 — contexte cours-informatique, source rédigée"
         },
         "kind": "form",
-        "task": "Vous partagez un ordinateur au cours. Votre partenaire vous demande votre langue. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous partagez un ordinateur au cours. Votre partenaire vous demande votre langue. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-cours-informatique-f1",
@@ -9147,7 +9147,7 @@
           "partition": "A1 — contexte stage-gare, source rédigée"
         },
         "kind": "form",
-        "task": "Vous commencez un stage à la gare. Vous précisez votre service. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous commencez un stage à la gare. Vous donnez le nom de votre service. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-gare-f1",
@@ -9211,7 +9211,7 @@
           "partition": "A1 — contexte festival, source rédigée"
         },
         "kind": "form",
-        "task": "Vous accueillez des visiteurs à un festival. Vous indiquez les langues disponibles. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous accueillez des visiteurs à un festival. Vous donnez les langues disponibles. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-festival-f1",
@@ -9275,7 +9275,7 @@
           "partition": "A1 — contexte atelier-poterie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous découvrez l’atelier de poterie. Une participante vous demande votre métier. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous découvrez l’atelier de poterie. Une participante vous demande votre métier. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-poterie-f1",
@@ -9332,7 +9332,7 @@
           "partition": "A1 — contexte ecole-musique, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez votre professeur de musique. Vous indiquez votre instrument. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez votre professeur de musique. Vous donnez votre instrument. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-ecole-musique-f1",
@@ -9396,7 +9396,7 @@
           "partition": "A1 — contexte projet-sciences, source rédigée"
         },
         "kind": "form",
-        "task": "Vous travaillez avec une nouvelle camarade en sciences. Vous indiquez votre classe. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous travaillez avec une nouvelle camarade en sciences. Vous donnez votre classe. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-projet-sciences-f1",
@@ -9453,7 +9453,7 @@
           "partition": "A1 — contexte stage-vente, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans un magasin pour un stage. Vous donnez votre nom de famille. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans un magasin pour un stage. Vous donnez votre nom de famille. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-vente-f1",
@@ -9517,7 +9517,7 @@
           "partition": "A1 — contexte club-marche, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rejoignez un groupe de marche. Vous dites votre point de départ. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rejoignez un groupe de marche. Vous dites votre point de départ. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-marche-f1",
@@ -9581,7 +9581,7 @@
           "partition": "A1 — contexte atelier-ecriture, source rédigée"
         },
         "kind": "form",
-        "task": "Vous écrivez une carte de présentation. Vous indiquez votre loisir. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous écrivez une carte de présentation. Vous donnez votre loisir. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-ecriture-f1",
@@ -9645,7 +9645,7 @@
           "partition": "A1 — contexte visite-musee, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à une visite avec votre classe. Vous indiquez votre groupe. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à une visite avec votre classe. Vous donnez votre groupe. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-visite-musee-f1",
@@ -9709,7 +9709,7 @@
           "partition": "A1 — contexte stage-menuiserie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez votre maître de stage. Vous dites ce que vous apprenez. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez votre maître de stage. Vous dites ce que vous apprenez. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-menuiserie-f1",
@@ -9766,7 +9766,7 @@
           "partition": "A1 — contexte club-cinema, source rédigée"
         },
         "kind": "form",
-        "task": "Vous prenez la parole au club de cinéma. Vous indiquez votre type de film préféré. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous prenez la parole au club de cinéma. Vous donnez votre type de film préféré. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-cinema-f1",
@@ -9823,7 +9823,7 @@
           "partition": "A1 — contexte cours-cuisine, source rédigée"
         },
         "kind": "form",
-        "task": "Vous formez un binôme en cuisine. Vous indiquez le prénom utilisé sur votre badge. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous formez un binôme en cuisine. Vous donnez le prénom utilisé sur votre badge. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-cours-cuisine-f1",
@@ -9880,7 +9880,7 @@
           "partition": "A1 — contexte accueil-internat, source rédigée"
         },
         "kind": "form",
-        "task": "Vous découvrez votre internat. Vous dites votre ville d’origine dans votre pays. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous découvrez votre internat. Vous dites votre ville d’origine dans votre pays. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-accueil-internat-f1",
@@ -9944,7 +9944,7 @@
           "partition": "A1 — contexte atelier-reparation, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à un atelier de réparation. Vous indiquez le nom de votre association. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à un atelier de réparation. Vous donnez le nom de votre association. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-reparation-f1",
@@ -10008,7 +10008,7 @@
           "partition": "A1 — contexte cours-francais, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans un nouveau cours de français. Vous indiquez votre horaire. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans un nouveau cours de français. Vous donnez votre horaire. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-cours-francais-f1",
@@ -10065,7 +10065,7 @@
           "partition": "A1 — contexte basket, source rédigée"
         },
         "kind": "form",
-        "task": "Vous faites connaissance avec une équipe de basket. Vous indiquez votre rôle. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous faites connaissance avec une équipe de basket. Vous donnez votre rôle. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-basket-f1",
@@ -10129,7 +10129,7 @@
           "partition": "A1 — contexte atelier-radio, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à une émission de radio scolaire. Vous indiquez votre classe. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à une émission de radio scolaire. Vous donnez votre classe. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-radio-f1",
@@ -10186,7 +10186,7 @@
           "partition": "A1 — contexte stage-animalerie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous faites un stage avec des animaux. Vous indiquez votre activité principale. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous faites un stage avec des animaux. Vous donnez votre activité principale. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-animalerie-f1",
@@ -10243,7 +10243,7 @@
           "partition": "A1 — contexte club-ski, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez votre groupe de ski. Vous indiquez votre niveau. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez votre groupe de ski. Vous donnez votre niveau. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-ski-f1",
@@ -10307,7 +10307,7 @@
           "partition": "A1 — contexte atelier-maquette, source rédigée"
         },
         "kind": "form",
-        "task": "Vous construisez une maquette avec des camarades. Vous indiquez votre âge. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous construisez une maquette avec des camarades. Vous donnez votre âge. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-maquette-f1",
@@ -10372,7 +10372,7 @@
           "partition": "A1 — contexte jardin-partage, source rédigée"
         },
         "kind": "form",
-        "task": "Vous vous présentez aux membres d’un jardin partagé. Vous indiquez votre jour disponible. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous vous présentez aux membres d’un jardin partagé. Vous donnez votre jour disponible. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-jardin-partage-f1",
@@ -10436,7 +10436,7 @@
           "partition": "A1 — contexte stage-boulangerie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans une boulangerie pour un stage. Vous indiquez votre heure d’arrivée. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans une boulangerie pour un stage. Vous donnez votre heure d’arrivée. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-boulangerie-f1",
@@ -10500,7 +10500,7 @@
           "partition": "A1 — contexte club-tricot, source rédigée"
         },
         "kind": "form",
-        "task": "Vous découvrez un club de tricot. Vous donnez votre prénom et le nom utilisé au club. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous découvrez un club de tricot. Vous donnez votre prénom et le nom utilisé au club. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-tricot-f1",
@@ -10564,7 +10564,7 @@
           "partition": "A1 — contexte atelier-robotique, source rédigée"
         },
         "kind": "form",
-        "task": "Vous travaillez avec un nouveau partenaire en robotique. Vous indiquez votre projet. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous travaillez avec un nouveau partenaire en robotique. Vous donnez votre projet. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-robotique-f1",
@@ -10628,7 +10628,7 @@
           "partition": "A1 — contexte club-course, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez un partenaire de course. Vous indiquez votre ville. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez un partenaire de course. Vous donnez votre ville. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-course-f1",
@@ -10692,7 +10692,7 @@
           "partition": "A1 — contexte stage-hotel, source rédigée"
         },
         "kind": "form",
-        "task": "Vous commencez un stage dans un hôtel. Vous indiquez votre langue de travail. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous commencez un stage dans un hôtel. Vous donnez votre langue de travail. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-hotel-f1",
@@ -10756,7 +10756,7 @@
           "partition": "A1 — contexte atelier-bande-dessinee, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans un atelier de bande dessinée. Vous indiquez votre personnage préféré. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans un atelier de bande dessinée. Vous donnez votre personnage préféré. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-bande-dessinee-f1",
@@ -10813,7 +10813,7 @@
           "partition": "A1 — contexte equipe-ecologie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rejoignez un groupe de protection de la nature. Vous indiquez votre activité. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rejoignez un groupe de protection de la nature. Vous donnez votre activité. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-equipe-ecologie-f1",
@@ -10877,7 +10877,7 @@
           "partition": "A1 — contexte atelier-couture, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à un atelier de couture. Vous indiquez votre objet à fabriquer. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à un atelier de couture. Vous donnez votre objet à fabriquer. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-couture-f1",
@@ -10934,7 +10934,7 @@
           "partition": "A1 — contexte stage-librairie, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans une librairie pour un stage. Vous dites ce que vous aimez lire. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans une librairie pour un stage. Vous dites ce que vous aimez lire. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-stage-librairie-f1",
@@ -10998,7 +10998,7 @@
           "partition": "A1 — contexte club-echecs, source rédigée"
         },
         "kind": "form",
-        "task": "Vous participez à votre première partie d’échecs. Vous indiquez votre niveau. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous participez à votre première partie d’échecs. Vous donnez votre niveau. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-club-echecs-f1",
@@ -11062,7 +11062,7 @@
           "partition": "A1 — contexte atelier-percussions, source rédigée"
         },
         "kind": "form",
-        "task": "Vous rencontrez un groupe de percussion. Vous indiquez l’instrument utilisé. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous rencontrez un groupe de percussion. Vous donnez l’instrument utilisé. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-atelier-percussions-f1",
@@ -11126,7 +11126,7 @@
           "partition": "A1 — contexte accueil-camping, source rédigée"
         },
         "kind": "form",
-        "task": "Vous arrivez dans un camping avec votre classe. Vous indiquez votre groupe. Complétez ce formulaire avec des informations réelles ou fictives.",
+        "task": "Vous arrivez dans un camping avec votre classe. Vous donnez votre groupe. Complétez ce formulaire avec des informations réelles ou inventées.",
         "fields": [
           {
             "id": "a1-formulaire-accueil-camping-f1",
@@ -11198,7 +11198,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez le document, puis répondez aux questions."
+      "document-set": "Lisez le document.\nRépondez aux questions."
     },
     "units": [
       {
@@ -11211,7 +11211,7 @@
         "questions": [
           {
             "id": "a1-ce-nouvelle-classe-q1",
-            "prompt": "Quel cours Lina commence-t-elle ?",
+            "prompt": "Quel cours est-ce que Lina commence ?",
             "answers": [
               "Le cours de dessin."
             ],
@@ -11237,7 +11237,7 @@
           },
           {
             "id": "a1-ce-nouvelle-classe-q2",
-            "prompt": "Où Lina habite-t-elle ?",
+            "prompt": "Où est-ce que Lina habite ?",
             "answers": [
               "Lina habite à Sion."
             ],
@@ -11249,7 +11249,7 @@
           },
           {
             "id": "a1-ce-nouvelle-classe-q3",
-            "prompt": "Quelles langues Lina parle-t-elle ?",
+            "prompt": "Quelles langues est-ce que Lina parle ?",
             "answers": [
               "Lina parle français et italien."
             ],
@@ -11277,7 +11277,7 @@
         "questions": [
           {
             "id": "a1-ce-correspondant-q1",
-            "prompt": "Pourquoi Nabil écrit-il cette carte ?",
+            "prompt": "Pourquoi est-ce que Nabil écrit cette carte ?",
             "answers": [
               "Pour trouver un correspondant."
             ],
@@ -11303,7 +11303,7 @@
           },
           {
             "id": "a1-ce-correspondant-q2",
-            "prompt": "Quel âge Nabil a-t-il ?",
+            "prompt": "Quel âge est-ce que Nabil a ?",
             "answers": [
               "Nabil a dix-sept ans."
             ],
@@ -11315,7 +11315,7 @@
           },
           {
             "id": "a1-ce-correspondant-q3",
-            "prompt": "Où Nabil lit-il le mercredi ?",
+            "prompt": "Où est-ce que Nabil lit le mercredi ?",
             "answers": [
               "Nabil lit à la bibliothèque."
             ],
@@ -11369,7 +11369,7 @@
           },
           {
             "id": "a1-ce-benevole-q2",
-            "prompt": "Quelles langues Alice parle-t-elle ?",
+            "prompt": "Quelles langues est-ce qu’Alice parle ?",
             "answers": [
               "Alice parle français et allemand."
             ],
@@ -11409,7 +11409,7 @@
         "questions": [
           {
             "id": "a1-ce-entretien-stage-q1",
-            "prompt": "Où Nora fait-elle son stage ?",
+            "prompt": "Où est-ce que Nora fait son stage ?",
             "answers": [
               "À la gare."
             ],
@@ -11435,7 +11435,7 @@
           },
           {
             "id": "a1-ce-entretien-stage-q2",
-            "prompt": "Dans quelle ville Nora habite-t-elle ?",
+            "prompt": "Dans quelle ville est-ce que Nora habite ?",
             "answers": [
               "Nora habite à Bienne."
             ],
@@ -11447,7 +11447,7 @@
           },
           {
             "id": "a1-ce-entretien-stage-q3",
-            "prompt": "Comment Nora vient-elle le matin ?",
+            "prompt": "Comment est-ce que Nora vient le matin ?",
             "answers": [
               "Nora vient en train."
             ],
@@ -11501,7 +11501,7 @@
           },
           {
             "id": "a1-ce-forum-photo-q2",
-            "prompt": "Quelle école Yanis fréquente-t-il ?",
+            "prompt": "Quelle école est-ce que Yanis fréquente ?",
             "answers": [
               "Yanis est élève à l’école du Centre."
             ],
@@ -11513,7 +11513,7 @@
           },
           {
             "id": "a1-ce-forum-photo-q3",
-            "prompt": "Quand Yanis est-il disponible ?",
+            "prompt": "Quand est-ce que Yanis est disponible ?",
             "answers": [
               "Yanis est disponible le mercredi après les cours."
             ],
@@ -11541,7 +11541,7 @@
         "questions": [
           {
             "id": "a1-ce-fiche-musique-q1",
-            "prompt": "De quel instrument Karim joue-t-il ?",
+            "prompt": "De quel instrument est-ce que Karim joue ?",
             "answers": [
               "De la guitare."
             ],
@@ -11567,7 +11567,7 @@
           },
           {
             "id": "a1-ce-fiche-musique-q2",
-            "prompt": "Quel jour Karim vient-il au cours ?",
+            "prompt": "Quel jour est-ce que Karim vient au cours ?",
             "answers": [
               "Karim vient le jeudi."
             ],
@@ -11579,7 +11579,7 @@
           },
           {
             "id": "a1-ce-fiche-musique-q3",
-            "prompt": "Dans quelle salle la professeure accueille-t-elle Karim ?",
+            "prompt": "Dans quelle salle est-ce que la professeure accueille Karim ?",
             "answers": [
               "La professeure accueille Karim dans la salle deux."
             ],
@@ -11607,7 +11607,7 @@
         "questions": [
           {
             "id": "a1-ce-lettre-accueil-q1",
-            "prompt": "Pourquoi Jade vient-elle chez cette famille ?",
+            "prompt": "Pourquoi est-ce que Jade vient chez cette famille ?",
             "answers": [
               "Pour un échange de classe."
             ],
@@ -11633,7 +11633,7 @@
           },
           {
             "id": "a1-ce-lettre-accueil-q2",
-            "prompt": "De quelle ville Jade vient-elle ?",
+            "prompt": "De quelle ville est-ce que Jade vient ?",
             "answers": [
               "Jade vient de Genève."
             ],
@@ -11673,7 +11673,7 @@
         "questions": [
           {
             "id": "a1-ce-tandem-q1",
-            "prompt": "Quelle langue Amir veut-il pratiquer ?",
+            "prompt": "Quelle langue est-ce qu’Amir veut pratiquer ?",
             "answers": [
               "L’allemand."
             ],
@@ -11699,7 +11699,7 @@
           },
           {
             "id": "a1-ce-tandem-q2",
-            "prompt": "Quand Amir est-il libre ?",
+            "prompt": "Quand est-ce qu’Amir est libre ?",
             "answers": [
               "Amir est libre le mardi à dix-sept heures."
             ],
@@ -11711,7 +11711,7 @@
           },
           {
             "id": "a1-ce-tandem-q3",
-            "prompt": "Où Amir propose-t-il une rencontre ?",
+            "prompt": "Où est-ce qu’Amir propose une rencontre ?",
             "answers": [
               "Amir propose une rencontre à la bibliothèque du Centre."
             ],
@@ -11739,7 +11739,7 @@
         "questions": [
           {
             "id": "a1-ce-carnet-premier-jour-q1",
-            "prompt": "Quelle langue Hana parle-t-elle ?",
+            "prompt": "Quelle langue est-ce que Hana parle ?",
             "answers": [
               "Le coréen."
             ],
@@ -11765,7 +11765,7 @@
           },
           {
             "id": "a1-ce-carnet-premier-jour-q2",
-            "prompt": "Où Hana habite-t-elle ?",
+            "prompt": "Où est-ce que Hana habite ?",
             "answers": [
               "Hana habite à Villeneuve."
             ],
@@ -11777,7 +11777,7 @@
           },
           {
             "id": "a1-ce-carnet-premier-jour-q3",
-            "prompt": "À qui Hana montre-t-elle une photo ?",
+            "prompt": "À qui est-ce que Hana montre une photo ?",
             "answers": [
               "Hana montre une photo à Sara."
             ],
@@ -11831,7 +11831,7 @@
           },
           {
             "id": "a1-ce-duo-projet-q2",
-            "prompt": "Où Tom habite-t-il ?",
+            "prompt": "Où est-ce que Tom habite ?",
             "answers": [
               "Tom habite à Ardon."
             ],
@@ -11843,7 +11843,7 @@
           },
           {
             "id": "a1-ce-duo-projet-q3",
-            "prompt": "Quand les deux élèves travaillent-ils ensemble ?",
+            "prompt": "Quand est-ce que les deux élèves travaillent ensemble ?",
             "answers": [
               "Ils travaillent ensemble le vendredi."
             ],
@@ -11871,7 +11871,7 @@
         "questions": [
           {
             "id": "a1-ce-profil-sport-q1",
-            "prompt": "Quel sport Enzo commence-t-il ?",
+            "prompt": "Quel sport est-ce qu’Enzo commence ?",
             "answers": [
               "Le basket."
             ],
@@ -11897,7 +11897,7 @@
           },
           {
             "id": "a1-ce-profil-sport-q2",
-            "prompt": "Dans quel groupe Enzo est-il ?",
+            "prompt": "Dans quel groupe est-ce qu’Enzo est ?",
             "answers": [
               "Enzo est dans le groupe des débutants."
             ],
@@ -11909,7 +11909,7 @@
           },
           {
             "id": "a1-ce-profil-sport-q3",
-            "prompt": "Quel numéro Enzo porte-t-il ?",
+            "prompt": "Quel numéro est-ce qu’Enzo porte ?",
             "answers": [
               "Enzo porte le numéro huit."
             ],
@@ -11963,7 +11963,7 @@
           },
           {
             "id": "a1-ce-animateur-q2",
-            "prompt": "Quelles langues Luca utilise-t-il pour lire ?",
+            "prompt": "Quelles langues est-ce que Luca utilise pour lire ?",
             "answers": [
               "Luca lit en français et en italien."
             ],
@@ -12003,7 +12003,7 @@
         "questions": [
           {
             "id": "a1-ce-carte-echange-q1",
-            "prompt": "Où Omar étudie-t-il ?",
+            "prompt": "Où est-ce qu’Omar étudie ?",
             "answers": [
               "À Sion."
             ],
@@ -12029,7 +12029,7 @@
           },
           {
             "id": "a1-ce-carte-echange-q2",
-            "prompt": "Quel sport Omar aime-t-il ?",
+            "prompt": "Quel sport est-ce qu’Omar aime ?",
             "answers": [
               "Omar aime le football."
             ],
@@ -12069,7 +12069,7 @@
         "questions": [
           {
             "id": "a1-ce-candidature-benevolat-q1",
-            "prompt": "Pourquoi Théo écrit-il ?",
+            "prompt": "Pourquoi est-ce que Théo écrit ?",
             "answers": [
               "Pour proposer son aide."
             ],
@@ -12095,7 +12095,7 @@
           },
           {
             "id": "a1-ce-candidature-benevolat-q2",
-            "prompt": "Quand Théo est-il disponible ?",
+            "prompt": "Quand est-ce que Théo est disponible ?",
             "answers": [
               "Théo est disponible samedi."
             ],
@@ -12107,7 +12107,7 @@
           },
           {
             "id": "a1-ce-candidature-benevolat-q3",
-            "prompt": "Quelles langues Théo parle-t-il ?",
+            "prompt": "Quelles langues est-ce que Théo parle ?",
             "answers": [
               "Théo parle allemand et français."
             ],
@@ -12161,7 +12161,7 @@
           },
           {
             "id": "a1-ce-rencontre-parc-q2",
-            "prompt": "Dans quel quartier Salma habite-t-elle ?",
+            "prompt": "Dans quel quartier est-ce que Salma habite ?",
             "answers": [
               "Salma habite dans le quartier des Fleurs."
             ],
@@ -12201,7 +12201,7 @@
         "questions": [
           {
             "id": "a1-ce-binome-ordinateur-q1",
-            "prompt": "Quel cours Rania commence-t-elle ?",
+            "prompt": "Quel cours est-ce que Rania commence ?",
             "answers": [
               "Un cours d’informatique."
             ],
@@ -12227,7 +12227,7 @@
           },
           {
             "id": "a1-ce-binome-ordinateur-q2",
-            "prompt": "Où Rania habite-t-elle ?",
+            "prompt": "Où est-ce que Rania habite ?",
             "answers": [
               "Rania habite à Bussigny."
             ],
@@ -12239,7 +12239,7 @@
           },
           {
             "id": "a1-ce-binome-ordinateur-q3",
-            "prompt": "Où peut-on retrouver Rania ?",
+            "prompt": "Où est-ce qu’on peut retrouver Rania ?",
             "answers": [
               "On peut retrouver Rania à l’accueil."
             ],
@@ -12293,7 +12293,7 @@
           },
           {
             "id": "a1-ce-trois-membres-q2",
-            "prompt": "Quand Yara vient-elle au jardin ?",
+            "prompt": "Quand est-ce que Yara vient au jardin ?",
             "answers": [
               "Yara vient le mercredi."
             ],
@@ -12305,7 +12305,7 @@
           },
           {
             "id": "a1-ce-trois-membres-q3",
-            "prompt": "Quelle activité Jules fait-il avec le groupe ?",
+            "prompt": "Quelle activité est-ce que Jules fait avec le groupe ?",
             "answers": [
               "Jules ramasse les déchets."
             ],
@@ -12333,7 +12333,7 @@
         "questions": [
           {
             "id": "a1-ce-note-stage-q1",
-            "prompt": "Où Hugo commence-t-il son stage ?",
+            "prompt": "Où est-ce que Hugo commence son stage ?",
             "answers": [
               "À la boulangerie."
             ],
@@ -12359,7 +12359,7 @@
           },
           {
             "id": "a1-ce-note-stage-q2",
-            "prompt": "À quelle heure Hugo arrive-t-il ?",
+            "prompt": "À quelle heure est-ce que Hugo arrive ?",
             "answers": [
               "Hugo arrive à six heures."
             ],
@@ -12399,7 +12399,7 @@
         "questions": [
           {
             "id": "a1-ce-nouvelle-voisine-q1",
-            "prompt": "Pourquoi Lamia s’inscrit-elle au club ?",
+            "prompt": "Pourquoi est-ce que Lamia s’inscrit au club ?",
             "answers": [
               "Pour rencontrer les habitants."
             ],
@@ -12425,7 +12425,7 @@
           },
           {
             "id": "a1-ce-nouvelle-voisine-q2",
-            "prompt": "Où Lamia travaille-t-elle ?",
+            "prompt": "Où est-ce que Lamia travaille ?",
             "answers": [
               "Lamia travaille dans une librairie."
             ],
@@ -12437,7 +12437,7 @@
           },
           {
             "id": "a1-ce-nouvelle-voisine-q3",
-            "prompt": "Où le club accueille-t-il Lamia ?",
+            "prompt": "Où est-ce que le club accueille Lamia ?",
             "answers": [
               "Le club accueille Lamia devant la maison de quartier."
             ],
@@ -12465,7 +12465,7 @@
         "questions": [
           {
             "id": "a1-ce-livret-accueil-q1",
-            "prompt": "Dans quel service Nathan travaille-t-il ?",
+            "prompt": "Dans quel service est-ce que Nathan travaille ?",
             "answers": [
               "À la réception."
             ],
@@ -12491,7 +12491,7 @@
           },
           {
             "id": "a1-ce-livret-accueil-q2",
-            "prompt": "Quand Nathan travaille-t-il ?",
+            "prompt": "Quand est-ce que Nathan travaille ?",
             "answers": [
               "Nathan travaille l’après-midi."
             ],
@@ -12503,7 +12503,7 @@
           },
           {
             "id": "a1-ce-livret-accueil-q3",
-            "prompt": "De quel instrument Nathan joue-t-il ?",
+            "prompt": "De quel instrument est-ce que Nathan joue ?",
             "answers": [
               "Nathan joue du piano."
             ],
@@ -15550,7 +15550,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous au groupe et indiquez votre point de départ. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quelle est ton adresse email ?",
+        "task": "Présentez-vous au groupe et donnez votre point de départ. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quelle est ton adresse email ?",
         "rubric": [
           {
             "id": "tache",
@@ -15758,7 +15758,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous aux acteurs et indiquez votre école. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Dans quelle école es-tu élève ?",
+        "task": "Présentez-vous aux acteurs et donnez votre école. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Dans quelle école es-tu élève ?",
         "rubric": [
           {
             "id": "tache",
@@ -15810,7 +15810,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous à l’entraîneur et indiquez votre groupe. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quel est ton prénom ?",
+        "task": "Présentez-vous à l’entraîneur et donnez votre groupe. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quel est ton prénom ?",
         "rubric": [
           {
             "id": "tache",
@@ -16122,7 +16122,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous aux bénévoles et indiquez les langues que vous utilisez. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quelles langues parles-tu pour accueillir les visiteurs ?",
+        "task": "Présentez-vous aux bénévoles et donnez les langues que vous utilisez. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quelles langues parles-tu pour accueillir les visiteurs ?",
         "rubric": [
           {
             "id": "tache",
@@ -16382,7 +16382,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous au groupe et indiquez votre départ. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : D’où pars-tu ?",
+        "task": "Présentez-vous au groupe et donnez votre départ. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : D’où pars-tu ?",
         "rubric": [
           {
             "id": "tache",
@@ -16486,7 +16486,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous à la guide et indiquez votre groupe. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Dans quel groupe es-tu ?",
+        "task": "Présentez-vous à la guide et donnez votre groupe. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Dans quel groupe es-tu ?",
         "rubric": [
           {
             "id": "tache",
@@ -16694,7 +16694,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous à votre voisine et indiquez votre ville d’origine. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : De quelle ville viens-tu ?",
+        "task": "Présentez-vous à votre voisine et donnez votre ville d’origine. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : De quelle ville viens-tu ?",
         "rubric": [
           {
             "id": "tache",
@@ -17006,7 +17006,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous au moniteur et indiquez votre niveau. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quel est ton niveau en ski ?",
+        "task": "Présentez-vous au moniteur et donnez votre niveau. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quel est ton niveau en ski ?",
         "rubric": [
           {
             "id": "tache",
@@ -17110,7 +17110,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous aux jardiniers et indiquez votre disponibilité. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quand es-tu disponible pour le jardin ?",
+        "task": "Présentez-vous aux jardiniers et donnez votre disponibilité. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Quand es-tu disponible pour le jardin ?",
         "rubric": [
           {
             "id": "tache",
@@ -17526,7 +17526,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous à l’animatrice et indiquez votre projet. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Que prépares-tu ?",
+        "task": "Présentez-vous à l’animatrice et donnez votre projet. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Que prépares-tu ?",
         "rubric": [
           {
             "id": "tache",
@@ -17734,7 +17734,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez-vous à l’accueil et indiquez votre groupe de voyage. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Avec qui voyages-tu ?",
+        "task": "Présentez-vous à l’accueil et donnez votre groupe de voyage. Vous pouvez utiliser la fiche ou inventer une identité. Pour poursuivre : Avec qui voyages-tu ?",
         "rubric": [
           {
             "id": "tache",

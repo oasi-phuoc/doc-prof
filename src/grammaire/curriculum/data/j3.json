@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte la forme demandée, le sujet et le repère de chaque situation.",
-      "gap": "Complétez avec le groupe verbal entier, selon la forme demandée et le verbe indiqué."
+      "choice": "Lisez la situation. Regardez le sujet et le repère de temps. Choisissez le groupe verbal dans la forme demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal dans la forme demandée."
     },
     "units": [
       {
@@ -1596,7 +1596,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la construction du gérondif ou son rattachement au sujet, puis réécrivez la phrase entière."
+      "correct": "Corrigez la construction du gérondif ou son rattachement au sujet.\nRéécrivez la phrase complète."
     },
     "units": [
       {
@@ -2771,7 +2771,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez les faits selon la consigne, sans modifier les rôles ni le repère temporel."
+      "transform": "Dites les mêmes faits avec d’autres mots. Gardez les rôles et le repère de temps."
     },
     "units": [
       {
@@ -2785,7 +2785,7 @@
         "kind": "transform",
         "prompt": "Je prépare le repas. Pendant ce temps, j’écoute la radio.",
         "cue": "La personne qui parle prépare le repas et écoute la radio au même moment. Verbe à employer : préparer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "J’écoute la radio en préparant le repas."
         ],
@@ -2803,7 +2803,7 @@
         "kind": "transform",
         "prompt": "Tu racontes une histoire. Pendant ce temps, tu souris.",
         "cue": "Tu racontes une histoire avec le sourire pendant tout le récit. Verbe à employer : sourire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Tu racontes une histoire en souriant."
         ],
@@ -2821,7 +2821,7 @@
         "kind": "transform",
         "prompt": "Elle dessine un paysage. Pendant ce temps, elle écoute de la musique.",
         "cue": "Elle dessine un paysage et écoute de la musique au même moment. Verbe à employer : écouter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elle dessine un paysage en écoutant de la musique."
         ],
@@ -2839,7 +2839,7 @@
         "kind": "transform",
         "prompt": "Il prend des notes. Pendant ce temps, il lit le guide de voyage.",
         "cue": "Il prend des notes pendant sa lecture du guide de voyage. Verbe à employer : lire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il prend des notes en lisant le guide."
         ],
@@ -2857,7 +2857,7 @@
         "kind": "transform",
         "prompt": "Nous discutons du week-end. Pendant ce temps, nous faisons la vaisselle.",
         "cue": "Le groupe discute du week-end pendant la vaisselle. Rôle : nous. Verbe à employer : faire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous discutons du week-end en faisant la vaisselle."
         ],
@@ -2875,7 +2875,7 @@
         "kind": "transform",
         "prompt": "Vous bavardez à la cantine. Pendant ce temps, vous mangez.",
         "cue": "Vous bavardez pendant votre repas à la cantine. Verbe à employer : manger.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Vous bavardez en mangeant à la cantine."
         ],
@@ -2893,7 +2893,7 @@
         "kind": "transform",
         "prompt": "Ils discutent de leur voyage. Pendant ce temps, ils marchent dans le parc.",
         "cue": "Ils discutent de leur voyage pendant leur promenade dans le parc. Verbe à employer : marcher.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Ils discutent de leur voyage en marchant dans le parc."
         ],
@@ -2911,7 +2911,7 @@
         "kind": "transform",
         "prompt": "Elles notent les horaires. Pendant ce temps, elles écoutent la responsable.",
         "cue": "Elles notent les horaires pendant qu’elles écoutent la responsable. Verbe à employer : écouter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elles notent les horaires en écoutant la responsable."
         ],
@@ -2929,7 +2929,7 @@
         "kind": "transform",
         "prompt": "Je vérifie les quantités. Pendant ce temps, je lis la recette.",
         "cue": "La personne qui parle vérifie les quantités pendant la lecture de la recette. Verbe à employer : lire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Je vérifie les quantités en lisant la recette."
         ],
@@ -2947,7 +2947,7 @@
         "kind": "transform",
         "prompt": "Tu fredonnes une chanson. Pendant ce temps, tu ranges ta chambre.",
         "cue": "Tu fredonnes une chanson pendant le rangement de ta chambre. Verbe à employer : ranger.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Tu fredonnes en rangeant ta chambre."
         ],
@@ -2965,7 +2965,7 @@
         "kind": "transform",
         "prompt": "Elle parle à sa voisine. Pendant ce temps, elle arrose les fleurs.",
         "cue": "Elle parle à sa voisine pendant l’arrosage des fleurs sur le balcon. Verbe à employer : arroser.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elle parle à sa voisine en arrosant les fleurs."
         ],
@@ -2983,7 +2983,7 @@
         "kind": "transform",
         "prompt": "Il explique la règle. Pendant ce temps, il écrit un exemple au tableau.",
         "cue": "Il explique la règle pendant qu’il écrit un exemple au tableau. Verbe à employer : écrire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il explique la règle en écrivant un exemple au tableau."
         ],
@@ -3001,7 +3001,7 @@
         "kind": "transform",
         "prompt": "Nous observons les oiseaux. Pendant ce temps, nous marchons sur le sentier.",
         "cue": "Nous observons les oiseaux pendant une marche sur le sentier. Verbe à employer : marcher.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous observons les oiseaux en marchant sur le sentier."
         ],
@@ -3019,7 +3019,7 @@
         "kind": "transform",
         "prompt": "Vous décrivez les étapes. Pendant ce temps, vous construisez une maquette.",
         "cue": "Vous décrivez les étapes pendant la fabrication d’une maquette. Verbe à employer : construire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Vous décrivez les étapes en construisant une maquette."
         ],
@@ -3037,7 +3037,7 @@
         "kind": "transform",
         "prompt": "Ils parlent des couleurs. Pendant ce temps, ils peignent une affiche.",
         "cue": "Ils parlent des couleurs pendant qu’ils peignent une affiche. Verbe à employer : peindre.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Ils parlent des couleurs en peignant une affiche."
         ],
@@ -3055,7 +3055,7 @@
         "kind": "transform",
         "prompt": "Elles discutent de la sortie. Pendant ce temps, elles boivent du thé.",
         "cue": "Elles discutent de la sortie pendant qu’elles boivent du thé. Verbe à employer : boire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elles discutent de la sortie en buvant du thé."
         ],
@@ -3073,7 +3073,7 @@
         "kind": "transform",
         "prompt": "J’écoute un enregistrement. Pendant ce temps, je voyage dans le métro.",
         "cue": "La personne qui parle écoute un enregistrement pendant son trajet assis dans le métro. Verbe à employer : voyager.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "J’écoute un enregistrement en voyageant dans le métro."
         ],
@@ -3091,7 +3091,7 @@
         "kind": "transform",
         "prompt": "Tu écoutes la météo. Pendant ce temps, tu prépares ton sac.",
         "cue": "Tu écoutes la météo pendant la préparation de ton sac. Verbe à employer : préparer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Tu écoutes la météo en préparant ton sac."
         ],
@@ -3109,7 +3109,7 @@
         "kind": "transform",
         "prompt": "Elle prend des notes. Pendant ce temps, elle téléphone au médecin.",
         "cue": "Elle prend des notes pendant la conversation avec le médecin, assise à son bureau. Verbe à employer : téléphoner.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elle prend des notes en téléphonant au médecin."
         ],
@@ -3127,7 +3127,7 @@
         "kind": "transform",
         "prompt": "Il regarde la route. Pendant ce temps, il conduit.",
         "cue": "Il regarde la route pendant qu’il conduit. Il ne fait aucune autre activité. Verbe à employer : conduire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il regarde la route en conduisant."
         ],
@@ -3145,7 +3145,7 @@
         "kind": "transform",
         "prompt": "Nous parlons des vacances. Pendant ce temps, nous finissons la décoration.",
         "cue": "Nous parlons des vacances pendant que nous finissons la décoration de la salle. Verbe à employer : finir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous parlons des vacances en finissant la décoration."
         ],
@@ -3163,7 +3163,7 @@
         "kind": "transform",
         "prompt": "Vous comparez les prix. Pendant ce temps, vous choisissez une lampe.",
         "cue": "Vous comparez les prix pendant que vous choisissez une lampe. Verbe à employer : choisir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Vous comparez les prix en choisissant une lampe."
         ],
@@ -3181,7 +3181,7 @@
         "kind": "transform",
         "prompt": "Ils comptent les livres. Pendant ce temps, ils remplissent les cartons.",
         "cue": "Ils comptent les livres pendant qu’ils remplissent les cartons. Verbe à employer : remplir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Ils comptent les livres en remplissant les cartons."
         ],
@@ -3199,7 +3199,7 @@
         "kind": "transform",
         "prompt": "Elles cherchent un exemple. Pendant ce temps, elles réfléchissent à la réponse.",
         "cue": "Elles cherchent un exemple pendant leur réflexion sur la réponse. Verbe à employer : réfléchir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elles cherchent un exemple en réfléchissant à la réponse."
         ],
@@ -3217,7 +3217,7 @@
         "kind": "transform",
         "prompt": "Je salue mes collègues. Au même moment, j’entre dans le bureau.",
         "cue": "La personne qui parle salue ses collègues au moment où elle entre dans le bureau. Verbe à employer : entrer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Je salue mes collègues en entrant dans le bureau."
         ],
@@ -3235,7 +3235,7 @@
         "kind": "transform",
         "prompt": "Tu poses une question. Au même moment, tu commences l’exercice.",
         "cue": "Tu poses une question au moment où tu commences l’exercice. Verbe à employer : commencer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Tu poses une question en commençant l’exercice."
         ],
@@ -3253,7 +3253,7 @@
         "kind": "transform",
         "prompt": "Elle sourit. Pendant ce temps, elle accueille les visiteurs.",
         "cue": "Elle sourit pendant qu’elle accueille les visiteurs à la porte. Verbe à employer : accueillir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elle sourit en accueillant les visiteurs."
         ],
@@ -3271,7 +3271,7 @@
         "kind": "transform",
         "prompt": "Il vérifie le contenu du sac. Pendant ce temps, il prend les affaires du cours.",
         "cue": "Il vérifie le contenu du sac pendant qu’il prend les affaires pour le cours. Verbe à employer : prendre.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il vérifie le contenu du sac en prenant les affaires du cours."
         ],
@@ -3289,7 +3289,7 @@
         "kind": "transform",
         "prompt": "Nous gardons le même rythme. Pendant ce temps, nous courons sur la piste.",
         "cue": "Nous gardons le même rythme pendant notre course sur la piste. Verbe à employer : courir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous gardons le même rythme en courant sur la piste."
         ],
@@ -3307,7 +3307,7 @@
         "kind": "transform",
         "prompt": "Vous vérifiez la cuisson. Au même moment, vous soulevez le couvercle.",
         "cue": "Vous vérifiez la cuisson pendant que vous soulevez le couvercle. Verbe à employer : soulever.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Vous vérifiez la cuisson en soulevant le couvercle."
         ],
@@ -3325,7 +3325,7 @@
         "kind": "transform",
         "prompt": "Ils expliquent leur idée. Pendant ce temps, ils dessinent un schéma au tableau.",
         "cue": "Ils expliquent leur idée pendant qu’ils dessinent un schéma au tableau. Verbe à employer : dessiner.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Ils expliquent leur idée en dessinant un schéma."
         ],
@@ -3343,7 +3343,7 @@
         "kind": "transform",
         "prompt": "Elles parlent du repas. Pendant ce temps, elles plient le linge.",
         "cue": "Elles parlent du repas pendant qu’elles plient le linge. Verbe à employer : plier.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elles parlent du repas en pliant le linge."
         ],
@@ -3361,7 +3361,7 @@
         "kind": "transform",
         "prompt": "Je vérifie le goût. Au même moment, je goûte la soupe.",
         "cue": "La personne qui parle vérifie le goût pendant qu’elle goûte la soupe. Verbe à employer : goûter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Je vérifie le goût en goûtant la soupe."
         ],
@@ -3379,7 +3379,7 @@
         "kind": "transform",
         "prompt": "Tu observes le modèle. Pendant ce temps, tu assembles les pièces du puzzle.",
         "cue": "Tu observes le modèle pendant que tu assembles les pièces du puzzle. Verbe à employer : assembler.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Tu observes le modèle en assemblant les pièces."
         ],
@@ -3397,7 +3397,7 @@
         "kind": "transform",
         "prompt": "Elle écoute un récit. Pendant ce temps, elle coud un bouton.",
         "cue": "Elle écoute un récit pendant qu’elle coud un bouton, assise près de la fenêtre. Verbe à employer : coudre.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Elle écoute un récit en cousant un bouton."
         ],
@@ -3415,7 +3415,7 @@
         "kind": "transform",
         "prompt": "Il chante. Pendant ce temps, il lave son vélo dans la cour.",
         "cue": "Il chante pendant qu’il lave son vélo dans la cour. Verbe à employer : laver.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il chante en lavant son vélo."
         ],
@@ -3433,7 +3433,7 @@
         "kind": "transform",
         "prompt": "Nous soulignons les mots importants. Pendant ce temps, nous lisons la consigne.",
         "cue": "Nous soulignons les mots importants pendant notre lecture de la consigne. Verbe à employer : lire.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous soulignons les mots importants en lisant la consigne."
         ],
@@ -3451,7 +3451,7 @@
         "kind": "transform",
         "prompt": "Il répond aux questions. Au même moment, il est très fatigué.",
         "cue": "Il répond aux questions malgré sa grande fatigue. Les deux états existent au même moment. Verbe à employer : être.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Il répond aux questions tout en étant très fatigué."
         ],
@@ -3469,7 +3469,7 @@
         "kind": "transform",
         "prompt": "Le groupe continue à travailler. Au même moment, il a peu de matériel.",
         "cue": "Le groupe continue à travailler malgré le peu de matériel dont il dispose à ce moment-là. Verbe à employer : avoir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Le groupe continue à travailler tout en ayant peu de matériel."
         ],
@@ -3487,7 +3487,7 @@
         "kind": "transform",
         "prompt": "Nous écoutons la consigne. Au même moment, nous savons déjà quoi faire.",
         "cue": "Nous écoutons la consigne, même si nous savons déjà quoi faire à cet instant. Verbe à employer : savoir.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Nous écoutons la consigne tout en sachant déjà quoi faire."
         ],
@@ -3505,7 +3505,7 @@
         "kind": "transform",
         "prompt": "Le visiteur consulte le plan. Au même moment, il entre dans le musée.",
         "cue": "Le visiteur entre dans le musée et consulte le plan au même moment. Verbe à employer : entrer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Le visiteur consulte le plan en entrant dans le musée."
         ],
@@ -3523,7 +3523,7 @@
         "kind": "transform",
         "prompt": "L’élève écrit la date. Pendant ce temps, il écoute le professeur.",
         "cue": "L’élève écoute le professeur et écrit la date pendant cette écoute. Verbe à employer : écouter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "L’élève écrit la date en écoutant le professeur."
         ],
@@ -3541,7 +3541,7 @@
         "kind": "transform",
         "prompt": "La voisine parle au gardien. Pendant ce temps, elle ferme son portail.",
         "cue": "La voisine parle au gardien pendant qu’elle ferme son portail. Verbe à employer : fermer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "La voisine parle au gardien en fermant son portail."
         ],
@@ -3559,7 +3559,7 @@
         "kind": "transform",
         "prompt": "La bibliothécaire explique le classement. Pendant ce temps, elle range les livres.",
         "cue": "La bibliothécaire explique le classement pendant qu’elle range les livres. Verbe à employer : ranger.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "La bibliothécaire explique le classement en rangeant les livres."
         ],
@@ -3577,7 +3577,7 @@
         "kind": "transform",
         "prompt": "Le serveur annonce le menu. Au même moment, il apporte la carte à la table.",
         "cue": "Le serveur annonce le menu pendant qu’il apporte la carte à la table. Verbe à employer : apporter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Le serveur annonce le menu en apportant la carte."
         ],
@@ -3595,7 +3595,7 @@
         "kind": "transform",
         "prompt": "La jardinière parle des saisons. Pendant ce temps, elle plante des fleurs.",
         "cue": "La jardinière parle des saisons pendant qu’elle plante des fleurs. Verbe à employer : planter.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "La jardinière parle des saisons en plantant des fleurs."
         ],
@@ -3613,7 +3613,7 @@
         "kind": "transform",
         "prompt": "La photographe observe le paysage. Pendant ce temps, elle règle son appareil.",
         "cue": "La photographe observe le paysage pendant qu’elle règle son appareil. Verbe à employer : régler.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "La photographe observe le paysage en réglant son appareil."
         ],
@@ -3631,7 +3631,7 @@
         "kind": "transform",
         "prompt": "L’artisan écoute la cliente. Pendant ce temps, il mesure la planche.",
         "cue": "L’artisan écoute la cliente pendant qu’il mesure la planche. Verbe à employer : mesurer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "L’artisan écoute la cliente en mesurant la planche."
         ],
@@ -3649,7 +3649,7 @@
         "kind": "transform",
         "prompt": "La musicienne marque le rythme. Pendant ce temps, elle joue du piano.",
         "cue": "La musicienne marque le rythme pendant qu’elle joue du piano. Verbe à employer : jouer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "La musicienne marque le rythme en jouant du piano."
         ],
@@ -3667,7 +3667,7 @@
         "kind": "transform",
         "prompt": "Le guide décrit le château. Pendant ce temps, il montre la tour aux visiteurs.",
         "cue": "Le guide décrit le château pendant qu’il montre la tour aux visiteurs. Verbe à employer : montrer.",
-        "directive": "Reliez les deux faits avec le gérondif du verbe indiqué. Gardez le sujet commun et le verbe principal.",
+        "directive": "Reliez les deux faits. Mettez le verbe donné au gérondif. Gardez le même sujet et le verbe principal.",
         "answers": [
           "Le guide décrit le château en montrant la tour."
         ],
@@ -3696,7 +3696,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez les faits avec la construction demandée puis répondez à la relance."
+      "open-oral": "Présentez les faits avec la construction demandée. Répondez à la question suivante."
     },
     "units": [
       {
@@ -3710,7 +3710,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle prépare le repas et écoute la radio au même moment.\nFaits : Je prépare le repas. Pendant ce temps, j’écoute la radio.\nVerbe au gérondif : préparer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Qu’écoute la personne ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Qu’écoute la personne ? »",
         "answers": [
           "J’écoute la radio en préparant le repas.\nRéponse à la relance : La radio."
         ],
@@ -3742,7 +3742,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu racontes une histoire avec le sourire pendant tout le récit.\nFaits : Tu racontes une histoire. Pendant ce temps, tu souris.\nVerbe au gérondif : sourire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que racontes-tu ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que racontes-tu ? »",
         "answers": [
           "Tu racontes une histoire en souriant.\nRéponse à la relance : Une histoire."
         ],
@@ -3774,7 +3774,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle dessine un paysage et écoute de la musique au même moment.\nFaits : Elle dessine un paysage. Pendant ce temps, elle écoute de la musique.\nVerbe au gérondif : écouter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que dessine-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que dessine-t-elle ? »",
         "answers": [
           "Elle dessine un paysage en écoutant de la musique.\nRéponse à la relance : Un paysage."
         ],
@@ -3806,7 +3806,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il prend des notes pendant sa lecture du guide de voyage.\nFaits : Il prend des notes. Pendant ce temps, il lit le guide de voyage.\nVerbe au gérondif : lire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quel guide s’agit-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quel guide s’agit-il ? »",
         "answers": [
           "Il prend des notes en lisant le guide.\nRéponse à la relance : D’un guide de voyage."
         ],
@@ -3838,7 +3838,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe discute du week-end pendant la vaisselle. Rôle : nous.\nFaits : Nous discutons du week-end. Pendant ce temps, nous faisons la vaisselle.\nVerbe au gérondif : faire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quoi parle le groupe ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quoi parle le groupe ? »",
         "answers": [
           "Nous discutons du week-end en faisant la vaisselle.\nRéponse à la relance : Du week-end."
         ],
@@ -3870,7 +3870,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous bavardez pendant votre repas à la cantine.\nFaits : Vous bavardez à la cantine. Pendant ce temps, vous mangez.\nVerbe au gérondif : manger.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où se passe la scène ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où se passe la scène ? »",
         "answers": [
           "Vous bavardez en mangeant à la cantine.\nRéponse à la relance : À la cantine."
         ],
@@ -3902,7 +3902,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils discutent de leur voyage pendant leur promenade dans le parc.\nFaits : Ils discutent de leur voyage. Pendant ce temps, ils marchent dans le parc.\nVerbe au gérondif : marcher.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où marchent-ils ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où marchent-ils ? »",
         "answers": [
           "Ils discutent de leur voyage en marchant dans le parc.\nRéponse à la relance : Dans le parc."
         ],
@@ -3934,7 +3934,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles notent les horaires pendant qu’elles écoutent la responsable.\nFaits : Elles notent les horaires. Pendant ce temps, elles écoutent la responsable.\nVerbe au gérondif : écouter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quelles informations notent-elles ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quelles informations notent-elles ? »",
         "answers": [
           "Elles notent les horaires en écoutant la responsable.\nRéponse à la relance : Les horaires."
         ],
@@ -3966,7 +3966,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle vérifie les quantités pendant la lecture de la recette.\nFaits : Je vérifie les quantités. Pendant ce temps, je lis la recette.\nVerbe au gérondif : lire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que vérifiez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que vérifiez-vous ? »",
         "answers": [
           "Je vérifie les quantités en lisant la recette.\nRéponse à la relance : Les quantités."
         ],
@@ -3998,7 +3998,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu fredonnes une chanson pendant le rangement de ta chambre.\nFaits : Tu fredonnes une chanson. Pendant ce temps, tu ranges ta chambre.\nVerbe au gérondif : ranger.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu ranges-tu ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu ranges-tu ? »",
         "answers": [
           "Tu fredonnes en rangeant ta chambre.\nRéponse à la relance : Ma chambre."
         ],
@@ -4030,7 +4030,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle parle à sa voisine pendant l’arrosage des fleurs sur le balcon.\nFaits : Elle parle à sa voisine. Pendant ce temps, elle arrose les fleurs.\nVerbe au gérondif : arroser.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où sont les fleurs ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où sont les fleurs ? »",
         "answers": [
           "Elle parle à sa voisine en arrosant les fleurs.\nRéponse à la relance : Sur le balcon."
         ],
@@ -4062,7 +4062,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il explique la règle pendant qu’il écrit un exemple au tableau.\nFaits : Il explique la règle. Pendant ce temps, il écrit un exemple au tableau.\nVerbe au gérondif : écrire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où écrit-il l’exemple ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où écrit-il l’exemple ? »",
         "answers": [
           "Il explique la règle en écrivant un exemple au tableau.\nRéponse à la relance : Au tableau."
         ],
@@ -4094,7 +4094,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous observons les oiseaux pendant une marche sur le sentier.\nFaits : Nous observons les oiseaux. Pendant ce temps, nous marchons sur le sentier.\nVerbe au gérondif : marcher.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quels animaux observez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quels animaux observez-vous ? »",
         "answers": [
           "Nous observons les oiseaux en marchant sur le sentier.\nRéponse à la relance : Les oiseaux."
         ],
@@ -4126,7 +4126,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous décrivez les étapes pendant la fabrication d’une maquette.\nFaits : Vous décrivez les étapes. Pendant ce temps, vous construisez une maquette.\nVerbe au gérondif : construire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel objet fabriquez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet fabriquez-vous ? »",
         "answers": [
           "Vous décrivez les étapes en construisant une maquette.\nRéponse à la relance : Une maquette."
         ],
@@ -4158,7 +4158,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils parlent des couleurs pendant qu’ils peignent une affiche.\nFaits : Ils parlent des couleurs. Pendant ce temps, ils peignent une affiche.\nVerbe au gérondif : peindre.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que peignent-ils ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que peignent-ils ? »",
         "answers": [
           "Ils parlent des couleurs en peignant une affiche.\nRéponse à la relance : Une affiche."
         ],
@@ -4190,7 +4190,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles discutent de la sortie pendant qu’elles boivent du thé.\nFaits : Elles discutent de la sortie. Pendant ce temps, elles boivent du thé.\nVerbe au gérondif : boire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quoi discutent-elles ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quoi discutent-elles ? »",
         "answers": [
           "Elles discutent de la sortie en buvant du thé.\nRéponse à la relance : De la sortie."
         ],
@@ -4222,7 +4222,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle écoute un enregistrement pendant son trajet assis dans le métro.\nFaits : J’écoute un enregistrement. Pendant ce temps, je voyage dans le métro.\nVerbe au gérondif : voyager.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Dans quel transport ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel transport ? »",
         "answers": [
           "J’écoute un enregistrement en voyageant dans le métro.\nRéponse à la relance : Dans le métro."
         ],
@@ -4254,7 +4254,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu écoutes la météo pendant la préparation de ton sac.\nFaits : Tu écoutes la météo. Pendant ce temps, tu prépares ton sac.\nVerbe au gérondif : préparer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quelle information écoutes-tu ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quelle information écoutes-tu ? »",
         "answers": [
           "Tu écoutes la météo en préparant ton sac.\nRéponse à la relance : La météo."
         ],
@@ -4286,7 +4286,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle prend des notes pendant la conversation avec le médecin, assise à son bureau.\nFaits : Elle prend des notes. Pendant ce temps, elle téléphone au médecin.\nVerbe au gérondif : téléphoner.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « À qui téléphone-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « À qui téléphone-t-elle ? »",
         "answers": [
           "Elle prend des notes en téléphonant au médecin.\nRéponse à la relance : Au médecin."
         ],
@@ -4318,7 +4318,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il regarde la route pendant qu’il conduit. Il ne fait aucune autre activité.\nFaits : Il regarde la route. Pendant ce temps, il conduit.\nVerbe au gérondif : conduire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que regarde-t-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que regarde-t-il ? »",
         "answers": [
           "Il regarde la route en conduisant.\nRéponse à la relance : La route."
         ],
@@ -4350,7 +4350,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous parlons des vacances pendant que nous finissons la décoration de la salle.\nFaits : Nous parlons des vacances. Pendant ce temps, nous finissons la décoration.\nVerbe au gérondif : finir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que terminez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que terminez-vous ? »",
         "answers": [
           "Nous parlons des vacances en finissant la décoration.\nRéponse à la relance : La décoration de la salle."
         ],
@@ -4382,7 +4382,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous comparez les prix pendant que vous choisissez une lampe.\nFaits : Vous comparez les prix. Pendant ce temps, vous choisissez une lampe.\nVerbe au gérondif : choisir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel objet cherchez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet cherchez-vous ? »",
         "answers": [
           "Vous comparez les prix en choisissant une lampe.\nRéponse à la relance : Une lampe."
         ],
@@ -4414,7 +4414,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils comptent les livres pendant qu’ils remplissent les cartons.\nFaits : Ils comptent les livres. Pendant ce temps, ils remplissent les cartons.\nVerbe au gérondif : remplir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que mettent-ils dans les cartons ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que mettent-ils dans les cartons ? »",
         "answers": [
           "Ils comptent les livres en remplissant les cartons.\nRéponse à la relance : Les livres."
         ],
@@ -4446,7 +4446,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles cherchent un exemple pendant leur réflexion sur la réponse.\nFaits : Elles cherchent un exemple. Pendant ce temps, elles réfléchissent à la réponse.\nVerbe au gérondif : réfléchir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que cherchent-elles ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que cherchent-elles ? »",
         "answers": [
           "Elles cherchent un exemple en réfléchissant à la réponse.\nRéponse à la relance : Un exemple."
         ],
@@ -4478,7 +4478,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle salue ses collègues au moment où elle entre dans le bureau.\nFaits : Je salue mes collègues. Au même moment, j’entre dans le bureau.\nVerbe au gérondif : entrer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Qui saluez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Qui saluez-vous ? »",
         "answers": [
           "Je salue mes collègues en entrant dans le bureau.\nRéponse à la relance : Mes collègues."
         ],
@@ -4510,7 +4510,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu poses une question au moment où tu commences l’exercice.\nFaits : Tu poses une question. Au même moment, tu commences l’exercice.\nVerbe au gérondif : commencer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « À quel moment poses-tu la question ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment poses-tu la question ? »",
         "answers": [
           "Tu poses une question en commençant l’exercice.\nRéponse à la relance : Au début de l’exercice."
         ],
@@ -4542,7 +4542,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle sourit pendant qu’elle accueille les visiteurs à la porte.\nFaits : Elle sourit. Pendant ce temps, elle accueille les visiteurs.\nVerbe au gérondif : accueillir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où accueille-t-elle les visiteurs ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où accueille-t-elle les visiteurs ? »",
         "answers": [
           "Elle sourit en accueillant les visiteurs.\nRéponse à la relance : À la porte."
         ],
@@ -4574,7 +4574,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il vérifie le contenu du sac pendant qu’il prend les affaires pour le cours.\nFaits : Il vérifie le contenu du sac. Pendant ce temps, il prend les affaires du cours.\nVerbe au gérondif : prendre.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle activité prépare-t-il le sac ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle activité prépare-t-il le sac ? »",
         "answers": [
           "Il vérifie le contenu du sac en prenant les affaires du cours.\nRéponse à la relance : Pour le cours."
         ],
@@ -4606,7 +4606,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous gardons le même rythme pendant notre course sur la piste.\nFaits : Nous gardons le même rythme. Pendant ce temps, nous courons sur la piste.\nVerbe au gérondif : courir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où courons-nous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où courons-nous ? »",
         "answers": [
           "Nous gardons le même rythme en courant sur la piste.\nRéponse à la relance : Sur la piste."
         ],
@@ -4638,7 +4638,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous vérifiez la cuisson pendant que vous soulevez le couvercle.\nFaits : Vous vérifiez la cuisson. Au même moment, vous soulevez le couvercle.\nVerbe au gérondif : soulever.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que vérifiez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que vérifiez-vous ? »",
         "answers": [
           "Vous vérifiez la cuisson en soulevant le couvercle.\nRéponse à la relance : La cuisson."
         ],
@@ -4670,7 +4670,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils expliquent leur idée pendant qu’ils dessinent un schéma au tableau.\nFaits : Ils expliquent leur idée. Pendant ce temps, ils dessinent un schéma au tableau.\nVerbe au gérondif : dessiner.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Sur quel support dessinent-ils ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel support dessinent-ils ? »",
         "answers": [
           "Ils expliquent leur idée en dessinant un schéma.\nRéponse à la relance : Au tableau."
         ],
@@ -4702,7 +4702,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles parlent du repas pendant qu’elles plient le linge.\nFaits : Elles parlent du repas. Pendant ce temps, elles plient le linge.\nVerbe au gérondif : plier.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quoi parlent-elles ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quoi parlent-elles ? »",
         "answers": [
           "Elles parlent du repas en pliant le linge.\nRéponse à la relance : Du repas."
         ],
@@ -4734,7 +4734,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle vérifie le goût pendant qu’elle goûte la soupe.\nFaits : Je vérifie le goût. Au même moment, je goûte la soupe.\nVerbe au gérondif : goûter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel plat goûtez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel plat goûtez-vous ? »",
         "answers": [
           "Je vérifie le goût en goûtant la soupe.\nRéponse à la relance : La soupe."
         ],
@@ -4766,7 +4766,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu observes le modèle pendant que tu assembles les pièces du puzzle.\nFaits : Tu observes le modèle. Pendant ce temps, tu assembles les pièces du puzzle.\nVerbe au gérondif : assembler.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel jeu réalises-tu ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel jeu réalises-tu ? »",
         "answers": [
           "Tu observes le modèle en assemblant les pièces.\nRéponse à la relance : Un puzzle."
         ],
@@ -4798,7 +4798,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle écoute un récit pendant qu’elle coud un bouton, assise près de la fenêtre.\nFaits : Elle écoute un récit. Pendant ce temps, elle coud un bouton.\nVerbe au gérondif : coudre.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que coud-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que coud-elle ? »",
         "answers": [
           "Elle écoute un récit en cousant un bouton.\nRéponse à la relance : Un bouton."
         ],
@@ -4830,7 +4830,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il chante pendant qu’il lave son vélo dans la cour.\nFaits : Il chante. Pendant ce temps, il lave son vélo dans la cour.\nVerbe au gérondif : laver.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où lave-t-il son vélo ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où lave-t-il son vélo ? »",
         "answers": [
           "Il chante en lavant son vélo.\nRéponse à la relance : Dans la cour."
         ],
@@ -4862,7 +4862,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous soulignons les mots importants pendant notre lecture de la consigne.\nFaits : Nous soulignons les mots importants. Pendant ce temps, nous lisons la consigne.\nVerbe au gérondif : lire.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quels mots soulignez-vous ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quels mots soulignez-vous ? »",
         "answers": [
           "Nous soulignons les mots importants en lisant la consigne.\nRéponse à la relance : Les mots importants."
         ],
@@ -4894,7 +4894,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il répond aux questions malgré sa grande fatigue. Les deux états existent au même moment.\nFaits : Il répond aux questions. Au même moment, il est très fatigué.\nVerbe au gérondif : être.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Dans quel état est-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel état est-il ? »",
         "answers": [
           "Il répond aux questions tout en étant très fatigué.\nRéponse à la relance : Il est très fatigué."
         ],
@@ -4926,7 +4926,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe continue à travailler malgré le peu de matériel dont il dispose à ce moment-là.\nFaits : Le groupe continue à travailler. Au même moment, il a peu de matériel.\nVerbe au gérondif : avoir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quoi le groupe manque-t-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quoi le groupe manque-t-il ? »",
         "answers": [
           "Le groupe continue à travailler tout en ayant peu de matériel.\nRéponse à la relance : De matériel."
         ],
@@ -4958,7 +4958,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous écoutons la consigne, même si nous savons déjà quoi faire à cet instant.\nFaits : Nous écoutons la consigne. Au même moment, nous savons déjà quoi faire.\nVerbe au gérondif : savoir.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Savons-nous déjà quoi faire ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Savons-nous déjà quoi faire ? »",
         "answers": [
           "Nous écoutons la consigne tout en sachant déjà quoi faire.\nRéponse à la relance : Oui, déjà."
         ],
@@ -4990,7 +4990,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le visiteur entre dans le musée et consulte le plan au même moment.\nFaits : Le visiteur consulte le plan. Au même moment, il entre dans le musée.\nVerbe au gérondif : entrer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Qui consulte le plan ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Qui consulte le plan ? »",
         "answers": [
           "Le visiteur consulte le plan en entrant dans le musée.\nRéponse à la relance : Le visiteur."
         ],
@@ -5022,7 +5022,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’élève écoute le professeur et écrit la date pendant cette écoute.\nFaits : L’élève écrit la date. Pendant ce temps, il écoute le professeur.\nVerbe au gérondif : écouter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Qu’écrit l’élève ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Qu’écrit l’élève ? »",
         "answers": [
           "L’élève écrit la date en écoutant le professeur.\nRéponse à la relance : La date."
         ],
@@ -5054,7 +5054,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La voisine parle au gardien pendant qu’elle ferme son portail.\nFaits : La voisine parle au gardien. Pendant ce temps, elle ferme son portail.\nVerbe au gérondif : fermer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « À qui parle-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « À qui parle-t-elle ? »",
         "answers": [
           "La voisine parle au gardien en fermant son portail.\nRéponse à la relance : Au gardien."
         ],
@@ -5086,7 +5086,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La bibliothécaire explique le classement pendant qu’elle range les livres.\nFaits : La bibliothécaire explique le classement. Pendant ce temps, elle range les livres.\nVerbe au gérondif : ranger.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que range-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que range-t-elle ? »",
         "answers": [
           "La bibliothécaire explique le classement en rangeant les livres.\nRéponse à la relance : Les livres."
         ],
@@ -5118,7 +5118,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le serveur annonce le menu pendant qu’il apporte la carte à la table.\nFaits : Le serveur annonce le menu. Au même moment, il apporte la carte à la table.\nVerbe au gérondif : apporter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Où apporte-t-il la carte ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Où apporte-t-il la carte ? »",
         "answers": [
           "Le serveur annonce le menu en apportant la carte.\nRéponse à la relance : À la table."
         ],
@@ -5150,7 +5150,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La jardinière parle des saisons pendant qu’elle plante des fleurs.\nFaits : La jardinière parle des saisons. Pendant ce temps, elle plante des fleurs.\nVerbe au gérondif : planter.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que plante-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que plante-t-elle ? »",
         "answers": [
           "La jardinière parle des saisons en plantant des fleurs.\nRéponse à la relance : Des fleurs."
         ],
@@ -5182,7 +5182,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La photographe observe le paysage pendant qu’elle règle son appareil.\nFaits : La photographe observe le paysage. Pendant ce temps, elle règle son appareil.\nVerbe au gérondif : régler.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Qu’observe-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Qu’observe-t-elle ? »",
         "answers": [
           "La photographe observe le paysage en réglant son appareil.\nRéponse à la relance : Le paysage."
         ],
@@ -5214,7 +5214,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’artisan écoute la cliente pendant qu’il mesure la planche.\nFaits : L’artisan écoute la cliente. Pendant ce temps, il mesure la planche.\nVerbe au gérondif : mesurer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Quel objet mesure-t-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet mesure-t-il ? »",
         "answers": [
           "L’artisan écoute la cliente en mesurant la planche.\nRéponse à la relance : La planche."
         ],
@@ -5246,7 +5246,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La musicienne marque le rythme pendant qu’elle joue du piano.\nFaits : La musicienne marque le rythme. Pendant ce temps, elle joue du piano.\nVerbe au gérondif : jouer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « De quel instrument joue-t-elle ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « De quel instrument joue-t-elle ? »",
         "answers": [
           "La musicienne marque le rythme en jouant du piano.\nRéponse à la relance : Du piano."
         ],
@@ -5278,7 +5278,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le guide décrit le château pendant qu’il montre la tour aux visiteurs.\nFaits : Le guide décrit le château. Pendant ce temps, il montre la tour aux visiteurs.\nVerbe au gérondif : montrer.",
-        "task": "Employez le gérondif du verbe indiqué pour relier les faits de même sujet. Formulez une phrase complète. Puis répondez à la relance : « Que décrit-il ? »",
+        "task": "Utilisez le gérondif du verbe indiqué pour relier les faits de même sujet. Faites une phrase complète.\nRépondez à la question suivante : « Que décrit-il ? »",
         "answers": [
           "Le guide décrit le château en montrant la tour.\nRéponse à la relance : Le château."
         ],

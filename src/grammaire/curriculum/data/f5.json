@@ -2033,7 +2033,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de nommer un sac. Reprenez ce sac par un pronom personnel masculin et donnez sa couleur.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2051,7 +2051,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de nommer une veste. Reprenez ce vêtement par un pronom personnel féminin et indiquez son état.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2069,7 +2069,7 @@
         },
         "kind": "transform",
         "cue": "Le bus vient d’être nommé. Reprenez-le par un pronom personnel et indiquez son retard.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2087,7 +2087,7 @@
         },
         "kind": "transform",
         "cue": "Votre voisine vient d’être nommée. Reprenez cette personne par un pronom personnel et indiquez sa profession sans article.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2105,7 +2105,7 @@
         },
         "kind": "transform",
         "cue": "Votre frère vient d’être nommé dans ce rôle fictif. Reprenez cette personne par un pronom personnel et indiquez son métier sans article.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de nommer une chaise. Reprenez-la par un pronom personnel et dites qu’elle est libre.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2141,7 +2141,7 @@
         },
         "kind": "transform",
         "cue": "Le local vient d’être nommé. Reprenez-le par un pronom personnel et indiquez qu’il est fermé.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2159,7 +2159,7 @@
         },
         "kind": "transform",
         "cue": "La formation vient d’être nommée. Reprenez-la par un pronom personnel et décrivez sa durée.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2177,7 +2177,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de parler du train. Reprenez-le par un pronom personnel et dites qu’il est complet.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2195,7 +2195,7 @@
         },
         "kind": "transform",
         "cue": "La porte vient d’être nommée. Reprenez-la par un pronom personnel et indiquez son état.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2213,7 +2213,7 @@
         },
         "kind": "transform",
         "cue": "Dans ce rôle fictif, votre ami vient d’être nommé. Reprenez cette personne par un pronom personnel et indiquez son métier sans article.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2231,7 +2231,7 @@
         },
         "kind": "transform",
         "cue": "Votre collègue vient d’être nommée. Reprenez cette personne par un pronom personnel féminin et donnez son métier sans article.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2249,7 +2249,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de nommer un ordinateur. Reprenez-le par un pronom personnel et dites qu’il est disponible.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2267,7 +2267,7 @@
         },
         "kind": "transform",
         "cue": "Vous venez de nommer une clé. Reprenez-la par un pronom personnel et donnez sa couleur.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },
@@ -2285,7 +2285,7 @@
         },
         "kind": "transform",
         "cue": "L’exercice vient d’être nommé. Reprenez-le par un pronom personnel et indiquez sa difficulté.",
-        "directive": "Reprenez le nom par un pronom personnel et indiquez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
+        "directive": "Reprenez le nom par un pronom personnel et donnez sa caractéristique ou son métier avec « il est » ou « elle est ». Écrivez une phrase en conservant les informations.",
         "responseLines": 2,
         "explanation": "Modèle possible pour l’acte demandé. « C’est » peut aussi servir à qualifier dans d’autres contextes ; ici la consigne impose un pronom personnel pour la reprise."
       },

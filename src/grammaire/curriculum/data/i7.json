@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -1563,7 +1563,7 @@
         "answers": [
           "J’en veux."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend un produit présenté par du. Modèle : J’en veux. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1581,7 +1581,7 @@
         "answers": [
           "J’en bois."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend de l’eau. Modèle : J’en bois. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1599,7 +1599,7 @@
         "answers": [
           "J’en achète trois."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend le nom ; trois reste dans la phrase. Modèle : J’en achète trois. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1617,7 +1617,7 @@
         "answers": [
           "Tu en prends deux."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend le nom après une quantité. Modèle : Tu en prends deux. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1635,7 +1635,7 @@
         "answers": [
           "Elle en ajoute."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend du sucre. Modèle : Elle en ajoute. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1653,7 +1653,7 @@
         "answers": [
           "Nous en utilisons."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend une quantité indéfinie. Modèle : Nous en utilisons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1671,7 +1671,7 @@
         "answers": [
           "Vous en préparez beaucoup."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend de thé ; beaucoup reste. Modèle : Vous en préparez beaucoup. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1689,7 +1689,7 @@
         "answers": [
           "Ils en apportent quatre."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Le nombre quatre reste après le verbe. Modèle : Ils en apportent quatre. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1707,7 +1707,7 @@
         "answers": [
           "J’en ai un peu."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend de temps ; un peu reste. Modèle : J’en ai un peu. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1725,7 +1725,7 @@
         "answers": [
           "Nous en avons deux."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Le nombre deux reste dans la phrase. Modèle : Nous en avons deux. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1743,7 +1743,7 @@
         "answers": [
           "Je n’en veux pas."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En se place entre n’ et veux. Modèle : Je n’en veux pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1761,7 +1761,7 @@
         "answers": [
           "Elle n’en ajoute pas."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En se place avant le verbe. Modèle : Elle n’en ajoute pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1779,7 +1779,7 @@
         "answers": [
           "Elle en a acheté trois."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En précède l’auxiliaire ; trois reste. Modèle : Elle en a acheté trois. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1797,7 +1797,7 @@
         "answers": [
           "Je vais en acheter deux."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En précède l’infinitif acheter. Modèle : Je vais en acheter deux. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1815,7 +1815,7 @@
         "answers": [
           "Nous devons en cuire."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En précède l’infinitif cuire. Modèle : Nous devons en cuire. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1833,7 +1833,7 @@
         "answers": [
           "J’en parle."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Parler de quelque chose : en. Modèle : J’en parle. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1851,7 +1851,7 @@
         "answers": [
           "Je m’en souviens."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En suit le pronom réfléchi m’. Modèle : Je m’en souviens. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1869,7 +1869,7 @@
         "answers": [
           "J’en ai besoin."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Avoir besoin de quelque chose : en. Modèle : J’en ai besoin. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1887,7 +1887,7 @@
         "answers": [
           "Nous en sommes satisfaits."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Être satisfait de quelque chose : en. Modèle : Nous en sommes satisfaits. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1905,7 +1905,7 @@
         "answers": [
           "Tu en doutes."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Douter de quelque chose : en. Modèle : Tu en doutes. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1923,7 +1923,7 @@
         "answers": [
           "Elle en rêve."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Rêver de quelque chose : en. Modèle : Elle en rêve. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1941,7 +1941,7 @@
         "answers": [
           "Vous en profitez."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Profiter de quelque chose : en. Modèle : Vous en profitez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1959,7 +1959,7 @@
         "answers": [
           "J’en reviens."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En reprend le lieu d’où l’on revient. Modèle : J’en reviens. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1977,7 +1977,7 @@
         "answers": [
           "Nous en revenons."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En représente ici l’origine du déplacement. Modèle : Nous en revenons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1995,7 +1995,7 @@
         "answers": [
           "Je n’en ai pas parlé."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "En est entre n’ et l’auxiliaire. Modèle : Je n’en ai pas parlé. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2013,7 +2013,7 @@
         "answers": [
           "J’y vais."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend une destination introduite par à. Modèle : J’y vais. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2031,7 +2031,7 @@
         "answers": [
           "Tu y joues."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend le lieu introduit par dans. Modèle : Tu y joues. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2049,7 +2049,7 @@
         "answers": [
           "Elle y travaille."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend le lieu du travail. Modèle : Elle y travaille. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2067,7 +2067,7 @@
         "answers": [
           "Nous y allons."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend la destination. Modèle : Nous y allons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2085,7 +2085,7 @@
         "answers": [
           "Vous y restez."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend le lieu où l’on reste. Modèle : Vous y restez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2103,7 +2103,7 @@
         "answers": [
           "Ils y dorment."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend tout le lieu chez leurs parents. Modèle : Ils y dorment. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2121,7 +2121,7 @@
         "answers": [
           "Je y pose le livre."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend sur la table, pas le livre. Modèle : Je y pose le livre. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2139,7 +2139,7 @@
         "answers": [
           "Tu y ranges les clés."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend dans ton sac. Modèle : Tu y ranges les clés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2157,7 +2157,7 @@
         "answers": [
           "Elle y met les outils."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend le lieu, les outils restent nommés. Modèle : Elle y met les outils. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2175,7 +2175,7 @@
         "answers": [
           "Nous y rangeons la voiture."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend au garage. Modèle : Nous y rangeons la voiture. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2193,7 +2193,7 @@
         "answers": [
           "Vous y êtes arrivés."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y se place avant l’auxiliaire êtes. Modèle : Vous y êtes arrivés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2211,7 +2211,7 @@
         "answers": [
           "Ils y sont retournés."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend la destination au village. Modèle : Ils y sont retournés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2229,7 +2229,7 @@
         "answers": [
           "Je n’y vais pas."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y se place entre n’ et vais. Modèle : Je n’y vais pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2247,7 +2247,7 @@
         "answers": [
           "Elle va y courir."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y se place avant l’infinitif courir. Modèle : Elle va y courir. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2265,7 +2265,7 @@
         "answers": [
           "Nous pouvons y travailler."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y précède l’infinitif travailler. Modèle : Nous pouvons y travailler. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2283,7 +2283,7 @@
         "answers": [
           "J’y pense."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Penser à une chose : y ; les personnes ne sont pas visées ici. Modèle : J’y pense. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2301,7 +2301,7 @@
         "answers": [
           "Tu y réponds."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Répondre à une question : y. Modèle : Tu y réponds. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2319,7 +2319,7 @@
         "answers": [
           "Elle s’y habitue."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y suit le pronom réfléchi s’. Modèle : Elle s’y habitue. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2337,7 +2337,7 @@
         "answers": [
           "Nous y réfléchissons."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Réfléchir à une chose : y. Modèle : Nous y réfléchissons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2355,7 +2355,7 @@
         "answers": [
           "Vous y croyez."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Croire à une chose : y. Modèle : Vous y croyez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2373,7 +2373,7 @@
         "answers": [
           "Ils y font attention."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Faire attention à quelque chose : y. Modèle : Ils y font attention. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2391,7 +2391,7 @@
         "answers": [
           "Je m’y conforme."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y reprend le complément de se conformer à. Modèle : Je m’y conforme. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2409,7 +2409,7 @@
         "answers": [
           "Tu y participes."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Participer à une activité : y. Modèle : Tu y participes. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2427,7 +2427,7 @@
         "answers": [
           "Nous y avons réfléchi."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y précède l’auxiliaire. Modèle : Nous y avons réfléchi. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2445,7 +2445,7 @@
         "answers": [
           "Ils n’y participent pas."
         ],
-        "directive": "Remplacez le complément indiqué par en ou y. Conservez le temps, la négation, les quantités et le reste des faits.",
+        "directive": "Remplacez le complément indiqué par en ou y. Gardez le temps, la négation, les quantités et le reste des faits.",
         "responseLines": 2,
         "explanation": "Y est entre n’ et participent. Modèle : Ils n’y participent pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       }
@@ -2471,7 +2471,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la reprise du complément indiqué et réécrivez la phrase entière."
+      "correct": "Corrigez les mots qui reprennent le complément indiqué. Réécrivez toute la phrase."
     },
     "units": [
       {

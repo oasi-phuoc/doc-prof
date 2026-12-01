@@ -99,10 +99,10 @@ export const santeTheory: Record<string, GrammarTheoryBlock[]> = {
 }
 
 const specialistQuestions = [
-  { prompt: 'Quel professionnel s’occupe des dents ?', answers: ['Le dentiste', 'Le pédiatre', 'Le pharmacien'] },
-  { prompt: 'Pour quel problème peut-on appeler le docteur Jacques ?', answers: ['Un problème aux yeux', 'Un problème aux dents', 'Un problème au dos'] },
-  { prompt: 'Qui peut-on appeler pour un problème au dos ?', answers: ['Mme Dubac', 'Le docteur Jacques', 'Le docteur Lejeune'] },
-  { prompt: 'Qui reçoit les enfants ?', answers: ['Le pédiatre', 'Le dentiste', 'Le docteur Jacques'] },
+  { prompt: 'Qui soigne les dents ?', answers: ['Le dentiste', 'Le pédiatre', 'Le pharmacien'] },
+  { prompt: 'Pour quel problème appeler le docteur Jacques ?', answers: ['Un problème aux yeux', 'Un problème aux dents', 'Un problème au dos'] },
+  { prompt: 'Qui appeler pour un problème au dos ?', answers: ['Mme Dubac', 'Le docteur Jacques', 'Le docteur Lejeune'] },
+  { prompt: 'Qui soigne les enfants ?', answers: ['Le pédiatre', 'Le dentiste', 'Le docteur Jacques'] },
 ]
 
 export const santeSpecialistQuestions = specialistQuestions.map<TcfQuestion>(({ prompt, answers }) => ({
@@ -113,3 +113,20 @@ export const santeSpecialistQuestions = specialistQuestions.map<TcfQuestion>(({ 
   choix: answers.map((texte, index) => ({ id: String(index + 1), texte, correct: index === 0 })),
   formes: { lignes: { nb_lignes: 1, reponse_modele: answers[0]! } },
 }))
+
+export const santeLinkedPrompts: Partial<Record<string, Readonly<Record<string, string>>>> = {
+  'soins-co-dentiste-a2': {
+    'Qui a laissé ce message ?': 'Qui parle dans le message ?',
+    'Pourquoi le rendez-vous est-il annulé ?': 'Pourquoi le cabinet annule le rendez-vous ?',
+    'À quelle date le rendez-vous annulé était-il prévu ?': 'Quel jour était prévu pour le rendez-vous annulé ?',
+    'Que faut-il faire pour prendre un autre rendez-vous ?': 'Comment prendre un autre rendez-vous ?',
+    'Quel jour le secrétariat est-il fermé ?': 'Quel jour est fermé le secrétariat ?',
+    'Entre quelles heures le secrétariat est-il ouvert ?': 'De quelle heure à quelle heure le secrétariat ouvre ?',
+  },
+  'soins-po-consultation-a2': {
+    'Qu’est-ce que vous voyez ?': 'Que voyez-vous sur l’image ?',
+    'Comment va la jeune femme ?': 'Comment se sent la jeune femme ?',
+    'Qu’est-ce que la médecin fait ?': 'Que fait la médecin ?',
+    'Vous avez de la fièvre ? Vous dormez bien ?': 'Vous avez de la fièvre ?\nVous dormez bien ?',
+  },
+}

@@ -3173,7 +3173,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe verbal et réécrivez la phrase entière."
+      "correct": "Corrigez le groupe verbal. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -4348,7 +4348,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -5273,7 +5273,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Écrivez selon les faits et les contraintes de la situation. Le corrigé propose un modèle possible."
+      "open-written": "Lisez la situation et les consignes. Écrivez votre réponse. Le corrigé donne un exemple."
     },
     "units": [
       {

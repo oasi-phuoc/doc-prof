@@ -4050,7 +4050,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Comparez les éléments puis répondez à la relance."
+      "open-oral": "Comparez les éléments.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -8079,7 +8079,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Comparez les éléments selon les données. Puis choisissez une option et justifiez votre choix."
+      "open-written": "Comparez les éléments selon les données.\nChoisissez une option et justifiez votre choix."
     },
     "units": [
       {
@@ -8096,7 +8096,7 @@
           "Le vélo B est plus cher mais plus léger que le vélo A.\nJe choisis B parce qu’il pèse moins de 12 kilos et coûte moins de 20 francs."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec cher et léger, en reliant les deux qualités par mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec cher et léger, en reliant les deux qualités par mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8132,7 +8132,7 @@
           "Le train B est plus rapide mais plus cher que le train C.\nJe choisis B parce qu’il met moins d’une heure et coûte moins de 12 francs."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec rapide et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec rapide et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8168,7 +8168,7 @@
           "Le tram B est aussi cher mais plus rapide que le bus A.\nJe choisis le tram B : il est plus rapide que le bus et coûte moins cher que le taxi."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec cher et rapide, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec cher et rapide, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8204,7 +8204,7 @@
           "Le studio C est plus calme mais plus cher que l’auberge B.\nJe choisis C parce qu’il est assez calme selon la fiche et coûte moins cher que l’hôtel."
         ],
         "mode": "written",
-        "task": "Comparez C à B avec calme et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez C à B avec calme et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8240,7 +8240,7 @@
           "La salle B est plus grande mais plus chère que la salle A.\nJe réserve B : elle est plus grande que A et moins chère que C ; elle respecte les deux limites."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec grand et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec grand et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8276,7 +8276,7 @@
           "L’ordinateur B est aussi léger mais moins cher que l’ordinateur C.\nJe choisis B : il est aussi léger que C et son prix reste dans le budget."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec léger et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec léger et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8312,7 +8312,7 @@
           "L’imprimante B est plus rapide mais plus chère que l’imprimante A.\nJe prends B parce qu’elle atteint la vitesse demandée et coûte moins cher que C."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec rapide et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec rapide et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8348,7 +8348,7 @@
           "Le téléphone C est aussi autonome mais plus cher que le téléphone B.\nJe choisis B : il est aussi autonome que C et coûte moins cher."
         ],
         "mode": "written",
-        "task": "Comparez C à B avec autonome et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez C à B avec autonome et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8384,7 +8384,7 @@
           "Le sac A est aussi léger mais moins cher que le sac C.\nJe prends A parce qu’il est aussi léger que C et reste dans le budget."
         ],
         "mode": "written",
-        "task": "Comparez A à C avec léger et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez A à C avec léger et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8420,7 +8420,7 @@
           "La valise A est plus légère mais aussi chère que la valise B.\nJe choisis A : elle est plus légère que B et moins chère que C."
         ],
         "mode": "written",
-        "task": "Comparez A à B avec léger et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez A à B avec léger et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8456,7 +8456,7 @@
           "La veste C est aussi imperméable mais moins chère que la veste A.\nJe prends C : elle est aussi imperméable que A et coûte moins cher."
         ],
         "mode": "written",
-        "task": "Selon ce test, comparez C à A avec imperméable et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon ce test, comparez C à A avec imperméable et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8492,7 +8492,7 @@
           "La paire A est plus confortable mais plus chère que la paire B.\nJe choisis A : elle est plus confortable que B selon le test et moins chère que C."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec confortable et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec confortable et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8528,7 +8528,7 @@
           "L’appartement B est plus grand mais plus cher que l’appartement A.\nJe choisis B : il est plus grand que A et moins cher que C."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec grand et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec grand et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8564,7 +8564,7 @@
           "Le trajet A est plus accessible mais plus long que le trajet B.\nJe choisis A : il est aussi accessible que C dans le test et plus court."
         ],
         "mode": "written",
-        "task": "Comparez A à B avec accessible et long, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez A à B avec accessible et long, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8600,7 +8600,7 @@
           "Le cours B est plus tardif mais aussi cher que le cours A.\nIl peut suivre B parce qu’il commence après 9 heures et coûte moins cher que C."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec tardif et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec tardif et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8636,7 +8636,7 @@
           "Le texte A est plus lisible mais plus long que le texte B.\nJe prends A : il est aussi lisible que C selon la fiche et plus court."
         ],
         "mode": "written",
-        "task": "Selon la fiche, comparez A à B avec lisible et long, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon la fiche, comparez A à B avec lisible et long, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8672,7 +8672,7 @@
           "Le menu A est meilleur mais plus cher que le menu B.\nJe choisis A : il est meilleur que B selon le test et moins cher que C."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec bon et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec bon et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8708,7 +8708,7 @@
           "La soupe B est meilleure mais plus chère que la soupe A.\nJe choisis B : elle est aussi bonne que C selon le test et moins chère."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez B à A avec bon et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez B à A avec bon et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8744,7 +8744,7 @@
           "La boisson A est aussi bonne mais moins chère que la boisson B.\nJe prends A parce qu’elle est aussi bonne que B selon la note et coûte moins cher."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec bon et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec bon et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8780,7 +8780,7 @@
           "Les pains du lot A sont meilleurs mais plus chers que ceux du lot B.\nJ’achète A : ses pains sont aussi bons que ceux de C dans le test et moins chers."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez les pains A aux pains B avec bon et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez les pains A aux pains B avec bon et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8816,7 +8816,7 @@
           "Les tartes A sont meilleures mais plus chères que les tartes B.\nJe commande les tartes A : elles sont meilleures que les B dans le test et moins chères que les C."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez les tartes A aux tartes B avec bon et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez les tartes A aux tartes B avec bon et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8852,7 +8852,7 @@
           "La route A est pire mais plus courte que la route B.\nJe choisis B : elle est moins mauvaise que A et plus courte que C."
         ],
         "mode": "written",
-        "task": "Selon le rapport, comparez A à B avec mauvais et court, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le rapport, comparez A à B avec mauvais et court, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8888,7 +8888,7 @@
           "Le chemin B est moins mauvais mais plus long que le chemin A.\nJe choisis B parce qu’il est moins mauvais que A et plus court que C."
         ],
         "mode": "written",
-        "task": "Selon le rapport, comparez B à A avec mauvais et long, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le rapport, comparez B à A avec mauvais et long, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8924,7 +8924,7 @@
           "La photo A est plus nette mais plus chère que la photo B.\nJe choisis A : elle est aussi nette que C selon le test et moins chère."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec net et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec net et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8960,7 +8960,7 @@
           "La lampe A est plus lumineuse mais plus chère que la lampe B.\nJe choisis A : elle est plus lumineuse que B dans le test et moins chère que C."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec lumineux et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec lumineux et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8996,7 +8996,7 @@
           "L’eau de la bouteille A est plus froide que celle de la bouteille B.\nJe prends A : son eau est aussi froide que celle de C et la bouteille coûte moins cher."
         ],
         "mode": "written",
-        "task": "Comparez l’eau des bouteilles A et B avec froid. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez l’eau des bouteilles A et B avec froid. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9032,7 +9032,7 @@
           "La boîte B est moins large que la boîte C.\nJe choisis B : elle est plus large que A et moins large que C ; elle mesure 60 centimètres."
         ],
         "mode": "written",
-        "task": "Comparez la largeur de B à celle de C avec large. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez la largeur de B à celle de C avec large. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9068,7 +9068,7 @@
           "La table A est plus légère mais plus chère que la table B.\nJe choisis A parce qu’elle est aussi légère que C et moins chère."
         ],
         "mode": "written",
-        "task": "Comparez A à B avec léger et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez A à B avec léger et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9104,7 +9104,7 @@
           "La chaise B est plus confortable mais plus chère que la chaise A.\nJe prends B : elle est aussi confortable que C selon le test et moins chère."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez B à A avec confortable et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez B à A avec confortable et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9140,7 +9140,7 @@
           "Le livre A est plus court et plus facile que le livre B.\nJe choisis A parce qu’il est plus court que les deux autres et aussi facile que C selon la fiche."
         ],
         "mode": "written",
-        "task": "Selon les données, comparez A à B avec court et facile, en utilisant et. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon les données, comparez A à B avec court et facile, en utilisant et. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9176,7 +9176,7 @@
           "Le film C est aussi court que le film A.\nJe choisis C : il est aussi court que A, mais commence après 19 heures."
         ],
         "mode": "written",
-        "task": "Comparez les durées de C et A avec court. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez les durées de C et A avec court. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9212,7 +9212,7 @@
           "L’atelier A est aussi long mais moins cher que l’atelier C.\nJe choisis A : il est aussi long que C et moins cher ; B dépasse le temps disponible."
         ],
         "mode": "written",
-        "task": "Comparez A à C avec long et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez A à C avec long et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9248,7 +9248,7 @@
           "La piscine A est plus proche mais plus chère que la piscine B.\nJe choisis A : elle est aussi proche que C et moins chère."
         ],
         "mode": "written",
-        "task": "Comparez la distance et le prix de A à B avec proche et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez la distance et le prix de A à B avec proche et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9284,7 +9284,7 @@
           "La parcelle B est aussi grande mais moins chère que la parcelle C.\nJe choisis B : elle est plus grande que A et moins chère que C."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec grand et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec grand et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9320,7 +9320,7 @@
           "Le local A est moins bruyant mais plus cher que le local B.\nJe choisis A : il est aussi peu bruyant que C selon la fiche et moins cher."
         ],
         "mode": "written",
-        "task": "Selon la fiche, comparez A à B avec bruyant et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon la fiche, comparez A à B avec bruyant et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9356,7 +9356,7 @@
           "Le banc B est plus long mais plus cher que le banc A.\nJe commande B : il est aussi long que C et moins cher."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec long et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec long et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9392,7 +9392,7 @@
           "Les rideaux B sont moins longs et moins chers que les rideaux C.\nJe choisis les rideaux B : ils sont plus longs que les A et moins chers que les C."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec long et cher, en utilisant et. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec long et cher, en utilisant et. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9428,7 +9428,7 @@
           "La serviette B est plus large mais plus chère que la serviette A.\nJe prends B : elle est plus large que A et moins chère que C."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec large et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec large et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9464,7 +9464,7 @@
           "La boisson B est plus chaude mais aussi chère que la boisson A.\nJe choisis B : elle est aussi chaude que C et moins chère."
         ],
         "mode": "written",
-        "task": "Comparez les températures et les prix de B et A avec chaud et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez les températures et les prix de B et A avec chaud et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9500,7 +9500,7 @@
           "Le parcours B est plus long mais aussi cher que le parcours A.\nJe choisis B : il est aussi long que C et moins cher."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec long et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec long et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9536,7 +9536,7 @@
           "Le casque A est aussi confortable mais moins cher que le casque C.\nJe prends A : il est plus confortable que B dans le test et moins cher que C."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à C avec confortable et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à C avec confortable et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9572,7 +9572,7 @@
           "La connexion B est plus rapide mais plus chère que la connexion A.\nJe prends B : elle est aussi rapide que C selon les données et moins chère."
         ],
         "mode": "written",
-        "task": "Selon cette échelle, comparez B à A avec rapide et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon cette échelle, comparez B à A avec rapide et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9608,7 +9608,7 @@
           "Le vélo B est plus haut et plus lourd que le vélo A.\nJe choisis B : il est plus haut que A et moins haut que C ; sa hauteur est de 80 centimètres."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec haut et lourd, en utilisant et. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec haut et lourd, en utilisant et. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9644,7 +9644,7 @@
           "Le rendez-vous B est plus tardif mais aussi cher que le rendez-vous A.\nJe choisis B parce qu’il est après 10 heures et moins cher que C."
         ],
         "mode": "written",
-        "task": "Comparez B à A avec tardif et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à A avec tardif et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9680,7 +9680,7 @@
           "Le terrain B est aussi grand mais moins cher que le terrain C.\nJe réserve B : il est plus grand que A et moins cher que C."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec grand et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec grand et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9716,7 +9716,7 @@
           "Le plan A est plus clair mais plus cher que le plan B.\nJe prends A : il est aussi clair que C dans le test et moins cher."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez A à B avec clair et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez A à B avec clair et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9752,7 +9752,7 @@
           "La boîte B est plus solide mais plus chère que la boîte A.\nJe choisis B : elle est aussi solide que C dans le test et moins chère."
         ],
         "mode": "written",
-        "task": "Selon le test, comparez B à A avec solide et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon le test, comparez B à A avec solide et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9788,7 +9788,7 @@
           "La photo B est moins large et moins chère que la photo C.\nJe choisis B : elle est plus large que A et moins chère que C."
         ],
         "mode": "written",
-        "task": "Comparez B à C avec large et cher, en utilisant et. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez B à C avec large et cher, en utilisant et. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9824,7 +9824,7 @@
           "La maison B est plus récente mais plus chère que la maison A.\nJe choisis B : elle est plus récente que A et moins chère que C."
         ],
         "mode": "written",
-        "task": "Comparez les dates et les prix de B et A avec récent et cher, en utilisant mais. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Comparez les dates et les prix de B et A avec récent et cher, en utilisant mais. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9860,7 +9860,7 @@
           "L’exercice B est moins difficile et moins long que l’exercice C.\nJe choisis B : il est plus difficile que A et moins long que C selon la fiche."
         ],
         "mode": "written",
-        "task": "Selon la fiche, comparez B à C avec difficile et long, en utilisant et. Écrivez une phrase complète. Puis choisissez une option qui respecte les conditions et justifiez ce choix.",
+        "task": "Selon la fiche, comparez B à C avec difficile et long, en utilisant et. Écrivez une phrase complète.\nChoisissez une option qui respecte les conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9904,7 +9904,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Comparez les éléments puis répondez à la relance. Justifiez votre choix selon les conditions données."
+      "open-oral": "Comparez les éléments.\nRépondez à la question suivante. Justifiez votre choix selon les conditions données."
     },
     "units": [
       {

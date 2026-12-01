@@ -1446,7 +1446,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant le verbe au présent."
+      "correct": "Corrigez le verbe au présent. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -2471,7 +2471,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase correcte."
+      "order": "Remettez les mots dans l’ordre. Écrivez la phrase."
     },
     "units": [
       {
@@ -4511,7 +4511,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez chaque phrase avec le sujet indiqué. Conjuguez le verbe au présent et conservez les autres informations."
+      "transform": "Réécrivez chaque phrase avec le sujet indiqué. Conjuguez le verbe au présent et gardez les autres informations."
     },
     "units": [
       {
@@ -5386,7 +5386,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Jouez la situation à deux. Indiquez une destination avec aller au présent, puis répondez à la relance."
+      "open-oral": "Jouez la situation à deux. Donnez une destination avec aller au présent.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -5394,7 +5394,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une sortie au musée\nUn ami vous propose un café ce matin.",
-        "task": "Dites-lui que vous allez au musée ce matin avec votre classe. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avec qui ? » Répondez-lui.",
+        "task": "Dites-lui que vous allez au musée ce matin avec votre classe. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avec qui ? » Répondez-lui.",
         "answers": [
           "Je vais au musée ce matin avec ma classe."
         ],
@@ -5434,7 +5434,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un livre à rendre\nLa bibliothécaire vous appelle pour un livre en retard.",
-        "task": "Expliquez que vous allez à la bibliothèque cet après-midi pour rendre le livre. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quel moment ? » Répondez-lui.",
+        "task": "Expliquez que vous allez à la bibliothèque cet après-midi pour rendre le livre. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quel moment ? » Répondez-lui.",
         "answers": [
           "Je vais à la bibliothèque cet après-midi pour rendre le livre."
         ],
@@ -5474,7 +5474,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chemin de l’école\nUn voisin vous demande votre destination.",
-        "task": "Dites que vous allez à l’école à pied avec votre frère. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Comment ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’école à pied avec votre frère. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Comment ? » Répondez-lui.",
         "answers": [
           "Je vais à l’école à pied avec mon frère."
         ],
@@ -5514,7 +5514,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le rendez-vous au jardin\nVotre amie cherche le lieu de votre promenade.",
-        "task": "Dites-lui que vous allez au jardin public après le déjeuner et proposez-lui de venir. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Dites-lui que vous allez au jardin public après le déjeuner et proposez-lui de venir. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Je vais au jardin public après le déjeuner. Tu viens avec moi ?"
         ],
@@ -5554,7 +5554,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les courses du samedi\nVotre colocataire vous demande où vous faites les courses.",
-        "task": "Répondez que vous allez au marché samedi pour acheter des légumes. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour acheter quoi ? » Répondez-lui.",
+        "task": "Répondez que vous allez au marché samedi pour acheter des légumes. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour acheter quoi ? » Répondez-lui.",
         "answers": [
           "Je vais au marché samedi pour acheter des légumes."
         ],
@@ -5594,7 +5594,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le colis\nUn proche vous demande où vous portez son colis.",
-        "task": "Dites que vous allez à la poste à dix heures pour envoyer le colis. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Dites que vous allez à la poste à dix heures pour envoyer le colis. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais à la poste à dix heures pour envoyer le colis."
         ],
@@ -5634,7 +5634,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une visite à l’hôpital\nVotre sœur souhaite vous voir aujourd’hui.",
-        "task": "Expliquez que vous allez à l’hôpital cet après-midi pour voir un ami. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour voir qui ? » Répondez-lui.",
+        "task": "Expliquez que vous allez à l’hôpital cet après-midi pour voir un ami. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour voir qui ? » Répondez-lui.",
         "answers": [
           "Je vais à l’hôpital cet après-midi pour voir un ami."
         ],
@@ -5674,7 +5674,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le document familial\nVotre père cherche un ancien document.",
-        "task": "Dites-lui que vous allez aux archives vendredi pour chercher ce document. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Dites-lui que vous allez aux archives vendredi pour chercher ce document. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Je vais aux archives vendredi pour chercher ce document."
         ],
@@ -5714,7 +5714,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le film du soir\nUn ami vous demande votre programme du soir.",
-        "task": "Annoncez que vous allez au cinéma à vingt heures et invitez-le. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Annoncez que vous allez au cinéma à vingt heures et invitez-le. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais au cinéma à vingt heures. Tu viens avec moi ?"
         ],
@@ -5754,7 +5754,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une activité sportive\nVotre entraîneur demande où vous faites du sport.",
-        "task": "Expliquez que vous allez à la piscine le lundi, en bus. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Expliquez que vous allez à la piscine le lundi, en bus. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Je vais à la piscine le lundi, en bus."
         ],
@@ -5794,7 +5794,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Chercher une amie\nVotre colocataire vous propose de sortir cet après-midi.",
-        "task": "Dites que vous allez à l’aéroport en train pour chercher une amie. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pourquoi ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’aéroport en train pour chercher une amie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pourquoi ? » Répondez-lui.",
         "answers": [
           "Je vais à l’aéroport en train pour chercher une amie."
         ],
@@ -5834,7 +5834,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une courte absence\nVotre professeur vous demande pourquoi vous quittez la salle.",
-        "task": "Demandez la permission d’aller aux toilettes et annoncez votre retour. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Vous revenez quand ? » Répondez-lui.",
+        "task": "Demandez la permission d’aller aux toilettes et annoncez votre retour. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous revenez quand ? » Répondez-lui.",
         "answers": [
           "Je vais aux toilettes. Je reviens dans deux minutes, d’accord ?"
         ],
@@ -5874,7 +5874,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une soirée au théâtre\nUn ami demande ce que vous faites samedi soir.",
-        "task": "Dites que vous allez au théâtre avec votre sœur samedi soir. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avec qui ? » Répondez-lui.",
+        "task": "Dites que vous allez au théâtre avec votre sœur samedi soir. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avec qui ? » Répondez-lui.",
         "answers": [
           "Je vais au théâtre avec ma sœur samedi soir."
         ],
@@ -5914,7 +5914,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une démarche administrative\nVotre employeur vous demande où vous allez ce matin.",
-        "task": "Expliquez que vous allez à la mairie pour demander un document, à neuf heures. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour quelle démarche ? » Répondez-lui.",
+        "task": "Expliquez que vous allez à la mairie pour demander un document, à neuf heures. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour quelle démarche ? » Répondez-lui.",
         "answers": [
           "Je vais à la mairie à neuf heures pour demander un document."
         ],
@@ -5954,7 +5954,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le cours de dessin\nUn camarade cherche la salle du cours.",
-        "task": "Dites-lui que vous allez à l’atelier au premier étage et proposez-lui de vous suivre. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quel étage ? » Répondez-lui.",
+        "task": "Dites-lui que vous allez à l’atelier au premier étage et proposez-lui de vous suivre. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quel étage ? » Répondez-lui.",
         "answers": [
           "Je vais à l’atelier au premier étage. Tu viens avec moi ?"
         ],
@@ -5994,7 +5994,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un accident\nUn ami vous propose une promenade après une chute.",
-        "task": "Expliquez que vous allez aux urgences avec votre père parce que votre bras vous fait mal. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avec qui ? » Répondez-lui.",
+        "task": "Expliquez que vous allez aux urgences avec votre père parce que votre bras vous fait mal. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avec qui ? » Répondez-lui.",
         "answers": [
           "Je vais aux urgences avec mon père. J’ai mal au bras."
         ],
@@ -6034,7 +6034,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un match\nVotre frère vous demande votre destination dimanche.",
-        "task": "Dites que vous allez au stade à vélo pour voir un match. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Comment ? » Répondez-lui.",
+        "task": "Dites que vous allez au stade à vélo pour voir un match. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Comment ? » Répondez-lui.",
         "answers": [
           "Je vais au stade à vélo pour voir un match."
         ],
@@ -6074,7 +6074,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un départ en train\nLe chauffeur de taxi demande votre destination.",
-        "task": "Dites que vous allez à la gare pour prendre le train de quinze heures. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel train ? » Répondez-lui.",
+        "task": "Dites que vous allez à la gare pour prendre le train de quinze heures. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel train ? » Répondez-lui.",
         "answers": [
           "Je vais à la gare pour prendre le train de quinze heures."
         ],
@@ -6114,7 +6114,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le lait manque\nVotre colocataire prépare le petit-déjeuner sans lait.",
-        "task": "Proposez d’aller à l’épicerie maintenant pour acheter du lait. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Proposez d’aller à l’épicerie maintenant pour acheter du lait. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Je vais à l’épicerie maintenant pour acheter du lait."
         ],
@@ -6154,7 +6154,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Se retrouver aux bains\nVotre ami ne sait pas où vous retrouver.",
-        "task": "Dites que vous allez aux bains samedi à quatorze heures et proposez un rendez-vous à l’entrée. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Où vous retrouvez-vous ? » Répondez-lui.",
+        "task": "Dites que vous allez aux bains samedi à quatorze heures et proposez un rendez-vous à l’entrée. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Où vous retrouvez-vous ? » Répondez-lui.",
         "answers": [
           "Je vais aux bains samedi à quatorze heures. Rendez-vous à l’entrée ?"
         ],
@@ -6194,7 +6194,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le déjeuner au restaurant\nUn collègue vous demande où vous déjeunez.",
-        "task": "Dites que vous allez au restaurant près du bureau à midi. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Dites que vous allez au restaurant près du bureau à midi. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais au restaurant près du bureau à midi."
         ],
@@ -6234,7 +6234,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un rendez-vous à la banque\nVotre responsable vous demande pourquoi vous partez plus tôt.",
-        "task": "Expliquez que vous allez à la banque à seize heures pour un rendez-vous. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Expliquez que vous allez à la banque à seize heures pour un rendez-vous. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais à la banque à seize heures pour un rendez-vous."
         ],
@@ -6274,7 +6274,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Découvrir la ville\nUn touriste vous demande où trouver un plan.",
-        "task": "Proposez d’aller ensemble à l’office du tourisme et indiquez votre intention de prendre un plan. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour prendre quoi ? » Répondez-lui.",
+        "task": "Proposez d’aller ensemble à l’office du tourisme et donnez votre intention de prendre un plan. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour prendre quoi ? » Répondez-lui.",
         "answers": [
           "Nous allons à l’office du tourisme pour prendre un plan. Vous venez ?"
         ],
@@ -6314,7 +6314,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Avant l’entraînement\nVotre camarade demande où va votre équipe.",
-        "task": "Dites que vous allez aux vestiaires avec l’équipe avant le match. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avec qui ? » Répondez-lui.",
+        "task": "Dites que vous allez aux vestiaires avec l’équipe avant le match. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avec qui ? » Répondez-lui.",
         "answers": [
           "Nous allons aux vestiaires avec l’équipe avant le match."
         ],
@@ -6354,7 +6354,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une promenade au parc\nVotre enfant demande ce que vous faites après l’école.",
-        "task": "Annoncez que vous allez au parc ensemble après le goûter. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Annoncez que vous allez au parc ensemble après le goûter. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Nous allons au parc ensemble après le goûter."
         ],
@@ -6394,7 +6394,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’ordonnance\nVotre mère vous demande où vous allez avec l’ordonnance.",
-        "task": "Répondez que vous allez à la pharmacie pour chercher ses médicaments. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour chercher quoi ? » Répondez-lui.",
+        "task": "Répondez que vous allez à la pharmacie pour chercher ses médicaments. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour chercher quoi ? » Répondez-lui.",
         "answers": [
           "Je vais à la pharmacie pour chercher tes médicaments."
         ],
@@ -6434,7 +6434,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le premier cours\nUn étudiant vous demande où va votre groupe.",
-        "task": "Dites que vous allez à l’université en tram pour le cours de français. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel cours ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’université en tram pour le cours de français. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel cours ? » Répondez-lui.",
         "answers": [
           "Nous allons à l’université en tram pour le cours de français."
         ],
@@ -6474,7 +6474,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Deux restaurants à visiter\nVotre collègue prépare une fête et cherche un lieu.",
-        "task": "Dites que vous allez dans deux restaurants du quartier cet après-midi pour comparer les menus. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pourquoi deux restaurants ? » Répondez-lui.",
+        "task": "Dites que vous allez dans deux restaurants du quartier cet après-midi pour comparer les menus. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pourquoi deux restaurants ? » Répondez-lui.",
         "answers": [
           "Nous allons dans deux restaurants du quartier cet après-midi pour comparer les menus."
         ],
@@ -6514,7 +6514,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bateau\nUn ami vous demande le point de départ de votre excursion.",
-        "task": "Dites que vous allez au port à neuf heures pour prendre le bateau. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Dites que vous allez au port à neuf heures pour prendre le bateau. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Nous allons au port à neuf heures pour prendre le bateau."
         ],
@@ -6554,7 +6554,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le pain du matin\nVotre frère demande qui achète le pain.",
-        "task": "Proposez d’aller à la boulangerie avant le petit-déjeuner. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Proposez d’aller à la boulangerie avant le petit-déjeuner. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Je vais à la boulangerie avant le petit-déjeuner pour acheter du pain."
         ],
@@ -6594,7 +6594,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bus pour le centre\nVotre ami demande comment vous allez au centre.",
-        "task": "Dites que vous allez à l’arrêt de bus devant la gare pour prendre le bus 4. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel bus ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’arrêt de bus devant la gare pour prendre le bus 4. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel bus ? » Répondez-lui.",
         "answers": [
           "Je vais à l’arrêt de bus devant la gare pour prendre le bus 4."
         ],
@@ -6634,7 +6634,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les achats de vêtements\nVotre sœur souhaite acheter un manteau avec vous.",
-        "task": "Proposez d’aller dans les magasins du centre samedi et fixez un rendez-vous à dix heures. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Proposez d’aller dans les magasins du centre samedi et fixez un rendez-vous à dix heures. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Nous allons dans les magasins du centre samedi. Rendez-vous à dix heures ?"
         ],
@@ -6674,7 +6674,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Chercher votre fils\nUn voisin demande où vous allez à quinze heures.",
-        "task": "Expliquez que vous allez au collège en voiture pour chercher votre fils. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour chercher qui ? » Répondez-lui.",
+        "task": "Expliquez que vous allez au collège en voiture pour chercher votre fils. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour chercher qui ? » Répondez-lui.",
         "answers": [
           "Je vais au collège en voiture pour chercher mon fils."
         ],
@@ -6714,7 +6714,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La fin de journée\nVotre partenaire demande qui cherche votre fille.",
-        "task": "Dites que vous allez à la crèche à dix-sept heures pour chercher votre fille. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quelle heure ? » Répondez-lui.",
+        "task": "Dites que vous allez à la crèche à dix-sept heures pour chercher votre fille. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais à la crèche à dix-sept heures pour chercher notre fille."
         ],
@@ -6754,7 +6754,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe arrive\nVotre guide demande où va votre groupe maintenant.",
-        "task": "Dites que vous allez à l’entrée du musée pour retrouver le groupe. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour retrouver qui ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’entrée du musée pour retrouver le groupe. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour retrouver qui ? » Répondez-lui.",
         "answers": [
           "Nous allons à l’entrée du musée pour retrouver le groupe."
         ],
@@ -6794,7 +6794,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un billet de train\nUn voyageur vous demande où acheter un billet.",
-        "task": "Dites que vous allez aux guichets pour acheter votre billet et proposez-lui de vous accompagner. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour acheter quoi ? » Répondez-lui.",
+        "task": "Dites que vous allez aux guichets pour acheter votre billet et proposez-lui de vous accompagner. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour acheter quoi ? » Répondez-lui.",
         "answers": [
           "Je vais aux guichets pour acheter mon billet. Vous venez avec moi ?"
         ],
@@ -6834,7 +6834,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La voiture en panne\nUn collègue demande pourquoi vous prenez le bus.",
-        "task": "Expliquez que vous allez au garage demain pour récupérer votre voiture. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Expliquez que vous allez au garage demain pour récupérer votre voiture. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Je vais au garage demain pour récupérer ma voiture."
         ],
@@ -6874,7 +6874,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Préparer le dîner\nVotre colocataire vous demande où vous allez.",
-        "task": "Annoncez que vous allez dans la cuisine pour préparer le dîner et demandez son aide. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour préparer quoi ? » Répondez-lui.",
+        "task": "Annoncez que vous allez dans la cuisine pour préparer le dîner et demandez son aide. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour préparer quoi ? » Répondez-lui.",
         "answers": [
           "Je vais dans la cuisine pour préparer le dîner. Tu m’aides ?"
         ],
@@ -6914,7 +6914,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salle à l’étage\nUne nouvelle collègue cherche la salle de réunion.",
-        "task": "Dites que vous allez au deuxième étage pour la réunion de dix heures et proposez-lui de vous suivre. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « À quel étage ? » Répondez-lui.",
+        "task": "Dites que vous allez au deuxième étage pour la réunion de dix heures et proposez-lui de vous suivre. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quel étage ? » Répondez-lui.",
         "answers": [
           "Je vais au deuxième étage pour la réunion de dix heures. Vous venez ?"
         ],
@@ -6954,7 +6954,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les courses en équipe\nUn collègue demande où va votre groupe dans le magasin.",
-        "task": "Dites que vous allez au rayon des boissons pour acheter de l’eau pour la fête. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour acheter quoi ? » Répondez-lui.",
+        "task": "Dites que vous allez au rayon des boissons pour acheter de l’eau pour la fête. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour acheter quoi ? » Répondez-lui.",
         "answers": [
           "Nous allons au rayon des boissons pour acheter de l’eau pour la fête."
         ],
@@ -6994,7 +6994,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un dossier oublié\nVotre responsable vous appelle pendant votre pause.",
-        "task": "Expliquez que vous allez au bureau pour chercher un dossier avant midi. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avant quelle heure ? » Répondez-lui.",
+        "task": "Expliquez que vous allez au bureau pour chercher un dossier avant midi. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avant quelle heure ? » Répondez-lui.",
         "answers": [
           "Je vais au bureau pour chercher un dossier avant midi."
         ],
@@ -7034,7 +7034,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Reprendre le sport\nUn ami vous propose une activité régulière.",
-        "task": "Dites que vous allez à la salle de sport le mardi et invitez-le. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Dites que vous allez à la salle de sport le mardi et invitez-le. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Je vais à la salle de sport le mardi. Tu viens avec moi ?"
         ],
@@ -7074,7 +7074,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le rendez-vous médical\nVotre ami ne sait pas où signaler son arrivée au cabinet.",
-        "task": "Dites que vous allez à l’accueil pour annoncer votre rendez-vous et proposez de l’aider. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pourquoi ? » Répondez-lui.",
+        "task": "Dites que vous allez à l’accueil pour annoncer votre rendez-vous et proposez de l’aider. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pourquoi ? » Répondez-lui.",
         "answers": [
           "Je vais à l’accueil pour annoncer mon rendez-vous. Tu veux de l’aide ?"
         ],
@@ -7114,7 +7114,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Payer les achats\nVotre partenaire vous cherche au supermarché.",
-        "task": "Dites que vous allez à la caisse près de la sortie pour payer les achats. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quelle caisse ? » Répondez-lui.",
+        "task": "Dites que vous allez à la caisse près de la sortie pour payer les achats. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle caisse ? » Répondez-lui.",
         "answers": [
           "Je vais à la caisse près de la sortie pour payer les achats."
         ],
@@ -7154,7 +7154,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un week-end à la montagne\nUn ami demande où vous passez le week-end.",
-        "task": "Dites que vous allez au chalet de votre tante samedi en train. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Comment ? » Répondez-lui.",
+        "task": "Dites que vous allez au chalet de votre tante samedi en train. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Comment ? » Répondez-lui.",
         "answers": [
           "Nous allons au chalet de ma tante samedi en train."
         ],
@@ -7194,7 +7194,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une chambre d’hôtel\nVotre compagnon cherche la clé de la chambre.",
-        "task": "Dites que vous allez à la réception pour demander la clé et le numéro de chambre. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Pour demander quoi ? » Répondez-lui.",
+        "task": "Dites que vous allez à la réception pour demander la clé et le numéro de chambre. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour demander quoi ? » Répondez-lui.",
         "answers": [
           "Je vais à la réception pour demander la clé et le numéro de chambre."
         ],
@@ -7234,7 +7234,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une exposition de photos\nUn ami vous demande quelle sortie vous proposez.",
-        "task": "Proposez d’aller à l’exposition de photos dimanche après-midi. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Proposez d’aller à l’exposition de photos dimanche après-midi. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Nous allons à l’exposition de photos dimanche après-midi. Tu viens ?"
         ],
@@ -7274,7 +7274,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un dossier d’aide\nUn travailleur social vous demande votre programme.",
-        "task": "Dites que vous allez aux services sociaux jeudi pour déposer votre dossier. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quel jour ? » Répondez-lui.",
+        "task": "Dites que vous allez aux services sociaux jeudi pour déposer votre dossier. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel jour ? » Répondez-lui.",
         "answers": [
           "Je vais aux services sociaux jeudi pour déposer mon dossier."
         ],
@@ -7314,7 +7314,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une visite du château\nVotre cousine demande le programme des vacances.",
-        "task": "Dites que vous allez au château mardi avec un guide. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Avec qui ? » Répondez-lui.",
+        "task": "Dites que vous allez au château mardi avec un guide. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avec qui ? » Répondez-lui.",
         "answers": [
           "Nous allons au château mardi avec un guide."
         ],
@@ -7354,7 +7354,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un film à emprunter\nVotre amie souhaite regarder un film ce soir.",
-        "task": "Proposez d’aller à la médiathèque après le travail pour emprunter un film. Votre partenaire joue l’interlocuteur indiqué dans la situation et relance : « Quand ? » Répondez-lui.",
+        "task": "Proposez d’aller à la médiathèque après le travail pour emprunter un film. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand ? » Répondez-lui.",
         "answers": [
           "Nous allons à la médiathèque après le travail pour emprunter un film."
         ],

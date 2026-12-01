@@ -1496,7 +1496,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez le faire-part, puis répondez aux questions."
+      "document-set": "Lisez le faire-part.\nRépondez aux questions."
     },
     "units": [
       {
@@ -1783,7 +1783,7 @@
           },
           {
             "id": "famille-faire-part-adam-q3",
-            "prompt": "À qui Samira écrit-elle ?",
+            "prompt": "À qui est-ce que Samira écrit ?",
             "answers": [
               "À ses parents."
             ],
@@ -2116,7 +2116,7 @@
           },
           {
             "id": "famille-faire-part-grand-soeur-q3",
-            "prompt": "Quel lien Emma a-t-elle avec Tom ?",
+            "prompt": "Quel lien est-ce qu’Emma a avec Tom ?",
             "answers": [
               "Elle est sa sœur."
             ],
@@ -2286,7 +2286,7 @@
         "questions": [
           {
             "id": "famille-faire-part-collegues-q1",
-            "prompt": "Quel bébé Amir annonce-t-il ?",
+            "prompt": "Quel bébé est-ce qu’Amir annonce ?",
             "answers": [
               "Sa fille Maya."
             ],
@@ -2449,7 +2449,7 @@
           },
           {
             "id": "famille-faire-part-grand-parents-q3",
-            "prompt": "Quel lien Lou a-t-elle avec Zoé ?",
+            "prompt": "Quel lien est-ce que Lou a avec Zoé ?",
             "answers": [
               "Cousine."
             ],
@@ -2508,7 +2508,7 @@
         "questions": [
           {
             "id": "famille-faire-part-loin-q1",
-            "prompt": "Où les parents écrivent-ils cette lettre ?",
+            "prompt": "Où est-ce que les parents écrivent cette lettre ?",
             "answers": [
               "À Genève."
             ],
@@ -2782,7 +2782,7 @@
           },
           {
             "id": "famille-faire-part-carnet-q3",
-            "prompt": "Quel lien Adam a-t-il avec Mila ?",
+            "prompt": "Quel lien est-ce qu’Adam a avec Mila ?",
             "answers": [
               "Cousin."
             ],
@@ -3285,7 +3285,7 @@
         "questions": [
           {
             "id": "famille-faire-part-grands-meres-q1",
-            "prompt": "Quel jour Clara est-elle née ?",
+            "prompt": "Quel jour est-ce que Clara est née ?",
             "answers": [
               "Mercredi."
             ],
@@ -3448,7 +3448,7 @@
           },
           {
             "id": "famille-faire-part-visite-q3",
-            "prompt": "Quand les parents proposent-ils une visite ?",
+            "prompt": "Quand est-ce que les parents proposent une visite ?",
             "answers": [
               "Dimanche."
             ],
@@ -3741,7 +3741,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez le document, puis répondez aux questions."
+      "document-set": "Lisez le document.\nRépondez aux questions."
     },
     "units": [
       {
@@ -3835,7 +3835,7 @@
           },
           {
             "id": "famille-fam-photo-album-q4",
-            "prompt": "Quel métier exerce Paul ?",
+            "prompt": "Quel est le métier de Paul ?",
             "answers": [
               "boulanger"
             ],
@@ -3987,7 +3987,7 @@
           },
           {
             "id": "famille-fam-photo-dimanche-q4",
-            "prompt": "Quel métier exerce Leila ?",
+            "prompt": "Quel est le métier de Leila ?",
             "answers": [
               "cuisinière"
             ],
@@ -4139,7 +4139,7 @@
           },
           {
             "id": "famille-fam-photo-carte-q4",
-            "prompt": "Quel métier exerce Luc ?",
+            "prompt": "Quel est le métier de Luc ?",
             "answers": [
               "moniteur de ski"
             ],
@@ -4291,7 +4291,7 @@
           },
           {
             "id": "famille-fam-photo-courriel-q4",
-            "prompt": "Quel métier exerce Anne ?",
+            "prompt": "Quel est le métier d’Anne ?",
             "answers": [
               "sage-femme"
             ],
@@ -4443,7 +4443,7 @@
           },
           {
             "id": "famille-fam-photo-invitation-q4",
-            "prompt": "Quel métier exerce Éric ?",
+            "prompt": "Quel est le métier d’Éric ?",
             "answers": [
               "facteur"
             ],
@@ -4595,7 +4595,7 @@
           },
           {
             "id": "famille-fam-photo-entretien-q4",
-            "prompt": "Quel métier exerce Eva ?",
+            "prompt": "Quel est le métier d’Eva ?",
             "answers": [
               "fleuriste"
             ],
@@ -4747,7 +4747,7 @@
           },
           {
             "id": "famille-fam-photo-sms-q4",
-            "prompt": "Quel métier exerce Marc ?",
+            "prompt": "Quel est le métier de Marc ?",
             "answers": [
               "plombier"
             ],
@@ -4899,7 +4899,7 @@
           },
           {
             "id": "famille-fam-photo-journal-q4",
-            "prompt": "Quel métier exerce Elsa ?",
+            "prompt": "Quel est le métier d’Elsa ?",
             "answers": [
               "secrétaire"
             ],
@@ -5051,7 +5051,7 @@
           },
           {
             "id": "famille-fam-photo-portrait-q4",
-            "prompt": "Quel métier exerce Mariam ?",
+            "prompt": "Quel est le métier de Mariam ?",
             "answers": [
               "dentiste"
             ],
@@ -5078,7 +5078,7 @@
           },
           {
             "id": "famille-fam-photo-portrait-q5",
-            "prompt": "Quel métier exerce Aminata ?",
+            "prompt": "Quel est le métier d’Aminata ?",
             "answers": [
               "enseignante"
             ],
@@ -5203,7 +5203,7 @@
           },
           {
             "id": "famille-fam-photo-lettre-q4",
-            "prompt": "Quel métier exerce Vincent ?",
+            "prompt": "Quel est le métier de Vincent ?",
             "answers": [
               "électricien"
             ],
@@ -5382,7 +5382,7 @@
           },
           {
             "id": "famille-fam-photo-arbre-q5",
-            "prompt": "Quel métier exerce Valérie ?",
+            "prompt": "Quel est le métier de Valérie ?",
             "answers": [
               "vétérinaire"
             ],
@@ -5534,7 +5534,7 @@
           },
           {
             "id": "famille-fam-photo-annonce-q5",
-            "prompt": "Quel métier exerce Rosa ?",
+            "prompt": "Quel est le métier de Rosa ?",
             "answers": [
               "boulangère"
             ],
@@ -5686,7 +5686,7 @@
           },
           {
             "id": "famille-fam-photo-souvenir-q5",
-            "prompt": "Quel métier exerce Agnès ?",
+            "prompt": "Quel est le métier d’Agnès ?",
             "answers": [
               "comptable"
             ],
@@ -5811,7 +5811,7 @@
           },
           {
             "id": "famille-fam-photo-blog-q4",
-            "prompt": "Quel métier exerce Salma ?",
+            "prompt": "Quel est le métier de Salma ?",
             "answers": [
               "pâtissière"
             ],
@@ -5990,7 +5990,7 @@
           },
           {
             "id": "famille-fam-photo-ecole-q5",
-            "prompt": "Quel métier exerce Anna ?",
+            "prompt": "Quel est le métier d’Anna ?",
             "answers": [
               "traductrice"
             ],
@@ -6142,7 +6142,7 @@
           },
           {
             "id": "famille-fam-photo-carnet-q5",
-            "prompt": "Quel métier exerce Élodie ?",
+            "prompt": "Quel est le métier d’Élodie ?",
             "answers": [
               "réceptionniste"
             ],
@@ -6294,7 +6294,7 @@
           },
           {
             "id": "famille-fam-photo-planning-q5",
-            "prompt": "Quel métier exerce Florence ?",
+            "prompt": "Quel est le métier de Florence ?",
             "answers": [
               "aide-soignante"
             ],
@@ -6446,7 +6446,7 @@
           },
           {
             "id": "famille-fam-photo-dialogue-q5",
-            "prompt": "Quel métier exerce Sonia ?",
+            "prompt": "Quel est le métier de Sonia ?",
             "answers": [
               "avocate"
             ],
@@ -6598,7 +6598,7 @@
           },
           {
             "id": "famille-fam-photo-merci-q5",
-            "prompt": "Quel métier exerce Béatrice ?",
+            "prompt": "Quel est le métier de Béatrice ?",
             "answers": [
               "potière"
             ],
@@ -6750,7 +6750,7 @@
           },
           {
             "id": "famille-fam-photo-livret-q5",
-            "prompt": "Quel métier exerce Cécile ?",
+            "prompt": "Quel est le métier de Cécile ?",
             "answers": [
               "bibliothécaire"
             ],
@@ -6806,7 +6806,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez le message ou l’email, puis répondez aux questions."
+      "document-set": "Lisez le message ou l’email.\nRépondez aux questions."
     },
     "units": [
       {
@@ -6846,7 +6846,7 @@
           },
           {
             "id": "famille-fam-email-ecole-q2",
-            "prompt": "Quel enfant faut-il inscrire ?",
+            "prompt": "Quel enfant inscrire ?",
             "answers": [
               "Lina"
             ],
@@ -6900,7 +6900,7 @@
           },
           {
             "id": "famille-fam-email-ecole-q4",
-            "prompt": "Quel métier exerce le père ?",
+            "prompt": "Quel est le métier de le père ?",
             "answers": [
               "chauffeur"
             ],
@@ -6927,7 +6927,7 @@
           },
           {
             "id": "famille-fam-email-ecole-q5",
-            "prompt": "Quand la famille peut-elle venir ?",
+            "prompt": "Quand est-ce que la famille peut venir ?",
             "answers": [
               "mardi à 10 heures"
             ],
@@ -6998,7 +6998,7 @@
           },
           {
             "id": "famille-fam-email-reponse-ecole-q2",
-            "prompt": "Pourquoi Nadia a-t-elle rendez-vous ?",
+            "prompt": "Pourquoi est-ce que Nadia a rendez-vous ?",
             "answers": [
               "pour une inscription"
             ],
@@ -7025,7 +7025,7 @@
           },
           {
             "id": "famille-fam-email-reponse-ecole-q3",
-            "prompt": "Quel document faut-il apporter ?",
+            "prompt": "Quel document apporter ?",
             "answers": [
               "un justificatif de domicile"
             ],
@@ -7150,7 +7150,7 @@
           },
           {
             "id": "famille-fam-email-garde-q2",
-            "prompt": "Quels enfants faut-il garder ?",
+            "prompt": "Quels enfants garder ?",
             "answers": [
               "Emma et Louis"
             ],
@@ -7204,7 +7204,7 @@
           },
           {
             "id": "famille-fam-email-garde-q4",
-            "prompt": "À quelle heure les enfants sortent-ils ?",
+            "prompt": "À quelle heure est-ce que les enfants sortent ?",
             "answers": [
               "à 16 heures"
             ],
@@ -7329,7 +7329,7 @@
           },
           {
             "id": "famille-fam-email-confirmation-garde-q3",
-            "prompt": "Quel métier exerce Marc ?",
+            "prompt": "Quel est le métier de Marc ?",
             "answers": [
               "plombier"
             ],
@@ -7356,7 +7356,7 @@
           },
           {
             "id": "famille-fam-email-confirmation-garde-q4",
-            "prompt": "Où Marc attend-il les enfants ?",
+            "prompt": "Où est-ce que Marc attend les enfants ?",
             "answers": [
               "devant l’école"
             ],
@@ -7427,7 +7427,7 @@
         "questions": [
           {
             "id": "famille-fam-email-piscine-q1",
-            "prompt": "Pour qui Thomas demande-t-il une place ?",
+            "prompt": "Pour qui est-ce que Thomas demande une place ?",
             "answers": [
               "Hugo"
             ],
@@ -7508,7 +7508,7 @@
           },
           {
             "id": "famille-fam-email-piscine-q4",
-            "prompt": "Quelle information Thomas demande-t-il ?",
+            "prompt": "Quelle information est-ce que Thomas demande ?",
             "answers": [
               "le prix du trimestre"
             ],
@@ -7535,7 +7535,7 @@
           },
           {
             "id": "famille-fam-email-piscine-q5",
-            "prompt": "Quel métier exerce Thomas ?",
+            "prompt": "Quel est le métier de Thomas ?",
             "answers": [
               "boulanger"
             ],
@@ -7660,7 +7660,7 @@
           },
           {
             "id": "famille-fam-email-reponse-piscine-q4",
-            "prompt": "Quand faut-il renvoyer le formulaire ?",
+            "prompt": "Quand renvoyer le formulaire ?",
             "answers": [
               "avant vendredi"
             ],
@@ -7910,7 +7910,7 @@
           },
           {
             "id": "famille-fam-email-retard-q2",
-            "prompt": "À quelle heure Chloé et Jules arrivent-ils ?",
+            "prompt": "À quelle heure est-ce que Chloé et Jules arrivent ?",
             "answers": [
               "à 12 h 30"
             ],
@@ -7937,7 +7937,7 @@
           },
           {
             "id": "famille-fam-email-retard-q3",
-            "prompt": "Quel métier exerce Jules ?",
+            "prompt": "Quel est le métier de Jules ?",
             "answers": [
               "serveur"
             ],
@@ -8035,7 +8035,7 @@
         "questions": [
           {
             "id": "famille-fam-email-medecin-q1",
-            "prompt": "Pour qui Leila demande-t-elle un rendez-vous ?",
+            "prompt": "Pour qui est-ce que Leila demande un rendez-vous ?",
             "answers": [
               "son père Hassan"
             ],
@@ -8062,7 +8062,7 @@
           },
           {
             "id": "famille-fam-email-medecin-q2",
-            "prompt": "Quel médecin veut-il voir ?",
+            "prompt": "Quel médecin est-ce qu’il veut voir ?",
             "answers": [
               "le docteur Blanc"
             ],
@@ -8089,7 +8089,7 @@
           },
           {
             "id": "famille-fam-email-medecin-q3",
-            "prompt": "Quand Hassan est-il disponible ?",
+            "prompt": "Quand est-ce que Hassan est disponible ?",
             "answers": [
               "lundi ou jeudi matin"
             ],
@@ -8116,7 +8116,7 @@
           },
           {
             "id": "famille-fam-email-medecin-q4",
-            "prompt": "Pourquoi Leila accompagne-t-elle son père ?",
+            "prompt": "Pourquoi est-ce que Leila accompagne son père ?",
             "answers": [
               "il parle peu français"
             ],
@@ -8143,7 +8143,7 @@
           },
           {
             "id": "famille-fam-email-medecin-q5",
-            "prompt": "Quel métier exerce Leila ?",
+            "prompt": "Quel est le métier de Leila ?",
             "answers": [
               "coiffeuse"
             ],
@@ -8241,7 +8241,7 @@
           },
           {
             "id": "famille-fam-email-rendez-vous-q3",
-            "prompt": "À quelle heure faut-il arriver ?",
+            "prompt": "À quelle heure arriver ?",
             "answers": [
               "à 9 h 05"
             ],
@@ -8420,7 +8420,7 @@
           },
           {
             "id": "famille-fam-email-gare-q4",
-            "prompt": "Où Adam attend-il Sonia ?",
+            "prompt": "Où est-ce qu’Adam attend Sonia ?",
             "answers": [
               "devant la boulangerie"
             ],
@@ -8447,7 +8447,7 @@
           },
           {
             "id": "famille-fam-email-gare-q5",
-            "prompt": "Quel métier exerce Farid ?",
+            "prompt": "Quel est le métier de Farid ?",
             "answers": [
               "cuisinier"
             ],
@@ -8518,7 +8518,7 @@
           },
           {
             "id": "famille-fam-email-train-q2",
-            "prompt": "Pourquoi Sonia change-t-elle de train ?",
+            "prompt": "Pourquoi est-ce que Sonia change de train ?",
             "answers": [
               "son premier train a du retard"
             ],
@@ -8545,7 +8545,7 @@
           },
           {
             "id": "famille-fam-email-train-q3",
-            "prompt": "À quelle heure Sonia arrive-t-elle ?",
+            "prompt": "À quelle heure est-ce que Sonia arrive ?",
             "answers": [
               "à 16 h 10"
             ],
@@ -8599,7 +8599,7 @@
           },
           {
             "id": "famille-fam-email-train-q5",
-            "prompt": "Qui Adam doit-il prévenir ?",
+            "prompt": "Qui est-ce qu’Adam doit prévenir ?",
             "answers": [
               "son père"
             ],
@@ -8724,7 +8724,7 @@
           },
           {
             "id": "famille-fam-email-bibliotheque-q4",
-            "prompt": "Quand souhaite-t-elle venir ?",
+            "prompt": "Quand est-ce qu’elle veut venir ?",
             "answers": [
               "samedi matin"
             ],
@@ -8795,7 +8795,7 @@
         "questions": [
           {
             "id": "famille-fam-email-centre-loisirs-q1",
-            "prompt": "À quel atelier Nour est-elle inscrite ?",
+            "prompt": "À quel atelier est-ce que Nour est inscrite ?",
             "answers": [
               "à la peinture"
             ],
@@ -8876,7 +8876,7 @@
           },
           {
             "id": "famille-fam-email-centre-loisirs-q4",
-            "prompt": "Que faut-il apporter ?",
+            "prompt": "Qu’est-ce qu’il faut apporter ?",
             "answers": [
               "un vieux tee-shirt"
             ],
@@ -9099,7 +9099,7 @@
         "questions": [
           {
             "id": "famille-fam-email-remerciement-q1",
-            "prompt": "Pourquoi Jade remercie-t-elle Nicolas ?",
+            "prompt": "Pourquoi est-ce que Jade remercie Nicolas ?",
             "answers": [
               "pour son aide au déménagement"
             ],
@@ -9180,7 +9180,7 @@
           },
           {
             "id": "famille-fam-email-remerciement-q4",
-            "prompt": "Quand Nicolas est-il invité ?",
+            "prompt": "Quand est-ce que Nicolas est invité ?",
             "answers": [
               "vendredi à 19 heures"
             ],
@@ -9278,7 +9278,7 @@
           },
           {
             "id": "famille-fam-email-absence-q2",
-            "prompt": "Pourquoi Oscar est-il absent ?",
+            "prompt": "Pourquoi est-ce qu’Oscar est absent ?",
             "answers": [
               "il a rendez-vous chez le dentiste"
             ],
@@ -9332,7 +9332,7 @@
           },
           {
             "id": "famille-fam-email-absence-q4",
-            "prompt": "Vers quelle heure Oscar revient-il ?",
+            "prompt": "Vers quelle heure est-ce qu’Oscar revient ?",
             "answers": [
               "vers 11 heures"
             ],
@@ -9359,7 +9359,7 @@
           },
           {
             "id": "famille-fam-email-absence-q5",
-            "prompt": "Quel métier exerce Florence ?",
+            "prompt": "Quel est le métier de Florence ?",
             "answers": [
               "aide-soignante"
             ],
@@ -9457,7 +9457,7 @@
           },
           {
             "id": "famille-fam-email-logement-q3",
-            "prompt": "Combien de chambres y a-t-il ?",
+            "prompt": "Combien de chambres est-ce qu’il y a ?",
             "answers": [
               "trois"
             ],
@@ -9511,7 +9511,7 @@
           },
           {
             "id": "famille-fam-email-logement-q5",
-            "prompt": "Quels documents de travail faut-il apporter ?",
+            "prompt": "Quels documents de travail apporter ?",
             "answers": [
               "les trois dernières fiches de salaire"
             ],
@@ -9582,7 +9582,7 @@
           },
           {
             "id": "famille-fam-email-courses-q2",
-            "prompt": "Quel métier exerce Eva ?",
+            "prompt": "Quel est le métier d’Eva ?",
             "answers": [
               "fleuriste"
             ],
@@ -9663,7 +9663,7 @@
           },
           {
             "id": "famille-fam-email-courses-q5",
-            "prompt": "À quelle heure doivent-ils se retrouver ?",
+            "prompt": "À quelle heure est-ce qu’ils doivent se retrouver ?",
             "answers": [
               "à 19 heures"
             ],
@@ -9734,7 +9734,7 @@
           },
           {
             "id": "famille-fam-email-photo-q2",
-            "prompt": "Pour qui prépare-t-elle un album ?",
+            "prompt": "Pour qui est-ce qu’elle prépare un album ?",
             "answers": [
               "Sonia"
             ],
@@ -9761,7 +9761,7 @@
           },
           {
             "id": "famille-fam-email-photo-q3",
-            "prompt": "Quelle photo demande-t-elle ?",
+            "prompt": "Quelle photo est-ce qu’elle demande ?",
             "answers": [
               "la photo du mariage"
             ],
@@ -9815,7 +9815,7 @@
           },
           {
             "id": "famille-fam-email-photo-q5",
-            "prompt": "Quand faut-il envoyer la photo ?",
+            "prompt": "Quand envoyer la photo ?",
             "answers": [
               "avant dimanche"
             ],

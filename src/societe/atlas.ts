@@ -52,9 +52,9 @@ export const CARTE_ACTIVITES: Carte[] = [
     image: MAPS.sigles,
     consigne: 'Observe la carte et retrouve les sigles. Utilise la liste des cantons pour vérifier.',
     questions: [
-      { prompt: 'Au sud de la Suisse, le Tessin porte le sigle ___.', answer: 'TI', distractors: ['TG', 'JU'], explanation: 'Cherche TI près de la frontière avec l’Italie.' },
+      { prompt: 'Le Tessin est au sud de la Suisse. Son sigle est ___.', answer: 'TI', distractors: ['TG', 'JU'], explanation: 'Cherche TI près de la frontière avec l’Italie.' },
       { prompt: 'Au sud-est de Vaud, le canton voisin est le ___.', answer: 'Valais', distractors: ['Tessin', 'Jura'], explanation: 'Sur la carte, VD et VS partagent une limite.' },
-      { prompt: 'Lausanne est dans le canton qui porte le sigle ___.', answer: 'VD', distractors: ['VS', 'FR'], explanation: 'Lausanne est le chef-lieu du canton de Vaud.' },
+      { prompt: 'Lausanne est dans un canton. Le sigle de ce canton est ___.', answer: 'VD', distractors: ['VS', 'FR'], explanation: 'Lausanne est le chef-lieu du canton de Vaud.' },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const CARTE_ACTIVITES: Carte[] = [
     image: MAPS.complete,
     consigne: 'Observe les écussons et les sigles. Utilise la liste illustrée pour retrouver les chefs-lieux.',
     questions: [
-      { prompt: 'Le canton de ___ a un ours sur son écusson et le sigle BE.', answer: 'Berne', distractors: ['Bâle-Ville', 'Vaud'], explanation: 'Cherche l’ours au-dessus du sigle BE.' },
+      { prompt: 'Le canton de ___ a le sigle BE. Il a un ours sur son écusson.', answer: 'Berne', distractors: ['Bâle-Ville', 'Vaud'], explanation: 'Cherche l’ours au-dessus du sigle BE.' },
       { prompt: 'Le chef-lieu du canton VD est ___.', answer: 'Lausanne', distractors: ['Sion', 'Coire'], explanation: 'Dans le tableau, VD correspond au canton de Vaud, dont le chef-lieu est Lausanne.' },
     ],
   },

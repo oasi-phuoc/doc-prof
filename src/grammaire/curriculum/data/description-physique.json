@@ -7272,7 +7272,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez le personnage puis répondez à la relance avec un second détail visible."
+      "open-oral": "Décrivez le personnage.\nRépondez à la question suivante avec un second détail visible."
     },
     "units": [
       {
@@ -7289,7 +7289,7 @@
           "Cette personne a les cheveux longs.\nSes cheveux sont châtains."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« châtain »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« châtain »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7341,7 +7341,7 @@
           "Ses cheveux sont châtains.\nCette personne a les cheveux ondulés."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« châtain »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« châtain »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7393,7 +7393,7 @@
           "Cette personne a les cheveux ondulés.\nCette personne porte des lunettes noires."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les lunettes (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les lunettes (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7445,7 +7445,7 @@
           "Cette personne porte des lunettes noires.\nSon chemisier est bleu."
         ],
         "mode": "oral",
-        "task": "Décrivez les lunettes (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le chemisier (« bleu »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les lunettes (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le chemisier (« bleu »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7497,7 +7497,7 @@
           "Son chemisier est bleu.\nCette personne a les cheveux longs."
         ],
         "mode": "oral",
-        "task": "Décrivez le chemisier (« bleu »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le chemisier (« bleu »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7549,7 +7549,7 @@
           "Ses cheveux sont courts.\nCette personne a les cheveux noirs."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7601,7 +7601,7 @@
           "Cette personne a les cheveux noirs.\nLes cheveux de cette personne sont raides."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« raide »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« raide »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7653,7 +7653,7 @@
           "Les cheveux de cette personne sont raides.\nCette personne porte une chemise blanche."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« raide »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« blanc »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« raide »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« blanc »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7705,7 +7705,7 @@
           "Cette personne porte une chemise blanche.\nLe col de sa chemise est blanc."
         ],
         "mode": "oral",
-        "task": "Décrivez la chemise (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« blanc »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la chemise (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« blanc »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7757,7 +7757,7 @@
           "Le col de sa chemise est blanc.\nSes cheveux sont courts."
         ],
         "mode": "oral",
-        "task": "Décrivez le col (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le col (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7809,7 +7809,7 @@
           "Les cheveux du personnage sont longs.\nSes cheveux sont châtains."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« châtain »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« châtain »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7861,7 +7861,7 @@
           "Ses cheveux sont châtains.\nLes cheveux de cette personne sont ondulés."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« châtain »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« châtain »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7913,7 +7913,7 @@
           "Les cheveux de cette personne sont ondulés.\nCette personne porte une chemise orange."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« orange »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« orange »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7965,7 +7965,7 @@
           "Cette personne porte une chemise orange.\nSa bouche est ouverte."
         ],
         "mode": "oral",
-        "task": "Décrivez la chemise (« orange »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la chemise (« orange »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8017,7 +8017,7 @@
           "Sa bouche est ouverte.\nLes cheveux du personnage sont longs."
         ],
         "mode": "oral",
-        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8069,7 +8069,7 @@
           "Cette personne a les cheveux courts.\nLes cheveux de cette personne sont noirs."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8121,7 +8121,7 @@
           "Les cheveux de cette personne sont noirs.\nSes cheveux sont bouclés."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« bouclé »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« bouclé »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8173,7 +8173,7 @@
           "Ses cheveux sont bouclés.\nSa chemise est noire."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« bouclé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« bouclé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8225,7 +8225,7 @@
           "Sa chemise est noire.\nSon col est ouvert."
         ],
         "mode": "oral",
-        "task": "Décrivez la chemise (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« ouvert »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la chemise (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« ouvert »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8277,7 +8277,7 @@
           "Son col est ouvert.\nCette personne a les cheveux courts."
         ],
         "mode": "oral",
-        "task": "Décrivez le col (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le col (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8329,7 +8329,7 @@
           "Les cheveux de cette personne sont longs.\nSes cheveux sont noirs."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8381,7 +8381,7 @@
           "Ses cheveux sont noirs.\nCette personne a les cheveux raides."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« raide »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« raide »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8433,7 +8433,7 @@
           "Cette personne a les cheveux raides.\nCette personne porte une veste beige."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« raide »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« beige »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« raide »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« beige »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8485,7 +8485,7 @@
           "Cette personne porte une veste beige.\nSon haut est rouge."
         ],
         "mode": "oral",
-        "task": "Décrivez la veste (« beige »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le haut (« rouge »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la veste (« beige »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le haut (« rouge »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8537,7 +8537,7 @@
           "Son haut est rouge.\nLes cheveux de cette personne sont longs."
         ],
         "mode": "oral",
-        "task": "Décrivez le haut (« rouge »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le haut (« rouge »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8589,7 +8589,7 @@
           "Ses cheveux sont longs.\nCette personne a les cheveux bruns."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8641,7 +8641,7 @@
           "Cette personne a les cheveux bruns.\nLes cheveux de cette personne sont bouclés."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« bouclé »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« bouclé »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8693,7 +8693,7 @@
           "Les cheveux de cette personne sont bouclés.\nCette personne porte un pull bordeaux."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« bouclé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le pull (« bordeaux »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« bouclé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le pull (« bordeaux »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8745,7 +8745,7 @@
           "Cette personne porte un pull bordeaux.\nSon visage est ovale."
         ],
         "mode": "oral",
-        "task": "Décrivez le pull (« bordeaux »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le visage (« ovale »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le pull (« bordeaux »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le visage (« ovale »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8797,7 +8797,7 @@
           "Son visage est ovale.\nSes cheveux sont longs."
         ],
         "mode": "oral",
-        "task": "Décrivez le visage (« ovale »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le visage (« ovale »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8849,7 +8849,7 @@
           "Cette personne a les cheveux très courts.\nSes cheveux sont noirs."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8901,7 +8901,7 @@
           "Ses cheveux sont noirs.\nCette personne porte une chemise bleue."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« bleu »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la chemise (« bleu »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8953,7 +8953,7 @@
           "Cette personne porte une chemise bleue.\nLe col de sa chemise est ouvert."
         ],
         "mode": "oral",
-        "task": "Décrivez la chemise (« bleu »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« ouvert »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la chemise (« bleu »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le col (« ouvert »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9005,7 +9005,7 @@
           "Le col de sa chemise est ouvert.\nSa bouche est ouverte."
         ],
         "mode": "oral",
-        "task": "Décrivez le col (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le col (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9057,7 +9057,7 @@
           "Sa bouche est ouverte.\nCette personne a les cheveux très courts."
         ],
         "mode": "oral",
-        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9109,7 +9109,7 @@
           "Ses cheveux sont courts.\nCette personne a les cheveux bruns."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9161,7 +9161,7 @@
           "Cette personne a les cheveux bruns.\nCette personne a une barbe courte."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la barbe (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la barbe (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9213,7 +9213,7 @@
           "Cette personne a une barbe courte.\nSa veste est blanche."
         ],
         "mode": "oral",
-        "task": "Décrivez la barbe (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« blanc »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la barbe (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« blanc »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9265,7 +9265,7 @@
           "Sa veste est blanche.\nSon tablier est blanc."
         ],
         "mode": "oral",
-        "task": "Décrivez la veste (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le tablier (« blanc »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la veste (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le tablier (« blanc »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9317,7 +9317,7 @@
           "Son tablier est blanc.\nSes cheveux sont courts."
         ],
         "mode": "oral",
-        "task": "Décrivez le tablier (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le tablier (« blanc »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9369,7 +9369,7 @@
           "Cette personne a les cheveux longs.\nLes cheveux de cette personne sont bruns."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« long »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9421,7 +9421,7 @@
           "Les cheveux de cette personne sont bruns.\nSes cheveux sont ondulés."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« ondulé »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9473,7 +9473,7 @@
           "Ses cheveux sont ondulés.\nSon vêtement est rouge."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le vêtement (« rouge »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« ondulé »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le vêtement (« rouge »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9525,7 +9525,7 @@
           "Son vêtement est rouge.\nSur cette photo, sa bouche est ouverte."
         ],
         "mode": "oral",
-        "task": "Décrivez le vêtement (« rouge »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le vêtement (« rouge »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la bouche au moment de la photo (« ouvert »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9577,7 +9577,7 @@
           "Sur cette photo, sa bouche est ouverte.\nCette personne a les cheveux longs."
         ],
         "mode": "oral",
-        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la bouche au moment de la photo (« ouvert »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« long »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9629,7 +9629,7 @@
           "Le personnage a les cheveux courts.\nCette personne a les cheveux bruns."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« brun »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9681,7 +9681,7 @@
           "Cette personne a les cheveux bruns.\nSa barbe est courte."
         ],
         "mode": "oral",
-        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la barbe (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez les cheveux (« brun »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la barbe (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9733,7 +9733,7 @@
           "Sa barbe est courte.\nCette personne porte une veste noire."
         ],
         "mode": "oral",
-        "task": "Décrivez la barbe (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« noir »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la barbe (« court »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur la veste (« noir »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9785,7 +9785,7 @@
           "Cette personne porte une veste noire.\nSon tee-shirt est gris."
         ],
         "mode": "oral",
-        "task": "Décrivez la veste (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le tee-shirt (« gris »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez la veste (« noir »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur le tee-shirt (« gris »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9837,7 +9837,7 @@
           "Son tee-shirt est gris.\nLe personnage a les cheveux courts."
         ],
         "mode": "oral",
-        "task": "Décrivez le tee-shirt (« gris »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »), puis échangez les rôles. Accordez les adjectifs.",
+        "task": "Décrivez le tee-shirt (« gris »). Partenaire : « Quel autre détail voyez-vous ? » Répondez sur les cheveux (« court »).\nÉchangez les rôles. Accordez les adjectifs.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10014,7 +10014,7 @@
         "questions": [
           {
             "id": "dessin-lunettes-q1",
-            "prompt": "Les cheveux sont-ils raides ou ondulés ?",
+            "prompt": "Est-ce que Les cheveux sont raides ou ondulés ?",
             "answers": [
               "Ils sont ondulés."
             ],
@@ -10066,7 +10066,7 @@
           },
           {
             "id": "dessin-lunettes-q3",
-            "prompt": "Quel accessoire ne faut-il pas ajouter au dessin ?",
+            "prompt": "Quel accessoire est-ce qu’il ne faut pas ajouter au dessin ?",
             "answers": [
               "Un chapeau."
             ],
@@ -10164,7 +10164,7 @@
           },
           {
             "id": "cours-coiffure-q3",
-            "prompt": "Faut-il décrire toute la personne ou seulement la coupe ?",
+            "prompt": "Est-ce qu’il faut décrire toute la personne ou seulement la coupe ?",
             "answers": [
               "Seulement la coupe."
             ],
@@ -10210,7 +10210,7 @@
         "questions": [
           {
             "id": "jeu-chemise-q1",
-            "prompt": "Quelle longueur de cheveux faut-il chercher ?",
+            "prompt": "Quelle longueur de cheveux chercher ?",
             "answers": [
               "Des cheveux courts."
             ],
@@ -10262,7 +10262,7 @@
           },
           {
             "id": "jeu-chemise-q3",
-            "prompt": "Pourquoi la couleur des cheveux ne suffit-elle pas ?",
+            "prompt": "Pourquoi est-ce que la couleur des cheveux ne suffit pas ?",
             "answers": [
               "Plusieurs portraits ont les cheveux noirs."
             ],
@@ -10556,7 +10556,7 @@
           },
           {
             "id": "accueil-gare-q3",
-            "prompt": "Peut-on connaître la taille de la personne avec cette photo ?",
+            "prompt": "Est-ce qu’on peut connaître la taille de la personne avec cette photo ?",
             "answers": [
               "Non, la photo ne permet pas de connaître sa taille."
             ],
@@ -10654,7 +10654,7 @@
           },
           {
             "id": "correction-portrait-q3",
-            "prompt": "Quelles informations ne faut-il pas inventer ?",
+            "prompt": "Quelles informations est-ce qu’il ne faut pas inventer ?",
             "answers": [
               "Il ne faut inventer ni un âge ni une profession."
             ],
@@ -10752,7 +10752,7 @@
           },
           {
             "id": "veste-beige-q3",
-            "prompt": "Quel vêtement rouge voit-on sous la veste ?",
+            "prompt": "Quel vêtement rouge est-ce qu’on voit sous la veste ?",
             "answers": [
               "Un haut rouge."
             ],
@@ -10850,7 +10850,7 @@
           },
           {
             "id": "fiche-personnage-q3",
-            "prompt": "Le dessin donne-t-il la nationalité du personnage ?",
+            "prompt": "Est-ce que Le dessin donne la nationalité du personnage ?",
             "answers": [
               "Non."
             ],
@@ -11046,7 +11046,7 @@
           },
           {
             "id": "atelier-adjectifs-q3",
-            "prompt": "Pourquoi ne faut-il pas décrire le caractère à partir du portrait ?",
+            "prompt": "Pourquoi est-ce qu’il ne faut pas décrire le caractère à partir du portrait ?",
             "answers": [
               "Un portrait ne suffit pas pour connaître son caractère."
             ],
@@ -11144,7 +11144,7 @@
           },
           {
             "id": "point-rencontre-q3",
-            "prompt": "Le vêtement permet-il de connaître son travail ?",
+            "prompt": "Est-ce que Le vêtement permet de connaître son travail ?",
             "answers": [
               "Non."
             ],
@@ -11242,7 +11242,7 @@
           },
           {
             "id": "portrait-sourire-q3",
-            "prompt": "Décrit-on son humeur habituelle ou un moment précis ?",
+            "prompt": "Est-ce qu’on décrit son humeur habituelle ou un moment précis ?",
             "answers": [
               "Un moment précis."
             ],
@@ -11340,7 +11340,7 @@
           },
           {
             "id": "tablier-blanc-q3",
-            "prompt": "Le texte donne-t-il un métier au personnage ?",
+            "prompt": "Est-ce que Le texte donne un métier au personnage ?",
             "answers": [
               "Non."
             ],
@@ -11438,7 +11438,7 @@
           },
           {
             "id": "deux-phrases-q3",
-            "prompt": "Quel troisième détail peut-on ajouter ?",
+            "prompt": "Quel troisième détail est-ce qu’on peut ajouter ?",
             "answers": [
               "La barbe courte."
             ],
@@ -11536,7 +11536,7 @@
           },
           {
             "id": "reunion-rouge-q3",
-            "prompt": "Quels deux éléments faut-il décrire pour reconnaître le personnage ?",
+            "prompt": "Quels deux éléments décrire pour reconnaître le personnage ?",
             "answers": [
               "Les cheveux et le vêtement."
             ],
@@ -11634,7 +11634,7 @@
           },
           {
             "id": "carte-devinette-q3",
-            "prompt": "Faut-il montrer le portrait en lisant la carte ?",
+            "prompt": "Est-ce qu’il faut montrer le portrait en lisant la carte ?",
             "answers": [
               "Non."
             ],
@@ -11706,7 +11706,7 @@
           },
           {
             "id": "veste-noire-q2",
-            "prompt": "Que porte-t-il sous sa veste ?",
+            "prompt": "Qu’est-ce qu’il porte sous sa veste ?",
             "answers": [
               "Un tee-shirt gris."
             ],
@@ -11732,7 +11732,7 @@
           },
           {
             "id": "veste-noire-q3",
-            "prompt": "Peut-on décrire ses chaussures à partir de la photo ?",
+            "prompt": "Est-ce qu’on peut décrire ses chaussures à partir de la photo ?",
             "answers": [
               "Non, elles ne sont pas montrées."
             ],
@@ -11778,7 +11778,7 @@
         "questions": [
           {
             "id": "signe-particulier-q1",
-            "prompt": "Quel détail J et H ont-ils en commun ?",
+            "prompt": "Quel détail J et H est-ce qu’ils ont en commun ?",
             "answers": [
               "Une barbe courte."
             ],
@@ -11830,7 +11830,7 @@
           },
           {
             "id": "signe-particulier-q3",
-            "prompt": "Combien d’informations faut-il donner au minimum ?",
+            "prompt": "Combien d’informations donner au minimum ?",
             "answers": [
               "Deux informations."
             ],

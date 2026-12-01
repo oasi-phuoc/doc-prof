@@ -19,7 +19,7 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez la phrase selon le contexte et le registre annoncé."
+      "gap": "Lisez la situation. Complétez la phrase avec le niveau de langue demandé."
     },
     "units": [
       {
@@ -1540,8 +1540,8 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez la phrase selon le contexte et le registre annoncé.",
-      "choice": "Choisissez la forme qui convient au contexte et au registre annoncé."
+      "gap": "Lisez la situation. Complétez la phrase avec le niveau de langue demandé.",
+      "choice": "Lisez la situation. Choisissez la forme qui va avec le niveau de langue demandé."
     },
     "units": [
       {
@@ -4822,7 +4822,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 1\nOn vous donne un stylo. Vous dites : …. Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour le stylo."
@@ -4858,7 +4858,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 2\nOn vous dit merci. Vous répondez : …. Répondez au remerciement avec le vouvoiement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Je vous en prie."
@@ -4894,7 +4894,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 3\nVous dérangez quelqu’un. Vous dites : …. Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -4930,7 +4930,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 4\nUn ami dit merci. Vous répondez : …. Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -4966,7 +4966,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 5\nPour demander poliment : un café, …. Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Un café, s’il vous plaît."
@@ -5002,7 +5002,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 6\nAprès un service important : …. Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci beaucoup pour ce service."
@@ -5038,7 +5038,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 7\nUn voisin vous prête une échelle : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour l’échelle."
@@ -5074,7 +5074,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 8\nUne employée vous explique le formulaire : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour votre explication."
@@ -5110,7 +5110,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 9\nUn collègue vous apporte un dossier : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour le dossier."
@@ -5146,7 +5146,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 10\nUn passant vous indique la gare : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour le renseignement."
@@ -5182,7 +5182,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 11\nLe serveur vous apporte le repas : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour le repas."
@@ -5218,7 +5218,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 12\nVotre amie vous offre une fleur : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour la fleur."
@@ -5254,7 +5254,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 13\nLe facteur vous remet un colis : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour le colis."
@@ -5290,7 +5290,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 14\nUn bénévole vous aide à porter un carton : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour votre aide."
@@ -5326,7 +5326,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 15\nVotre sœur vous garde une place : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour la place."
@@ -5362,7 +5362,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 16\nLe médecin vous donne un conseil : « … » (remerciement). Exprimez un remerciement.",
-        "task": "Remercier pour le service indiqué. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Remercier pour le service indiqué. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Merci pour votre conseil."
@@ -5398,7 +5398,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 17\nVous voulez un verre d’eau : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Un verre d’eau, s’il vous plaît."
@@ -5434,7 +5434,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 18\nVous demandez un renseignement au guichet : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Un renseignement, s’il vous plaît."
@@ -5470,7 +5470,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 19\nVous commandez une soupe : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Une soupe, s’il vous plaît."
@@ -5506,7 +5506,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 20\nVous demandez une copie du document : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Une copie du document, s’il vous plaît."
@@ -5542,7 +5542,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 21\nVous voulez emprunter un stylo : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Vous pouvez me prêter un stylo, s’il vous plaît ?"
@@ -5578,7 +5578,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 22\nVous demandez l’ouverture de la porte : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Vous pouvez ouvrir la porte, s’il vous plaît ?"
@@ -5614,7 +5614,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 23\nVous souhaitez un autre rendez-vous : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Un autre rendez-vous, s’il vous plaît."
@@ -5650,7 +5650,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 24\nVous demandez un billet aller simple : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Un billet aller simple, s’il vous plaît."
@@ -5686,7 +5686,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 25\nVous demandez une explication au professeur : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Vous pouvez expliquer encore, s’il vous plaît ?"
@@ -5722,7 +5722,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 26\nVous voulez voir le menu : « … » (demande polie). Formulez une demande polie avec le vouvoiement.",
-        "task": "Formuler une demande polie. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Formuler une demande polie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Le menu, s’il vous plaît."
@@ -5758,7 +5758,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 27\nVous avez marché sur le pied d’une personne : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5794,7 +5794,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 28\nVous avez bousculé un passager : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5830,7 +5830,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 29\nVous avez interrompu une collègue : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5866,7 +5866,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 30\nVous avez fait tomber le sac de quelqu’un : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5902,7 +5902,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 31\nVous gênez le passage avec votre valise : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5938,7 +5938,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 32\nVous avez oublié de frapper avant d’entrer : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -5974,7 +5974,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 33\nVous avez parlé trop fort pendant le cours : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -6010,7 +6010,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 34\nVous avez ouvert la mauvaise porte : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -6046,7 +6046,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 35\nVous avez pris le stylo d’un voisin par erreur : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -6082,7 +6082,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 36\nVous avez coupé la parole au guide : « … » (excuse). Présentez des excuses.",
-        "task": "Présenter des excuses. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Présenter des excuses. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Pardon, excusez-moi."
@@ -6118,7 +6118,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 37\nUn ami vous remercie d’avoir prêté un livre : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6154,7 +6154,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 38\nVotre sœur vous remercie pour votre aide : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6190,7 +6190,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 39\nUn voisin vous remercie d’avoir porté un sac : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6226,7 +6226,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 40\nUn camarade vous remercie pour vos notes : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6262,7 +6262,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 41\nVotre frère vous remercie pour le repas : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6298,7 +6298,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 42\nUne amie vous remercie pour votre appel : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6334,7 +6334,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 43\nUn enfant vous remercie pour un crayon : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6370,7 +6370,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 44\nUn collègue vous remercie pour une information : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6406,7 +6406,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 45\nVotre cousine vous remercie pour la photo : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6442,7 +6442,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 46\nUn ami vous remercie pour le trajet : « … » (réponse familière au remerciement). Répondez au remerciement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "De rien, avec plaisir."
@@ -6478,7 +6478,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 47\nUne cliente vous remercie de votre accueil : « … » (réponse formelle au remerciement). Répondez au remerciement avec le vouvoiement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Je vous en prie, avec plaisir."
@@ -6514,7 +6514,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 48\nLe directeur vous remercie de votre aide : « … » (réponse formelle au remerciement). Répondez au remerciement avec le vouvoiement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Je vous en prie, avec plaisir."
@@ -6550,7 +6550,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 49\nUne patiente vous remercie du renseignement : « … » (réponse formelle au remerciement). Répondez au remerciement avec le vouvoiement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Je vous en prie, avec plaisir."
@@ -6586,7 +6586,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une formule polie — situation 50\nUn visiteur vous remercie de votre disponibilité : « … » (réponse formelle au remerciement). Répondez au remerciement avec le vouvoiement.",
-        "task": "Répondre à un remerciement. Votre partenaire joue l’interlocuteur et relance : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Répondre à un remerciement. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle précision pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Je vous en prie, avec plaisir."
@@ -6667,7 +6667,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -6727,7 +6727,7 @@
             "text": "Merci pour votre aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -6787,7 +6787,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -6847,7 +6847,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -6907,7 +6907,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -6967,7 +6967,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7027,7 +7027,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7087,7 +7087,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7147,7 +7147,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7207,7 +7207,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7267,7 +7267,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7327,7 +7327,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7387,7 +7387,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7447,7 +7447,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7507,7 +7507,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7567,7 +7567,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7627,7 +7627,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7687,7 +7687,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7747,7 +7747,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7807,7 +7807,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7867,7 +7867,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7927,7 +7927,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -7987,7 +7987,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8047,7 +8047,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8107,7 +8107,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8167,7 +8167,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8227,7 +8227,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8287,7 +8287,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8347,7 +8347,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8407,7 +8407,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8467,7 +8467,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8527,7 +8527,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8587,7 +8587,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8647,7 +8647,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8707,7 +8707,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8767,7 +8767,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8827,7 +8827,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8887,7 +8887,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -8947,7 +8947,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9007,7 +9007,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9067,7 +9067,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9127,7 +9127,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9187,7 +9187,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9247,7 +9247,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9307,7 +9307,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9367,7 +9367,7 @@
             "text": "Merci pour ton aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9427,7 +9427,7 @@
             "text": "Merci pour votre aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9487,7 +9487,7 @@
             "text": "Merci pour votre aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9547,7 +9547,7 @@
             "text": "Merci pour votre aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9607,7 +9607,7 @@
             "text": "Merci pour votre aide."
           }
         ],
-        "task": "Jouez la situation. Employez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
+        "task": "Jouez la situation. Utilisez une formule de politesse adaptée, réagissez à la réponse et poursuivez brièvement l’échange.",
         "followUps": [
           "Quelle précision pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"

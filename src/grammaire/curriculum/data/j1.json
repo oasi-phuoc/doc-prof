@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte la forme demandée, le sujet et le repère de chaque situation.",
-      "gap": "Complétez avec le groupe verbal entier, selon la forme demandée et le verbe indiqué."
+      "choice": "Lisez la situation. Regardez le sujet et le repère de temps. Choisissez le groupe verbal dans la forme demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal dans la forme demandée."
     },
     "units": [
       {
@@ -2441,7 +2441,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-roman-q2",
-            "prompt": "Quel document lit-elle ?",
+            "prompt": "Quel document est-ce qu’elle lit ?",
             "answers": [
               "Un roman."
             ],
@@ -2467,7 +2467,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-roman-q3",
-            "prompt": "Quand prend-elle une pause ?",
+            "prompt": "Quand est-ce qu’elle prend une pause ?",
             "answers": [
               "Après ce chapitre."
             ],
@@ -2629,7 +2629,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-lettre-q3",
-            "prompt": "La lettre est-elle terminée ?",
+            "prompt": "Est-ce que La lettre est terminée ?",
             "answers": [
               "Non, pas encore."
             ],
@@ -2658,7 +2658,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-notes-q1",
-            "prompt": "Quelle activité est en cours ?",
+            "prompt": "Quelle activité se passe en ce moment ?",
             "answers": [
               "Écrire des notes."
             ],
@@ -2684,7 +2684,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-notes-q2",
-            "prompt": "Où se déroule la visite ?",
+            "prompt": "Où se passe la visite ?",
             "answers": [
               "Au musée."
             ],
@@ -2765,7 +2765,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-soupe-q2",
-            "prompt": "Où prend-elle son repas ?",
+            "prompt": "Où est-ce qu’elle prend son repas ?",
             "answers": [
               "À la cantine."
             ],
@@ -2791,7 +2791,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-soupe-q3",
-            "prompt": "Quelle boisson y a-t-il dans le verre ?",
+            "prompt": "Quelle boisson est-ce qu’il y a dans le verre ?",
             "answers": [
               "De l’eau."
             ],
@@ -2820,7 +2820,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-salade-q1",
-            "prompt": "Quel plat mange-t-elle maintenant ?",
+            "prompt": "Quel plat est-ce qu’elle mange maintenant ?",
             "answers": [
               "Une salade."
             ],
@@ -2846,7 +2846,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-salade-q2",
-            "prompt": "Le déjeuner est-il terminé ?",
+            "prompt": "Est-ce que Le déjeuner est terminé ?",
             "answers": [
               "Non."
             ],
@@ -2901,7 +2901,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-plat-q1",
-            "prompt": "Quelle action est en cours ?",
+            "prompt": "Qu’est-ce qui se passe en ce moment ?",
             "answers": [
               "Cuisiner un plat."
             ],
@@ -2927,7 +2927,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-plat-q2",
-            "prompt": "Dans quelle pièce est-il ?",
+            "prompt": "Dans quelle pièce est-ce qu’il est ?",
             "answers": [
               "Dans la cuisine."
             ],
@@ -2953,7 +2953,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-plat-q3",
-            "prompt": "Pour combien de personnes la table est-elle prête ?",
+            "prompt": "Pour combien de personnes est-ce que la table est prête ?",
             "answers": [
               "Pour deux personnes."
             ],
@@ -3008,7 +3008,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-repas-classe-q2",
-            "prompt": "Quel légume les élèves ont-ils apporté ?",
+            "prompt": "Quel légume est-ce que les élèves ont apporté ?",
             "answers": [
               "Des carottes."
             ],
@@ -3034,7 +3034,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-repas-classe-q3",
-            "prompt": "À quelle heure le repas sera-t-il servi ?",
+            "prompt": "À quelle heure est-ce que le repas sera servi ?",
             "answers": [
               "À midi."
             ],
@@ -3089,7 +3089,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-piste-q2",
-            "prompt": "Quelle activité fait-elle ?",
+            "prompt": "Quelle activité est-ce qu’elle fait ?",
             "answers": [
               "De la course."
             ],
@@ -3144,7 +3144,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-parc-course-q1",
-            "prompt": "Quelle activité est en cours ?",
+            "prompt": "Quelle activité se passe en ce moment ?",
             "answers": [
               "Courir."
             ],
@@ -3225,7 +3225,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-piscine-q1",
-            "prompt": "Que fait-elle ?",
+            "prompt": "Qu’est-ce qu’elle fait ?",
             "answers": [
               "Elle nage."
             ],
@@ -3251,7 +3251,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-piscine-q2",
-            "prompt": "Quel bassin utilise-t-elle ?",
+            "prompt": "Quel bassin est-ce qu’elle utilise ?",
             "answers": [
               "Le grand bassin."
             ],
@@ -3277,7 +3277,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-piscine-q3",
-            "prompt": "À qui le petit bassin est-il réservé ?",
+            "prompt": "À qui est-ce que le petit bassin est réservé ?",
             "answers": [
               "Aux enfants."
             ],
@@ -3306,7 +3306,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-bassin-q1",
-            "prompt": "Quelle activité le groupe fait-il ?",
+            "prompt": "Quelle activité est-ce que le groupe fait ?",
             "answers": [
               "De la natation."
             ],
@@ -3387,7 +3387,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-appel-q1",
-            "prompt": "À qui la personne téléphone-t-elle ?",
+            "prompt": "À qui est-ce que la personne téléphone ?",
             "answers": [
               "Au médecin."
             ],
@@ -3413,7 +3413,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-appel-q2",
-            "prompt": "Pourquoi appelle-t-elle ?",
+            "prompt": "Pourquoi est-ce qu’elle appelle ?",
             "answers": [
               "Pour un rendez-vous."
             ],
@@ -3468,7 +3468,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-appel-collegue-q1",
-            "prompt": "Quelle action est en cours ?",
+            "prompt": "Qu’est-ce qui se passe en ce moment ?",
             "answers": [
               "Téléphoner."
             ],
@@ -3494,7 +3494,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-appel-collegue-q2",
-            "prompt": "Quelle information demande-t-elle ?",
+            "prompt": "Quelle information est-ce qu’elle demande ?",
             "answers": [
               "L’heure de la réunion."
             ],
@@ -3520,7 +3520,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-appel-collegue-q3",
-            "prompt": "Dans quel lieu se trouve-t-elle ?",
+            "prompt": "Dans quel lieu est-ce qu’elle se trouve ?",
             "answers": [
               "Au bureau."
             ],
@@ -3549,7 +3549,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-repos-q1",
-            "prompt": "Que fait-il maintenant ?",
+            "prompt": "Qu’est-ce qu’il fait maintenant ?",
             "answers": [
               "Il dort."
             ],
@@ -3575,7 +3575,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-repos-q2",
-            "prompt": "Où dort-il ?",
+            "prompt": "Où est-ce qu’il dort ?",
             "answers": [
               "Sur le canapé."
             ],
@@ -3601,7 +3601,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-repos-q3",
-            "prompt": "Après quel repas se repose-t-il ?",
+            "prompt": "Après quel repas est-ce qu’il se repose ?",
             "answers": [
               "Après le déjeuner."
             ],
@@ -3630,7 +3630,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-sieste-q1",
-            "prompt": "Quelle activité est en cours ?",
+            "prompt": "Quelle activité se passe en ce moment ?",
             "answers": [
               "Dormir."
             ],
@@ -3656,7 +3656,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-sieste-q2",
-            "prompt": "À quel moment fait-elle sa sieste ?",
+            "prompt": "À quel moment est-ce qu’elle fait sa sieste ?",
             "answers": [
               "L’après-midi."
             ],
@@ -3711,7 +3711,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-trajet-pied-q1",
-            "prompt": "Quelle est la destination ?",
+            "prompt": "Où va la personne ?",
             "answers": [
               "La gare."
             ],
@@ -3737,7 +3737,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-trajet-pied-q2",
-            "prompt": "Comment la personne se déplace-t-elle ?",
+            "prompt": "Comment est-ce que la personne se déplace ?",
             "answers": [
               "À pied."
             ],
@@ -3763,7 +3763,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-trajet-pied-q3",
-            "prompt": "Dans combien de temps le train part-il ?",
+            "prompt": "Dans combien de temps est-ce que le train part ?",
             "answers": [
               "Dans une heure."
             ],
@@ -3792,7 +3792,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-sentier-q1",
-            "prompt": "Quelle action est en cours ?",
+            "prompt": "Qu’est-ce qui se passe en ce moment ?",
             "answers": [
               "Marcher."
             ],
@@ -3844,7 +3844,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-sentier-q3",
-            "prompt": "Que voit-on au bout du chemin ?",
+            "prompt": "Qu’est-ce qu’on voit au bout du chemin ?",
             "answers": [
               "Le village."
             ],
@@ -3873,7 +3873,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-velo-chemin-q1",
-            "prompt": "Quel moyen de déplacement utilise-t-il ?",
+            "prompt": "Quel moyen de déplacement est-ce qu’il utilise ?",
             "answers": [
               "Un vélo."
             ],
@@ -3925,7 +3925,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-velo-chemin-q3",
-            "prompt": "Où son amie l’attend-elle ?",
+            "prompt": "Où est-ce que son amie l’attend ?",
             "answers": [
               "Près de la fontaine."
             ],
@@ -3954,7 +3954,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a1-velo-piste-q1",
-            "prompt": "Quelle activité le groupe fait-il ?",
+            "prompt": "Quelle activité est-ce que le groupe fait ?",
             "answers": [
               "Du vélo."
             ],
@@ -3980,7 +3980,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a1-velo-piste-q2",
-            "prompt": "Quelle est la destination ?",
+            "prompt": "Où va la personne ?",
             "answers": [
               "Le lac."
             ],
@@ -4055,7 +4055,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Vous êtes au milieu d’un chapitre à la bibliothèque. Rôle : je.\nFaits : Je lis un roman.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de lire un roman."
         ],
@@ -4087,7 +4087,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lecture du journal est en cours dans le salon. Rôle : tu.\nFaits : Tu lis le journal.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de lire le journal."
         ],
@@ -4119,7 +4119,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lecture de la consigne n’est pas terminée. Rôle : elle.\nFaits : Elle lit la consigne.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de lire la consigne."
         ],
@@ -4151,7 +4151,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe consulte un plan avant de partir. L’action se déroule maintenant. Rôle : nous.\nFaits : Nous lisons le plan.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de lire le plan."
         ],
@@ -4183,7 +4183,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lecture de la recette est en cours avant la préparation du plat. Rôle : vous.\nFaits : Vous lisez la recette.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de lire la recette."
         ],
@@ -4215,7 +4215,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lettre n’est pas encore terminée. L’écriture se fait maintenant. Rôle : je.\nFaits : J’écris une lettre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train d’écrire une lettre."
         ],
@@ -4247,7 +4247,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe prend des notes pendant la visite en cours. Rôle : nous.\nFaits : Nous écrivons des notes.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train d’écrire des notes."
         ],
@@ -4279,7 +4279,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne note l’adresse sur une enveloppe, sous vos yeux. Rôle : il.\nFaits : Il écrit l’adresse.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Il est en train d’écrire l’adresse."
         ],
@@ -4311,7 +4311,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves rédigent le message au même moment. Rôle : ils.\nFaits : Ils écrivent un message.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Ils sont en train d’écrire un message."
         ],
@@ -4343,7 +4343,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La liste des courses est en cours de rédaction dans la cuisine. Rôle : tu.\nFaits : Tu écris la liste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train d’écrire la liste."
         ],
@@ -4375,7 +4375,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le repas est en cours à la cantine. Rôle : je.\nFaits : Je mange une soupe.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de manger une soupe."
         ],
@@ -4407,7 +4407,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne est au milieu de son déjeuner. Rôle : elle.\nFaits : Elle mange une salade.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de manger une salade."
         ],
@@ -4439,7 +4439,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La pause est en cours ; le fruit n’est pas encore fini. Rôle : tu.\nFaits : Tu manges une pomme.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de manger une pomme."
         ],
@@ -4471,7 +4471,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe prend son repas ensemble maintenant. Rôle : nous.\nFaits : Nous mangeons ensemble.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de manger ensemble."
         ],
@@ -4503,7 +4503,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le dessert est servi et sa consommation est en cours. Rôle : vous.\nFaits : Vous mangez le dessert.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de manger le dessert."
         ],
@@ -4535,7 +4535,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le plat est en cours de préparation dans la cuisine. Rôle : il.\nFaits : Il cuisine un plat.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Il est en train de cuisiner un plat."
         ],
@@ -4567,7 +4567,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe prépare actuellement le repas de la classe. Rôle : nous.\nFaits : Nous cuisinons pour la classe.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de cuisiner pour la classe."
         ],
@@ -4599,7 +4599,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La préparation des légumes est en cours, pas terminée. Rôle : elles.\nFaits : Elles cuisinent des légumes.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elles sont en train de cuisiner des légumes."
         ],
@@ -4631,7 +4631,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La préparation du dîner est en cours. Rôle : je.\nFaits : Je cuisine le dîner.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de cuisiner le dîner."
         ],
@@ -4663,7 +4663,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne prépare actuellement un repas pour ses invités. Rôle : vous.\nFaits : Vous cuisinez pour vos invités.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de cuisiner pour vos invités."
         ],
@@ -4695,7 +4695,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La course sur la piste est en cours, sous vos yeux. Rôle : tu.\nFaits : Tu cours sur la piste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de courir sur la piste."
         ],
@@ -4727,7 +4727,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne court dans le parc en ce moment. Rôle : elle.\nFaits : Elle court dans le parc.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de courir dans le parc."
         ],
@@ -4759,7 +4759,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’entraînement autour du stade est en cours. Rôle : nous.\nFaits : Nous courons autour du stade.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de courir autour du stade."
         ],
@@ -4791,7 +4791,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les participants courent ensemble maintenant. Rôle : ils.\nFaits : Ils courent ensemble.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Ils sont en train de courir ensemble."
         ],
@@ -4823,7 +4823,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La course de la personne est en cours pendant l’entraînement. Rôle : je.\nFaits : Je cours pendant l’entraînement.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de courir pendant l’entraînement."
         ],
@@ -4855,7 +4855,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La séance à la piscine se déroule maintenant. Rôle : vous.\nFaits : Vous nagez à la piscine.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de nager à la piscine."
         ],
@@ -4887,7 +4887,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne est au milieu d’une longueur dans le bassin. Rôle : il.\nFaits : Il nage dans le bassin.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Il est en train de nager dans le bassin."
         ],
@@ -4919,7 +4919,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe effectue ses longueurs maintenant. Rôle : nous.\nFaits : Nous nageons dans le grand bassin.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de nager dans le grand bassin."
         ],
@@ -4951,7 +4951,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves nagent au moment observé, pendant le cours. Rôle : elles.\nFaits : Elles nagent pendant le cours.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elles sont en train de nager pendant le cours."
         ],
@@ -4983,7 +4983,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La séance de natation est en cours maintenant. Rôle : tu.\nFaits : Tu nages dans la piscine.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de nager dans la piscine."
         ],
@@ -5015,7 +5015,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’appel au secrétariat est en cours. Rôle : je.\nFaits : Je téléphone au secrétariat.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de téléphoner au secrétariat."
         ],
@@ -5047,7 +5047,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La conversation avec une collègue n’est pas terminée. Rôle : elle.\nFaits : Elle téléphone à sa collègue.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de téléphoner à sa collègue."
         ],
@@ -5079,7 +5079,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les membres du groupe appellent l’organisateur maintenant. Rôle : nous.\nFaits : Nous téléphonons à l’organisateur.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de téléphoner à l’organisateur."
         ],
@@ -5111,7 +5111,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne vouvoyée appelle la mairie en ce moment. Rôle : vous.\nFaits : Vous téléphonez à la mairie.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de téléphoner à la mairie."
         ],
@@ -5143,7 +5143,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves appellent leurs parents maintenant. Rôle : ils.\nFaits : Ils téléphonent à leurs parents.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Ils sont en train de téléphoner à leurs parents."
         ],
@@ -5175,7 +5175,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le sommeil est en cours dans la chambre. Rôle : il.\nFaits : Il dort dans sa chambre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Il est en train de dormir dans sa chambre."
         ],
@@ -5207,7 +5207,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne fait une sieste en ce moment. Rôle : elle.\nFaits : Elle dort pendant la sieste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de dormir pendant la sieste."
         ],
@@ -5239,7 +5239,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe est endormi dans le dortoir au moment observé. Rôle : ils.\nFaits : Ils dorment dans le dortoir.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Ils sont en train de dormir dans le dortoir."
         ],
@@ -5271,7 +5271,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne tutoyée est endormie maintenant. Rôle : tu.\nFaits : Tu dors dans la chambre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de dormir dans la chambre."
         ],
@@ -5303,7 +5303,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les personnes vouvoyées font une sieste pendant la pause. Rôle : vous.\nFaits : Vous dormez pendant la pause.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de dormir pendant la pause."
         ],
@@ -5335,7 +5335,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le trajet à pied vers la gare est en cours. Rôle : je.\nFaits : Je marche vers la gare.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de marcher vers la gare."
         ],
@@ -5367,7 +5367,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe avance sur le sentier maintenant. Rôle : nous.\nFaits : Nous marchons sur le sentier.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de marcher sur le sentier."
         ],
@@ -5399,7 +5399,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les personnes se promènent au bord du lac en ce moment. Rôle : elles.\nFaits : Elles marchent au bord du lac.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elles sont en train de marcher au bord du lac."
         ],
@@ -5431,7 +5431,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le retour à pied vers la maison est en cours. Rôle : tu.\nFaits : Tu marches vers la maison.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Tu es en train de marcher vers la maison."
         ],
@@ -5463,7 +5463,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La marche dans le parc se déroule maintenant. Rôle : vous.\nFaits : Vous marchez dans le parc.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de marcher dans le parc."
         ],
@@ -5495,7 +5495,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La sortie à vélo est en cours sur le chemin. Rôle : je.\nFaits : Je fais du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Je suis en train de faire du vélo."
         ],
@@ -5527,7 +5527,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe roule sur une piste cyclable maintenant. Rôle : nous.\nFaits : Nous faisons du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Nous sommes en train de faire du vélo."
         ],
@@ -5559,7 +5559,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La promenade à vélo des participants est en cours. Rôle : ils.\nFaits : Ils font du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Ils sont en train de faire du vélo."
         ],
@@ -5591,7 +5591,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne participe actuellement à une activité à vélo. Rôle : elle.\nFaits : Elle fait du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Elle est en train de faire du vélo."
         ],
@@ -5623,7 +5623,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les personnes vouvoyées roulent au bord du lac en ce moment. Rôle : vous.\nFaits : Vous faites du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète.",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.",
         "answers": [
           "Vous êtes en train de faire du vélo."
         ],
@@ -5666,7 +5666,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez la situation puis répondez à la relance de votre partenaire."
+      "open-oral": "Décrivez la situation.\nRépondez à la question suivante de votre partenaire."
     },
     "units": [
       {
@@ -5680,7 +5680,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous êtes au milieu d’un chapitre à la bibliothèque. Rôle : je.\nFaits : Je lis un roman.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où êtes-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où êtes-vous ? »",
         "answers": [
           "Je suis en train de lire un roman.\nRéponse à la relance : À la bibliothèque."
         ],
@@ -5712,7 +5712,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lecture du journal est en cours dans le salon. Rôle : tu.\nFaits : Tu lis le journal.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel document lisez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel document lisez-vous ? »",
         "answers": [
           "Tu es en train de lire le journal.\nRéponse à la relance : Le journal."
         ],
@@ -5744,7 +5744,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lecture de la consigne n’est pas terminée. Rôle : elle.\nFaits : Elle lit la consigne.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La lecture est-elle finie ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La lecture est-elle finie ? »",
         "answers": [
           "Elle est en train de lire la consigne.\nRéponse à la relance : Non, elle est encore en cours."
         ],
@@ -5776,7 +5776,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe consulte un plan avant de partir. L’action se déroule maintenant. Rôle : nous.\nFaits : Nous lisons le plan.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi consulter le plan ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi consulter le plan ? »",
         "answers": [
           "Nous sommes en train de lire le plan.\nRéponse à la relance : Pour préparer le départ."
         ],
@@ -5808,7 +5808,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lecture de la recette est en cours avant la préparation du plat. Rôle : vous.\nFaits : Vous lisez la recette.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel document lisez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel document lisez-vous ? »",
         "answers": [
           "Vous êtes en train de lire la recette.\nRéponse à la relance : La recette."
         ],
@@ -5840,7 +5840,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lettre n’est pas encore terminée. L’écriture se fait maintenant. Rôle : je.\nFaits : J’écris une lettre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La lettre est-elle terminée ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La lettre est-elle terminée ? »",
         "answers": [
           "Je suis en train d’écrire une lettre.\nRéponse à la relance : Non, pas encore."
         ],
@@ -5872,7 +5872,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe prend des notes pendant la visite en cours. Rôle : nous.\nFaits : Nous écrivons des notes.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pendant quelle activité ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pendant quelle activité ? »",
         "answers": [
           "Nous sommes en train d’écrire des notes.\nRéponse à la relance : Pendant la visite."
         ],
@@ -5904,7 +5904,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne note l’adresse sur une enveloppe, sous vos yeux. Rôle : il.\nFaits : Il écrit l’adresse.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Sur quel support ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel support ? »",
         "answers": [
           "Il est en train d’écrire l’adresse.\nRéponse à la relance : Sur une enveloppe."
         ],
@@ -5936,7 +5936,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves rédigent le message au même moment. Rôle : ils.\nFaits : Ils écrivent un message.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « L’action se passe-t-elle maintenant ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « L’action se passe-t-elle maintenant ? »",
         "answers": [
           "Ils sont en train d’écrire un message.\nRéponse à la relance : Oui, maintenant."
         ],
@@ -5968,7 +5968,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La liste des courses est en cours de rédaction dans la cuisine. Rôle : tu.\nFaits : Tu écris la liste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quelle liste ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quelle liste ? »",
         "answers": [
           "Tu es en train d’écrire la liste.\nRéponse à la relance : La liste des courses."
         ],
@@ -6000,7 +6000,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le repas est en cours à la cantine. Rôle : je.\nFaits : Je mange une soupe.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où prenez-vous le repas ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où prenez-vous le repas ? »",
         "answers": [
           "Je suis en train de manger une soupe.\nRéponse à la relance : À la cantine."
         ],
@@ -6032,7 +6032,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne est au milieu de son déjeuner. Rôle : elle.\nFaits : Elle mange une salade.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel repas est en cours ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel repas est en cours ? »",
         "answers": [
           "Elle est en train de manger une salade.\nRéponse à la relance : Le déjeuner."
         ],
@@ -6064,7 +6064,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La pause est en cours ; le fruit n’est pas encore fini. Rôle : tu.\nFaits : Tu manges une pomme.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Le fruit est-il fini ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Le fruit est-il fini ? »",
         "answers": [
           "Tu es en train de manger une pomme.\nRéponse à la relance : Non, pas encore."
         ],
@@ -6096,7 +6096,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe prend son repas ensemble maintenant. Rôle : nous.\nFaits : Nous mangeons ensemble.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Avec d’autres personnes ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Avec d’autres personnes ? »",
         "answers": [
           "Nous sommes en train de manger ensemble.\nRéponse à la relance : Oui, avec le groupe."
         ],
@@ -6128,7 +6128,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le dessert est servi et sa consommation est en cours. Rôle : vous.\nFaits : Vous mangez le dessert.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quelle partie du repas ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quelle partie du repas ? »",
         "answers": [
           "Vous êtes en train de manger le dessert.\nRéponse à la relance : Le dessert."
         ],
@@ -6160,7 +6160,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le plat est en cours de préparation dans la cuisine. Rôle : il.\nFaits : Il cuisine un plat.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où se fait la préparation ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où se fait la préparation ? »",
         "answers": [
           "Il est en train de cuisiner un plat.\nRéponse à la relance : Dans la cuisine."
         ],
@@ -6192,7 +6192,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe prépare actuellement le repas de la classe. Rôle : nous.\nFaits : Nous cuisinons pour la classe.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour qui cuisinez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour qui cuisinez-vous ? »",
         "answers": [
           "Nous sommes en train de cuisiner pour la classe.\nRéponse à la relance : Pour la classe."
         ],
@@ -6224,7 +6224,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La préparation des légumes est en cours, pas terminée. Rôle : elles.\nFaits : Elles cuisinent des légumes.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La préparation est-elle terminée ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La préparation est-elle terminée ? »",
         "answers": [
           "Elles sont en train de cuisiner des légumes.\nRéponse à la relance : Non, elle est en cours."
         ],
@@ -6256,7 +6256,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La préparation du dîner est en cours. Rôle : je.\nFaits : Je cuisine le dîner.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel repas préparez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel repas préparez-vous ? »",
         "answers": [
           "Je suis en train de cuisiner le dîner.\nRéponse à la relance : Le dîner."
         ],
@@ -6288,7 +6288,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne prépare actuellement un repas pour ses invités. Rôle : vous.\nFaits : Vous cuisinez pour vos invités.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour qui ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour qui ? »",
         "answers": [
           "Vous êtes en train de cuisiner pour vos invités.\nRéponse à la relance : Pour les invités."
         ],
@@ -6320,7 +6320,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La course sur la piste est en cours, sous vos yeux. Rôle : tu.\nFaits : Tu cours sur la piste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Sur quel terrain ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel terrain ? »",
         "answers": [
           "Tu es en train de courir sur la piste.\nRéponse à la relance : Sur la piste."
         ],
@@ -6352,7 +6352,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne court dans le parc en ce moment. Rôle : elle.\nFaits : Elle court dans le parc.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où court-elle ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où court-elle ? »",
         "answers": [
           "Elle est en train de courir dans le parc.\nRéponse à la relance : Dans le parc."
         ],
@@ -6384,7 +6384,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’entraînement autour du stade est en cours. Rôle : nous.\nFaits : Nous courons autour du stade.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Autour de quel lieu ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Autour de quel lieu ? »",
         "answers": [
           "Nous sommes en train de courir autour du stade.\nRéponse à la relance : Autour du stade."
         ],
@@ -6416,7 +6416,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les participants courent ensemble maintenant. Rôle : ils.\nFaits : Ils courent ensemble.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « L’action est-elle individuelle ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « L’action est-elle individuelle ? »",
         "answers": [
           "Ils sont en train de courir ensemble.\nRéponse à la relance : Non, ils courent ensemble."
         ],
@@ -6448,7 +6448,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La course de la personne est en cours pendant l’entraînement. Rôle : je.\nFaits : Je cours pendant l’entraînement.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pendant quelle activité ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pendant quelle activité ? »",
         "answers": [
           "Je suis en train de courir pendant l’entraînement.\nRéponse à la relance : Pendant l’entraînement."
         ],
@@ -6480,7 +6480,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La séance à la piscine se déroule maintenant. Rôle : vous.\nFaits : Vous nagez à la piscine.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où se déroule la séance ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où se déroule la séance ? »",
         "answers": [
           "Vous êtes en train de nager à la piscine.\nRéponse à la relance : À la piscine."
         ],
@@ -6512,7 +6512,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne est au milieu d’une longueur dans le bassin. Rôle : il.\nFaits : Il nage dans le bassin.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La longueur est-elle finie ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La longueur est-elle finie ? »",
         "answers": [
           "Il est en train de nager dans le bassin.\nRéponse à la relance : Non, elle est encore en cours."
         ],
@@ -6544,7 +6544,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe effectue ses longueurs maintenant. Rôle : nous.\nFaits : Nous nageons dans le grand bassin.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel bassin ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel bassin ? »",
         "answers": [
           "Nous sommes en train de nager dans le grand bassin.\nRéponse à la relance : Dans le grand bassin."
         ],
@@ -6576,7 +6576,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves nagent au moment observé, pendant le cours. Rôle : elles.\nFaits : Elles nagent pendant le cours.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pendant quel cours ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pendant quel cours ? »",
         "answers": [
           "Elles sont en train de nager pendant le cours.\nRéponse à la relance : Pendant le cours de natation."
         ],
@@ -6608,7 +6608,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La séance de natation est en cours maintenant. Rôle : tu.\nFaits : Tu nages dans la piscine.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quand l’action se passe-t-elle ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quand l’action se passe-t-elle ? »",
         "answers": [
           "Tu es en train de nager dans la piscine.\nRéponse à la relance : Maintenant."
         ],
@@ -6640,7 +6640,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’appel au secrétariat est en cours. Rôle : je.\nFaits : Je téléphone au secrétariat.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel service appelez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel service appelez-vous ? »",
         "answers": [
           "Je suis en train de téléphoner au secrétariat.\nRéponse à la relance : Le secrétariat."
         ],
@@ -6672,7 +6672,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La conversation avec une collègue n’est pas terminée. Rôle : elle.\nFaits : Elle téléphone à sa collègue.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La conversation est-elle finie ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La conversation est-elle finie ? »",
         "answers": [
           "Elle est en train de téléphoner à sa collègue.\nRéponse à la relance : Non, pas encore."
         ],
@@ -6704,7 +6704,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les membres du groupe appellent l’organisateur maintenant. Rôle : nous.\nFaits : Nous téléphonons à l’organisateur.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À qui téléphonez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À qui téléphonez-vous ? »",
         "answers": [
           "Nous sommes en train de téléphoner à l’organisateur.\nRéponse à la relance : À l’organisateur."
         ],
@@ -6736,7 +6736,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne vouvoyée appelle la mairie en ce moment. Rôle : vous.\nFaits : Vous téléphonez à la mairie.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel service appelez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel service appelez-vous ? »",
         "answers": [
           "Vous êtes en train de téléphoner à la mairie.\nRéponse à la relance : La mairie."
         ],
@@ -6768,7 +6768,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves appellent leurs parents maintenant. Rôle : ils.\nFaits : Ils téléphonent à leurs parents.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À qui téléphonent-ils ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À qui téléphonent-ils ? »",
         "answers": [
           "Ils sont en train de téléphoner à leurs parents.\nRéponse à la relance : À leurs parents."
         ],
@@ -6800,7 +6800,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le sommeil est en cours dans la chambre. Rôle : il.\nFaits : Il dort dans sa chambre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quelle pièce ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quelle pièce ? »",
         "answers": [
           "Il est en train de dormir dans sa chambre.\nRéponse à la relance : Dans sa chambre."
         ],
@@ -6832,7 +6832,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne fait une sieste en ce moment. Rôle : elle.\nFaits : Elle dort pendant la sieste.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel moment de repos ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel moment de repos ? »",
         "answers": [
           "Elle est en train de dormir pendant la sieste.\nRéponse à la relance : La sieste."
         ],
@@ -6864,7 +6864,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe est endormi dans le dortoir au moment observé. Rôle : ils.\nFaits : Ils dorment dans le dortoir.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où dorment-ils ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où dorment-ils ? »",
         "answers": [
           "Ils sont en train de dormir dans le dortoir.\nRéponse à la relance : Dans le dortoir."
         ],
@@ -6896,7 +6896,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne tutoyée est endormie maintenant. Rôle : tu.\nFaits : Tu dors dans la chambre.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La personne est-elle réveillée ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La personne est-elle réveillée ? »",
         "answers": [
           "Tu es en train de dormir dans la chambre.\nRéponse à la relance : Non, elle dort."
         ],
@@ -6928,7 +6928,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les personnes vouvoyées font une sieste pendant la pause. Rôle : vous.\nFaits : Vous dormez pendant la pause.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pendant quel moment ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pendant quel moment ? »",
         "answers": [
           "Vous êtes en train de dormir pendant la pause.\nRéponse à la relance : Pendant la pause."
         ],
@@ -6960,7 +6960,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le trajet à pied vers la gare est en cours. Rôle : je.\nFaits : Je marche vers la gare.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Vers quel lieu ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Vers quel lieu ? »",
         "answers": [
           "Je suis en train de marcher vers la gare.\nRéponse à la relance : Vers la gare."
         ],
@@ -6992,7 +6992,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe avance sur le sentier maintenant. Rôle : nous.\nFaits : Nous marchons sur le sentier.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Sur quel chemin ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel chemin ? »",
         "answers": [
           "Nous sommes en train de marcher sur le sentier.\nRéponse à la relance : Sur le sentier."
         ],
@@ -7024,7 +7024,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les personnes se promènent au bord du lac en ce moment. Rôle : elles.\nFaits : Elles marchent au bord du lac.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Près de quel lieu ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Près de quel lieu ? »",
         "answers": [
           "Elles sont en train de marcher au bord du lac.\nRéponse à la relance : Au bord du lac."
         ],
@@ -7056,7 +7056,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le retour à pied vers la maison est en cours. Rôle : tu.\nFaits : Tu marches vers la maison.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où allez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où allez-vous ? »",
         "answers": [
           "Tu es en train de marcher vers la maison.\nRéponse à la relance : Vers la maison."
         ],
@@ -7088,7 +7088,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La marche dans le parc se déroule maintenant. Rôle : vous.\nFaits : Vous marchez dans le parc.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où marchez-vous ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où marchez-vous ? »",
         "answers": [
           "Vous êtes en train de marcher dans le parc.\nRéponse à la relance : Dans le parc."
         ],
@@ -7120,7 +7120,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La sortie à vélo est en cours sur le chemin. Rôle : je.\nFaits : Je fais du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Sur quel parcours ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel parcours ? »",
         "answers": [
           "Je suis en train de faire du vélo.\nRéponse à la relance : Sur le chemin."
         ],
@@ -7152,7 +7152,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe roule sur une piste cyclable maintenant. Rôle : nous.\nFaits : Nous faisons du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Sur quel type de piste ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel type de piste ? »",
         "answers": [
           "Nous sommes en train de faire du vélo.\nRéponse à la relance : Une piste cyclable."
         ],
@@ -7184,7 +7184,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La promenade à vélo des participants est en cours. Rôle : ils.\nFaits : Ils font du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « La promenade est-elle finie ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « La promenade est-elle finie ? »",
         "answers": [
           "Ils sont en train de faire du vélo.\nRéponse à la relance : Non, elle est en cours."
         ],
@@ -7216,7 +7216,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne participe actuellement à une activité à vélo. Rôle : elle.\nFaits : Elle fait du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quand se déroule l’action ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quand se déroule l’action ? »",
         "answers": [
           "Elle est en train de faire du vélo.\nRéponse à la relance : Maintenant."
         ],
@@ -7248,7 +7248,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les personnes vouvoyées roulent au bord du lac en ce moment. Rôle : vous.\nFaits : Vous faites du vélo.",
-        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Près de quel lieu ? »",
+        "task": "Insistez sur l’action en cours avec être en train de/d’ + infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Près de quel lieu ? »",
         "answers": [
           "Vous êtes en train de faire du vélo.\nRéponse à la relance : Au bord du lac."
         ],
@@ -7292,8 +7292,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte la forme demandée, le sujet et le repère de chaque situation.",
-      "gap": "Complétez avec le groupe verbal entier, selon la forme demandée et le verbe indiqué."
+      "choice": "Lisez la situation. Regardez le sujet et le repère de temps. Choisissez le groupe verbal dans la forme demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal dans la forme demandée."
     },
     "units": [
       {
@@ -8939,7 +8939,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-lecture-q3",
-            "prompt": "Où se déroule la lecture ce matin ?",
+            "prompt": "Où se passe la lecture ce matin ?",
             "answers": [
               "À la maison."
             ],
@@ -8968,7 +8968,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-repas-q1",
-            "prompt": "Où le groupe mange-t-il habituellement ?",
+            "prompt": "Où est-ce que le groupe mange habituellement ?",
             "answers": [
               "À la cantine."
             ],
@@ -8994,7 +8994,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-repas-q2",
-            "prompt": "Où mange-t-il aujourd’hui ?",
+            "prompt": "Où est-ce qu’il mange aujourd’hui ?",
             "answers": [
               "Dans le parc."
             ],
@@ -9020,7 +9020,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-repas-q3",
-            "prompt": "Quel repas le groupe a-t-il apporté ?",
+            "prompt": "Quel repas est-ce que le groupe a apporté ?",
             "answers": [
               "Un pique-nique."
             ],
@@ -9075,7 +9075,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-ecriture-q2",
-            "prompt": "Que rédige-t-elle maintenant ?",
+            "prompt": "Qu’est-ce qu’elle rédige maintenant ?",
             "answers": [
               "Une lettre."
             ],
@@ -9237,7 +9237,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-boisson-q2",
-            "prompt": "Que boit-elle maintenant ?",
+            "prompt": "Qu’est-ce qu’elle boit maintenant ?",
             "answers": [
               "De l’eau."
             ],
@@ -9263,7 +9263,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-boisson-q3",
-            "prompt": "Où est-elle assise ?",
+            "prompt": "Où est-ce qu’elle est assise ?",
             "answers": [
               "Dans le jardin."
             ],
@@ -9292,7 +9292,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-dessin-q1",
-            "prompt": "Que font-ils habituellement ?",
+            "prompt": "Qu’est-ce qu’ils font habituellement ?",
             "answers": [
               "Ils peignent des paysages."
             ],
@@ -9318,7 +9318,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-dessin-q2",
-            "prompt": "Que font-ils aujourd’hui ?",
+            "prompt": "Qu’est-ce qu’ils font aujourd’hui ?",
             "answers": [
               "Ils dessinent un plan."
             ],
@@ -9344,7 +9344,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-dessin-q3",
-            "prompt": "Que veulent-ils construire ?",
+            "prompt": "Qu’est-ce qu’ils veulent construire ?",
             "answers": [
               "Une petite bibliothèque."
             ],
@@ -9535,7 +9535,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-reunion-q1",
-            "prompt": "Quel document le groupe écrit-il habituellement ?",
+            "prompt": "Quel document est-ce que le groupe écrit habituellement ?",
             "answers": [
               "Un compte rendu."
             ],
@@ -9561,7 +9561,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-reunion-q2",
-            "prompt": "Quelle activité fait-il maintenant ?",
+            "prompt": "Quelle activité est-ce qu’il fait maintenant ?",
             "answers": [
               "Présenter le projet."
             ],
@@ -9587,7 +9587,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-reunion-q3",
-            "prompt": "Où se déroule la présentation ?",
+            "prompt": "Où se passe la présentation ?",
             "answers": [
               "Dans la grande salle."
             ],
@@ -9749,7 +9749,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-lecture-q3",
-            "prompt": "À qui la lettre est-elle destinée ?",
+            "prompt": "Pour qui est la lettre ?",
             "answers": [
               "À une association du quartier."
             ],
@@ -9859,7 +9859,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-peinture-q1",
-            "prompt": "Quelle activité font-ils habituellement ?",
+            "prompt": "Quelle activité est-ce qu’ils font habituellement ?",
             "answers": [
               "Peindre des paysages."
             ],
@@ -9885,7 +9885,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-peinture-q2",
-            "prompt": "Quelle activité font-ils aujourd’hui ?",
+            "prompt": "Quelle activité est-ce qu’ils font aujourd’hui ?",
             "answers": [
               "Visiter une exposition."
             ],
@@ -9940,7 +9940,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-bureau-q1",
-            "prompt": "Où le groupe travaille-t-il habituellement ?",
+            "prompt": "Où est-ce que le groupe travaille habituellement ?",
             "answers": [
               "Au bureau."
             ],
@@ -9966,7 +9966,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-bureau-q2",
-            "prompt": "Que fait-il maintenant ?",
+            "prompt": "Qu’est-ce qu’il fait maintenant ?",
             "answers": [
               "Il organise le matériel."
             ],
@@ -10073,7 +10073,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-messages-q3",
-            "prompt": "Pour quel jour souhaitez-vous le rendez-vous ?",
+            "prompt": "Pour quel jour voulez-vous le rendez-vous ?",
             "answers": [
               "Pour vendredi."
             ],
@@ -10128,7 +10128,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-reparer-q2",
-            "prompt": "Que construisent-ils aujourd’hui ?",
+            "prompt": "Qu’est-ce qu’ils construisent aujourd’hui ?",
             "answers": [
               "Une étagère."
             ],
@@ -10345,7 +10345,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-tram-q1",
-            "prompt": "Quel transport prend-elle habituellement ?",
+            "prompt": "Quel transport est-ce qu’elle prend habituellement ?",
             "answers": [
               "Le tram."
             ],
@@ -10371,7 +10371,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-tram-q2",
-            "prompt": "Que cherche-t-elle maintenant ?",
+            "prompt": "Qu’est-ce qu’elle cherche maintenant ?",
             "answers": [
               "Un itinéraire à pied."
             ],
@@ -10397,7 +10397,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-tram-q3",
-            "prompt": "Quel support utilise-t-elle ?",
+            "prompt": "Quel support est-ce qu’elle utilise ?",
             "answers": [
               "Un plan du quartier."
             ],
@@ -10426,7 +10426,7 @@
         "questions": [
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-groupe-q1",
-            "prompt": "Comment travaillent-ils habituellement ?",
+            "prompt": "Comment est-ce qu’ils travaillent habituellement ?",
             "answers": [
               "En groupe."
             ],
@@ -10452,7 +10452,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-groupe-q2",
-            "prompt": "Comment se déroule le test ?",
+            "prompt": "Comment se passe le test ?",
             "answers": [
               "Individuellement."
             ],
@@ -10478,7 +10478,7 @@
           },
           {
             "id": "gram-ex-j1-communication-ce-a2-hab-groupe-q3",
-            "prompt": "De quel matériel chacun dispose-t-il ?",
+            "prompt": "Quel matériel a chaque personne ?",
             "answers": [
               "D’une feuille et d’un stylo."
             ],
@@ -12138,7 +12138,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez la situation puis répondez à la relance de votre partenaire."
+      "open-oral": "Décrivez la situation.\nRépondez à la question suivante de votre partenaire."
     },
     "units": [
       {
@@ -12152,7 +12152,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, vous lisez le journal. Ce matin, votre lecture porte sur un roman à la maison.\nFaits : D’habitude, vous lisez le journal. Ce matin, vous lisez un roman à la maison.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Où se déroule la lecture actuelle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Où se déroule la lecture actuelle ? »",
         "answers": [
           "D’habitude, vous lisez le journal. Ce matin, vous êtes en train de lire un roman à la maison.\nRéponse à la relance : À la maison."
         ],
@@ -12184,7 +12184,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, nous mangeons à la cantine. Aujourd’hui, le pique-nique du groupe est en cours dans le parc.\nFaits : D’habitude, nous mangeons à la cantine. Aujourd’hui, nous mangeons dans le parc.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Où mange le groupe aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Où mange le groupe aujourd’hui ? »",
         "answers": [
           "D’habitude, nous mangeons à la cantine. Aujourd’hui, nous sommes en train de manger dans le parc.\nRéponse à la relance : Dans le parc."
         ],
@@ -12216,7 +12216,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle rédige habituellement des courriels. À cet instant, la rédaction d’une lettre est en cours.\nFaits : D’habitude, j’écris des courriels. À cet instant, j’écris une lettre.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est en cours ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est en cours ? »",
         "answers": [
           "D’habitude, j’écris des courriels. À cet instant, je suis en train d’écrire une lettre.\nRéponse à la relance : Une lettre."
         ],
@@ -12248,7 +12248,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, tu prends le bus. Aujourd’hui, ton trajet à pied vers la gare est en cours.\nFaits : D’habitude, tu prends le bus. Aujourd’hui, tu marches vers la gare.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quelle est la destination actuelle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quelle est la destination actuelle ? »",
         "answers": [
           "D’habitude, tu prends le bus. Aujourd’hui, tu es en train de marcher vers la gare.\nRéponse à la relance : La gare."
         ],
@@ -12280,7 +12280,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, elle boit du thé. Au moment observé, elle est au milieu d’un verre d’eau.\nFaits : D’habitude, elle boit du thé. En ce moment, elle boit de l’eau.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quelle boisson est choisie maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quelle boisson est choisie maintenant ? »",
         "answers": [
           "D’habitude, elle boit du thé. En ce moment, elle est en train de boire de l’eau.\nRéponse à la relance : De l’eau."
         ],
@@ -12312,7 +12312,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, ils peignent des paysages. Aujourd’hui, le dessin d’un plan est en cours.\nFaits : D’habitude, ils peignent des paysages. Aujourd’hui, ils dessinent un plan.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document dessinent-ils ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document dessinent-ils ? »",
         "answers": [
           "D’habitude, ils peignent des paysages. Aujourd’hui, ils sont en train de dessiner un plan.\nRéponse à la relance : Un plan."
         ],
@@ -12344,7 +12344,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, nous travaillons au bureau. Aujourd’hui, le rangement du local est en cours.\nFaits : D’habitude, nous travaillons au bureau. Aujourd’hui, nous rangeons le local.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel lieu est rangé ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel lieu est rangé ? »",
         "answers": [
           "D’habitude, nous travaillons au bureau. Aujourd’hui, nous sommes en train de ranger le local.\nRéponse à la relance : Le local."
         ],
@@ -12376,7 +12376,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, vous envoyez des messages. Cette fois, l’appel à la mairie est en cours.\nFaits : D’habitude, vous envoyez des messages. Cette fois, vous téléphonez à la mairie.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel service est appelé ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel service est appelé ? »",
         "answers": [
           "D’habitude, vous envoyez des messages. Cette fois, vous êtes en train de téléphoner à la mairie.\nRéponse à la relance : La mairie."
         ],
@@ -12408,7 +12408,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle mange habituellement au restaurant. Aujourd’hui, la préparation d’une soupe est en cours chez elle.\nFaits : D’habitude, je mange au restaurant. Aujourd’hui, je prépare une soupe.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel plat est préparé ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel plat est préparé ? »",
         "answers": [
           "D’habitude, je mange au restaurant. Aujourd’hui, je suis en train de préparer une soupe.\nRéponse à la relance : Une soupe."
         ],
@@ -12440,7 +12440,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, tu te déplaces à pied. Aujourd’hui, ton trajet à vélo est en cours sur la piste cyclable.\nFaits : D’habitude, tu te déplaces à pied. Aujourd’hui, tu fais du vélo.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Sur quel type de piste ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Sur quel type de piste ? »",
         "answers": [
           "D’habitude, tu te déplaces à pied. Aujourd’hui, tu es en train de faire du vélo.\nRéponse à la relance : Une piste cyclable."
         ],
@@ -12472,7 +12472,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, elle joue du piano. À cet instant, l’écoute d’une chanson est en cours.\nFaits : D’habitude, elle joue du piano. À cet instant, elle écoute une chanson.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel type d’écoute ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel type d’écoute ? »",
         "answers": [
           "D’habitude, elle joue du piano. À cet instant, elle est en train d’écouter une chanson.\nRéponse à la relance : Une chanson."
         ],
@@ -12504,7 +12504,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, ils réparent des vélos. Aujourd’hui, le nettoyage des outils est en cours.\nFaits : D’habitude, ils réparent des vélos. Aujourd’hui, ils nettoient les outils.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quels objets sont nettoyés ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quels objets sont nettoyés ? »",
         "answers": [
           "D’habitude, ils réparent des vélos. Aujourd’hui, ils sont en train de nettoyer les outils.\nRéponse à la relance : Les outils."
         ],
@@ -12536,7 +12536,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, nous apprenons une règle. Aujourd’hui, la réalisation d’une affiche est en cours.\nFaits : D’habitude, nous apprenons une règle. Aujourd’hui, nous réalisons une affiche.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel support prépare le groupe ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel support prépare le groupe ? »",
         "answers": [
           "D’habitude, nous apprenons une règle. Aujourd’hui, nous sommes en train de réaliser une affiche.\nRéponse à la relance : Une affiche."
         ],
@@ -12568,7 +12568,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, vous travaillez en classe. Aujourd’hui, la visite du musée est en cours.\nFaits : D’habitude, vous travaillez en classe. Aujourd’hui, vous visitez le musée.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel lieu visitez-vous ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel lieu visitez-vous ? »",
         "answers": [
           "D’habitude, vous travaillez en classe. Aujourd’hui, vous êtes en train de visiter le musée.\nRéponse à la relance : Le musée."
         ],
@@ -12600,7 +12600,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle arrose habituellement le jardin. À présent, la plantation de fleurs est en cours.\nFaits : D’habitude, j’arrose le jardin. À présent, je plante des fleurs.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Que plantez-vous ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Que plantez-vous ? »",
         "answers": [
           "D’habitude, j’arrose le jardin. À présent, je suis en train de planter des fleurs.\nRéponse à la relance : Des fleurs."
         ],
@@ -12632,7 +12632,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, tu lis les inscriptions. À présent, l’accueil d’un groupe est en cours.\nFaits : D’habitude, tu lis les inscriptions. À présent, tu accueilles un groupe.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Qui est accueilli ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Qui est accueilli ? »",
         "answers": [
           "D’habitude, tu lis les inscriptions. À présent, tu es en train d’accueillir un groupe.\nRéponse à la relance : Un groupe."
         ],
@@ -12664,7 +12664,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, elle achète le pain. Aujourd’hui, sa préparation de pain est en cours.\nFaits : D’habitude, elle achète le pain. Aujourd’hui, elle fait du pain.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel aliment prépare-t-elle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel aliment prépare-t-elle ? »",
         "answers": [
           "D’habitude, elle achète le pain. Aujourd’hui, elle est en train de faire du pain.\nRéponse à la relance : Du pain."
         ],
@@ -12696,7 +12696,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, ils montent les tables. Aujourd’hui, la décoration de la salle est en cours.\nFaits : D’habitude, ils montent les tables. Aujourd’hui, ils décorent la salle.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel lieu est décoré ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel lieu est décoré ? »",
         "answers": [
           "D’habitude, ils montent les tables. Aujourd’hui, ils sont en train de décorer la salle.\nRéponse à la relance : La salle."
         ],
@@ -12728,7 +12728,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, nous écrivons un compte rendu. À cet instant, la présentation du projet est en cours.\nFaits : D’habitude, nous écrivons un compte rendu. À cet instant, nous présentons le projet.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel élément est présenté ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel élément est présenté ? »",
         "answers": [
           "D’habitude, nous écrivons un compte rendu. À cet instant, nous sommes en train de présenter le projet.\nRéponse à la relance : Le projet."
         ],
@@ -12760,7 +12760,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, vous marchez dans le parc. Aujourd’hui, votre course sur la piste est en cours.\nFaits : D’habitude, vous marchez dans le parc. Aujourd’hui, vous courez sur la piste.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Sur quel terrain courez-vous ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Sur quel terrain courez-vous ? »",
         "answers": [
           "D’habitude, vous marchez dans le parc. Aujourd’hui, vous êtes en train de courir sur la piste.\nRéponse à la relance : Sur la piste."
         ],
@@ -12792,7 +12792,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle plie habituellement le linge. À cet instant, le repassage d’une chemise est en cours.\nFaits : D’habitude, je plie le linge. À cet instant, je repasse une chemise.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel vêtement est repassé ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel vêtement est repassé ? »",
         "answers": [
           "D’habitude, je plie le linge. À cet instant, je suis en train de repasser une chemise.\nRéponse à la relance : Une chemise."
         ],
@@ -12824,7 +12824,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, tu dessines les bâtiments. Aujourd’hui, la prise de photos des façades est en cours.\nFaits : D’habitude, tu dessines les bâtiments. Aujourd’hui, tu photographies les façades.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Que photographiez-vous ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Que photographiez-vous ? »",
         "answers": [
           "D’habitude, tu dessines les bâtiments. Aujourd’hui, tu es en train de photographier les façades.\nRéponse à la relance : Les façades."
         ],
@@ -12856,7 +12856,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, elle prend le tram. En ce moment, son attente du bus est en cours.\nFaits : D’habitude, elle prend le tram. En ce moment, elle attend le bus.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel transport est attendu ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel transport est attendu ? »",
         "answers": [
           "D’habitude, elle prend le tram. En ce moment, elle est en train d’attendre le bus.\nRéponse à la relance : Le bus."
         ],
@@ -12888,7 +12888,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, ils travaillent en groupe. Maintenant, leur exercice individuel est en cours.\nFaits : D’habitude, ils travaillent en groupe. Maintenant, ils font un exercice individuel.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Le travail actuel est-il collectif ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Le travail actuel est-il collectif ? »",
         "answers": [
           "D’habitude, ils travaillent en groupe. Maintenant, ils sont en train de faire un exercice individuel.\nRéponse à la relance : Non, il est individuel."
         ],
@@ -12920,7 +12920,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "D’habitude, nous servons les repas. À présent, la vérification de la commande est en cours.\nFaits : D’habitude, nous servons les repas. À présent, nous vérifions la commande.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est vérifié ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est vérifié ? »",
         "answers": [
           "D’habitude, nous servons les repas. À présent, nous sommes en train de vérifier la commande.\nRéponse à la relance : La commande."
         ],
@@ -12952,7 +12952,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, vous écrivez une lettre. On demande l’habitude de lecture du journal, au présent simple.\nFaits : D’habitude, vous lisez le journal. En ce moment, vous écrivez une lettre.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quelle est l’action actuelle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quelle est l’action actuelle ? »",
         "answers": [
           "D’habitude, vous lisez le journal. En ce moment, vous êtes en train d’écrire une lettre.\nRéponse à la relance : Écrire une lettre."
         ],
@@ -12984,7 +12984,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, nous préparons un pique-nique. On demande l’habitude des repas à la cantine.\nFaits : D’habitude, nous mangeons à la cantine. Aujourd’hui, nous préparons un pique-nique.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel repas prépare le groupe aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel repas prépare le groupe aujourd’hui ? »",
         "answers": [
           "D’habitude, nous mangeons à la cantine. Aujourd’hui, nous sommes en train de préparer un pique-nique.\nRéponse à la relance : Un pique-nique."
         ],
@@ -13016,7 +13016,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, vous dessinez un plan. On demande votre habitude de rédaction de courriels.\nFaits : D’habitude, vous écrivez des courriels. En ce moment, vous dessinez un plan.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est dessiné ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est dessiné ? »",
         "answers": [
           "D’habitude, vous écrivez des courriels. En ce moment, vous êtes en train de dessiner un plan.\nRéponse à la relance : Un plan."
         ],
@@ -13048,7 +13048,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, tu marches vers l’école. On demande le moyen habituel, avec prendre au présent simple.\nFaits : D’habitude, tu prends le bus. Aujourd’hui, tu marches vers l’école.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quelle est la destination aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quelle est la destination aujourd’hui ? »",
         "answers": [
           "D’habitude, tu prends le bus. Aujourd’hui, tu es en train de marcher vers l’école.\nRéponse à la relance : L’école."
         ],
@@ -13080,7 +13080,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, elle prépare du café. On demande sa boisson habituelle, au présent simple.\nFaits : D’habitude, elle boit du thé. En ce moment, elle prépare du café.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quelle boisson prépare-t-elle maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quelle boisson prépare-t-elle maintenant ? »",
         "answers": [
           "D’habitude, elle boit du thé. En ce moment, elle est en train de préparer du café.\nRéponse à la relance : Du café."
         ],
@@ -13112,7 +13112,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, ils visitent une exposition. On demande leur activité habituelle de peinture.\nFaits : D’habitude, ils peignent des paysages. Aujourd’hui, ils visitent une exposition.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel lieu visitent-ils aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel lieu visitent-ils aujourd’hui ? »",
         "answers": [
           "D’habitude, ils peignent des paysages. Aujourd’hui, ils sont en train de visiter une exposition.\nRéponse à la relance : Une exposition."
         ],
@@ -13144,7 +13144,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, nous organisons le matériel. On demande notre lieu de travail habituel.\nFaits : D’habitude, nous travaillons au bureau. En ce moment, nous organisons le matériel.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Que fait le groupe maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Que fait le groupe maintenant ? »",
         "answers": [
           "D’habitude, nous travaillons au bureau. En ce moment, nous sommes en train d’organiser le matériel.\nRéponse à la relance : Il organise le matériel."
         ],
@@ -13176,7 +13176,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Cette fois, vous téléphonez au médecin. On demande votre pratique habituelle de communication.\nFaits : D’habitude, vous envoyez des messages. Cette fois, vous téléphonez au médecin.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Qui appelez-vous cette fois ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Qui appelez-vous cette fois ? »",
         "answers": [
           "D’habitude, vous envoyez des messages. Cette fois, vous êtes en train de téléphoner au médecin.\nRéponse à la relance : Le médecin."
         ],
@@ -13208,7 +13208,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, la personne qui parle prépare une salade. On demande son habitude de repas au restaurant.\nFaits : D’habitude, je mange au restaurant. Aujourd’hui, je prépare une salade.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel plat est préparé aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel plat est préparé aujourd’hui ? »",
         "answers": [
           "D’habitude, je mange au restaurant. Aujourd’hui, je suis en train de préparer une salade.\nRéponse à la relance : Une salade."
         ],
@@ -13240,7 +13240,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, tu attends le train. On demande ta pratique habituelle des déplacements à pied.\nFaits : D’habitude, tu marches pour aller au centre. Aujourd’hui, tu attends le train.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel transport est attendu aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel transport est attendu aujourd’hui ? »",
         "answers": [
           "D’habitude, tu marches pour aller au centre. Aujourd’hui, tu es en train d’attendre le train.\nRéponse à la relance : Le train."
         ],
@@ -13272,7 +13272,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, elle écoute les élèves. On demande son activité musicale habituelle.\nFaits : D’habitude, elle joue du piano. En ce moment, elle écoute les élèves.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Qui écoute-t-elle maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Qui écoute-t-elle maintenant ? »",
         "answers": [
           "D’habitude, elle joue du piano. En ce moment, elle est en train d’écouter les élèves.\nRéponse à la relance : Les élèves."
         ],
@@ -13304,7 +13304,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, ils construisent une étagère. On demande leur travail habituel de réparation des vélos.\nFaits : D’habitude, ils réparent des vélos. Aujourd’hui, ils construisent une étagère.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel meuble construisent-ils ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel meuble construisent-ils ? »",
         "answers": [
           "D’habitude, ils réparent des vélos. Aujourd’hui, ils sont en train de construire une étagère.\nRéponse à la relance : Une étagère."
         ],
@@ -13336,7 +13336,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, nous dessinons une carte. On demande ce que le groupe apprend habituellement.\nFaits : D’habitude, nous apprenons une règle. Aujourd’hui, nous dessinons une carte.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est dessiné aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est dessiné aujourd’hui ? »",
         "answers": [
           "D’habitude, nous apprenons une règle. Aujourd’hui, nous sommes en train de dessiner une carte.\nRéponse à la relance : Une carte."
         ],
@@ -13368,7 +13368,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, vous visitez le marché. On demande votre lieu de travail habituel.\nFaits : D’habitude, vous travaillez en classe. Aujourd’hui, vous visitez le marché.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel lieu visitez-vous aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel lieu visitez-vous aujourd’hui ? »",
         "answers": [
           "D’habitude, vous travaillez en classe. Aujourd’hui, vous êtes en train de visiter le marché.\nRéponse à la relance : Le marché."
         ],
@@ -13400,7 +13400,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "À cet instant, nous nettoyons les outils. On demande notre travail habituel au jardin.\nFaits : D’habitude, nous arrosons les plantes. À cet instant, nous nettoyons les outils.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Que fait le groupe maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Que fait le groupe maintenant ? »",
         "answers": [
           "D’habitude, nous arrosons les plantes. À cet instant, nous sommes en train de nettoyer les outils.\nRéponse à la relance : Il nettoie les outils."
         ],
@@ -13432,7 +13432,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "À présent, tu présentes le programme. On demande ton activité habituelle concernant les inscriptions.\nFaits : D’habitude, tu vérifies les inscriptions. À présent, tu présentes le programme.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est présenté ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est présenté ? »",
         "answers": [
           "D’habitude, tu vérifies les inscriptions. À présent, tu es en train de présenter le programme.\nRéponse à la relance : Le programme."
         ],
@@ -13464,7 +13464,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, elle prépare des biscuits. On demande son habitude d’achat du pain.\nFaits : D’habitude, elle achète le pain. Aujourd’hui, elle prépare des biscuits.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quels aliments prépare-t-elle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quels aliments prépare-t-elle ? »",
         "answers": [
           "D’habitude, elle achète le pain. Aujourd’hui, elle est en train de préparer des biscuits.\nRéponse à la relance : Des biscuits."
         ],
@@ -13496,7 +13496,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, ils déplacent les chaises. On demande leur activité habituelle de montage des tables.\nFaits : D’habitude, ils montent les tables. Aujourd’hui, ils déplacent les chaises.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quels meubles déplacent-ils ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quels meubles déplacent-ils ? »",
         "answers": [
           "D’habitude, ils montent les tables. Aujourd’hui, ils sont en train de déplacer les chaises.\nRéponse à la relance : Les chaises."
         ],
@@ -13528,7 +13528,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, nous regardons le film du projet. On demande la pratique habituelle de rédaction du compte rendu.\nFaits : D’habitude, nous rédigeons le compte rendu. En ce moment, nous regardons le film du projet.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel film regardez-vous ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel film regardez-vous ? »",
         "answers": [
           "D’habitude, nous rédigeons le compte rendu. En ce moment, nous sommes en train de regarder le film du projet.\nRéponse à la relance : Le film du projet."
         ],
@@ -13560,7 +13560,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, vous nagez à la piscine. On demande votre promenade habituelle dans le parc.\nFaits : D’habitude, vous marchez dans le parc. Aujourd’hui, vous nagez à la piscine.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Où êtes-vous aujourd’hui ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Où êtes-vous aujourd’hui ? »",
         "answers": [
           "D’habitude, vous marchez dans le parc. Aujourd’hui, vous êtes en train de nager à la piscine.\nRéponse à la relance : À la piscine."
         ],
@@ -13592,7 +13592,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, la personne qui parle coud un bouton. On demande son activité habituelle avec le linge.\nFaits : D’habitude, je plie le linge. En ce moment, je couds un bouton.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Que fait la personne maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Que fait la personne maintenant ? »",
         "answers": [
           "D’habitude, je plie le linge. En ce moment, je suis en train de coudre un bouton.\nRéponse à la relance : Elle coud un bouton."
         ],
@@ -13624,7 +13624,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, tu prends une photo du pont. On demande ta pratique habituelle du dessin.\nFaits : D’habitude, tu dessines les bâtiments. Aujourd’hui, tu prends une photo du pont.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel ouvrage est photographié ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel ouvrage est photographié ? »",
         "answers": [
           "D’habitude, tu dessines les bâtiments. Aujourd’hui, tu es en train de prendre une photo du pont.\nRéponse à la relance : Le pont."
         ],
@@ -13656,7 +13656,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "En ce moment, elle cherche un itinéraire à pied. On demande son mode de transport habituel.\nFaits : D’habitude, elle prend le tram. En ce moment, elle cherche un itinéraire à pied.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel type d’itinéraire cherche-t-elle ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel type d’itinéraire cherche-t-elle ? »",
         "answers": [
           "D’habitude, elle prend le tram. En ce moment, elle est en train de chercher un itinéraire à pied.\nRéponse à la relance : Un itinéraire à pied."
         ],
@@ -13688,7 +13688,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Aujourd’hui, ils passent un test individuel. On demande leur organisation habituelle du travail.\nFaits : D’habitude, ils travaillent en groupe. Aujourd’hui, ils passent un test individuel.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Le test actuel est-il collectif ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Le test actuel est-il collectif ? »",
         "answers": [
           "D’habitude, ils travaillent en groupe. Aujourd’hui, ils sont en train de passer un test individuel.\nRéponse à la relance : Non, il est individuel."
         ],
@@ -13720,7 +13720,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "À présent, nous lisons les réservations. On demande la tâche habituelle du groupe pendant le service.\nFaits : D’habitude, nous servons les repas. À présent, nous lisons les réservations.",
-        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases. Puis répondez à la relance : « Quel document est lu maintenant ? »",
+        "task": "Opposez l’habitude et l’action actuelle : présent simple pour l’habitude, être en train de/d’ pour l’action actuelle. Dites deux phrases.\nRépondez à la question suivante : « Quel document est lu maintenant ? »",
         "answers": [
           "D’habitude, nous servons les repas. À présent, nous sommes en train de lire les réservations.\nRéponse à la relance : Les réservations."
         ],
@@ -13763,7 +13763,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez les faits selon la consigne, sans modifier les rôles ni le repère temporel."
+      "transform": "Dites les mêmes faits avec d’autres mots. Gardez les rôles et le repère de temps."
     },
     "units": [
       {

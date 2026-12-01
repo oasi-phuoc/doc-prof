@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -2471,7 +2471,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une phrase selon les faits et la construction demandés. Le corrigé donne un modèle possible."
+      "open-written": "Écrivez une phrase selon les faits et la construction demandés. Le corrigé donne un modèle possible."
     },
     "units": [
       {

@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -1563,7 +1563,7 @@
         "answers": [
           "Voici l’outil dont j’ai besoin."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont remplace de cet outil ; ne pas ajouter en. Modèle : Voici l’outil dont j’ai besoin. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1581,7 +1581,7 @@
         "answers": [
           "Nous trouvons l’aide dont le groupe a besoin."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend de cette aide. Modèle : Nous trouvons l’aide dont le groupe a besoin. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1599,7 +1599,7 @@
         "answers": [
           "C’est le projet dont nous parlons."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Parler de quelque chose : dont. Modèle : C’est le projet dont nous parlons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1617,7 +1617,7 @@
         "answers": [
           "Voici le résultat dont elle est fière."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend de ce résultat, complément de l’adjectif. Modèle : Voici le résultat dont elle est fière. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1635,7 +1635,7 @@
         "answers": [
           "Je présente le travail dont vous êtes contents."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend le complément en de. Modèle : Je présente le travail dont vous êtes contents. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1653,7 +1653,7 @@
         "answers": [
           "C’est le stage dont ils sont satisfaits."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont remplace de ce stage. Modèle : C’est le stage dont ils sont satisfaits. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1671,7 +1671,7 @@
         "answers": [
           "Je relis la consigne dont tu te souviens."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se souvenir de quelque chose : dont, sans en. Modèle : Je relis la consigne dont tu te souviens. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1689,7 +1689,7 @@
         "answers": [
           "Voici le dossier dont la collègue s’occupe."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "S’occuper de quelque chose : dont. Modèle : Voici le dossier dont la collègue s’occupe. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1707,7 +1707,7 @@
         "answers": [
           "Nous contactons le service dont le projet dépend."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dépendre de quelque chose : dont. Modèle : Nous contactons le service dont le projet dépend. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1725,7 +1725,7 @@
         "answers": [
           "Voici la solution dont le responsable doute."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Douter de quelque chose : dont. Modèle : Voici la solution dont le responsable doute. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1743,7 +1743,7 @@
         "answers": [
           "C’est le voyage dont elle rêve."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Rêver de quelque chose : dont. Modèle : C’est le voyage dont elle rêve. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1761,7 +1761,7 @@
         "answers": [
           "Nous saisissons l’occasion dont vous profitez aussi."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Profiter de quelque chose : dont. Modèle : Nous saisissons l’occasion dont vous profitez aussi. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1779,7 +1779,7 @@
         "answers": [
           "Je raconte l’expérience dont le groupe parle."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend un complément de parler de. Modèle : Je raconte l’expérience dont le groupe parle. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1797,7 +1797,7 @@
         "answers": [
           "Nous apportons le matériel dont l’atelier manque."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Manquer de quelque chose : dont. Modèle : Nous apportons le matériel dont l’atelier manque. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1815,7 +1815,7 @@
         "answers": [
           "Voici le programme dont je me charge."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se charger de quelque chose : dont. Modèle : Voici le programme dont je me charge. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1833,7 +1833,7 @@
         "answers": [
           "Nous réduisons le bruit dont les voisins se plaignent."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se plaindre de quelque chose : dont. Modèle : Nous réduisons le bruit dont les voisins se plaignent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1851,7 +1851,7 @@
         "answers": [
           "C’est la nouvelle dont ils se réjouissent."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se réjouir de quelque chose : dont. Modèle : C’est la nouvelle dont ils se réjouissent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1869,7 +1869,7 @@
         "answers": [
           "Je note le sujet dont le livre traite."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont remplace de ce sujet ; pas de de ou en supplémentaire. Modèle : Je note le sujet dont le livre traite. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1887,7 +1887,7 @@
         "answers": [
           "Voici l’offre dont les élèves bénéficient."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Bénéficier de quelque chose : dont. Modèle : Voici l’offre dont les élèves bénéficient. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1905,7 +1905,7 @@
         "answers": [
           "C’est le dossier dont la responsable répond."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Répondre de quelque chose : dont ; distinguer répondre à. Modèle : C’est le dossier dont la responsable répond. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1923,7 +1923,7 @@
         "answers": [
           "Je maintiens le choix dont je suis sûr."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend le complément de sûr de. Modèle : Je maintiens le choix dont je suis sûr. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1941,7 +1941,7 @@
         "answers": [
           "Nous fêtons la réussite dont les participants sont heureux."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend le complément de l’adjectif. Modèle : Nous fêtons la réussite dont les participants sont heureux. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1959,7 +1959,7 @@
         "answers": [
           "Voici la qualité dont la cliente est satisfaite."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend de cette qualité. Modèle : Voici la qualité dont la cliente est satisfaite. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1977,7 +1977,7 @@
         "answers": [
           "Je montre le geste dont l’élève est capable."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend le complément de capable de. Modèle : Je montre le geste dont l’élève est capable. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1995,7 +1995,7 @@
         "answers": [
           "Voici les règles dont je vérifie l’application."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont représente de ces règles, complément du nom application. Modèle : Voici les règles dont je vérifie l’application. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2013,7 +2013,7 @@
         "answers": [
           "La maison dont le toit est rouge est près du parc."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le toit, sans possessif son redondant. Modèle : La maison dont le toit est rouge est près du parc. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2031,7 +2031,7 @@
         "answers": [
           "Je garde le livre dont les pages sont abîmées."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont les pages, sans ses. Modèle : Je garde le livre dont les pages sont abîmées. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2049,7 +2049,7 @@
         "answers": [
           "La voisine dont la fille travaille ici arrive."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont la fille, sans sa. Modèle : La voisine dont la fille travaille ici arrive. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2067,7 +2067,7 @@
         "answers": [
           "Nous visitons l’atelier dont la porte vient d’être réparée."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont la porte reprend la relation de possession. Modèle : Nous visitons l’atelier dont la porte vient d’être réparée. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2085,7 +2085,7 @@
         "answers": [
           "Voici l’entreprise dont le siège est à Sion."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le siège, sans son. Modèle : Voici l’entreprise dont le siège est à Sion. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2103,7 +2103,7 @@
         "answers": [
           "Je salue l’élève dont le cahier est resté en classe."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le cahier exprime une relation de possession. Modèle : Je salue l’élève dont le cahier est resté en classe. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2121,7 +2121,7 @@
         "answers": [
           "C’est le film dont la fin nous a surpris."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont la fin, sans sa. Modèle : C’est le film dont la fin nous a surpris. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2139,7 +2139,7 @@
         "answers": [
           "Nous retenons le projet dont le coût est le plus bas."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le coût remplace le coût de ce projet. Modèle : Nous retenons le projet dont le coût est le plus bas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2157,7 +2157,7 @@
         "answers": [
           "Je prends le train dont l’horaire convient au groupe."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont l’horaire exprime une relation nominale. Modèle : Je prends le train dont l’horaire convient au groupe. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2175,7 +2175,7 @@
         "answers": [
           "Nous aidons l’association dont la présidente est venue."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont la présidente, sans sa. Modèle : Nous aidons l’association dont la présidente est venue. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2193,7 +2193,7 @@
         "answers": [
           "Voici le musicien dont le concert est complet."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le concert reprend la relation entre le concert et le musicien. Modèle : Voici le musicien dont le concert est complet. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2211,7 +2211,7 @@
         "answers": [
           "Je prends la boîte dont le couvercle ferme bien."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le couvercle, sans son. Modèle : Je prends la boîte dont le couvercle ferme bien. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2229,7 +2229,7 @@
         "answers": [
           "Nous testons le vélo dont les freins ont été réparés."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont les freins, sans ses. Modèle : Nous testons le vélo dont les freins ont été réparés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2247,7 +2247,7 @@
         "answers": [
           "Je recommande l’exposition dont le thème est le voyage."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont le thème exprime une relation nominale. Modèle : Je recommande l’exposition dont le thème est le voyage. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2265,7 +2265,7 @@
         "answers": [
           "Voici l’immeuble dont l’entrée est accessible."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont l’entrée, sans son. Modèle : Voici l’immeuble dont l’entrée est accessible. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2283,7 +2283,7 @@
         "answers": [
           "Nous présentons trois projets dont deux sont financés."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont introduit une partie de l’ensemble, sans reprise par eux. Modèle : Nous présentons trois projets dont deux sont financés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2301,7 +2301,7 @@
         "answers": [
           "Voici une collection de livres dont plusieurs sont disponibles."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont introduit une partie de l’ensemble de livres. Modèle : Voici une collection de livres dont plusieurs sont disponibles. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2319,7 +2319,7 @@
         "answers": [
           "Nous accueillons cinq classes dont trois viennent du même collège."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont introduit une partie des cinq classes. Modèle : Nous accueillons cinq classes dont trois viennent du même collège. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2337,7 +2337,7 @@
         "answers": [
           "Je montre quatre photos dont une a été prise en hiver."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont introduit une partie de l’ensemble. Modèle : Je montre quatre photos dont une a été prise en hiver. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2355,7 +2355,7 @@
         "answers": [
           "Le stage réunit vingt personnes dont dix sont débutantes."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont introduit une partie de l’ensemble des personnes. Modèle : Le stage réunit vingt personnes dont dix sont débutantes. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2373,7 +2373,7 @@
         "answers": [
           "Voici le matériel dont nous nous servons."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se servir de quelque chose : dont, sans en supplémentaire. Modèle : Voici le matériel dont nous nous servons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2391,7 +2391,7 @@
         "answers": [
           "Je retrouve la clé dont le gardien a besoin."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Dont reprend le complément de besoin. Modèle : Je retrouve la clé dont le gardien a besoin. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2409,7 +2409,7 @@
         "answers": [
           "C’est la formation dont j’ai entendu parler."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Entendre parler de quelque chose : dont. Modèle : C’est la formation dont j’ai entendu parler. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2427,7 +2427,7 @@
         "answers": [
           "Voici le règlement dont vous prenez connaissance."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Prendre connaissance de quelque chose : dont. Modèle : Voici le règlement dont vous prenez connaissance. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2445,7 +2445,7 @@
         "answers": [
           "Je note l’adresse dont elle se souvient."
         ],
-        "directive": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe.",
+        "directive": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots.",
         "responseLines": 2,
         "explanation": "Se souvenir de quelque chose : dont. Modèle : Je note l’adresse dont elle se souvient. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       }
@@ -2471,7 +2471,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la reprise du complément indiqué et réécrivez la phrase entière."
+      "correct": "Corrigez les mots qui reprennent le complément indiqué. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -3646,7 +3646,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une phrase selon les faits et la construction demandés. Le corrigé donne un modèle possible."
+      "open-written": "Écrivez une phrase selon les faits et la construction demandés. Le corrigé donne un modèle possible."
     },
     "units": [
       {
@@ -3663,7 +3663,7 @@
           "Voici l’outil dont j’ai besoin."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3695,7 +3695,7 @@
           "Nous trouvons l’aide dont le groupe a besoin."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3727,7 +3727,7 @@
           "C’est le projet dont nous parlons."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3759,7 +3759,7 @@
           "Voici le résultat dont elle est fière."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3791,7 +3791,7 @@
           "Je présente le travail dont vous êtes contents."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3823,7 +3823,7 @@
           "C’est le stage dont ils sont satisfaits."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3855,7 +3855,7 @@
           "Je relis la consigne dont tu te souviens."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3887,7 +3887,7 @@
           "Voici le dossier dont la collègue s’occupe."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3919,7 +3919,7 @@
           "Nous contactons le service dont le projet dépend."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3951,7 +3951,7 @@
           "Voici la solution dont le responsable doute."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3983,7 +3983,7 @@
           "C’est le voyage dont elle rêve."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4015,7 +4015,7 @@
           "Nous saisissons l’occasion dont vous profitez aussi."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4047,7 +4047,7 @@
           "Je raconte l’expérience dont le groupe parle."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4079,7 +4079,7 @@
           "Nous apportons le matériel dont l’atelier manque."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4111,7 +4111,7 @@
           "Voici le programme dont je me charge."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4143,7 +4143,7 @@
           "Nous réduisons le bruit dont les voisins se plaignent."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4175,7 +4175,7 @@
           "C’est la nouvelle dont ils se réjouissent."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4207,7 +4207,7 @@
           "Je note le sujet dont le livre traite."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4239,7 +4239,7 @@
           "Voici l’offre dont les élèves bénéficient."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4271,7 +4271,7 @@
           "C’est le dossier dont la responsable répond."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4303,7 +4303,7 @@
           "Je maintiens le choix dont je suis sûr."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4335,7 +4335,7 @@
           "Nous fêtons la réussite dont les participants sont heureux."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4367,7 +4367,7 @@
           "Voici la qualité dont la cliente est satisfaite."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4399,7 +4399,7 @@
           "Je montre le geste dont l’élève est capable."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4431,7 +4431,7 @@
           "Voici les règles dont je vérifie l’application."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4463,7 +4463,7 @@
           "La maison dont le toit est rouge est près du parc."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4495,7 +4495,7 @@
           "Je garde le livre dont les pages sont abîmées."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4527,7 +4527,7 @@
           "La voisine dont la fille travaille ici arrive."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4559,7 +4559,7 @@
           "Nous visitons l’atelier dont la porte vient d’être réparée."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4591,7 +4591,7 @@
           "Voici l’entreprise dont le siège est à Sion."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4623,7 +4623,7 @@
           "Je salue l’élève dont le cahier est resté en classe."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4655,7 +4655,7 @@
           "C’est le film dont la fin nous a surpris."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4687,7 +4687,7 @@
           "Nous retenons le projet dont le coût est le plus bas."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4719,7 +4719,7 @@
           "Je prends le train dont l’horaire convient au groupe."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4751,7 +4751,7 @@
           "Nous aidons l’association dont la présidente est venue."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4783,7 +4783,7 @@
           "Voici le musicien dont le concert est complet."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4815,7 +4815,7 @@
           "Je prends la boîte dont le couvercle ferme bien."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4847,7 +4847,7 @@
           "Nous testons le vélo dont les freins ont été réparés."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4879,7 +4879,7 @@
           "Je recommande l’exposition dont le thème est le voyage."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4911,7 +4911,7 @@
           "Voici l’immeuble dont l’entrée est accessible."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4943,7 +4943,7 @@
           "Nous présentons trois projets dont deux sont financés."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4975,7 +4975,7 @@
           "Voici une collection de livres dont plusieurs sont disponibles."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5007,7 +5007,7 @@
           "Nous accueillons cinq classes dont trois viennent du même collège."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5039,7 +5039,7 @@
           "Je montre quatre photos dont une a été prise en hiver."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5071,7 +5071,7 @@
           "Le stage réunit vingt personnes dont dix sont débutantes."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5103,7 +5103,7 @@
           "Voici le matériel dont nous nous servons."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5135,7 +5135,7 @@
           "Je retrouve la clé dont le gardien a besoin."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5167,7 +5167,7 @@
           "C’est la formation dont j’ai entendu parler."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5199,7 +5199,7 @@
           "Voici le règlement dont vous prenez connaissance."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5231,7 +5231,7 @@
           "Je note l’adresse dont elle se souvient."
         ],
         "mode": "written",
-        "task": "Réunissez les deux faits avec dont, sans répéter le complément repris par en, un possessif ou un autre groupe. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
+        "task": "Reliez les deux faits avec dont. Enlevez la répétition du complément. Vérifiez en, les possessifs et les autres groupes de mots. Écrivez une phrase complète ; vous pouvez ajouter une précision cohérente.",
         "writeLines": 4,
         "rubric": [
           {

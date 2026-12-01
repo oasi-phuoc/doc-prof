@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte le sujet et la construction demandée.",
-      "gap": "Complétez avec le groupe verbal entier selon le verbe et la construction indiqués."
+      "choice": "Regardez le sujet. Choisissez le groupe verbal avec la construction demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal avec la construction demandée."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la formation du futur demandé puis réécrivez toute la phrase."
+      "correct": "Corrigez la formation du futur demandé.\nRéécrivez toute la phrase."
     },
     "units": [
       {
@@ -3356,7 +3356,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-depart-q2",
-            "prompt": "Dans combien de temps partira-t-elle ?",
+            "prompt": "Dans combien de temps est-ce qu’elle partira ?",
             "answers": [
               "Dans cinq minutes."
             ],
@@ -3411,7 +3411,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-appel-q1",
-            "prompt": "Quel service appellera-t-elle ?",
+            "prompt": "Quel service est-ce qu’elle appellera ?",
             "answers": [
               "La mairie."
             ],
@@ -3437,7 +3437,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-appel-q2",
-            "prompt": "Quelle information cherche-t-elle ?",
+            "prompt": "Quelle information est-ce qu’elle cherche ?",
             "answers": [
               "Les horaires."
             ],
@@ -3518,7 +3518,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-sortie-q2",
-            "prompt": "Quand la sortie est-elle prévue ?",
+            "prompt": "Quand est-ce que la sortie est prévue ?",
             "answers": [
               "Après le cours."
             ],
@@ -3599,7 +3599,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-accueil-q2",
-            "prompt": "Quel lieu les visiteurs découvriront-ils ?",
+            "prompt": "Quel lieu est-ce que les visiteurs découvriront ?",
             "answers": [
               "Le jardin."
             ],
@@ -3706,7 +3706,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-billet-q3",
-            "prompt": "Quelle place la personne choisira-t-elle ?",
+            "prompt": "Quelle place est-ce que la personne choisira ?",
             "answers": [
               "Près de la fenêtre."
             ],
@@ -3735,7 +3735,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-recette-q1",
-            "prompt": "Quel plat préparera-t-elle ?",
+            "prompt": "Quel plat est-ce qu’elle préparera ?",
             "answers": [
               "Une soupe."
             ],
@@ -3897,7 +3897,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-message-q1",
-            "prompt": "Quel document enverront-elles ?",
+            "prompt": "Quel document est-ce qu’elles enverront ?",
             "answers": [
               "Le programme."
             ],
@@ -3949,7 +3949,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-message-q3",
-            "prompt": "Quelles informations le document indique-t-il ?",
+            "prompt": "Quelles informations est-ce que le document indique ?",
             "answers": [
               "Les horaires et les salles."
             ],
@@ -4004,7 +4004,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-inscription-q2",
-            "prompt": "Quelle activité l’atelier propose-t-il ?",
+            "prompt": "Quelle activité est-ce que l’atelier propose ?",
             "answers": [
               "Le dessin."
             ],
@@ -4059,7 +4059,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-repos-q1",
-            "prompt": "Quelle intention la personne annonce-t-elle ?",
+            "prompt": "Quelle intention est-ce que la personne annonce ?",
             "answers": [
               "Se reposer."
             ],
@@ -4085,7 +4085,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-repos-q2",
-            "prompt": "Quand prendra-t-elle ce repos ?",
+            "prompt": "Quand est-ce qu’elle prendra ce repos ?",
             "answers": [
               "Après la marche."
             ],
@@ -4166,7 +4166,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-promesse-q2",
-            "prompt": "Quel jour l’aide est-elle promise ?",
+            "prompt": "Quel jour est-ce que l’aide est promise ?",
             "answers": [
               "Samedi."
             ],
@@ -4247,7 +4247,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-horaire-q2",
-            "prompt": "Dans quelle ville le train s’arrêtera-t-il ?",
+            "prompt": "Dans quelle ville est-ce que le train s’arrêtera ?",
             "answers": [
               "Lausanne."
             ],
@@ -4328,7 +4328,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-programme-q2",
-            "prompt": "À quel événement participera-t-elle ?",
+            "prompt": "À quel événement est-ce qu’elle participera ?",
             "answers": [
               "Une conférence."
             ],
@@ -4516,7 +4516,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-vacances-q3",
-            "prompt": "Où le groupe logera-t-il ?",
+            "prompt": "Où est-ce que le groupe logera ?",
             "answers": [
               "Chez une amie."
             ],
@@ -4571,7 +4571,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-livraison-q2",
-            "prompt": "Où le colis sera-t-il livré ?",
+            "prompt": "Où est-ce que le colis sera livré ?",
             "answers": [
               "À votre domicile."
             ],
@@ -4678,7 +4678,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-invitation-q3",
-            "prompt": "Qu’apporteront-elles ?",
+            "prompt": "Qu’est-ce qu’elles apporteront ?",
             "answers": [
               "Un gâteau au chocolat."
             ],
@@ -4759,7 +4759,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-dossier-q3",
-            "prompt": "Par quel moyen le dossier sera-t-il transmis ?",
+            "prompt": "Par quel moyen est-ce que le dossier sera transmis ?",
             "answers": [
               "Par courriel."
             ],
@@ -4840,7 +4840,7 @@
           },
           {
             "id": "gram-ex-futur-proche-ou-simple-curriculum-d-formulaire-q3",
-            "prompt": "Quel jour une réponse est-elle prévue ?",
+            "prompt": "Quel jour est-ce qu’une réponse est prévue ?",
             "answers": [
               "Vendredi."
             ],
@@ -4956,7 +4956,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez les faits selon la situation, puis répondez à la relance."
+      "open-oral": "Exprimez les faits selon la situation.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -4974,7 +4974,7 @@
           "Je vais partir dans cinq minutes.\nJustification possible : J’annonce une décision prise maintenant.\nRéponse à la relance : Dans cinq minutes.",
           "Je partirai dans cinq minutes.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Dans cinq minutes."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Dans combien de temps ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Dans combien de temps ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5007,7 +5007,7 @@
           "Tu vas ouvrir la fenêtre.\nJustification possible : Le projet vient d’être décidé.\nRéponse à la relance : Pour aérer.",
           "Tu ouvriras la fenêtre.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour aérer."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quelle raison ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quelle raison ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5040,7 +5040,7 @@
           "Elle va appeler la mairie.\nJustification possible : Elle présente son intention au moment d’agir.\nRéponse à la relance : La mairie.",
           "Elle appellera la mairie.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : La mairie."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel service ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel service ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5073,7 +5073,7 @@
           "Il va manger une salade.\nJustification possible : Il annonce le choix qu’il vient de faire.\nRéponse à la relance : Une salade.",
           "Il mangera une salade.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Une salade."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel plat ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel plat ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5106,7 +5106,7 @@
           "Nous allons aller au parc après le cours.\nJustification possible : Nous annonçons une décision du groupe.\nRéponse à la relance : Après le cours.",
           "Nous irons au parc après le cours.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Après le cours."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Après quelle activité ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Après quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5139,7 +5139,7 @@
           "Vous allez ranger les cartons.\nJustification possible : Vous présentez votre prochaine action.\nRéponse à la relance : Dans le garage.",
           "Vous rangerez les cartons.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Dans le garage."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5172,7 +5172,7 @@
           "Ils vont accueillir les visiteurs.\nJustification possible : Ils annoncent une action qu’ils préparent maintenant.\nRéponse à la relance : Devant la porte.",
           "Ils accueilleront les visiteurs.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Devant la porte."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5205,7 +5205,7 @@
           "Elles vont assister au concert vendredi.\nJustification possible : Elles présentent le choix qui vient d’être fait.\nRéponse à la relance : Le soir.",
           "Elles assisteront au concert vendredi.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Le soir."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel moment de la journée ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel moment de la journée ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5238,7 +5238,7 @@
           "Je vais acheter un billet pour Lyon.\nJustification possible : J’annonce mon intention d’achat.\nRéponse à la relance : Lyon.",
           "J’achèterai un billet pour Lyon.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Lyon."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quelle destination ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quelle destination ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5271,7 +5271,7 @@
           "Tu vas vérifier le trajet à pied.\nJustification possible : Tu annonces l’action que tu prépares.\nRéponse à la relance : Sur le plan.",
           "Tu vérifieras le trajet à pied.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Sur le plan."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Sur quel support ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Sur quel support ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5304,7 +5304,7 @@
           "Elle va préparer une soupe.\nJustification possible : Elle annonce son choix de préparation.\nRéponse à la relance : Pour les invités.",
           "Elle préparera une soupe.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour les invités."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour qui ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5337,7 +5337,7 @@
           "Il va réparer son vélo.\nJustification possible : Il annonce son intention immédiate.\nRéponse à la relance : Dans l’atelier.",
           "Il réparera son vélo.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Dans l’atelier."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5370,7 +5370,7 @@
           "Nous allons prendre des notes.\nJustification possible : Nous annonçons l’activité que nous préparons.\nRéponse à la relance : Pendant la visite.",
           "Nous prendrons des notes.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pendant la visite."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pendant quel événement ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pendant quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5403,7 +5403,7 @@
           "Vous allez poser une question sur les horaires.\nJustification possible : Vous présentez une démarche décidée maintenant.\nRéponse à la relance : À l’accueil.",
           "Vous poserez une question sur les horaires.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À l’accueil."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5436,7 +5436,7 @@
           "Ils vont planter des fleurs.\nJustification possible : Ils annoncent une action qu’ils sont prêts à commencer.\nRéponse à la relance : Des fleurs.",
           "Ils planteront des fleurs.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Des fleurs."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Que planteront-ils ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Que planteront-ils ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5469,7 +5469,7 @@
           "Elles vont envoyer le programme.\nJustification possible : Elles présentent leur prochaine démarche.\nRéponse à la relance : Aux participants.",
           "Elles enverront le programme.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Aux participants."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À qui l’enverront-elles ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À qui l’enverront-elles ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5502,7 +5502,7 @@
           "Je vais lire la recette.\nJustification possible : J’annonce la première étape de ma préparation.\nRéponse à la relance : Avant de cuisiner.",
           "Je lirai la recette.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Avant de cuisiner."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Avant quelle activité ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Avant quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5535,7 +5535,7 @@
           "Tu vas mettre la table.\nJustification possible : Tu annonces une action que tu viens de décider.\nRéponse à la relance : L’arrivée de mes amis.",
           "Tu mettras la table.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : L’arrivée de mes amis."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Avant quel événement ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Avant quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5568,7 +5568,7 @@
           "Elle va éteindre l’ordinateur.\nJustification possible : Elle présente l’action prévue dans son programme.\nRéponse à la relance : À la fin du travail.",
           "Elle éteindra l’ordinateur.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la fin du travail."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel moment ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel moment ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5601,7 +5601,7 @@
           "Il va marcher au bord du lac.\nJustification possible : Il présente la sortie qu’il vient de choisir.\nRéponse à la relance : Cet après-midi.",
           "Il marchera au bord du lac.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Cet après-midi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel moment ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel moment ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5634,7 +5634,7 @@
           "Nous allons nous inscrire à l’atelier.\nJustification possible : Le pronom nous accompagne l’infinitif dans le projet.\nRéponse à la relance : L’atelier de dessin.",
           "Nous nous inscrirons à l’atelier.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : L’atelier de dessin."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel atelier ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel atelier ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5667,7 +5667,7 @@
           "Vous allez préparer la réunion.\nJustification possible : Vous annoncez une tâche prévue.\nRéponse à la relance : Pour lundi.",
           "Vous préparerez la réunion.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour lundi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quel jour ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5700,7 +5700,7 @@
           "Ils vont faire les courses.\nJustification possible : Ils annoncent leur choix au moment où il est fait.\nRéponse à la relance : Au marché.",
           "Ils feront les courses.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Au marché."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5733,7 +5733,7 @@
           "Elles vont prendre une photo du pont.\nJustification possible : Elles annoncent l’action qu’elles préparent.\nRéponse à la relance : Le pont.",
           "Elles prendront une photo du pont.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Le pont."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel ouvrage montrera-t-elle ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel ouvrage montrera-t-elle ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5766,7 +5766,7 @@
           "Je vais me reposer après la marche.\nJustification possible : J’annonce mon intention pour la fin de la sortie.\nRéponse à la relance : Après la marche.",
           "Je me reposerai après la marche.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Après la marche."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Après quelle activité ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Après quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5799,7 +5799,7 @@
           "Samedi, j’aiderai mon amie.\nJustification possible : Je formule ici une promesse au futur simple.\nRéponse à la relance : Pour déménager.",
           "Samedi, je vais aider mon amie.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour déménager."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quelle tâche ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quelle tâche ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5832,7 +5832,7 @@
           "Demain, tu partiras à huit heures.\nJustification possible : Tu présentes un horaire futur avec la forme demandée.\nRéponse à la relance : À huit heures.",
           "Demain, tu vas partir à huit heures.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À huit heures."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quelle heure ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5865,7 +5865,7 @@
           "La semaine prochaine, elle présentera son projet.\nJustification possible : Elle annonce un élément du programme au futur simple.\nRéponse à la relance : À la conférence.",
           "La semaine prochaine, elle va présenter son projet.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la conférence."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel événement ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5898,7 +5898,7 @@
           "Demain, il pleuvra dans la région.\nJustification possible : La prévision est formulée ici au futur simple.\nRéponse à la relance : Pour demain.",
           "Demain, il va pleuvoir dans la région.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour demain."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quel jour ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5931,7 +5931,7 @@
           "En juillet, nous passerons une semaine à Lyon.\nJustification possible : Nous présentons un projet futur avec la forme travaillée.\nRéponse à la relance : En juillet.",
           "En juillet, nous allons passer une semaine à Lyon.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : En juillet."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pendant quel mois ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pendant quel mois ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5964,7 +5964,7 @@
           "Lundi, vous recevrez le colis.\nJustification possible : Vous confirmez l’événement au futur simple.\nRéponse à la relance : À notre domicile.",
           "Lundi, vous allez recevoir le colis.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À notre domicile."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5997,7 +5997,7 @@
           "Samedi, ils ouvriront le local.\nJustification possible : Ils annoncent un événement du programme au futur simple.\nRéponse à la relance : À dix heures.",
           "Samedi, ils vont ouvrir le local.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À dix heures."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quelle heure ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6030,7 +6030,7 @@
           "Vendredi, elles viendront à la fête.\nJustification possible : Elles formulent leur engagement au futur simple.\nRéponse à la relance : La fête de l’école.",
           "Vendredi, elles vont venir à la fête.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : La fête de l’école."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quelle fête ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quelle fête ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6063,7 +6063,7 @@
           "Je finirai le dossier avant midi.\nJustification possible : Je formule un engagement avec la forme demandée.\nRéponse à la relance : Avant midi.",
           "Je vais finir le dossier avant midi.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Avant midi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Avant quelle heure ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Avant quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6096,7 +6096,7 @@
           "Mardi, tu rendras les livres.\nJustification possible : Tu annonces une démarche au futur simple.\nRéponse à la relance : À la bibliothèque.",
           "Mardi, tu vas rendre les livres.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la bibliothèque."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6129,7 +6129,7 @@
           "Demain matin, elle sera en classe.\nJustification possible : Elle annonce une situation future avec la forme travaillée.\nRéponse à la relance : Le matin.",
           "Demain matin, elle va être en classe.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Le matin."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel moment de la journée ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel moment de la journée ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6162,7 +6162,7 @@
           "Il répondra au courriel avant vendredi.\nJustification possible : Il formule ici une promesse au futur simple.\nRéponse à la relance : Avant vendredi.",
           "Il va répondre au courriel avant vendredi.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Avant vendredi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Avant quel jour ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Avant quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6195,7 +6195,7 @@
           "Jeudi, nous verrons la responsable.\nJustification possible : Nous annonçons le rendez-vous avec la forme demandée.\nRéponse à la relance : Jeudi.",
           "Jeudi, nous allons voir la responsable.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Jeudi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6228,7 +6228,7 @@
           "Demain, vous enverrez le formulaire.\nJustification possible : Vous présentez une démarche future au futur simple.\nRéponse à la relance : À la mairie.",
           "Demain, vous allez envoyer le formulaire.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la mairie."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel service ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel service ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6261,7 +6261,7 @@
           "Pendant les vacances, ils répareront le toit.\nJustification possible : Ils présentent une action prévue avec la forme travaillée.\nRéponse à la relance : Pendant les vacances.",
           "Pendant les vacances, ils vont réparer le toit.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pendant les vacances."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quelle période ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quelle période ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6294,7 +6294,7 @@
           "Demain, elles accueilleront les visiteurs.\nJustification possible : Elles annoncent un élément du programme au futur simple.\nRéponse à la relance : À neuf heures.",
           "Demain, elles vont accueillir les visiteurs.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À neuf heures."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quelle heure ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6327,7 +6327,7 @@
           "J’apporterai mon carnet pour la visite.\nJustification possible : Je formule une promesse avec la forme travaillée.\nRéponse à la relance : Mon carnet.",
           "Je vais apporter mon carnet pour la visite.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Mon carnet."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel objet ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel objet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6360,7 +6360,7 @@
           "Tu garderas les clés pendant la sortie.\nJustification possible : Tu présentes ton engagement au futur simple.\nRéponse à la relance : Pendant la sortie du groupe.",
           "Tu vas garder les clés pendant la sortie.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pendant la sortie du groupe."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pendant quelle activité ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pendant quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6393,7 +6393,7 @@
           "Demain, elle saura le résultat.\nJustification possible : Elle annonce une information à venir avec la forme demandée.\nRéponse à la relance : Après le test.",
           "Demain, elle va savoir le résultat.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Après le test."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Après quel événement ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Après quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6426,7 +6426,7 @@
           "À midi, il préparera le repas.\nJustification possible : Il annonce une tâche au futur simple.\nRéponse à la relance : Pour les invités.",
           "À midi, il va préparer le repas.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pour les invités."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour qui ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6459,7 +6459,7 @@
           "Dimanche, nous visiterons l’exposition.\nJustification possible : Nous présentons une sortie future avec la forme travaillée.\nRéponse à la relance : Dimanche.",
           "Dimanche, nous allons visiter l’exposition.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Dimanche."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel jour ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel jour ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6492,7 +6492,7 @@
           "Vendredi, vous jouerez du piano.\nJustification possible : Vous annoncez une intervention au futur simple.\nRéponse à la relance : Au concert.",
           "Vendredi, vous allez jouer du piano.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Au concert."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel événement ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6525,7 +6525,7 @@
           "Demain, ils prendront le bus.\nJustification possible : Ils présentent leur déplacement avec la forme demandée.\nRéponse à la relance : Au musée.",
           "Demain, ils vont prendre le bus.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Au musée."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour aller où ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour aller où ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6558,7 +6558,7 @@
           "Vendredi, elles rendront le devoir.\nJustification possible : Elles annoncent une démarche au futur simple.\nRéponse à la relance : À la professeure.",
           "Vendredi, elles vont rendre le devoir.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la professeure."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À qui ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6591,7 +6591,7 @@
           "Je rentrerai avant vingt heures.\nJustification possible : Je formule un engagement avec la forme travaillée.\nRéponse à la relance : À la maison.",
           "Je vais rentrer avant vingt heures.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À la maison."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Où rentrerez-vous ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Où rentrerez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6624,7 +6624,7 @@
           "Les participantes vont semer les radis avant d’arroser.\nJustification possible : Je présente une décision prise par le groupe au moment de la préparation.\nRéponse à la relance : Elles arroseront.",
           "Les participantes sèmeront les radis avant d’arroser.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Elles arroseront."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Que feront-elles après le semis ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Que feront-elles après le semis ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6657,7 +6657,7 @@
           "Samir va verser le sirop dans chaque bouteille.\nJustification possible : Je présente un projet décidé au moment de remplir les bouteilles.\nRéponse à la relance : Du sirop.",
           "Samir versera le sirop dans chaque bouteille.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Du sirop."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Que mettra-t-il dans les bouteilles ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Que mettra-t-il dans les bouteilles ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6690,7 +6690,7 @@
           "Les enfants vont reporter leur partie de ballon.\nJustification possible : Je présente la décision que les enfants viennent de prendre.\nRéponse à la relance : Il pleut.",
           "Les enfants reporteront leur partie de ballon.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Il pleut."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Pour quelle raison ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Pour quelle raison ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6723,7 +6723,7 @@
           "Nous allons rincer les bols avant la recette.\nJustification possible : J’annonce une étape que le groupe vient de choisir.\nRéponse à la relance : Les bols.",
           "Nous rincerons les bols avant la recette.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Les bols."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel matériel préparez-vous ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel matériel préparez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6756,7 +6756,7 @@
           "Tu vas appeler ton amie au sujet du menu.\nJustification possible : J’annonce la décision prise après le changement du menu.\nRéponse à la relance : Le menu de la cantine.",
           "Tu appelleras ton amie au sujet du menu.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Le menu de la cantine."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Qu’est-ce qui a changé ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Qu’est-ce qui a changé ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6789,7 +6789,7 @@
           "Les bénévoles distribueront le plan à l’entrée du salon.\nJustification possible : Je présente une distribution comme un fait prévu dans le bulletin.\nRéponse à la relance : À l’entrée du salon.",
           "Les bénévoles vont distribuer le plan à l’entrée du salon.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : À l’entrée du salon."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Où trouver le plan ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Où trouver le plan ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6822,7 +6822,7 @@
           "Le service postal ouvrira un nouveau guichet cet été.\nJustification possible : Je reprends une annonce officielle pour l’été.\nRéponse à la relance : Pendant les vacances d’été.",
           "Le service postal va ouvrir un nouveau guichet cet été.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Pendant les vacances d’été."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quelle période ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quelle période ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6855,7 +6855,7 @@
           "L’association recevra la clé de la salle lundi.\nJustification possible : J’annonce la remise comme un événement au programme.\nRéponse à la relance : Lundi.",
           "L’association va recevoir la clé de la salle lundi.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Lundi."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel jour la clé sera-t-elle remise ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel jour la clé sera-t-elle remise ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6888,7 +6888,7 @@
           "La radio diffusera son émission mardi à quatorze heures.\nJustification possible : Je reformule une annonce de programme.\nRéponse à la relance : L’histoire du quartier.",
           "La radio va diffuser son émission mardi à quatorze heures.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : L’histoire du quartier."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « Quel sera le sujet ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « Quel sera le sujet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6921,7 +6921,7 @@
           "Les agents poseront deux bacs de compost à l’automne.\nJustification possible : J’annonce un fait prévu dans le programme de la mairie.\nRéponse à la relance : Près du terrain de jeu.",
           "Les agents vont poser deux bacs de compost à l’automne.\nJustification possible : j’annonce le même fait comme prévu.\nRéponse à la relance : Près du terrain de jeu."
         ],
-        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Annoncez le fait avec le futur de votre choix. Justifiez votre choix.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {

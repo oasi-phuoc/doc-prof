@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1912,7 +1912,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -1925,7 +1925,7 @@
         },
         "kind": "transform",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause sous le préau.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cour était inondée. Donc, les élèves ont pris leur pause sous le préau."
         ],
@@ -1942,7 +1942,7 @@
         },
         "kind": "transform",
         "prompt": "La ligne de tram était coupée. Les voyageurs ont pris la navette.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "La ligne de tram était coupée. Alors, les voyageurs ont pris la navette."
         ],
@@ -1959,7 +1959,7 @@
         },
         "kind": "transform",
         "prompt": "Le bouton était trop haut. Les visiteurs ont demandé de l’aide.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le bouton était si haut que les visiteurs ont demandé de l’aide."
         ],
@@ -1976,7 +1976,7 @@
         },
         "kind": "transform",
         "prompt": "Le village a prêté une place de stationnement. Le bibliobus s’est arrêté au hameau.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le village a prêté une place de stationnement. Donc, le bibliobus s’est arrêté au hameau."
         ],
@@ -1993,7 +1993,7 @@
         },
         "kind": "transform",
         "prompt": "Une fuite a mouillé le plafond. La bibliothécaire a fermé la réserve.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une fuite a mouillé le plafond. Alors, la bibliothécaire a fermé la réserve."
         ],
@@ -2010,7 +2010,7 @@
         },
         "kind": "transform",
         "prompt": "La passerelle était fermée. Les familles ont suivi le sentier du bois.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "La passerelle était fermée. C’est pourquoi les familles ont suivi le sentier du bois."
         ],
@@ -2027,7 +2027,7 @@
         },
         "kind": "transform",
         "prompt": "Le public du fond entendait mal. Le technicien a déplacé un haut-parleur.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le public du fond entendait mal. Donc, le technicien a déplacé un haut-parleur."
         ],
@@ -2044,7 +2044,7 @@
         },
         "kind": "transform",
         "prompt": "Le guichet fermait à seize heures. Plusieurs élèves ont dû revenir mardi.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le guichet fermait si tôt que plusieurs élèves ont dû revenir mardi."
         ],
@@ -2061,7 +2061,7 @@
         },
         "kind": "transform",
         "prompt": "Les sacs étaient presque identiques. Les moniteurs ont confondu deux affaires.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les sacs étaient presque identiques. C’est pourquoi les moniteurs ont confondu deux affaires."
         ],
@@ -2078,7 +2078,7 @@
         },
         "kind": "transform",
         "prompt": "Des taches sont apparues près de la fresque. Le musée a déplacé un stand.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des taches sont apparues près de la fresque. Donc, le musée a déplacé un stand."
         ],
@@ -2095,7 +2095,7 @@
         },
         "kind": "transform",
         "prompt": "Le texte était trop petit. Des voyageurs ont demandé l’heure au guichet.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le texte était si petit que des voyageurs ont demandé l’heure au guichet."
         ],
@@ -2112,7 +2112,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a reçu une liste d’inventaire. Les bénévoles ont identifié les objets.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a reçu une liste d’inventaire. C’est pourquoi les bénévoles ont identifié les objets."
         ],
@@ -2129,7 +2129,7 @@
         },
         "kind": "transform",
         "prompt": "Le terrain était détrempé. Le club a déplacé les matchs au gymnase.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le terrain était détrempé. Donc, le club a déplacé les matchs au gymnase."
         ],
@@ -2146,7 +2146,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil chauffait les bancs. Le groupe a mangé sous les arbres.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le soleil chauffait les bancs. Alors, le groupe a mangé sous les arbres."
         ],
@@ -2163,7 +2163,7 @@
         },
         "kind": "transform",
         "prompt": "L’ascenseur était en panne. La directrice a ouvert l’entrée de la cour.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’ascenseur était en panne. C’est pourquoi la directrice a ouvert l’entrée de la cour."
         ],
@@ -2180,7 +2180,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothèque fermait avant le retour du car. Le personnel a décalé la date de retour.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "La bibliothèque fermait avant le retour du car. Donc, le personnel a décalé la date de retour."
         ],
@@ -2197,7 +2197,7 @@
         },
         "kind": "transform",
         "prompt": "Les gilets étaient trop grands. Les enfants ont emprunté ceux d’un autre groupe.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les gilets étaient si grands que les enfants ont emprunté ceux d’un autre groupe."
         ],
@@ -2214,7 +2214,7 @@
         },
         "kind": "transform",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’entraîneuse a déplacé l’échauffement.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. C’est pourquoi l’entraîneuse a déplacé l’échauffement."
         ],
@@ -2231,7 +2231,7 @@
         },
         "kind": "transform",
         "prompt": "Le vent avait emporté une flèche. Les organisateurs ont ajouté une marque au sol.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le vent avait emporté une flèche. Donc, les organisateurs ont ajouté une marque au sol."
         ],
@@ -2248,7 +2248,7 @@
         },
         "kind": "transform",
         "prompt": "Le chemin de la digue était barré. Les cyclistes ont contourné le parc.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le chemin de la digue était barré. Alors, les cyclistes ont contourné le parc."
         ],
@@ -2265,7 +2265,7 @@
         },
         "kind": "transform",
         "prompt": "La conduite devait être changée. Les techniciens ont coupé l’eau.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "La conduite devait être changée. C’est pourquoi les techniciens ont coupé l’eau."
         ],
@@ -2282,7 +2282,7 @@
         },
         "kind": "transform",
         "prompt": "Le réparateur a donné dix pinces. L’atelier a accueilli deux groupes à la fois.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le réparateur a donné dix pinces. Donc, l’atelier a accueilli deux groupes à la fois."
         ],
@@ -2299,7 +2299,7 @@
         },
         "kind": "transform",
         "prompt": "De nombreux visiteurs sont arrivés en même temps. Les bénévoles ont ouvert une deuxième caisse.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "De nombreux visiteurs sont arrivés en même temps. Alors, les bénévoles ont ouvert une deuxième caisse."
         ],
@@ -2316,7 +2316,7 @@
         },
         "kind": "transform",
         "prompt": "Le téléphone de la guide était déchargé. La guide a imprimé les adresses.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le téléphone de la guide était déchargé. C’est pourquoi la guide a imprimé les adresses."
         ],
@@ -2333,7 +2333,7 @@
         },
         "kind": "transform",
         "prompt": "Le camion était trop haut. Les livreuses ont déposé le colis dans la cour.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le camion était si haut que les livreuses ont déposé le colis dans la cour."
         ],
@@ -2350,7 +2350,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil avait séché le sol. Les élèves ont rempli deux arrosoirs.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le soleil avait séché le sol. Alors, les élèves ont rempli deux arrosoirs."
         ],
@@ -2367,7 +2367,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles avaient préparé la liste en avance. L’accueil a distribué les badges avant neuf heures.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles avaient préparé la liste en avance. C’est pourquoi l’accueil a distribué les badges avant neuf heures."
         ],
@@ -2384,7 +2384,7 @@
         },
         "kind": "transform",
         "prompt": "Une élève ne mangeait pas d’œufs. La cantine a préparé une autre entrée.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une élève ne mangeait pas d’œufs. Donc, la cantine a préparé une autre entrée."
         ],
@@ -2401,7 +2401,7 @@
         },
         "kind": "transform",
         "prompt": "La salle du haut était difficile à trouver. Les visiteurs ont demandé leur chemin.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La salle du haut était si difficile à trouver que les visiteurs ont demandé leur chemin."
         ],
@@ -2418,7 +2418,7 @@
         },
         "kind": "transform",
         "prompt": "La tempête avait fait tomber des branches. Les marcheurs ont pris un autre chemin.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "La tempête avait fait tomber des branches. C’est pourquoi les marcheurs ont pris un autre chemin."
         ],
@@ -2435,7 +2435,7 @@
         },
         "kind": "transform",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont attendu sous l’abri.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "La lampe du bord ne fonctionnait plus. Donc, les voyageurs ont attendu sous l’abri."
         ],
@@ -2452,7 +2452,7 @@
         },
         "kind": "transform",
         "prompt": "Un escalier bloquait le passage vers la scène. L’équipe a inventé un autre trajet.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Un escalier bloquait le passage vers la scène. Alors, l’équipe a inventé un autre trajet."
         ],
@@ -2469,7 +2469,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. La responsable a organisé un bref échange.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs personnes n’avaient pas reçu le planning. C’est pourquoi la responsable a organisé un bref échange."
         ],
@@ -2486,7 +2486,7 @@
         },
         "kind": "transform",
         "prompt": "La pluie a mouillé les serviettes. Les agents les ont étendues dans la salle chauffée.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "La pluie a mouillé les serviettes. Donc, les agents les ont étendues dans la salle chauffée."
         ],
@@ -2503,7 +2503,7 @@
         },
         "kind": "transform",
         "prompt": "Le bureau avait reçu des messages en double. Le secrétariat a vérifié les inscriptions.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le bureau avait reçu des messages en double. Alors, le secrétariat a vérifié les inscriptions."
         ],
@@ -2520,7 +2520,7 @@
         },
         "kind": "transform",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont demandé un chariot.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les caisses étaient si lourdes que les apprentis ont demandé un chariot."
         ],
@@ -2537,7 +2537,7 @@
         },
         "kind": "transform",
         "prompt": "La porte du petit local était étroite. Les employés ont démonté une armoire.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La porte du petit local était si étroite que les employés ont démonté une armoire."
         ],
@@ -2554,7 +2554,7 @@
         },
         "kind": "transform",
         "prompt": "Le fichier était dans un format inconnu. Le technicien a préparé une nouvelle copie.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le fichier était dans un format inconnu. Alors, le technicien a préparé une nouvelle copie."
         ],
@@ -2571,7 +2571,7 @@
         },
         "kind": "transform",
         "prompt": "Le corridor prenait l’humidité. Les élèves ont retiré leur affiche.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le corridor prenait l’humidité. C’est pourquoi les élèves ont retiré leur affiche."
         ],
@@ -2588,7 +2588,7 @@
         },
         "kind": "transform",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a déplacé les paniers.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les fruits étaient restés en plein soleil. Donc, la vendeuse a déplacé les paniers."
         ],
@@ -2605,7 +2605,7 @@
         },
         "kind": "transform",
         "prompt": "La rue était trop étroite pour le camion. Le personnel a ramassé les sacs un jour plus tard.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La rue était si étroite que le personnel a ramassé les sacs un jour plus tard."
         ],
@@ -2622,7 +2622,7 @@
         },
         "kind": "transform",
         "prompt": "La borne ne lisait plus les billets. Le personnel a ouvert le guichet.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "La borne ne lisait plus les billets. C’est pourquoi le personnel a ouvert le guichet."
         ],
@@ -2639,7 +2639,7 @@
         },
         "kind": "transform",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a utilisé un clavier prêté.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le clavier de l’élève ne marchait plus. Donc, l’élève a utilisé un clavier prêté."
         ],
@@ -2656,7 +2656,7 @@
         },
         "kind": "transform",
         "prompt": "Le vent faisait tomber les gobelets. Le serveur a fermé la terrasse.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le vent faisait tomber les gobelets. Alors, le serveur a fermé la terrasse."
         ],
@@ -2673,7 +2673,7 @@
         },
         "kind": "transform",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. Elle a pris une paire sèche au dépôt.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les gants d’une apprentie avaient pris l’eau. C’est pourquoi elle a pris une paire sèche au dépôt."
         ],
@@ -2690,7 +2690,7 @@
         },
         "kind": "transform",
         "prompt": "La boutique avait reçu beaucoup de clients. La responsable a ouvert une autre caisse.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "La boutique avait reçu beaucoup de clients. Donc, la responsable a ouvert une autre caisse."
         ],
@@ -2707,7 +2707,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a reçu une boîte de graines étiquetée. Les enfants ont reconnu chaque plante.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a reçu une boîte de graines étiquetée. Alors, les enfants ont reconnu chaque plante."
         ],
@@ -2724,7 +2724,7 @@
         },
         "kind": "transform",
         "prompt": "La salle était trop petite. Le club a changé de salle.",
-        "directive": "Reliez les informations avec la construction « si… que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « si… que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La salle était si petite que le club a changé de salle."
         ],
@@ -2741,7 +2741,7 @@
         },
         "kind": "transform",
         "prompt": "Le chiot avait peur du bruit. Une bénévole l’a déplacé dans un coin calme.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le chiot avait peur du bruit. Donc, une bénévole l’a déplacé dans un coin calme."
         ],
@@ -2758,7 +2758,7 @@
         },
         "kind": "transform",
         "prompt": "Le quai principal était en travaux. Les trains sont partis du quai quatre.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le quai principal était en travaux. Alors, les trains sont partis du quai quatre."
         ],
@@ -2775,7 +2775,7 @@
         },
         "kind": "transform",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont demandé où commençait le parcours.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. C’est pourquoi des visiteurs ont demandé où commençait le parcours."
         ],
@@ -2792,7 +2792,7 @@
         },
         "kind": "transform",
         "prompt": "Les bandes magnétiques se détérioraient. Le musée a limité les écoutes des originaux.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bandes magnétiques se détérioraient. Donc, le musée a limité les écoutes des originaux."
         ],
@@ -2809,7 +2809,7 @@
         },
         "kind": "transform",
         "prompt": "Des sacs gênaient le passage. Le personnel a demandé aux élèves de ranger leurs sacs.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des sacs gênaient le passage. Alors, le personnel a demandé aux élèves de ranger leurs sacs."
         ],
@@ -2826,7 +2826,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil desséchait la terre en surface. Les bacs ont été déplacés près du mur.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le soleil desséchait la terre en surface. C’est pourquoi les bacs ont été déplacés près du mur."
         ],
@@ -2843,7 +2843,7 @@
         },
         "kind": "transform",
         "prompt": "Le micro du guichet était en panne. Les visiteurs ont attendu leur tour près du bureau.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le micro du guichet était en panne. Donc, les visiteurs ont attendu leur tour près du bureau."
         ],
@@ -2860,7 +2860,7 @@
         },
         "kind": "transform",
         "prompt": "Les machines faisaient trop de bruit. Le groupe a quitté le hall principal.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les machines faisaient trop de bruit. Alors, le groupe a quitté le hall principal."
         ],
@@ -2877,7 +2877,7 @@
         },
         "kind": "transform",
         "prompt": "Le réseau de l’école était inaccessible. La classe a reçu une version papier.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le réseau de l’école était inaccessible. C’est pourquoi la classe a reçu une version papier."
         ],
@@ -2894,7 +2894,7 @@
         },
         "kind": "transform",
         "prompt": "Le prix était affiché seulement par kilo. Plusieurs clients ont demandé combien coûtait une seule pêche.",
-        "directive": "Reliez les informations avec la construction « Donc ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Donc ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le prix était affiché seulement par kilo. Donc, plusieurs clients ont demandé combien coûtait une seule pêche."
         ],
@@ -2911,7 +2911,7 @@
         },
         "kind": "transform",
         "prompt": "La marche du quai était trop haute. L’équipage a aidé les voyageurs à descendre.",
-        "directive": "Reliez les informations avec la construction « Alors ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Alors ». Gardez le lien et le sens des faits.",
         "answers": [
           "La marche du quai était trop haute. Alors, l’équipage a aidé les voyageurs à descendre."
         ],
@@ -2928,7 +2928,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs numéros avaient pris l’eau. Les élèves ont choisi un autre endroit pour les journaux.",
-        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « C’est pourquoi ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. C’est pourquoi les élèves ont choisi un autre endroit pour les journaux."
         ],
@@ -2957,7 +2957,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -2976,7 +2976,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-cour-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les élèves ont pris leur pause sous le préau."
             ],
@@ -3003,7 +3003,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-cour-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "La cour était inondée."
             ],
@@ -3015,7 +3015,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-cour-q3",
-            "prompt": "Par quelle porte les élèves sont-ils sortis mardi ?",
+            "prompt": "Par quelle porte est-ce que les élèves sont sortis mardi ?",
             "answers": [
               "Par la porte de la cantine."
             ],
@@ -3045,7 +3045,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-tram-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les voyageurs ont pris la navette."
             ],
@@ -3072,7 +3072,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-tram-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "La ligne de tram était coupée."
             ],
@@ -3114,7 +3114,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-porte-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les visiteurs ont demandé de l’aide."
             ],
@@ -3141,7 +3141,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-porte-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le bouton était trop haut."
             ],
@@ -3153,7 +3153,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-porte-q3",
-            "prompt": "Pendant quelles heures l’entrée latérale est-elle ouverte ?",
+            "prompt": "Pendant quelles heures est-ce que l’entrée latérale est ouverte ?",
             "answers": [
               "De dix heures à seize heures."
             ],
@@ -3183,7 +3183,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-bibliobus-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le bibliobus s’est arrêté au hameau."
             ],
@@ -3210,7 +3210,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-bibliobus-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le village a prêté une place de stationnement."
             ],
@@ -3222,7 +3222,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-bibliobus-q3",
-            "prompt": "Où les habitants se sont-ils réunis ?",
+            "prompt": "Où est-ce que les habitants se sont réunis ?",
             "answers": [
               "Près du four communal."
             ],
@@ -3252,7 +3252,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-fuite-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "La bibliothécaire a fermé la réserve."
             ],
@@ -3279,7 +3279,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-fuite-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Une fuite a mouillé le plafond."
             ],
@@ -3291,7 +3291,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-fuite-q3",
-            "prompt": "Où l’équipe a-t-elle trouvé une flaque ?",
+            "prompt": "Où est-ce que l’équipe a trouvé une flaque ?",
             "answers": [
               "Sous l’étagère du fond."
             ],
@@ -3321,7 +3321,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-plage-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les familles ont suivi le sentier du bois."
             ],
@@ -3348,7 +3348,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-plage-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "La passerelle était fermée."
             ],
@@ -3360,7 +3360,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-plage-q3",
-            "prompt": "Vers quelle heure le groupe est-il arrivé du côté du bois ?",
+            "prompt": "Vers quelle heure est-ce que le groupe est arrivé du côté du bois ?",
             "answers": [
               "Vers onze heures."
             ],
@@ -3390,7 +3390,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-concert-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le technicien a déplacé un haut-parleur."
             ],
@@ -3417,7 +3417,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-concert-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le public du fond entendait mal."
             ],
@@ -3459,7 +3459,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-courrier-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Plusieurs élèves ont dû revenir mardi."
             ],
@@ -3486,7 +3486,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-courrier-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le guichet fermait à seize heures."
             ],
@@ -3498,7 +3498,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-courrier-q3",
-            "prompt": "Quel document faut-il apporter ?",
+            "prompt": "Quel document apporter ?",
             "answers": [
               "Sa carte."
             ],
@@ -3528,7 +3528,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-sacs-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les moniteurs ont confondu deux affaires."
             ],
@@ -3555,7 +3555,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-sacs-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Les sacs étaient presque identiques."
             ],
@@ -3597,7 +3597,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-fresque-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le musée a déplacé un stand."
             ],
@@ -3624,7 +3624,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-fresque-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Des taches sont apparues près de la fresque."
             ],
@@ -3636,7 +3636,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-fresque-q3",
-            "prompt": "Que représente la fresque ?",
+            "prompt": "Qu’est-ce qu’on voit sur la fresque ?",
             "answers": [
               "Le lac en hiver."
             ],
@@ -3666,7 +3666,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-horaire-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Des voyageurs ont demandé l’heure au guichet."
             ],
@@ -3693,7 +3693,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-horaire-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le texte était trop petit."
             ],
@@ -3705,7 +3705,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-horaire-q3",
-            "prompt": "À quel moment l’horaire change-t-il ?",
+            "prompt": "Quand est-ce que l’horaire change ?",
             "answers": [
               "Lundi à cinq heures."
             ],
@@ -3735,7 +3735,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-vitrine-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les bénévoles ont identifié les objets."
             ],
@@ -3762,7 +3762,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-vitrine-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le musée a reçu une liste d’inventaire."
             ],
@@ -3804,7 +3804,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-tournoi-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le club a déplacé les matchs au gymnase."
             ],
@@ -3831,7 +3831,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-tournoi-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le terrain était détrempé."
             ],
@@ -3873,7 +3873,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-pique-nique-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le groupe a mangé sous les arbres."
             ],
@@ -3900,7 +3900,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-pique-nique-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le soleil chauffait les bancs."
             ],
@@ -3912,7 +3912,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-pique-nique-q3",
-            "prompt": "Pourquoi mon amie voulait-elle s’asseoir près des jeux ?",
+            "prompt": "Pourquoi est-ce que mon amie voulait s’asseoir près des jeux ?",
             "answers": [
               "Pour garder les sacs en vue."
             ],
@@ -3942,7 +3942,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-ascenseur-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "La directrice a ouvert l’entrée de la cour."
             ],
@@ -3969,7 +3969,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-ascenseur-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "L’ascenseur était en panne."
             ],
@@ -4011,7 +4011,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-livres-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Le personnel a décalé la date de retour."
             ],
@@ -4038,7 +4038,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-livres-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "La bibliothèque fermait avant le retour du car."
             ],
@@ -4080,7 +4080,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-gilets-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les enfants ont emprunté ceux d’un autre groupe."
             ],
@@ -4107,7 +4107,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-gilets-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Les gilets étaient trop grands."
             ],
@@ -4119,7 +4119,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-gilets-q3",
-            "prompt": "Quel jour le guide travaille-t-il avec ces groupes ?",
+            "prompt": "Quel jour est-ce que le guide travaille avec ces groupes ?",
             "answers": [
               "Le mercredi."
             ],
@@ -4149,7 +4149,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-froid-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "L’entraîneuse a déplacé l’échauffement."
             ],
@@ -4176,7 +4176,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-froid-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Les radiateurs ne fonctionnaient plus."
             ],
@@ -4218,7 +4218,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-piste-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les organisateurs ont ajouté une marque au sol."
             ],
@@ -4245,7 +4245,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-piste-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le vent avait emporté une flèche."
             ],
@@ -4257,7 +4257,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-piste-q3",
-            "prompt": "De quel endroit la course est-elle partie ?",
+            "prompt": "De quel endroit est-ce que la course est partie ?",
             "answers": [
               "Près du banc vert."
             ],
@@ -4287,7 +4287,7 @@
         "questions": [
           {
             "id": "gram-ex-k4-curriculum-d-a2-digue-q1",
-            "prompt": "Quelle conséquence est introduite par « C’est pourquoi » ?",
+            "prompt": "Quelle conséquence vient après « C’est pourquoi » ?",
             "answers": [
               "Les cyclistes ont contourné le parc."
             ],
@@ -4314,7 +4314,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-digue-q2",
-            "prompt": "Quel fait est présenté au début du deuxième paragraphe ?",
+            "prompt": "Que se passe-t-il au début du deuxième paragraphe ?",
             "answers": [
               "Le chemin de la digue était barré."
             ],
@@ -4326,7 +4326,7 @@
           },
           {
             "id": "gram-ex-k4-curriculum-d-a2-digue-q3",
-            "prompt": "Quelle règle s’applique aux chiens près du lac ?",
+            "prompt": "Quelle est la règle pour les chiens près du lac ?",
             "answers": [
               "Ils doivent être tenus en laisse."
             ],
@@ -4362,7 +4362,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -4376,7 +4376,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause sous le préau.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La cour était inondée. Donc, les élèves ont pris leur pause sous le préau."
         ],
@@ -4408,7 +4408,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La ligne de tram était coupée. Les voyageurs ont pris la navette.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La ligne de tram était coupée. Alors, les voyageurs ont pris la navette."
         ],
@@ -4440,7 +4440,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le bouton était trop haut. Les visiteurs ont demandé de l’aide.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le bouton était si haut que les visiteurs ont demandé de l’aide."
         ],
@@ -4472,7 +4472,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le village a prêté une place de stationnement. Le bibliobus s’est arrêté au hameau.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le village a prêté une place de stationnement. Donc, le bibliobus s’est arrêté au hameau."
         ],
@@ -4504,7 +4504,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une fuite a mouillé le plafond. La bibliothécaire a fermé la réserve.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Une fuite a mouillé le plafond. Alors, la bibliothécaire a fermé la réserve."
         ],
@@ -4536,7 +4536,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La passerelle était fermée. Les familles ont suivi le sentier du bois.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La passerelle était fermée. C’est pourquoi les familles ont suivi le sentier du bois."
         ],
@@ -4568,7 +4568,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le public du fond entendait mal. Le technicien a déplacé un haut-parleur.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le public du fond entendait mal. Donc, le technicien a déplacé un haut-parleur."
         ],
@@ -4600,7 +4600,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le guichet fermait à seize heures. Plusieurs élèves ont dû revenir mardi.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le guichet fermait si tôt que plusieurs élèves ont dû revenir mardi."
         ],
@@ -4632,7 +4632,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les sacs étaient presque identiques. Les moniteurs ont confondu deux affaires.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les sacs étaient presque identiques. C’est pourquoi les moniteurs ont confondu deux affaires."
         ],
@@ -4664,7 +4664,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des taches sont apparues près de la fresque. Le musée a déplacé un stand.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Des taches sont apparues près de la fresque. Donc, le musée a déplacé un stand."
         ],
@@ -4696,7 +4696,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le texte était trop petit. Des voyageurs ont demandé l’heure au guichet.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le texte était si petit que des voyageurs ont demandé l’heure au guichet."
         ],
@@ -4728,7 +4728,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le musée a reçu une liste d’inventaire. Les bénévoles ont identifié les objets.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le musée a reçu une liste d’inventaire. C’est pourquoi les bénévoles ont identifié les objets."
         ],
@@ -4760,7 +4760,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le terrain était détrempé. Le club a déplacé les matchs au gymnase.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le terrain était détrempé. Donc, le club a déplacé les matchs au gymnase."
         ],
@@ -4792,7 +4792,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le soleil chauffait les bancs. Le groupe a mangé sous les arbres.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le soleil chauffait les bancs. Alors, le groupe a mangé sous les arbres."
         ],
@@ -4824,7 +4824,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’ascenseur était en panne. La directrice a ouvert l’entrée de la cour.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "L’ascenseur était en panne. C’est pourquoi la directrice a ouvert l’entrée de la cour."
         ],
@@ -4856,7 +4856,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La bibliothèque fermait avant le retour du car. Le personnel a décalé la date de retour.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La bibliothèque fermait avant le retour du car. Donc, le personnel a décalé la date de retour."
         ],
@@ -4888,7 +4888,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les gilets étaient trop grands. Les enfants ont emprunté ceux d’un autre groupe.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les gilets étaient si grands que les enfants ont emprunté ceux d’un autre groupe."
         ],
@@ -4920,7 +4920,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’entraîneuse a déplacé l’échauffement.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. C’est pourquoi l’entraîneuse a déplacé l’échauffement."
         ],
@@ -4952,7 +4952,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le vent avait emporté une flèche. Les organisateurs ont ajouté une marque au sol.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le vent avait emporté une flèche. Donc, les organisateurs ont ajouté une marque au sol."
         ],
@@ -4984,7 +4984,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chemin de la digue était barré. Les cyclistes ont contourné le parc.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le chemin de la digue était barré. Alors, les cyclistes ont contourné le parc."
         ],
@@ -5016,7 +5016,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La conduite devait être changée. Les techniciens ont coupé l’eau.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La conduite devait être changée. C’est pourquoi les techniciens ont coupé l’eau."
         ],
@@ -5048,7 +5048,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le réparateur a donné dix pinces. L’atelier a accueilli deux groupes à la fois.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le réparateur a donné dix pinces. Donc, l’atelier a accueilli deux groupes à la fois."
         ],
@@ -5080,7 +5080,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "De nombreux visiteurs sont arrivés en même temps. Les bénévoles ont ouvert une deuxième caisse.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "De nombreux visiteurs sont arrivés en même temps. Alors, les bénévoles ont ouvert une deuxième caisse."
         ],
@@ -5112,7 +5112,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le téléphone de la guide était déchargé. La guide a imprimé les adresses.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le téléphone de la guide était déchargé. C’est pourquoi la guide a imprimé les adresses."
         ],
@@ -5144,7 +5144,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le camion était trop haut. Les livreuses ont déposé le colis dans la cour.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le camion était si haut que les livreuses ont déposé le colis dans la cour."
         ],
@@ -5176,7 +5176,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le soleil avait séché le sol. Les élèves ont rempli deux arrosoirs.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le soleil avait séché le sol. Alors, les élèves ont rempli deux arrosoirs."
         ],
@@ -5208,7 +5208,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles avaient préparé la liste en avance. L’accueil a distribué les badges avant neuf heures.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les bénévoles avaient préparé la liste en avance. C’est pourquoi l’accueil a distribué les badges avant neuf heures."
         ],
@@ -5240,7 +5240,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une élève ne mangeait pas d’œufs. La cantine a préparé une autre entrée.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Une élève ne mangeait pas d’œufs. Donc, la cantine a préparé une autre entrée."
         ],
@@ -5272,7 +5272,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle du haut était difficile à trouver. Les visiteurs ont demandé leur chemin.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La salle du haut était si difficile à trouver que les visiteurs ont demandé leur chemin."
         ],
@@ -5304,7 +5304,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La tempête avait fait tomber des branches. Les marcheurs ont pris un autre chemin.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La tempête avait fait tomber des branches. C’est pourquoi les marcheurs ont pris un autre chemin."
         ],
@@ -5336,7 +5336,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont attendu sous l’abri.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La lampe du bord ne fonctionnait plus. Donc, les voyageurs ont attendu sous l’abri."
         ],
@@ -5368,7 +5368,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un escalier bloquait le passage vers la scène. L’équipe a inventé un autre trajet.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Un escalier bloquait le passage vers la scène. Alors, l’équipe a inventé un autre trajet."
         ],
@@ -5400,7 +5400,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. La responsable a organisé un bref échange.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Plusieurs personnes n’avaient pas reçu le planning. C’est pourquoi la responsable a organisé un bref échange."
         ],
@@ -5432,7 +5432,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La pluie a mouillé les serviettes. Les agents les ont étendues dans la salle chauffée.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La pluie a mouillé les serviettes. Donc, les agents les ont étendues dans la salle chauffée."
         ],
@@ -5464,7 +5464,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le bureau avait reçu des messages en double. Le secrétariat a vérifié les inscriptions.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le bureau avait reçu des messages en double. Alors, le secrétariat a vérifié les inscriptions."
         ],
@@ -5496,7 +5496,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont demandé un chariot.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les caisses étaient si lourdes que les apprentis ont demandé un chariot."
         ],
@@ -5528,7 +5528,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La porte du petit local était étroite. Les employés ont démonté une armoire.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La porte du petit local était si étroite que les employés ont démonté une armoire."
         ],
@@ -5560,7 +5560,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le fichier était dans un format inconnu. Le technicien a préparé une nouvelle copie.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le fichier était dans un format inconnu. Alors, le technicien a préparé une nouvelle copie."
         ],
@@ -5592,7 +5592,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le corridor prenait l’humidité. Les élèves ont retiré leur affiche.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le corridor prenait l’humidité. C’est pourquoi les élèves ont retiré leur affiche."
         ],
@@ -5624,7 +5624,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a déplacé les paniers.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les fruits étaient restés en plein soleil. Donc, la vendeuse a déplacé les paniers."
         ],
@@ -5656,7 +5656,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La rue était trop étroite pour le camion. Le personnel a ramassé les sacs un jour plus tard.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La rue était si étroite que le personnel a ramassé les sacs un jour plus tard."
         ],
@@ -5688,7 +5688,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La borne ne lisait plus les billets. Le personnel a ouvert le guichet.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La borne ne lisait plus les billets. C’est pourquoi le personnel a ouvert le guichet."
         ],
@@ -5720,7 +5720,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a utilisé un clavier prêté.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le clavier de l’élève ne marchait plus. Donc, l’élève a utilisé un clavier prêté."
         ],
@@ -5752,7 +5752,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le vent faisait tomber les gobelets. Le serveur a fermé la terrasse.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le vent faisait tomber les gobelets. Alors, le serveur a fermé la terrasse."
         ],
@@ -5784,7 +5784,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. Elle a pris une paire sèche au dépôt.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les gants d’une apprentie avaient pris l’eau. C’est pourquoi elle a pris une paire sèche au dépôt."
         ],
@@ -5816,7 +5816,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La boutique avait reçu beaucoup de clients. La responsable a ouvert une autre caisse.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La boutique avait reçu beaucoup de clients. Donc, la responsable a ouvert une autre caisse."
         ],
@@ -5848,7 +5848,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a reçu une boîte de graines étiquetée. Les enfants ont reconnu chaque plante.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le groupe a reçu une boîte de graines étiquetée. Alors, les enfants ont reconnu chaque plante."
         ],
@@ -5880,7 +5880,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle était trop petite. Le club a changé de salle.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La salle était si petite que le club a changé de salle."
         ],
@@ -5912,7 +5912,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chiot avait peur du bruit. Une bénévole l’a déplacé dans un coin calme.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le chiot avait peur du bruit. Donc, une bénévole l’a déplacé dans un coin calme."
         ],
@@ -5944,7 +5944,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le quai principal était en travaux. Les trains sont partis du quai quatre.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le quai principal était en travaux. Alors, les trains sont partis du quai quatre."
         ],
@@ -5976,7 +5976,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont demandé où commençait le parcours.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. C’est pourquoi des visiteurs ont demandé où commençait le parcours."
         ],
@@ -6008,7 +6008,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bandes magnétiques se détérioraient. Le musée a limité les écoutes des originaux.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les bandes magnétiques se détérioraient. Donc, le musée a limité les écoutes des originaux."
         ],
@@ -6040,7 +6040,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des sacs gênaient le passage. Le personnel a demandé aux élèves de ranger leurs sacs.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Des sacs gênaient le passage. Alors, le personnel a demandé aux élèves de ranger leurs sacs."
         ],
@@ -6072,7 +6072,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le soleil desséchait la terre en surface. Les bacs ont été déplacés près du mur.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le soleil desséchait la terre en surface. C’est pourquoi les bacs ont été déplacés près du mur."
         ],
@@ -6104,7 +6104,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le micro du guichet était en panne. Les visiteurs ont attendu leur tour près du bureau.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le micro du guichet était en panne. Donc, les visiteurs ont attendu leur tour près du bureau."
         ],
@@ -6136,7 +6136,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les machines faisaient trop de bruit. Le groupe a quitté le hall principal.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Les machines faisaient trop de bruit. Alors, le groupe a quitté le hall principal."
         ],
@@ -6168,7 +6168,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le réseau de l’école était inaccessible. La classe a reçu une version papier.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le réseau de l’école était inaccessible. C’est pourquoi la classe a reçu une version papier."
         ],
@@ -6200,7 +6200,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le prix était affiché seulement par kilo. Plusieurs clients ont demandé combien coûtait une seule pêche.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Le prix était affiché seulement par kilo. Donc, plusieurs clients ont demandé combien coûtait une seule pêche."
         ],
@@ -6232,7 +6232,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La marche du quai était trop haute. L’équipage a aidé les voyageurs à descendre.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "La marche du quai était trop haute. Alors, l’équipage a aidé les voyageurs à descendre."
         ],
@@ -6264,7 +6264,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs numéros avaient pris l’eau. Les élèves ont choisi un autre endroit pour les journaux.",
-        "task": "Indiquez dans un court message la situation de départ puis sa conséquence.",
+        "task": "Écrivez un message court. Décrivez la situation de départ. Dites ce qui en découle.",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. C’est pourquoi les élèves ont choisi un autre endroit pour les journaux."
         ],

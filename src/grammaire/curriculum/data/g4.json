@@ -21,7 +21,7 @@
     ],
     "instructions": {
       "choice": "Choisissez la quantité imposée avec un produit non désigné à l’avance.",
-      "gap": "Écrivez le groupe de quantité imposé, avec de/d’ si nécessaire."
+      "gap": "Écrivez le groupe de quantité imposé, avec de/d’ si besoin."
     },
     "units": [
       {
@@ -3821,7 +3821,7 @@
       "scenario-set"
     ],
     "instructions": {
-      "scenario-set": "Jouez la commande ou l’information de quantité et répondez à la relance."
+      "scenario-set": "Jouez la commande ou l’information de quantité et répondez à la question suivante."
     },
     "units": [
       {
@@ -3858,9 +3858,9 @@
             "text": "Que désirez-vous au marché ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Quel poids souhaitez-vous ?"
+          "Quel poids voulez-vous ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3913,7 +3913,7 @@
             "text": "Que prenez-vous pour la sortie ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel contenant voulez-vous ?"
         ],
@@ -3968,7 +3968,7 @@
             "text": "Que voulez-vous pour vos réserves ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -4023,7 +4023,7 @@
             "text": "Quelle quantité de lait vous faut-il ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel volume ?"
         ],
@@ -4078,7 +4078,7 @@
             "text": "Quelle quantité de sucre voulez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Une grande quantité ?"
         ],
@@ -4133,9 +4133,9 @@
             "text": "Avez-vous ce qu’il faut pour le groupe ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Le pain suffit-il ?"
+          "Est-ce que Le pain suffit ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4188,9 +4188,9 @@
             "text": "Quel est le problème dans la recette ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité vous convient-elle ?"
+          "Est-ce que La quantité vous convient ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4243,7 +4243,7 @@
             "text": "Que souhaitez-vous boire ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel récipient ?"
         ],
@@ -4298,7 +4298,7 @@
             "text": "Quelle quantité d’huile ajoutez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle mesure utilisez-vous ?"
         ],
@@ -4353,7 +4353,7 @@
             "text": "Quelle portion souhaitez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un fromage entier ?"
         ],
@@ -4408,7 +4408,7 @@
             "text": "Que faut-il pour le goûter ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Combien de pots ?"
         ],
@@ -4463,7 +4463,7 @@
             "text": "Que voulez-vous pour le repas ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel poids ?"
         ],
@@ -4518,7 +4518,7 @@
             "text": "Que souhaitez-vous à table ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un verre ou une bouteille ?"
         ],
@@ -4573,7 +4573,7 @@
             "text": "Que commandez-vous pour l’atelier ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -4628,7 +4628,7 @@
             "text": "Quelle quantité mettez-vous sur le pain ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Une grande quantité ?"
         ],
@@ -4683,9 +4683,9 @@
             "text": "Que reste-t-il dans la théière ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité est-elle petite ?"
+          "Est-ce que La quantité est petite ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4738,7 +4738,7 @@
             "text": "Combien de pommes prenez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Donnez-vous un poids ?"
         ],
@@ -4793,7 +4793,7 @@
             "text": "Combien d’œufs faut-il ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle activité ?"
         ],
@@ -4848,7 +4848,7 @@
             "text": "Quel produit demandez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -4903,7 +4903,7 @@
             "text": "Que désirez-vous en entrée ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel récipient ?"
         ],
@@ -4958,7 +4958,7 @@
             "text": "Qu’ajoutez-vous à la boisson ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle mesure ?"
         ],
@@ -5013,7 +5013,7 @@
             "text": "Que servez-vous au groupe ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel récipient ?"
         ],
@@ -5068,7 +5068,7 @@
             "text": "Que prenez-vous au marché ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -5123,7 +5123,7 @@
             "text": "Quelle quantité préparez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour qui ?"
         ],
@@ -5178,7 +5178,7 @@
             "text": "Que faut-il ajouter à la commande ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -5233,9 +5233,9 @@
             "text": "Avez-vous ce qu’il faut pour la sortie ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "L’eau suffit-elle ?"
+          "Est-ce que L’eau suffit ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5288,7 +5288,7 @@
             "text": "Que reste-t-il dans le récipient ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Une grande quantité ?"
         ],
@@ -5343,9 +5343,9 @@
             "text": "Quel est le problème ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité est-elle souhaitée ?"
+          "Est-ce que La quantité est souhaitée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5398,9 +5398,9 @@
             "text": "Combien de bananes prenez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Faut-il donner un poids ?"
+          "Est-ce qu’il faut donner un poids ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5453,7 +5453,7 @@
             "text": "Combien de yaourts faut-il ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour combien de personnes ?"
         ],
@@ -5508,7 +5508,7 @@
             "text": "Quelle portion de pain souhaitez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un pain entier ?"
         ],
@@ -5563,7 +5563,7 @@
             "text": "Quel chocolat prenez-vous pour le dessert ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Sous quel conditionnement ?"
         ],
@@ -5618,7 +5618,7 @@
             "text": "Quelle quantité souhaitez-vous au comptoir ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle masse ?"
         ],
@@ -5673,7 +5673,7 @@
             "text": "Quelle quantité la recette demande-t-elle ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel poids ?"
         ],
@@ -5728,7 +5728,7 @@
             "text": "Quel produit achetez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel poids ?"
         ],
@@ -5783,7 +5783,7 @@
             "text": "Quel volume faut-il pour le groupe ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un ou deux litres ?"
         ],
@@ -5838,7 +5838,7 @@
             "text": "Quel volume ajoutez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle unité utilisez-vous ?"
         ],
@@ -5893,7 +5893,7 @@
             "text": "Quelle quantité de compote servez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Combien de cuillères ?"
         ],
@@ -5948,7 +5948,7 @@
             "text": "Quelle quantité utilisez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "De quel produit ?"
         ],
@@ -6003,9 +6003,9 @@
             "text": "Y en a-t-il pour toutes les tartines ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité suffit-elle ?"
+          "Est-ce que La quantité suffit ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6058,7 +6058,7 @@
             "text": "Que préparez-vous pour le dessert ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Combien de bols ?"
         ],
@@ -6113,7 +6113,7 @@
             "text": "Quelle préparation apportez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel récipient ?"
         ],
@@ -6168,9 +6168,9 @@
             "text": "Qu’ajoutez-vous à la préparation ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Les tomates sont-elles entières ?"
+          "Est-ce que Les tomates sont entières ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6223,7 +6223,7 @@
             "text": "Quel produit prenez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel conditionnement ?"
         ],
@@ -6278,7 +6278,7 @@
             "text": "Quelle boisson souhaitez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel récipient ?"
         ],
@@ -6333,7 +6333,7 @@
             "text": "Quelle portion de citron souhaitez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un citron entier ?"
         ],
@@ -6388,7 +6388,7 @@
             "text": "Que reste-t-il pour l’atelier ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Une grande quantité ?"
         ],
@@ -6443,7 +6443,7 @@
             "text": "Le riz suffit-il pour le repas ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour qui ?"
         ],
@@ -6498,9 +6498,9 @@
             "text": "Quel est le problème de quantité ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La recette en demandait-elle autant ?"
+          "Est-ce que La recette en demandait autant ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6553,7 +6553,7 @@
             "text": "Combien de poires prenez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle unité de comptage ?"
         ],
@@ -8221,7 +8221,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez la quantité donnée puis répondez à votre partenaire."
+      "open-oral": "Exprimez la quantité donnée.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -8238,7 +8238,7 @@
           "Je voudrais un kilo de pommes.\nUn kilo de pommes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids souhaitez-vous ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids souhaitez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8270,7 +8270,7 @@
           "Je voudrais une bouteille d’eau.\nUne bouteille."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel contenant voulez-vous ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel contenant voulez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8302,7 +8302,7 @@
           "J’achète un paquet de riz.\nUn paquet."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8334,7 +8334,7 @@
           "Il me faut un litre de lait.\nUn litre."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel volume ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel volume ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8366,7 +8366,7 @@
           "Je voudrais un peu de sucre.\nNon, une petite quantité."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8398,7 +8398,7 @@
           "Nous avons assez de pain.\nOui, il suffit pour le groupe."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Le pain suffit-il ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Le pain suffit-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8430,7 +8430,7 @@
           "Il y a trop de sel.\nNon, il y en a plus que souhaité."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « La quantité vous convient-elle ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « La quantité vous convient-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8462,7 +8462,7 @@
           "Je voudrais une tasse de café.\nUne tasse."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel récipient ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel récipient ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8494,7 +8494,7 @@
           "J’ajoute une cuillère d’huile.\nUne cuillère."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quelle mesure utilisez-vous ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quelle mesure utilisez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8526,7 +8526,7 @@
           "Je voudrais un morceau de fromage.\nNon, un morceau."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Un fromage entier ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Un fromage entier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8558,7 +8558,7 @@
           "J’achète un pot de confiture.\nUn pot."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Combien de pots ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Combien de pots ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8590,7 +8590,7 @@
           "Je voudrais deux kilos de tomates.\nDeux kilos."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8622,7 +8622,7 @@
           "Je voudrais un verre d’eau.\nUn verre."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Un verre ou une bouteille ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Un verre ou une bouteille ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8654,7 +8654,7 @@
           "Nous commandons un sac de farine.\nUn sac."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8686,7 +8686,7 @@
           "Je mets un peu de beurre sur le pain.\nNon, une petite quantité."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8718,7 +8718,7 @@
           "Il reste beaucoup de thé.\nNon, elle est importante."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « La quantité est-elle petite ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « La quantité est-elle petite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8750,7 +8750,7 @@
           "Je prends trois pommes.\nNon, je compte trois pommes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Donnez-vous un poids ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Donnez-vous un poids ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8782,7 +8782,7 @@
           "Il me faut quatre œufs.\nPour la recette."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Pour quelle activité ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Pour quelle activité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8814,7 +8814,7 @@
           "Je voudrais un sachet de carottes.\nUn sachet."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8846,7 +8846,7 @@
           "Je voudrais un bol de soupe.\nDans un bol."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8878,7 +8878,7 @@
           "J’ajoute une cuillère de miel.\nUne cuillère."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quelle mesure ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quelle mesure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8910,7 +8910,7 @@
           "Je sers une carafe de jus.\nDans une carafe."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8942,7 +8942,7 @@
           "J’achète un filet d’oranges.\nUn filet."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8974,7 +8974,7 @@
           "Nous préparons beaucoup de riz.\nPour le groupe du repas."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Pour qui ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Pour qui ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9006,7 +9006,7 @@
           "Je commande une boîte de sucre.\nUne boîte."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9038,7 +9038,7 @@
           "Nous avons assez d’eau.\nOui, la quantité suffit."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « L’eau suffit-elle ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « L’eau suffit-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9070,7 +9070,7 @@
           "Il reste un peu de café.\nNon, une petite quantité."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9102,7 +9102,7 @@
           "Il y a trop d’huile dans la préparation.\nNon, elle est trop importante."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « La quantité est-elle souhaitée ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « La quantité est-elle souhaitée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9134,7 +9134,7 @@
           "Je prends deux bananes.\nNon, je compte deux bananes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Faut-il donner un poids ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Faut-il donner un poids ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9166,7 +9166,7 @@
           "Il me faut six yaourts.\nPour six personnes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Pour combien de personnes ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Pour combien de personnes ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9198,7 +9198,7 @@
           "Je voudrais une tranche de pain.\nNon, une tranche."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Un pain entier ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Un pain entier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9230,7 +9230,7 @@
           "J’achète une tablette de chocolat.\nUne tablette."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Sous quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Sous quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9262,7 +9262,7 @@
           "Je voudrais cent grammes de fromage.\nCent grammes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quelle masse ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quelle masse ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9294,7 +9294,7 @@
           "Il me faut cinq cents grammes de viande.\nCinq cents grammes."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9326,7 +9326,7 @@
           "J’achète un kilo de farine.\nUn kilo."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel poids ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9358,7 +9358,7 @@
           "Il nous faut deux litres de lait.\nDeux litres."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Un ou deux litres ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Un ou deux litres ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9390,7 +9390,7 @@
           "J’ajoute un demi-litre d’eau.\nLe litre, avec un demi-litre."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quelle unité utilisez-vous ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quelle unité utilisez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9422,7 +9422,7 @@
           "Je sers deux cuillères de compote.\nDeux cuillères."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Combien de cuillères ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Combien de cuillères ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9454,7 +9454,7 @@
           "J’utilise un peu de vinaigre.\nDu vinaigre."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « De quel produit ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « De quel produit ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9486,7 +9486,7 @@
           "Nous avons assez de confiture.\nOui, elle suffit."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « La quantité suffit-elle ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « La quantité suffit-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9518,7 +9518,7 @@
           "Je prépare deux bols de fruits coupés.\nDeux bols."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Combien de bols ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Combien de bols ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9550,7 +9550,7 @@
           "Je prépare un saladier de salade.\nDans un saladier."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9582,7 +9582,7 @@
           "J’ajoute un peu de tomates coupées.\nNon, elles sont coupées."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Les tomates sont-elles entières ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Les tomates sont-elles entières ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9614,7 +9614,7 @@
           "J’achète une bouteille d’huile.\nUne bouteille."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quel conditionnement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9646,7 +9646,7 @@
           "Je voudrais une tasse de thé.\nDans une tasse."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Dans quel récipient ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9678,7 +9678,7 @@
           "Je voudrais une tranche de citron.\nNon, une tranche."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Un citron entier ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Un citron entier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9710,7 +9710,7 @@
           "Nous avons beaucoup d’eau.\nOui, une grande quantité."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Une grande quantité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9742,7 +9742,7 @@
           "Il y a assez de riz.\nPour toutes les personnes attendues."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Pour qui ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Pour qui ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9774,7 +9774,7 @@
           "Il y a trop de beurre.\nNon, elle en demandait moins."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « La recette en demandait-elle autant ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « La recette en demandait-elle autant ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9806,7 +9806,7 @@
           "Je prends cinq poires.\nLe fruit : cinq poires."
         ],
         "mode": "oral",
-        "task": "Exprimez la quantité donnée. Partenaire : « Quelle unité de comptage ? » Répondez puis échangez les rôles.",
+        "task": "Exprimez la quantité donnée. Partenaire : « Quelle unité de comptage ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9865,7 +9865,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-kilo-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Des pommes."
             ],
@@ -9891,7 +9891,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-kilo-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un kilo de"
             ],
@@ -9917,7 +9917,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-kilo-q3",
-            "prompt": "Quand le dîner est-il prévu ?",
+            "prompt": "Quand est-ce que le dîner est prévu ?",
             "answers": [
               "Ce soir."
             ],
@@ -9946,7 +9946,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-eau-bouteille-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De l’eau."
             ],
@@ -9972,7 +9972,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-eau-bouteille-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "une bouteille d’"
             ],
@@ -10027,7 +10027,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-riz-paquet-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du riz."
             ],
@@ -10053,7 +10053,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-riz-paquet-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un paquet de"
             ],
@@ -10108,7 +10108,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-lait-litre-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du lait."
             ],
@@ -10134,7 +10134,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-lait-litre-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un litre de"
             ],
@@ -10189,7 +10189,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-sucre-peu-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du sucre."
             ],
@@ -10215,7 +10215,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-sucre-peu-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un peu de"
             ],
@@ -10270,7 +10270,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-pain-assez-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du pain."
             ],
@@ -10296,7 +10296,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-pain-assez-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "assez de"
             ],
@@ -10351,7 +10351,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-sel-trop-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du sel."
             ],
@@ -10377,7 +10377,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-sel-trop-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "trop de"
             ],
@@ -10432,7 +10432,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-cafe-tasse-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du café."
             ],
@@ -10458,7 +10458,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-cafe-tasse-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "une tasse de"
             ],
@@ -10484,7 +10484,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-cafe-tasse-q3",
-            "prompt": "À quel moment la personne commande-t-elle ?",
+            "prompt": "À quel moment est-ce que la personne commande ?",
             "answers": [
               "Pendant sa pause."
             ],
@@ -10513,7 +10513,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-huile-cuillere-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De l’huile."
             ],
@@ -10539,7 +10539,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-huile-cuillere-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "une cuillère d’"
             ],
@@ -10594,7 +10594,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-fromage-morceau-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du fromage."
             ],
@@ -10620,7 +10620,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-fromage-morceau-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un morceau de"
             ],
@@ -10646,7 +10646,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-fromage-morceau-q3",
-            "prompt": "Quand le fromage est-il prévu ?",
+            "prompt": "Quand est-ce que le fromage est prévu ?",
             "answers": [
               "Après le plat."
             ],
@@ -10675,7 +10675,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-confiture-pot-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De la confiture."
             ],
@@ -10701,7 +10701,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-confiture-pot-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un pot de"
             ],
@@ -10727,7 +10727,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-confiture-pot-q3",
-            "prompt": "Quand le goûter est-il organisé ?",
+            "prompt": "Quand est-ce que le goûter est organisé ?",
             "answers": [
               "Demain."
             ],
@@ -10756,7 +10756,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-tomates-deux-kilos-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Des tomates."
             ],
@@ -10782,7 +10782,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-tomates-deux-kilos-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "deux kilos de"
             ],
@@ -10837,7 +10837,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-eau-verre-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De l’eau."
             ],
@@ -10863,7 +10863,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-eau-verre-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un verre d’"
             ],
@@ -10918,7 +10918,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-farine-sac-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De la farine."
             ],
@@ -10944,7 +10944,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-farine-sac-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un sac de"
             ],
@@ -10999,7 +10999,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-beurre-peu-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du beurre."
             ],
@@ -11025,7 +11025,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-beurre-peu-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un peu de"
             ],
@@ -11051,7 +11051,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-beurre-peu-q3",
-            "prompt": "Pour quel repas la tartine est-elle préparée ?",
+            "prompt": "Pour quel repas est-ce que la tartine est préparée ?",
             "answers": [
               "Pour le petit-déjeuner."
             ],
@@ -11080,7 +11080,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-the-beaucoup-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Du thé."
             ],
@@ -11106,7 +11106,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-the-beaucoup-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "beaucoup de"
             ],
@@ -11132,7 +11132,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-the-beaucoup-q3",
-            "prompt": "Pour qui la théière est-elle prête ?",
+            "prompt": "Pour qui est-ce que la théière est prête ?",
             "answers": [
               "Pour les visiteurs."
             ],
@@ -11161,7 +11161,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-trois-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Des pommes."
             ],
@@ -11187,7 +11187,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-trois-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "trois"
             ],
@@ -11213,7 +11213,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-pommes-trois-q3",
-            "prompt": "Où les fruits doivent-ils être mis ?",
+            "prompt": "Où est-ce que les fruits doivent être mis ?",
             "answers": [
               "Dans un sac."
             ],
@@ -11242,7 +11242,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-oeufs-quatre-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Des œufs."
             ],
@@ -11268,7 +11268,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-oeufs-quatre-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "quatre"
             ],
@@ -11323,7 +11323,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-carottes-sachet-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "Des carottes."
             ],
@@ -11349,7 +11349,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-carottes-sachet-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un sachet de"
             ],
@@ -11404,7 +11404,7 @@
         "questions": [
           {
             "id": "gram-ex-g4-communication-ce-quantite-soupe-bol-q1",
-            "prompt": "De quel produit parle cet échange ?",
+            "prompt": "De quel produit parlent les personnes ?",
             "answers": [
               "De la soupe."
             ],
@@ -11430,7 +11430,7 @@
           },
           {
             "id": "gram-ex-g4-communication-ce-quantite-soupe-bol-q2",
-            "prompt": "Quelle expression de quantité est utilisée ?",
+            "prompt": "Quels mots indiquent la quantité ?",
             "answers": [
               "un bol de"
             ],

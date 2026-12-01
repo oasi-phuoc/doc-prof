@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte la forme demandée, le sujet et le repère de chaque situation.",
-      "gap": "Complétez avec le groupe verbal entier, selon la forme demandée et le verbe indiqué."
+      "choice": "Lisez la situation. Regardez le sujet et le repère de temps. Choisissez le groupe verbal dans la forme demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal dans la forme demandée."
     },
     "units": [
       {
@@ -1596,7 +1596,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez les faits avec la construction demandée puis répondez à la relance."
+      "open-oral": "Présentez les faits avec la construction demandée. Répondez à la question suivante."
     },
     "units": [
       {
@@ -1610,7 +1610,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a fermé la porte il y a un instant. Elle est à la maison.\nFaits : J’ai fermé la porte il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où êtes-vous ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où êtes-vous ? »",
         "answers": [
           "Je viens de fermer la porte.\nRéponse à la relance : À la maison."
         ],
@@ -1642,7 +1642,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as ouvert la fenêtre à l’instant dans la classe.\nFaits : Tu as ouvert la fenêtre à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quelle pièce ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quelle pièce ? »",
         "answers": [
           "Tu viens d’ouvrir la fenêtre.\nRéponse à la relance : Dans la classe."
         ],
@@ -1674,7 +1674,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a terminé le livre il y a quelques secondes. Elle est à la bibliothèque.\nFaits : Elle a fini le livre il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où est-elle ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où est-elle ? »",
         "answers": [
           "Elle vient de finir le livre.\nRéponse à la relance : À la bibliothèque."
         ],
@@ -1706,7 +1706,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a reçu une lettre à l’instant, dans sa boîte aux lettres.\nFaits : Il a reçu une lettre à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où se trouvait la lettre ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où se trouvait la lettre ? »",
         "answers": [
           "Il vient de recevoir une lettre.\nRéponse à la relance : Dans sa boîte aux lettres."
         ],
@@ -1738,7 +1738,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a terminé son repas il y a un instant. Rôle : nous.\nFaits : Nous avons terminé le repas il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Le repas est-il fini ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Le repas est-il fini ? »",
         "answers": [
           "Nous venons de terminer le repas.\nRéponse à la relance : Oui, il est fini."
         ],
@@ -1770,7 +1770,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous êtes montés dans le bus à l’instant, à l’arrêt de l’école.\nFaits : Vous êtes montés dans le bus à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel arrêt ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel arrêt ? »",
         "answers": [
           "Vous venez de monter dans le bus.\nRéponse à la relance : À l’arrêt de l’école."
         ],
@@ -1802,7 +1802,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils sont arrivés à l’école il y a quelques secondes.\nFaits : Ils sont arrivés à l’école il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où sont-ils arrivés ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où sont-ils arrivés ? »",
         "answers": [
           "Ils viennent d’arriver à l’école.\nRéponse à la relance : À l’école."
         ],
@@ -1834,7 +1834,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont quitté le bureau à l’instant pour rentrer chez elles.\nFaits : Elles ont quitté le bureau à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi ont-elles quitté le bureau ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi ont-elles quitté le bureau ? »",
         "answers": [
           "Elles viennent de quitter le bureau.\nRéponse à la relance : Pour rentrer chez elles."
         ],
@@ -1866,7 +1866,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a acheté du pain il y a un instant à la boulangerie.\nFaits : J’ai acheté du pain il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel commerce ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel commerce ? »",
         "answers": [
           "Je viens d’acheter du pain.\nRéponse à la relance : À la boulangerie."
         ],
@@ -1898,7 +1898,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as rempli la bouteille d’eau à l’instant dans la cuisine.\nFaits : Tu as rempli la bouteille à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Avec quoi ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Avec quoi ? »",
         "answers": [
           "Tu viens de remplir la bouteille.\nRéponse à la relance : Avec de l’eau."
         ],
@@ -1930,7 +1930,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a envoyé le message il y a quelques secondes à son frère.\nFaits : Elle a envoyé le message il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À qui ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À qui ? »",
         "answers": [
           "Elle vient d’envoyer le message.\nRéponse à la relance : À son frère."
         ],
@@ -1962,7 +1962,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a trouvé la clé à l’instant sous la table.\nFaits : Il a trouvé la clé à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où était la clé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où était la clé ? »",
         "answers": [
           "Il vient de trouver la clé.\nRéponse à la relance : Sous la table."
         ],
@@ -1994,7 +1994,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Nous avons fini l’exercice à l’instant. Il portait sur les nombres.\nFaits : Nous avons fini l’exercice à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quel était le thème ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quel était le thème ? »",
         "answers": [
           "Nous venons de finir l’exercice.\nRéponse à la relance : Les nombres."
         ],
@@ -2026,7 +2026,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez écouté la chanson il y a quelques secondes en classe.\nFaits : Vous avez écouté la chanson il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où était le groupe ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où était le groupe ? »",
         "answers": [
           "Vous venez d’écouter la chanson.\nRéponse à la relance : En classe."
         ],
@@ -2058,7 +2058,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont nettoyé la table à l’instant après le déjeuner.\nFaits : Ils ont nettoyé la table à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Après quel repas ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Après quel repas ? »",
         "answers": [
           "Ils viennent de nettoyer la table.\nRéponse à la relance : Après le déjeuner."
         ],
@@ -2090,7 +2090,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont pris une photo du jardin il y a un instant.\nFaits : Elles ont pris une photo du jardin il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu est photographié ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu est photographié ? »",
         "answers": [
           "Elles viennent de prendre une photo du jardin.\nRéponse à la relance : Le jardin."
         ],
@@ -2122,7 +2122,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a écrit son nom à l’instant sur une feuille.\nFaits : J’ai écrit mon nom à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Sur quel support ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel support ? »",
         "answers": [
           "Je viens d’écrire mon nom.\nRéponse à la relance : Sur une feuille."
         ],
@@ -2154,7 +2154,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as appelé le médecin il y a quelques secondes pour un rendez-vous.\nFaits : Tu as appelé le médecin il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle raison ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle raison ? »",
         "answers": [
           "Tu viens d’appeler le médecin.\nRéponse à la relance : Pour un rendez-vous."
         ],
@@ -2186,7 +2186,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a lavé la tasse à l’instant dans la cuisine.\nFaits : Elle a lavé la tasse à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quel objet a-t-elle lavé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet a-t-elle lavé ? »",
         "answers": [
           "Elle vient de laver la tasse.\nRéponse à la relance : La tasse."
         ],
@@ -2218,7 +2218,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a regardé le film jusqu’au bout. Le film s’est terminé il y a un instant.\nFaits : Il a vu le film ; il s’est terminé il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « A-t-il vu la fin ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « A-t-il vu la fin ? »",
         "answers": [
           "Il vient de voir le film.\nRéponse à la relance : Oui, jusqu’au bout."
         ],
@@ -2250,7 +2250,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Notre inscription au cours de français est terminée depuis quelques secondes. Rôle : nous.\nFaits : Nous nous sommes inscrits au cours il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel cours ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel cours ? »",
         "answers": [
           "Nous venons de nous inscrire au cours.\nRéponse à la relance : Au cours de français."
         ],
@@ -2282,7 +2282,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez acheté le billet de train à l’instant au guichet.\nFaits : Vous avez acheté le billet à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quel moyen de transport ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quel moyen de transport ? »",
         "answers": [
           "Vous venez d’acheter le billet.\nRéponse à la relance : Le train."
         ],
@@ -2314,7 +2314,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont rangé les cartons à l’instant dans le garage.\nFaits : Ils ont rangé les cartons à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "answers": [
           "Ils viennent de ranger les cartons.\nRéponse à la relance : Dans le garage."
         ],
@@ -2346,7 +2346,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont répondu à la question il y a quelques secondes en classe.\nFaits : Elles ont répondu à la question il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où se déroule l’activité ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où se déroule l’activité ? »",
         "answers": [
           "Elles viennent de répondre à la question.\nRéponse à la relance : En classe."
         ],
@@ -2378,7 +2378,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a terminé le dessin d’une maison à l’instant.\nFaits : J’ai terminé le dessin à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Que représente le dessin ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Que représente le dessin ? »",
         "answers": [
           "Je viens de terminer le dessin.\nRéponse à la relance : Une maison."
         ],
@@ -2410,7 +2410,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as mis tes chaussures à l’instant pour sortir.\nFaits : Tu as mis tes chaussures à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi ? »",
         "answers": [
           "Tu viens de mettre tes chaussures.\nRéponse à la relance : Pour sortir."
         ],
@@ -2442,7 +2442,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a rangé la chambre il y a un instant avant l’arrivée des invités.\nFaits : Elle a rangé la chambre il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Avant quel événement ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Avant quel événement ? »",
         "answers": [
           "Elle vient de ranger la chambre.\nRéponse à la relance : L’arrivée des invités."
         ],
@@ -2474,7 +2474,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a réparé son vélo à l’instant dans l’atelier.\nFaits : Il a réparé son vélo à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "answers": [
           "Il vient de réparer son vélo.\nRéponse à la relance : Dans l’atelier."
         ],
@@ -2506,7 +2506,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Notre lecture des questions est terminée depuis quelques secondes. Rôle : nous.\nFaits : Nous avons lu les questions il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « La lecture est-elle terminée ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « La lecture est-elle terminée ? »",
         "answers": [
           "Nous venons de lire les questions.\nRéponse à la relance : Oui, elle est terminée."
         ],
@@ -2538,7 +2538,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez éteint l’ordinateur à l’instant après le travail.\nFaits : Vous avez éteint l’ordinateur à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel moment ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment ? »",
         "answers": [
           "Vous venez d’éteindre l’ordinateur.\nRéponse à la relance : Après le travail."
         ],
@@ -2570,7 +2570,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont cueilli les pommes il y a un instant dans le jardin.\nFaits : Ils ont cueilli les pommes il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où étaient les pommes ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où étaient les pommes ? »",
         "answers": [
           "Ils viennent de cueillir les pommes.\nRéponse à la relance : Dans le jardin."
         ],
@@ -2602,7 +2602,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont fini la course à l’instant au stade.\nFaits : Elles ont fini la course à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où se termine la course ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où se termine la course ? »",
         "answers": [
           "Elles viennent de finir la course.\nRéponse à la relance : Au stade."
         ],
@@ -2634,7 +2634,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle est entrée dans la salle il y a quelques secondes.\nFaits : Je suis entré dans la salle il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "answers": [
           "Je viens d’entrer dans la salle.\nRéponse à la relance : Dans la salle."
         ],
@@ -2666,7 +2666,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as cassé le verre à l’instant en faisant la vaisselle.\nFaits : Tu as cassé le verre à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pendant quelle activité ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pendant quelle activité ? »",
         "answers": [
           "Tu viens de casser le verre.\nRéponse à la relance : Pendant la vaisselle."
         ],
@@ -2698,7 +2698,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a posé son sac il y a un instant sur la chaise.\nFaits : Elle a posé son sac il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où est le sac ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où est le sac ? »",
         "answers": [
           "Elle vient de poser son sac.\nRéponse à la relance : Sur la chaise."
         ],
@@ -2730,7 +2730,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a reçu le colis à l’instant à la maison.\nFaits : Il a reçu le colis à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où l’a-t-il reçu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où l’a-t-il reçu ? »",
         "answers": [
           "Il vient de recevoir le colis.\nRéponse à la relance : À la maison."
         ],
@@ -2762,7 +2762,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le déjeuner du groupe s’est terminé il y a quelques secondes. Rôle : nous.\nFaits : Nous avons déjeuné ensemble il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Le groupe a-t-il mangé ensemble ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Le groupe a-t-il mangé ensemble ? »",
         "answers": [
           "Nous venons de déjeuner ensemble.\nRéponse à la relance : Oui, ensemble."
         ],
@@ -2794,7 +2794,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous êtes descendus du train à l’instant à la gare de Lyon.\nFaits : Vous êtes descendus du train à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quelle gare ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quelle gare ? »",
         "answers": [
           "Vous venez de descendre du train.\nRéponse à la relance : À la gare de Lyon."
         ],
@@ -2826,7 +2826,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont préparé les valises il y a un instant pour les vacances.\nFaits : Ils ont préparé les valises il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour quel événement ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel événement ? »",
         "answers": [
           "Ils viennent de préparer les valises.\nRéponse à la relance : Pour les vacances."
         ],
@@ -2858,7 +2858,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont arrosé les fleurs à l’instant sur le balcon.\nFaits : Elles ont arrosé les fleurs à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où sont les fleurs ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où sont les fleurs ? »",
         "answers": [
           "Elles viennent d’arroser les fleurs.\nRéponse à la relance : Sur le balcon."
         ],
@@ -2890,7 +2890,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle est rentrée à l’instant après le marché.\nFaits : Je suis rentré du marché à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « D’où arrivez-vous ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « D’où arrivez-vous ? »",
         "answers": [
           "Je viens de rentrer du marché.\nRéponse à la relance : Du marché."
         ],
@@ -2922,7 +2922,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as apporté l’assiette à l’instant sur la table.\nFaits : Tu as apporté l’assiette à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où est l’assiette ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où est l’assiette ? »",
         "answers": [
           "Tu viens d’apporter l’assiette.\nRéponse à la relance : Sur la table."
         ],
@@ -2954,7 +2954,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle s’est réveillée il y a quelques secondes après sa sieste.\nFaits : Elle s’est réveillée de sa sieste il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Après quel repos ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Après quel repos ? »",
         "answers": [
           "Elle vient de se réveiller de sa sieste.\nRéponse à la relance : Après sa sieste."
         ],
@@ -2986,7 +2986,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a rendu son devoir à l’instant à la professeure.\nFaits : Il a rendu son devoir à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À qui ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À qui ? »",
         "answers": [
           "Il vient de rendre son devoir.\nRéponse à la relance : À la professeure."
         ],
@@ -3018,7 +3018,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a rencontré la nouvelle voisine à l’instant dans l’escalier. Rôle : nous.\nFaits : Nous avons rencontré la nouvelle voisine à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où a eu lieu la rencontre ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où a eu lieu la rencontre ? »",
         "answers": [
           "Nous venons de rencontrer la nouvelle voisine.\nRéponse à la relance : Dans l’escalier."
         ],
@@ -3050,7 +3050,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez quitté le magasin il y a quelques secondes après vos achats.\nFaits : Vous êtes sortis du magasin il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Après quelle activité ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Après quelle activité ? »",
         "answers": [
           "Vous venez de sortir du magasin.\nRéponse à la relance : Après les achats."
         ],
@@ -3082,7 +3082,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont traversé la route à l’instant au passage piéton.\nFaits : Ils ont traversé la route à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel endroit ? »",
         "answers": [
           "Ils viennent de traverser la route.\nRéponse à la relance : Au passage piéton."
         ],
@@ -3114,7 +3114,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont emprunté les livres à l’instant à la bibliothèque.\nFaits : Elles ont emprunté les livres à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "answers": [
           "Elles viennent d’emprunter les livres.\nRéponse à la relance : À la bibliothèque."
         ],
@@ -3146,7 +3146,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a retrouvé son stylo il y a un instant dans sa poche.\nFaits : J’ai retrouvé mon stylo il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où était-il ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où était-il ? »",
         "answers": [
           "Je viens de retrouver mon stylo.\nRéponse à la relance : Dans ma poche."
         ],
@@ -3178,7 +3178,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as validé ton ticket il y a quelques secondes dans le tram.\nFaits : Tu as validé ton ticket il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel transport ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel transport ? »",
         "answers": [
           "Tu viens de valider ton ticket.\nRéponse à la relance : Dans le tram."
         ],
@@ -3222,8 +3222,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte la forme demandée, le sujet et le repère de chaque situation.",
-      "gap": "Complétez avec le groupe verbal entier, selon la forme demandée et le verbe indiqué."
+      "choice": "Lisez la situation. Regardez le sujet et le repère de temps. Choisissez le groupe verbal dans la forme demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal dans la forme demandée."
     },
     "units": [
       {
@@ -4798,7 +4798,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez les faits avec la construction demandée puis répondez à la relance."
+      "open-oral": "Présentez les faits avec la construction demandée. Répondez à la question suivante."
     },
     "units": [
       {
@@ -4812,7 +4812,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a terminé le rapport il y a un instant. Elle peut maintenant le transmettre.\nFaits : J’ai terminé le rapport il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Que peut-on faire maintenant ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Que peut-on faire maintenant ? »",
         "answers": [
           "Je viens de terminer le rapport.\nRéponse à la relance : Le transmettre."
         ],
@@ -4844,7 +4844,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as confirmé la réservation à l’instant pour deux personnes.\nFaits : Tu as confirmé la réservation à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour combien de personnes ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour combien de personnes ? »",
         "answers": [
           "Tu viens de confirmer la réservation.\nRéponse à la relance : Pour deux personnes."
         ],
@@ -4876,7 +4876,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a entendu l’annonce à l’instant dans la gare.\nFaits : Elle a entendu l’annonce à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où se trouve-t-elle ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où se trouve-t-elle ? »",
         "answers": [
           "Elle vient d’entendre l’annonce.\nRéponse à la relance : Dans la gare."
         ],
@@ -4908,7 +4908,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a reçu le programme il y a quelques secondes par courriel.\nFaits : Il a reçu le programme il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Par quel moyen ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Par quel moyen ? »",
         "answers": [
           "Il vient de recevoir le programme.\nRéponse à la relance : Par courriel."
         ],
@@ -4940,7 +4940,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a envoyé la demande à l’instant à la mairie. Rôle : nous.\nFaits : Nous avons envoyé la demande à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel service ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel service ? »",
         "answers": [
           "Nous venons d’envoyer la demande.\nRéponse à la relance : À la mairie."
         ],
@@ -4972,7 +4972,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez visité l’exposition il y a un instant. Vous êtes maintenant à la sortie du musée.\nFaits : Vous avez visité l’exposition il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où êtes-vous maintenant ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où êtes-vous maintenant ? »",
         "answers": [
           "Vous venez de visiter l’exposition.\nRéponse à la relance : À la sortie du musée."
         ],
@@ -5004,7 +5004,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont accepté l’invitation à l’instant pour le repas de samedi.\nFaits : Ils ont accepté l’invitation à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour quel jour ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel jour ? »",
         "answers": [
           "Ils viennent d’accepter l’invitation.\nRéponse à la relance : Pour samedi."
         ],
@@ -5036,7 +5036,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont payé la facture il y a quelques secondes à l’accueil.\nFaits : Elles ont payé la facture il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « À quel endroit ? »",
         "answers": [
           "Elles viennent de payer la facture.\nRéponse à la relance : À l’accueil."
         ],
@@ -5068,7 +5068,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle s’est inscrite à l’instant à l’atelier de peinture.\nFaits : Je me suis inscrit à l’atelier à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « De quel atelier s’agit-il ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « De quel atelier s’agit-il ? »",
         "answers": [
           "Je viens de m’inscrire à l’atelier.\nRéponse à la relance : De l’atelier de peinture."
         ],
@@ -5100,7 +5100,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as passé l’entretien il y a un instant dans le bureau de la directrice.\nFaits : Tu as passé l’entretien il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel bureau ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel bureau ? »",
         "answers": [
           "Tu viens de passer l’entretien.\nRéponse à la relance : Dans celui de la directrice."
         ],
@@ -5132,7 +5132,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a vérifié les horaires il y a quelques secondes sur le site de la gare.\nFaits : Elle a vérifié les horaires il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Sur quel site ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel site ? »",
         "answers": [
           "Elle vient de vérifier les horaires.\nRéponse à la relance : Sur le site de la gare."
         ],
@@ -5164,7 +5164,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a imprimé le formulaire à l’instant pour son inscription.\nFaits : Il a imprimé le formulaire à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle démarche ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle démarche ? »",
         "answers": [
           "Il vient d’imprimer le formulaire.\nRéponse à la relance : Pour son inscription."
         ],
@@ -5196,7 +5196,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a installé le matériel il y a un instant dans la salle de réunion. Rôle : nous.\nFaits : Nous avons installé le matériel il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quelle salle ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quelle salle ? »",
         "answers": [
           "Nous venons d’installer le matériel.\nRéponse à la relance : Dans la salle de réunion."
         ],
@@ -5228,7 +5228,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez noté l’adresse à l’instant sur votre carnet.\nFaits : Vous avez noté l’adresse à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Sur quel support ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel support ? »",
         "answers": [
           "Vous venez de noter l’adresse.\nRéponse à la relance : Sur votre carnet."
         ],
@@ -5260,7 +5260,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils ont téléchargé le plan à l’instant avant la promenade.\nFaits : Ils ont téléchargé le plan à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Avant quelle activité ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Avant quelle activité ? »",
         "answers": [
           "Ils viennent de télécharger le plan.\nRéponse à la relance : Avant la promenade."
         ],
@@ -5292,7 +5292,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont terminé la réunion il y a quelques secondes. La salle est maintenant libre.\nFaits : Elles ont terminé la réunion il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « La salle est-elle disponible ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « La salle est-elle disponible ? »",
         "answers": [
           "Elles viennent de terminer la réunion.\nRéponse à la relance : Oui, elle est libre."
         ],
@@ -5324,7 +5324,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La personne qui parle a rencontré sa nouvelle collègue à l’instant à l’accueil.\nFaits : J’ai rencontré ma nouvelle collègue à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où a eu lieu la rencontre ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où a eu lieu la rencontre ? »",
         "answers": [
           "Je viens de rencontrer ma nouvelle collègue.\nRéponse à la relance : À l’accueil."
         ],
@@ -5356,7 +5356,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Tu as manqué le bus il y a quelques secondes. Le prochain passe dans dix minutes.\nFaits : Tu as manqué le bus il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quand passe le prochain ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quand passe le prochain ? »",
         "answers": [
           "Tu viens de manquer le bus.\nRéponse à la relance : Dans dix minutes."
         ],
@@ -5388,7 +5388,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a trouvé une solution à l’instant pour réparer la lampe.\nFaits : Elle a trouvé une solution à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pour quel objet ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel objet ? »",
         "answers": [
           "Elle vient de trouver une solution.\nRéponse à la relance : Pour la lampe."
         ],
@@ -5420,7 +5420,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Il a franchi la ligne d’arrivée il y a quelques secondes au stade.\nFaits : Il a franchi la ligne d’arrivée il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "answers": [
           "Il vient de franchir la ligne d’arrivée.\nRéponse à la relance : Au stade."
         ],
@@ -5452,7 +5452,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a reçu la commande à l’instant au restaurant. Rôle : nous.\nFaits : Nous avons reçu la commande à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Dans quel établissement ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel établissement ? »",
         "answers": [
           "Nous venons de recevoir la commande.\nRéponse à la relance : Au restaurant."
         ],
@@ -5484,7 +5484,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Vous avez changé d’itinéraire il y a quelques secondes à cause des travaux.\nFaits : Vous avez changé d’itinéraire il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi ? »",
         "answers": [
           "Vous venez de changer d’itinéraire.\nRéponse à la relance : À cause des travaux."
         ],
@@ -5516,7 +5516,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ils se sont inscrits à l’instant au concours de dessin.\nFaits : Ils se sont inscrits au concours à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Quel est le thème du concours ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Quel est le thème du concours ? »",
         "answers": [
           "Ils viennent de s’inscrire au concours.\nRéponse à la relance : Le dessin."
         ],
@@ -5548,7 +5548,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elles ont quitté l’hôtel à l’instant pour aller à la gare.\nFaits : Elles ont quitté l’hôtel à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Où vont-elles ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Où vont-elles ? »",
         "answers": [
           "Elles viennent de quitter l’hôtel.\nRéponse à la relance : À la gare."
         ],
@@ -5580,7 +5580,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Notre groupe s’est mis d’accord il y a quelques secondes sur la date de sortie. Rôle : nous.\nFaits : Nous nous sommes mis d’accord il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète. Puis répondez à la relance : « Sur quel point ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.\nRépondez à la question suivante : « Sur quel point ? »",
         "answers": [
           "Nous venons de nous mettre d’accord.\nRéponse à la relance : Sur la date de sortie."
         ],
@@ -5612,7 +5612,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, la personne qui raconte a fini le rapport juste avant votre appel. Repère passé : votre appel.\nFaits : Hier, j’ai fini le rapport, puis, quelques secondes après, vous avez appelé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel événement sert de repère ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel événement sert de repère ? »",
         "answers": [
           "Je venais de terminer le rapport quand vous avez appelé.\nRéponse à la relance : Votre appel."
         ],
@@ -5644,7 +5644,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, tu as confirmé la réservation juste avant la fermeture du guichet.\nFaits : Hier, tu as confirmé la réservation ; quelques secondes après, le guichet a fermé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a fermé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a fermé ? »",
         "answers": [
           "Tu venais de confirmer la réservation quand le guichet a fermé.\nRéponse à la relance : Le guichet."
         ],
@@ -5676,7 +5676,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Ce matin, elle a entendu l’annonce juste avant l’arrivée du train. On raconte ce moment passé.\nFaits : Ce matin, elle a entendu l’annonce ; quelques secondes après, le train est arrivé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui est arrivé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui est arrivé ? »",
         "answers": [
           "Elle venait d’entendre l’annonce quand le train est arrivé.\nRéponse à la relance : Le train."
         ],
@@ -5708,7 +5708,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, il a reçu le programme juste avant l’ouverture des inscriptions.\nFaits : Hier, il a reçu le programme ; les inscriptions ont commencé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a commencé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a commencé ? »",
         "answers": [
           "Il venait de recevoir le programme quand les inscriptions ont commencé.\nRéponse à la relance : Les inscriptions."
         ],
@@ -5740,7 +5740,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, notre groupe a envoyé la demande juste avant le début de la réunion. Rôle : nous.\nFaits : Hier, nous avons envoyé la demande ; quelques secondes après, la réunion a commencé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel événement est arrivé ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel événement est arrivé ensuite ? »",
         "answers": [
           "Nous venions d’envoyer la demande quand la réunion a commencé.\nRéponse à la relance : Le début de la réunion."
         ],
@@ -5772,7 +5772,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, vous avez fini de visiter l’exposition juste avant la fermeture du musée.\nFaits : Hier, vous avez fini la visite ; quelques instants après, le musée a fermé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu a fermé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu a fermé ? »",
         "answers": [
           "Vous veniez de finir la visite quand le musée a fermé.\nRéponse à la relance : Le musée."
         ],
@@ -5804,7 +5804,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Lundi, ils ont accepté l’invitation juste avant de recevoir le menu du repas.\nFaits : Lundi, ils ont accepté l’invitation ; le menu est arrivé quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel document est arrivé ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel document est arrivé ensuite ? »",
         "answers": [
           "Ils venaient d’accepter l’invitation quand le menu est arrivé.\nRéponse à la relance : Le menu."
         ],
@@ -5836,7 +5836,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, elles ont payé la facture juste avant l’arrêt de l’ordinateur de caisse.\nFaits : Hier, elles ont payé la facture ; l’ordinateur s’est arrêté quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel appareil s’est arrêté ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel appareil s’est arrêté ? »",
         "answers": [
           "Elles venaient de payer la facture quand l’ordinateur s’est arrêté.\nRéponse à la relance : L’ordinateur de caisse."
         ],
@@ -5868,7 +5868,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, la personne qui raconte s’est inscrite à l’atelier juste avant votre arrivée.\nFaits : Hier, je me suis inscrit à l’atelier ; quelques secondes après, vous êtes arrivés.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui est arrivé ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui est arrivé ensuite ? »",
         "answers": [
           "Je venais de m’inscrire à l’atelier quand vous êtes arrivés.\nRéponse à la relance : Vous."
         ],
@@ -5900,7 +5900,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, tu as terminé l’entretien juste avant la sonnerie de ton téléphone.\nFaits : Hier, tu as terminé l’entretien ; quelques secondes après, ton téléphone a sonné.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a sonné ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a sonné ? »",
         "answers": [
           "Tu venais de terminer l’entretien quand ton téléphone a sonné.\nRéponse à la relance : Mon téléphone."
         ],
@@ -5932,7 +5932,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, elle a vérifié les horaires juste avant l’annonce du retard.\nFaits : Hier, elle a vérifié les horaires ; quelques instants après, le retard a été annoncé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quelle nouvelle a suivi ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quelle nouvelle a suivi ? »",
         "answers": [
           "Elle venait de vérifier les horaires quand le retard a été annoncé.\nRéponse à la relance : L’annonce du retard."
         ],
@@ -5964,7 +5964,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, il a imprimé le formulaire juste avant que l’imprimante s’arrête.\nFaits : Hier, il a imprimé le formulaire ; quelques secondes après, l’imprimante s’est arrêtée.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel appareil s’est arrêté ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel appareil s’est arrêté ? »",
         "answers": [
           "Il venait d’imprimer le formulaire quand l’imprimante s’est arrêtée.\nRéponse à la relance : L’imprimante."
         ],
@@ -5996,7 +5996,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, nous avons installé le matériel juste avant l’entrée du public.\nFaits : Hier, nous avons installé le matériel ; le public est entré quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui est entré ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui est entré ensuite ? »",
         "answers": [
           "Nous venions d’installer le matériel quand le public est entré.\nRéponse à la relance : Le public."
         ],
@@ -6028,7 +6028,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, vous avez noté l’adresse juste avant l’interruption de l’appel.\nFaits : Hier, vous avez noté l’adresse ; quelques secondes après, l’appel a été coupé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a été interrompu ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a été interrompu ? »",
         "answers": [
           "Vous veniez de noter l’adresse quand l’appel a été coupé.\nRéponse à la relance : L’appel."
         ],
@@ -6060,7 +6060,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, ils ont téléchargé le plan juste avant la coupure de la connexion.\nFaits : Hier, ils ont téléchargé le plan ; la connexion a été coupée quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a été coupé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a été coupé ? »",
         "answers": [
           "Ils venaient de télécharger le plan quand la connexion a été coupée.\nRéponse à la relance : La connexion."
         ],
@@ -6092,7 +6092,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, elles ont terminé la réunion juste avant votre entrée dans la salle.\nFaits : Hier, elles ont terminé la réunion ; vous êtes entrés quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui est entré ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui est entré ensuite ? »",
         "answers": [
           "Elles venaient de terminer la réunion quand vous êtes entrés.\nRéponse à la relance : Vous."
         ],
@@ -6124,7 +6124,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, la personne qui raconte a rencontré sa collègue juste avant le début de la visite.\nFaits : Hier, j’ai rencontré ma collègue ; quelques instants après, la visite a commencé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quelle activité a commencé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quelle activité a commencé ? »",
         "answers": [
           "Je venais de rencontrer ma collègue quand la visite a commencé.\nRéponse à la relance : La visite."
         ],
@@ -6156,7 +6156,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, tu as manqué le bus juste avant l’arrivée de ton ami à l’arrêt.\nFaits : Hier, tu as manqué le bus ; quelques secondes après, ton ami est arrivé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui est arrivé ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui est arrivé ensuite ? »",
         "answers": [
           "Tu venais de manquer le bus quand ton ami est arrivé.\nRéponse à la relance : Mon ami."
         ],
@@ -6188,7 +6188,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, elle a trouvé une solution juste avant l’appel du technicien.\nFaits : Hier, elle a trouvé une solution ; le technicien a appelé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui a appelé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui a appelé ? »",
         "answers": [
           "Elle venait de trouver une solution quand le technicien a appelé.\nRéponse à la relance : Le technicien."
         ],
@@ -6220,7 +6220,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, il a franchi la ligne juste avant l’arrivée de la pluie au stade.\nFaits : Hier, il a franchi la ligne ; la pluie a commencé à tomber quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel changement a suivi ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel changement a suivi ? »",
         "answers": [
           "Il venait de franchir la ligne quand la pluie a commencé à tomber.\nRéponse à la relance : La pluie a commencé à tomber."
         ],
@@ -6252,7 +6252,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, le groupe a reçu la commande juste avant l’arrivée du responsable. Rôle : nous.\nFaits : Hier, nous avons reçu la commande ; le responsable est arrivé quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qui est arrivé ensuite ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qui est arrivé ensuite ? »",
         "answers": [
           "Nous venions de recevoir la commande quand le responsable est arrivé.\nRéponse à la relance : Le responsable."
         ],
@@ -6284,7 +6284,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, vous avez changé d’itinéraire juste avant l’annonce de la fermeture du pont.\nFaits : Hier, vous avez changé d’itinéraire ; la fermeture du pont a été annoncée quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu allait fermer ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu allait fermer ? »",
         "answers": [
           "Vous veniez de changer d’itinéraire quand la fermeture du pont a été annoncée.\nRéponse à la relance : Le pont."
         ],
@@ -6316,7 +6316,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, ils se sont inscrits au concours juste avant la fermeture des inscriptions.\nFaits : Hier, ils se sont inscrits au concours ; les inscriptions ont fermé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Ont-ils pu s’inscrire à temps ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Ont-ils pu s’inscrire à temps ? »",
         "answers": [
           "Ils venaient de s’inscrire au concours quand les inscriptions ont fermé.\nRéponse à la relance : Oui, juste avant la fermeture."
         ],
@@ -6348,7 +6348,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, elles ont quitté l’hôtel juste avant la sonnerie de l’alarme.\nFaits : Hier, elles ont quitté l’hôtel ; l’alarme a sonné quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Qu’est-ce qui a sonné ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Qu’est-ce qui a sonné ? »",
         "answers": [
           "Elles venaient de quitter l’hôtel quand l’alarme a sonné.\nRéponse à la relance : L’alarme."
         ],
@@ -6380,7 +6380,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Hier, notre groupe s’est mis d’accord juste avant la fin de la réunion. Rôle : nous.\nFaits : Hier, nous nous sommes mis d’accord ; la réunion s’est terminée quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète. Puis répondez à la relance : « Quand l’accord a-t-il été trouvé ? »",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.\nRépondez à la question suivante : « Quand l’accord a-t-il été trouvé ? »",
         "answers": [
           "Nous venions de nous mettre d’accord quand la réunion s’est terminée.\nRéponse à la relance : Juste avant la fin de la réunion."
         ],
@@ -6437,7 +6437,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne qui parle a terminé le rapport il y a un instant. Elle peut maintenant le transmettre.\nFaits : J’ai terminé le rapport il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Je viens de terminer le rapport."
         ],
@@ -6469,7 +6469,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tu as confirmé la réservation à l’instant pour deux personnes.\nFaits : Tu as confirmé la réservation à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Tu viens de confirmer la réservation."
         ],
@@ -6501,7 +6501,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elle a entendu l’annonce à l’instant dans la gare.\nFaits : Elle a entendu l’annonce à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elle vient d’entendre l’annonce."
         ],
@@ -6533,7 +6533,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Il a reçu le programme il y a quelques secondes par courriel.\nFaits : Il a reçu le programme il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Il vient de recevoir le programme."
         ],
@@ -6565,7 +6565,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a envoyé la demande à l’instant à la mairie. Rôle : nous.\nFaits : Nous avons envoyé la demande à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Nous venons d’envoyer la demande."
         ],
@@ -6597,7 +6597,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Vous avez visité l’exposition il y a un instant. Vous êtes maintenant à la sortie du musée.\nFaits : Vous avez visité l’exposition il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Vous venez de visiter l’exposition."
         ],
@@ -6629,7 +6629,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Ils ont accepté l’invitation à l’instant pour le repas de samedi.\nFaits : Ils ont accepté l’invitation à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Ils viennent d’accepter l’invitation."
         ],
@@ -6661,7 +6661,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elles ont payé la facture il y a quelques secondes à l’accueil.\nFaits : Elles ont payé la facture il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elles viennent de payer la facture."
         ],
@@ -6693,7 +6693,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne qui parle s’est inscrite à l’instant à l’atelier de peinture.\nFaits : Je me suis inscrit à l’atelier à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Je viens de m’inscrire à l’atelier."
         ],
@@ -6725,7 +6725,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tu as passé l’entretien il y a un instant dans le bureau de la directrice.\nFaits : Tu as passé l’entretien il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Tu viens de passer l’entretien."
         ],
@@ -6757,7 +6757,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elle a vérifié les horaires il y a quelques secondes sur le site de la gare.\nFaits : Elle a vérifié les horaires il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elle vient de vérifier les horaires."
         ],
@@ -6789,7 +6789,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Il a imprimé le formulaire à l’instant pour son inscription.\nFaits : Il a imprimé le formulaire à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Il vient d’imprimer le formulaire."
         ],
@@ -6821,7 +6821,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a installé le matériel il y a un instant dans la salle de réunion. Rôle : nous.\nFaits : Nous avons installé le matériel il y a un instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Nous venons d’installer le matériel."
         ],
@@ -6853,7 +6853,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Vous avez noté l’adresse à l’instant sur votre carnet.\nFaits : Vous avez noté l’adresse à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Vous venez de noter l’adresse."
         ],
@@ -6885,7 +6885,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Ils ont téléchargé le plan à l’instant avant la promenade.\nFaits : Ils ont téléchargé le plan à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Ils viennent de télécharger le plan."
         ],
@@ -6917,7 +6917,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elles ont terminé la réunion il y a quelques secondes. La salle est maintenant libre.\nFaits : Elles ont terminé la réunion il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elles viennent de terminer la réunion."
         ],
@@ -6949,7 +6949,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La personne qui parle a rencontré sa nouvelle collègue à l’instant à l’accueil.\nFaits : J’ai rencontré ma nouvelle collègue à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Je viens de rencontrer ma nouvelle collègue."
         ],
@@ -6981,7 +6981,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tu as manqué le bus il y a quelques secondes. Le prochain passe dans dix minutes.\nFaits : Tu as manqué le bus il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Tu viens de manquer le bus."
         ],
@@ -7013,7 +7013,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elle a trouvé une solution à l’instant pour réparer la lampe.\nFaits : Elle a trouvé une solution à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elle vient de trouver une solution."
         ],
@@ -7045,7 +7045,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Il a franchi la ligne d’arrivée il y a quelques secondes au stade.\nFaits : Il a franchi la ligne d’arrivée il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Il vient de franchir la ligne d’arrivée."
         ],
@@ -7077,7 +7077,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a reçu la commande à l’instant au restaurant. Rôle : nous.\nFaits : Nous avons reçu la commande à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Nous venons de recevoir la commande."
         ],
@@ -7109,7 +7109,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Vous avez changé d’itinéraire il y a quelques secondes à cause des travaux.\nFaits : Vous avez changé d’itinéraire il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Vous venez de changer d’itinéraire."
         ],
@@ -7141,7 +7141,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Ils se sont inscrits à l’instant au concours de dessin.\nFaits : Ils se sont inscrits au concours à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Ils viennent de s’inscrire au concours."
         ],
@@ -7173,7 +7173,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elles ont quitté l’hôtel à l’instant pour aller à la gare.\nFaits : Elles ont quitté l’hôtel à l’instant.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Elles viennent de quitter l’hôtel."
         ],
@@ -7205,7 +7205,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Notre groupe s’est mis d’accord il y a quelques secondes sur la date de sortie. Rôle : nous.\nFaits : Nous nous sommes mis d’accord il y a quelques secondes.",
-        "task": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel. Faites une phrase complète.",
         "answers": [
           "Nous venons de nous mettre d’accord."
         ],
@@ -7237,7 +7237,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, la personne qui raconte a fini le rapport juste avant votre appel. Repère passé : votre appel.\nFaits : Hier, j’ai fini le rapport, puis, quelques secondes après, vous avez appelé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Je venais de terminer le rapport quand vous avez appelé."
         ],
@@ -7269,7 +7269,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, tu as confirmé la réservation juste avant la fermeture du guichet.\nFaits : Hier, tu as confirmé la réservation ; quelques secondes après, le guichet a fermé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Tu venais de confirmer la réservation quand le guichet a fermé."
         ],
@@ -7301,7 +7301,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Ce matin, elle a entendu l’annonce juste avant l’arrivée du train. On raconte ce moment passé.\nFaits : Ce matin, elle a entendu l’annonce ; quelques secondes après, le train est arrivé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elle venait d’entendre l’annonce quand le train est arrivé."
         ],
@@ -7333,7 +7333,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, il a reçu le programme juste avant l’ouverture des inscriptions.\nFaits : Hier, il a reçu le programme ; les inscriptions ont commencé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Il venait de recevoir le programme quand les inscriptions ont commencé."
         ],
@@ -7365,7 +7365,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, notre groupe a envoyé la demande juste avant le début de la réunion. Rôle : nous.\nFaits : Hier, nous avons envoyé la demande ; quelques secondes après, la réunion a commencé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Nous venions d’envoyer la demande quand la réunion a commencé."
         ],
@@ -7397,7 +7397,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, vous avez fini de visiter l’exposition juste avant la fermeture du musée.\nFaits : Hier, vous avez fini la visite ; quelques instants après, le musée a fermé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Vous veniez de finir la visite quand le musée a fermé."
         ],
@@ -7429,7 +7429,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Lundi, ils ont accepté l’invitation juste avant de recevoir le menu du repas.\nFaits : Lundi, ils ont accepté l’invitation ; le menu est arrivé quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Ils venaient d’accepter l’invitation quand le menu est arrivé."
         ],
@@ -7461,7 +7461,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, elles ont payé la facture juste avant l’arrêt de l’ordinateur de caisse.\nFaits : Hier, elles ont payé la facture ; l’ordinateur s’est arrêté quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elles venaient de payer la facture quand l’ordinateur s’est arrêté."
         ],
@@ -7493,7 +7493,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, la personne qui raconte s’est inscrite à l’atelier juste avant votre arrivée.\nFaits : Hier, je me suis inscrit à l’atelier ; quelques secondes après, vous êtes arrivés.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Je venais de m’inscrire à l’atelier quand vous êtes arrivés."
         ],
@@ -7525,7 +7525,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, tu as terminé l’entretien juste avant la sonnerie de ton téléphone.\nFaits : Hier, tu as terminé l’entretien ; quelques secondes après, ton téléphone a sonné.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Tu venais de terminer l’entretien quand ton téléphone a sonné."
         ],
@@ -7557,7 +7557,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, elle a vérifié les horaires juste avant l’annonce du retard.\nFaits : Hier, elle a vérifié les horaires ; quelques instants après, le retard a été annoncé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elle venait de vérifier les horaires quand le retard a été annoncé."
         ],
@@ -7589,7 +7589,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, il a imprimé le formulaire juste avant que l’imprimante s’arrête.\nFaits : Hier, il a imprimé le formulaire ; quelques secondes après, l’imprimante s’est arrêtée.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Il venait d’imprimer le formulaire quand l’imprimante s’est arrêtée."
         ],
@@ -7621,7 +7621,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, nous avons installé le matériel juste avant l’entrée du public.\nFaits : Hier, nous avons installé le matériel ; le public est entré quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Nous venions d’installer le matériel quand le public est entré."
         ],
@@ -7653,7 +7653,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, vous avez noté l’adresse juste avant l’interruption de l’appel.\nFaits : Hier, vous avez noté l’adresse ; quelques secondes après, l’appel a été coupé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Vous veniez de noter l’adresse quand l’appel a été coupé."
         ],
@@ -7685,7 +7685,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, ils ont téléchargé le plan juste avant la coupure de la connexion.\nFaits : Hier, ils ont téléchargé le plan ; la connexion a été coupée quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Ils venaient de télécharger le plan quand la connexion a été coupée."
         ],
@@ -7717,7 +7717,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, elles ont terminé la réunion juste avant votre entrée dans la salle.\nFaits : Hier, elles ont terminé la réunion ; vous êtes entrés quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elles venaient de terminer la réunion quand vous êtes entrés."
         ],
@@ -7749,7 +7749,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, la personne qui raconte a rencontré sa collègue juste avant le début de la visite.\nFaits : Hier, j’ai rencontré ma collègue ; quelques instants après, la visite a commencé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Je venais de rencontrer ma collègue quand la visite a commencé."
         ],
@@ -7781,7 +7781,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, tu as manqué le bus juste avant l’arrivée de ton ami à l’arrêt.\nFaits : Hier, tu as manqué le bus ; quelques secondes après, ton ami est arrivé.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Tu venais de manquer le bus quand ton ami est arrivé."
         ],
@@ -7813,7 +7813,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, elle a trouvé une solution juste avant l’appel du technicien.\nFaits : Hier, elle a trouvé une solution ; le technicien a appelé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elle venait de trouver une solution quand le technicien a appelé."
         ],
@@ -7845,7 +7845,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, il a franchi la ligne juste avant l’arrivée de la pluie au stade.\nFaits : Hier, il a franchi la ligne ; la pluie a commencé à tomber quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Il venait de franchir la ligne quand la pluie a commencé à tomber."
         ],
@@ -7877,7 +7877,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, le groupe a reçu la commande juste avant l’arrivée du responsable. Rôle : nous.\nFaits : Hier, nous avons reçu la commande ; le responsable est arrivé quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Nous venions de recevoir la commande quand le responsable est arrivé."
         ],
@@ -7909,7 +7909,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, vous avez changé d’itinéraire juste avant l’annonce de la fermeture du pont.\nFaits : Hier, vous avez changé d’itinéraire ; la fermeture du pont a été annoncée quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Vous veniez de changer d’itinéraire quand la fermeture du pont a été annoncée."
         ],
@@ -7941,7 +7941,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, ils se sont inscrits au concours juste avant la fermeture des inscriptions.\nFaits : Hier, ils se sont inscrits au concours ; les inscriptions ont fermé quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Ils venaient de s’inscrire au concours quand les inscriptions ont fermé."
         ],
@@ -7973,7 +7973,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, elles ont quitté l’hôtel juste avant la sonnerie de l’alarme.\nFaits : Hier, elles ont quitté l’hôtel ; l’alarme a sonné quelques secondes après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Elles venaient de quitter l’hôtel quand l’alarme a sonné."
         ],
@@ -8005,7 +8005,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Hier, notre groupe s’est mis d’accord juste avant la fin de la réunion. Rôle : nous.\nFaits : Hier, nous nous sommes mis d’accord ; la réunion s’est terminée quelques instants après.",
-        "task": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Formulez une phrase complète.",
+        "task": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé. Faites une phrase complète.",
         "answers": [
           "Nous venions de nous mettre d’accord quand la réunion s’est terminée."
         ],
@@ -8048,7 +8048,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez les faits selon la consigne, sans modifier les rôles ni le repère temporel."
+      "transform": "Dites les mêmes faits avec d’autres mots. Gardez les rôles et le repère de temps."
     },
     "units": [
       {
@@ -8062,7 +8062,7 @@
         "kind": "transform",
         "prompt": "J’ai terminé le rapport il y a un instant.",
         "cue": "La personne qui parle a terminé le rapport il y a un instant. Elle peut maintenant le transmettre. Verbe à employer : terminer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Je viens de terminer le rapport."
         ],
@@ -8080,7 +8080,7 @@
         "kind": "transform",
         "prompt": "Tu as confirmé la réservation à l’instant.",
         "cue": "Tu as confirmé la réservation à l’instant pour deux personnes. Verbe à employer : confirmer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Tu viens de confirmer la réservation."
         ],
@@ -8098,7 +8098,7 @@
         "kind": "transform",
         "prompt": "Elle a entendu l’annonce à l’instant.",
         "cue": "Elle a entendu l’annonce à l’instant dans la gare. Verbe à employer : entendre.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elle vient d’entendre l’annonce."
         ],
@@ -8116,7 +8116,7 @@
         "kind": "transform",
         "prompt": "Il a reçu le programme il y a quelques secondes.",
         "cue": "Il a reçu le programme il y a quelques secondes par courriel. Verbe à employer : recevoir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Il vient de recevoir le programme."
         ],
@@ -8134,7 +8134,7 @@
         "kind": "transform",
         "prompt": "Nous avons envoyé la demande à l’instant.",
         "cue": "Le groupe a envoyé la demande à l’instant à la mairie. Rôle : nous. Verbe à employer : envoyer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Nous venons d’envoyer la demande."
         ],
@@ -8152,7 +8152,7 @@
         "kind": "transform",
         "prompt": "Vous avez visité l’exposition il y a un instant.",
         "cue": "Vous avez visité l’exposition il y a un instant. Vous êtes maintenant à la sortie du musée. Verbe à employer : visiter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Vous venez de visiter l’exposition."
         ],
@@ -8170,7 +8170,7 @@
         "kind": "transform",
         "prompt": "Ils ont accepté l’invitation à l’instant.",
         "cue": "Ils ont accepté l’invitation à l’instant pour le repas de samedi. Verbe à employer : accepter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Ils viennent d’accepter l’invitation."
         ],
@@ -8188,7 +8188,7 @@
         "kind": "transform",
         "prompt": "Elles ont payé la facture il y a quelques secondes.",
         "cue": "Elles ont payé la facture il y a quelques secondes à l’accueil. Verbe à employer : payer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elles viennent de payer la facture."
         ],
@@ -8206,7 +8206,7 @@
         "kind": "transform",
         "prompt": "Je me suis inscrit à l’atelier à l’instant.",
         "cue": "La personne qui parle s’est inscrite à l’instant à l’atelier de peinture. Verbe à employer : s’inscrire.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Je viens de m’inscrire à l’atelier."
         ],
@@ -8224,7 +8224,7 @@
         "kind": "transform",
         "prompt": "Tu as passé l’entretien il y a un instant.",
         "cue": "Tu as passé l’entretien il y a un instant dans le bureau de la directrice. Verbe à employer : passer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Tu viens de passer l’entretien."
         ],
@@ -8242,7 +8242,7 @@
         "kind": "transform",
         "prompt": "Elle a vérifié les horaires il y a quelques secondes.",
         "cue": "Elle a vérifié les horaires il y a quelques secondes sur le site de la gare. Verbe à employer : vérifier.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elle vient de vérifier les horaires."
         ],
@@ -8260,7 +8260,7 @@
         "kind": "transform",
         "prompt": "Il a imprimé le formulaire à l’instant.",
         "cue": "Il a imprimé le formulaire à l’instant pour son inscription. Verbe à employer : imprimer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Il vient d’imprimer le formulaire."
         ],
@@ -8278,7 +8278,7 @@
         "kind": "transform",
         "prompt": "Nous avons installé le matériel il y a un instant.",
         "cue": "Le groupe a installé le matériel il y a un instant dans la salle de réunion. Rôle : nous. Verbe à employer : installer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Nous venons d’installer le matériel."
         ],
@@ -8296,7 +8296,7 @@
         "kind": "transform",
         "prompt": "Vous avez noté l’adresse à l’instant.",
         "cue": "Vous avez noté l’adresse à l’instant sur votre carnet. Verbe à employer : noter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Vous venez de noter l’adresse."
         ],
@@ -8314,7 +8314,7 @@
         "kind": "transform",
         "prompt": "Ils ont téléchargé le plan à l’instant.",
         "cue": "Ils ont téléchargé le plan à l’instant avant la promenade. Verbe à employer : télécharger.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Ils viennent de télécharger le plan."
         ],
@@ -8332,7 +8332,7 @@
         "kind": "transform",
         "prompt": "Elles ont terminé la réunion il y a quelques secondes.",
         "cue": "Elles ont terminé la réunion il y a quelques secondes. La salle est maintenant libre. Verbe à employer : terminer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elles viennent de terminer la réunion."
         ],
@@ -8350,7 +8350,7 @@
         "kind": "transform",
         "prompt": "J’ai rencontré ma nouvelle collègue à l’instant.",
         "cue": "La personne qui parle a rencontré sa nouvelle collègue à l’instant à l’accueil. Verbe à employer : rencontrer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Je viens de rencontrer ma nouvelle collègue."
         ],
@@ -8368,7 +8368,7 @@
         "kind": "transform",
         "prompt": "Tu as manqué le bus il y a quelques secondes.",
         "cue": "Tu as manqué le bus il y a quelques secondes. Le prochain passe dans dix minutes. Verbe à employer : manquer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Tu viens de manquer le bus."
         ],
@@ -8386,7 +8386,7 @@
         "kind": "transform",
         "prompt": "Elle a trouvé une solution à l’instant.",
         "cue": "Elle a trouvé une solution à l’instant pour réparer la lampe. Verbe à employer : trouver.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elle vient de trouver une solution."
         ],
@@ -8404,7 +8404,7 @@
         "kind": "transform",
         "prompt": "Il a franchi la ligne d’arrivée il y a quelques secondes.",
         "cue": "Il a franchi la ligne d’arrivée il y a quelques secondes au stade. Verbe à employer : franchir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Il vient de franchir la ligne d’arrivée."
         ],
@@ -8422,7 +8422,7 @@
         "kind": "transform",
         "prompt": "Nous avons reçu la commande à l’instant.",
         "cue": "Le groupe a reçu la commande à l’instant au restaurant. Rôle : nous. Verbe à employer : recevoir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Nous venons de recevoir la commande."
         ],
@@ -8440,7 +8440,7 @@
         "kind": "transform",
         "prompt": "Vous avez changé d’itinéraire il y a quelques secondes.",
         "cue": "Vous avez changé d’itinéraire il y a quelques secondes à cause des travaux. Verbe à employer : changer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Vous venez de changer d’itinéraire."
         ],
@@ -8458,7 +8458,7 @@
         "kind": "transform",
         "prompt": "Ils se sont inscrits au concours à l’instant.",
         "cue": "Ils se sont inscrits à l’instant au concours de dessin. Verbe à employer : s’inscrire.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Ils viennent de s’inscrire au concours."
         ],
@@ -8476,7 +8476,7 @@
         "kind": "transform",
         "prompt": "Elles ont quitté l’hôtel à l’instant.",
         "cue": "Elles ont quitté l’hôtel à l’instant pour aller à la gare. Verbe à employer : quitter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Elles viennent de quitter l’hôtel."
         ],
@@ -8494,7 +8494,7 @@
         "kind": "transform",
         "prompt": "Nous nous sommes mis d’accord il y a quelques secondes.",
         "cue": "Notre groupe s’est mis d’accord il y a quelques secondes sur la date de sortie. Rôle : nous. Verbe à employer : se mettre.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir au présent pour le repère actuel.",
         "answers": [
           "Nous venons de nous mettre d’accord."
         ],
@@ -8512,7 +8512,7 @@
         "kind": "transform",
         "prompt": "Hier, j’ai fini le rapport, puis, quelques secondes après, vous avez appelé.",
         "cue": "Hier, la personne qui raconte a fini le rapport juste avant votre appel. Repère passé : votre appel. Verbe à employer : terminer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Je venais de terminer le rapport quand vous avez appelé."
         ],
@@ -8530,7 +8530,7 @@
         "kind": "transform",
         "prompt": "Hier, tu as confirmé la réservation ; quelques secondes après, le guichet a fermé.",
         "cue": "Hier, tu as confirmé la réservation juste avant la fermeture du guichet. Verbe à employer : confirmer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Tu venais de confirmer la réservation quand le guichet a fermé."
         ],
@@ -8548,7 +8548,7 @@
         "kind": "transform",
         "prompt": "Ce matin, elle a entendu l’annonce ; quelques secondes après, le train est arrivé.",
         "cue": "Ce matin, elle a entendu l’annonce juste avant l’arrivée du train. On raconte ce moment passé. Verbe à employer : entendre.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elle venait d’entendre l’annonce quand le train est arrivé."
         ],
@@ -8566,7 +8566,7 @@
         "kind": "transform",
         "prompt": "Hier, il a reçu le programme ; les inscriptions ont commencé quelques secondes après.",
         "cue": "Hier, il a reçu le programme juste avant l’ouverture des inscriptions. Verbe à employer : recevoir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Il venait de recevoir le programme quand les inscriptions ont commencé."
         ],
@@ -8584,7 +8584,7 @@
         "kind": "transform",
         "prompt": "Hier, nous avons envoyé la demande ; quelques secondes après, la réunion a commencé.",
         "cue": "Hier, notre groupe a envoyé la demande juste avant le début de la réunion. Rôle : nous. Verbe à employer : envoyer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Nous venions d’envoyer la demande quand la réunion a commencé."
         ],
@@ -8602,7 +8602,7 @@
         "kind": "transform",
         "prompt": "Hier, vous avez fini la visite ; quelques instants après, le musée a fermé.",
         "cue": "Hier, vous avez fini de visiter l’exposition juste avant la fermeture du musée. Verbe à employer : finir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Vous veniez de finir la visite quand le musée a fermé."
         ],
@@ -8620,7 +8620,7 @@
         "kind": "transform",
         "prompt": "Lundi, ils ont accepté l’invitation ; le menu est arrivé quelques instants après.",
         "cue": "Lundi, ils ont accepté l’invitation juste avant de recevoir le menu du repas. Verbe à employer : accepter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Ils venaient d’accepter l’invitation quand le menu est arrivé."
         ],
@@ -8638,7 +8638,7 @@
         "kind": "transform",
         "prompt": "Hier, elles ont payé la facture ; l’ordinateur s’est arrêté quelques secondes après.",
         "cue": "Hier, elles ont payé la facture juste avant l’arrêt de l’ordinateur de caisse. Verbe à employer : payer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elles venaient de payer la facture quand l’ordinateur s’est arrêté."
         ],
@@ -8656,7 +8656,7 @@
         "kind": "transform",
         "prompt": "Hier, je me suis inscrit à l’atelier ; quelques secondes après, vous êtes arrivés.",
         "cue": "Hier, la personne qui raconte s’est inscrite à l’atelier juste avant votre arrivée. Verbe à employer : s’inscrire.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Je venais de m’inscrire à l’atelier quand vous êtes arrivés."
         ],
@@ -8674,7 +8674,7 @@
         "kind": "transform",
         "prompt": "Hier, tu as terminé l’entretien ; quelques secondes après, ton téléphone a sonné.",
         "cue": "Hier, tu as terminé l’entretien juste avant la sonnerie de ton téléphone. Verbe à employer : terminer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Tu venais de terminer l’entretien quand ton téléphone a sonné."
         ],
@@ -8692,7 +8692,7 @@
         "kind": "transform",
         "prompt": "Hier, elle a vérifié les horaires ; quelques instants après, le retard a été annoncé.",
         "cue": "Hier, elle a vérifié les horaires juste avant l’annonce du retard. Verbe à employer : vérifier.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elle venait de vérifier les horaires quand le retard a été annoncé."
         ],
@@ -8710,7 +8710,7 @@
         "kind": "transform",
         "prompt": "Hier, il a imprimé le formulaire ; quelques secondes après, l’imprimante s’est arrêtée.",
         "cue": "Hier, il a imprimé le formulaire juste avant que l’imprimante s’arrête. Verbe à employer : imprimer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Il venait d’imprimer le formulaire quand l’imprimante s’est arrêtée."
         ],
@@ -8728,7 +8728,7 @@
         "kind": "transform",
         "prompt": "Hier, nous avons installé le matériel ; le public est entré quelques instants après.",
         "cue": "Hier, nous avons installé le matériel juste avant l’entrée du public. Verbe à employer : installer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Nous venions d’installer le matériel quand le public est entré."
         ],
@@ -8746,7 +8746,7 @@
         "kind": "transform",
         "prompt": "Hier, vous avez noté l’adresse ; quelques secondes après, l’appel a été coupé.",
         "cue": "Hier, vous avez noté l’adresse juste avant l’interruption de l’appel. Verbe à employer : noter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Vous veniez de noter l’adresse quand l’appel a été coupé."
         ],
@@ -8764,7 +8764,7 @@
         "kind": "transform",
         "prompt": "Hier, ils ont téléchargé le plan ; la connexion a été coupée quelques secondes après.",
         "cue": "Hier, ils ont téléchargé le plan juste avant la coupure de la connexion. Verbe à employer : télécharger.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Ils venaient de télécharger le plan quand la connexion a été coupée."
         ],
@@ -8782,7 +8782,7 @@
         "kind": "transform",
         "prompt": "Hier, elles ont terminé la réunion ; vous êtes entrés quelques instants après.",
         "cue": "Hier, elles ont terminé la réunion juste avant votre entrée dans la salle. Verbe à employer : terminer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elles venaient de terminer la réunion quand vous êtes entrés."
         ],
@@ -8800,7 +8800,7 @@
         "kind": "transform",
         "prompt": "Hier, j’ai rencontré ma collègue ; quelques instants après, la visite a commencé.",
         "cue": "Hier, la personne qui raconte a rencontré sa collègue juste avant le début de la visite. Verbe à employer : rencontrer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Je venais de rencontrer ma collègue quand la visite a commencé."
         ],
@@ -8818,7 +8818,7 @@
         "kind": "transform",
         "prompt": "Hier, tu as manqué le bus ; quelques secondes après, ton ami est arrivé.",
         "cue": "Hier, tu as manqué le bus juste avant l’arrivée de ton ami à l’arrêt. Verbe à employer : manquer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Tu venais de manquer le bus quand ton ami est arrivé."
         ],
@@ -8836,7 +8836,7 @@
         "kind": "transform",
         "prompt": "Hier, elle a trouvé une solution ; le technicien a appelé quelques secondes après.",
         "cue": "Hier, elle a trouvé une solution juste avant l’appel du technicien. Verbe à employer : trouver.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elle venait de trouver une solution quand le technicien a appelé."
         ],
@@ -8854,7 +8854,7 @@
         "kind": "transform",
         "prompt": "Hier, il a franchi la ligne ; la pluie a commencé à tomber quelques secondes après.",
         "cue": "Hier, il a franchi la ligne juste avant l’arrivée de la pluie au stade. Verbe à employer : franchir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Il venait de franchir la ligne quand la pluie a commencé à tomber."
         ],
@@ -8872,7 +8872,7 @@
         "kind": "transform",
         "prompt": "Hier, nous avons reçu la commande ; le responsable est arrivé quelques instants après.",
         "cue": "Hier, le groupe a reçu la commande juste avant l’arrivée du responsable. Rôle : nous. Verbe à employer : recevoir.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Nous venions de recevoir la commande quand le responsable est arrivé."
         ],
@@ -8890,7 +8890,7 @@
         "kind": "transform",
         "prompt": "Hier, vous avez changé d’itinéraire ; la fermeture du pont a été annoncée quelques instants après.",
         "cue": "Hier, vous avez changé d’itinéraire juste avant l’annonce de la fermeture du pont. Verbe à employer : changer.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Vous veniez de changer d’itinéraire quand la fermeture du pont a été annoncée."
         ],
@@ -8908,7 +8908,7 @@
         "kind": "transform",
         "prompt": "Hier, ils se sont inscrits au concours ; les inscriptions ont fermé quelques secondes après.",
         "cue": "Hier, ils se sont inscrits au concours juste avant la fermeture des inscriptions. Verbe à employer : s’inscrire.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Ils venaient de s’inscrire au concours quand les inscriptions ont fermé."
         ],
@@ -8926,7 +8926,7 @@
         "kind": "transform",
         "prompt": "Hier, elles ont quitté l’hôtel ; l’alarme a sonné quelques secondes après.",
         "cue": "Hier, elles ont quitté l’hôtel juste avant la sonnerie de l’alarme. Verbe à employer : quitter.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Elles venaient de quitter l’hôtel quand l’alarme a sonné."
         ],
@@ -8944,7 +8944,7 @@
         "kind": "transform",
         "prompt": "Hier, nous nous sommes mis d’accord ; la réunion s’est terminée quelques instants après.",
         "cue": "Hier, notre groupe s’est mis d’accord juste avant la fin de la réunion. Rôle : nous. Verbe à employer : se mettre.",
-        "directive": "Employez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
+        "directive": "Utilisez venir de/d’ + infinitif, avec venir à l’imparfait pour le repère passé.",
         "answers": [
           "Nous venions de nous mettre d’accord quand la réunion s’est terminée."
         ],

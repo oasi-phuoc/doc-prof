@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Transformez les informations en une phrase au superlatif. Précisez le groupe comparé."
+      "transform": "Transformez les informations en une phrase au superlatif. Dites clairement le groupe comparé."
     },
     "units": [
       {
@@ -1562,7 +1562,7 @@
         "answers": [
           "Le studio B est le moins cher des trois studios."
         ],
-        "directive": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le studio B est le moins cher des trois studios. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1579,7 +1579,7 @@
         "answers": [
           "La maison B est la plus grande des trois maisons."
         ],
-        "directive": "Avec « grand », décrivez « La maison B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « La maison B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La maison B est la plus grande des trois maisons. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1596,7 +1596,7 @@
         "answers": [
           "La chambre B est la plus petite des trois chambres."
         ],
-        "directive": "Avec « petit », décrivez « La chambre B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « petit », décrivez « La chambre B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La chambre B est la plus petite des trois chambres. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1613,7 +1613,7 @@
         "answers": [
           "L’immeuble B est le plus haut des trois immeubles."
         ],
-        "directive": "Avec « haut », décrivez « L’immeuble B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « haut », décrivez « L’immeuble B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’immeuble B est le plus haut des trois immeubles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1630,7 +1630,7 @@
         "answers": [
           "L’hôtel B est le plus cher des trois hôtels."
         ],
-        "directive": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’hôtel B est le plus cher des trois hôtels. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1647,7 +1647,7 @@
         "answers": [
           "La valise C est la moins lourde des trois valises."
         ],
-        "directive": "Avec « lourd », décrivez « La valise C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lourd », décrivez « La valise C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La valise C est la moins lourde des trois valises. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1664,7 +1664,7 @@
         "answers": [
           "Le sac B est le plus lourd des trois sacs."
         ],
-        "directive": "Avec « lourd », décrivez « Le sac B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lourd », décrivez « Le sac B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le sac B est le plus lourd des trois sacs. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1681,7 +1681,7 @@
         "answers": [
           "La règle B est la plus longue des trois règles."
         ],
-        "directive": "Avec « long », décrivez « La règle B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « La règle B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La règle B est la plus longue des trois règles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1698,7 +1698,7 @@
         "answers": [
           "Le crayon A est le plus court des trois crayons."
         ],
-        "directive": "Avec « court », décrivez « Le crayon A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « Le crayon A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le crayon A est le plus court des trois crayons. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1715,7 +1715,7 @@
         "answers": [
           "Le cahier B est le moins cher des trois cahiers."
         ],
-        "directive": "Avec « cher », décrivez « Le cahier B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le cahier B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le cahier B est le moins cher des trois cahiers. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1732,7 +1732,7 @@
         "answers": [
           "Le bureau B est le plus large des trois bureaux."
         ],
-        "directive": "Avec « large », décrivez « Le bureau B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « large », décrivez « Le bureau B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le bureau B est le plus large des trois bureaux. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1749,7 +1749,7 @@
         "answers": [
           "La table B est la moins haute des trois tables."
         ],
-        "directive": "Avec « haut », décrivez « La table B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « haut », décrivez « La table B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La table B est la moins haute des trois tables. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1766,7 +1766,7 @@
         "answers": [
           "Le trajet B est le moins long des trois trajets."
         ],
-        "directive": "Avec « long », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le trajet B est le moins long des trois trajets. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1783,7 +1783,7 @@
         "answers": [
           "Le bus B est le plus rapide des trois bus."
         ],
-        "directive": "Avec « rapide », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le bus B est le plus rapide des trois bus. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1800,7 +1800,7 @@
         "answers": [
           "Le train C est le plus cher des trois trains."
         ],
-        "directive": "Avec « cher », décrivez « Le train C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le train C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le train C est le plus cher des trois trains. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1817,7 +1817,7 @@
         "answers": [
           "Le vélo B est le plus léger des trois vélos."
         ],
-        "directive": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le vélo B est le plus léger des trois vélos. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1834,7 +1834,7 @@
         "answers": [
           "La rue B est la plus large des trois rues."
         ],
-        "directive": "Avec « large », décrivez « La rue B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « large », décrivez « La rue B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La rue B est la plus large des trois rues. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1851,7 +1851,7 @@
         "answers": [
           "Le pont B est le plus long des trois ponts."
         ],
-        "directive": "Avec « long », décrivez « Le pont B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « Le pont B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le pont B est le plus long des trois ponts. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1868,7 +1868,7 @@
         "answers": [
           "La tour C est la plus ancienne des trois tours."
         ],
-        "directive": "Avec « ancien », décrivez « La tour C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « ancien », décrivez « La tour C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La tour C est la plus ancienne des trois tours. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1885,7 +1885,7 @@
         "answers": [
           "Le parc C est le moins grand des trois parcs."
         ],
-        "directive": "Avec « grand », décrivez « Le parc C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « Le parc C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le parc C est le moins grand des trois parcs. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1902,7 +1902,7 @@
         "answers": [
           "L’arbre B est le plus haut des trois arbres."
         ],
-        "directive": "Avec « haut », décrivez « L’arbre B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « haut », décrivez « L’arbre B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’arbre B est le plus haut des trois arbres. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1919,7 +1919,7 @@
         "answers": [
           "La piscine A est la moins profonde des trois piscines."
         ],
-        "directive": "Avec « profond », décrivez « La piscine A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « profond », décrivez « La piscine A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La piscine A est la moins profonde des trois piscines. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1936,7 +1936,7 @@
         "answers": [
           "La salle B est la plus chaude des trois salles."
         ],
-        "directive": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La salle B est la plus chaude des trois salles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1953,7 +1953,7 @@
         "answers": [
           "La soupe A est la moins chaude des trois soupes."
         ],
-        "directive": "Avec « chaud », décrivez « La soupe A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « chaud », décrivez « La soupe A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La soupe A est la moins chaude des trois soupes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1970,7 +1970,7 @@
         "answers": [
           "La bouteille B est la plus grande des trois bouteilles."
         ],
-        "directive": "Avec « grand », décrivez « La bouteille B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « La bouteille B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La bouteille B est la plus grande des trois bouteilles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -1987,7 +1987,7 @@
         "answers": [
           "Le paquet B est le moins lourd des trois paquets."
         ],
-        "directive": "Avec « lourd », décrivez « Le paquet B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lourd », décrivez « Le paquet B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le paquet B est le moins lourd des trois paquets. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2004,7 +2004,7 @@
         "answers": [
           "Le pain B est le plus cher des trois pains."
         ],
-        "directive": "Avec « cher », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le pain B est le plus cher des trois pains. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2021,7 +2021,7 @@
         "answers": [
           "La pomme B est la plus lourde des trois pommes."
         ],
-        "directive": "Avec « lourd », décrivez « La pomme B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lourd », décrivez « La pomme B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La pomme B est la plus lourde des trois pommes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2038,7 +2038,7 @@
         "answers": [
           "Le film B est le plus court des trois films."
         ],
-        "directive": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le film B est le plus court des trois films. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2055,7 +2055,7 @@
         "answers": [
           "Le livre B est le plus long des trois livres."
         ],
-        "directive": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le livre B est le plus long des trois livres. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2072,7 +2072,7 @@
         "answers": [
           "La chanson C est la moins longue des trois chansons."
         ],
-        "directive": "Avec « long », décrivez « La chanson C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « La chanson C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La chanson C est la moins longue des trois chansons. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2089,7 +2089,7 @@
         "answers": [
           "L’exercice B est le plus difficile des trois exercices."
         ],
-        "directive": "Avec « difficile », décrivez « L’exercice B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « difficile », décrivez « L’exercice B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’exercice B est le plus difficile des trois exercices. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2106,7 +2106,7 @@
         "answers": [
           "L’activité B est la plus facile des trois activités."
         ],
-        "directive": "Avec « facile », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « facile », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’activité B est la plus facile des trois activités. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2123,7 +2123,7 @@
         "answers": [
           "L’ordinateur B est le plus léger des trois ordinateurs."
         ],
-        "directive": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’ordinateur B est le plus léger des trois ordinateurs. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2140,7 +2140,7 @@
         "answers": [
           "Le téléphone C est le moins cher des trois téléphones."
         ],
-        "directive": "Avec « cher », décrivez « Le téléphone C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le téléphone C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le téléphone C est le moins cher des trois téléphones. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2157,7 +2157,7 @@
         "answers": [
           "Les écrans B sont les plus grands des écrans exposés."
         ],
-        "directive": "Avec « grand », décrivez « Les écrans B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « Les écrans B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Les écrans B sont les plus grands des écrans exposés. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2174,7 +2174,7 @@
         "answers": [
           "La lampe B est la plus lumineuse des trois lampes."
         ],
-        "directive": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La lampe B est la plus lumineuse des trois lampes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2191,7 +2191,7 @@
         "answers": [
           "La machine A est la moins bruyante des trois machines."
         ],
-        "directive": "Avec « bruyant », décrivez « La machine A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bruyant », décrivez « La machine A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La machine A est la moins bruyante des trois machines. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2208,7 +2208,7 @@
         "answers": [
           "La paire C est la plus chère des trois paires."
         ],
-        "directive": "Avec « cher », décrivez « La paire C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « La paire C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La paire C est la plus chère des trois paires. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2225,7 +2225,7 @@
         "answers": [
           "La veste C est la plus légère des trois vestes."
         ],
-        "directive": "Avec « léger », décrivez « La veste C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « La veste C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La veste C est la plus légère des trois vestes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2242,7 +2242,7 @@
         "answers": [
           "La boîte B est la plus grande des trois boîtes."
         ],
-        "directive": "Avec « grand », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La boîte B est la plus grande des trois boîtes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2259,7 +2259,7 @@
         "answers": [
           "La corde A est la plus courte des trois cordes."
         ],
-        "directive": "Avec « court », décrivez « La corde A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « La corde A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La corde A est la plus courte des trois cordes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2276,7 +2276,7 @@
         "answers": [
           "Le parcours B est le plus long des trois parcours."
         ],
-        "directive": "Avec « long », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le parcours B est le plus long des trois parcours. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2293,7 +2293,7 @@
         "answers": [
           "Le sommet B est le plus haut des trois sommets."
         ],
-        "directive": "Avec « haut », décrivez « Le sommet B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « haut », décrivez « Le sommet B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le sommet B est le plus haut des trois sommets. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2310,7 +2310,7 @@
         "answers": [
           "Le musée C est le moins cher des trois musées."
         ],
-        "directive": "Avec « cher », décrivez « Le musée C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le musée C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le musée C est le moins cher des trois musées. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2327,7 +2327,7 @@
         "answers": [
           "Le cours C est le plus court des trois cours."
         ],
-        "directive": "Avec « court », décrivez « Le cours C » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « Le cours C » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le cours C est le plus court des trois cours. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2344,7 +2344,7 @@
         "answers": [
           "La recette B est la plus rapide des trois recettes."
         ],
-        "directive": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La recette B est la plus rapide des trois recettes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2361,7 +2361,7 @@
         "answers": [
           "Le colis B est le plus lourd des trois colis."
         ],
-        "directive": "Avec « lourd », décrivez « Le colis B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lourd », décrivez « Le colis B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le colis B est le plus lourd des trois colis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2378,7 +2378,7 @@
         "answers": [
           "La couverture B est la plus épaisse des trois couvertures."
         ],
-        "directive": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La couverture B est la plus épaisse des trois couvertures. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -2395,7 +2395,7 @@
         "answers": [
           "Les fenêtres A sont les moins larges des fenêtres exposées."
         ],
-        "directive": "Avec « large », décrivez « Les fenêtres A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « large », décrivez « Les fenêtres A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Les fenêtres A sont les moins larges des fenêtres exposées. Les formulations équivalentes respectant le classement sont recevables."
       }
@@ -2438,7 +2438,7 @@
           "Le studio B est le moins cher des trois studios."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2470,7 +2470,7 @@
           "La maison B est la plus grande des trois maisons."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « La maison B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « grand », décrivez « La maison B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2502,7 +2502,7 @@
           "La chambre B est la plus petite des trois chambres."
         ],
         "mode": "written",
-        "task": "Avec « petit », décrivez « La chambre B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « petit », décrivez « La chambre B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2534,7 +2534,7 @@
           "L’immeuble B est le plus haut des trois immeubles."
         ],
         "mode": "written",
-        "task": "Avec « haut », décrivez « L’immeuble B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « haut », décrivez « L’immeuble B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2566,7 +2566,7 @@
           "L’hôtel B est le plus cher des trois hôtels."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2598,7 +2598,7 @@
           "La valise C est la moins lourde des trois valises."
         ],
         "mode": "written",
-        "task": "Avec « lourd », décrivez « La valise C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lourd », décrivez « La valise C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2630,7 +2630,7 @@
           "Le sac B est le plus lourd des trois sacs."
         ],
         "mode": "written",
-        "task": "Avec « lourd », décrivez « Le sac B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lourd », décrivez « Le sac B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2662,7 +2662,7 @@
           "La règle B est la plus longue des trois règles."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « La règle B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « La règle B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2694,7 +2694,7 @@
           "Le crayon A est le plus court des trois crayons."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « Le crayon A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « court », décrivez « Le crayon A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2726,7 +2726,7 @@
           "Le cahier B est le moins cher des trois cahiers."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le cahier B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le cahier B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2758,7 +2758,7 @@
           "Le bureau B est le plus large des trois bureaux."
         ],
         "mode": "written",
-        "task": "Avec « large », décrivez « Le bureau B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « large », décrivez « Le bureau B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2790,7 +2790,7 @@
           "La table B est la moins haute des trois tables."
         ],
         "mode": "written",
-        "task": "Avec « haut », décrivez « La table B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « haut », décrivez « La table B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2822,7 +2822,7 @@
           "Le trajet B est le moins long des trois trajets."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2854,7 +2854,7 @@
           "Le bus B est le plus rapide des trois bus."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « rapide », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2886,7 +2886,7 @@
           "Le train C est le plus cher des trois trains."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le train C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le train C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2918,7 +2918,7 @@
           "Le vélo B est le plus léger des trois vélos."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2950,7 +2950,7 @@
           "La rue B est la plus large des trois rues."
         ],
         "mode": "written",
-        "task": "Avec « large », décrivez « La rue B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « large », décrivez « La rue B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2982,7 +2982,7 @@
           "Le pont B est le plus long des trois ponts."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « Le pont B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « Le pont B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3014,7 +3014,7 @@
           "La tour C est la plus ancienne des trois tours."
         ],
         "mode": "written",
-        "task": "Avec « ancien », décrivez « La tour C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « ancien », décrivez « La tour C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3046,7 +3046,7 @@
           "Le parc C est le moins grand des trois parcs."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « Le parc C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « grand », décrivez « Le parc C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3078,7 +3078,7 @@
           "L’arbre B est le plus haut des trois arbres."
         ],
         "mode": "written",
-        "task": "Avec « haut », décrivez « L’arbre B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « haut », décrivez « L’arbre B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3110,7 +3110,7 @@
           "La piscine A est la moins profonde des trois piscines."
         ],
         "mode": "written",
-        "task": "Avec « profond », décrivez « La piscine A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « profond », décrivez « La piscine A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3142,7 +3142,7 @@
           "La salle B est la plus chaude des trois salles."
         ],
         "mode": "written",
-        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3174,7 +3174,7 @@
           "La soupe A est la moins chaude des trois soupes."
         ],
         "mode": "written",
-        "task": "Avec « chaud », décrivez « La soupe A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « chaud », décrivez « La soupe A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3206,7 +3206,7 @@
           "La bouteille B est la plus grande des trois bouteilles."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « La bouteille B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « grand », décrivez « La bouteille B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3238,7 +3238,7 @@
           "Le paquet B est le moins lourd des trois paquets."
         ],
         "mode": "written",
-        "task": "Avec « lourd », décrivez « Le paquet B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lourd », décrivez « Le paquet B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3270,7 +3270,7 @@
           "Le pain B est le plus cher des trois pains."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3302,7 +3302,7 @@
           "La pomme B est la plus lourde des trois pommes."
         ],
         "mode": "written",
-        "task": "Avec « lourd », décrivez « La pomme B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lourd », décrivez « La pomme B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3334,7 +3334,7 @@
           "Le film B est le plus court des trois films."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3366,7 +3366,7 @@
           "Le livre B est le plus long des trois livres."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3398,7 +3398,7 @@
           "La chanson C est la moins longue des trois chansons."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « La chanson C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « La chanson C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3430,7 +3430,7 @@
           "L’exercice B est le plus difficile des trois exercices."
         ],
         "mode": "written",
-        "task": "Avec « difficile », décrivez « L’exercice B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « difficile », décrivez « L’exercice B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3462,7 +3462,7 @@
           "L’activité B est la plus facile des trois activités."
         ],
         "mode": "written",
-        "task": "Avec « facile », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « facile », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3494,7 +3494,7 @@
           "L’ordinateur B est le plus léger des trois ordinateurs."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3526,7 +3526,7 @@
           "Le téléphone C est le moins cher des trois téléphones."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le téléphone C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le téléphone C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3558,7 +3558,7 @@
           "Les écrans B sont les plus grands des écrans exposés."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « Les écrans B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « grand », décrivez « Les écrans B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3590,7 +3590,7 @@
           "La lampe B est la plus lumineuse des trois lampes."
         ],
         "mode": "written",
-        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3622,7 +3622,7 @@
           "La machine A est la moins bruyante des trois machines."
         ],
         "mode": "written",
-        "task": "Avec « bruyant », décrivez « La machine A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « bruyant », décrivez « La machine A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3654,7 +3654,7 @@
           "La paire C est la plus chère des trois paires."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « La paire C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « La paire C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3686,7 +3686,7 @@
           "La veste C est la plus légère des trois vestes."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « La veste C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « léger », décrivez « La veste C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3718,7 +3718,7 @@
           "La boîte B est la plus grande des trois boîtes."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « grand », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3750,7 +3750,7 @@
           "La corde A est la plus courte des trois cordes."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « La corde A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « court », décrivez « La corde A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3782,7 +3782,7 @@
           "Le parcours B est le plus long des trois parcours."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « long », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3814,7 +3814,7 @@
           "Le sommet B est le plus haut des trois sommets."
         ],
         "mode": "written",
-        "task": "Avec « haut », décrivez « Le sommet B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « haut », décrivez « Le sommet B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3846,7 +3846,7 @@
           "Le musée C est le moins cher des trois musées."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le musée C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « cher », décrivez « Le musée C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3878,7 +3878,7 @@
           "Le cours C est le plus court des trois cours."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « Le cours C » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « court », décrivez « Le cours C » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3910,7 +3910,7 @@
           "La recette B est la plus rapide des trois recettes."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3942,7 +3942,7 @@
           "Le colis B est le plus lourd des trois colis."
         ],
         "mode": "written",
-        "task": "Avec « lourd », décrivez « Le colis B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « lourd », décrivez « Le colis B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3974,7 +3974,7 @@
           "La couverture B est la plus épaisse des trois couvertures."
         ],
         "mode": "written",
-        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -4006,7 +4006,7 @@
           "Les fenêtres A sont les moins larges des fenêtres exposées."
         ],
         "mode": "written",
-        "task": "Avec « large », décrivez « Les fenêtres A » au superlatif. Précisez le groupe comparé. Faites une phrase complète.",
+        "task": "Avec « large », décrivez « Les fenêtres A » au superlatif. Dites clairement le groupe comparé. Faites une phrase complète.",
         "writeLines": 3,
         "rubric": [
           {
@@ -4046,7 +4046,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez au superlatif puis répondez à la relance."
+      "open-oral": "Décrivez au superlatif.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -4063,7 +4063,7 @@
           "Le studio B est le moins cher des trois studios.\nJe choisis le studio B pour payer moins."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4095,7 +4095,7 @@
           "La maison B est la plus grande des trois maisons.\nJe choisis la maison B pour avoir plus de place."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « La maison B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « La maison B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4127,7 +4127,7 @@
           "La chambre B est la plus petite des trois chambres.\nLa chambre B convient pour un petit bureau."
         ],
         "mode": "oral",
-        "task": "Avec « petit », décrivez « La chambre B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « petit », décrivez « La chambre B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4159,7 +4159,7 @@
           "L’immeuble B est le plus haut des trois immeubles.\nL’immeuble B se voit de loin."
         ],
         "mode": "oral",
-        "task": "Avec « haut », décrivez « L’immeuble B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « haut », décrivez « L’immeuble B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4191,7 +4191,7 @@
           "L’hôtel B est le plus cher des trois hôtels.\nJe garde l’hôtel C pour économiser."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4223,7 +4223,7 @@
           "La valise C est la moins lourde des trois valises.\nLa valise C est facile à porter."
         ],
         "mode": "oral",
-        "task": "Avec « lourd », décrivez « La valise C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lourd », décrivez « La valise C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4255,7 +4255,7 @@
           "Le sac B est le plus lourd des trois sacs.\nJe prends le sac C pour marcher."
         ],
         "mode": "oral",
-        "task": "Avec « lourd », décrivez « Le sac B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lourd », décrivez « Le sac B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4287,7 +4287,7 @@
           "La règle B est la plus longue des trois règles.\nLa règle B permet de tracer un long trait."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « La règle B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « La règle B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4319,7 +4319,7 @@
           "Le crayon A est le plus court des trois crayons.\nJe prends le crayon B pour écrire longtemps."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « Le crayon A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « court », décrivez « Le crayon A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4351,7 +4351,7 @@
           "Le cahier B est le moins cher des trois cahiers.\nJe peux acheter le cahier B avec deux francs."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le cahier B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le cahier B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4383,7 +4383,7 @@
           "Le bureau B est le plus large des trois bureaux.\nLe bureau B laisse plus de place pour les livres."
         ],
         "mode": "oral",
-        "task": "Avec « large », décrivez « Le bureau B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « large », décrivez « Le bureau B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4415,7 +4415,7 @@
           "La table B est la moins haute des trois tables.\nLa table B convient aux petites chaises."
         ],
         "mode": "oral",
-        "task": "Avec « haut », décrivez « La table B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « haut », décrivez « La table B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4447,7 +4447,7 @@
           "Le trajet B est le moins long des trois trajets.\nJe prends le trajet B pour arriver vite."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4479,7 +4479,7 @@
           "Le bus B est le plus rapide des trois bus.\nJe prends le bus B pour gagner du temps."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4511,7 +4511,7 @@
           "Le train C est le plus cher des trois trains.\nJe préfère le billet du train B."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le train C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le train C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4543,7 +4543,7 @@
           "Le vélo B est le plus léger des trois vélos.\nJe choisis le vélo B pour le porter dans l’escalier."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4575,7 +4575,7 @@
           "La rue B est la plus large des trois rues.\nDeux véhicules passent facilement dans la rue B."
         ],
         "mode": "oral",
-        "task": "Avec « large », décrivez « La rue B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « large », décrivez « La rue B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4607,7 +4607,7 @@
           "Le pont B est le plus long des trois ponts.\nTraverser le pont B prend plus de temps."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « Le pont B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « Le pont B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4639,7 +4639,7 @@
           "La tour C est la plus ancienne des trois tours.\nLa tour C a été construite en premier."
         ],
         "mode": "oral",
-        "task": "Avec « ancien », décrivez « La tour C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « ancien », décrivez « La tour C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4671,7 +4671,7 @@
           "Le parc C est le moins grand des trois parcs.\nJe choisis le parc B pour une longue promenade."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « Le parc C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « Le parc C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4703,7 +4703,7 @@
           "L’arbre B est le plus haut des trois arbres.\nL’arbre B dépasse les deux autres."
         ],
         "mode": "oral",
-        "task": "Avec « haut », décrivez « L’arbre B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « haut », décrivez « L’arbre B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4735,7 +4735,7 @@
           "La piscine A est la moins profonde des trois piscines.\nLa piscine A est la moins profonde, mais on respecte les règles de sécurité."
         ],
         "mode": "oral",
-        "task": "Avec « profond », décrivez « La piscine A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « profond », décrivez « La piscine A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4767,7 +4767,7 @@
           "La salle B est la plus chaude des trois salles.\nJ’ouvre la fenêtre de la salle B."
         ],
         "mode": "oral",
-        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4799,7 +4799,7 @@
           "La soupe A est la moins chaude des trois soupes.\nLa soupe A a davantage refroidi."
         ],
         "mode": "oral",
-        "task": "Avec « chaud », décrivez « La soupe A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « chaud », décrivez « La soupe A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4831,7 +4831,7 @@
           "La bouteille B est la plus grande des trois bouteilles.\nLa bouteille B contient le plus d’eau quand elle est pleine."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « La bouteille B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « La bouteille B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4863,7 +4863,7 @@
           "Le paquet B est le moins lourd des trois paquets.\nLe paquet B suffit pour une petite quantité."
         ],
         "mode": "oral",
-        "task": "Avec « lourd », décrivez « Le paquet B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lourd », décrivez « Le paquet B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4895,7 +4895,7 @@
           "Le pain B est le plus cher des trois pains.\nLe pain C coûte deux francs."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4927,7 +4927,7 @@
           "La pomme B est la plus lourde des trois pommes.\nLa pomme B pèse cinquante grammes de plus que la pomme A."
         ],
         "mode": "oral",
-        "task": "Avec « lourd », décrivez « La pomme B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lourd », décrivez « La pomme B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4959,7 +4959,7 @@
           "Le film B est le plus court des trois films.\nLe film B finit le plus vite si tous commencent ensemble."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4991,7 +4991,7 @@
           "Le livre B est le plus long des trois livres.\nLe livre B demande plus de lecture."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5023,7 +5023,7 @@
           "La chanson C est la moins longue des trois chansons.\nLa chanson C dure deux minutes et demie."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « La chanson C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « La chanson C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5055,7 +5055,7 @@
           "L’exercice B est le plus difficile des trois exercices.\nJe demande de l’aide pour l’exercice B."
         ],
         "mode": "oral",
-        "task": "Avec « difficile », décrivez « L’exercice B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « difficile », décrivez « L’exercice B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5087,7 +5087,7 @@
           "L’activité B est la plus facile des trois activités.\nJe commence par l’activité B."
         ],
         "mode": "oral",
-        "task": "Avec « facile », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « facile », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5119,7 +5119,7 @@
           "L’ordinateur B est le plus léger des trois ordinateurs.\nJe transporte l’ordinateur B dans mon sac."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5151,7 +5151,7 @@
           "Le téléphone C est le moins cher des trois téléphones.\nLe téléphone C respecte mon petit budget."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le téléphone C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le téléphone C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5183,7 +5183,7 @@
           "Les écrans B sont les plus grands des écrans exposés.\nJe choisis les écrans B pour voir les détails."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « Les écrans B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « Les écrans B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5215,7 +5215,7 @@
           "La lampe B est la plus lumineuse des trois lampes.\nLa lampe B éclaire davantage la table."
         ],
         "mode": "oral",
-        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5247,7 +5247,7 @@
           "La machine A est la moins bruyante des trois machines.\nJe préfère la machine A pour travailler au calme."
         ],
         "mode": "oral",
-        "task": "Avec « bruyant », décrivez « La machine A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « bruyant », décrivez « La machine A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5279,7 +5279,7 @@
           "La paire C est la plus chère des trois paires.\nLa paire B coûte quarante-cinq francs."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « La paire C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « La paire C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5311,7 +5311,7 @@
           "La veste C est la plus légère des trois vestes.\nJe prends la veste C pour voyager léger."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « La veste C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « La veste C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5343,7 +5343,7 @@
           "La boîte B est la plus grande des trois boîtes.\nLa boîte B peut contenir davantage d’objets."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5375,7 +5375,7 @@
           "La corde A est la plus courte des trois cordes.\nJe garde la corde B pour une grande distance."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « La corde A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « court », décrivez « La corde A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5407,7 +5407,7 @@
           "Le parcours B est le plus long des trois parcours.\nJe prends le parcours C pour une petite sortie."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « long », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5439,7 +5439,7 @@
           "Le sommet B est le plus haut des trois sommets.\nLe sommet B est à deux mille quatre cents mètres."
         ],
         "mode": "oral",
-        "task": "Avec « haut », décrivez « Le sommet B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « haut », décrivez « Le sommet B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5471,7 +5471,7 @@
           "Le musée C est le moins cher des trois musées.\nJe visite le musée C avec cinq francs."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le musée C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le musée C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5503,7 +5503,7 @@
           "Le cours C est le plus court des trois cours.\nLe cours C dure trois quarts d’heure."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « Le cours C » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « court », décrivez « Le cours C » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5535,7 +5535,7 @@
           "La recette B est la plus rapide des trois recettes.\nJe choisis la recette B quand j’ai peu de temps."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5567,7 +5567,7 @@
           "Le colis B est le plus lourd des trois colis.\nJe porte le colis B avec un chariot."
         ],
         "mode": "oral",
-        "task": "Avec « lourd », décrivez « Le colis B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « lourd », décrivez « Le colis B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5599,7 +5599,7 @@
           "La couverture B est la plus épaisse des trois couvertures.\nLa couverture B est plus épaisse que les deux autres."
         ],
         "mode": "oral",
-        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5631,7 +5631,7 @@
           "Les fenêtres A sont les moins larges des fenêtres exposées.\nLes fenêtres A mesurent quatre-vingts centimètres de large."
         ],
         "mode": "oral",
-        "task": "Avec « large », décrivez « Les fenêtres A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez puis échangez les rôles.",
+        "task": "Avec « large », décrivez « Les fenêtres A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7205,7 +7205,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Transformez les informations en une phrase au superlatif. Précisez le groupe comparé."
+      "transform": "Transformez les informations en une phrase au superlatif. Dites clairement le groupe comparé."
     },
     "units": [
       {
@@ -7221,7 +7221,7 @@
         "answers": [
           "Le studio B est le moins cher des trois studios."
         ],
-        "directive": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le studio B est le moins cher des trois studios. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7238,7 +7238,7 @@
         "answers": [
           "Le train B est le plus rapide des trois trains."
         ],
-        "directive": "Avec « rapide », décrivez « Le train B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « Le train B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le train B est le plus rapide des trois trains. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7255,7 +7255,7 @@
         "answers": [
           "L’hôtel B est le moins cher des trois hôtels."
         ],
-        "directive": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’hôtel B est le moins cher des trois hôtels. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7272,7 +7272,7 @@
         "answers": [
           "La salle B est la plus grande des trois salles."
         ],
-        "directive": "Avec « grand », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La salle B est la plus grande des trois salles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7289,7 +7289,7 @@
         "answers": [
           "Le vélo B est le plus léger des trois vélos."
         ],
-        "directive": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le vélo B est le plus léger des trois vélos. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7306,7 +7306,7 @@
         "answers": [
           "Le film B est le plus court des trois films."
         ],
-        "directive": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le film B est le plus court des trois films. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7323,7 +7323,7 @@
         "answers": [
           "Le livre B est le moins long des trois livres."
         ],
-        "directive": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le livre B est le moins long des trois livres. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7340,7 +7340,7 @@
         "answers": [
           "L’ordinateur B est le plus léger des trois ordinateurs."
         ],
-        "directive": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’ordinateur B est le plus léger des trois ordinateurs. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7357,7 +7357,7 @@
         "answers": [
           "Le téléphone B est le plus endurant des trois téléphones."
         ],
-        "directive": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le téléphone B est le plus endurant des trois téléphones. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7374,7 +7374,7 @@
         "answers": [
           "La machine B est la moins bruyante des trois machines."
         ],
-        "directive": "Avec « bruyant », décrivez « La machine B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bruyant », décrivez « La machine B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La machine B est la moins bruyante des trois machines. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7391,7 +7391,7 @@
         "answers": [
           "Le parcours B est le plus rapide des trois parcours."
         ],
-        "directive": "Avec « rapide », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le parcours B est le plus rapide des trois parcours. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7408,7 +7408,7 @@
         "answers": [
           "Le bus B est le moins cher des trois bus."
         ],
-        "directive": "Avec « cher », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le bus B est le moins cher des trois bus. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7425,7 +7425,7 @@
         "answers": [
           "Le repas B est le moins cher des trois repas."
         ],
-        "directive": "Avec « cher », décrivez « Le repas B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le repas B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le repas B est le moins cher des trois repas. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7442,7 +7442,7 @@
         "answers": [
           "La recette B est la plus rapide des trois recettes."
         ],
-        "directive": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La recette B est la plus rapide des trois recettes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7459,7 +7459,7 @@
         "answers": [
           "La sortie B est la moins chère des trois sorties."
         ],
-        "directive": "Avec « cher », décrivez « La sortie B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « La sortie B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La sortie B est la moins chère des trois sorties. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7476,7 +7476,7 @@
         "answers": [
           "La piscine B est la plus proche des trois piscines."
         ],
-        "directive": "Avec « proche », décrivez « La piscine B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « proche », décrivez « La piscine B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La piscine B est la plus proche des trois piscines. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7493,7 +7493,7 @@
         "answers": [
           "Le parc B est le plus grand des trois parcs."
         ],
-        "directive": "Avec « grand », décrivez « Le parc B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « grand », décrivez « Le parc B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le parc B est le plus grand des trois parcs. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7510,7 +7510,7 @@
         "answers": [
           "Le camping B est le moins cher des trois campings."
         ],
-        "directive": "Avec « cher », décrivez « Le camping B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le camping B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le camping B est le moins cher des trois campings. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7527,7 +7527,7 @@
         "answers": [
           "La paire B est la moins chère des trois paires."
         ],
-        "directive": "Avec « cher », décrivez « La paire B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « La paire B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La paire B est la moins chère des trois paires. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7544,7 +7544,7 @@
         "answers": [
           "La veste B est la plus légère des trois vestes."
         ],
-        "directive": "Avec « léger », décrivez « La veste B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « La veste B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La veste B est la plus légère des trois vestes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7561,7 +7561,7 @@
         "answers": [
           "La valise B est la plus légère des trois valises."
         ],
-        "directive": "Avec « léger », décrivez « La valise B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « léger », décrivez « La valise B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La valise B est la plus légère des trois valises. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7578,7 +7578,7 @@
         "answers": [
           "La table B est la plus large des trois tables."
         ],
-        "directive": "Avec « large », décrivez « La table B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « large », décrivez « La table B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La table B est la plus large des trois tables. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7595,7 +7595,7 @@
         "answers": [
           "L’étagère B est la moins chère des trois étagères."
         ],
-        "directive": "Avec « cher », décrivez « L’étagère B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « L’étagère B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’étagère B est la moins chère des trois étagères. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7612,7 +7612,7 @@
         "answers": [
           "La lampe B est la plus lumineuse des trois lampes."
         ],
-        "directive": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La lampe B est la plus lumineuse des trois lampes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7629,7 +7629,7 @@
         "answers": [
           "L’imprimante B est la plus rapide des trois imprimantes."
         ],
-        "directive": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’imprimante B est la plus rapide des trois imprimantes. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7646,7 +7646,7 @@
         "answers": [
           "L’atelier B est le plus court des trois ateliers."
         ],
-        "directive": "Avec « court », décrivez « L’atelier B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « L’atelier B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’atelier B est le plus court des trois ateliers. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7663,7 +7663,7 @@
         "answers": [
           "Le cours B est le moins cher des trois cours."
         ],
-        "directive": "Avec « cher », décrivez « Le cours B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « Le cours B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le cours B est le moins cher des trois cours. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7680,7 +7680,7 @@
         "answers": [
           "L’activité B est la moins chère des trois activités."
         ],
-        "directive": "Avec « cher », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’activité B est la moins chère des trois activités. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7697,7 +7697,7 @@
         "answers": [
           "La salle B est la plus chaude des trois salles."
         ],
-        "directive": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La salle B est la plus chaude des trois salles. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7714,7 +7714,7 @@
         "answers": [
           "La couverture B est la plus épaisse des trois couvertures."
         ],
-        "directive": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La couverture B est la plus épaisse des trois couvertures. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7731,7 +7731,7 @@
         "answers": [
           "Le pain B est le meilleur des trois pains."
         ],
-        "directive": "Avec « bon », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le pain B est le meilleur des trois pains. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7748,7 +7748,7 @@
         "answers": [
           "La soupe B est la meilleure des trois soupes."
         ],
-        "directive": "Avec « bon », décrivez « La soupe B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « La soupe B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La soupe B est la meilleure des trois soupes. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7765,7 +7765,7 @@
         "answers": [
           "Le service B est le meilleur des trois services."
         ],
-        "directive": "Avec « bon », décrivez « Le service B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « Le service B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le service B est le meilleur des trois services. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7782,7 +7782,7 @@
         "answers": [
           "L’équipe B est la meilleure des trois équipes."
         ],
-        "directive": "Avec « bon », décrivez « L’équipe B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « L’équipe B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’équipe B est la meilleure des trois équipes. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7799,7 +7799,7 @@
         "answers": [
           "La traduction B est la meilleure des trois traductions."
         ],
-        "directive": "Avec « bon », décrivez « La traduction B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « La traduction B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La traduction B est la meilleure des trois traductions. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7816,7 +7816,7 @@
         "answers": [
           "Les outils B sont les meilleurs des outils évalués."
         ],
-        "directive": "Avec « bon », décrivez « Les outils B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « Les outils B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Les outils B sont les meilleurs des outils évalués. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7833,7 +7833,7 @@
         "answers": [
           "La place B est la meilleure des trois places."
         ],
-        "directive": "Avec « bon », décrivez « La place B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « La place B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La place B est la meilleure des trois places. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7850,7 +7850,7 @@
         "answers": [
           "Les solutions B sont les meilleures des solutions évaluées."
         ],
-        "directive": "Avec « bon », décrivez « Les solutions B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « bon », décrivez « Les solutions B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Les solutions B sont les meilleures des solutions évaluées. Bon devient meilleur, avec l’accord requis. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7868,7 +7868,7 @@
           "La route A est la pire des trois routes.",
           "La route A est la plus mauvaise des trois routes."
         ],
-        "directive": "Avec « mauvais », décrivez « La route A » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « La route A » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La route A est la pire des trois routes. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7886,7 +7886,7 @@
           "Le signal B est le pire des trois signaux.",
           "Le signal B est le plus mauvais des trois signaux."
         ],
-        "directive": "Avec « mauvais », décrivez « Le signal B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « Le signal B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le signal B est le pire des trois signaux. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7904,7 +7904,7 @@
           "L’isolation B est la pire des trois isolations.",
           "L’isolation B est la plus mauvaise des trois isolations."
         ],
-        "directive": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’isolation B est la pire des trois isolations. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7922,7 +7922,7 @@
           "Le trajet B est le pire des trois trajets.",
           "Le trajet B est le plus mauvais des trois trajets."
         ],
-        "directive": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le trajet B est le pire des trois trajets. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7940,7 +7940,7 @@
           "La série B est la pire des trois séries.",
           "La série B est la plus mauvaise des trois séries."
         ],
-        "directive": "Avec « mauvais », décrivez « La série B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « La série B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La série B est la pire des trois séries. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7958,7 +7958,7 @@
           "Le bilan B est le pire des trois bilans.",
           "Le bilan B est le plus mauvais des trois bilans."
         ],
-        "directive": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le bilan B est le pire des trois bilans. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7976,7 +7976,7 @@
           "La boîte B est la pire des trois boîtes.",
           "La boîte B est la plus mauvaise des trois boîtes."
         ],
-        "directive": "Avec « mauvais », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « mauvais », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La boîte B est la pire des trois boîtes. « Le/la/les pire(s) » et « le/la/les plus mauvais(es) » sont recevables pour ce sens. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -7993,7 +7993,7 @@
         "answers": [
           "Le document B est le plus ancien des trois documents."
         ],
-        "directive": "Avec « ancien », décrivez « Le document B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « ancien », décrivez « Le document B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le document B est le plus ancien des trois documents. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -8010,7 +8010,7 @@
         "answers": [
           "L’envoi B est le moins cher des trois envois."
         ],
-        "directive": "Avec « cher », décrivez « L’envoi B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « cher », décrivez « L’envoi B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’envoi B est le moins cher des trois envois. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -8027,7 +8027,7 @@
         "answers": [
           "Le concert B est le plus court des trois concerts."
         ],
-        "directive": "Avec « court », décrivez « Le concert B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « Le concert B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : Le concert B est le plus court des trois concerts. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -8044,7 +8044,7 @@
         "answers": [
           "L’itinéraire B est le plus court des trois itinéraires."
         ],
-        "directive": "Avec « court », décrivez « L’itinéraire B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « court », décrivez « L’itinéraire B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : L’itinéraire B est le plus court des trois itinéraires. Les formulations équivalentes respectant le classement sont recevables."
       },
@@ -8061,7 +8061,7 @@
         "answers": [
           "La fenêtre B est la plus haute des trois fenêtres."
         ],
-        "directive": "Avec « haut », décrivez « La fenêtre B » au superlatif. Précisez le groupe comparé. Écrivez une phrase complète et précisez le groupe de comparaison.",
+        "directive": "Avec « haut », décrivez « La fenêtre B » au superlatif. Dites clairement le groupe comparé. Écrivez une phrase complète et dites clairement le groupe de comparaison.",
         "responseLines": 2,
         "explanation": "Les trois valeurs déterminent le classement. Modèle : La fenêtre B est la plus haute des trois fenêtres. Les formulations équivalentes respectant le classement sont recevables."
       }
@@ -8104,7 +8104,7 @@
           "Le studio B est le moins cher des trois studios.\nJe choisis A : il respecte le budget et il est près de l’école, même si B est le moins cher."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8140,7 +8140,7 @@
           "Le train B est le plus rapide des trois trains.\nJe prends A : il respecte le temps et le budget ; B est trop cher et C trop lent."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « Le train B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « rapide », décrivez « Le train B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8176,7 +8176,7 @@
           "L’hôtel B est le moins cher des trois hôtels.\nJe choisis A : il est calme et coûte moins de 100 francs ; B est moins cher mais bruyant."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8212,7 +8212,7 @@
           "La salle B est la plus grande des trois salles.\nJe réserve A : elle a assez de places et son accès est sans escalier, contrairement à B."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « grand », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8248,7 +8248,7 @@
           "Le vélo B est le plus léger des trois vélos.\nJe choisis A : il respecte les deux limites ; B est plus léger mais trop cher."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8284,7 +8284,7 @@
           "Le film B est le plus court des trois films.\nJe regarde A : il tient dans le temps disponible et il a les sous-titres souhaités."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8320,7 +8320,7 @@
           "Le livre B est le moins long des trois livres.\nJe prends A : il est plus court que C et, contrairement à B, il propose un lexique."
         ],
         "mode": "written",
-        "task": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8356,7 +8356,7 @@
           "L’ordinateur B est le plus léger des trois ordinateurs.\nJe choisis A : sa mémoire suffit et son poids est inférieur à deux kilogrammes."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8392,7 +8392,7 @@
           "Le téléphone B est le plus endurant des trois téléphones.\nJe choisis A : il a plus d’autonomie que C tout en restant dans le budget ; B le dépasse."
         ],
         "mode": "written",
-        "task": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8428,7 +8428,7 @@
           "La machine B est la moins bruyante des trois machines.\nJe prends A : elle consomme moins de 50 kWh et fait moins de bruit que C ; B consomme trop."
         ],
         "mode": "written",
-        "task": "Avec « bruyant », décrivez « La machine B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bruyant », décrivez « La machine B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8464,7 +8464,7 @@
           "Le parcours B est le plus rapide des trois parcours.\nJe prends A : c’est le plus rapide des deux parcours sans escalier."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « rapide », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8500,7 +8500,7 @@
           "Le bus B est le moins cher des trois bus.\nJe prends A : il arrive avant 9 h et coûte moins que C ; B arrive trop tard."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8536,7 +8536,7 @@
           "Le repas B est le moins cher des trois repas.\nJe choisis A : il est sans noix et respecte le budget ; le prix ne suffit pas à choisir B."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le repas B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « Le repas B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8572,7 +8572,7 @@
           "La recette B est la plus rapide des trois recettes.\nJe prépare A : les ingrédients sont disponibles et la préparation dure moins de trente minutes."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8608,7 +8608,7 @@
           "La sortie B est la moins chère des trois sorties.\nJe choisis A : elle est à l’intérieur et respecte le budget ; C est trop chère."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « La sortie B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « La sortie B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8644,7 +8644,7 @@
           "La piscine B est la plus proche des trois piscines.\nJe vais à A : elle est ouverte après 18 h et plus proche que C."
         ],
         "mode": "written",
-        "task": "Avec « proche », décrivez « La piscine B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « proche », décrivez « La piscine B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8680,7 +8680,7 @@
           "Le parc B est le plus grand des trois parcs.\nJe choisis A : il est plus grand que C et possède assez de tables à l’ombre ; B n’en a pas assez."
         ],
         "mode": "written",
-        "task": "Avec « grand », décrivez « Le parc B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « grand », décrivez « Le parc B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8716,7 +8716,7 @@
           "Le camping B est le moins cher des trois campings.\nJe réserve A : il a de l’eau potable et reste sous 25 francs."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le camping B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « Le camping B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8752,7 +8752,7 @@
           "La paire B est la moins chère des trois paires.\nJe prends A : elle est imperméable et respecte le budget."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « La paire B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « La paire B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8788,7 +8788,7 @@
           "La veste B est la plus légère des trois vestes.\nJe choisis A : c’est la plus légère des deux vestes avec les poches nécessaires."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « La veste B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « léger », décrivez « La veste B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8824,7 +8824,7 @@
           "La valise B est la plus légère des trois valises.\nJe prends A : elle est autorisée en cabine et plus légère que C ; B est trop longue."
         ],
         "mode": "written",
-        "task": "Avec « léger », décrivez « La valise B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « léger », décrivez « La valise B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8860,7 +8860,7 @@
           "La table B est la plus large des trois tables.\nJe choisis A : c’est la plus large qui tient dans l’espace et elle se plie."
         ],
         "mode": "written",
-        "task": "Avec « large », décrivez « La table B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « large », décrivez « La table B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8896,7 +8896,7 @@
           "L’étagère B est la moins chère des trois étagères.\nJe prends A : elle supporte la charge et coûte moins que C ; B ne la supporte pas."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « L’étagère B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « L’étagère B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8932,7 +8932,7 @@
           "La lampe B est la plus lumineuse des trois lampes.\nJe prends A : elle éclaire assez et consomme moins de dix watts."
         ],
         "mode": "written",
-        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -8968,7 +8968,7 @@
           "L’imprimante B est la plus rapide des trois imprimantes.\nJe choisis A : elle est plus rapide que C et propose le recto verso."
         ],
         "mode": "written",
-        "task": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9004,7 +9004,7 @@
           "L’atelier B est le plus court des trois ateliers.\nJe m’inscris à A : c’est le plus court des deux ateliers du samedi."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « L’atelier B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « court », décrivez « L’atelier B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9040,7 +9040,7 @@
           "Le cours B est le moins cher des trois cours.\nJe choisis A : il est accessible à pied et coûte moins que C."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « Le cours B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « Le cours B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9076,7 +9076,7 @@
           "L’activité B est la moins chère des trois activités.\nJe choisis A : elle finit avant dix-huit heures et coûte moins que C."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9112,7 +9112,7 @@
           "La salle B est la plus chaude des trois salles.\nJe choisis A : elle a assez de places et sa température dépasse dix-neuf degrés."
         ],
         "mode": "written",
-        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9148,7 +9148,7 @@
           "La couverture B est la plus épaisse des trois couvertures.\nJe prends A : elle est plus épaisse que C tout en restant dans le budget."
         ],
         "mode": "written",
-        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9184,7 +9184,7 @@
           "Le pain B est le meilleur des trois pains.\nJe prends A : parmi les pains disponibles, c’est celui qui a la meilleure note."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9220,7 +9220,7 @@
           "La soupe B est la meilleure des trois soupes.\nJe choisis A : elle a une meilleure note que C et respecte le budget."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « La soupe B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « La soupe B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9256,7 +9256,7 @@
           "Le service B est le meilleur des trois services.\nJe retiens A : son service est mieux noté que celui de C et il reste des places."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « Le service B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « Le service B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9292,7 +9292,7 @@
           "L’équipe B est la meilleure des trois équipes.\nJe propose A pour vendredi : elle est disponible et mieux notée que C."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « L’équipe B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « L’équipe B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9328,7 +9328,7 @@
           "La traduction B est la meilleure des trois traductions.\nJe choisis A : elle est plus fidèle que C et reste accessible au public visé."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « La traduction B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « La traduction B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9364,7 +9364,7 @@
           "Les outils B sont les meilleurs des outils évalués.\nJe prends les outils A : ils respectent le budget et leur qualité est mieux notée que celle des outils C."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « Les outils B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « Les outils B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9400,7 +9400,7 @@
           "La place B est la meilleure des trois places.\nJe choisis A : elle est accessible et mieux notée que C pour le confort."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « La place B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « La place B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9436,7 +9436,7 @@
           "Les solutions B sont les meilleures des solutions évaluées.\nJe retiens les solutions A : elles sont réalisables cette semaine et mieux notées que les solutions C."
         ],
         "mode": "written",
-        "task": "Avec « bon », décrivez « Les solutions B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « bon », décrivez « Les solutions B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9472,7 +9472,7 @@
           "La route A est la pire des trois routes.\nJe prends C : parmi les routes ouvertes, son indice de danger est le plus faible."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « La route A » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « La route A » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9508,7 +9508,7 @@
           "Le signal B est le pire des trois signaux.\nJe choisis C pour la maison : il la couvre et subit moins de coupures que A."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « Le signal B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « Le signal B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9544,7 +9544,7 @@
           "L’isolation B est la pire des trois isolations.\nJe donne la priorité à B : parmi les rénovations possibles, ses pertes sont les plus fortes."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9580,7 +9580,7 @@
           "Le trajet B est le pire des trois trajets.\nJe prends A : il arrive avant huit heures même avec dix minutes de retard ; B a le plus de retards et C arrive trop tard."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9616,7 +9616,7 @@
           "La série B est la pire des trois séries.\nJe commence par A : elle est urgente et contient plus d’erreurs que C, même si B est la pire des trois."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « La série B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « La série B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9652,7 +9652,7 @@
           "Le bilan B est le pire des trois bilans.\nJe modifie A en priorité : c’est le bilan encore modifiable qui produit le plus de déchets."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9688,7 +9688,7 @@
           "La boîte B est la pire des trois boîtes.\nJe choisis C : elle n’a aucune fissure ; B est la pire des trois."
         ],
         "mode": "written",
-        "task": "Avec « mauvais », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « mauvais », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9724,7 +9724,7 @@
           "Le document B est le plus ancien des trois documents.\nJe consulte A : c’est le plus ancien des documents accessibles sans autorisation."
         ],
         "mode": "written",
-        "task": "Avec « ancien », décrivez « Le document B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « ancien », décrivez « Le document B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9760,7 +9760,7 @@
           "L’envoi B est le moins cher des trois envois.\nJe choisis A : il respecte le délai et coûte moins que C."
         ],
         "mode": "written",
-        "task": "Avec « cher », décrivez « L’envoi B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « cher », décrivez « L’envoi B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9796,7 +9796,7 @@
           "Le concert B est le plus court des trois concerts.\nJe choisis A : il finit assez tôt et dure moins longtemps que C."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « Le concert B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « court », décrivez « Le concert B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9832,7 +9832,7 @@
           "L’itinéraire B est le plus court des trois itinéraires.\nJe choisis A : il est balisé et ne dépasse pas huit kilomètres."
         ],
         "mode": "written",
-        "task": "Avec « court », décrivez « L’itinéraire B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « court », décrivez « L’itinéraire B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9868,7 +9868,7 @@
           "La fenêtre B est la plus haute des trois fenêtres.\nJe choisis A : c’est la plus haute qui tient dans la largeur disponible."
         ],
         "mode": "written",
-        "task": "Avec « haut », décrivez « La fenêtre B » au superlatif. Précisez le groupe comparé. Puis choisissez une option adaptée aux conditions et justifiez ce choix.",
+        "task": "Avec « haut », décrivez « La fenêtre B » au superlatif. Dites clairement le groupe comparé.\nChoisissez une option adaptée aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -9912,7 +9912,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez au superlatif puis répondez à la relance. Tenez compte des conditions pour justifier votre choix."
+      "open-oral": "Décrivez au superlatif.\nRépondez à la question suivante. Tenez compte des conditions pour justifier votre choix."
     },
     "units": [
       {
@@ -9929,7 +9929,7 @@
           "Le studio B est le moins cher des trois studios.\nJe choisis A : il respecte le budget et il est près de l’école, même si B est le moins cher."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le studio B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9965,7 +9965,7 @@
           "Le train B est le plus rapide des trois trains.\nJe prends A : il respecte le temps et le budget ; B est trop cher et C trop lent."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « Le train B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « Le train B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10001,7 +10001,7 @@
           "L’hôtel B est le moins cher des trois hôtels.\nJe choisis A : il est calme et coûte moins de 100 francs ; B est moins cher mais bruyant."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « L’hôtel B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10037,7 +10037,7 @@
           "La salle B est la plus grande des trois salles.\nJe réserve A : elle a assez de places et son accès est sans escalier, contrairement à B."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10073,7 +10073,7 @@
           "Le vélo B est le plus léger des trois vélos.\nJe choisis A : il respecte les deux limites ; B est plus léger mais trop cher."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « Le vélo B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10109,7 +10109,7 @@
           "Le film B est le plus court des trois films.\nJe regarde A : il tient dans le temps disponible et il a les sous-titres souhaités."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « Le film B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « court », décrivez « Le film B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10145,7 +10145,7 @@
           "Le livre B est le moins long des trois livres.\nJe prends A : il est plus court que C et, contrairement à B, il propose un lexique."
         ],
         "mode": "oral",
-        "task": "Avec « long », décrivez « Le livre B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « long », décrivez « Le livre B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10181,7 +10181,7 @@
           "L’ordinateur B est le plus léger des trois ordinateurs.\nJe choisis A : sa mémoire suffit et son poids est inférieur à deux kilogrammes."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « L’ordinateur B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10217,7 +10217,7 @@
           "Le téléphone B est le plus endurant des trois téléphones.\nJe choisis A : il a plus d’autonomie que C tout en restant dans le budget ; B le dépasse."
         ],
         "mode": "oral",
-        "task": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « endurant », décrivez « Le téléphone B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10253,7 +10253,7 @@
           "La machine B est la moins bruyante des trois machines.\nJe prends A : elle consomme moins de 50 kWh et fait moins de bruit que C ; B consomme trop."
         ],
         "mode": "oral",
-        "task": "Avec « bruyant », décrivez « La machine B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bruyant », décrivez « La machine B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10289,7 +10289,7 @@
           "Le parcours B est le plus rapide des trois parcours.\nJe prends A : c’est le plus rapide des deux parcours sans escalier."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « Le parcours B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « Le parcours B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10325,7 +10325,7 @@
           "Le bus B est le moins cher des trois bus.\nJe prends A : il arrive avant 9 h et coûte moins que C ; B arrive trop tard."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le bus B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le bus B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10361,7 +10361,7 @@
           "Le repas B est le moins cher des trois repas.\nJe choisis A : il est sans noix et respecte le budget ; le prix ne suffit pas à choisir B."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le repas B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le repas B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10397,7 +10397,7 @@
           "La recette B est la plus rapide des trois recettes.\nJe prépare A : les ingrédients sont disponibles et la préparation dure moins de trente minutes."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « La recette B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10433,7 +10433,7 @@
           "La sortie B est la moins chère des trois sorties.\nJe choisis A : elle est à l’intérieur et respecte le budget ; C est trop chère."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « La sortie B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « La sortie B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10469,7 +10469,7 @@
           "La piscine B est la plus proche des trois piscines.\nJe vais à A : elle est ouverte après 18 h et plus proche que C."
         ],
         "mode": "oral",
-        "task": "Avec « proche », décrivez « La piscine B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « proche », décrivez « La piscine B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10505,7 +10505,7 @@
           "Le parc B est le plus grand des trois parcs.\nJe choisis A : il est plus grand que C et possède assez de tables à l’ombre ; B n’en a pas assez."
         ],
         "mode": "oral",
-        "task": "Avec « grand », décrivez « Le parc B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « grand », décrivez « Le parc B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10541,7 +10541,7 @@
           "Le camping B est le moins cher des trois campings.\nJe réserve A : il a de l’eau potable et reste sous 25 francs."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le camping B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le camping B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10577,7 +10577,7 @@
           "La paire B est la moins chère des trois paires.\nJe prends A : elle est imperméable et respecte le budget."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « La paire B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « La paire B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10613,7 +10613,7 @@
           "La veste B est la plus légère des trois vestes.\nJe choisis A : c’est la plus légère des deux vestes avec les poches nécessaires."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « La veste B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « La veste B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10649,7 +10649,7 @@
           "La valise B est la plus légère des trois valises.\nJe prends A : elle est autorisée en cabine et plus légère que C ; B est trop longue."
         ],
         "mode": "oral",
-        "task": "Avec « léger », décrivez « La valise B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « léger », décrivez « La valise B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10685,7 +10685,7 @@
           "La table B est la plus large des trois tables.\nJe choisis A : c’est la plus large qui tient dans l’espace et elle se plie."
         ],
         "mode": "oral",
-        "task": "Avec « large », décrivez « La table B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « large », décrivez « La table B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10721,7 +10721,7 @@
           "L’étagère B est la moins chère des trois étagères.\nJe prends A : elle supporte la charge et coûte moins que C ; B ne la supporte pas."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « L’étagère B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « L’étagère B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10757,7 +10757,7 @@
           "La lampe B est la plus lumineuse des trois lampes.\nJe prends A : elle éclaire assez et consomme moins de dix watts."
         ],
         "mode": "oral",
-        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « lumineux », décrivez « La lampe B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10793,7 +10793,7 @@
           "L’imprimante B est la plus rapide des trois imprimantes.\nJe choisis A : elle est plus rapide que C et propose le recto verso."
         ],
         "mode": "oral",
-        "task": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « rapide », décrivez « L’imprimante B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10829,7 +10829,7 @@
           "L’atelier B est le plus court des trois ateliers.\nJe m’inscris à A : c’est le plus court des deux ateliers du samedi."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « L’atelier B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « court », décrivez « L’atelier B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10865,7 +10865,7 @@
           "Le cours B est le moins cher des trois cours.\nJe choisis A : il est accessible à pied et coûte moins que C."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « Le cours B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « Le cours B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10901,7 +10901,7 @@
           "L’activité B est la moins chère des trois activités.\nJe choisis A : elle finit avant dix-huit heures et coûte moins que C."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « L’activité B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « L’activité B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10937,7 +10937,7 @@
           "La salle B est la plus chaude des trois salles.\nJe choisis A : elle a assez de places et sa température dépasse dix-neuf degrés."
         ],
         "mode": "oral",
-        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « chaud », décrivez « La salle B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10973,7 +10973,7 @@
           "La couverture B est la plus épaisse des trois couvertures.\nJe prends A : elle est plus épaisse que C tout en restant dans le budget."
         ],
         "mode": "oral",
-        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « épais », décrivez « La couverture B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11009,7 +11009,7 @@
           "Le pain B est le meilleur des trois pains.\nJe prends A : parmi les pains disponibles, c’est celui qui a la meilleure note."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « Le pain B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « Le pain B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11045,7 +11045,7 @@
           "La soupe B est la meilleure des trois soupes.\nJe choisis A : elle a une meilleure note que C et respecte le budget."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « La soupe B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « La soupe B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11081,7 +11081,7 @@
           "Le service B est le meilleur des trois services.\nJe retiens A : son service est mieux noté que celui de C et il reste des places."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « Le service B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « Le service B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11117,7 +11117,7 @@
           "L’équipe B est la meilleure des trois équipes.\nJe propose A pour vendredi : elle est disponible et mieux notée que C."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « L’équipe B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « L’équipe B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11153,7 +11153,7 @@
           "La traduction B est la meilleure des trois traductions.\nJe choisis A : elle est plus fidèle que C et reste accessible au public visé."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « La traduction B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « La traduction B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11189,7 +11189,7 @@
           "Les outils B sont les meilleurs des outils évalués.\nJe prends les outils A : ils respectent le budget et leur qualité est mieux notée que celle des outils C."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « Les outils B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « Les outils B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11225,7 +11225,7 @@
           "La place B est la meilleure des trois places.\nJe choisis A : elle est accessible et mieux notée que C pour le confort."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « La place B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « La place B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11261,7 +11261,7 @@
           "Les solutions B sont les meilleures des solutions évaluées.\nJe retiens les solutions A : elles sont réalisables cette semaine et mieux notées que les solutions C."
         ],
         "mode": "oral",
-        "task": "Avec « bon », décrivez « Les solutions B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « bon », décrivez « Les solutions B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11297,7 +11297,7 @@
           "La route A est la pire des trois routes.\nJe prends C : parmi les routes ouvertes, son indice de danger est le plus faible."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « La route A » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « La route A » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11333,7 +11333,7 @@
           "Le signal B est le pire des trois signaux.\nJe choisis C pour la maison : il la couvre et subit moins de coupures que A."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « Le signal B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « Le signal B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11369,7 +11369,7 @@
           "L’isolation B est la pire des trois isolations.\nJe donne la priorité à B : parmi les rénovations possibles, ses pertes sont les plus fortes."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « L’isolation B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11405,7 +11405,7 @@
           "Le trajet B est le pire des trois trajets.\nJe prends A : il arrive avant huit heures même avec dix minutes de retard ; B a le plus de retards et C arrive trop tard."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « Le trajet B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11441,7 +11441,7 @@
           "La série B est la pire des trois séries.\nJe commence par A : elle est urgente et contient plus d’erreurs que C, même si B est la pire des trois."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « La série B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « La série B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11477,7 +11477,7 @@
           "Le bilan B est le pire des trois bilans.\nJe modifie A en priorité : c’est le bilan encore modifiable qui produit le plus de déchets."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « Le bilan B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11513,7 +11513,7 @@
           "La boîte B est la pire des trois boîtes.\nJe choisis C : elle n’a aucune fissure ; B est la pire des trois."
         ],
         "mode": "oral",
-        "task": "Avec « mauvais », décrivez « La boîte B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « mauvais », décrivez « La boîte B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11549,7 +11549,7 @@
           "Le document B est le plus ancien des trois documents.\nJe consulte A : c’est le plus ancien des documents accessibles sans autorisation."
         ],
         "mode": "oral",
-        "task": "Avec « ancien », décrivez « Le document B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « ancien », décrivez « Le document B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11585,7 +11585,7 @@
           "L’envoi B est le moins cher des trois envois.\nJe choisis A : il respecte le délai et coûte moins que C."
         ],
         "mode": "oral",
-        "task": "Avec « cher », décrivez « L’envoi B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « cher », décrivez « L’envoi B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11621,7 +11621,7 @@
           "Le concert B est le plus court des trois concerts.\nJe choisis A : il finit assez tôt et dure moins longtemps que C."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « Le concert B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « court », décrivez « Le concert B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11657,7 +11657,7 @@
           "L’itinéraire B est le plus court des trois itinéraires.\nJe choisis A : il est balisé et ne dépasse pas huit kilomètres."
         ],
         "mode": "oral",
-        "task": "Avec « court », décrivez « L’itinéraire B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « court », décrivez « L’itinéraire B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11693,7 +11693,7 @@
           "La fenêtre B est la plus haute des trois fenêtres.\nJe choisis A : c’est la plus haute qui tient dans la largeur disponible."
         ],
         "mode": "oral",
-        "task": "Avec « haut », décrivez « La fenêtre B » au superlatif. Précisez le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions puis échangez les rôles.",
+        "task": "Avec « haut », décrivez « La fenêtre B » au superlatif. Dites clairement le groupe comparé. Partenaire : « Quel choix faites-vous, et pourquoi ? » Répondez selon les conditions.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {

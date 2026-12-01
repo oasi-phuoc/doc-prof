@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -3686,7 +3686,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : ouvrir le préau pendant la pause.\nLa cour était inondée. Le but est d’offrir un abri aux élèves.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3741,7 +3741,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : ajouter une navette entre les deux gares.\nLa ligne de tram était coupée. Le but est de réduire l’attente.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3796,7 +3796,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : ajouter une sonnette près de la porte latérale.\nLe bouton était trop haut. Le but est de faciliter l’accès.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3851,7 +3851,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prolonger la tournée jusqu’au hameau.\nLe village a prêté une place de stationnement. Le but est de desservir le hameau à temps.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3906,7 +3906,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : transférer les cartons dans la petite réserve.\nUne fuite a mouillé le plafond. Le but est de protéger les documents.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3961,7 +3961,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : afficher la direction du chemin autorisé.\nLa passerelle était fermée. Le but est de guider les familles.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4016,7 +4016,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : placer un deuxième haut-parleur au fond.\nLe public du fond entendait mal. Le but est de vérifier le son au dernier rang.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4071,7 +4071,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : garder le guichet ouvert après les cours.\nLe guichet fermait à seize heures. Le but est de recevoir les élèves après les cours.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4126,7 +4126,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : marquer les sacs prêtés avec un numéro.\nLes sacs étaient presque identiques. Le but est de rendre chaque sac à la bonne personne.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4181,7 +4181,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : protéger la fresque pendant le marché.\nDes taches sont apparues près de la fresque. Le but est d’éviter de nouvelles taches.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4236,7 +4236,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : afficher les horaires en grands caractères.\nLe texte était trop petit. Le but est de rendre les heures lisibles de loin.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4291,7 +4291,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : ajouter des étiquettes aux objets prêtés.\nLe musée a reçu une liste d’inventaire. Le but est d’indiquer l’origine des objets.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4346,7 +4346,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : déplacer le tournoi dans le gymnase.\nLe terrain était détrempé. Le but est de jouer même en cas de pluie.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4401,7 +4401,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prévoir une table sous les arbres.\nLe soleil chauffait les bancs. Le but est de trouver de l’ombre.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4456,7 +4456,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : indiquer un accès sans escalier.\nL’ascenseur était en panne. Le but est d’informer les familles.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4511,7 +4511,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : mettre une boîte de retour près du portail.\nLa bibliothèque fermait avant le retour du car. Le but est de permettre les retours le soir.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4566,7 +4566,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : préparer des gilets dans plusieurs tailles.\nLes gilets étaient trop grands. Le but est de trouver rapidement un gilet adapté.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4621,7 +4621,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prêter des couvertures au vestiaire.\nLes radiateurs ne fonctionnaient plus. Le but est d’éviter que les joueurs aient froid.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4676,7 +4676,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : montrer le parcours avant le départ.\nLe vent avait emporté une flèche. Le but est d’éviter les erreurs au croisement.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4731,7 +4731,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : annoncer le détour avant l’entrée du parc.\nLe chemin de la digue était barré. Le but est de faciliter le trajet des cyclistes.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4786,7 +4786,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : distribuer de l’eau pendant le chantier.\nLa conduite devait être changée. Le but est d’aider les habitants pendant les travaux.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4841,7 +4841,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prêter des outils aux premiers visiteurs.\nLe réparateur a donné dix pinces. Le but est de partager les pinces entre les tables.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4896,7 +4896,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : installer des tables près de l’entrée.\nDe nombreux visiteurs sont arrivés en même temps. Le but est d’éviter que la file gêne le trottoir.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4951,7 +4951,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : mettre une prise à disposition au café.\nLe téléphone de la guide était déchargé. Le but est de garder les contacts à portée de main.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5006,7 +5006,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prévenir la réception avant la livraison.\nLe camion était trop haut. Le but est d’indiquer l’autre entrée.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5061,7 +5061,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : arroser le jardin avant le cours.\nLe soleil avait séché le sol. Le but est de garder l’humidité dans les plantations.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5116,7 +5116,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : imprimer des badges avant la rencontre.\nLes bénévoles avaient préparé la liste en avance. Le but est de les remettre plus vite.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5171,7 +5171,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : garder un plat sans œufs en réserve.\nUne élève ne mangeait pas d’œufs. Le but est de servir aussi les personnes allergiques.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5226,7 +5226,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : afficher un plan de la salle d’exposition.\nLa salle du haut était difficile à trouver. Le but est d’orienter les visiteurs.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5281,7 +5281,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : signaler la présence de branches au sol.\nLa tempête avait fait tomber des branches. Le but est d’éviter les passages dangereux.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5336,7 +5336,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : offrir un éclairage sur le quai.\nLa lampe du bord ne fonctionnait plus. Le but est de mieux éclairer le bord du quai.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5391,7 +5391,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : emprunter une rampe pour la fête.\nUn escalier bloquait le passage vers la scène. Le but est de faire rouler les instruments lourds.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5446,7 +5446,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : envoyer la liste des tâches la veille.\nPlusieurs personnes n’avaient pas reçu le planning. Le but est de mettre tout le monde au courant.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5501,7 +5501,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : étendre les serviettes dans la salle chauffée.\nLa pluie a mouillé les serviettes. Le but est de faire sécher le linge.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5556,7 +5556,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : afficher le nom des personnes inscrites au bureau.\nLe bureau avait reçu des messages en double. Le but est de repérer les doublons.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5611,7 +5611,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : placer un chariot près du portail.\nLes caisses étaient trop lourdes. Le but est d’éviter de soulever les caisses.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5666,7 +5666,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : réserver la grande salle pour le déménagement.\nLa porte du petit local était étroite. Le but est de faire de la place aux meubles.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5721,7 +5721,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : tester l’écran avant l’arrivée du public.\nLe fichier était dans un format inconnu. Le but est d’ouvrir la vidéo sur le projecteur.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5776,7 +5776,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : présenter le dessin sous la vitre.\nLe corridor prenait l’humidité. Le but est d’exposer leur travail plus longtemps.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5831,7 +5831,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : placer le stand des fruits à l’ombre.\nLes fruits étaient restés en plein soleil. Le but est de protéger les étals de la chaleur.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5886,7 +5886,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : décaler le ramassage pendant les travaux.\nLa rue était trop étroite pour le camion. Le but est de clarifier le nouvel horaire.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5941,7 +5941,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : proposer une carte papier pour la sortie.\nLa borne ne lisait plus les billets. Le but est de faciliter le contrôle à l’entrée.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5996,7 +5996,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prêter un clavier à l’élève.\nLe clavier de l’élève ne marchait plus. Le but est de permettre aux élèves de travailler en cas de panne.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6051,7 +6051,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : déplacer les tables près de la fenêtre.\nLe vent faisait tomber les gobelets. Le but est de donner une place à chaque table.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6106,7 +6106,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : garder des gants de rechange au dépôt.\nLes gants d’une apprentie avaient pris l’eau. Le but est de remplacer les paires mouillées.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6161,7 +6161,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : installer une caisse à l’étage.\nLa boutique avait reçu beaucoup de clients. Le but est de réduire le temps d’attente.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6216,7 +6216,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : préparer une fiche pour les plantes du jardin.\nLe groupe a reçu une boîte de graines étiquetée. Le but est de montrer où semer chaque variété.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6271,7 +6271,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : utiliser une salle plus grande pour la rencontre.\nLa salle était trop petite. Le but est de recevoir tous les inscrits.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6326,7 +6326,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : installer un coin calme dans le refuge.\nLe chiot avait peur du bruit. Le but est de laisser le chiot se reposer.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6381,7 +6381,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prévenir les voyageurs avant un changement de quai.\nLe quai principal était en travaux. Le but est de réduire les déplacements de dernière minute.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6436,7 +6436,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : mettre un plan tactile à l’entrée.\nL’affiche était illisible à plusieurs mètres. Le but est d’aider les visiteurs à se repérer.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6491,7 +6491,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : transférer deux cassettes sur un support numérique.\nLes bandes magnétiques se détérioraient. Le but est de préserver les anciens témoignages.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6546,7 +6546,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : donner un numéro à chaque casier.\nDes sacs gênaient le passage. Le but est de laisser le couloir libre.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6601,7 +6601,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prévoir de l’ombre pour les semis.\nLe soleil desséchait la terre en surface. Le but est d’empêcher les jeunes pousses de sécher.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6656,7 +6656,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : afficher les appels de passage sur un écran.\nLe micro du guichet était en panne. Le but est de signaler le prochain numéro.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6711,7 +6711,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : prêter des protections auditives pendant la visite.\nLes machines faisaient trop de bruit. Le but est d’atténuer le bruit.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6766,7 +6766,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : imprimer les consignes avant l’évaluation.\nLe réseau de l’école était inaccessible. Le but est de permettre à chacun de lire le sujet.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6821,7 +6821,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : indiquer le prix à l’unité sur les étiquettes.\nLe prix était affiché seulement par kilo. Le but est de permettre aux clients de comparer les prix.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6876,7 +6876,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : installer une rampe pour l’arrivée du bateau.\nLa marche du quai était trop haute. Le but est de faciliter le débarquement.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6931,7 +6931,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Proposition : mettre la boîte du journal sous le porche.\nPlusieurs numéros avaient pris l’eau. Le but est de mettre les journaux à l’abri.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la relance puis échangez les rôles.",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6996,7 +6996,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -8941,7 +8941,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -8955,7 +8955,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : ouvrir le préau pendant la pause.\nLa cour était inondée. Le but est d’offrir un abri aux élèves.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’offrir un abri aux élèves.\nRéponse possible à la relance : De la proposition suivante : ouvrir le préau pendant la pause."
         ],
@@ -8987,7 +8987,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : ajouter une navette entre les deux gares.\nLa ligne de tram était coupée. Le but est de réduire l’attente.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour réduire l’attente.\nRéponse possible à la relance : De la proposition suivante : ajouter une navette entre les deux gares."
         ],
@@ -9019,7 +9019,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : ajouter une sonnette près de la porte latérale.\nLe bouton était trop haut. Le but est de faciliter l’accès.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de faciliter l’accès.\nRéponse possible à la relance : De la proposition suivante : ajouter une sonnette près de la porte latérale."
         ],
@@ -9051,7 +9051,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prolonger la tournée jusqu’au hameau.\nLe village a prêté une place de stationnement. Le but est de desservir le hameau à temps.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour desservir le hameau à temps.\nRéponse possible à la relance : De la proposition suivante : prolonger la tournée jusqu’au hameau."
         ],
@@ -9083,7 +9083,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : transférer les cartons dans la petite réserve.\nUne fuite a mouillé le plafond. Le but est de protéger les documents.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de protéger les documents.\nRéponse possible à la relance : De la proposition suivante : transférer les cartons dans la petite réserve."
         ],
@@ -9115,7 +9115,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : afficher la direction du chemin autorisé.\nLa passerelle était fermée. Le but est de guider les familles.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour guider les familles.\nRéponse possible à la relance : De la proposition suivante : afficher la direction du chemin autorisé."
         ],
@@ -9147,7 +9147,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : placer un deuxième haut-parleur au fond.\nLe public du fond entendait mal. Le but est de vérifier le son au dernier rang.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de vérifier le son au dernier rang.\nRéponse possible à la relance : De la proposition suivante : placer un deuxième haut-parleur au fond."
         ],
@@ -9179,7 +9179,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : garder le guichet ouvert après les cours.\nLe guichet fermait à seize heures. Le but est de recevoir les élèves après les cours.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour recevoir les élèves après les cours.\nRéponse possible à la relance : De la proposition suivante : garder le guichet ouvert après les cours."
         ],
@@ -9211,7 +9211,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : marquer les sacs prêtés avec un numéro.\nLes sacs étaient presque identiques. Le but est de rendre chaque sac à la bonne personne.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de rendre chaque sac à la bonne personne.\nRéponse possible à la relance : De la proposition suivante : marquer les sacs prêtés avec un numéro."
         ],
@@ -9243,7 +9243,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : protéger la fresque pendant le marché.\nDes taches sont apparues près de la fresque. Le but est d’éviter de nouvelles taches.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour éviter de nouvelles taches.\nRéponse possible à la relance : De la proposition suivante : protéger la fresque pendant le marché."
         ],
@@ -9275,7 +9275,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : afficher les horaires en grands caractères.\nLe texte était trop petit. Le but est de rendre les heures lisibles de loin.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de rendre les heures lisibles de loin.\nRéponse possible à la relance : De la proposition suivante : afficher les horaires en grands caractères."
         ],
@@ -9307,7 +9307,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : ajouter des étiquettes aux objets prêtés.\nLe musée a reçu une liste d’inventaire. Le but est d’indiquer l’origine des objets.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour indiquer l’origine des objets.\nRéponse possible à la relance : De la proposition suivante : ajouter des étiquettes aux objets prêtés."
         ],
@@ -9339,7 +9339,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : déplacer le tournoi dans le gymnase.\nLe terrain était détrempé. Le but est de jouer même en cas de pluie.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de jouer même en cas de pluie.\nRéponse possible à la relance : De la proposition suivante : déplacer le tournoi dans le gymnase."
         ],
@@ -9371,7 +9371,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prévoir une table sous les arbres.\nLe soleil chauffait les bancs. Le but est de trouver de l’ombre.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour trouver de l’ombre.\nRéponse possible à la relance : De la proposition suivante : prévoir une table sous les arbres."
         ],
@@ -9403,7 +9403,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : indiquer un accès sans escalier.\nL’ascenseur était en panne. Le but est d’informer les familles.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’informer les familles.\nRéponse possible à la relance : De la proposition suivante : indiquer un accès sans escalier."
         ],
@@ -9435,7 +9435,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : mettre une boîte de retour près du portail.\nLa bibliothèque fermait avant le retour du car. Le but est de permettre les retours le soir.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour permettre les retours le soir.\nRéponse possible à la relance : De la proposition suivante : mettre une boîte de retour près du portail."
         ],
@@ -9467,7 +9467,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : préparer des gilets dans plusieurs tailles.\nLes gilets étaient trop grands. Le but est de trouver rapidement un gilet adapté.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de trouver rapidement un gilet adapté.\nRéponse possible à la relance : De la proposition suivante : préparer des gilets dans plusieurs tailles."
         ],
@@ -9499,7 +9499,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prêter des couvertures au vestiaire.\nLes radiateurs ne fonctionnaient plus. Le but est d’éviter que les joueurs aient froid.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour éviter que les joueurs aient froid.\nRéponse possible à la relance : De la proposition suivante : prêter des couvertures au vestiaire."
         ],
@@ -9531,7 +9531,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : montrer le parcours avant le départ.\nLe vent avait emporté une flèche. Le but est d’éviter les erreurs au croisement.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’éviter les erreurs au croisement.\nRéponse possible à la relance : De la proposition suivante : montrer le parcours avant le départ."
         ],
@@ -9563,7 +9563,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : annoncer le détour avant l’entrée du parc.\nLe chemin de la digue était barré. Le but est de faciliter le trajet des cyclistes.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour faciliter le trajet des cyclistes.\nRéponse possible à la relance : De la proposition suivante : annoncer le détour avant l’entrée du parc."
         ],
@@ -9595,7 +9595,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : distribuer de l’eau pendant le chantier.\nLa conduite devait être changée. Le but est d’aider les habitants pendant les travaux.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’aider les habitants pendant les travaux.\nRéponse possible à la relance : De la proposition suivante : distribuer de l’eau pendant le chantier."
         ],
@@ -9627,7 +9627,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prêter des outils aux premiers visiteurs.\nLe réparateur a donné dix pinces. Le but est de partager les pinces entre les tables.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour partager les pinces entre les tables.\nRéponse possible à la relance : De la proposition suivante : prêter des outils aux premiers visiteurs."
         ],
@@ -9659,7 +9659,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : installer des tables près de l’entrée.\nDe nombreux visiteurs sont arrivés en même temps. Le but est d’éviter que la file gêne le trottoir.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’éviter que la file gêne le trottoir.\nRéponse possible à la relance : De la proposition suivante : installer des tables près de l’entrée."
         ],
@@ -9691,7 +9691,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : mettre une prise à disposition au café.\nLe téléphone de la guide était déchargé. Le but est de garder les contacts à portée de main.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour garder les contacts à portée de main.\nRéponse possible à la relance : De la proposition suivante : mettre une prise à disposition au café."
         ],
@@ -9723,7 +9723,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prévenir la réception avant la livraison.\nLe camion était trop haut. Le but est d’indiquer l’autre entrée.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’indiquer l’autre entrée.\nRéponse possible à la relance : De la proposition suivante : prévenir la réception avant la livraison."
         ],
@@ -9755,7 +9755,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : arroser le jardin avant le cours.\nLe soleil avait séché le sol. Le but est de garder l’humidité dans les plantations.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour garder l’humidité dans les plantations.\nRéponse possible à la relance : De la proposition suivante : arroser le jardin avant le cours."
         ],
@@ -9787,7 +9787,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : imprimer des badges avant la rencontre.\nLes bénévoles avaient préparé la liste en avance. Le but est de les remettre plus vite.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de les remettre plus vite.\nRéponse possible à la relance : De la proposition suivante : imprimer des badges avant la rencontre."
         ],
@@ -9819,7 +9819,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : garder un plat sans œufs en réserve.\nUne élève ne mangeait pas d’œufs. Le but est de servir aussi les personnes allergiques.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour servir aussi les personnes allergiques.\nRéponse possible à la relance : De la proposition suivante : garder un plat sans œufs en réserve."
         ],
@@ -9851,7 +9851,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : afficher un plan de la salle d’exposition.\nLa salle du haut était difficile à trouver. Le but est d’orienter les visiteurs.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’orienter les visiteurs.\nRéponse possible à la relance : De la proposition suivante : afficher un plan de la salle d’exposition."
         ],
@@ -9883,7 +9883,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : signaler la présence de branches au sol.\nLa tempête avait fait tomber des branches. Le but est d’éviter les passages dangereux.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour éviter les passages dangereux.\nRéponse possible à la relance : De la proposition suivante : signaler la présence de branches au sol."
         ],
@@ -9915,7 +9915,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : offrir un éclairage sur le quai.\nLa lampe du bord ne fonctionnait plus. Le but est de mieux éclairer le bord du quai.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de mieux éclairer le bord du quai.\nRéponse possible à la relance : De la proposition suivante : offrir un éclairage sur le quai."
         ],
@@ -9947,7 +9947,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : emprunter une rampe pour la fête.\nUn escalier bloquait le passage vers la scène. Le but est de faire rouler les instruments lourds.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour faire rouler les instruments lourds.\nRéponse possible à la relance : De la proposition suivante : emprunter une rampe pour la fête."
         ],
@@ -9979,7 +9979,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : envoyer la liste des tâches la veille.\nPlusieurs personnes n’avaient pas reçu le planning. Le but est de mettre tout le monde au courant.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de mettre tout le monde au courant.\nRéponse possible à la relance : De la proposition suivante : envoyer la liste des tâches la veille."
         ],
@@ -10011,7 +10011,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : étendre les serviettes dans la salle chauffée.\nLa pluie a mouillé les serviettes. Le but est de faire sécher le linge.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour faire sécher le linge.\nRéponse possible à la relance : De la proposition suivante : étendre les serviettes dans la salle chauffée."
         ],
@@ -10043,7 +10043,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : afficher le nom des personnes inscrites au bureau.\nLe bureau avait reçu des messages en double. Le but est de repérer les doublons.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de repérer les doublons.\nRéponse possible à la relance : De la proposition suivante : afficher le nom des personnes inscrites au bureau."
         ],
@@ -10075,7 +10075,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : placer un chariot près du portail.\nLes caisses étaient trop lourdes. Le but est d’éviter de soulever les caisses.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour éviter de soulever les caisses.\nRéponse possible à la relance : De la proposition suivante : placer un chariot près du portail."
         ],
@@ -10107,7 +10107,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : réserver la grande salle pour le déménagement.\nLa porte du petit local était étroite. Le but est de faire de la place aux meubles.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de faire de la place aux meubles.\nRéponse possible à la relance : De la proposition suivante : réserver la grande salle pour le déménagement."
         ],
@@ -10139,7 +10139,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : tester l’écran avant l’arrivée du public.\nLe fichier était dans un format inconnu. Le but est d’ouvrir la vidéo sur le projecteur.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour ouvrir la vidéo sur le projecteur.\nRéponse possible à la relance : De la proposition suivante : tester l’écran avant l’arrivée du public."
         ],
@@ -10171,7 +10171,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : présenter le dessin sous la vitre.\nLe corridor prenait l’humidité. Le but est d’exposer leur travail plus longtemps.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’exposer leur travail plus longtemps.\nRéponse possible à la relance : De la proposition suivante : présenter le dessin sous la vitre."
         ],
@@ -10203,7 +10203,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : placer le stand des fruits à l’ombre.\nLes fruits étaient restés en plein soleil. Le but est de protéger les étals de la chaleur.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour protéger les étals de la chaleur.\nRéponse possible à la relance : De la proposition suivante : placer le stand des fruits à l’ombre."
         ],
@@ -10235,7 +10235,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : décaler le ramassage pendant les travaux.\nLa rue était trop étroite pour le camion. Le but est de clarifier le nouvel horaire.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de clarifier le nouvel horaire.\nRéponse possible à la relance : De la proposition suivante : décaler le ramassage pendant les travaux."
         ],
@@ -10267,7 +10267,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : proposer une carte papier pour la sortie.\nLa borne ne lisait plus les billets. Le but est de faciliter le contrôle à l’entrée.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour faciliter le contrôle à l’entrée.\nRéponse possible à la relance : De la proposition suivante : proposer une carte papier pour la sortie."
         ],
@@ -10299,7 +10299,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prêter un clavier à l’élève.\nLe clavier de l’élève ne marchait plus. Le but est de permettre aux élèves de travailler en cas de panne.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de permettre aux élèves de travailler en cas de panne.\nRéponse possible à la relance : De la proposition suivante : prêter un clavier à l’élève."
         ],
@@ -10331,7 +10331,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : déplacer les tables près de la fenêtre.\nLe vent faisait tomber les gobelets. Le but est de donner une place à chaque table.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour donner une place à chaque table.\nRéponse possible à la relance : De la proposition suivante : déplacer les tables près de la fenêtre."
         ],
@@ -10363,7 +10363,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : garder des gants de rechange au dépôt.\nLes gants d’une apprentie avaient pris l’eau. Le but est de remplacer les paires mouillées.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de remplacer les paires mouillées.\nRéponse possible à la relance : De la proposition suivante : garder des gants de rechange au dépôt."
         ],
@@ -10395,7 +10395,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : installer une caisse à l’étage.\nLa boutique avait reçu beaucoup de clients. Le but est de réduire le temps d’attente.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour réduire le temps d’attente.\nRéponse possible à la relance : De la proposition suivante : installer une caisse à l’étage."
         ],
@@ -10427,7 +10427,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : préparer une fiche pour les plantes du jardin.\nLe groupe a reçu une boîte de graines étiquetée. Le but est de montrer où semer chaque variété.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de montrer où semer chaque variété.\nRéponse possible à la relance : De la proposition suivante : préparer une fiche pour les plantes du jardin."
         ],
@@ -10459,7 +10459,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : utiliser une salle plus grande pour la rencontre.\nLa salle était trop petite. Le but est de recevoir tous les inscrits.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour recevoir tous les inscrits.\nRéponse possible à la relance : De la proposition suivante : utiliser une salle plus grande pour la rencontre."
         ],
@@ -10491,7 +10491,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : installer un coin calme dans le refuge.\nLe chiot avait peur du bruit. Le but est de laisser le chiot se reposer.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de laisser le chiot se reposer.\nRéponse possible à la relance : De la proposition suivante : installer un coin calme dans le refuge."
         ],
@@ -10523,7 +10523,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prévenir les voyageurs avant un changement de quai.\nLe quai principal était en travaux. Le but est de réduire les déplacements de dernière minute.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour réduire les déplacements de dernière minute.\nRéponse possible à la relance : De la proposition suivante : prévenir les voyageurs avant un changement de quai."
         ],
@@ -10555,7 +10555,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : mettre un plan tactile à l’entrée.\nL’affiche était illisible à plusieurs mètres. Le but est d’aider les visiteurs à se repérer.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est d’aider les visiteurs à se repérer.\nRéponse possible à la relance : De la proposition suivante : mettre un plan tactile à l’entrée."
         ],
@@ -10587,7 +10587,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : transférer deux cassettes sur un support numérique.\nLes bandes magnétiques se détérioraient. Le but est de préserver les anciens témoignages.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour préserver les anciens témoignages.\nRéponse possible à la relance : De la proposition suivante : transférer deux cassettes sur un support numérique."
         ],
@@ -10619,7 +10619,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : donner un numéro à chaque casier.\nDes sacs gênaient le passage. Le but est de laisser le couloir libre.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de laisser le couloir libre.\nRéponse possible à la relance : De la proposition suivante : donner un numéro à chaque casier."
         ],
@@ -10651,7 +10651,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prévoir de l’ombre pour les semis.\nLe soleil desséchait la terre en surface. Le but est d’empêcher les jeunes pousses de sécher.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour empêcher les jeunes pousses de sécher.\nRéponse possible à la relance : De la proposition suivante : prévoir de l’ombre pour les semis."
         ],
@@ -10683,7 +10683,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : afficher les appels de passage sur un écran.\nLe micro du guichet était en panne. Le but est de signaler le prochain numéro.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de signaler le prochain numéro.\nRéponse possible à la relance : De la proposition suivante : afficher les appels de passage sur un écran."
         ],
@@ -10715,7 +10715,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : prêter des protections auditives pendant la visite.\nLes machines faisaient trop de bruit. Le but est d’atténuer le bruit.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour atténuer le bruit.\nRéponse possible à la relance : De la proposition suivante : prêter des protections auditives pendant la visite."
         ],
@@ -10747,7 +10747,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : imprimer les consignes avant l’évaluation.\nLe réseau de l’école était inaccessible. Le but est de permettre à chacun de lire le sujet.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de permettre à chacun de lire le sujet.\nRéponse possible à la relance : De la proposition suivante : imprimer les consignes avant l’évaluation."
         ],
@@ -10779,7 +10779,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : indiquer le prix à l’unité sur les étiquettes.\nLe prix était affiché seulement par kilo. Le but est de permettre aux clients de comparer les prix.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour permettre aux clients de comparer les prix.\nRéponse possible à la relance : De la proposition suivante : indiquer le prix à l’unité sur les étiquettes."
         ],
@@ -10811,7 +10811,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : installer une rampe pour l’arrivée du bateau.\nLa marche du quai était trop haute. Le but est de faciliter le débarquement.",
-        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous soutenez cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je suis d’accord avec cette proposition. Le but est de faciliter le débarquement.\nRéponse possible à la relance : De la proposition suivante : installer une rampe pour l’arrivée du bateau."
         ],
@@ -10843,7 +10843,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Proposition : mettre la boîte du journal sous le porche.\nPlusieurs numéros avaient pris l’eau. Le but est de mettre les journaux à l’abri.",
-        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Relance : « De quelle proposition parlez-vous ? »",
+        "task": "Vous vous opposez à cette proposition. Donnez votre avis en citant un fait ou l’objectif de la proposition. Question suivante : « De quelle proposition parlez-vous ? »",
         "answers": [
           "Je ne suis pas d’accord avec cette proposition. Je préférerais d’abord discuter d’autres solutions pour mettre les journaux à l’abri.\nRéponse possible à la relance : De la proposition suivante : mettre la boîte du journal sous le porche."
         ],

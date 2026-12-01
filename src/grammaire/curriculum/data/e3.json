@@ -3114,7 +3114,7 @@
         },
         "kind": "transform",
         "cue": "L’attente a commencé à 11 h. À 13 h, le groupe attend encore le bus.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3132,7 +3132,7 @@
         },
         "kind": "transform",
         "cue": "Elle a commencé ce travail en janvier. En juin, elle l’exerce encore ; cinq mois se sont écoulés.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3150,7 +3150,7 @@
         },
         "kind": "transform",
         "cue": "Hier, la pluie a commencé à 8 h. À midi, elle continuait ; quatre heures s’étaient écoulées.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3168,7 +3168,7 @@
         },
         "kind": "transform",
         "cue": "Il est tombé malade lundi. Mercredi, deux jours plus tard, il était encore malade.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3186,7 +3186,7 @@
         },
         "kind": "transform",
         "cue": "Elle a commencé cette formation en mars. En septembre, six mois plus tard, elle la suivait encore.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3204,7 +3204,7 @@
         },
         "kind": "transform",
         "cue": "Vous avez emménagé en 2022. Au même moment de l’année 2026, vous habitez toujours ce logement.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3222,7 +3222,7 @@
         },
         "kind": "transform",
         "cue": "Hier, vous avez commencé à lire à 19 h. À 19 h 30, vous lisiez encore ce livre.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3240,7 +3240,7 @@
         },
         "kind": "transform",
         "cue": "La boutique a fermé à 12 h. À 14 h, elle était encore fermée.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3258,7 +3258,7 @@
         },
         "kind": "transform",
         "cue": "L’enfant s’est endormi à 13 h. À 14 h 30, il dormait toujours.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3276,7 +3276,7 @@
         },
         "kind": "transform",
         "cue": "Les travaux ont commencé le 3 mai. Le 10 mai, sept jours plus tard, ils étaient toujours en cours.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3294,7 +3294,7 @@
         },
         "kind": "transform",
         "cue": "Elle a rejoint l’équipe en avril. En octobre, six mois plus tard, elle en fait toujours partie.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3312,7 +3312,7 @@
         },
         "kind": "transform",
         "cue": "La file s’est formée à 9 h. À 9 h 45, les personnes attendaient encore devant le guichet.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3330,7 +3330,7 @@
         },
         "kind": "transform",
         "cue": "Le stage a commencé le 1er juin. Le 15 juin, quatorze jours plus tard, il continue.",
-        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « depuis ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3348,7 +3348,7 @@
         },
         "kind": "transform",
         "cue": "La réunion d’hier a commencé à 9 h et s’est terminée à 11 h. Les participants sont ensuite partis.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3366,7 +3366,7 @@
         },
         "kind": "transform",
         "cue": "Hier, le cours a commencé à 14 h et s’est terminé à 15 h 30. Les élèves ont ensuite quitté la salle.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3384,7 +3384,7 @@
         },
         "kind": "transform",
         "cue": "Le trajet d’hier a commencé à 8 h et s’est terminé à 12 h. Le train est arrivé à destination.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3402,7 +3402,7 @@
         },
         "kind": "transform",
         "cue": "La garde d’hier a commencé à 10 h et s’est terminée à 13 h. Les parents ont ensuite repris l’enfant.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3420,7 +3420,7 @@
         },
         "kind": "transform",
         "cue": "Vous avez aidé l’association de janvier à juillet, pendant six mois exactement. Cette mission est terminée.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3438,7 +3438,7 @@
         },
         "kind": "transform",
         "cue": "Le film a commencé à 20 h et s’est terminé à 22 h. Vous l’avez regardé en entier.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3456,7 +3456,7 @@
         },
         "kind": "transform",
         "cue": "La promenade d’hier a commencé à 15 h et s’est terminée à 16 h. Vous êtes ensuite rentré.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3474,7 +3474,7 @@
         },
         "kind": "transform",
         "cue": "L’atelier a commencé à 9 h 30 et s’est terminé à 12 h. Tout le matériel a ensuite été rangé.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3492,7 +3492,7 @@
         },
         "kind": "transform",
         "cue": "L’appel a commencé à 18 h et s’est terminé à 18 h 20. La conversation est finie.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3510,7 +3510,7 @@
         },
         "kind": "transform",
         "cue": "Vous avez attendu de 10 h à 10 h 30 hier. Le bus est alors arrivé et vous êtes monté.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3528,7 +3528,7 @@
         },
         "kind": "transform",
         "cue": "L’exposition est restée ouverte trois semaines. Elle a fermé dimanche et les œuvres ont été retirées.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3546,7 +3546,7 @@
         },
         "kind": "transform",
         "cue": "Le remplacement a commencé le 1er mars et a duré exactement un mois. Le contrat est maintenant terminé.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3564,7 +3564,7 @@
         },
         "kind": "transform",
         "cue": "Hier, la pluie est tombée de 6 h à 9 h. Elle a ensuite cessé.",
-        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pendant ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3583,7 +3583,7 @@
         },
         "kind": "transform",
         "cue": "Demain, la location commencera à 10 h et se terminera à 12 h. La durée prévue est de deux heures.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3602,7 +3602,7 @@
         },
         "kind": "transform",
         "cue": "La salle est réservée pour lundi, de 14 h à 17 h. La réservation couvre trois heures.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3621,7 +3621,7 @@
         },
         "kind": "transform",
         "cue": "Votre prochain contrat de logement débutera lundi. Sa durée prévue est de six mois.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3640,7 +3640,7 @@
         },
         "kind": "transform",
         "cue": "Vous emprunterez le livre demain. La bibliothèque prévoit une durée de prêt de trois semaines.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3659,7 +3659,7 @@
         },
         "kind": "transform",
         "cue": "Votre prochain stage débutera en septembre. Le programme prévoit une durée de deux mois.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3678,7 +3678,7 @@
         },
         "kind": "transform",
         "cue": "Votre cousin arrivera samedi. Il prévoit de rester chez vous quatre nuits, puis de repartir.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3697,7 +3697,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez votre prochain voyage. Vous prévoyez une absence de quinze jours à partir de demain.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3716,7 +3716,7 @@
         },
         "kind": "transform",
         "cue": "Vous prendrez la perceuse demain matin. Le prêt est prévu pour une journée.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3735,7 +3735,7 @@
         },
         "kind": "transform",
         "cue": "Votre prochaine mission commencera en avril. Le contrat prévoit trois semaines.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3754,7 +3754,7 @@
         },
         "kind": "transform",
         "cue": "Demain, la salle de répétition sera disponible de 9 h à 11 h. Vous réservez ces deux heures.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3773,7 +3773,7 @@
         },
         "kind": "transform",
         "cue": "Vous garderez le chat à partir de samedi. La garde prévue doit durer une semaine.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3792,7 +3792,7 @@
         },
         "kind": "transform",
         "cue": "Votre prochaine réservation au camping couvre cinq nuits. Elle commencera vendredi.",
-        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « pour ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3810,7 +3810,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 10 mai. La signature unique du contrat a eu lieu le 7 mai.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3828,7 +3828,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 18 juin. Vous avez acheté le vélo le 11 juin.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3846,7 +3846,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 6 mars. Le dossier a été envoyé une seule fois, le 4 mars.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3864,7 +3864,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 25 avril. La facture a été payée une seule fois, le 20 avril.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3882,7 +3882,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation, il est 16 h. Vous avez reçu un message unique à 15 h 45.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3900,7 +3900,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 12 septembre. Votre inscription a été faite le 2 septembre.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3918,7 +3918,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation, il est 11 h. Vous avez passé un appel unique à 10 h 30.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3936,7 +3936,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 15 octobre. Votre première visite du centre a eu lieu le 1er octobre.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3954,7 +3954,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 22 juillet. Vous avez obtenu votre diplôme le 19 juillet.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3972,7 +3972,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 9 février. Vous avez passé l’examen une seule fois, le 3 février.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -3990,7 +3990,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 30 novembre. Le rendez-vous de contrôle a eu lieu le 23 novembre.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       },
@@ -4008,7 +4008,7 @@
         },
         "kind": "transform",
         "cue": "Dans cette situation fictive, nous sommes le 8 décembre. Votre nièce est née le 6 décembre.",
-        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère temporel et le déroulement de l’action.",
+        "directive": "Réunissez les informations en une phrase avec « il y a ». Gardez le repère de temps et le déroulement de l’action.",
         "responseLines": 2,
         "explanation": "Modèle possible. Les autres phrases respectant les faits, le temps verbal et l’expression demandée sont recevables."
       }
@@ -4034,7 +4034,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe temporel, puis réécrivez la phrase entière."
+      "correct": "Corrigez le groupe temporel.\nRéécrivez la phrase complète."
     },
     "units": [
       {
@@ -5258,9 +5258,9 @@
             "text": "Depuis combien de temps attendez-vous à 13 h ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Le bus est-il déjà arrivé ?"
+          "Est-ce que Le bus est déjà arrivé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5317,9 +5317,9 @@
             "text": "Depuis combien de temps travaille-t-elle ici en juin ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "A-t-elle quitté cet emploi ?"
+          "Est-ce qu’elle a quitté cet emploi ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5376,9 +5376,9 @@
             "text": "Depuis combien de temps pleuvait-il hier à midi ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "La pluie était-elle terminée à midi ?"
+          "Est-ce que La pluie était terminée à midi ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5435,9 +5435,9 @@
             "text": "Depuis combien de temps était-il malade mercredi ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Était-il déjà guéri mercredi ?"
+          "Est-ce qu’il était déjà guéri mercredi ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5494,9 +5494,9 @@
             "text": "Depuis combien de temps suivait-elle la formation en septembre ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "La formation était-elle terminée ?"
+          "Est-ce que La formation était terminée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5553,7 +5553,7 @@
             "text": "Depuis combien de temps habitez-vous ce logement en 2026 ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Y habitez-vous encore ?"
         ],
@@ -5612,7 +5612,7 @@
             "text": "Depuis combien de temps lisiez-vous à 19 h 30 ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Aviez-vous déjà fermé le livre ?"
         ],
@@ -5671,9 +5671,9 @@
             "text": "Depuis combien de temps la boutique était-elle fermée à 14 h ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Avait-elle déjà rouvert ?"
+          "Est-ce qu’elle avait déjà rouvert ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5730,9 +5730,9 @@
             "text": "Depuis combien de temps l’enfant dormait-il à 14 h 30 ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "S’était-il déjà réveillé ?"
+          "Est-ce qu’il s’était déjà réveillé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5789,9 +5789,9 @@
             "text": "Depuis combien de temps les travaux duraient-ils le 10 mai ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Étaient-ils terminés ?"
+          "Est-ce qu’ils étaient terminés ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5848,9 +5848,9 @@
             "text": "Depuis combien de temps fait-elle partie de l’équipe en octobre ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "A-t-elle quitté le groupe ?"
+          "Est-ce qu’elle a quitté le groupe ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5907,9 +5907,9 @@
             "text": "Depuis combien de temps attendaient-elles à 9 h 45 ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Où attendaient-elles ?"
+          "Où est-ce qu’elles attendaient ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5966,9 +5966,9 @@
             "text": "Depuis combien de temps êtes-vous en stage le 15 juin ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Le stage est-il déjà terminé ?"
+          "Est-ce que Le stage est déjà terminé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6025,7 +6025,7 @@
             "text": "Combien de temps la réunion a-t-elle duré ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Qu’ont fait les participants ensuite ?"
         ],
@@ -6084,7 +6084,7 @@
             "text": "Combien de temps avez-vous étudié hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Êtes-vous restés ensuite dans la salle ?"
         ],
@@ -6143,9 +6143,9 @@
             "text": "Combien de temps avez-vous voyagé hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Le train est-il arrivé à destination ?"
+          "Est-ce que Le train est arrivé à destination ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6202,7 +6202,7 @@
             "text": "Combien de temps avez-vous gardé l’enfant hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Qui l’a repris après la garde ?"
         ],
@@ -6261,9 +6261,9 @@
             "text": "Combien de temps avez-vous aidé l’association ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "La mission continue-t-elle ?"
+          "Est-ce que La mission continue ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6320,7 +6320,7 @@
             "text": "Combien de temps avez-vous regardé le film ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "L’avez-vous regardé en entier ?"
         ],
@@ -6379,7 +6379,7 @@
             "text": "Combien de temps avez-vous marché hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Qu’avez-vous fait ensuite ?"
         ],
@@ -6438,7 +6438,7 @@
             "text": "Combien de temps l’atelier a-t-il duré ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Qu’est devenu le matériel ensuite ?"
         ],
@@ -6497,9 +6497,9 @@
             "text": "Combien de temps avez-vous parlé ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "La conversation continue-t-elle ?"
+          "Est-ce que La conversation continue ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6556,7 +6556,7 @@
             "text": "Combien de temps avez-vous attendu le bus hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Qu’avez-vous fait à son arrivée ?"
         ],
@@ -6615,9 +6615,9 @@
             "text": "Combien de temps l’exposition est-elle restée ouverte ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Les œuvres sont-elles encore exposées ?"
+          "Est-ce que Les œuvres sont encore exposées ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6674,9 +6674,9 @@
             "text": "Combien de temps avez-vous remplacé votre collègue ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Le contrat est-il terminé ?"
+          "Est-ce que Le contrat est terminé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6733,9 +6733,9 @@
             "text": "Combien de temps a-t-il plu hier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "A-t-il continué à pleuvoir après 9 h ?"
+          "Est-ce qu’il a continué à pleuvoir après 9 h ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6792,7 +6792,7 @@
             "text": "Pour combien de temps louerez-vous le vélo demain ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure devrez-vous le rendre ?"
         ],
@@ -6851,9 +6851,9 @@
             "text": "Pour combien de temps réservez-vous la salle lundi ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Quand faudra-t-il la libérer ?"
+          "Quand est-ce qu’il faudra la libérer ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6910,7 +6910,7 @@
             "text": "Pour combien de temps allez-vous louer ce logement ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Quand commencera le contrat ?"
         ],
@@ -6969,7 +6969,7 @@
             "text": "Pour combien de temps allez-vous emprunter le livre ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Quand irez-vous le chercher ?"
         ],
@@ -7028,9 +7028,9 @@
             "text": "Quelle est la durée prévue de votre stage en septembre ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Quand débutera-t-il ?"
+          "Quand est-ce qu’il débutera ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7087,9 +7087,9 @@
             "text": "Pour combien de temps votre cousin viendra-t-il ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Quel jour arrivera-t-il ?"
+          "Quel jour est-ce qu’il arrivera ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7146,9 +7146,9 @@
             "text": "Pour combien de temps partirez-vous demain ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "L’absence a-t-elle déjà commencé ?"
+          "Est-ce que L’absence a déjà commencé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7205,7 +7205,7 @@
             "text": "Pour combien de temps emprunterez-vous la perceuse ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Quand la prendrez-vous ?"
         ],
@@ -7264,9 +7264,9 @@
             "text": "Pour combien de temps partirez-vous en mission ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "En quel mois commencera-t-elle ?"
+          "En quel mois est-ce qu’elle commencera ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7323,9 +7323,9 @@
             "text": "Pour combien de temps réserverez-vous la salle demain ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle heure la réservation finira-t-elle ?"
+          "À quelle heure est-ce que la réservation finira ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7382,9 +7382,9 @@
             "text": "Pour combien de temps prendrez-vous le chat chez vous ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "Quand la garde commencera-t-elle ?"
+          "Quand est-ce que la garde commencera ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7441,7 +7441,7 @@
             "text": "Pour combien de temps vous installerez-vous au camping ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "Quand commencera la réservation ?"
         ],
@@ -7500,7 +7500,7 @@
             "text": "Quand avez-vous signé le contrat ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date a eu lieu la signature ?"
         ],
@@ -7559,7 +7559,7 @@
             "text": "Quand avez-vous acheté le vélo ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date l’avez-vous acheté ?"
         ],
@@ -7618,9 +7618,9 @@
             "text": "Quand avez-vous envoyé le dossier ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle date a-t-il été envoyé ?"
+          "À quelle date est-ce qu’il a été envoyé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7677,9 +7677,9 @@
             "text": "Quand avez-vous payé la facture ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle date a-t-elle été payée ?"
+          "À quelle date est-ce qu’elle a été payée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7736,9 +7736,9 @@
             "text": "Quand avez-vous reçu ce message ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle heure est-il arrivé ?"
+          "À quelle heure est-ce qu’il est arrivé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7795,7 +7795,7 @@
             "text": "Quand vous êtes-vous inscrit ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date a eu lieu l’inscription ?"
         ],
@@ -7854,7 +7854,7 @@
             "text": "Quand avez-vous passé cet appel ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure l’avez-vous passé ?"
         ],
@@ -7913,7 +7913,7 @@
             "text": "Quand avez-vous visité le centre pour la première fois ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date a eu lieu cette première visite ?"
         ],
@@ -7972,7 +7972,7 @@
             "text": "Quand avez-vous obtenu votre diplôme ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date l’avez-vous obtenu ?"
         ],
@@ -8031,7 +8031,7 @@
             "text": "Quand avez-vous passé l’examen ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
           "À quelle date l’avez-vous passé ?"
         ],
@@ -8090,9 +8090,9 @@
             "text": "Quand avez-vous eu votre rendez-vous de contrôle ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle date a-t-il eu lieu ?"
+          "À quelle date est-ce qu’il a eu lieu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -8149,9 +8149,9 @@
             "text": "Quand votre nièce est-elle née ?"
           }
         ],
-        "task": "Répondez à la question. Votre partenaire pose ensuite la relance ; répondez puis inversez les rôles.",
+        "task": "Répondez à la question. Votre partenaire pose une autre question.\nRépondez à cette question.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle date est-elle née ?"
+          "À quelle date est-ce qu’elle est née ?"
         ],
         "writeLines": 0,
         "rubric": [

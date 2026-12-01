@@ -2555,7 +2555,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez la cachette de la balle. Écrivez une seule phrase.",
+        "task": "Donnez la cachette de la balle. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -2795,7 +2795,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez quelle balle vous récupérez. Écrivez une seule phrase.",
+        "task": "Dites quelle balle vous récupérez. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -2987,7 +2987,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez où vous ramassez la balle. Écrivez une seule phrase.",
+        "task": "Dites où vous ramassez la balle. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -4139,7 +4139,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez où la balle a roulé. Écrivez une seule phrase.",
+        "task": "Dites où la balle a roulé. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -4427,7 +4427,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez l’objet qui reste à ranger. Écrivez une seule phrase.",
+        "task": "Donnez l’objet qui reste à ranger. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -4715,7 +4715,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez au robot où chercher la balle. Écrivez une seule phrase.",
+        "task": "Donnez au robot où chercher la balle. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -4980,7 +4980,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez la cachette de la balle. Dites une seule phrase.",
+        "task": "Donnez la cachette de la balle. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5220,7 +5220,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez quelle balle vous récupérez. Dites une seule phrase.",
+        "task": "Dites quelle balle vous récupérez. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5412,7 +5412,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez où vous ramassez la balle. Dites une seule phrase.",
+        "task": "Dites où vous ramassez la balle. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6564,7 +6564,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez où la balle a roulé. Dites une seule phrase.",
+        "task": "Dites où la balle a roulé. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6852,7 +6852,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez l’objet qui reste à ranger. Dites une seule phrase.",
+        "task": "Donnez l’objet qui reste à ranger. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7140,7 +7140,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez au robot où chercher la balle. Dites une seule phrase.",
+        "task": "Donnez au robot où chercher la balle. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9624,7 +9624,7 @@
         "questions": [
           {
             "id": "sac-q1",
-            "prompt": "Où le sac a-t-il été trouvé ?",
+            "prompt": "Où est-ce que le sac a été trouvé ?",
             "answers": [
               "Sous une table."
             ],
@@ -9784,7 +9784,7 @@
           },
           {
             "id": "rendezvous-q2",
-            "prompt": "Devant quelle entrée faut-il se retrouver ?",
+            "prompt": "Devant quelle entrée se retrouver ?",
             "answers": [
               "Devant l’entrée principale."
             ],
@@ -9796,7 +9796,7 @@
           },
           {
             "id": "rendezvous-q3",
-            "prompt": "Entre quels objets le groupe attendra-t-il ?",
+            "prompt": "Entre quels objets est-ce que le groupe attendra ?",
             "answers": [
               "Entre les deux grandes statues."
             ],
@@ -9985,7 +9985,7 @@
           },
           {
             "id": "classe-q2",
-            "prompt": "Qu’y a-t-il sur le bureau ?",
+            "prompt": "Qu’est-ce qu’il y a sur le bureau ?",
             "answers": [
               "Le cahier."
             ],
@@ -10026,7 +10026,7 @@
         "questions": [
           {
             "id": "fete-q1",
-            "prompt": "Où faut-il installer les chaises ?",
+            "prompt": "Où installer les chaises ?",
             "answers": [
               "Devant la scène."
             ],
@@ -10227,7 +10227,7 @@
         "questions": [
           {
             "id": "restaurant-q1",
-            "prompt": "Pour combien de personnes la table est-elle réservée ?",
+            "prompt": "Pour combien de personnes est-ce que la table est réservée ?",
             "answers": [
               "Quatre."
             ],
@@ -10294,7 +10294,7 @@
         "questions": [
           {
             "id": "colis-q1",
-            "prompt": "À quel bureau le paquet est-il disponible ?",
+            "prompt": "À quel bureau est-ce que le paquet est disponible ?",
             "answers": [
               "Au bureau 2."
             ],
@@ -10466,7 +10466,7 @@
           },
           {
             "id": "reparation-q3",
-            "prompt": "Où faut-il garder les cartons ?",
+            "prompt": "Où garder les cartons ?",
             "answers": [
               "Sous l’établi."
             ],
@@ -10588,7 +10588,7 @@
           },
           {
             "id": "bibliotheque-q2",
-            "prompt": "Quels objets peut-on poser sur la table ?",
+            "prompt": "Quels objets est-ce qu’on peut poser sur la table ?",
             "answers": [
               "Les cahiers et les livres."
             ],
@@ -10763,7 +10763,7 @@
         "questions": [
           {
             "id": "jeu-q1",
-            "prompt": "Où faut-il chercher en premier ?",
+            "prompt": "Où chercher en premier ?",
             "answers": [
               "Sous la grande table."
             ],
@@ -10789,7 +10789,7 @@
           },
           {
             "id": "jeu-q2",
-            "prompt": "Que trouve-t-on sous la table ?",
+            "prompt": "Qu’est-ce qu’on trouve sous la table ?",
             "answers": [
               "Un papier."
             ],

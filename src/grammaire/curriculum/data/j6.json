@@ -14,8 +14,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme qui convient selon la situation et la consigne.",
-      "gap": "Complétez le texte selon la situation et la consigne."
+      "choice": "Lisez la situation et la consigne. Choisissez la bonne forme.",
+      "gap": "Lisez la situation et la consigne. Complétez le texte."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1900,7 +1900,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne."
+      "transform": "Dites la même chose avec les mots ou la forme demandés."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "Les balises ont été récupérées par les bénévoles en aval du pont.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les bénévoles ont récupéré les balises en aval du pont."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "Les vélos ont été déplacés par les agents communaux avant le passage du tram.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les agents communaux ont déplacé les vélos avant le passage du tram."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "Les boîtes ont été triées par les apprentis avant l’ouverture du dépôt.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les apprentis ont trié les boîtes avant l’ouverture du dépôt."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "L’alarme a été déclenchée par le gardien à 6 h 15.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le gardien a déclenché l’alarme à 6 h 15."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Les animaux ont été mis par les soigneuses à l’abri dans l’ancienne grange.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les soigneuses ont mis les animaux à l’abri dans l’ancienne grange."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "La ligne a été rétablie par le service technique avant midi.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le service technique a rétabli la ligne avant midi."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "Les caisses ont été couvertes par les livreuses avant l’orage.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les livreuses ont couvert les caisses avant l’orage."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "La route est réparée par l’entreprise locale par tronçons cette semaine.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "L’entreprise locale répare la route par tronçons cette semaine."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Les courriers sont distribués par les secrétaires à partir de neuf heures.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les secrétaires distribuent les courriers à partir de neuf heures."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "Les portes sont fermées par le concierge tous les soirs à vingt heures.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le concierge ferme les portes tous les soirs à vingt heures."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "Les badges sont préparés par la réceptionniste la veille de chaque visite.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "La réceptionniste prépare les badges la veille de chaque visite."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "Les prêts de vélos sont financés par l’association depuis le mois de juin.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "L’association finance les prêts de vélos depuis le mois de juin."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "La chatte est nourrie par les bénévoles matin et soir.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les bénévoles nourrissent la chatte matin et soir."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "Le poteau sera changé par la régie mercredi prochain.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "La régie changera le poteau mercredi prochain."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Le banc sera installé par une menuisière devant la maison de quartier.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Une menuisière installera le banc devant la maison de quartier."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "Les archives seront conservées par le musée dans une salle mieux isolée.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le musée conservera les archives dans une salle mieux isolée."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Le bâtiment sera inspecté par une architecte avant sa réouverture.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Une architecte inspectera le bâtiment avant sa réouverture."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "L’exposition sera présentée par les élèves dans le hall de la gare.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les élèves présenteront l’exposition dans le hall de la gare."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "Les négatifs seront développés par le photographe dans son atelier.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le photographe développera les négatifs dans son atelier."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "La cour était observée par les surveillantes depuis la fenêtre du premier étage.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les surveillantes observaient la cour depuis la fenêtre du premier étage."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "Les gilets étaient lavés par les stagiaires tous les vendredis.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Les stagiaires lavaient les gilets tous les vendredis."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "Les lettres étaient classées par une employée par date d’arrivée.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Une employée classait les lettres par date d’arrivée."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "Le wagon était contrôlé par deux mécaniciens avant le premier départ.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Deux mécaniciens contrôlaient le wagon avant le premier départ."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "Le roman était lu par une bibliothécaire aux enfants le mercredi.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Une bibliothécaire lisait le roman aux enfants le mercredi."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Les photos étaient vendues par l’agence à l’accueil de l’exposition.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "L’agence vendait les photos à l’accueil de l’exposition."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "La mosaïque a été protégée par une restauratrice avec un tissu épais.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Une restauratrice a protégé la mosaïque avec un tissu épais."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Un reçu est fourni par le guichet à chaque personne.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "Le guichet fournit un reçu à chaque personne."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "Les sacs retrouvés seront remis par la police municipale à leurs propriétaires.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "La police municipale remettra les sacs retrouvés à leurs propriétaires."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "Les bancs de la ruelle étaient déplacés par l’équipe de voirie pendant les travaux.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "L’équipe de voirie déplaçait les bancs de la ruelle pendant les travaux."
         ],
@@ -2922,7 +2922,7 @@
         },
         "kind": "transform",
         "prompt": "Les petits aquariums ont été remplis par la soigneuse avant la visite.",
-        "directive": "Mettez à la forme active. Gardez le temps et indiquez qui agit.",
+        "directive": "Mettez à la forme active. Gardez le temps et dites qui agit.",
         "answers": [
           "La soigneuse a rempli les petits aquariums avant la visite."
         ],
@@ -2945,7 +2945,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant la partie signalée."
+      "correct": "Réécrivez la phrase complète en corrigeant la partie signalée."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4401,7 +4401,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-passerelle-q2",
-            "prompt": "Quel chemin les piétons suivent-ils pour aller au bus ?",
+            "prompt": "Quel chemin est-ce que les piétons suivent pour aller au bus ?",
             "answers": [
               "La rue des Écoles."
             ],
@@ -4413,7 +4413,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-passerelle-q3",
-            "prompt": "Quand l’équipe vérifiera-t-elle les lieux ?",
+            "prompt": "Quand est-ce que l’équipe vérifiera les lieux ?",
             "answers": [
               "Vendredi matin."
             ],
@@ -4469,7 +4469,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-balises-q2",
-            "prompt": "Combien en a-t-on trouvées près d’une pierre ?",
+            "prompt": "Combien est-ce qu’on en a trouvées près d’une pierre ?",
             "answers": [
               "Deux."
             ],
@@ -4481,7 +4481,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-balises-q3",
-            "prompt": "Pourquoi le groupe a-t-il pris des photos ?",
+            "prompt": "Pourquoi est-ce que le groupe a pris des photos ?",
             "answers": [
               "Pour comparer les balises avec le registre."
             ],
@@ -4511,7 +4511,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-carnet-q1",
-            "prompt": "Où le carnet a-t-il été retrouvé ?",
+            "prompt": "Où est-ce que le carnet a été retrouvé ?",
             "answers": [
               "Près de l’arrêt du bus"
             ],
@@ -4537,7 +4537,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-carnet-q2",
-            "prompt": "Pourquoi le carnet n’a-t-il pas été photographié ?",
+            "prompt": "Pourquoi est-ce que le carnet n’a pas été photographié ?",
             "answers": [
               "Il contient des notes personnelles."
             ],
@@ -4549,7 +4549,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-carnet-q3",
-            "prompt": "Que faut-il décrire pour le récupérer ?",
+            "prompt": "Qu’est-ce qu’il faut décrire pour le récupérer ?",
             "answers": [
               "Un détail de la couverture."
             ],
@@ -4605,7 +4605,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-velos-q2",
-            "prompt": "Pourquoi les vélos risquaient-ils de gêner le chantier ?",
+            "prompt": "Pourquoi est-ce que les vélos risquaient de gêner le chantier ?",
             "answers": [
               "Un câble risquait de se coincer dans les roues."
             ],
@@ -4617,7 +4617,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-velos-q3",
-            "prompt": "Où le gardien a-t-il montré l’autre rangée ?",
+            "prompt": "Où est-ce que le gardien a montré l’autre rangée ?",
             "answers": [
               "Derrière sa cabine."
             ],
@@ -4647,7 +4647,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-tableau-q1",
-            "prompt": "Pour quelle raison le tableau a-t-il été nettoyé ?",
+            "prompt": "Pour quelle raison est-ce que le tableau a été nettoyé ?",
             "answers": [
               "Il y a eu une fuite d’eau."
             ],
@@ -4673,7 +4673,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-tableau-q2",
-            "prompt": "Pourquoi le cadre ne revient-il pas tout de suite ?",
+            "prompt": "Pourquoi est-ce que le cadre ne revient pas tout de suite ?",
             "answers": [
               "Le bois a gonflé."
             ],
@@ -4741,7 +4741,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-boites-q2",
-            "prompt": "Qu’a-t-on fait avant de changer les cartons abîmés ?",
+            "prompt": "Qu’est-ce qu’on a fait avant de changer les cartons abîmés ?",
             "answers": [
               "On a noté le contenu sur une feuille."
             ],
@@ -4783,7 +4783,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-cable-q1",
-            "prompt": "Quand le câble a-t-il été remplacé ?",
+            "prompt": "Quand est-ce que le câble a été remplacé ?",
             "answers": [
               "Pendant la nuit"
             ],
@@ -4809,7 +4809,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-cable-q2",
-            "prompt": "Pourquoi l’accès au câble était-il difficile ?",
+            "prompt": "Pourquoi est-ce que l’accès au câble était difficile ?",
             "answers": [
               "Une conduite gênait l’accès."
             ],
@@ -4889,7 +4889,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-alarme-q3",
-            "prompt": "Quelle information la note donnera-t-elle ?",
+            "prompt": "Quelle information est-ce que la note donnera ?",
             "answers": [
               "Le lieu de rassemblement."
             ],
@@ -4945,7 +4945,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-panneaux-q2",
-            "prompt": "Où peut-on consulter les horaires provisoires ?",
+            "prompt": "Où est-ce qu’on peut consulter les horaires provisoires ?",
             "answers": [
               "Derrière la vitre de la boulangerie."
             ],
@@ -4957,7 +4957,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-panneaux-q3",
-            "prompt": "Pourquoi les travaux n’auront-ils pas lieu avant jeudi ?",
+            "prompt": "Pourquoi est-ce que les travaux n’auront pas lieu avant jeudi ?",
             "answers": [
               "Il faut attendre la livraison des fixations mercredi."
             ],
@@ -4987,7 +4987,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-animaux-q1",
-            "prompt": "Où les animaux ont-ils été mis à l’abri ?",
+            "prompt": "Où est-ce que les animaux ont été mis à l’abri ?",
             "answers": [
               "Dans l’ancienne grange"
             ],
@@ -5013,7 +5013,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-animaux-q2",
-            "prompt": "Pourquoi les chèvres ont-elles été déplacées les premières ?",
+            "prompt": "Pourquoi est-ce que les chèvres ont été déplacées les premières ?",
             "answers": [
               "Elles étaient près du chemin encore sec."
             ],
@@ -5025,7 +5025,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-animaux-q3",
-            "prompt": "Quand l’état du pré sera-t-il vérifié ?",
+            "prompt": "Quand est-ce que l’état du pré sera vérifié ?",
             "answers": [
               "Demain matin."
             ],
@@ -5055,7 +5055,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-sortie-q1",
-            "prompt": "Pourquoi la sortie a-t-elle été annulée ?",
+            "prompt": "Pourquoi est-ce que la sortie a été annulée ?",
             "answers": [
               "Le car n’était plus disponible."
             ],
@@ -5081,7 +5081,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-sortie-q2",
-            "prompt": "Que les élèves ont-ils préparé mardi ?",
+            "prompt": "Qu’est-ce que les élèves ont préparé mardi ?",
             "answers": [
               "Une exposition à partir de photos."
             ],
@@ -5093,7 +5093,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-sortie-q3",
-            "prompt": "Pourquoi faudra-t-il signer une nouvelle autorisation ?",
+            "prompt": "Pourquoi est-ce qu’il faudra signer une nouvelle autorisation ?",
             "answers": [
               "La visite durera une heure de plus."
             ],
@@ -5123,7 +5123,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-ligne-q1",
-            "prompt": "Quand la ligne a-t-elle été rétablie ?",
+            "prompt": "Quand est-ce que la ligne a été rétablie ?",
             "answers": [
               "Avant midi"
             ],
@@ -5217,7 +5217,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-objets-q2",
-            "prompt": "Quand peut-on se présenter au centre ?",
+            "prompt": "Quand est-ce qu’on peut se présenter au centre ?",
             "answers": [
               "Le mercredi après-midi."
             ],
@@ -5259,7 +5259,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-caisses-q1",
-            "prompt": "À quel moment les caisses ont-elles été couvertes ?",
+            "prompt": "À quel moment est-ce que les caisses ont été couvertes ?",
             "answers": [
               "Avant l’orage"
             ],
@@ -5297,7 +5297,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-caisses-q3",
-            "prompt": "Que va-t-on nettoyer avant la prochaine livraison ?",
+            "prompt": "Qu’est-ce qu’on va nettoyer avant la prochaine livraison ?",
             "answers": [
               "Les roulettes du chariot qui coinçaient."
             ],
@@ -5353,7 +5353,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-abri-q2",
-            "prompt": "Pourquoi fallait-il laisser les bottes près de la porte ?",
+            "prompt": "Pourquoi est-ce qu’il fallait laisser les bottes près de la porte ?",
             "answers": [
               "Pour éviter de rendre le sol glissant."
             ],
@@ -5365,7 +5365,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-abri-q3",
-            "prompt": "Comment le voisin a-t-il reconnu la propriétaire de la boîte ?",
+            "prompt": "Comment est-ce que le voisin a reconnu la propriétaire de la boîte ?",
             "answers": [
               "Le nom était sur le couvercle."
             ],
@@ -5395,7 +5395,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-route-q1",
-            "prompt": "Depuis quel jour une partie de la route est-elle réparée chaque jour ?",
+            "prompt": "Depuis quel jour est-ce qu’une partie de la route est réparée chaque jour ?",
             "answers": [
               "Depuis lundi"
             ],
@@ -5433,7 +5433,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-route-q3",
-            "prompt": "Où le service du courrier laisse-t-il les colis ?",
+            "prompt": "Où est-ce que le service du courrier laisse les colis ?",
             "answers": [
               "Au magasin du village."
             ],
@@ -5463,7 +5463,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-tickets-q1",
-            "prompt": "Où les billets sont-ils vérifiés ?",
+            "prompt": "Où est-ce que les billets sont vérifiés ?",
             "answers": [
               "À l’entrée du musée"
             ],
@@ -5501,7 +5501,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-tickets-q3",
-            "prompt": "Où un groupe en retard peut-il rejoindre la visite ?",
+            "prompt": "Où est-ce qu’un groupe en retard peut rejoindre la visite ?",
             "answers": [
               "Dans la salle des maquettes."
             ],
@@ -5531,7 +5531,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-courriers-q1",
-            "prompt": "À partir de quelle heure le courrier est-il distribué ?",
+            "prompt": "À partir de quelle heure est-ce que le courrier est distribué ?",
             "answers": [
               "Neuf heures"
             ],
@@ -5557,7 +5557,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-courriers-q2",
-            "prompt": "Où le personnel de l’atelier cherche-t-il ses enveloppes ?",
+            "prompt": "Où est-ce que le personnel de l’atelier cherche ses enveloppes ?",
             "answers": [
               "À l’accueil."
             ],
@@ -5569,7 +5569,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-courriers-q3",
-            "prompt": "Pourquoi les colis lourds vont-ils chez le gardien ?",
+            "prompt": "Pourquoi est-ce que les colis lourds vont chez le gardien ?",
             "answers": [
               "Ils ne passent pas dans la fente de l’accueil."
             ],
@@ -5625,7 +5625,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-piste-q2",
-            "prompt": "Quel problème le vent posait-il ?",
+            "prompt": "Quel problème est-ce que le vent posait ?",
             "answers": [
               "Le ruban bougeait."
             ],
@@ -5667,7 +5667,7 @@
         "questions": [
           {
             "id": "gram-ex-j6-curriculum-d-b1-portes-q1",
-            "prompt": "À quelle heure les portes sont-elles fermées ?",
+            "prompt": "À quelle heure est-ce que les portes sont fermées ?",
             "answers": [
               "Vingt heures"
             ],
@@ -5705,7 +5705,7 @@
           },
           {
             "id": "gram-ex-j6-curriculum-d-b1-portes-q3",
-            "prompt": "À quelle condition peut-on laisser les tables la veille de la fête ?",
+            "prompt": "À quelle condition est-ce qu’on peut laisser les tables la veille de la fête ?",
             "answers": [
               "Elles doivent être pliées."
             ],

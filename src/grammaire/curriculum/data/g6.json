@@ -21,7 +21,7 @@
     ],
     "instructions": {
       "choice": "Choisissez la forme qui réunit la préposition et l’article donnés.",
-      "gap": "Réunissez la préposition et l’article donnés, avec une contraction si nécessaire."
+      "gap": "Réunissez la préposition et l’article donnés, avec une contraction si besoin."
     },
     "units": [
       {
@@ -3998,7 +3998,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe d’article et réécrivez la phrase entière."
+      "correct": "Corrigez le groupe d’article et réécrivez la phrase complète."
     },
     "units": [
       {

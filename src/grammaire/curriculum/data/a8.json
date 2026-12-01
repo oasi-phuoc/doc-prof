@@ -1496,7 +1496,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase entière."
+      "order": "Remettez les mots dans l’ordre. Écrivez toute la phrase."
     },
     "units": [
       {
@@ -4006,7 +4006,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant la place de la négation."
+      "correct": "Réécrivez la phrase complète en corrigeant la place de la négation."
     },
     "units": [
       {
@@ -5138,7 +5138,7 @@
         "id": "a8-a1-transform-001",
         "kind": "transform",
         "prompt": "Je parle avec le voisin.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne parle pas avec le voisin."
@@ -5155,7 +5155,7 @@
         "id": "a8-a1-transform-002",
         "kind": "transform",
         "prompt": "Paul écoute les consignes.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul n’écoute pas les consignes."
@@ -5172,7 +5172,7 @@
         "id": "a8-a1-transform-003",
         "kind": "transform",
         "prompt": "Les voisins regardent la météo.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins ne regardent pas la météo."
@@ -5189,7 +5189,7 @@
         "id": "a8-a1-transform-004",
         "kind": "transform",
         "prompt": "Tu cherches un logement.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu ne cherches pas de logement."
@@ -5206,7 +5206,7 @@
         "id": "a8-a1-transform-005",
         "kind": "transform",
         "prompt": "Nous travaillons à la bibliothèque.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous ne travaillons pas à la bibliothèque."
@@ -5223,7 +5223,7 @@
         "id": "a8-a1-transform-006",
         "kind": "transform",
         "prompt": "Les voisines habitent près du marché.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines n’habitent pas près du marché."
@@ -5240,7 +5240,7 @@
         "id": "a8-a1-transform-007",
         "kind": "transform",
         "prompt": "Lina prépare la salade.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina ne prépare pas la salade."
@@ -5257,7 +5257,7 @@
         "id": "a8-a1-transform-008",
         "kind": "transform",
         "prompt": "Vous demandez une attestation.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous ne demandez pas d’attestation."
@@ -5274,7 +5274,7 @@
         "id": "a8-a1-transform-009",
         "kind": "transform",
         "prompt": "J’arrive à la gare.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je n’arrive pas à la gare."
@@ -5291,7 +5291,7 @@
         "id": "a8-a1-transform-010",
         "kind": "transform",
         "prompt": "Paul reste chez ma sœur.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul ne reste pas chez ma sœur."
@@ -5308,7 +5308,7 @@
         "id": "a8-a1-transform-011",
         "kind": "transform",
         "prompt": "Les voisins aiment la randonnée.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins n’aiment pas la randonnée."
@@ -5325,7 +5325,7 @@
         "id": "a8-a1-transform-012",
         "kind": "transform",
         "prompt": "Tu dessines un paysage.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu ne dessines pas de paysage."
@@ -5342,7 +5342,7 @@
         "id": "a8-a1-transform-013",
         "kind": "transform",
         "prompt": "Nous cuisinons un repas simple.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous ne cuisinons pas de repas simple."
@@ -5359,7 +5359,7 @@
         "id": "a8-a1-transform-014",
         "kind": "transform",
         "prompt": "Les voisines réparent la sonnette.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines ne réparent pas la sonnette."
@@ -5376,7 +5376,7 @@
         "id": "a8-a1-transform-015",
         "kind": "transform",
         "prompt": "Lina ferme la fenêtre.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina ne ferme pas la fenêtre."
@@ -5393,7 +5393,7 @@
         "id": "a8-a1-transform-016",
         "kind": "transform",
         "prompt": "Vous lavez les légumes.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous ne lavez pas les légumes."
@@ -5410,7 +5410,7 @@
         "id": "a8-a1-transform-017",
         "kind": "transform",
         "prompt": "Je porte un sac léger.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne porte pas de sac léger."
@@ -5427,7 +5427,7 @@
         "id": "a8-a1-transform-018",
         "kind": "transform",
         "prompt": "Paul visite le musée.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul ne visite pas le musée."
@@ -5444,7 +5444,7 @@
         "id": "a8-a1-transform-019",
         "kind": "transform",
         "prompt": "Les voisins rangent les outils.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins ne rangent pas les outils."
@@ -5461,7 +5461,7 @@
         "id": "a8-a1-transform-020",
         "kind": "transform",
         "prompt": "Tu expliques le trajet.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu n’expliques pas le trajet."
@@ -5478,7 +5478,7 @@
         "id": "a8-a1-transform-021",
         "kind": "transform",
         "prompt": "Nous aidons la nouvelle élève.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous n’aidons pas la nouvelle élève."
@@ -5495,7 +5495,7 @@
         "id": "a8-a1-transform-022",
         "kind": "transform",
         "prompt": "Les voisines étudient le vocabulaire.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines n’étudient pas le vocabulaire."
@@ -5512,7 +5512,7 @@
         "id": "a8-a1-transform-023",
         "kind": "transform",
         "prompt": "Lina joue au basket.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina ne joue pas au basket."
@@ -5529,7 +5529,7 @@
         "id": "a8-a1-transform-024",
         "kind": "transform",
         "prompt": "Vous chantez avec la chorale.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous ne chantez pas avec la chorale."
@@ -5546,7 +5546,7 @@
         "id": "a8-a1-transform-025",
         "kind": "transform",
         "prompt": "Je danse à la fête.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne danse pas à la fête."
@@ -5563,7 +5563,7 @@
         "id": "a8-a1-transform-026",
         "kind": "transform",
         "prompt": "Paul réserve une place.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul ne réserve pas de place."
@@ -5580,7 +5580,7 @@
         "id": "a8-a1-transform-027",
         "kind": "transform",
         "prompt": "Les voisins commandent un sandwich.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins ne commandent pas de sandwich."
@@ -5597,7 +5597,7 @@
         "id": "a8-a1-transform-028",
         "kind": "transform",
         "prompt": "Tu partages le dessert.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu ne partages pas le dessert."
@@ -5614,7 +5614,7 @@
         "id": "a8-a1-transform-029",
         "kind": "transform",
         "prompt": "Nous invitons les collègues.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous n’invitons pas les collègues."
@@ -5631,7 +5631,7 @@
         "id": "a8-a1-transform-030",
         "kind": "transform",
         "prompt": "Les voisines racontent une anecdote.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines ne racontent pas d’anecdote."
@@ -5648,7 +5648,7 @@
         "id": "a8-a1-transform-031",
         "kind": "transform",
         "prompt": "Lina dessine le plan du quartier.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina ne dessine pas le plan du quartier."
@@ -5665,7 +5665,7 @@
         "id": "a8-a1-transform-032",
         "kind": "transform",
         "prompt": "Vous empruntez un roman.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous n’empruntez pas de roman."
@@ -5682,7 +5682,7 @@
         "id": "a8-a1-transform-033",
         "kind": "transform",
         "prompt": "Je rapporte le livre.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne rapporte pas le livre."
@@ -5699,7 +5699,7 @@
         "id": "a8-a1-transform-034",
         "kind": "transform",
         "prompt": "Paul apporte une gourde.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul n’apporte pas de gourde."
@@ -5716,7 +5716,7 @@
         "id": "a8-a1-transform-035",
         "kind": "transform",
         "prompt": "Les voisins montrent la sortie.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins ne montrent pas la sortie."
@@ -5733,7 +5733,7 @@
         "id": "a8-a1-transform-036",
         "kind": "transform",
         "prompt": "Tu demandes le prix du billet.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu ne demandes pas le prix du billet."
@@ -5750,7 +5750,7 @@
         "id": "a8-a1-transform-037",
         "kind": "transform",
         "prompt": "Nous notons la nouvelle adresse.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous ne notons pas la nouvelle adresse."
@@ -5767,7 +5767,7 @@
         "id": "a8-a1-transform-038",
         "kind": "transform",
         "prompt": "Les voisines signent le formulaire.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines ne signent pas le formulaire."
@@ -5784,7 +5784,7 @@
         "id": "a8-a1-transform-039",
         "kind": "transform",
         "prompt": "Lina patiente devant le guichet.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina ne patiente pas devant le guichet."
@@ -5801,7 +5801,7 @@
         "id": "a8-a1-transform-040",
         "kind": "transform",
         "prompt": "Vous traversez la rue.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous ne traversez pas la rue."
@@ -5818,7 +5818,7 @@
         "id": "a8-a1-transform-041",
         "kind": "transform",
         "prompt": "Je tourne à droite.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne tourne pas à droite."
@@ -5835,7 +5835,7 @@
         "id": "a8-a1-transform-042",
         "kind": "transform",
         "prompt": "Paul marche jusqu’au parc.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul ne marche pas jusqu’au parc."
@@ -5852,7 +5852,7 @@
         "id": "a8-a1-transform-043",
         "kind": "transform",
         "prompt": "Les voisins montent les cartons.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisins ne montent pas les cartons."
@@ -5869,7 +5869,7 @@
         "id": "a8-a1-transform-044",
         "kind": "transform",
         "prompt": "Tu poses la valise.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Tu ne poses pas la valise."
@@ -5886,7 +5886,7 @@
         "id": "a8-a1-transform-045",
         "kind": "transform",
         "prompt": "Nous déposons le colis.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Nous ne déposons pas le colis."
@@ -5903,7 +5903,7 @@
         "id": "a8-a1-transform-046",
         "kind": "transform",
         "prompt": "Les voisines révisent les verbes.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Les voisines ne révisent pas les verbes."
@@ -5920,7 +5920,7 @@
         "id": "a8-a1-transform-047",
         "kind": "transform",
         "prompt": "Lina utilise le dictionnaire.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Lina n’utilise pas le dictionnaire."
@@ -5937,7 +5937,7 @@
         "id": "a8-a1-transform-048",
         "kind": "transform",
         "prompt": "Vous observez les oiseaux.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Vous n’observez pas les oiseaux."
@@ -5954,7 +5954,7 @@
         "id": "a8-a1-transform-049",
         "kind": "transform",
         "prompt": "Je discute du projet.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Je ne discute pas du projet."
@@ -5971,7 +5971,7 @@
         "id": "a8-a1-transform-050",
         "kind": "transform",
         "prompt": "Paul organise une sortie.",
-        "directive": "Mettez cette phrase à la forme négative avec ne ou n’ et pas. Adaptez les articles si nécessaire.",
+        "directive": "Mettez la phrase à la forme négative. Utilisez ne ou n’, puis pas. Changez les articles si besoin.",
         "responseLines": 2,
         "answers": [
           "Paul n’organise pas de sortie."

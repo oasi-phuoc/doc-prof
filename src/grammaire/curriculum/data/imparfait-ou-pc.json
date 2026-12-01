@@ -1404,7 +1404,7 @@
         "kind": "transform",
         "prompt": "Je prépare le dîner. Le téléphone sonne.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je préparais le dîner quand le téléphone a sonné."
         ],
@@ -1421,7 +1421,7 @@
         "kind": "transform",
         "prompt": "Nous attendons le bus sous la pluie. Le chauffeur ouvre la porte.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous attendions le bus sous la pluie quand le chauffeur a ouvert la porte."
         ],
@@ -1438,7 +1438,7 @@
         "kind": "transform",
         "prompt": "Il fait très froid au bord du lac. Nous décidons de rentrer.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Il faisait très froid au bord du lac quand nous avons décidé de rentrer."
         ],
@@ -1455,7 +1455,7 @@
         "kind": "transform",
         "prompt": "Tu ranges les archives au bureau. Une collègue apporte le dossier manquant.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu rangeais les archives au bureau quand une collègue a apporté le dossier manquant."
         ],
@@ -1472,7 +1472,7 @@
         "kind": "transform",
         "prompt": "La salle est pleine de participants. La formatrice arrive.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "La salle était pleine de participants quand la formatrice est arrivée."
         ],
@@ -1489,7 +1489,7 @@
         "kind": "transform",
         "prompt": "Je cherche mes clés devant l’immeuble. Le gardien retrouve le trousseau près de la porte.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je cherchais mes clés devant l’immeuble quand le gardien a retrouvé le trousseau près de la porte."
         ],
@@ -1506,7 +1506,7 @@
         "kind": "transform",
         "prompt": "Vous jouez aux cartes au foyer. Une alarme retentit.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous jouiez aux cartes au foyer quand une alarme a retenti."
         ],
@@ -1523,7 +1523,7 @@
         "kind": "transform",
         "prompt": "Les enfants dessinent dans la classe. Un livreur frappe à la porte.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les enfants dessinaient dans la classe quand un livreur a frappé à la porte."
         ],
@@ -1540,7 +1540,7 @@
         "kind": "transform",
         "prompt": "J’habite encore dans mon ancien quartier. Mes voisins m’invitent à dîner.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "J’habitais encore dans mon ancien quartier quand mes voisins m’ont invité à dîner.",
           "J’habitais encore dans mon ancien quartier quand mes voisins m’ont invitée à dîner."
@@ -1558,7 +1558,7 @@
         "kind": "transform",
         "prompt": "Nous cuisinons pour six personnes. Une coupure de courant survient.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous cuisinions pour six personnes quand une coupure de courant est survenue."
         ],
@@ -1575,7 +1575,7 @@
         "kind": "transform",
         "prompt": "La vendeuse baisse le rideau du magasin. Un client arrive pour retirer un colis.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "La vendeuse baissait le rideau du magasin quand un client est arrivé pour retirer un colis."
         ],
@@ -1592,7 +1592,7 @@
         "kind": "transform",
         "prompt": "Vous cherchez l’adresse du cabinet médical. Un passant vous indique le chemin.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous cherchiez l’adresse du cabinet médical quand un passant vous a indiqué le chemin."
         ],
@@ -1609,7 +1609,7 @@
         "kind": "transform",
         "prompt": "Nous sommes réunis pour une présentation. L’ordinateur lance une mise à jour.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous étions réunis pour une présentation quand l’ordinateur a lancé une mise à jour."
         ],
@@ -1626,7 +1626,7 @@
         "kind": "transform",
         "prompt": "Tu assistes à un concert. Les lumières s’éteignent.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu assistais à un concert quand les lumières se sont éteintes."
         ],
@@ -1643,7 +1643,7 @@
         "kind": "transform",
         "prompt": "Je marche près du lac. Un enfant tombe près du banc.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je marchais près du lac quand un enfant est tombé près du banc."
         ],
@@ -1660,7 +1660,7 @@
         "kind": "transform",
         "prompt": "Les collègues décorent la salle de pause. Une guirlande se casse.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les collègues décoraient la salle de pause quand une guirlande s’est cassée."
         ],
@@ -1677,7 +1677,7 @@
         "kind": "transform",
         "prompt": "Le vent souffle très fort. Un arbre tombe sur le chemin.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Le vent soufflait très fort quand un arbre est tombé sur le chemin."
         ],
@@ -1694,7 +1694,7 @@
         "kind": "transform",
         "prompt": "Nous achetons des légumes au marché. La vendeuse rend trop de monnaie.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous achetions des légumes au marché quand la vendeuse a rendu trop de monnaie."
         ],
@@ -1711,7 +1711,7 @@
         "kind": "transform",
         "prompt": "Tu conduis à la vitesse autorisée. Un cycliste traverse la route.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu conduisais à la vitesse autorisée quand un cycliste a traversé la route."
         ],
@@ -1728,7 +1728,7 @@
         "kind": "transform",
         "prompt": "Vous présentez les résultats du projet. La responsable annonce la prolongation du contrat.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous présentiez les résultats du projet quand la responsable a annoncé la prolongation du contrat."
         ],
@@ -1745,7 +1745,7 @@
         "kind": "transform",
         "prompt": "Je prends des notes pendant le cours. Le professeur écrit la date de l’examen.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je prenais des notes pendant le cours quand le professeur a écrit la date de l’examen."
         ],
@@ -1762,7 +1762,7 @@
         "kind": "transform",
         "prompt": "Les touristes visitent la dernière salle. Une porte s’ouvre derrière le guide.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les touristes visitaient la dernière salle quand une porte s’est ouverte derrière le guide."
         ],
@@ -1779,7 +1779,7 @@
         "kind": "transform",
         "prompt": "Ma sœur travaille à l’hôpital de nuit. Un patient demande de l’aide.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Ma sœur travaillait à l’hôpital de nuit quand un patient a demandé de l’aide."
         ],
@@ -1796,7 +1796,7 @@
         "kind": "transform",
         "prompt": "Nous lisons sur le balcon. La pluie commence.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous lisions sur le balcon quand la pluie a commencé."
         ],
@@ -1813,7 +1813,7 @@
         "kind": "transform",
         "prompt": "Le sol est encore humide dans l’entrée. Un enfant glisse près du tapis.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Le sol était encore humide dans l’entrée quand un enfant a glissé près du tapis."
         ],
@@ -1830,7 +1830,7 @@
         "kind": "transform",
         "prompt": "Tu écris l’adresse de l’hôtel sur une enveloppe. L’imprimante imprime le billet de train.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu écrivais l’adresse de l’hôtel sur une enveloppe quand l’imprimante a imprimé le billet de train."
         ],
@@ -1847,7 +1847,7 @@
         "kind": "transform",
         "prompt": "Nous nageons dans le grand bassin. Le surveillant siffle la fin de la séance.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous nagions dans le grand bassin quand le surveillant a sifflé la fin de la séance."
         ],
@@ -1864,7 +1864,7 @@
         "kind": "transform",
         "prompt": "Les voisins montent un meuble dans le salon. Un pied du meuble se brise.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les voisins montaient un meuble dans le salon quand un pied du meuble s’est brisé."
         ],
@@ -1881,7 +1881,7 @@
         "kind": "transform",
         "prompt": "Léa se repose après son service. Un voisin sonne à la porte.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Léa se reposait après son service quand un voisin a sonné à la porte."
         ],
@@ -1898,7 +1898,7 @@
         "kind": "transform",
         "prompt": "Je prends l’ascenseur pour rentrer chez moi. La porte reste bloquée.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je prenais l’ascenseur pour rentrer chez moi quand la porte est restée bloquée."
         ],
@@ -1915,7 +1915,7 @@
         "kind": "transform",
         "prompt": "Vous promenez le chien dans le parc. Une balle roule sous un banc.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous promeniez le chien dans le parc quand une balle a roulé sous un banc."
         ],
@@ -1932,7 +1932,7 @@
         "kind": "transform",
         "prompt": "Nous plions le linge propre. Le téléphone vibre dans une poche.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous pliions le linge propre quand le téléphone a vibré dans une poche."
         ],
@@ -1949,7 +1949,7 @@
         "kind": "transform",
         "prompt": "La circulation est très dense au carrefour. Un policier bloque une voie.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "La circulation était très dense au carrefour quand un policier a bloqué une voie."
         ],
@@ -1966,7 +1966,7 @@
         "kind": "transform",
         "prompt": "Tu emballes un colis pour ta famille. Un ami arrive à l’improviste.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu emballais un colis pour ta famille quand un ami est arrivé à l’improviste."
         ],
@@ -1983,7 +1983,7 @@
         "kind": "transform",
         "prompt": "Nous regardons le match dans le café. Notre équipe marque un but.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous regardions le match dans le café quand notre équipe a marqué un but."
         ],
@@ -2000,7 +2000,7 @@
         "kind": "transform",
         "prompt": "Les élèves rangent le matériel de dessin. Le professeur fait tomber une boîte de crayons.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les élèves rangeaient le matériel de dessin quand le professeur a fait tomber une boîte de crayons."
         ],
@@ -2017,7 +2017,7 @@
         "kind": "transform",
         "prompt": "J’écoute les informations dans la voiture. La journaliste annonce une grève des trains.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "J’écoutais les informations dans la voiture quand la journaliste a annoncé une grève des trains."
         ],
@@ -2034,7 +2034,7 @@
         "kind": "transform",
         "prompt": "Nous patientons devant la salle d’examen. Une affiche tombe du mur.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous patientions devant la salle d’examen quand une affiche est tombée du mur."
         ],
@@ -2051,7 +2051,7 @@
         "kind": "transform",
         "prompt": "Tu joues du piano dans le salon. Une corde se casse.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu jouais du piano dans le salon quand une corde s’est cassée."
         ],
@@ -2068,7 +2068,7 @@
         "kind": "transform",
         "prompt": "Vous voyagez en deuxième classe. Un contrôleur vérifie les billets.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous voyagiez en deuxième classe quand un contrôleur a vérifié les billets."
         ],
@@ -2085,7 +2085,7 @@
         "kind": "transform",
         "prompt": "Il neige depuis le matin. Un autobus dérape dans le virage.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Il neigeait depuis le matin quand un autobus a dérapé dans le virage."
         ],
@@ -2102,7 +2102,7 @@
         "kind": "transform",
         "prompt": "Je cherche le prix de cette veste. La vendeuse baisse le tarif.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Je cherchais le prix de cette veste quand la vendeuse a baissé le tarif."
         ],
@@ -2119,7 +2119,7 @@
         "kind": "transform",
         "prompt": "Nous dormons dans une tente au camping. Un orage éclate.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous dormions dans une tente au camping quand un orage a éclaté."
         ],
@@ -2136,7 +2136,7 @@
         "kind": "transform",
         "prompt": "Les invités discutent près du buffet. Les mariés entrent dans la salle.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les invités discutaient près du buffet quand les mariés sont entrés dans la salle."
         ],
@@ -2153,7 +2153,7 @@
         "kind": "transform",
         "prompt": "Vous réparez le robinet de la cuisine. L’eau revient dans les tuyaux.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous répariez le robinet de la cuisine quand l’eau est revenue dans les tuyaux."
         ],
@@ -2170,7 +2170,7 @@
         "kind": "transform",
         "prompt": "Tu attends ton tour à la poste. Un employé appelle le numéro vingt.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Tu attendais ton tour à la poste quand un employé a appelé le numéro vingt."
         ],
@@ -2187,7 +2187,7 @@
         "kind": "transform",
         "prompt": "La salle sent encore la peinture. Une ouvrière ouvre les fenêtres.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "La salle sentait encore la peinture quand une ouvrière a ouvert les fenêtres."
         ],
@@ -2204,7 +2204,7 @@
         "kind": "transform",
         "prompt": "Nous préparons la fête des voisins. Un voisin apporte un gâteau.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Nous préparions la fête des voisins quand un voisin a apporté un gâteau."
         ],
@@ -2221,7 +2221,7 @@
         "kind": "transform",
         "prompt": "Les enfants rient devant le film. L’image disparaît de l’écran.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Les enfants riaient devant le film quand l’image a disparu de l’écran."
         ],
@@ -2238,7 +2238,7 @@
         "kind": "transform",
         "prompt": "Vous courez sur le sentier du parc. Un chien bondit devant vous.",
         "responseLines": 2,
-        "directive": "Racontez au passé en une phrase avec quand. La première proposition décrit le fond de la scène ; la seconde raconte l’événement survenu à ce moment.",
+        "directive": "Racontez au passé. Écrivez une phrase avec quand. D’abord, décrivez la situation. Ensuite, racontez ce qui s’est passé à ce moment.",
         "answers": [
           "Vous couriez sur le sentier du parc quand un chien a bondi devant vous."
         ],
@@ -2272,7 +2272,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Lisez la situation puis écrivez un court récit adapté à la tâche."
+      "open-written": "Lisez la situation.\nÉcrivez un court récit adapté à la tâche."
     },
     "units": [
       {
@@ -6324,7 +6324,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque texte puis répondez à toutes ses questions."
+      "document-set": "Lisez chaque texte.\nRépondez à toutes ses questions."
     },
     "units": [
       {
@@ -6338,7 +6338,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-001-q1",
-            "prompt": "Pourquoi Samir a-t-il remis le sac à la secrétaire ?",
+            "prompt": "Pourquoi est-ce que Samir a remis le sac à la secrétaire ?",
             "response": "choice",
             "answers": [
               "Il a trouvé le sac d’Inès en fermant la salle."
@@ -6377,7 +6377,7 @@
           },
           {
             "id": "gp-h8-a2-doc-001-q3",
-            "prompt": "Où et à partir de quelle heure Inès peut-elle récupérer son sac ?",
+            "prompt": "Où est-ce qu’et à partir de quelle heure Inès peut récupérer son sac ?",
             "response": "short",
             "answers": [
               "Auprès de la secrétaire, dès huit heures."
@@ -6407,7 +6407,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-002-q1",
-            "prompt": "Pourquoi le marché a-t-il ouvert une heure plus tard ?",
+            "prompt": "Pourquoi est-ce que le marché a ouvert une heure plus tard ?",
             "response": "choice",
             "answers": [
               "Les vendeurs ont dû déplacer leurs étals à cause du vent."
@@ -6476,7 +6476,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-003-q1",
-            "prompt": "Pourquoi l’employée a-t-elle apporté une chaise ?",
+            "prompt": "Pourquoi est-ce que l’employée a apporté une chaise ?",
             "response": "choice",
             "answers": [
               "Pour permettre au cycliste tombé de se reposer."
@@ -6503,7 +6503,7 @@
           },
           {
             "id": "gp-h8-a2-doc-003-q2",
-            "prompt": "Où le témoin attendait-il avant la chute ?",
+            "prompt": "Où est-ce que le témoin attendait avant la chute ?",
             "response": "short",
             "answers": [
               "Au passage pour piétons devant la pharmacie."
@@ -6545,7 +6545,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-004-q1",
-            "prompt": "La panne a-t-elle entraîné l’annulation de la journée ?",
+            "prompt": "Est-ce que La panne a entraîné l’annulation de la journée ?",
             "response": "choice",
             "answers": [
               "Non, les discours et les activités ont continué."
@@ -6584,7 +6584,7 @@
           },
           {
             "id": "gp-h8-a2-doc-004-q3",
-            "prompt": "Comment le public a-t-il pu écouter la directrice sans micro ?",
+            "prompt": "Comment est-ce que le public a pu écouter la directrice sans micro ?",
             "response": "short",
             "answers": [
               "Les personnes se sont rapprochées et ont écouté dans le calme."
@@ -6613,7 +6613,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-005-q1",
-            "prompt": "Pourquoi les locataires ont-ils fermé l’arrivée d’eau ?",
+            "prompt": "Pourquoi est-ce que les locataires ont fermé l’arrivée d’eau ?",
             "response": "choice",
             "answers": [
               "Un tuyau fuyait malgré le robinet fermé."
@@ -6652,7 +6652,7 @@
           },
           {
             "id": "gp-h8-a2-doc-005-q3",
-            "prompt": "Quel résultat les locataires ont-ils constaté le lendemain ?",
+            "prompt": "Quel résultat est-ce que les locataires ont constaté le lendemain ?",
             "response": "short",
             "answers": [
               "Le sol était sec et le lavabo fonctionnait normalement."
@@ -6708,7 +6708,7 @@
           },
           {
             "id": "gp-h8-a2-doc-006-q2",
-            "prompt": "Quel trajet le voyageur suivait-il avant de voir l’affiche ?",
+            "prompt": "Quel trajet est-ce que le voyageur suivait avant de voir l’affiche ?",
             "response": "short",
             "answers": [
               "Son itinéraire habituel vers le musée."
@@ -6720,7 +6720,7 @@
           },
           {
             "id": "gp-h8-a2-doc-006-q3",
-            "prompt": "Les deux voyageurs ont-ils manqué le début de la visite ?",
+            "prompt": "Est-ce que Les deux voyageurs ont manqué le début de la visite ?",
             "response": "short",
             "answers": [
               "Non, ils sont arrivés juste avant son début."
@@ -6749,7 +6749,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-007-q1",
-            "prompt": "Pourquoi les salades ont-elles été servies avant les plats chauds ?",
+            "prompt": "Pourquoi est-ce que les salades ont été servies avant les plats chauds ?",
             "response": "choice",
             "answers": [
               "Le four ne fonctionnait plus pendant la coupure."
@@ -6817,7 +6817,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-008-q1",
-            "prompt": "Pourquoi le guide a-t-il commencé par les bateaux ?",
+            "prompt": "Pourquoi est-ce que le guide a commencé par les bateaux ?",
             "response": "choice",
             "answers": [
               "Une classe occupait déjà la salle des vélos."
@@ -6856,7 +6856,7 @@
           },
           {
             "id": "gp-h8-a2-doc-008-q3",
-            "prompt": "Le changement de parcours a-t-il retardé la fin de la visite ?",
+            "prompt": "Est-ce que Le changement de parcours a retardé la fin de la visite ?",
             "response": "short",
             "answers": [
               "Non, la visite s’est terminée à midi comme prévu."
@@ -6885,7 +6885,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-009-q1",
-            "prompt": "Pourquoi les randonneurs ont-ils changé de chemin ?",
+            "prompt": "Pourquoi est-ce que les randonneurs ont changé de chemin ?",
             "response": "choice",
             "answers": [
               "Le sentier prévu était fermé pour des travaux."
@@ -6980,7 +6980,7 @@
           },
           {
             "id": "gp-h8-a2-doc-010-q2",
-            "prompt": "Comment le bénévole enregistrait-il les ventes ?",
+            "prompt": "Comment est-ce que le bénévole enregistrait les ventes ?",
             "response": "short",
             "answers": [
               "Il les notait dans un cahier."
@@ -6992,7 +6992,7 @@
           },
           {
             "id": "gp-h8-a2-doc-010-q3",
-            "prompt": "Quel type de livres les deux sœurs ont-elles acheté ?",
+            "prompt": "Quel type de livres est-ce que les deux sœurs ont acheté ?",
             "response": "short",
             "answers": [
               "Un lot de romans."
@@ -7021,7 +7021,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-011-q1",
-            "prompt": "Pourquoi le groupe a-t-il utilisé des outils manuels ?",
+            "prompt": "Pourquoi est-ce que le groupe a utilisé des outils manuels ?",
             "response": "choice",
             "answers": [
               "La formatrice a interdit la scie après avoir vu une fissure."
@@ -7129,7 +7129,7 @@
           },
           {
             "id": "gp-h8-a2-doc-012-q3",
-            "prompt": "Quelle information Amir a-t-il ajoutée à l’affiche ?",
+            "prompt": "Quelle information est-ce qu’Amir a ajoutée à l’affiche ?",
             "response": "short",
             "answers": [
               "Le nom de sa rue."
@@ -7158,7 +7158,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-013-q1",
-            "prompt": "Pourquoi la fanfare s’est-elle arrêtée devant une maison ?",
+            "prompt": "Pourquoi est-ce que la fanfare s’est arrêtée devant une maison ?",
             "response": "choice",
             "answers": [
               "Un habitant y fêtait ses quatre-vingts ans."
@@ -7184,7 +7184,7 @@
           },
           {
             "id": "gp-h8-a2-doc-013-q2",
-            "prompt": "Où Maya et ses compagnons mangeaient-ils ?",
+            "prompt": "Où est-ce que Maya et ses compagnons mangeaient ?",
             "response": "short",
             "answers": [
               "Sur la terrasse de l’auberge."
@@ -7225,7 +7225,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-014-q1",
-            "prompt": "Pourquoi faudra-t-il décrire les gants pour récupérer le manteau ?",
+            "prompt": "Pourquoi est-ce qu’il faudra décrire les gants pour récupérer le manteau ?",
             "response": "choice",
             "answers": [
               "Ils permettent de vérifier à qui appartient le manteau sans nom."
@@ -7264,7 +7264,7 @@
           },
           {
             "id": "gp-h8-a2-doc-014-q3",
-            "prompt": "Où l’entraîneuse a-t-elle déposé le manteau ?",
+            "prompt": "Où est-ce que l’entraîneuse a déposé le manteau ?",
             "response": "short",
             "answers": [
               "Au bureau d’accueil."
@@ -7293,7 +7293,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-015-q1",
-            "prompt": "Comment le gâteau cassé a-t-il finalement été servi ?",
+            "prompt": "Comment est-ce que le gâteau cassé a finalement été servi ?",
             "response": "choice",
             "answers": [
               "En petits morceaux avec des fruits."
@@ -7332,7 +7332,7 @@
           },
           {
             "id": "gp-h8-a2-doc-015-q3",
-            "prompt": "Quel conseil la personne retient-elle pour la prochaine fois ?",
+            "prompt": "Quel conseil est-ce que la personne retient pour la prochaine fois ?",
             "response": "short",
             "answers": [
               "Laisser refroidir le gâteau avant de le démouler."
@@ -7400,7 +7400,7 @@
           },
           {
             "id": "gp-h8-a2-doc-016-q3",
-            "prompt": "Nora a-t-elle ouvert le portefeuille avant de le remettre ?",
+            "prompt": "Est-ce que Nora a ouvert le portefeuille avant de le remettre ?",
             "response": "short",
             "answers": [
               "Non, elle l’a remis à la responsable sans l’ouvrir."
@@ -7429,7 +7429,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-017-q1",
-            "prompt": "Pourquoi l’entraîneur a-t-il proposé une fin de séance en marchant ?",
+            "prompt": "Pourquoi est-ce que l’entraîneur a proposé une fin de séance en marchant ?",
             "response": "choice",
             "answers": [
               "Pour terminer ensemble après l’arrêt d’une participante."
@@ -7456,7 +7456,7 @@
           },
           {
             "id": "gp-h8-a2-doc-017-q2",
-            "prompt": "À quelle allure le groupe courait-il avant l’arrêt ?",
+            "prompt": "À quelle allure est-ce que le groupe courait avant l’arrêt ?",
             "response": "short",
             "answers": [
               "À une allure tranquille."
@@ -7468,7 +7468,7 @@
           },
           {
             "id": "gp-h8-a2-doc-017-q3",
-            "prompt": "Le groupe a-t-il atteint son objectif de vingt minutes de course ?",
+            "prompt": "Est-ce que Le groupe a atteint son objectif de vingt minutes de course ?",
             "response": "short",
             "answers": [
               "Non, il a terminé en marchant."
@@ -7497,7 +7497,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-018-q1",
-            "prompt": "Pourquoi Sara demande-t-elle un nouveau rendez-vous ?",
+            "prompt": "Pourquoi est-ce que Sara demande un nouveau rendez-vous ?",
             "response": "choice",
             "answers": [
               "Son train a été supprimé et elle a manqué l’entretien."
@@ -7537,7 +7537,7 @@
           },
           {
             "id": "gp-h8-a2-doc-018-q3",
-            "prompt": "Comment Sara a-t-elle finalement prévenu le secrétariat ?",
+            "prompt": "Comment est-ce que Sara a finalement prévenu le secrétariat ?",
             "response": "short",
             "answers": [
               "Elle a envoyé un message depuis son téléphone."
@@ -7566,7 +7566,7 @@
         "questions": [
           {
             "id": "gp-h8-a2-doc-019-q1",
-            "prompt": "Pourquoi les clients ont-ils accepté une autre chambre ?",
+            "prompt": "Pourquoi est-ce que les clients ont accepté une autre chambre ?",
             "response": "choice",
             "answers": [
               "Des travaux bruyants ont commencé à côté de la première."
@@ -7605,7 +7605,7 @@
           },
           {
             "id": "gp-h8-a2-doc-019-q3",
-            "prompt": "Quelle appréciation les clients donnent-ils à la solution de l’hôtel ?",
+            "prompt": "Quelle appréciation est-ce que les clients donnent à la solution de l’hôtel ?",
             "response": "short",
             "answers": [
               "Ils ont apprécié la solution rapide et l’accueil aimable."

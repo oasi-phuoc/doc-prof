@@ -1596,7 +1596,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -2521,7 +2521,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Écrivez selon les faits et les contraintes de la situation. Le corrigé propose un modèle possible."
+      "open-written": "Lisez la situation et les consignes. Écrivez votre réponse. Le corrigé donne un exemple."
     },
     "units": [
       {
@@ -4146,7 +4146,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez la situation passée puis répondez à votre partenaire."
+      "open-oral": "Décrivez la situation passée.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -4163,7 +4163,7 @@
           "J’habitais près de la gare.\nLa gare était proche."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel lieu était proche ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel lieu était proche ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4195,7 +4195,7 @@
           "Tu prenais le bus chaque matin.\nChaque matin."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quel moment ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quel moment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4227,7 +4227,7 @@
           "Elle travaillait dans un atelier.\nDans un atelier."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Dans quel lieu ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Dans quel lieu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4259,7 +4259,7 @@
           "Nous jouions au football le samedi.\nLe samedi."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4291,7 +4291,7 @@
           "Vous lisiez le journal chaque soir.\nChaque soir."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quand ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quand ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4323,7 +4323,7 @@
           "Ils arrosaient le jardin en été.\nEn été."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle saison ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle saison ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4355,7 +4355,7 @@
           "Il faisait froid en hiver.\nEn hiver."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle saison ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle saison ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4387,7 +4387,7 @@
           "La maison était petite.\nElle était petite."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment était la maison ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment était la maison ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4419,7 +4419,7 @@
           "Nous avions un chien.\nUn chien."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel animal ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel animal ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4451,7 +4451,7 @@
           "Je mangeais à la cantine.\nÀ la cantine."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où preniez-vous le repas ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où preniez-vous le repas ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4483,7 +4483,7 @@
           "Le cours commençait à huit heures.\nÀ huit heures."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4515,7 +4515,7 @@
           "Nous étudiions les langues.\nLes langues."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’étudiiez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’étudiiez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4547,7 +4547,7 @@
           "Vous riiez souvent.\nOui, souvent."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Était-ce fréquent ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Était-ce fréquent ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4579,7 +4579,7 @@
           "Nous criions pour encourager l’équipe.\nPour encourager l’équipe."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Pour quelle raison ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Pour quelle raison ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4611,7 +4611,7 @@
           "Les élèves portaient un uniforme.\nUn uniforme."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel vêtement ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel vêtement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4643,7 +4643,7 @@
           "Je marchais jusqu’au parc.\nJusqu’au parc."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Jusqu’où ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Jusqu’où ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4675,7 +4675,7 @@
           "Tu écoutais la radio le matin.\nLe matin."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quand ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quand ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4707,7 +4707,7 @@
           "La bibliothèque fermait à dix-huit heures.\nÀ dix-huit heures."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4739,7 +4739,7 @@
           "Nous parlions français pendant l’atelier.\nLe français."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle langue ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle langue ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4771,7 +4771,7 @@
           "Vous veniez à vélo.\nÀ vélo."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment veniez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment veniez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4803,7 +4803,7 @@
           "Ils payaient en espèces.\nEn espèces."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment payaient-ils ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment payaient-ils ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4835,7 +4835,7 @@
           "La fenêtre donnait sur la cour.\nSur la cour."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Sur quoi donnait-elle ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Sur quoi donnait-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4867,7 +4867,7 @@
           "Le pain coûtait deux francs.\nDeux francs."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Combien coûtait-il ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Combien coûtait-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4899,7 +4899,7 @@
           "Je voulais apprendre à nager.\nÀ nager."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Que souhaitiez-vous apprendre ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Que souhaitiez-vous apprendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4931,7 +4931,7 @@
           "Tu pouvais rentrer à pied.\nÀ pied."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment pouvais-tu rentrer ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment pouvais-tu rentrer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4963,7 +4963,7 @@
           "Nous devions arriver avant neuf heures.\nAvant neuf heures."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Avant quelle heure ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Avant quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4995,7 +4995,7 @@
           "Vous saviez utiliser cette machine.\nUtiliser cette machine."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle compétence ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle compétence ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5027,7 +5027,7 @@
           "Elles allaient au bord du lac.\nAu bord du lac."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où allaient-elles ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où allaient-elles ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5059,7 +5059,7 @@
           "Il pleuvait depuis le matin.\nDepuis le matin."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Depuis quand ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Depuis quand ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5091,7 +5091,7 @@
           "J’attendais à l’arrêt.\nÀ l’arrêt."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où attendiez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Où attendiez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5123,7 +5123,7 @@
           "Tu écrivais dans ton cahier.\nDans mon cahier."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Sur quel support ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Sur quel support ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5155,7 +5155,7 @@
           "Elle préparait le dîner.\nLe dîner."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel repas ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel repas ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5187,7 +5187,7 @@
           "Nous peignions le mur.\nLe mur."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle surface ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle surface ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5219,7 +5219,7 @@
           "Vous conduisiez vers le village.\nVers le village."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Vers quel lieu ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Vers quel lieu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5251,7 +5251,7 @@
           "Les enfants dormaient encore.\nNon, ils dormaient encore."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Étaient-ils réveillés ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Étaient-ils réveillés ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5283,7 +5283,7 @@
           "J’avais douze ans.\nDouze ans."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel âge ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel âge ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5315,7 +5315,7 @@
           "Tu n’oubliais jamais ton cahier.\nMon cahier."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’est-ce que tu n’oubliais jamais ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’est-ce que tu n’oubliais jamais ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5347,7 +5347,7 @@
           "La salle était calme.\nCalme."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment était-elle ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment était-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5379,7 +5379,7 @@
           "Nous surveillions l’entrée.\nL’entrée."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel endroit ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel endroit ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5411,7 +5411,7 @@
           "Nous changions de salle le vendredi.\nLe vendredi."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5443,7 +5443,7 @@
           "Nous commencions plus tôt.\nPlus tôt."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure par rapport à maintenant ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure par rapport à maintenant ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5475,7 +5475,7 @@
           "Vous mangiez ensemble.\nOui, ensemble."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Avec d’autres personnes ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Avec d’autres personnes ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5507,7 +5507,7 @@
           "Je nageais le mercredi.\nLe mercredi."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quel jour ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5539,7 +5539,7 @@
           "Elle annonçait les activités.\nLes activités."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’annonçait-elle ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Qu’annonçait-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5571,7 +5571,7 @@
           "Ils nettoyaient les tables après le cours.\nAprès le cours."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quel moment ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quel moment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5603,7 +5603,7 @@
           "Nous recevions le courrier à midi.\nÀ midi."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5635,7 +5635,7 @@
           "Je buvais de l’eau.\nDe l’eau."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle boisson ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle boisson ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5667,7 +5667,7 @@
           "Tu mettais les chaises en cercle.\nEn cercle."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment étaient placées les chaises ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Comment étaient placées les chaises ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5699,7 +5699,7 @@
           "La boulangerie sentait le pain chaud.\nLe pain chaud."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle odeur ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « Quelle odeur ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5731,7 +5731,7 @@
           "Ils finissaient à seize heures.\nÀ seize heures."
         ],
         "mode": "oral",
-        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez, puis échangez les rôles.",
+        "task": "Décrivez cette habitude ou situation à l’imparfait, selon les faits. Partenaire : « À quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {

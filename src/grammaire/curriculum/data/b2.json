@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez la phrase selon le contexte et le registre annoncé.",
-      "choice": "Choisissez la forme qui convient au contexte et au registre annoncé."
+      "gap": "Lisez la situation. Complétez la phrase avec le niveau de langue demandé.",
+      "choice": "Lisez la situation. Choisissez la forme qui va avec le niveau de langue demandé."
     },
     "units": [
       {
@@ -7300,7 +7300,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 1\nLe matin, au secrétariat : …. Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, je viens demander un renseignement."
@@ -7336,7 +7336,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 2\nÀ un ami : …, ça va ? Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, comment vas-tu ?"
@@ -7372,7 +7372,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 3\nEn partant le soir : …. Vous prenez congé et souhaitez une bonne suite de soirée.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonne soirée, rentrez bien."
@@ -7408,7 +7408,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 4\nUne personne vient de se présenter. Vous répondez : « … ». Après les présentations, exprimez le plaisir de faire connaissance.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Enchanté, je m’appelle Alex."
@@ -7444,7 +7444,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 5\nÀ 14 h, à un inconnu : …. Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous savez où est la gare ?"
@@ -7480,7 +7480,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 6\nEn quittant la classe : …. Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour ce cours."
@@ -7516,7 +7516,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 7\nVous arrivez au cabinet médical le matin : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, j’ai rendez-vous avec le médecin."
@@ -7552,7 +7552,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 8\nVous entrez à la poste à dix heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, je viens envoyer un colis."
@@ -7588,7 +7588,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 9\nVous accueillez un nouveau client avant midi : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, bienvenue dans notre magasin."
@@ -7624,7 +7624,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 10\nVous arrivez à votre entretien en début de matinée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, je viens pour mon entretien."
@@ -7660,7 +7660,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 11\nVous saluez la réceptionniste à quinze heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, quel est le numéro de ma chambre ?"
@@ -7696,7 +7696,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 12\nVous entrez à la pharmacie dans la journée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, voici mon ordonnance."
@@ -7732,7 +7732,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 13\nVous accueillez une collègue au début de la journée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, votre journée commence bien ?"
@@ -7768,7 +7768,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 14\nVous arrivez au cours de français à neuf heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, le cours commence à neuf heures ?"
@@ -7804,7 +7804,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 15\nVous vous présentez au guichet pendant la journée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, je viens chercher une attestation."
@@ -7840,7 +7840,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 16\nVous croisez le gardien à quatorze heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez ouvrir le portail ?"
@@ -7876,7 +7876,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 17\nVous arrivez au théâtre à vingt heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, où se trouve la salle ?"
@@ -7912,7 +7912,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 18\nVous entrez au restaurant en début de soirée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, nous avons une réservation."
@@ -7948,7 +7948,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 19\nVous accueillez des invités à dix-neuf heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, entrez, je vous en prie."
@@ -7984,7 +7984,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 20\nVous arrivez à une réunion après le dîner : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, la réunion commence maintenant ?"
@@ -8020,7 +8020,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 21\nVous commencez votre service à vingt et une heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, je commence mon service."
@@ -8056,7 +8056,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 22\nVous rencontrez le réceptionniste à vingt-deux heures : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, ma chambre est disponible ?"
@@ -8092,7 +8092,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 23\nVous entrez dans une salle de concert le soir : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, voici mon billet pour le concert."
@@ -8128,7 +8128,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 24\nVous rejoignez vos voisins pour une séance nocturne : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, la séance commence bientôt."
@@ -8164,7 +8164,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 25\nVous accueillez le public pour un spectacle en soirée : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, bienvenue à notre spectacle."
@@ -8200,7 +8200,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 26\nVous arrivez à la permanence du soir : « … ». Vous arrivez ; vous vouvoyez votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonsoir, je viens à la permanence."
@@ -8236,7 +8236,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 27\nVous retrouvez votre meilleur ami dans la cour : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, on se retrouve dans la cour."
@@ -8272,7 +8272,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 28\nVous saluez votre sœur de façon familière : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu viens avec moi ?"
@@ -8308,7 +8308,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 29\nVous rejoignez votre frère au parc : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, on marche dans le parc ?"
@@ -8344,7 +8344,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 30\nVous accueillez un copain de longue date : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, ça fait longtemps !"
@@ -8380,7 +8380,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 31\nVous croisez votre cousine avec qui vous vous tutoyez : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, comment va ta famille ?"
@@ -8416,7 +8416,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 32\nVous rejoignez un ami proche sur le terrain de sport : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu as ton ballon ?"
@@ -8452,7 +8452,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 33\nVous envoyez une salutation familière à votre camarade : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu peux me rappeler ?"
@@ -8488,7 +8488,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 34\nVous ouvrez la porte à votre amie d’enfance : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, entre, la porte est ouverte."
@@ -8524,7 +8524,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 35\nVous retrouvez votre partenaire de jeu habituel : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, on commence la partie ?"
@@ -8560,7 +8560,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 36\nVous saluez votre voisin qui est aussi un ami proche : « … ». Au début de l’échange, vous choisissez une formule familière.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu as besoin d’aide ?"
@@ -8596,7 +8596,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 37\nVous quittez le cabinet après la consultation : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour la consultation."
@@ -8632,7 +8632,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 38\nVous quittez la bibliothèque après avoir rendu un livre : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, je rapporte l’autre livre demain."
@@ -8668,7 +8668,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 39\nVous partez du guichet après une démarche : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour votre aide au guichet."
@@ -8704,7 +8704,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 40\nVous quittez la salle de cours sans autre rendez-vous prévu : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, je vous souhaite une bonne journée."
@@ -8740,7 +8740,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 41\nVous terminez une visite à l’agence immobilière : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour la visite du logement."
@@ -8776,7 +8776,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 42\nVous quittez le magasin après votre achat : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour votre accueil dans le magasin."
@@ -8812,7 +8812,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 43\nVous prenez congé de votre conseiller : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour vos conseils."
@@ -8848,7 +8848,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 44\nVous quittez le bureau après votre entretien : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour cet entretien."
@@ -8884,7 +8884,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 45\nVous quittez la réception après avoir obtenu une information : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour le renseignement."
@@ -8920,7 +8920,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 46\nVous terminez un appel professionnel : « … ». Vous terminez l’échange et prenez congé.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Au revoir, merci pour votre appel."
@@ -8956,7 +8956,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 47\nVous allez dormir et saluez votre famille : « … ». Vous souhaitez un bon sommeil à votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonne nuit, dormez bien."
@@ -8992,7 +8992,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 48\nVous souhaitez un bon sommeil à votre enfant : « … ». Vous souhaitez un bon sommeil à votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonne nuit, fais de beaux rêves."
@@ -9028,7 +9028,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 49\nVous quittez la chambre avant que votre partenaire s’endorme : « … ». Vous souhaitez un bon sommeil à votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonne nuit, je ferme la porte doucement."
@@ -9064,7 +9064,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une salutation — situation 50\nVous terminez un appel juste avant d’aller au lit : « … ». Vous souhaitez un bon sommeil à votre interlocuteur.",
-        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’interlocuteur et relance : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
+        "task": "Saluer de façon adaptée, puis ajouter une courte phrase pour commencer ou terminer l’échange. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel détail pouvez-vous ajouter ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonne nuit, on se parle demain."
@@ -9145,7 +9145,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9205,7 +9205,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9265,7 +9265,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9325,7 +9325,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9385,7 +9385,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9445,7 +9445,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9505,7 +9505,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9565,7 +9565,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9625,7 +9625,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9685,7 +9685,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9745,7 +9745,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9805,7 +9805,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9865,7 +9865,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9925,7 +9925,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -9985,7 +9985,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10045,7 +10045,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10105,7 +10105,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10165,7 +10165,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10225,7 +10225,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10285,7 +10285,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10345,7 +10345,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10405,7 +10405,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10465,7 +10465,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10525,7 +10525,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10585,7 +10585,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10645,7 +10645,7 @@
             "text": "Ah, vous voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10705,7 +10705,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10765,7 +10765,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10825,7 +10825,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10885,7 +10885,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -10945,7 +10945,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11005,7 +11005,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11065,7 +11065,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11125,7 +11125,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11185,7 +11185,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11245,7 +11245,7 @@
             "text": "Ah, te voilà !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11305,7 +11305,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11365,7 +11365,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11425,7 +11425,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11485,7 +11485,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11545,7 +11545,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11605,7 +11605,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11665,7 +11665,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11725,7 +11725,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11785,7 +11785,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11845,7 +11845,7 @@
             "text": "Vous partez ?"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11905,7 +11905,7 @@
             "text": "Il est tard !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -11965,7 +11965,7 @@
             "text": "Il est tard !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -12025,7 +12025,7 @@
             "text": "Il est tard !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"
@@ -12085,7 +12085,7 @@
             "text": "Il est tard !"
           }
         ],
-        "task": "Jouez la salutation et sa réponse, puis ajoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
+        "task": "Jouez la salutation et sa réponse.\nAjoutez une phrase cohérente. Respectez le moment et le registre indiqués.",
         "followUps": [
           "Quel détail pouvez-vous ajouter ?",
           "Comment terminez-vous cet échange ?"

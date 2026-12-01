@@ -1497,7 +1497,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase correcte au présent."
+      "order": "Remettez les mots dans l’ordre. Écrivez la phrase au présent."
     },
     "units": [
       {
@@ -4955,7 +4955,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase correcte au présent."
+      "order": "Remettez les mots dans l’ordre. Écrivez la phrase au présent."
     },
     "units": [
       {
@@ -8255,7 +8255,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant le verbe au présent. Conservez les autres informations."
+      "correct": "Corrigez le verbe au présent. Réécrivez toute la phrase. Gardez les autres informations."
     },
     "units": [
       {
@@ -9430,7 +9430,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase avec le sujet indiqué au présent. Adaptez les possessifs et les autres mots qui dépendent du sujet ; conservez la négation et les autres informations."
+      "transform": "Réécrivez la phrase avec le sujet indiqué au présent. Adaptez les possessifs et les autres mots qui dépendent du sujet ; gardez la négation et les autres informations."
     },
     "units": [
       {

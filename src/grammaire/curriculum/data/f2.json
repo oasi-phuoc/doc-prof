@@ -1596,7 +1596,7 @@
       "scenario-set"
     ],
     "instructions": {
-      "scenario-set": "Jouez l’échange à deux avec pouvoir, devoir ou vouloir au présent, puis répondez à la relance."
+      "scenario-set": "Jouez l’échange à deux avec pouvoir, devoir ou vouloir au présent.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -1633,7 +1633,7 @@
             "text": "Bonjour, comment souhaitez-vous payer ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Avez-vous votre carte avec vous ?"
         ],
@@ -1692,9 +1692,9 @@
             "text": "Vous avez l’air d’avoir chaud. Que souhaitez-vous faire ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Pour combien de temps souhaitez-vous l’ouvrir ?"
+          "Pour combien de temps voulez-vous l’ouvrir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -1751,7 +1751,7 @@
             "text": "Bonjour, de quoi avez-vous besoin ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Qui voulez-vous appeler ?"
         ],
@@ -1810,7 +1810,7 @@
             "text": "Vous souhaitez poser une question avant la visite ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel objet voulez-vous photographier ?"
         ],
@@ -1869,7 +1869,7 @@
             "text": "Bonjour, vous cherchez une place ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où allez-vous ?"
         ],
@@ -1928,7 +1928,7 @@
             "text": "Bonjour, avez-vous besoin d’aide pour vos bagages ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où dois-je la poser ?"
         ],
@@ -1987,7 +1987,7 @@
             "text": "Votre rendez-vous est fixé. Avez-vous une question ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle information n’avez-vous pas comprise ?"
         ],
@@ -2046,7 +2046,7 @@
             "text": "Vous cherchez le centre. Comment puis-je vous aider ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Voulez-vous l’adresse sur une feuille ?"
         ],
@@ -2105,7 +2105,7 @@
             "text": "Bonjour, quel lieu cherchez-vous ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Avez-vous un plan ?"
         ],
@@ -2164,7 +2164,7 @@
             "text": "Bonjour, vous m’entendez ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Est-ce que vous m’entendez bien ?"
         ],
@@ -2223,7 +2223,7 @@
             "text": "Bonjour, que cherchez-vous pour votre cours ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand allez-vous les rendre ?"
         ],
@@ -2282,7 +2282,7 @@
             "text": "Que souhaitez-vous faire pour cet exercice ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel exercice voulez-vous préparer ?"
         ],
@@ -2341,7 +2341,7 @@
             "text": "Bonjour, ces sacs sont lourds."
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quel étage allons-nous ?"
         ],
@@ -2400,7 +2400,7 @@
             "text": "Bonjour, je cherche le marché."
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Connaissez-vous le quartier ?"
         ],
@@ -2459,7 +2459,7 @@
             "text": "Je ne comprends pas bien cette consigne."
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle partie allons-nous lire ?"
         ],
@@ -2518,9 +2518,9 @@
             "text": "Qui peut vous aider avec ce message ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quand peut-elle vous aider ?"
+          "Quand est-ce qu’elle peut vous aider ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2577,9 +2577,9 @@
             "text": "Qui est disponible pour préparer la salle ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quand sont-ils disponibles ?"
+          "Quand est-ce qu’ils sont disponibles ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2636,9 +2636,9 @@
             "text": "Quelle démarche devez-vous faire pour obtenir votre carte ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Pourquoi faut-il le remplir ?"
+          "Pourquoi le remplir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2695,9 +2695,9 @@
             "text": "Que faut-il faire avant de déposer le document ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où faut-il signer ?"
+          "Où signer ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2754,7 +2754,7 @@
             "text": "Que dois-je faire avec mon livre ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où dois-je le rendre ?"
         ],
@@ -2813,9 +2813,9 @@
             "text": "Quelle est la règle avant d’entrer dans la zone de travaux ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où cette règle s’applique-t-elle ?"
+          "Où est-ce que cette règle s’applique ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2872,9 +2872,9 @@
             "text": "Que doit faire votre sœur dans le train ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "À qui doit-elle montrer son billet ?"
+          "À qui est-ce qu’elle doit montrer son billet ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2931,9 +2931,9 @@
             "text": "Quel horaire doivent respecter les membres du groupe ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où doivent-ils venir ?"
+          "Où est-ce qu’ils doivent venir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2990,9 +2990,9 @@
             "text": "Que devez-vous faire avant de quitter le local ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quand faut-il le faire ?"
+          "Quand le faire ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3049,7 +3049,7 @@
             "text": "Que faut-il faire pour participer à la visite ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand a lieu la visite ?"
         ],
@@ -3108,9 +3108,9 @@
             "text": "Que faut-il présenter pour retirer mon colis ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Pourquoi faut-il ce document ?"
+          "Pourquoi est-ce qu’il faut ce document ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3167,7 +3167,7 @@
             "text": "Est-ce que je peux entrer tout de suite ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où dois-je attendre ?"
         ],
@@ -3226,9 +3226,9 @@
             "text": "Que doivent faire les participantes à la fin de l’atelier ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où faut-il ranger les outils ?"
+          "Où ranger les outils ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3285,9 +3285,9 @@
             "text": "Que doit apporter votre frère pour son inscription ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où doit-il apporter le document ?"
+          "Où est-ce qu’il doit apporter le document ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3344,7 +3344,7 @@
             "text": "Où faut-il traverser la rue ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi choisissons-nous cet endroit ?"
         ],
@@ -3403,7 +3403,7 @@
             "text": "Bonjour, que souhaitez-vous boire ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Avec ou sans sucre ?"
         ],
@@ -3462,7 +3462,7 @@
             "text": "Quel plat souhaitez-vous prendre ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "La voulez-vous chaude ?"
         ],
@@ -3521,9 +3521,9 @@
             "text": "Quel est votre projet pour dimanche ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel lieu souhaitez-vous visiter ?"
+          "Quel lieu voulez-vous visiter ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3580,9 +3580,9 @@
             "text": "Bonjour, quel cours cherchez-vous ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "À quel moment souhaitez-vous venir ?"
+          "À quel moment voulez-vous venir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3639,7 +3639,7 @@
             "text": "Quel vêtement souhaitez-vous essayer ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle couleur cherchez-vous ?"
         ],
@@ -3698,7 +3698,7 @@
             "text": "Quelles boissons proposes-tu ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "As-tu aussi de l’eau ?"
         ],
@@ -3757,7 +3757,7 @@
             "text": "Quels créneaux proposez-vous ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure est le créneau du matin ?"
         ],
@@ -3816,9 +3816,9 @@
             "text": "Que proposez-vous pour cet après-midi ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle heure souhaitez-vous partir ?"
+          "À quelle heure voulez-vous partir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3875,7 +3875,7 @@
             "text": "Quel cours votre fils souhaite-t-il suivre ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où cherchez-vous ce cours ?"
         ],
@@ -3934,9 +3934,9 @@
             "text": "Quel atelier votre voisine souhaite-t-elle rejoindre ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel jour souhaite-t-elle venir ?"
+          "Quel jour est-ce qu’elle veut venir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3993,9 +3993,9 @@
             "text": "Quel est le projet des élèves ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Pour quel événement préparent-ils l’affiche ?"
+          "Pour quel événement est-ce qu’ils préparent l’affiche ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4052,9 +4052,9 @@
             "text": "Que souhaitent organiser les participantes ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où souhaitent-elles organiser le repas ?"
+          "Où est-ce qu’elles veulent organiser le repas ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4111,7 +4111,7 @@
             "text": "Bonjour, avez-vous une place pour moi ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où est la chaise libre ?"
         ],
@@ -4170,7 +4170,7 @@
             "text": "Que proposes-tu après le cours ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Que veux-tu dessiner ?"
         ],
@@ -4229,9 +4229,9 @@
             "text": "De quel local votre groupe a-t-il besoin ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel plat souhaitez-vous préparer ?"
+          "Quel plat voulez-vous préparer ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4288,9 +4288,9 @@
             "text": "Vous souhaitez me demander quelque chose pour cet après-midi ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Pourquoi souhaitez-vous partir plus tôt ?"
+          "Pourquoi voulez-vous partir plus tôt ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4347,7 +4347,7 @@
             "text": "Vous avez terminé votre affiche. Que souhaitez-vous faire maintenant ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où voulez-vous la placer ?"
         ],
@@ -4406,9 +4406,9 @@
             "text": "Quelle règle devons-nous suivre avant de cuisiner ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec devoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quand faut-il se laver les mains ?"
+          "Quand se laver les mains ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4465,7 +4465,7 @@
             "text": "Quelle partie de la fiche vous pose problème ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec vouloir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Pour quelle question avez-vous besoin d’aide ?"
         ],
@@ -4524,9 +4524,9 @@
             "text": "Quel rendez-vous proposez-vous pour mon inscription ?"
           }
         ],
-        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : répondez selon la situation avec pouvoir. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où faut-il venir ?"
+          "Où venir ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4571,7 +4571,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Exprimez l’intention de votre rôle avec le verbe indiqué, puis répondez à votre partenaire."
+      "open-oral": "Exprimez l’intention de votre rôle avec le verbe indiqué.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -4588,7 +4588,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Avez-vous votre carte avec vous ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Avez-vous votre carte avec vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4624,7 +4624,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Pour combien de temps souhaitez-vous l’ouvrir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Pour combien de temps souhaitez-vous l’ouvrir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4660,7 +4660,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Qui voulez-vous appeler ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Qui voulez-vous appeler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4696,7 +4696,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quel objet voulez-vous photographier ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quel objet voulez-vous photographier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4732,7 +4732,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où allez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où allez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4768,7 +4768,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où dois-je la poser ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où dois-je la poser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4804,7 +4804,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quelle information n’avez-vous pas comprise ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quelle information n’avez-vous pas comprise ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4840,7 +4840,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Voulez-vous l’adresse sur une feuille ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Voulez-vous l’adresse sur une feuille ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4876,7 +4876,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Avez-vous un plan ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Avez-vous un plan ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4912,7 +4912,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Est-ce que vous m’entendez bien ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Est-ce que vous m’entendez bien ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4948,7 +4948,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand allez-vous les rendre ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand allez-vous les rendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4984,7 +4984,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quel exercice voulez-vous préparer ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quel exercice voulez-vous préparer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5020,7 +5020,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « À quel étage allons-nous ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « À quel étage allons-nous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5056,7 +5056,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Connaissez-vous le quartier ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Connaissez-vous le quartier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5092,7 +5092,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quelle partie allons-nous lire ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quelle partie allons-nous lire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5128,7 +5128,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand peut-elle vous aider ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand peut-elle vous aider ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5164,7 +5164,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand sont-ils disponibles ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Quand sont-ils disponibles ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5200,7 +5200,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi faut-il le remplir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi faut-il le remplir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5236,7 +5236,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où faut-il signer ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où faut-il signer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5272,7 +5272,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où dois-je le rendre ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où dois-je le rendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5308,7 +5308,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où cette règle s’applique-t-elle ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où cette règle s’applique-t-elle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5344,7 +5344,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « À qui doit-elle montrer son billet ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « À qui doit-elle montrer son billet ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5380,7 +5380,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où doivent-ils venir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où doivent-ils venir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5416,7 +5416,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand faut-il le faire ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand faut-il le faire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5452,7 +5452,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand a lieu la visite ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand a lieu la visite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5488,7 +5488,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi faut-il ce document ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi faut-il ce document ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5524,7 +5524,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où dois-je attendre ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où dois-je attendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5560,7 +5560,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où faut-il ranger les outils ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où faut-il ranger les outils ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5596,7 +5596,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où doit-il apporter le document ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Où doit-il apporter le document ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5632,7 +5632,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi choisissons-nous cet endroit ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Pourquoi choisissons-nous cet endroit ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5668,7 +5668,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Avec ou sans sucre ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Avec ou sans sucre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5704,7 +5704,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « La voulez-vous chaude ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « La voulez-vous chaude ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5740,7 +5740,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel lieu souhaitez-vous visiter ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel lieu souhaitez-vous visiter ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5776,7 +5776,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quel moment souhaitez-vous venir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quel moment souhaitez-vous venir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5812,7 +5812,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quelle couleur cherchez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quelle couleur cherchez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5848,7 +5848,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « As-tu aussi de l’eau ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « As-tu aussi de l’eau ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5884,7 +5884,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quelle heure est le créneau du matin ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quelle heure est le créneau du matin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5920,7 +5920,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quelle heure souhaitez-vous partir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « À quelle heure souhaitez-vous partir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5956,7 +5956,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où cherchez-vous ce cours ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où cherchez-vous ce cours ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5992,7 +5992,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel jour souhaite-t-elle venir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel jour souhaite-t-elle venir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6028,7 +6028,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Pour quel événement préparent-ils l’affiche ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Pour quel événement préparent-ils l’affiche ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6064,7 +6064,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où souhaitent-elles organiser le repas ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où souhaitent-elles organiser le repas ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6100,7 +6100,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où est la chaise libre ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Où est la chaise libre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6136,7 +6136,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Que veux-tu dessiner ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Que veux-tu dessiner ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6172,7 +6172,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel plat souhaitez-vous préparer ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Quel plat souhaitez-vous préparer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6208,7 +6208,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Pourquoi souhaitez-vous partir plus tôt ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Pourquoi souhaitez-vous partir plus tôt ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6244,7 +6244,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où voulez-vous la placer ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où voulez-vous la placer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6280,7 +6280,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand faut-il se laver les mains ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « devoir » au présent. Votre partenaire demande : « Quand faut-il se laver les mains ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6316,7 +6316,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Pour quelle question avez-vous besoin d’aide ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « vouloir » au présent. Votre partenaire demande : « Pour quelle question avez-vous besoin d’aide ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6352,7 +6352,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où faut-il venir ? » Répondez, puis échangez les rôles.",
+        "task": "Formulez la demande, la proposition, le souhait ou l’obligation avec « pouvoir » au présent. Votre partenaire demande : « Où faut-il venir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {

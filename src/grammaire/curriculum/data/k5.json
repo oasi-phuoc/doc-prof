@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -1919,7 +1919,7 @@
         },
         "kind": "transform",
         "prompt": "La prof a ouvert le préau.\nObjectif : offrir un abri aux élèves.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La prof a ouvert le préau pour offrir un abri aux élèves."
         ],
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "La régie a ajouté un départ à huit heures.\nObjectif : réduire l’attente.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La régie a ajouté un départ à huit heures afin de réduire l’attente."
         ],
@@ -1953,7 +1953,7 @@
         },
         "kind": "transform",
         "prompt": "La concierge a installé un bouton plus bas.\nObjectif : faciliter l’accès.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La concierge a installé un bouton plus bas pour faciliter l’accès."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "Le conducteur a préparé un itinéraire plus court.\nObjectif : desservir le hameau à temps.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le conducteur a préparé un itinéraire plus court afin de desservir le hameau à temps."
         ],
@@ -1987,7 +1987,7 @@
         },
         "kind": "transform",
         "prompt": "Les employés ont sorti les cartons.\nObjectif : protéger les documents.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les employés ont sorti les cartons pour protéger les documents."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "La commune a posé une flèche au croisement.\nObjectif : guider les familles.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La commune a posé une flèche au croisement afin de guider les familles."
         ],
@@ -2021,7 +2021,7 @@
         },
         "kind": "transform",
         "prompt": "La régie a fait un essai avant l’ouverture.\nObjectif : vérifier le son au dernier rang.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La régie a fait un essai avant l’ouverture pour vérifier le son au dernier rang."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a proposé un rendez-vous à dix-sept heures.\nObjectif : recevoir les élèves après les cours.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a proposé un rendez-vous à dix-sept heures afin de recevoir les élèves après les cours."
         ],
@@ -2055,7 +2055,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a cousu des étiquettes.\nObjectif : rendre chaque sac à la bonne personne.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a cousu des étiquettes pour rendre chaque sac à la bonne personne."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Une bénévole a fixé une bâche.\nObjectif : éviter de nouvelles taches.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une bénévole a fixé une bâche afin d’éviter de nouvelles taches."
         ],
@@ -2089,7 +2089,7 @@
         },
         "kind": "transform",
         "prompt": "La gare a imprimé un nouvel horaire.\nObjectif : rendre les heures lisibles de loin.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La gare a imprimé un nouvel horaire pour rendre les heures lisibles de loin."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "La conservatrice a placé les étiquettes sous les objets.\nObjectif : indiquer l’origine des objets.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "La conservatrice a placé les étiquettes sous les objets afin d’indiquer l’origine des objets."
         ],
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a réservé le gymnase.\nObjectif : jouer même en cas de pluie.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a réservé le gymnase pour jouer même en cas de pluie."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "Une animatrice a déplacé une table.\nObjectif : trouver de l’ombre.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une animatrice a déplacé une table afin de trouver de l’ombre."
         ],
@@ -2157,7 +2157,7 @@
         },
         "kind": "transform",
         "prompt": "La directrice a annoncé le nouvel accès à l’entrée.\nObjectif : informer les familles.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La directrice a annoncé le nouvel accès à l’entrée pour informer les familles."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "La mairie a fixé une boîte à côté du portail.\nObjectif : permettre les retours le soir.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La mairie a fixé une boîte à côté du portail afin de permettre les retours le soir."
         ],
@@ -2191,7 +2191,7 @@
         },
         "kind": "transform",
         "prompt": "Le guide a classé les gilets par taille.\nObjectif : trouver rapidement un gilet adapté.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le guide a classé les gilets par taille pour trouver rapidement un gilet adapté."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Le gardien a apporté des couvertures.\nObjectif : éviter que les joueurs aient froid.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le gardien a apporté des couvertures afin d’éviter que les joueurs aient froid."
         ],
@@ -2225,7 +2225,7 @@
         },
         "kind": "transform",
         "prompt": "Une bénévole a montré le parcours sur un plan.\nObjectif : éviter les erreurs au croisement.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une bénévole a montré le parcours sur un plan pour éviter les erreurs au croisement."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "La commune a prévenu le club.\nObjectif : faciliter le trajet des cyclistes.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La commune a prévenu le club afin de faciliter le trajet des cyclistes."
         ],
@@ -2259,7 +2259,7 @@
         },
         "kind": "transform",
         "prompt": "La ville a installé un point d’eau provisoire.\nObjectif : aider les habitants pendant les travaux.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La ville a installé un point d’eau provisoire pour aider les habitants pendant les travaux."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "Une bénévole a préparé un bac à outils.\nObjectif : partager les pinces entre les tables.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une bénévole a préparé un bac à outils afin de partager les pinces entre les tables."
         ],
@@ -2293,7 +2293,7 @@
         },
         "kind": "transform",
         "prompt": "L’association a installé une table près de la porte.\nObjectif : éviter que la file gêne le trottoir.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’association a installé une table près de la porte pour éviter que la file gêne le trottoir."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "La guide a copié les numéros sur une feuille.\nObjectif : garder les contacts à portée de main.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La guide a copié les numéros sur une feuille afin de garder les contacts à portée de main."
         ],
@@ -2327,7 +2327,7 @@
         },
         "kind": "transform",
         "prompt": "La réception a envoyé le plan de la cour.\nObjectif : indiquer l’autre entrée.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La réception a envoyé le plan de la cour pour indiquer l’autre entrée."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "La jardinière a posé une bâche au sol.\nObjectif : garder l’humidité dans les plantations.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La jardinière a posé une bâche au sol afin de garder l’humidité dans les plantations."
         ],
@@ -2361,7 +2361,7 @@
         },
         "kind": "transform",
         "prompt": "L’accueil a classé les badges par nom.\nObjectif : les remettre plus vite.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’accueil a classé les badges par nom pour les remettre plus vite."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "La cantine a gardé une entrée à part.\nObjectif : servir aussi les personnes allergiques.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cantine a gardé une entrée à part afin de servir aussi les personnes allergiques."
         ],
@@ -2395,7 +2395,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a ajouté un plan près de l’escalier.\nObjectif : orienter les visiteurs.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a ajouté un plan près de l’escalier pour orienter les visiteurs."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Une garde a déposé une pancarte à l’entrée du bois.\nObjectif : éviter les passages dangereux.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une garde a déposé une pancarte à l’entrée du bois afin d’éviter les passages dangereux."
         ],
@@ -2429,7 +2429,7 @@
         },
         "kind": "transform",
         "prompt": "L’agent a installé un projecteur provisoire.\nObjectif : mieux éclairer le bord du quai.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’agent a installé un projecteur provisoire pour mieux éclairer le bord du quai."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "Les responsables ont emprunté une rampe.\nObjectif : faire rouler les instruments lourds.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les responsables ont emprunté une rampe afin de faire rouler les instruments lourds."
         ],
@@ -2463,7 +2463,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a écrit les tâches sur le tableau.\nObjectif : mettre tout le monde au courant.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a écrit les tâches sur le tableau pour mettre tout le monde au courant."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Le responsable a allumé le chauffage de la petite salle.\nObjectif : faire sécher le linge.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le responsable a allumé le chauffage de la petite salle afin de faire sécher le linge."
         ],
@@ -2497,7 +2497,7 @@
         },
         "kind": "transform",
         "prompt": "Une assistante a comparé les deux listes.\nObjectif : repérer les doublons.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une assistante a comparé les deux listes pour repérer les doublons."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "Le responsable a déplacé le chariot près du camion.\nObjectif : éviter de soulever les caisses.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le responsable a déplacé le chariot près du camion afin d’éviter de soulever les caisses."
         ],
@@ -2531,7 +2531,7 @@
         },
         "kind": "transform",
         "prompt": "Le concierge a tenu la grande salle libre.\nObjectif : faire de la place aux meubles.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le concierge a tenu la grande salle libre pour faire de la place aux meubles."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a choisi un format courant.\nObjectif : ouvrir la vidéo sur le projecteur.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a choisi un format courant afin d’ouvrir la vidéo sur le projecteur."
         ],
@@ -2565,7 +2565,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont protégé l’affiche sous une vitre.\nObjectif : exposer leur travail plus longtemps.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont protégé l’affiche sous une vitre pour exposer leur travail plus longtemps."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "Une commerçante a monté un parasol.\nObjectif : protéger les étals de la chaleur.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une commerçante a monté un parasol afin de protéger les étals de la chaleur."
         ],
@@ -2599,7 +2599,7 @@
         },
         "kind": "transform",
         "prompt": "La commune a distribué une note.\nObjectif : clarifier le nouvel horaire.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La commune a distribué une note pour clarifier le nouvel horaire."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "La secrétaire a imprimé les billets du groupe.\nObjectif : faciliter le contrôle à l’entrée.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La secrétaire a imprimé les billets du groupe afin de faciliter le contrôle à l’entrée."
         ],
@@ -2633,7 +2633,7 @@
         },
         "kind": "transform",
         "prompt": "La médiathèque a préparé un clavier de secours.\nObjectif : permettre aux élèves de travailler en cas de panne.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La médiathèque a préparé un clavier de secours pour permettre aux élèves de travailler en cas de panne."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "Le serveur a ouvert une petite salle.\nObjectif : donner une place à chaque table.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le serveur a ouvert une petite salle afin de donner une place à chaque table."
         ],
@@ -2667,7 +2667,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a rangé des gants de réserve.\nObjectif : remplacer les paires mouillées.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a rangé des gants de réserve pour remplacer les paires mouillées."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "Une vendeuse a installé une caisse mobile.\nObjectif : réduire le temps d’attente.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une vendeuse a installé une caisse mobile afin de réduire le temps d’attente."
         ],
@@ -2701,7 +2701,7 @@
         },
         "kind": "transform",
         "prompt": "L’animateur a dessiné un petit plan.\nObjectif : montrer où semer chaque variété.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’animateur a dessiné un petit plan pour montrer où semer chaque variété."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "L’accueil a cherché une salle plus grande.\nObjectif : recevoir tous les inscrits.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’accueil a cherché une salle plus grande afin de recevoir tous les inscrits."
         ],
@@ -2735,7 +2735,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a ouvert un espace plus calme.\nObjectif : laisser le chiot se reposer.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a ouvert un espace plus calme pour laisser le chiot se reposer."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Un agent a annoncé le quai par haut-parleur.\nObjectif : réduire les déplacements de dernière minute.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Un agent a annoncé le quai par haut-parleur afin de réduire les déplacements de dernière minute."
         ],
@@ -2769,7 +2769,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a préparé un plan tactile.\nObjectif : aider les visiteurs à se repérer.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a préparé un plan tactile pour aider les visiteurs à se repérer."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "Une archiviste a numérisé les cassettes.\nObjectif : préserver les anciens témoignages.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une archiviste a numérisé les cassettes afin de préserver les anciens témoignages."
         ],
@@ -2803,7 +2803,7 @@
         },
         "kind": "transform",
         "prompt": "Une surveillante a numéroté les casiers.\nObjectif : laisser le couloir libre.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une surveillante a numéroté les casiers pour laisser le couloir libre."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Les jardiniers ont installé un voile.\nObjectif : empêcher les jeunes pousses de sécher.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les jardiniers ont installé un voile afin d’empêcher les jeunes pousses de sécher."
         ],
@@ -2837,7 +2837,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a installé un petit écran.\nObjectif : signaler le prochain numéro.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a installé un petit écran pour signaler le prochain numéro."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "La guide a distribué des protections auditives.\nObjectif : atténuer le bruit.",
-        "directive": "Reliez les informations avec la construction « afin d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "La guide a distribué des protections auditives afin d’atténuer le bruit."
         ],
@@ -2871,7 +2871,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a imprimé les consignes.\nObjectif : permettre à chacun de lire le sujet.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a imprimé les consignes pour permettre à chacun de lire le sujet."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "Le responsable a modifié les étiquettes.\nObjectif : permettre aux clients de comparer les prix.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le responsable a modifié les étiquettes afin de permettre aux clients de comparer les prix."
         ],
@@ -2905,7 +2905,7 @@
         },
         "kind": "transform",
         "prompt": "Un moniteur a fixé une rampe amovible.\nObjectif : faciliter le débarquement.",
-        "directive": "Reliez les informations avec la construction « pour ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « pour ». Gardez le lien et le sens des faits.",
         "answers": [
           "Un moniteur a fixé une rampe amovible pour faciliter le débarquement."
         ],
@@ -2922,7 +2922,7 @@
         },
         "kind": "transform",
         "prompt": "Deux élèves ont déplacé la boîte sous le porche.\nObjectif : mettre les journaux à l’abri.",
-        "directive": "Reliez les informations avec la construction « afin de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « afin de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Deux élèves ont déplacé la boîte sous le porche afin de mettre les journaux à l’abri."
         ],
@@ -2966,7 +2966,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La prof a ouvert le préau.\nObjectif : offrir un abri aux élèves.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3021,7 +3021,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La régie a ajouté un départ à huit heures.\nObjectif : réduire l’attente.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3076,7 +3076,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La concierge a installé un bouton plus bas.\nObjectif : faciliter l’accès.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3131,7 +3131,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le conducteur a préparé un itinéraire plus court.\nObjectif : desservir le hameau à temps.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3186,7 +3186,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Les employés ont sorti les cartons.\nObjectif : protéger les documents.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3241,7 +3241,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La commune a posé une flèche au croisement.\nObjectif : guider les familles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3296,7 +3296,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La régie a fait un essai avant l’ouverture.\nObjectif : vérifier le son au dernier rang.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3351,7 +3351,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le secrétariat a proposé un rendez-vous à dix-sept heures.\nObjectif : recevoir les élèves après les cours.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3406,7 +3406,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le club a cousu des étiquettes.\nObjectif : rendre chaque sac à la bonne personne.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3461,7 +3461,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une bénévole a fixé une bâche.\nObjectif : éviter de nouvelles taches.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3516,7 +3516,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La gare a imprimé un nouvel horaire.\nObjectif : rendre les heures lisibles de loin.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3571,7 +3571,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La conservatrice a placé les étiquettes sous les objets.\nObjectif : indiquer l’origine des objets.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3626,7 +3626,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le club a réservé le gymnase.\nObjectif : jouer même en cas de pluie.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3681,7 +3681,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une animatrice a déplacé une table.\nObjectif : trouver de l’ombre.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3736,7 +3736,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La directrice a annoncé le nouvel accès à l’entrée.\nObjectif : informer les familles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3791,7 +3791,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La mairie a fixé une boîte à côté du portail.\nObjectif : permettre les retours le soir.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3846,7 +3846,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le guide a classé les gilets par taille.\nObjectif : trouver rapidement un gilet adapté.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3901,7 +3901,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le gardien a apporté des couvertures.\nObjectif : éviter que les joueurs aient froid.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -3956,7 +3956,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une bénévole a montré le parcours sur un plan.\nObjectif : éviter les erreurs au croisement.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4011,7 +4011,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La commune a prévenu le club.\nObjectif : faciliter le trajet des cyclistes.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4066,7 +4066,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La ville a installé un point d’eau provisoire.\nObjectif : aider les habitants pendant les travaux.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4121,7 +4121,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une bénévole a préparé un bac à outils.\nObjectif : partager les pinces entre les tables.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4176,7 +4176,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’association a installé une table près de la porte.\nObjectif : éviter que la file gêne le trottoir.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4231,7 +4231,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La guide a copié les numéros sur une feuille.\nObjectif : garder les contacts à portée de main.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4286,7 +4286,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La réception a envoyé le plan de la cour.\nObjectif : indiquer l’autre entrée.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4341,7 +4341,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La jardinière a posé une bâche au sol.\nObjectif : garder l’humidité dans les plantations.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4396,7 +4396,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’accueil a classé les badges par nom.\nObjectif : les remettre plus vite.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4451,7 +4451,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La cantine a gardé une entrée à part.\nObjectif : servir aussi les personnes allergiques.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4506,7 +4506,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le musée a ajouté un plan près de l’escalier.\nObjectif : orienter les visiteurs.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4561,7 +4561,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une garde a déposé une pancarte à l’entrée du bois.\nObjectif : éviter les passages dangereux.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4616,7 +4616,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’agent a installé un projecteur provisoire.\nObjectif : mieux éclairer le bord du quai.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4671,7 +4671,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Les responsables ont emprunté une rampe.\nObjectif : faire rouler les instruments lourds.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4726,7 +4726,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La responsable a écrit les tâches sur le tableau.\nObjectif : mettre tout le monde au courant.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4781,7 +4781,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le responsable a allumé le chauffage de la petite salle.\nObjectif : faire sécher le linge.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4836,7 +4836,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une assistante a comparé les deux listes.\nObjectif : repérer les doublons.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4891,7 +4891,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le responsable a déplacé le chariot près du camion.\nObjectif : éviter de soulever les caisses.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -4946,7 +4946,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le concierge a tenu la grande salle libre.\nObjectif : faire de la place aux meubles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5001,7 +5001,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le technicien a choisi un format courant.\nObjectif : ouvrir la vidéo sur le projecteur.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5056,7 +5056,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Les élèves ont protégé l’affiche sous une vitre.\nObjectif : exposer leur travail plus longtemps.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5111,7 +5111,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une commerçante a monté un parasol.\nObjectif : protéger les étals de la chaleur.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5166,7 +5166,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La commune a distribué une note.\nObjectif : clarifier le nouvel horaire.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5221,7 +5221,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La secrétaire a imprimé les billets du groupe.\nObjectif : faciliter le contrôle à l’entrée.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5276,7 +5276,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La médiathèque a préparé un clavier de secours.\nObjectif : permettre aux élèves de travailler en cas de panne.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5331,7 +5331,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le serveur a ouvert une petite salle.\nObjectif : donner une place à chaque table.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5386,7 +5386,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La responsable a rangé des gants de réserve.\nObjectif : remplacer les paires mouillées.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5441,7 +5441,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une vendeuse a installé une caisse mobile.\nObjectif : réduire le temps d’attente.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5496,7 +5496,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’animateur a dessiné un petit plan.\nObjectif : montrer où semer chaque variété.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5551,7 +5551,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’accueil a cherché une salle plus grande.\nObjectif : recevoir tous les inscrits.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5606,7 +5606,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’équipe a ouvert un espace plus calme.\nObjectif : laisser le chiot se reposer.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5661,7 +5661,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Un agent a annoncé le quai par haut-parleur.\nObjectif : réduire les déplacements de dernière minute.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5716,7 +5716,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "L’équipe a préparé un plan tactile.\nObjectif : aider les visiteurs à se repérer.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5771,7 +5771,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une archiviste a numérisé les cassettes.\nObjectif : préserver les anciens témoignages.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5826,7 +5826,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Une surveillante a numéroté les casiers.\nObjectif : laisser le couloir libre.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5881,7 +5881,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Les jardiniers ont installé un voile.\nObjectif : empêcher les jeunes pousses de sécher.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5936,7 +5936,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La responsable a installé un petit écran.\nObjectif : signaler le prochain numéro.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -5991,7 +5991,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "La guide a distribué des protections auditives.\nObjectif : atténuer le bruit.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6046,7 +6046,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le secrétariat a imprimé les consignes.\nObjectif : permettre à chacun de lire le sujet.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6101,7 +6101,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Le responsable a modifié les étiquettes.\nObjectif : permettre aux clients de comparer les prix.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6156,7 +6156,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Un moniteur a fixé une rampe amovible.\nObjectif : faciliter le débarquement.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6211,7 +6211,7 @@
         "contract": "open",
         "prompt": "Un échange à deux",
         "situation": "Deux élèves ont déplacé la boîte sous le porche.\nObjectif : mettre les journaux à l’abri.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Répondez à la relance puis échangez les rôles.",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Répondez à la question suivante.\nÉchangez les rôles.",
         "roles": [
           {
             "id": "a",
@@ -6276,7 +6276,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -6290,7 +6290,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La prof a ouvert le préau.\nObjectif : offrir un abri aux élèves.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La prof a ouvert le préau pour offrir un abri aux élèves.\nRéponse possible à la relance : La prof a ouvert le préau."
         ],
@@ -6322,7 +6322,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La régie a ajouté un départ à huit heures.\nObjectif : réduire l’attente.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La régie a ajouté un départ à huit heures afin de réduire l’attente.\nRéponse possible à la relance : La régie a ajouté un départ à huit heures."
         ],
@@ -6354,7 +6354,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La concierge a installé un bouton plus bas.\nObjectif : faciliter l’accès.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La concierge a installé un bouton plus bas pour faciliter l’accès.\nRéponse possible à la relance : La concierge a installé un bouton plus bas."
         ],
@@ -6386,7 +6386,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le conducteur a préparé un itinéraire plus court.\nObjectif : desservir le hameau à temps.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le conducteur a préparé un itinéraire plus court afin de desservir le hameau à temps.\nRéponse possible à la relance : Le conducteur a préparé un itinéraire plus court."
         ],
@@ -6418,7 +6418,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les employés ont sorti les cartons.\nObjectif : protéger les documents.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Les employés ont sorti les cartons pour protéger les documents.\nRéponse possible à la relance : Les employés ont sorti les cartons."
         ],
@@ -6450,7 +6450,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La commune a posé une flèche au croisement.\nObjectif : guider les familles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La commune a posé une flèche au croisement afin de guider les familles.\nRéponse possible à la relance : La commune a posé une flèche au croisement."
         ],
@@ -6482,7 +6482,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La régie a fait un essai avant l’ouverture.\nObjectif : vérifier le son au dernier rang.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La régie a fait un essai avant l’ouverture pour vérifier le son au dernier rang.\nRéponse possible à la relance : La régie a fait un essai avant l’ouverture."
         ],
@@ -6514,7 +6514,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le secrétariat a proposé un rendez-vous à dix-sept heures.\nObjectif : recevoir les élèves après les cours.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le secrétariat a proposé un rendez-vous à dix-sept heures afin de recevoir les élèves après les cours.\nRéponse possible à la relance : Le secrétariat a proposé un rendez-vous à dix-sept heures."
         ],
@@ -6546,7 +6546,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a cousu des étiquettes.\nObjectif : rendre chaque sac à la bonne personne.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le club a cousu des étiquettes pour rendre chaque sac à la bonne personne.\nRéponse possible à la relance : Le club a cousu des étiquettes."
         ],
@@ -6578,7 +6578,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une bénévole a fixé une bâche.\nObjectif : éviter de nouvelles taches.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une bénévole a fixé une bâche afin d’éviter de nouvelles taches.\nRéponse possible à la relance : Une bénévole a fixé une bâche."
         ],
@@ -6610,7 +6610,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La gare a imprimé un nouvel horaire.\nObjectif : rendre les heures lisibles de loin.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La gare a imprimé un nouvel horaire pour rendre les heures lisibles de loin.\nRéponse possible à la relance : La gare a imprimé un nouvel horaire."
         ],
@@ -6642,7 +6642,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La conservatrice a placé les étiquettes sous les objets.\nObjectif : indiquer l’origine des objets.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La conservatrice a placé les étiquettes sous les objets afin d’indiquer l’origine des objets.\nRéponse possible à la relance : La conservatrice a placé les étiquettes sous les objets."
         ],
@@ -6674,7 +6674,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a réservé le gymnase.\nObjectif : jouer même en cas de pluie.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le club a réservé le gymnase pour jouer même en cas de pluie.\nRéponse possible à la relance : Le club a réservé le gymnase."
         ],
@@ -6706,7 +6706,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une animatrice a déplacé une table.\nObjectif : trouver de l’ombre.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une animatrice a déplacé une table afin de trouver de l’ombre.\nRéponse possible à la relance : Une animatrice a déplacé une table."
         ],
@@ -6738,7 +6738,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La directrice a annoncé le nouvel accès à l’entrée.\nObjectif : informer les familles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La directrice a annoncé le nouvel accès à l’entrée pour informer les familles.\nRéponse possible à la relance : La directrice a annoncé le nouvel accès à l’entrée."
         ],
@@ -6770,7 +6770,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La mairie a fixé une boîte à côté du portail.\nObjectif : permettre les retours le soir.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La mairie a fixé une boîte à côté du portail afin de permettre les retours le soir.\nRéponse possible à la relance : La mairie a fixé une boîte à côté du portail."
         ],
@@ -6802,7 +6802,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le guide a classé les gilets par taille.\nObjectif : trouver rapidement un gilet adapté.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le guide a classé les gilets par taille pour trouver rapidement un gilet adapté.\nRéponse possible à la relance : Le guide a classé les gilets par taille."
         ],
@@ -6834,7 +6834,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le gardien a apporté des couvertures.\nObjectif : éviter que les joueurs aient froid.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le gardien a apporté des couvertures afin d’éviter que les joueurs aient froid.\nRéponse possible à la relance : Le gardien a apporté des couvertures."
         ],
@@ -6866,7 +6866,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une bénévole a montré le parcours sur un plan.\nObjectif : éviter les erreurs au croisement.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une bénévole a montré le parcours sur un plan pour éviter les erreurs au croisement.\nRéponse possible à la relance : Une bénévole a montré le parcours sur un plan."
         ],
@@ -6898,7 +6898,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La commune a prévenu le club.\nObjectif : faciliter le trajet des cyclistes.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La commune a prévenu le club afin de faciliter le trajet des cyclistes.\nRéponse possible à la relance : La commune a prévenu le club."
         ],
@@ -6930,7 +6930,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La ville a installé un point d’eau provisoire.\nObjectif : aider les habitants pendant les travaux.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La ville a installé un point d’eau provisoire pour aider les habitants pendant les travaux.\nRéponse possible à la relance : La ville a installé un point d’eau provisoire."
         ],
@@ -6962,7 +6962,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une bénévole a préparé un bac à outils.\nObjectif : partager les pinces entre les tables.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une bénévole a préparé un bac à outils afin de partager les pinces entre les tables.\nRéponse possible à la relance : Une bénévole a préparé un bac à outils."
         ],
@@ -6994,7 +6994,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’association a installé une table près de la porte.\nObjectif : éviter que la file gêne le trottoir.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’association a installé une table près de la porte pour éviter que la file gêne le trottoir.\nRéponse possible à la relance : L’association a installé une table près de la porte."
         ],
@@ -7026,7 +7026,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La guide a copié les numéros sur une feuille.\nObjectif : garder les contacts à portée de main.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La guide a copié les numéros sur une feuille afin de garder les contacts à portée de main.\nRéponse possible à la relance : La guide a copié les numéros sur une feuille."
         ],
@@ -7058,7 +7058,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La réception a envoyé le plan de la cour.\nObjectif : indiquer l’autre entrée.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La réception a envoyé le plan de la cour pour indiquer l’autre entrée.\nRéponse possible à la relance : La réception a envoyé le plan de la cour."
         ],
@@ -7090,7 +7090,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La jardinière a posé une bâche au sol.\nObjectif : garder l’humidité dans les plantations.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La jardinière a posé une bâche au sol afin de garder l’humidité dans les plantations.\nRéponse possible à la relance : La jardinière a posé une bâche au sol."
         ],
@@ -7122,7 +7122,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’accueil a classé les badges par nom.\nObjectif : les remettre plus vite.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’accueil a classé les badges par nom pour les remettre plus vite.\nRéponse possible à la relance : L’accueil a classé les badges par nom."
         ],
@@ -7154,7 +7154,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La cantine a gardé une entrée à part.\nObjectif : servir aussi les personnes allergiques.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La cantine a gardé une entrée à part afin de servir aussi les personnes allergiques.\nRéponse possible à la relance : La cantine a gardé une entrée à part."
         ],
@@ -7186,7 +7186,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le musée a ajouté un plan près de l’escalier.\nObjectif : orienter les visiteurs.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le musée a ajouté un plan près de l’escalier pour orienter les visiteurs.\nRéponse possible à la relance : Le musée a ajouté un plan près de l’escalier."
         ],
@@ -7218,7 +7218,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une garde a déposé une pancarte à l’entrée du bois.\nObjectif : éviter les passages dangereux.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une garde a déposé une pancarte à l’entrée du bois afin d’éviter les passages dangereux.\nRéponse possible à la relance : Une garde a déposé une pancarte à l’entrée du bois."
         ],
@@ -7250,7 +7250,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’agent a installé un projecteur provisoire.\nObjectif : mieux éclairer le bord du quai.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’agent a installé un projecteur provisoire pour mieux éclairer le bord du quai.\nRéponse possible à la relance : L’agent a installé un projecteur provisoire."
         ],
@@ -7282,7 +7282,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les responsables ont emprunté une rampe.\nObjectif : faire rouler les instruments lourds.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Les responsables ont emprunté une rampe afin de faire rouler les instruments lourds.\nRéponse possible à la relance : Les responsables ont emprunté une rampe."
         ],
@@ -7314,7 +7314,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a écrit les tâches sur le tableau.\nObjectif : mettre tout le monde au courant.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La responsable a écrit les tâches sur le tableau pour mettre tout le monde au courant.\nRéponse possible à la relance : La responsable a écrit les tâches sur le tableau."
         ],
@@ -7346,7 +7346,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le responsable a allumé le chauffage de la petite salle.\nObjectif : faire sécher le linge.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le responsable a allumé le chauffage de la petite salle afin de faire sécher le linge.\nRéponse possible à la relance : Le responsable a allumé le chauffage de la petite salle."
         ],
@@ -7378,7 +7378,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une assistante a comparé les deux listes.\nObjectif : repérer les doublons.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une assistante a comparé les deux listes pour repérer les doublons.\nRéponse possible à la relance : Une assistante a comparé les deux listes."
         ],
@@ -7410,7 +7410,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le responsable a déplacé le chariot près du camion.\nObjectif : éviter de soulever les caisses.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le responsable a déplacé le chariot près du camion afin d’éviter de soulever les caisses.\nRéponse possible à la relance : Le responsable a déplacé le chariot près du camion."
         ],
@@ -7442,7 +7442,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le concierge a tenu la grande salle libre.\nObjectif : faire de la place aux meubles.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le concierge a tenu la grande salle libre pour faire de la place aux meubles.\nRéponse possible à la relance : Le concierge a tenu la grande salle libre."
         ],
@@ -7474,7 +7474,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a choisi un format courant.\nObjectif : ouvrir la vidéo sur le projecteur.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le technicien a choisi un format courant afin d’ouvrir la vidéo sur le projecteur.\nRéponse possible à la relance : Le technicien a choisi un format courant."
         ],
@@ -7506,7 +7506,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont protégé l’affiche sous une vitre.\nObjectif : exposer leur travail plus longtemps.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Les élèves ont protégé l’affiche sous une vitre pour exposer leur travail plus longtemps.\nRéponse possible à la relance : Les élèves ont protégé l’affiche sous une vitre."
         ],
@@ -7538,7 +7538,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une commerçante a monté un parasol.\nObjectif : protéger les étals de la chaleur.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une commerçante a monté un parasol afin de protéger les étals de la chaleur.\nRéponse possible à la relance : Une commerçante a monté un parasol."
         ],
@@ -7570,7 +7570,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La commune a distribué une note.\nObjectif : clarifier le nouvel horaire.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La commune a distribué une note pour clarifier le nouvel horaire.\nRéponse possible à la relance : La commune a distribué une note."
         ],
@@ -7602,7 +7602,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La secrétaire a imprimé les billets du groupe.\nObjectif : faciliter le contrôle à l’entrée.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La secrétaire a imprimé les billets du groupe afin de faciliter le contrôle à l’entrée.\nRéponse possible à la relance : La secrétaire a imprimé les billets du groupe."
         ],
@@ -7634,7 +7634,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La médiathèque a préparé un clavier de secours.\nObjectif : permettre aux élèves de travailler en cas de panne.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La médiathèque a préparé un clavier de secours pour permettre aux élèves de travailler en cas de panne.\nRéponse possible à la relance : La médiathèque a préparé un clavier de secours."
         ],
@@ -7666,7 +7666,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le serveur a ouvert une petite salle.\nObjectif : donner une place à chaque table.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le serveur a ouvert une petite salle afin de donner une place à chaque table.\nRéponse possible à la relance : Le serveur a ouvert une petite salle."
         ],
@@ -7698,7 +7698,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a rangé des gants de réserve.\nObjectif : remplacer les paires mouillées.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La responsable a rangé des gants de réserve pour remplacer les paires mouillées.\nRéponse possible à la relance : La responsable a rangé des gants de réserve."
         ],
@@ -7730,7 +7730,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une vendeuse a installé une caisse mobile.\nObjectif : réduire le temps d’attente.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une vendeuse a installé une caisse mobile afin de réduire le temps d’attente.\nRéponse possible à la relance : Une vendeuse a installé une caisse mobile."
         ],
@@ -7762,7 +7762,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’animateur a dessiné un petit plan.\nObjectif : montrer où semer chaque variété.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’animateur a dessiné un petit plan pour montrer où semer chaque variété.\nRéponse possible à la relance : L’animateur a dessiné un petit plan."
         ],
@@ -7794,7 +7794,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’accueil a cherché une salle plus grande.\nObjectif : recevoir tous les inscrits.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’accueil a cherché une salle plus grande afin de recevoir tous les inscrits.\nRéponse possible à la relance : L’accueil a cherché une salle plus grande."
         ],
@@ -7826,7 +7826,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipe a ouvert un espace plus calme.\nObjectif : laisser le chiot se reposer.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’équipe a ouvert un espace plus calme pour laisser le chiot se reposer.\nRéponse possible à la relance : L’équipe a ouvert un espace plus calme."
         ],
@@ -7858,7 +7858,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un agent a annoncé le quai par haut-parleur.\nObjectif : réduire les déplacements de dernière minute.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Un agent a annoncé le quai par haut-parleur afin de réduire les déplacements de dernière minute.\nRéponse possible à la relance : Un agent a annoncé le quai par haut-parleur."
         ],
@@ -7890,7 +7890,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipe a préparé un plan tactile.\nObjectif : aider les visiteurs à se repérer.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "L’équipe a préparé un plan tactile pour aider les visiteurs à se repérer.\nRéponse possible à la relance : L’équipe a préparé un plan tactile."
         ],
@@ -7922,7 +7922,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une archiviste a numérisé les cassettes.\nObjectif : préserver les anciens témoignages.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une archiviste a numérisé les cassettes afin de préserver les anciens témoignages.\nRéponse possible à la relance : Une archiviste a numérisé les cassettes."
         ],
@@ -7954,7 +7954,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une surveillante a numéroté les casiers.\nObjectif : laisser le couloir libre.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Une surveillante a numéroté les casiers pour laisser le couloir libre.\nRéponse possible à la relance : Une surveillante a numéroté les casiers."
         ],
@@ -7986,7 +7986,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les jardiniers ont installé un voile.\nObjectif : empêcher les jeunes pousses de sécher.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Les jardiniers ont installé un voile afin d’empêcher les jeunes pousses de sécher.\nRéponse possible à la relance : Les jardiniers ont installé un voile."
         ],
@@ -8018,7 +8018,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a installé un petit écran.\nObjectif : signaler le prochain numéro.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La responsable a installé un petit écran pour signaler le prochain numéro.\nRéponse possible à la relance : La responsable a installé un petit écran."
         ],
@@ -8050,7 +8050,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La guide a distribué des protections auditives.\nObjectif : atténuer le bruit.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "La guide a distribué des protections auditives afin d’atténuer le bruit.\nRéponse possible à la relance : La guide a distribué des protections auditives."
         ],
@@ -8082,7 +8082,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le secrétariat a imprimé les consignes.\nObjectif : permettre à chacun de lire le sujet.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le secrétariat a imprimé les consignes pour permettre à chacun de lire le sujet.\nRéponse possible à la relance : Le secrétariat a imprimé les consignes."
         ],
@@ -8114,7 +8114,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le responsable a modifié les étiquettes.\nObjectif : permettre aux clients de comparer les prix.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Le responsable a modifié les étiquettes afin de permettre aux clients de comparer les prix.\nRéponse possible à la relance : Le responsable a modifié les étiquettes."
         ],
@@ -8146,7 +8146,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un moniteur a fixé une rampe amovible.\nObjectif : faciliter le débarquement.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Un moniteur a fixé une rampe amovible pour faciliter le débarquement.\nRéponse possible à la relance : Un moniteur a fixé une rampe amovible."
         ],
@@ -8178,7 +8178,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Deux élèves ont déplacé la boîte sous le porche.\nObjectif : mettre les journaux à l’abri.",
-        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou afin de suivi d’un infinitif. Relance : « Quelle action permet de poursuivre cet objectif ? »",
+        "task": "Expliquez à un partenaire pourquoi l’action est prévue. Exprimez le but avec pour ou pour suivi d’un infinitif. Question suivante : « Quelle action permet de poursuivre cet objectif ? »",
         "answers": [
           "Deux élèves ont déplacé la boîte sous le porche afin de mettre les journaux à l’abri.\nRéponse possible à la relance : Deux élèves ont déplacé la boîte sous le porche."
         ],

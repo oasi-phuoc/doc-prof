@@ -7,8 +7,8 @@
       "text": "Lina guide le jeu. Elle montre son nez et touche son menton. Sami lève le bras droit. Puis il pose sa main gauche sur sa tête. À la fin du jeu, les deux élèves plient les genoux.",
       "questions": [
         ["Qui guide le jeu ?", "Lina", "Sami", "Le professeur"],
-        ["Quelle partie du visage Lina touche-t-elle ?", "Le menton", "Le front", "L’oreille"],
-        ["Quel bras Sami lève-t-il ?", "Le bras droit", "Le bras gauche", "Les deux bras"],
+        ["Quelle partie du visage est-ce que Lina touche ?", "Le menton", "Le front", "L’oreille"],
+        ["Quel bras est-ce que Sami lève ?", "Le bras droit", "Le bras gauche", "Les deux bras"],
         ["Que font les élèves à la fin ?", "Ils plient les genoux.", "Ils touchent leurs pieds.", "Ils ferment les yeux."]
       ]
     },
@@ -17,20 +17,20 @@
       "slug": "les-gestes-de-l-echauffement",
       "text": "Bonjour. On commence avec le bras gauche. Levez le bras gauche. Maintenant, posez la main droite sur la tête. Pliez les genoux. Pour finir, touchez votre nez avec un doigt.",
       "questions": [
-        ["Quel bras faut-il lever ?", "Le bras gauche", "Le bras droit", "Les deux bras"],
-        ["Où faut-il poser la main droite ?", "Sur la tête", "Sur l’épaule", "Sur le ventre"],
-        ["Que faut-il toucher à la fin ?", "Le nez", "Le front", "Le menton"]
+        ["Quel bras lever ?", "Le bras gauche", "Le bras droit", "Les deux bras"],
+        ["Où poser la main droite ?", "Sur la tête", "Sur l’épaule", "Sur le ventre"],
+        ["Qu’est-ce qu’il faut toucher à la fin ?", "Le nez", "Le front", "Le menton"]
       ]
     },
     "pe": {
       "title": "Trois consignes pour le jeu",
-      "prompt": "Vous préparez un jeu en classe. Écrivez trois consignes courtes. Nommez une partie du visage, une partie du bras ou de la main et une partie de la jambe.",
+      "prompt": "Vous préparez un jeu pour la classe.\nÉcrivez trois petites consignes.\nNommez une partie du visage.\nNommez une partie du bras ou de la main.\nNommez une partie de la jambe.",
       "words": [12, 25],
       "model": "Touchez votre nez. Levez la main droite. Maintenant, pliez les deux genoux."
     },
     "po": {
       "title": "Montrez et nommez",
-      "prompt": "Jouez en binômes. L’élève A nomme trois parties du corps et précise une fois gauche ou droite. L’élève B montre chaque partie. Puis changez de rôle.",
+      "prompt": "Travaillez à deux.\nÉlève A : nommez trois parties du corps. Dites « gauche » ou « droite » au moins une fois.\nÉlève B : montrez chaque partie.\nÉchangez les rôles.",
       "dialogue": [["Montre ton coude droit.", "Voici mon coude droit."], ["Et où est ton menton ?", "Il est ici, sous ma bouche."], ["Montre tes genoux.", "Voici mes genoux."]]
     }
   },
@@ -50,8 +50,8 @@
       "questions": [
         ["Qui présente le cœur ?", "Lina", "Noura", "Sami"],
         ["À quoi servent les poumons, selon la carte ?", "À respirer", "À digérer", "À faire circuler le sang"],
-        ["Quel organe Noura présente-t-elle ?", "L’estomac", "Le cœur", "Le cerveau"],
-        ["Comment les élèves présentent-ils les cartes ?", "Par deux", "Seuls", "En groupes de quatre"]
+        ["Quel organe est-ce que Noura présente ?", "L’estomac", "Le cœur", "Le cerveau"],
+        ["Comment est-ce que les élèves présentent les cartes ?", "Par deux", "Seuls", "En groupes de quatre"]
       ]
     },
     "co": {
@@ -61,18 +61,18 @@
       "questions": [
         ["Quel organe est présenté en premier ?", "Les poumons", "Le cœur", "L’estomac"],
         ["De quoi parle la carte située à droite ?", "De la digestion", "De la respiration", "Du sommeil"],
-        ["À qui faut-il demander la carte sur le cœur ?", "À Maya", "À Lina", "À la classe entière"]
+        ["À qui demander la carte sur le cœur ?", "À Maya", "À Lina", "À la classe entière"]
       ]
     },
     "pe": {
       "title": "Deux légendes pour une exposition",
-      "prompt": "Écrivez un petit texte pour une exposition. Présentez deux organes et expliquez leur rôle. Donnez un exemple d’activité pendant laquelle on peut sentir son cœur battre.",
+      "prompt": "Écrivez un petit texte pour une exposition.\nNommez deux organes.\nExpliquez à quoi sert chaque organe.\nDonnez un exemple d’activité où on sent son cœur battre.",
       "words": [30, 45],
       "model": "Les poumons nous permettent de respirer. Le cœur fait circuler le sang dans le corps. Quand je monte les escaliers, je sens parfois mon cœur battre plus vite, surtout après plusieurs étages."
     },
     "po": {
       "title": "Faire visiter un stand",
-      "prompt": "En binômes, jouez le guide et la personne qui visite. Le guide nomme deux organes et explique leurs rôles. L’autre élève demande où se trouve une carte et pose une question.",
+      "prompt": "Jouez la scène à deux.\nLe guide nomme deux organes. Il explique à quoi ils servent.\nLa personne qui visite demande où est une carte. Elle pose une autre question.",
       "dialogue": [["À quoi servent les poumons ?", "Ils nous permettent de respirer."], ["Où se trouve la carte de l’estomac ?", "À droite. Elle explique la digestion."], ["Quel organe fait circuler le sang ?", "C’est le cœur."]]
     }
   },
@@ -83,21 +83,21 @@
       "title": "Un mot après la chute",
       "text": "Ce matin, Yara tombe dans la cour de l’école. Elle a mal au genou droit. À dix heures, elle va à l’accueil avec son amie Samiha. L’accueil appelle sa famille. Yara rentre à midi.",
       "questions": [
-        ["Où Yara tombe-t-elle ?", "Dans la cour de l’école", "Au gymnase", "Dans le bus"],
-        ["Où a-t-elle mal ?", "Au genou droit", "À la main gauche", "Au pied gauche"],
+        ["Où est-ce que Yara tombe ?", "Dans la cour de l’école", "Au gymnase", "Dans le bus"],
+        ["Où est-ce qu’elle a mal ?", "Au genou droit", "À la main gauche", "Au pied gauche"],
         ["Qui va à l’accueil avec Yara ?", "Samiha", "Son frère", "Sa mère"],
-        ["À quelle heure Yara rentre-t-elle ?", "À midi", "À dix heures", "À quinze heures"]
+        ["À quelle heure est-ce que Yara rentre ?", "À midi", "À dix heures", "À quinze heures"]
       ]
     },
     "pe": {
       "title": "Expliquer une absence",
-      "prompt": "Vous jouez le rôle de Yara. Écrivez un message à votre professeur. Dites où vous êtes tombée, où vous avez mal et à quelle heure vous partez.",
+      "prompt": "Vous êtes Yara. Écrivez à votre professeur.\nOù êtes-vous tombée ?\nOù avez-vous mal ?\nÀ quelle heure partez-vous ?",
       "words": [20, 35],
       "model": "Bonjour, je suis tombée dans la cour de l’école. J’ai mal au genou droit. Je pars à midi avec ma famille. Merci, Yara."
     },
     "po": {
       "title": "Dire où et depuis quand on a mal",
-      "prompt": "Une personne joue un élève blessé. L’autre travaille à l’accueil. Expliquez la chute, où vous avez mal et depuis quand. Jouez avec des informations inventées.",
+      "prompt": "Jouez la scène à deux. Inventez vos informations.\nUn élève arrive à l’accueil. Il est tombé.\nDites comment vous êtes tombé.\nDites où vous avez mal.\nDites depuis quand vous avez mal.",
       "dialogue": [["Qu’est-ce qui s’est passé ?", "Je suis tombé dans la cour."], ["Où avez-vous mal ?", "J’ai mal à la main gauche."], ["Depuis quand ?", "Depuis ce matin."]]
     }
   },
@@ -115,10 +115,10 @@
       "title": "La fiche pour la classe",
       "text": "Nassim lit une fiche intitulée « La grippe ». La fiche explique que la grippe est une maladie causée par un virus. Elle peut passer d’une personne à une autre. Une personne qui a la grippe peut avoir de la fièvre, tousser ou se sentir fatiguée. Mais une toux seule ne suffit pas pour savoir quelle maladie on a. Pour s’entraîner, Nassim écrit dans son cahier le nom de la maladie et deux symptômes cités dans la fiche.",
       "questions": [
-        ["Quelle maladie la fiche présente-t-elle ?", "La grippe", "L’angine", "L’allergie"],
+        ["Quelle maladie est-ce que la fiche présente ?", "La grippe", "L’angine", "L’allergie"],
         ["Quelle est la cause de la grippe indiquée dans la fiche ?", "Un virus", "Une blessure", "Un manque de sommeil"],
         ["Quels symptômes sont cités ?", "La fièvre et la toux", "Une coupure et un bleu", "Un doigt cassé et un mal de pied"],
-        ["Que peut-on savoir avec une toux seule ?", "La maladie reste à déterminer.", "C’est forcément la grippe.", "On connaît la durée de la maladie."]
+        ["Qu’est-ce qu’on peut savoir avec une toux seule ?", "La maladie reste à déterminer.", "C’est forcément la grippe.", "On connaît la durée de la maladie."]
       ]
     },
     "co": {
@@ -126,20 +126,20 @@
       "slug": "un-message-au-sujet-de-symptomes",
       "text": "Bonjour, c’est Mariam. Depuis dimanche, je tousse et j’ai mal à la gorge. Aujourd’hui, je suis très fatiguée. Je ne connais pas la cause de ces symptômes. J’ai rendez-vous cet après-midi, à quatre heures. Je vous écris après le rendez-vous.",
       "questions": [
-        ["Depuis quel jour Mariam tousse-t-elle ?", "Depuis dimanche", "Depuis lundi", "Depuis mardi"],
-        ["Où a-t-elle mal ?", "À la gorge", "À l’oreille", "Au ventre"],
+        ["Depuis quel jour est-ce que Mariam tousse ?", "Depuis dimanche", "Depuis lundi", "Depuis mardi"],
+        ["Où est-ce qu’elle a mal ?", "À la gorge", "À l’oreille", "Au ventre"],
         ["À quelle heure est le rendez-vous ?", "À quatre heures de l’après-midi", "À deux heures de l’après-midi", "À quatre heures du matin"]
       ]
     },
     "pe": {
       "title": "Décrire les symptômes dans un message",
-      "prompt": "Vous êtes Alex. Vous manquez un cours. Écrivez un message au secrétariat. Donnez deux symptômes, indiquez depuis quand et dites quand vous donnerez des nouvelles. Signez « Alex ».",
+      "prompt": "Vous êtes Alex. Vous ne venez pas au cours. Écrivez au secrétariat.\nDonnez deux signes de votre maladie.\nDites depuis quand vous êtes malade.\nDites quand vous donnerez des nouvelles.\nSignez « Alex ».",
       "words": [40, 60],
       "model": "Bonjour, je ne peux pas venir au cours ce matin. Depuis hier soir, je tousse et j’ai mal à la gorge. Aujourd’hui, je me sens aussi très fatigué. Je vais demander un rendez-vous. Je vous écrirai demain matin pour vous donner des nouvelles. Merci, Alex."
     },
     "po": {
       "title": "Décrire des symptômes à l’accueil",
-      "prompt": "Jouez une conversation entre un personnage malade et une personne à l’accueil. Indiquez deux symptômes et leur durée. La personne à l’accueil pose une question de clarification et résume la demande.",
+      "prompt": "Jouez la scène entre une personne malade et l’accueil.\nPersonne malade : donnez deux symptômes. Dites depuis quand ils sont là.\nAccueil : posez une question pour mieux comprendre. Dites ce que vous avez compris.",
       "dialogue": [["Depuis quand vous sentez-vous malade ?", "Depuis dimanche. Je tousse et j’ai mal à la gorge."], ["Vous avez mal à la gorge depuis dimanche aussi ?", "Oui, et je suis fatiguée depuis ce matin."], ["Je note donc une toux et un mal de gorge depuis dimanche.", "Oui, c’est bien cela."]]
     }
   },
@@ -158,13 +158,13 @@
     },
     "pe": {
       "title": "Écrire à un cabinet dentaire",
-      "prompt": "Écrivez un message court à un cabinet dentaire. Donnez le nom fictif de votre personnage, dites qu’il a mal aux dents et proposez un jour pour le rendez-vous.",
+      "prompt": "Écrivez un petit message au cabinet du dentiste.\nDonnez un nom inventé.\nDites que la personne a mal aux dents.\nProposez un jour pour le rendez-vous.",
       "words": [18, 32],
       "model": "Bonjour, je m’appelle Adam Petit. J’ai mal aux dents. Je voudrais un rendez-vous chez le dentiste. Êtes-vous disponible jeudi ? Merci, Adam Petit."
     },
     "po": {
       "title": "S’orienter à la maison de santé",
-      "prompt": "En binômes, jouez une personne qui cherche un cabinet et la personne à l’accueil. Le visiteur demande le nom du spécialiste et l’étage. Changez de rôle avec un autre spécialiste.",
+      "prompt": "Jouez la scène à deux. Une personne cherche un cabinet. L’autre travaille à l’accueil.\nDemandez le nom du spécialiste.\nDemandez à quel étage il travaille.\nÉchangez les rôles. Choisissez un autre spécialiste.",
       "dialogue": [["Bonjour, je cherche le dentiste.", "Le dentiste s’appelle docteur Ruiz."], ["Où est son cabinet ?", "Au rez-de-chaussée, à gauche de l’accueil."], ["Il reçoit jeudi ?", "Oui, sur rendez-vous."]]
     }
   },
@@ -198,13 +198,13 @@
       "questions": [
         ["Quelle heure est proposée aujourd’hui ?", "15 h 45", "15 h 15", "18 h 30"],
         ["Quel rendez-vous M. Collet accepte-t-il ?", "Lundi à 18 h 30", "Lundi à 15 h 45", "Aujourd’hui à 18 h 30"],
-        ["Pourquoi épelle-t-il son nom ?", "Pour que la secrétaire le note correctement.", "Pour annuler le rendez-vous.", "Pour demander l’adresse."],
-        ["Quand doit-il arriver ?", "Dix minutes avant le rendez-vous", "Exactement à l’heure", "Dix minutes après le rendez-vous"]
+        ["Pourquoi est-ce qu’il épelle son nom ?", "Pour que la secrétaire le note correctement.", "Pour annuler le rendez-vous.", "Pour demander l’adresse."],
+        ["Quand est-ce qu’il doit arriver ?", "Dix minutes avant le rendez-vous", "Exactement à l’heure", "Dix minutes après le rendez-vous"]
       ]
     },
     "pe": {
       "title": "Demander un autre horaire",
-      "prompt": "Vous avez rendez-vous mardi à 17 h. Vous ne pouvez pas venir. Écrivez au cabinet. Donnez votre nom fictif, rappelez le jour et l’heure, expliquez brièvement l’empêchement et proposez deux créneaux.",
+      "prompt": "Vous avez rendez-vous mardi à 17 h. Vous ne pouvez pas venir. Écrivez au cabinet.\nDonnez un nom inventé.\nRappelez le jour et l’heure du rendez-vous.\nDites pourquoi vous ne pouvez pas venir.\nProposez deux autres moments.",
       "words": [40, 60],
       "model": "Bonjour, je m’appelle Salomé Diallo. J’ai rendez-vous au cabinet mardi à 17 h. Mon cours se termine trop tard et je ne pourrai pas venir à cette heure. Est-il possible de déplacer le rendez-vous à mardi à 18 h ou à jeudi matin ? Merci pour votre réponse."
     }
@@ -224,9 +224,9 @@
       "text": "Le centre sportif affiche les règles dans le vestiaire. Avant de manger, les élèves se lavent les mains avec de l’eau et du savon. Après le sport, ils prennent une douche et mettent des vêtements propres. Chacun apporte sa serviette. Le linge mouillé va dans un sac séparé. Si un distributeur de savon est vide, les élèves le signalent à l’accueil.",
       "questions": [
         ["Où se trouve l’affiche ?", "Dans le vestiaire", "À la pharmacie", "Dans le bus"],
-        ["Quel objet chacun apporte-t-il ?", "Sa serviette", "Une brosse à dents", "Une bouteille de savon"],
-        ["Où faut-il mettre le linge mouillé ?", "Dans un sac séparé", "Par terre", "Sur un banc"],
-        ["Que fait-on si le distributeur est vide ?", "On prévient l’accueil.", "On déplace l’affiche.", "On ferme le vestiaire."]
+        ["Qu’est-ce que chaque personne apporte ?", "Sa serviette", "Une brosse à dents", "Une bouteille de savon"],
+        ["Où mettre le linge mouillé ?", "Dans un sac séparé", "Par terre", "Sur un banc"],
+        ["Qu’est-ce qu’on fait si le distributeur est vide ?", "On prévient l’accueil.", "On déplace l’affiche.", "On ferme le vestiaire."]
       ]
     },
     "co": {
@@ -235,19 +235,19 @@
       "text": "Pour notre sortie, pensez à préparer votre trousse de toilette. Dans la trousse, mettez une brosse à dents et du dentifrice. Prenez aussi un savon. Rangez votre serviette dans un autre sac, avec vos vêtements propres. Si vous avez oublié un objet, dites-le à l’animatrice avant le départ.",
       "questions": [
         ["Quel objet va dans la trousse de toilette ?", "La brosse à dents", "La serviette", "Le pull propre"],
-        ["Où faut-il ranger la serviette ?", "Avec les vêtements propres", "Avec les chaussures", "Dans la trousse"],
-        ["À qui faut-il signaler un oubli ?", "À l’animatrice", "Au chauffeur", "Au dentiste"]
+        ["Où ranger la serviette ?", "Avec les vêtements propres", "Avec les chaussures", "Dans la trousse"],
+        ["À qui signaler un oubli ?", "À l’animatrice", "Au chauffeur", "Au dentiste"]
       ]
     },
     "pe": {
       "title": "Préparer une affiche d’hygiène",
-      "prompt": "La classe part en sortie sportive. Rédigez une petite affiche. Donnez une consigne avant le repas, deux consignes après le sport et indiquez à qui signaler un oubli.",
+      "prompt": "La classe part faire du sport. Écrivez une petite affiche.\nÉcrivez une consigne avant le repas.\nÉcrivez deux consignes après le sport.\nDites à qui parler si quelqu’un oublie quelque chose.",
       "words": [40, 60],
       "model": "Avant le repas, lavez-vous les mains avec de l’eau et du savon. Après le sport, prenez une douche et mettez des vêtements propres. Chaque personne prend sa propre serviette. Rangez le linge mouillé dans un sac. Si vous oubliez un objet, prévenez l’animatrice avant le départ."
     },
     "po": {
       "title": "Organiser les affaires après le sport",
-      "prompt": "Jouez deux élèves qui préparent le vestiaire pour une sortie. Citez trois objets ou gestes utiles et dites quand on les utilise. Proposez une solution si le savon manque.",
+      "prompt": "Jouez deux élèves. Vous préparez le vestiaire pour une sortie.\nNommez trois objets ou gestes utiles.\nDites quand ils sont utiles.\nProposez une solution s’il n’y a plus de savon.",
       "dialogue": [["Qu’est-ce qu’on apporte ?", "Une serviette et des vêtements propres."], ["Quand est-ce qu’on se lave les mains ?", "Avant le repas et après les toilettes."], ["Il n’y a plus de savon. Que fait-on ?", "On le signale à l’accueil."]]
     }
   },
@@ -266,9 +266,9 @@
       "text": "Ali prépare ses repas pour deux jours. Le lundi matin, il prend du pain et un yaourt. À midi, il mange du riz avec des légumes à la cantine. Le mardi, il apporte un sandwich et une pomme. Le soir, il prépare une soupe avec sa sœur. Ils choisissent ces plats parce qu’ils ont déjà les ingrédients à la maison.",
       "questions": [
         ["Que mange Ali à midi le lundi ?", "Du riz avec des légumes", "Une soupe", "Un sandwich et une pomme"],
-        ["Quel fruit Ali apporte-t-il le mardi ?", "Une pomme", "Une poire", "Une orange"],
-        ["Avec qui prépare-t-il la soupe ?", "Avec sa sœur", "Avec son frère", "Avec un ami"],
-        ["Pourquoi choisissent-ils ces plats ?", "Ils ont déjà les ingrédients.", "Ils veulent commander à la cantine.", "Ils n’ont pas de cuisine."]
+        ["Quel fruit est-ce qu’Ali apporte le mardi ?", "Une pomme", "Une poire", "Une orange"],
+        ["Avec qui est-ce qu’il prépare la soupe ?", "Avec sa sœur", "Avec son frère", "Avec un ami"],
+        ["Pourquoi est-ce qu’ils choisissent ces plats ?", "Ils ont déjà les ingrédients.", "Ils veulent commander à la cantine.", "Ils n’ont pas de cuisine."]
       ]
     },
     "co": {
@@ -276,20 +276,20 @@
       "slug": "les-repas-de-maya-en-semaine",
       "text": "En semaine, je déjeune souvent à la cantine. Le mercredi, la cantine est fermée. J’apporte alors un sandwich et une pomme. Le jeudi soir, je prépare le dîner avec mon frère. Cette semaine, nous allons faire une soupe. Il achète les légumes et je prépare le pain.",
       "questions": [
-        ["Quel jour la cantine est-elle fermée ?", "Le mercredi", "Le jeudi", "Le vendredi"],
+        ["Quel jour est-ce que la cantine est fermée ?", "Le mercredi", "Le jeudi", "Le vendredi"],
         ["Qu’apporte Maya ce jour-là ?", "Un sandwich et une pomme", "Du pain et de la soupe", "Des légumes et un yaourt"],
-        ["Comment se répartissent-ils la préparation du jeudi ?", "Son frère achète les légumes et Maya prépare le pain.", "Maya achète les légumes et son frère prépare le pain.", "Son frère prépare tout le repas."]
+        ["Comment est-ce qu’ils se répartissent la préparation du jeudi ?", "Son frère achète les légumes et Maya prépare le pain.", "Maya achète les légumes et son frère prépare le pain.", "Son frère prépare tout le repas."]
       ]
     },
     "pe": {
       "title": "Organiser les repas de deux jours",
-      "prompt": "Préparez les repas d’un personnage pour deux jours. Décrivez son petit-déjeuner, son déjeuner et son dîner. Dites ce qu’il mange souvent ou parfois et expliquez un choix.",
+      "prompt": "Préparez les repas d’un personnage pour deux jours.\nDécrivez ses repas du matin, du midi et du soir.\nDites ce que le personnage mange souvent ou parfois.\nExpliquez un de vos choix.",
       "words": [40, 60],
       "model": "Lundi, Maya prend du pain et un fruit le matin. À midi, elle mange des légumes et du riz. Le soir, elle prépare une soupe. Mardi, elle mange un yaourt et du pain au petit-déjeuner. Elle emporte un sandwich pour midi et prépare des pâtes le soir. Elle prend souvent un fruit."
     },
     "po": {
       "title": "Comparer deux habitudes alimentaires",
-      "prompt": "Préparez deux menus simples pour des personnages fictifs. Comparez un repas dans chaque menu. Dites quelle option vous convient pour une sortie et expliquez votre choix.",
+      "prompt": "Inventez deux personnes. Préparez un menu simple pour chaque personne.\nComparez un repas de chaque menu.\nChoisissez un repas pour une sortie.\nExpliquez votre choix.",
       "dialogue": [["Que mange Lina à midi ?", "Elle prend souvent du riz avec des légumes."], ["Et Malik ?", "Il prend parfois un sandwich et une pomme."], ["Quel repas choisissez-vous pour la sortie ?", "Je prends le sandwich, parce qu’il est facile à transporter."]]
     }
   },
@@ -301,7 +301,7 @@
       "text": "La cantine d’un centre de formation propose un seul plat à midi. Le conseil des élèves aimerait qu’il y ait deux options le mercredi, pour mieux tenir compte des goûts et des habitudes des élèves. Inès estime qu’un deuxième plat serait utile, surtout pour ceux qui apportent actuellement leur repas faute de choix. Samir est intéressé, mais il craint que davantage de nourriture soit jetée si la cantine ne connaît pas le nombre de personnes qui veulent chaque option.\n\nLe responsable propose un essai de trois semaines. Les élèves choisiraient leur plat la veille. Après l’essai, ils discuteraient du prix, du temps d’attente et des restes. Pour que tout le monde puisse participer, la réservation serait possible en ligne ou sur une liste à l’accueil.",
       "questions": [
         ["Qu’espère le conseil des élèves ?", "Mieux tenir compte des goûts et des habitudes.", "Servir les repas plus tard.", "Fermer la cantine le mercredi."],
-        ["Quelle objection Samir soulève-t-il ?", "Les plats préparés risquent d’être jetés.", "Les élèves mangent trop vite.", "Le centre manque de tables."],
+        ["Quelle objection est-ce que Samir soulève ?", "Les plats préparés risquent d’être jetés.", "Les élèves mangent trop vite.", "Le centre manque de tables."],
         ["Pourquoi choisir son plat la veille ?", "Pour prévoir combien de repas préparer par option.", "Pour connaître la place de chaque élève.", "Pour donner la priorité aux réservations en ligne."],
         ["Quelle solution favorise l’accès de tous à la réservation ?", "La double possibilité en ligne ou à l’accueil", "La réservation obligatoire par téléphone", "La réservation une semaine à l’avance"]
       ]
@@ -311,22 +311,22 @@
       "slug": "le-bilan-des-menus-du-mercredi",
       "text": "Pendant trois mercredis, la cantine a proposé deux plats. Au début, plusieurs élèves ont oublié de réserver. Le responsable a donc placé une fiche d’inscription à l’accueil et les réservations ont augmenté. Les deux plats ont attiré de nouveaux élèves, mais l’équipe a constaté que le service était plus lent. Pour continuer, le conseil propose deux files distinctes. Une élève suggère aussi de garder quelques portions pour les personnes qui arrivent sans réservation. Le responsable veut d’abord vérifier si ces changements sont possibles avec la place disponible.",
       "questions": [
-        ["Pourquoi une fiche a-t-elle été placée à l’accueil ?", "Des élèves oubliaient de réserver.", "La cantine avait trop de plats.", "La cuisine fermait plus tôt."],
-        ["Quel inconvénient l’équipe a-t-elle constaté ?", "Le service est devenu plus lent.", "Le prix avait doublé.", "Les deux plats avaient le même goût."],
+        ["Pourquoi est-ce qu’une fiche a été placée à l’accueil ?", "Des élèves oubliaient de réserver.", "La cantine avait trop de plats.", "La cuisine fermait plus tôt."],
+        ["Quel inconvénient est-ce que l’équipe a constaté ?", "Le service est devenu plus lent.", "Le prix avait doublé.", "Les deux plats avaient le même goût."],
         ["À quel besoin répond l’idée de garder quelques portions ?", "Permettre de manger aux personnes qui n’ont pas réservé.", "Interdire de modifier son choix.", "Éviter que les élèves prennent deux places."],
         ["Que veut vérifier le responsable avant de poursuivre ?", "L’espace disponible pour les changements", "Le prix des cahiers", "Les horaires des cours du matin"]
       ]
     },
     "pe": {
       "title": "Donner son avis sur les menus",
-      "prompt": "Écrivez au conseil des élèves. Faut-il proposer deux plats le mercredi ? Exprimez un avis clair, donnez deux raisons et un exemple, puis répondez à une objection.",
+      "prompt": "Écrivez au conseil des élèves.\nEst-ce qu’il faut proposer deux plats le mercredi ?\nDonnez votre avis.\nDonnez deux raisons et un exemple.\nRépondez à un argument de quelqu’un qui n’est pas d’accord.",
       "words": [80, 120],
       "model": "Bonjour, je suis favorable à deux options le mercredi. D’abord, les élèves auraient plus de choix. Ensuite, la cantine pourrait accueillir ceux qui apportent leur repas parce que le plat unique ne leur convient pas. Par exemple, on pourrait essayer une soupe et un plat de riz le même jour. Je comprends que préparer deux recettes demande plus de temps. Pour limiter les restes, je propose que chacun puisse faire son choix la veille, sur une liste à l’accueil ou sur le site. Merci de lire mon avis."
     },
     "po": {
       "title": "Débattre des choix à la cantine",
-      "prompt": "Faut-il proposer deux options à la cantine chaque mercredi ? Prenez deux minutes pour préparer votre avis. Donnez deux raisons et un exemple. Votre partenaire formule une objection. Répondez-lui, puis échangez les rôles.",
-      "dialogue": [["Quelle est votre position ?", "Je suis pour, car un choix plus large convient à plus de personnes. Par exemple, la cantine peut proposer une soupe et un plat de riz."], ["Et si beaucoup de portions restent ?", "C’est possible. Les réservations permettraient de mieux prévoir le nombre de portions."], ["Y a-t-il un autre avantage ?", "Le choix peut donner envie à certains élèves d’essayer la cantine."]]
+      "prompt": "La cantine doit-elle proposer deux plats chaque mercredi ?\nPréparez votre avis en deux minutes.\nDonnez deux raisons et un exemple.\nVotre partenaire donne un argument différent. Répondez à cet argument.\nÉchangez les rôles.",
+      "dialogue": [["Quelle est votre position ?", "Je suis pour, car un choix plus large convient à plus de personnes. Par exemple, la cantine peut proposer une soupe et un plat de riz."], ["Et si beaucoup de portions restent ?", "C’est possible. Les réservations permettraient de mieux prévoir le nombre de portions."], ["Est-ce qu’il y a un autre avantage ?", "Le choix peut donner envie à certains élèves d’essayer la cantine."]]
     }
   },
   {
@@ -343,9 +343,9 @@
       "title": "Un lieu d’écoute au centre",
       "text": "Dans son centre de formation, Amel voit une affiche qui annonce un nouvel espace d’écoute. Les élèves pourront y rencontrer une personne de l’équipe éducative, même s’ils ne savent pas encore comment expliquer leur situation. L’espace sera ouvert le mardi à midi et le jeudi après les cours. Amel trouve ces horaires pratiques, mais son ami Pavel pense que certaines personnes hésiteront à entrer si d’autres élèves peuvent les voir.\n\nIls proposent donc une prise de rendez-vous par message, avec la possibilité de choisir un autre moment. Le centre accepte de tester cette idée pendant un mois. Sur l’affiche, l’équipe rappelle que chacun peut choisir ce qu’il veut raconter et poser des questions sur le déroulement de l’entretien avant de décider d’y participer.",
       "questions": [
-        ["Quel service le centre propose-t-il ?", "Un espace pour parler avec une personne de l’équipe", "Un cours obligatoire après les leçons", "Une séance de sport le jeudi"],
-        ["Pourquoi Pavel pense-t-il que certaines personnes hésiteront ?", "Elles craignent que d’autres les voient entrer.", "Elles ne savent pas que le centre est ouvert le mardi.", "Elles n’aiment pas utiliser leur téléphone."],
-        ["Quel aménagement Amel et Pavel proposent-ils ?", "Un rendez-vous par message à un autre moment", "Une prise de parole en classe", "Un entretien obligatoire à midi"],
+        ["Quel service est-ce que le centre propose ?", "Un espace pour parler avec une personne de l’équipe", "Un cours obligatoire après les leçons", "Une séance de sport le jeudi"],
+        ["Pourquoi est-ce que Pavel pense que certaines personnes hésiteront ?", "Elles craignent que d’autres les voient entrer.", "Elles ne savent pas que le centre est ouvert le mardi.", "Elles n’aiment pas utiliser leur téléphone."],
+        ["Quel aménagement est-ce qu’Amel et Pavel proposent ?", "Un rendez-vous par message à un autre moment", "Une prise de parole en classe", "Un entretien obligatoire à midi"],
         ["Quel choix reste à la personne qui vient ?", "Elle choisit les informations qu’elle veut raconter.", "Elle doit déjà connaître la cause de sa difficulté.", "Elle doit d’abord expliquer sa situation à sa classe."]
       ]
     },
@@ -354,21 +354,21 @@
       "slug": "poser-une-premiere-question-au-point-d-ecoute",
       "text": "Bienvenue au point d’écoute. Certains jeunes viennent parce qu’une situation leur pèse. D’autres veulent seulement savoir à qui s’adresser. Il est possible de demander d’abord un court échange. Vous n’avez pas besoin de raconter votre histoire sur le formulaire. Donnez simplement le moyen de vous joindre et les moments où vous êtes disponible. Lors du premier échange, vous pouvez poser des questions sur la confidentialité et sur les personnes présentes. Un prochain rendez-vous est possible si vous en avez envie.",
       "questions": [
-        ["Pourquoi certaines personnes viennent-elles au point d’écoute ?", "Elles cherchent à savoir à qui s’adresser.", "Elles doivent remettre un devoir.", "Elles veulent s’inscrire à un cours."],
-        ["Que faut-il indiquer sur le formulaire ?", "Un moyen de contact et des disponibilités", "Toute son histoire", "Les coordonnées de la classe"],
-        ["Quelle information peut-on demander lors du premier échange ?", "Comment la confidentialité fonctionne.", "La liste des personnes déjà venues.", "Le dossier des autres élèves."],
-        ["Pourquoi la personne propose-t-elle un court échange ?", "Pour que le premier contact soit possible et progressif.", "Pour obliger à prendre plusieurs rendez-vous.", "Pour remplacer le formulaire par un récit détaillé."]
+        ["Pourquoi est-ce que certaines personnes viennent au point d’écoute ?", "Elles cherchent à savoir à qui s’adresser.", "Elles doivent remettre un devoir.", "Elles veulent s’inscrire à un cours."],
+        ["Qu’est-ce qu’il faut indiquer sur le formulaire ?", "Un moyen de contact et des disponibilités", "Toute son histoire", "Les coordonnées de la classe"],
+        ["Quelle information est-ce qu’on peut demander lors du premier échange ?", "Comment la confidentialité fonctionne.", "La liste des personnes déjà venues.", "Le dossier des autres élèves."],
+        ["Pourquoi est-ce que la personne propose un court échange ?", "Pour que le premier contact soit possible et progressif.", "Pour obliger à prendre plusieurs rendez-vous.", "Pour remplacer le formulaire par un récit détaillé."]
       ]
     },
     "pe": {
       "title": "Proposer un espace d’écoute plus accessible",
-      "prompt": "Écrivez à la direction d’un centre fictif. Proposez deux moyens de faciliter le premier contact avec l’espace d’écoute. Justifiez-les avec une situation inventée et répondez à une objection pratique.",
+      "prompt": "Écrivez à la direction d’un centre inventé.\nProposez deux idées pour faciliter le premier contact avec le service d’écoute.\nExpliquez vos idées avec une situation inventée.\nRépondez à un problème pratique que quelqu’un pourrait soulever.",
       "words": [80, 120],
       "model": "Madame, Monsieur, je propose de donner deux possibilités pour contacter l’espace d’écoute. On pourrait prendre rendez-vous par message ou en passant directement à l’accueil. Par exemple, une personne qui se sent observée préférera peut-être écrire depuis chez elle. À l’inverse, une personne sans téléphone pourra parler à l’accueil. Je sais que répondre aux messages prend du temps. L’équipe pourrait annoncer deux moments de réponse par semaine. Il serait aussi utile d’indiquer sur l’affiche qui reçoit les messages et ce qui se passe pendant un premier entretien. Merci pour votre attention."
     },
     "po": {
       "title": "Débattre de l’accès à un point d’écoute",
-      "prompt": "Le centre devrait-il réserver un créneau d’écoute pendant la pause de midi ? Donnez votre avis, deux raisons et un exemple fictif. Votre partenaire formule une objection ou propose un autre horaire. Répondez et cherchez un accord.",
+      "prompt": "Le centre doit-il proposer un rendez-vous d’écoute pendant la pause de midi ?\nDonnez votre avis. Donnez deux raisons et un exemple inventé.\nVotre partenaire donne un argument différent ou propose une autre heure.\nRépondez. Cherchez un accord.",
       "dialogue": [["Quel horaire proposez-vous ?", "Je garderais une possibilité à midi. Pour certains élèves, rester après les cours est difficile et une pause peut rendre la rencontre plus facile."], ["Et si des élèves craignent d’être vus ?", "On pourrait permettre de prendre rendez-vous par message et proposer aussi un créneau après les cours."], ["Pouvez-vous résumer votre proposition ?", "Oui. Deux choix, un premier contact simple et une affiche claire."]]
     }
   },
@@ -386,7 +386,7 @@
       "title": "Deux propositions pour la pause",
       "text": "À midi, plusieurs élèves restent près de l’entrée du centre, où il y a beaucoup de bruit. Nour propose d’ouvrir une salle calme. Elle explique qu’elle aimerait parfois lire ou se reposer un moment avant le cours suivant. De son côté, Gabriel se sent mieux quand il retrouve d’autres élèves. Il aimerait disposer d’un lieu où discuter et jouer ensemble. Les deux projets ont été présentés au conseil du centre. Le conseil envisage de diviser une salle en deux espaces, mais les élèves se demandent si les conversations resteront audibles du côté calme.\n\nPour comparer les idées, le centre organise deux essais successifs. Pendant le premier, la salle est réservée au calme. Pendant le second, elle accueille des jeux. Les élèves donneront ensuite leur avis sur les usages et les horaires.",
       "questions": [
-        ["Quel besoin Nour exprime-t-elle ?", "Trouver un endroit pour lire ou se reposer.", "Organiser un tournoi à midi.", "Sortir du centre avant chaque cours."],
+        ["Quel besoin est-ce que Nour exprime ?", "Trouver un endroit pour lire ou se reposer.", "Organiser un tournoi à midi.", "Sortir du centre avant chaque cours."],
         ["Qu’est-ce qui aide Gabriel à se sentir mieux ?", "Retrouver d’autres élèves.", "Lire seul dans le silence.", "Rentrer plus tard le soir."],
         ["Quelle limite pourrait avoir une salle divisée en deux ?", "Le bruit d’un espace pourrait gêner l’autre.", "La salle serait ouverte trop tôt.", "Les jeux seraient toujours interdits."],
         ["Quel est le but des deux essais ?", "Comparer les besoins avant un choix durable.", "Supprimer la pause de midi.", "Demander aux élèves d’acheter du matériel."]
@@ -397,21 +397,21 @@
       "slug": "le-retour-des-eleves-sur-la-salle-commune",
       "text": "Après deux semaines d’essai, l’équipe a recueilli les avis. Certains élèves ont aimé le calme, surtout les jours où ils avaient plusieurs cours. D’autres sont surtout venus pendant la semaine des jeux, pour rencontrer des personnes qu’ils ne connaissaient pas. Le conseil relève que plusieurs élèves ont participé aux deux essais. Il envisage maintenant deux horaires dans la même salle, en gardant la première moitié de la pause pour le calme. Une élève demande un planning visible près de la porte, pour que chacun puisse choisir le moment qui lui convient.",
       "questions": [
-        ["Pourquoi certains élèves sont-ils venus pendant la semaine des jeux ?", "Pour rencontrer d’autres personnes.", "Pour préparer un examen en silence.", "Pour consulter leurs résultats."],
+        ["Pourquoi est-ce que certains élèves sont venus pendant la semaine des jeux ?", "Pour rencontrer d’autres personnes.", "Pour préparer un examen en silence.", "Pour consulter leurs résultats."],
         ["Quel constat montre que les besoins peuvent varier ?", "Plusieurs élèves ont participé aux deux essais.", "Les jeux ont été rangés.", "La salle se trouve à côté de l’entrée."],
-        ["Quelle organisation le conseil envisage-t-il ?", "Deux horaires dans la même salle.", "Deux salles réservées à l’équipe éducative.", "Des activités identiques pendant toute la pause."],
+        ["Quelle organisation est-ce que le conseil envisage ?", "Deux horaires dans la même salle.", "Deux salles réservées à l’équipe éducative.", "Des activités identiques pendant toute la pause."],
         ["Pourquoi afficher un planning ?", "Pour que chacun puisse choisir le moment qui lui convient.", "Pour rendre la présence obligatoire.", "Pour remplacer le conseil des élèves."]
       ]
     },
     "pe": {
       "title": "Faire une proposition pour la salle commune",
-      "prompt": "Proposez une amélioration pour la pause. Décrivez deux besoins différents, présentez une solution et expliquez comment vérifier si elle convient. Donnez un exemple.",
+      "prompt": "Proposez un changement pour améliorer la pause.\nDécrivez deux besoins différents.\nPrésentez une solution.\nDites comment vérifier que la solution aide.\nDonnez un exemple.",
       "words": [80, 120],
       "model": "Bonjour, je propose de garder deux temps dans la salle commune. Certaines personnes veulent lire ou se reposer. D’autres préfèrent parler et jouer ensemble. Par exemple, on pourrait réserver les quinze premières minutes au calme, puis ouvrir la salle aux activités. Je comprends que ce rythme ne convient pas à tous. On pourrait tester une autre répartition la semaine suivante et demander un avis par écrit. Le planning serait affiché près de la porte, avec une explication courte. Cela permettrait de comparer les deux moments sans obliger tout le monde à venir."
     },
     "po": {
       "title": "Débattre d’une salle calme à midi",
-      "prompt": "Faut-il réserver une salle au calme à midi ? Donnez votre avis avec deux raisons et un exemple. Écoutez une objection. Proposez un accord qui respecte des besoins différents.",
+      "prompt": "Faut-il garder une salle calme pour la pause de midi ?\nDonnez votre avis. Donnez deux raisons et un exemple.\nÉcoutez un argument différent.\nProposez un accord qui tient compte de plusieurs besoins.",
       "dialogue": [["Quelle est votre position ?", "Je suis pour un temps calme. L’entrée est parfois bruyante et certains élèves aimeraient se reposer avant de retourner en classe."], ["Et ceux qui préfèrent discuter ?", "Ils ont aussi besoin d’un endroit. On peut prévoir deux horaires pour la même salle."], ["Comment savoir si l’accord fonctionne ?", "On essaie pendant deux semaines, puis on demande l’avis des deux groupes."]]
     }
   },
@@ -430,8 +430,8 @@
       "text": "La veille des exposés, plusieurs élèves disent qu’ils se sentent sous pression. Mira explique qu’elle sait quoi dire, mais qu’elle a peur de perdre ses mots devant toute la classe. Son enseignant propose cinq minutes de préparation en binômes avant le début des passages. Les élèves pourront dire leurs premières phrases à une autre personne et lui demander un retour. Salah préfère préparer ses notes en silence. Selon lui, un échange juste avant l’oral l’empêcherait de se concentrer.\n\nL’enseignant décide donc d’offrir les deux possibilités. Pendant que certains s’entraînent par deux, les autres utilisent un espace calme. Après les exposés, chacun pourra dire si le temps de préparation l’a aidé et proposer une adaptation. L’objectif est de trouver une organisation que chacun peut utiliser à sa manière.",
       "questions": [
         ["Que redoute Mira ?", "Perdre ses mots devant la classe.", "Oublier la date de l’exposé.", "Passer après Salah."],
-        ["Pourquoi Salah préfère-t-il préparer ses notes seul ?", "Il pense mieux se concentrer en silence.", "Il veut préparer un autre devoir.", "Il refuse de faire un exposé."],
-        ["Comment l’enseignant répond-il aux besoins opposés ?", "Il propose deux façons de se préparer.", "Il organise un entraînement obligatoire en binômes.", "Il supprime la préparation."],
+        ["Pourquoi est-ce que Salah préfère préparer ses notes seul ?", "Il pense mieux se concentrer en silence.", "Il veut préparer un autre devoir.", "Il refuse de faire un exposé."],
+        ["Comment est-ce que l’enseignant répond aux besoins opposés ?", "Il propose deux façons de se préparer.", "Il organise un entraînement obligatoire en binômes.", "Il supprime la préparation."],
         ["À quoi sert le retour après les exposés ?", "À évaluer puis adapter l’organisation.", "À annoncer une nouvelle punition.", "À choisir le sujet de l’exposé de Mira."]
       ]
     },
@@ -440,22 +440,22 @@
       "slug": "deux-facons-de-se-preparer-a-un-oral",
       "text": "Ce matin, plusieurs élèves ont testé un temps de préparation avant leur oral. Julie a relu ses notes dans une salle calme. Elle explique qu’elle a pu choisir trois mots-clés et se concentrer sur le début de sa présentation. Bilal a préféré répéter ses deux premières phrases avec un camarade. Il aurait aimé disposer d’une minute supplémentaire. Après les passages, certains demandent d’annoncer l’ordre plus tôt. L’équipe accepte de le publier la veille, tout en précisant qu’un changement reste possible si quelqu’un est absent.",
       "questions": [
-        ["Comment Julie s’est-elle préparée ?", "Elle a relu ses notes au calme.", "Elle a répété devant toute la classe.", "Elle a attendu à l’accueil."],
-        ["Que Bilal aurait-il voulu changer ?", "Avoir un peu plus de temps pour répéter.", "Passer avant tous les autres.", "Supprimer l’oral."],
-        ["Pourquoi l’équipe annonce-t-elle l’ordre la veille ?", "Pour que les élèves puissent mieux anticiper.", "Pour attribuer des notes plus tôt.", "Pour qu’aucune absence ne soit possible."],
-        ["Dans quel cas l’ordre pourrait-il changer ?", "Si quelqu’un est absent.", "Si Julie relit ses mots-clés.", "Si la classe choisit des binômes."]
+        ["Comment est-ce que Julie s’est préparée ?", "Elle a relu ses notes au calme.", "Elle a répété devant toute la classe.", "Elle a attendu à l’accueil."],
+        ["Qu’est-ce que Bilal aurait voulu changer ?", "Avoir un peu plus de temps pour répéter.", "Passer avant tous les autres.", "Supprimer l’oral."],
+        ["Pourquoi est-ce que l’équipe annonce l’ordre la veille ?", "Pour que les élèves puissent mieux anticiper.", "Pour attribuer des notes plus tôt.", "Pour qu’aucune absence ne soit possible."],
+        ["Dans quel cas est-ce que l’ordre pourrait changer ?", "Si quelqu’un est absent.", "Si Julie relit ses mots-clés.", "Si la classe choisit des binômes."]
       ]
     },
     "pe": {
       "title": "Proposer une préparation avant un oral",
-      "prompt": "Écrivez à un enseignant. Proposez une manière de préparer un oral en classe qui tient compte de deux besoins différents. Donnez un exemple et répondez à une difficulté pratique.",
+      "prompt": "Écrivez à un enseignant.\nProposez une façon de préparer un oral en classe.\nTenez compte de deux besoins différents.\nDonnez un exemple.\nRépondez à un problème pratique.",
       "words": [80, 120],
       "model": "Bonjour, je propose de réserver cinq minutes avant notre prochain oral. On pourrait choisir de répéter avec un camarade ou de relire ses notes au calme. Par exemple, une personne peut dire ses premières phrases pour prendre confiance, alors qu’une autre préfère écrire trois mots-clés. Je comprends que le cours ne permet pas toujours de faire une longue préparation. On peut afficher l’ordre de passage la veille et utiliser seulement les cinq premières minutes du cours. Après les présentations, la classe pourrait expliquer ce qui a été utile et suggérer un changement."
     },
     "po": {
       "title": "Débattre d’une pause avant un contrôle",
-      "prompt": "Faut-il prévoir cinq minutes de préparation avant un contrôle oral ? Prenez position. Donnez deux raisons et un exemple. Répondez à une objection liée au temps ou aux besoins des élèves.",
-      "dialogue": [["Qu’en pensez-vous ?", "Je suis pour, car cinq minutes peuvent aider à relire la consigne et à choisir comment commencer. Par exemple, je peux préparer trois mots-clés."], ["Le cours est déjà court. Comment trouver le temps ?", "On peut afficher l’ordre des passages la veille et garder cinq minutes au début."], ["Tout le monde doit-il répéter en binômes ?", "Je laisserais le choix entre répéter avec quelqu’un et préparer seul."]]
+      "prompt": "Faut-il laisser cinq minutes de préparation avant un contrôle oral ?\nDonnez votre avis.\nDonnez deux raisons et un exemple.\nRépondez à une objection sur le temps ou sur les besoins des élèves.",
+      "dialogue": [["Qu’en pensez-vous ?", "Je suis pour, car cinq minutes peuvent aider à relire la consigne et à choisir comment commencer. Par exemple, je peux préparer trois mots-clés."], ["Le cours est déjà court. Comment trouver le temps ?", "On peut afficher l’ordre des passages la veille et garder cinq minutes au début."], ["Est-ce que Tout le monde doit répéter en binômes ?", "Je laisserais le choix entre répéter avec quelqu’un et préparer seul."]]
     }
   },
   {
@@ -496,8 +496,8 @@
       "questions": [
         ["Qui écrit le message ?", "Nina", "Le professeur", "Une amie"],
         ["Dans quel groupe est Nina ?", "Le groupe A", "Le groupe B", "Le groupe C"],
-        ["Où a-t-elle mal ?", "À la tête", "Au genou", "Au ventre"],
-        ["Quand va-t-elle écrire ?", "À midi", "Ce soir", "Demain matin"]
+        ["Où est-ce qu’elle a mal ?", "À la tête", "Au genou", "Au ventre"],
+        ["Quand est-ce qu’elle va écrire ?", "À midi", "Ce soir", "Demain matin"]
       ]
     },
     "co": {
@@ -505,21 +505,21 @@
       "slug": "signaler-une-absence-par-telephone",
       "text": "Nina — Bonjour, c’est Nina. Je suis dans le groupe A. Je ne viens pas en classe ce matin.\nSecrétaire — Bonjour Nina. Quel est le problème ?\nNina — Je tousse. Mon nez coule.\nSecrétaire — D’accord. Le cours finit à onze heures. Vous pouvez demander les devoirs à votre professeur cet après-midi.",
       "questions": [
-        ["Quand Nina manque-t-elle le cours ?", "Ce matin", "Cet après-midi", "Demain matin"],
+        ["Quand est-ce que Nina manque le cours ?", "Ce matin", "Cet après-midi", "Demain matin"],
         ["D’après Nina, qu’est-ce qui coule ?", "Le nez", "L’oreille", "Les yeux"],
         ["À quelle heure finit le cours ?", "À onze heures", "À neuf heures", "À midi"],
-        ["À qui peut-elle demander les devoirs ?", "À son professeur", "À une autre élève", "À son médecin"]
+        ["À qui est-ce qu’elle peut demander les devoirs ?", "À son professeur", "À une autre élève", "À son médecin"]
       ]
     },
     "pe": {
       "title": "Écrire au secrétariat",
-      "prompt": "Vous jouez le rôle de Nina. Écrivez un message au secrétariat. Donnez votre groupe et un symptôme. Dites que vous ne venez pas ce matin. Signez le message.",
+      "prompt": "Vous êtes Nina. Écrivez au secrétariat.\nDonnez le nom de votre groupe.\nDites un symptôme.\nDites que vous ne venez pas ce matin.\nSignez le message.",
       "words": [18, 30],
       "model": "Bonjour, je suis dans le groupe A. Je tousse. Je ne viens pas en classe ce matin. Merci. Nina"
     },
     "po": {
       "title": "Dire pourquoi on est absent",
-      "prompt": "Jouez l’appel. L’élève A joue Nina et donne son nom, le moment de son absence et un symptôme. L’élève B joue la personne du secrétariat.",
+      "prompt": "Jouez l’appel à deux.\nÉlève A : vous êtes Nina. Donnez votre nom. Dites quand vous êtes absente. Dites un symptôme.\nÉlève B : vous travaillez au secrétariat.",
       "dialogue": [
         ["Comment vous appelez-vous ?", "Je m’appelle Nina."],
         ["Quand êtes-vous absente ?", "Je suis absente ce matin."],
@@ -565,8 +565,8 @@
       "questions": [
         ["Quel jour est la sortie ?", "Vendredi", "Jeudi", "Samedi"],
         ["Où est le rendez-vous ?", "Devant l’école", "Devant la piscine", "Dans la classe"],
-        ["Quel objet de toilette faut-il mettre dans le sac ?", "Une serviette", "Une brosse à dents", "Un peigne"],
-        ["Où faut-il mettre le maillot mouillé ?", "Dans un petit sac", "Dans une boîte", "Dans la trousse de toilette"]
+        ["Quel objet de toilette mettre dans le sac ?", "Une serviette", "Une brosse à dents", "Un peigne"],
+        ["Où mettre le maillot mouillé ?", "Dans un petit sac", "Dans une boîte", "Dans la trousse de toilette"]
       ]
     },
     "co": {
@@ -574,21 +574,21 @@
       "slug": "un-rappel-avant-la-piscine",
       "text": "Monitrice — Je vous rappelle la sortie à la piscine. Prenez votre maillot, votre serviette et du savon.\nAmine — Il faut une brosse à dents ?\nMonitrice — Non, Amine. À l’arrivée, posez votre sac dans le vestiaire. Le vestiaire est à droite.\nAmine — D’accord. Je prends aussi un petit sac pour le maillot mouillé.",
       "questions": [
-        ["Quel produit pour se laver faut-il prendre ?", "Le savon", "Le dentifrice", "Le shampooing"],
-        ["Où faut-il poser son sac ?", "Dans le vestiaire", "Près du bassin", "Dehors"],
+        ["Quel produit pour se laver prendre ?", "Le savon", "Le dentifrice", "Le shampooing"],
+        ["Où poser son sac ?", "Dans le vestiaire", "Près du bassin", "Dehors"],
         ["De quel côté est le vestiaire ?", "À droite", "À gauche", "En face"],
-        ["Pourquoi Amine prend-il un petit sac ?", "Pour le maillot mouillé", "Pour le savon", "Pour ses chaussures"]
+        ["Pourquoi est-ce qu’Amine prend un petit sac ?", "Pour le maillot mouillé", "Pour le savon", "Pour ses chaussures"]
       ]
     },
     "pe": {
       "title": "Donner la liste à un ami",
-      "prompt": "Votre ami a perdu la liste de la piscine. Écrivez-lui un message. Donnez trois choses à prendre. Dites où mettre le maillot mouillé.",
+      "prompt": "Votre ami a perdu la liste pour la piscine. Écrivez-lui un message.\nDites quelles trois choses il doit prendre.\nDites où mettre le maillot mouillé.",
       "words": [17, 30],
       "model": "Salut Amine ! Prends un maillot, une serviette et du savon. Mets le maillot mouillé dans un petit sac. À vendredi !"
     },
     "po": {
       "title": "Vérifier son sac de piscine",
-      "prompt": "En binômes, une personne prépare le sac. Elle demande quels objets prendre et où mettre le maillot après la piscine. L’autre joue la monitrice ou le moniteur.",
+      "prompt": "Jouez la scène à deux.\nUne personne prépare le sac pour la piscine. Elle demande quels objets prendre. Elle demande où mettre le maillot mouillé.\nL’autre personne joue la monitrice ou le moniteur.",
       "dialogue": [
         ["Quels objets je prends ?", "Tu prends un maillot, une serviette et du savon."],
         ["Je prends la brosse à dents ?", "Non."],
@@ -650,20 +650,20 @@
       "text": "Employée — Bonjour. Il y a de la soupe et une omelette avec du riz.\nIdris — Je voudrais la soupe, s’il vous plaît. Et un yaourt.\nEmployée — D’accord. Vous prenez le yaourt au comptoir des desserts.\nIdris — Et pour payer ?\nEmployée — Vous payez à la caisse, près de la porte.",
       "questions": [
         ["Quel plat choisit Idris ?", "La soupe", "L’omelette", "Le riz"],
-        ["Quel dessert choisit-il ?", "Le yaourt", "Le croissant", "La brioche"],
-        ["Où prend-il son dessert ?", "Au comptoir des desserts", "Sur sa table", "À l’entrée"],
-        ["Où paie-t-il ?", "À la caisse près de la porte", "À sa table", "Au comptoir des desserts"]
+        ["Quel dessert est-ce qu’il choisit ?", "Le yaourt", "Le croissant", "La brioche"],
+        ["Où est-ce qu’il prend son dessert ?", "Au comptoir des desserts", "Sur sa table", "À l’entrée"],
+        ["Où est-ce qu’il paie ?", "À la caisse près de la porte", "À sa table", "Au comptoir des desserts"]
       ]
     },
     "pe": {
       "title": "Noter sa commande",
-      "prompt": "Vous commandez à la cantine. Écrivez votre plat, votre dessert et une boisson. Utilisez « je voudrais » et « s’il vous plaît ».",
+      "prompt": "Vous commandez à la cantine.\nÉcrivez le nom d’un plat.\nÉcrivez le nom d’un dessert.\nÉcrivez le nom d’une boisson.\nUtilisez « je voudrais » et « s’il vous plaît ».",
       "words": [12, 25],
       "model": "Bonjour, je voudrais une omelette, un yaourt et un verre d’eau, s’il vous plaît. Merci."
     },
     "po": {
       "title": "Commander un repas",
-      "prompt": "Une personne tient la cantine. L’autre commande un plat et une boisson, puis demande le prix. Changez les rôles et les plats.",
+      "prompt": "Jouez la scène à deux.\nUne personne travaille à la cantine.\nL’autre commande un plat et une boisson. Elle demande le prix.\nÉchangez les rôles. Choisissez d’autres plats.",
       "dialogue": [
         ["Bonjour, vous prenez quel plat ?", "Je voudrais la soupe, s’il vous plaît."],
         ["Vous voulez boire quelque chose ?", "De l’eau, merci."],
@@ -708,10 +708,10 @@
       "title": "Une note après le cours de sport",
       "text": "Fiche de suivi du centre sportif. Ce matin, vers neuf heures et demie, Hana a glissé près de la porte du gymnase. Elle est tombée sur la main droite. Elle a d’abord parlé d’une douleur à la main. Dix minutes plus tard, elle a montré son poignet droit. Elle a quitté le cours et a prévenu l’accueil. Le responsable lui demande d’écrire un court message pour expliquer la chute.",
       "questions": [
-        ["Où Hana a-t-elle glissé ?", "Près de la porte du gymnase", "Dans le vestiaire", "Sur les marches du centre"],
-        ["Sur quel côté est-elle tombée ?", "Sur sa main droite", "Sur sa main gauche", "Sur son genou droit"],
-        ["Quelle partie du corps montre-t-elle après dix minutes ?", "Le poignet", "Le genou", "Le ventre"],
-        ["Pourquoi le responsable demande-t-il un message ?", "Pour garder le récit de la chute", "Pour organiser un autre cours", "Pour demander un nouveau badge"]
+        ["Où est-ce que Hana a glissé ?", "Près de la porte du gymnase", "Dans le vestiaire", "Sur les marches du centre"],
+        ["Sur quel côté est-ce qu’elle est tombée ?", "Sur sa main droite", "Sur sa main gauche", "Sur son genou droit"],
+        ["Quelle partie du corps est-ce qu’elle montre après dix minutes ?", "Le poignet", "Le genou", "Le ventre"],
+        ["Pourquoi est-ce que le responsable demande un message ?", "Pour garder le récit de la chute", "Pour organiser un autre cours", "Pour demander un nouveau badge"]
       ]
     },
     "co": {
@@ -719,21 +719,21 @@
       "slug": "raconter-une-chute-a-l-accueil",
       "text": "Responsable — Accueil du centre sportif, bonjour. Vous avez quitté le cours, Hana. Que s’est-il passé ?\nHana — J’ai glissé près de la porte du gymnase, vers neuf heures et demie. Je suis tombée sur la main droite.\nResponsable — Vous avez mal à la main en ce moment ?\nHana — Au poignet droit. J’ai mal depuis la chute. Je l’ai surtout senti quand j’ai ouvert mon sac.\nResponsable — Merci. Vous pouvez envoyer votre message à l’accueil avant la fin de la journée.",
       "questions": [
-        ["Vers quelle heure Hana est-elle tombée ?", "Vers neuf heures et demie", "Vers huit heures et demie", "Vers onze heures"],
-        ["Quel côté de son corps indique-t-elle ?", "Le côté droit", "Le côté gauche", "Les deux côtés"],
-        ["Quand a-t-elle surtout senti la douleur ?", "En ouvrant son sac", "En fermant la porte", "En levant le bras"],
-        ["Quand doit-elle envoyer le message ?", "Avant la fin de la journée", "Le lendemain matin", "Avant le début du cours"]
+        ["Vers quelle heure est-ce que Hana est tombée ?", "Vers neuf heures et demie", "Vers huit heures et demie", "Vers onze heures"],
+        ["Quel côté de son corps est-ce qu’elle indique ?", "Le côté droit", "Le côté gauche", "Les deux côtés"],
+        ["Quand est-ce qu’elle a surtout senti la douleur ?", "En ouvrant son sac", "En fermant la porte", "En levant le bras"],
+        ["Quand est-ce qu’elle doit envoyer le message ?", "Avant la fin de la journée", "Le lendemain matin", "Avant le début du cours"]
       ]
     },
     "pe": {
       "title": "Expliquer une chute par écrit",
-      "prompt": "Vous jouez le rôle de Hana. Vous avez glissé près de la porte du gymnase vers neuf heures et demie. Écrivez à l’accueil. Racontez la chute, dites où et depuis quand vous avez mal et proposez un moyen de vous joindre.",
+      "prompt": "Vous êtes Hana. Vous avez glissé près de la porte du gymnase vers 9 h 30. Écrivez à l’accueil.\nRacontez la chute.\nDites où vous avez mal.\nDites depuis quand vous avez mal.\nExpliquez comment vous contacter.",
       "words": [40, 60],
       "model": "Bonjour, je suis Hana. Ce matin, vers neuf heures et demie, j’ai glissé près de la porte du gymnase. Je suis tombée sur la main droite. Depuis la chute, j’ai mal au poignet droit. Vous pouvez me répondre à cette adresse si vous avez besoin d’une autre information. Merci."
     },
     "po": {
       "title": "Préciser où et depuis quand",
-      "prompt": "En binômes, jouez Hana et la personne de l’accueil du centre sportif. Hana est tombée en entrant dans le gymnase. La personne de l’accueil demande le lieu, l’heure et le côté. Puis rejouez avec un autre lieu ou une autre heure.",
+      "prompt": "Jouez la scène à deux. L’un joue Hana. L’autre travaille à l’accueil du centre sportif.\nHana est tombée en entrant dans le gymnase.\nÀ l’accueil, demandez où et à quelle heure elle est tombée. Demandez de quel côté elle a mal.\nRejouez avec un autre lieu ou une autre heure.",
       "dialogue": [
         ["Où et quand êtes-vous tombée ?", "J’ai glissé près de la porte du gymnase vers neuf heures et demie."],
         ["Sur quel côté êtes-vous tombée ?", "Je suis tombée sur ma main droite."],
@@ -773,10 +773,10 @@
       "title": "Le panneau du centre de santé",
       "text": "Le Centre des Tilleuls a une seule entrée, rue des Écoles. L’accueil se trouve au rez-de-chaussée. Au premier étage, l’opticien reçoit les personnes qui viennent pour leurs lunettes. Le cabinet d’ophtalmologie est au deuxième étage. Les personnes qui ont rendez-vous au cabinet se présentent d’abord à l’accueil. L’ascenseur est à droite de l’escalier. Le centre est ouvert le lundi, le mardi et le jeudi. Le vendredi, seul le magasin de lunettes est ouvert.",
       "questions": [
-        ["Où faut-il aller d’abord pour un rendez-vous au cabinet ?", "À l’accueil", "Au premier étage", "Au magasin de lunettes"],
+        ["Où aller d’abord pour un rendez-vous au cabinet ?", "À l’accueil", "Au premier étage", "Au magasin de lunettes"],
         ["Quel service se trouve au deuxième étage ?", "Le cabinet d’ophtalmologie", "L’opticien", "L’accueil"],
         ["Où se trouve l’ascenseur ?", "À droite de l’escalier", "Dans le magasin", "À gauche de l’escalier"],
-        ["Quel service peut-on trouver le vendredi ?", "Le magasin de lunettes", "Le cabinet d’ophtalmologie", "Les deux services"]
+        ["Quel service est-ce qu’on peut trouver le vendredi ?", "Le magasin de lunettes", "Le cabinet d’ophtalmologie", "Les deux services"]
       ]
     },
     "co": {
@@ -784,21 +784,21 @@
       "slug": "retrouver-le-cabinet-au-centre-de-sante",
       "text": "Samir — Bonjour, j’ai un rendez-vous jeudi au Centre des Tilleuls. Je cherche le cabinet d’ophtalmologie.\nRéceptionniste — Bonjour. Le cabinet est au deuxième étage. Passez d’abord à l’accueil au rez-de-chaussée, s’il vous plaît.\nSamir — D’accord. Est-ce que je peux venir avec ma mère ? Elle marche difficilement.\nRéceptionniste — Oui, l’ascenseur est à droite de l’escalier. Venez dix minutes avant le rendez-vous.\nSamir — J’ai rendez-vous à onze heures. Je viens donc à dix heures cinquante.",
       "questions": [
-        ["Quel jour Samir a-t-il rendez-vous ?", "Jeudi", "Mardi", "Vendredi"],
-        ["Où doit-il passer avant de monter ?", "À l’accueil", "Chez l’opticien", "Dans la salle d’attente du cabinet"],
-        ["Pourquoi Samir se renseigne-t-il sur l’accès ?", "Sa mère marche difficilement.", "Il a oublié le nom du médecin.", "Le magasin va fermer."],
-        ["À quelle heure Samir dit-il qu’il va arriver ?", "À dix heures cinquante", "À onze heures", "À onze heures dix"]
+        ["Quel jour est-ce que Samir a rendez-vous ?", "Jeudi", "Mardi", "Vendredi"],
+        ["Où est-ce qu’il doit passer avant de monter ?", "À l’accueil", "Chez l’opticien", "Dans la salle d’attente du cabinet"],
+        ["Pourquoi est-ce que Samir se renseigne sur l’accès ?", "Sa mère marche difficilement.", "Il a oublié le nom du médecin.", "Le magasin va fermer."],
+        ["À quelle heure est-ce que Samir dit qu’il va arriver ?", "À dix heures cinquante", "À onze heures", "À onze heures dix"]
       ]
     },
     "pe": {
       "title": "Confirmer son rendez-vous et vérifier l’accès",
-      "prompt": "Vous êtes Samir. Écrivez au Centre des Tilleuls. Votre rendez-vous est jeudi à onze heures au cabinet d’ophtalmologie. Dites que votre mère vous accompagne et demandez où se trouve l’ascenseur. Signez le message.",
+      "prompt": "Vous êtes Samir. Écrivez au Centre des Tilleuls.\nRappelez votre rendez-vous chez le médecin des yeux. Il est jeudi à 11 h.\nDites que votre mère vient avec vous.\nDemandez où est l’ascenseur.\nSignez le message.",
       "words": [40, 60],
       "model": "Bonjour, je m’appelle Samir. Je vous confirme mon rendez-vous de jeudi à onze heures au cabinet d’ophtalmologie. Ma mère va m’accompagner. Elle marche difficilement. Pouvez-vous m’indiquer où se trouve l’ascenseur et me dire si je dois passer à l’accueil avant de monter ? Merci pour votre réponse. Samir"
     },
     "po": {
       "title": "Demander un service et vérifier l’itinéraire",
-      "prompt": "Jouez un appel au Centre des Tilleuls. L’élève A a rendez-vous au cabinet d’ophtalmologie et vient avec sa mère. Il demande où se trouve l’accueil et comment monter. L’élève B confirme le lieu et propose un autre horaire si nécessaire.",
+      "prompt": "Jouez un appel au Centre des Tilleuls.\nÉlève A : vous avez rendez-vous chez le médecin des yeux. Votre mère vient avec vous. Demandez où est l’accueil. Demandez comment monter.\nÉlève B : confirmez le lieu. Proposez une autre heure si besoin.",
       "dialogue": [
         ["Vous cherchez quel service ?", "Le cabinet d’ophtalmologie. Où se trouve l’accueil ?"],
         ["L’accueil est au rez-de-chaussée. Il y a un ascenseur à droite de l’escalier.", "Merci. Est-ce que je dois arriver plus tôt ?"],
@@ -839,8 +839,8 @@
       "text": "Le point d’écoute de la Maison du quartier accueille les élèves le mardi après les cours. La salle 12 est au premier étage, à côté de la bibliothèque. Pour une première visite, vous pouvez venir seul ou avec une personne de confiance. Vous pouvez demander un rendez-vous au bureau d’accueil. Juste après la sonnerie, il y a souvent du monde. Si vous préférez un moment plus calme, choisissez le créneau de seize heures trente.",
       "questions": [
         ["Où se trouve la salle 12 ?", "À côté de la bibliothèque", "En face du bureau d’accueil", "Au rez-de-chaussée"],
-        ["Avec qui peut-on venir pour une première visite ?", "Une personne de confiance", "Uniquement un parent", "Uniquement un enseignant"],
-        ["Où demande-t-on un rendez-vous ?", "Au bureau d’accueil", "Dans la bibliothèque", "Devant la salle 12"],
+        ["Avec qui est-ce qu’on peut venir pour une première visite ?", "Une personne de confiance", "Uniquement un parent", "Uniquement un enseignant"],
+        ["Où est-ce qu’on demande un rendez-vous ?", "Au bureau d’accueil", "Dans la bibliothèque", "Devant la salle 12"],
         ["Quel créneau est proposé pour avoir plus de calme ?", "Seize heures trente", "Juste après la sonnerie", "Midi"]
       ]
     },
@@ -849,21 +849,21 @@
       "slug": "choisir-l-heure-d-une-premiere-visite",
       "text": "Inès — Bonjour. Je voudrais venir au point d’écoute mardi. Est-ce que Lou peut venir avec moi ?\nAccueil — Oui. Vous pouvez venir ensemble. Voulez-vous passer après la sonnerie ou à seize heures trente ?\nInès — Lou finit son cours à seize heures. Seize heures trente nous va mieux.\nAccueil — D’accord. Si la porte de la salle douze est fermée, attendez sur le banc à côté. On viendra vous chercher.",
       "questions": [
-        ["Quelle personne Inès veut-elle emmener ?", "Lou", "Un parent", "Une enseignante"],
-        ["Pourquoi le deuxième créneau convient-il mieux ?", "Lou finit son cours à seize heures.", "La bibliothèque ferme plus tôt.", "Inès travaille à seize heures trente."],
-        ["À quelle heure vont-elles venir ?", "À seize heures trente", "À seize heures", "Juste après la sonnerie"],
-        ["Où faut-il attendre si la porte est fermée ?", "Sur le banc à côté", "À la bibliothèque", "Dans l’escalier"]
+        ["Quelle personne est-ce qu’Inès veut emmener ?", "Lou", "Un parent", "Une enseignante"],
+        ["Pourquoi est-ce que le deuxième créneau convient mieux ?", "Lou finit son cours à seize heures.", "La bibliothèque ferme plus tôt.", "Inès travaille à seize heures trente."],
+        ["À quelle heure est-ce qu’elles vont venir ?", "À seize heures trente", "À seize heures", "Juste après la sonnerie"],
+        ["Où attendre si la porte est fermée ?", "Sur le banc à côté", "À la bibliothèque", "Dans l’escalier"]
       ]
     },
     "pe": {
       "title": "Demander un premier rendez-vous",
-      "prompt": "Vous jouez Inès. Écrivez au point d’écoute pour demander un rendez-vous mardi. Proposez l’heure de seize heures trente. Demandez si votre amie Lou peut venir, et vérifiez le lieu.",
+      "prompt": "Vous êtes Inès. Écrivez au point d’écoute.\nDemandez un rendez-vous mardi à 16 h 30.\nDemandez si votre amie Lou peut venir.\nVérifiez le lieu du rendez-vous.",
       "words": [40, 60],
       "model": "Bonjour, je vous écris pour demander un premier rendez-vous au point d’écoute mardi à seize heures trente. J’aimerais venir avec mon amie Lou. Est-ce possible ? Pouvez-vous me dire si je dois venir directement dans la salle douze ou passer d’abord au bureau d’accueil ? Merci pour votre réponse. Inès"
     },
     "po": {
       "title": "Préparer une première visite",
-      "prompt": "En binômes, jouez Inès et la personne de l’accueil. Inès demande un créneau, vérifie si Lou peut l’accompagner et demande où attendre. La personne de l’accueil propose deux heures.",
+      "prompt": "Jouez la scène à deux. L’un joue Inès. L’autre travaille à l’accueil.\nInès : demandez une heure de rendez-vous. Demandez si Lou peut venir. Demandez où attendre.\nAccueil : proposez deux heures.",
       "dialogue": [
         ["À quel moment voulez-vous venir ?", "Mardi à seize heures trente, si c’est possible."],
         ["Vous venez seule ?", "Je voudrais venir avec mon amie Lou. Est-ce possible ?"],
@@ -903,10 +903,10 @@
       "title": "Deux espaces pour la pause",
       "text": "Le centre de formation ouvre deux espaces entre deux cours. La salle bleue est un lieu calme. On peut y lire ou se reposer pendant quinze minutes. Les téléphones restent en mode silencieux. Dans la salle jaune, on peut discuter et jouer à un jeu de cartes. La salle jaune ferme cinq minutes avant la reprise des cours. Les deux salles sont au même étage. Il n’est pas nécessaire de réserver.",
       "questions": [
-        ["Où peut-on lire sans bruit ?", "Dans la salle bleue", "Dans la salle jaune", "Dans le hall d’entrée"],
-        ["Que fait-on d’un téléphone dans la salle bleue ?", "On le met en mode silencieux.", "On le dépose à l’accueil.", "On utilise le haut-parleur."],
+        ["Où est-ce qu’on peut lire sans bruit ?", "Dans la salle bleue", "Dans la salle jaune", "Dans le hall d’entrée"],
+        ["Qu’est-ce qu’on fait d’un téléphone dans la salle bleue ?", "On le met en mode silencieux.", "On le dépose à l’accueil.", "On utilise le haut-parleur."],
         ["Quelle salle ferme avant la reprise ?", "La salle jaune", "La salle bleue", "Les deux salles"],
-        ["Que faut-il faire pour avoir une place ?", "On peut venir sans réserver.", "Il faut réserver un jour avant.", "Il faut passer à l’accueil."]
+        ["Qu’est-ce qu’il faut faire pour avoir une place ?", "On peut venir sans réserver.", "Il faut réserver un jour avant.", "Il faut passer à l’accueil."]
       ]
     },
     "co": {
@@ -914,21 +914,21 @@
       "slug": "choisir-un-lieu-pour-sa-pause",
       "text": "Karim — Après deux heures de cours, j’ai besoin de calme. Tu viens avec moi dans la salle bleue ?\nEva — Tout à l’heure, oui. Maintenant, j’ai envie de discuter avec Léa. Je vais dans la salle jaune.\nKarim — D’accord. Je reste dix minutes dans la salle bleue. Puis on se retrouve devant l’escalier.\nEva — Ça me va. S’il y a beaucoup de monde dans la salle jaune, je t’envoie un message.",
       "questions": [
-        ["De quoi Karim a-t-il besoin ?", "De calme", "De parler en groupe", "De jouer aux cartes"],
-        ["Pourquoi Eva va-t-elle dans la salle jaune ?", "Pour discuter avec Léa", "Pour lire en silence", "Pour ranger son téléphone"],
-        ["Où vont-ils se retrouver ?", "Devant l’escalier", "Dans la salle jaune", "Dehors"],
-        ["Quand Eva enverra-t-elle un message ?", "S’il y a beaucoup de monde dans la salle jaune", "Dès le début de la pause", "Quand le cours aura repris"]
+        ["De quoi est-ce que Karim a besoin ?", "De calme", "De parler en groupe", "De jouer aux cartes"],
+        ["Pourquoi est-ce qu’Eva va dans la salle jaune ?", "Pour discuter avec Léa", "Pour lire en silence", "Pour ranger son téléphone"],
+        ["Où est-ce qu’ils vont se retrouver ?", "Devant l’escalier", "Dans la salle jaune", "Dehors"],
+        ["Quand est-ce qu’Eva enverra un message ?", "S’il y a beaucoup de monde dans la salle jaune", "Dès le début de la pause", "Quand le cours aura repris"]
       ]
     },
     "pe": {
       "title": "Proposer un lieu et un moment",
-      "prompt": "Vous jouez Karim. Écrivez à Eva avant la pause. Expliquez que vous voulez être au calme pendant dix minutes. Proposez-lui un lieu pour discuter ensuite et un point de rencontre.",
+      "prompt": "Vous êtes Karim. Écrivez à Eva avant la pause.\nDites que vous voulez être au calme pendant dix minutes.\nProposez un lieu pour discuter ensuite.\nDites où vous retrouver.",
       "words": [40, 60],
       "model": "Salut Eva, après le cours, je vais passer dix minutes dans la salle bleue. J’ai besoin d’un peu de calme. Ensuite, je voudrais discuter avec toi dans la salle jaune. On peut se retrouver devant l’escalier à la fin de mes dix minutes. Est-ce que ça te va ? Karim"
     },
     "po": {
       "title": "Se mettre d’accord pour la pause",
-      "prompt": "Jouez deux personnes qui ont des envies différentes pendant la pause. L’une veut du calme. L’autre veut discuter. Chacun explique son besoin. Trouvez un lieu et un moment pour vous retrouver.",
+      "prompt": "Jouez deux personnes pendant la pause.\nUne personne veut du calme. L’autre veut discuter.\nChacun dit ce dont il a besoin.\nTrouvez un lieu et un moment pour vous retrouver.",
       "dialogue": [
         ["Tu veux venir jouer aux cartes ?", "Pour le moment, j’ai besoin d’un endroit calme."],
         ["D’accord. Est-ce qu’on discute plus tard ?", "Oui. Je reste dix minutes ici, puis je viens."],
@@ -971,7 +971,7 @@
         ["Quand commencent les exposés ?", "Vendredi", "Mercredi", "Jeudi"],
         ["Quel créneau permet d’avoir un avis ?", "Jeudi après le cours", "Mercredi à midi", "Vendredi avant les exposés"],
         ["Combien de temps dure un essai ?", "Trois minutes", "Vingt minutes", "Une heure"],
-        ["Comment choisit-on un créneau ?", "On écrit son prénom sur la feuille.", "On envoie un courriel.", "On prend un ticket à l’accueil."]
+        ["Comment est-ce qu’on choisit un créneau ?", "On écrit son prénom sur la feuille.", "On envoie un courriel.", "On prend un ticket à l’accueil."]
       ]
     },
     "co": {
@@ -979,21 +979,21 @@
       "slug": "trouver-un-moment-pour-repeter",
       "text": "Ali — Tu veux répéter ton exposé mercredi à midi ?\nFarah — Mercredi, je travaille à midi. Le début de l’exposé me stresse. Je préfère essayer jeudi après le cours.\nAli — Ça marche. Je peux écouter tes trois premières phrases et te poser une question.\nFarah — Merci. Je vais apporter mes notes. On se retrouve devant la porte de la classe.",
       "questions": [
-        ["Pourquoi mercredi ne convient-il pas à Farah ?", "Elle travaille à midi.", "Elle a déjà un exposé ce jour-là.", "La salle est fermée."],
+        ["Pourquoi est-ce que mercredi ne convient pas à Farah ?", "Elle travaille à midi.", "Elle a déjà un exposé ce jour-là.", "La salle est fermée."],
         ["Quelle partie de l’exposé la stresse ?", "Le début", "La fin", "Les images"],
         ["Que propose Ali ?", "Écouter les trois premières phrases et poser une question", "Écrire les notes de Farah", "Présenter l’exposé à sa place"],
-        ["Où vont-ils se retrouver ?", "Devant la porte de la classe", "En bas de l’escalier", "Devant l’entrée du centre"]
+        ["Où est-ce qu’ils vont se retrouver ?", "Devant la porte de la classe", "En bas de l’escalier", "Devant l’entrée du centre"]
       ]
     },
     "pe": {
       "title": "Demander un autre créneau de répétition",
-      "prompt": "Vous jouez Farah. Écrivez à Ali. Expliquez pourquoi mercredi à midi ne convient pas. Proposez jeudi après le cours et demandez-lui d’écouter le début de votre exposé.",
+      "prompt": "Vous êtes Farah. Écrivez à Ali.\nDites pourquoi mercredi à midi ne vous va pas.\nProposez jeudi après le cours.\nDemandez à Ali d’écouter le début de votre exposé.",
       "words": [40, 60],
       "model": "Salut Ali, mercredi à midi, je travaille. Je ne peux donc pas répéter à ce moment-là. Est-ce que jeudi après le cours te convient ? Le début de mon exposé me stresse un peu. Peux-tu écouter mes trois premières phrases et me poser une question ? Je vais apporter mes notes. Merci, Farah"
     },
     "po": {
       "title": "Organiser un essai avec un camarade",
-      "prompt": "Jouez en binômes. Farah veut répéter avant son exposé et précise ce qui la stresse. Ali propose deux moments et une façon de l’aider. Mettez-vous d’accord sur l’heure, le lieu et ce que fera Ali.",
+      "prompt": "Jouez la scène à deux.\nFarah : vous voulez vous entraîner avant votre exposé. Dites ce qui vous stresse.\nAli : proposez deux moments. Dites comment vous pouvez aider.\nMettez-vous d’accord sur l’heure, le lieu et l’aide d’Ali.",
       "dialogue": [
         ["Tu peux venir mercredi à midi ?", "Non, je travaille à midi. Est-ce que jeudi après le cours te va ?"],
         ["Oui. Qu’est-ce que tu veux répéter ?", "Le début. Est-ce que tu peux écouter mes trois premières phrases ?"],
@@ -1027,9 +1027,9 @@
       "text": "Le centre de formation souhaite mettre à jour l’affiche sur les absences. La règle actuelle est affichée à l’accueil. Une personne qui manque le cours peut appeler le secrétariat à partir de huit heures ou envoyer un message. Elle indique son nom, son groupe et la date de son absence. Elle peut expliquer la raison en quelques mots si elle le souhaite.\n\nPour le nouveau modèle, Lila préfère le message. Elle trouve plus facile de relire son texte avant de l’envoyer, surtout quand elle ne se sent pas bien. Thomas préfère l’appel. Selon lui, une réponse directe permet de demander le travail à faire et d’éviter un deuxième échange. L’équipe envisage une affiche courte qui présenterait les deux solutions. Elle souhaite vérifier en classe si les consignes sont assez claires pour un nouvel élève.",
       "questions": [
         ["Quel élément relève de la règle actuelle ?", "Le secrétariat prend les appels à partir de huit heures.", "Un message est toujours plus clair qu’un appel.", "Chaque personne doit expliquer la raison en détail."],
-        ["Pourquoi Lila préfère-t-elle le message ?", "Elle peut le relire avant de l’envoyer.", "Elle reçoit toujours une réponse immédiate.", "Elle peut éviter de dire son groupe."],
-        ["Quel avantage Thomas voit-il dans l’appel ?", "Il permet de demander directement le travail à faire.", "Il permet de préparer un texte à relire.", "Il laisse toujours une trace écrite."],
-        ["Pourquoi l’équipe veut-elle essayer l’affiche en classe ?", "Pour voir si un nouvel élève comprend les consignes.", "Pour décider quels élèves peuvent être absents.", "Pour remplacer le secrétariat par un formulaire."]
+        ["Pourquoi est-ce que Lila préfère le message ?", "Elle peut le relire avant de l’envoyer.", "Elle reçoit toujours une réponse immédiate.", "Elle peut éviter de dire son groupe."],
+        ["Quel avantage est-ce que Thomas voit dans l’appel ?", "Il permet de demander directement le travail à faire.", "Il permet de préparer un texte à relire.", "Il laisse toujours une trace écrite."],
+        ["Pourquoi est-ce que l’équipe veut essayer l’affiche en classe ?", "Pour voir si un nouvel élève comprend les consignes.", "Pour décider quels élèves peuvent être absents.", "Pour remplacer le secrétariat par un formulaire."]
       ]
     },
     "co": {
@@ -1037,26 +1037,26 @@
       "slug": "discuter-des-consignes-d-absence",
       "text": "Thomas — Sur l’affiche, je mettrais le téléphone en premier. On peut poser une question sur le cours et avoir une réponse tout de suite.\nLila — Je comprends. Mais quand j’ai de la fièvre, je préfère préparer un message et le relire. L’affiche doit aussi donner cette possibilité.\nThomas — D’accord pour proposer les deux. À mon avis, il faut préciser l’heure d’ouverture du secrétariat. Si je dois prévenir avant huit heures, je peux envoyer un message.\nLila — Bonne idée. Pour tester l’affiche, donnons-la à quelqu’un qui vient d’arriver au centre. On lui demande de nous expliquer quoi faire dans les deux cas.",
       "questions": [
-        ["Pourquoi Thomas veut-il montrer le téléphone en premier ?", "Il permet de poser une question et d’obtenir une réponse directe.", "Il permet de relire ce qu’on a dit.", "Il est disponible avant huit heures."],
-        ["Pourquoi Lila veut-elle garder le message ?", "Elle peut le préparer et le relire quand elle se sent mal.", "Elle veut imposer le message à tout le monde.", "Elle préfère ne jamais écrire au secrétariat."],
+        ["Pourquoi est-ce que Thomas veut montrer le téléphone en premier ?", "Il permet de poser une question et d’obtenir une réponse directe.", "Il permet de relire ce qu’on a dit.", "Il est disponible avant huit heures."],
+        ["Pourquoi est-ce que Lila veut garder le message ?", "Elle peut le préparer et le relire quand elle se sent mal.", "Elle veut imposer le message à tout le monde.", "Elle préfère ne jamais écrire au secrétariat."],
         ["Que propose Thomas si une personne doit prévenir avant huit heures ?", "Envoyer un message", "Appeler l’accueil du cours", "Attendre le lendemain"],
-        ["Comment Lila veut-elle tester l’affiche ?", "Faire expliquer les deux procédures par une nouvelle personne", "Compter les mots de l’affiche", "Demander un avis uniquement au secrétariat"]
+        ["Comment est-ce que Lila veut tester l’affiche ?", "Faire expliquer les deux procédures par une nouvelle personne", "Compter les mots de l’affiche", "Demander un avis uniquement au secrétariat"]
       ]
     },
     "pe": {
       "title": "Donner un avis sur la nouvelle affiche",
-      "prompt": "Le centre prépare une affiche sur les absences. On peut appeler le secrétariat à partir de huit heures ou envoyer un message. Écrivez à l’équipe. Donnez un avantage de chaque solution. Dites ce que vous mettriez sur l’affiche et justifiez votre choix avec un exemple.",
+      "prompt": "Le centre prépare une affiche sur les absences. On peut téléphoner au secrétariat à partir de 8 h. On peut aussi envoyer un message.\nÉcrivez à l’équipe. Donnez un avantage de chaque solution.\nDites ce que vous mettriez sur l’affiche.\nExpliquez votre choix avec un exemple.",
       "words": [80, 120],
       "model": "Bonjour, je proposerais de montrer les deux moyens de prévenir le centre. Un appel permet de poser tout de suite une question sur les devoirs. Un message est plus pratique si le secrétariat est fermé et on peut le relire avant de l’envoyer. Sur l’affiche, je donnerais l’heure d’ouverture et un exemple avec le nom, le groupe et la date. Par exemple, une élève qui tousse et qui manque le premier cours peut envoyer un message avant huit heures. Je demanderais aussi à une personne nouvelle de vérifier que les consignes sont claires. Merci.",
       "tags": ["argumentation"]
     },
     "po": {
       "title": "S’accorder sur une affiche claire",
-      "prompt": "Jouez deux élèves qui aident à écrire l’affiche des absences. Une personne préfère un appel. L’autre préfère un message. Justifiez chaque position, reformulez l’avis de votre partenaire et proposez ensemble un exemple à afficher.",
+      "prompt": "Jouez deux élèves qui préparent l’affiche sur les absences.\nUne personne préfère téléphoner. L’autre préfère envoyer un message.\nChacun donne les raisons de son choix.\nDites avec vos mots ce que pense votre partenaire.\nProposez ensemble un exemple à mettre sur l’affiche.",
       "dialogue": [
         ["Je préfère appeler. On peut poser des questions directement. Et vous ?", "Si je comprends bien, vous voulez une réponse rapide. Moi, je préfère relire mon message avant de l’envoyer."],
         ["Que fait un élève qui doit prévenir avant huit heures ?", "Il peut envoyer un message avec son nom, son groupe et la date. Ajoutons cet exemple sous l’heure d’ouverture."],
-        ["Peut-on indiquer les deux options ?", "Oui. Donnons un exemple pour chaque option."]
+        ["Est-ce qu’on peut indiquer les deux options ?", "Oui. Donnons un exemple pour chaque option."]
       ],
       "criteria": ["Justifie une position avec un argument.", "Reformule l’avis de son partenaire.", "Propose un exemple pour l’affiche."]
     }

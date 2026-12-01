@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal au passé composé selon la situation.",
-      "gap": "Écrivez le groupe verbal complet au passé composé, selon la situation."
+      "choice": "Lisez la situation. Choisissez le bon groupe verbal au passé composé.",
+      "gap": "Lisez la situation. Écrivez tout le groupe verbal au passé composé."
     },
     "units": [
       {
@@ -1596,7 +1596,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -1613,7 +1613,7 @@
         "answers": [
           "J’ai préparé le repas."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai préparé le repas."
       },
@@ -1631,7 +1631,7 @@
         "answers": [
           "Tu as fermé la porte."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as fermé la porte."
       },
@@ -1649,7 +1649,7 @@
         "answers": [
           "Elle a acheté les billets."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a acheté les billets."
       },
@@ -1667,7 +1667,7 @@
         "answers": [
           "Nous avons pris le bus."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons pris le bus."
       },
@@ -1685,7 +1685,7 @@
         "answers": [
           "Vous avez envoyé le message."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez envoyé le message."
       },
@@ -1703,7 +1703,7 @@
         "answers": [
           "Ils ont joué un match."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont joué un match."
       },
@@ -1721,7 +1721,7 @@
         "answers": [
           "J’ai mangé une soupe."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai mangé une soupe."
       },
@@ -1739,7 +1739,7 @@
         "answers": [
           "Tu as trouvé la clé."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as trouvé la clé."
       },
@@ -1757,7 +1757,7 @@
         "answers": [
           "Elle a vu un film."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a vu un film."
       },
@@ -1775,7 +1775,7 @@
         "answers": [
           "Nous avons écrit une lettre."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons écrit une lettre."
       },
@@ -1793,7 +1793,7 @@
         "answers": [
           "Vous avez ouvert la fenêtre."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez ouvert la fenêtre."
       },
@@ -1811,7 +1811,7 @@
         "answers": [
           "Ils ont lu le livre."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont lu le livre."
       },
@@ -1829,7 +1829,7 @@
         "answers": [
           "J’ai bu de l’eau."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai bu de l’eau."
       },
@@ -1847,7 +1847,7 @@
         "answers": [
           "Tu as fini le travail."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as fini le travail."
       },
@@ -1865,7 +1865,7 @@
         "answers": [
           "Elle a choisi une tarte."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a choisi une tarte."
       },
@@ -1883,7 +1883,7 @@
         "answers": [
           "Nous avons fait l’exercice."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons fait l’exercice."
       },
@@ -1901,7 +1901,7 @@
         "answers": [
           "Vous avez compris la consigne."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez compris la consigne."
       },
@@ -1919,7 +1919,7 @@
         "answers": [
           "Ils ont réparé les vélos."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont réparé les vélos."
       },
@@ -1937,7 +1937,7 @@
         "answers": [
           "J’ai nettoyé la table."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai nettoyé la table."
       },
@@ -1955,7 +1955,7 @@
         "answers": [
           "Tu as colorié le dessin."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as colorié le dessin."
       },
@@ -1973,7 +1973,7 @@
         "answers": [
           "Elle a écouté une chanson."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a écouté une chanson."
       },
@@ -1991,7 +1991,7 @@
         "answers": [
           "Nous avons regardé la carte."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons regardé la carte."
       },
@@ -2009,7 +2009,7 @@
         "answers": [
           "Vous avez vérifié les horaires."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez vérifié les horaires."
       },
@@ -2027,7 +2027,7 @@
         "answers": [
           "Ils ont reçu le colis."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont reçu le colis."
       },
@@ -2045,7 +2045,7 @@
         "answers": [
           "J’ai payé les courses."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai payé les courses."
       },
@@ -2063,7 +2063,7 @@
         "answers": [
           "Tu as appelé le secrétariat."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as appelé le secrétariat."
       },
@@ -2081,7 +2081,7 @@
         "answers": [
           "Elle a pris une photo."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a pris une photo."
       },
@@ -2099,7 +2099,7 @@
         "answers": [
           "Nous avons visité le musée."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons visité le musée."
       },
@@ -2117,7 +2117,7 @@
         "answers": [
           "Vous avez porté les sacs."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez porté les sacs."
       },
@@ -2135,7 +2135,7 @@
         "answers": [
           "Ils ont arrosé le jardin."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont arrosé le jardin."
       },
@@ -2153,7 +2153,7 @@
         "answers": [
           "J’ai répondu à la question."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai répondu à la question."
       },
@@ -2171,7 +2171,7 @@
         "answers": [
           "Tu as perdu le ticket."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as perdu le ticket."
       },
@@ -2189,7 +2189,7 @@
         "answers": [
           "Elle a attendu dix minutes."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a attendu dix minutes."
       },
@@ -2207,7 +2207,7 @@
         "answers": [
           "Nous avons ouvert le paquet."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons ouvert le paquet."
       },
@@ -2225,7 +2225,7 @@
         "answers": [
           "Vous avez ajouté une adresse."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez ajouté une adresse."
       },
@@ -2243,7 +2243,7 @@
         "answers": [
           "Ils ont calculé le total."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont calculé le total."
       },
@@ -2261,7 +2261,7 @@
         "answers": [
           "J’ai promis mon aide."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai promis mon aide."
       },
@@ -2279,7 +2279,7 @@
         "answers": [
           "Tu as réservé deux places."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as réservé deux places."
       },
@@ -2297,7 +2297,7 @@
         "answers": [
           "Elle a dessiné un plan."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a dessiné un plan."
       },
@@ -2315,7 +2315,7 @@
         "answers": [
           "Nous avons cuit le pain."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons cuit le pain."
       },
@@ -2333,7 +2333,7 @@
         "answers": [
           "Vous avez rangé les chaises."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez rangé les chaises."
       },
@@ -2351,7 +2351,7 @@
         "answers": [
           "Ils ont applaudi le spectacle."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont applaudi le spectacle."
       },
@@ -2369,7 +2369,7 @@
         "answers": [
           "J’ai appris l’adresse."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai appris l’adresse."
       },
@@ -2387,7 +2387,7 @@
         "answers": [
           "Tu as signé le document."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as signé le document."
       },
@@ -2405,7 +2405,7 @@
         "answers": [
           "Elle a découvert la solution."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Elle a découvert la solution."
       },
@@ -2423,7 +2423,7 @@
         "answers": [
           "Nous avons décidé ensemble."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Nous avons décidé ensemble."
       },
@@ -2441,7 +2441,7 @@
         "answers": [
           "Vous avez parlé au voisin."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Vous avez parlé au voisin."
       },
@@ -2459,7 +2459,7 @@
         "answers": [
           "Ils ont redémarré l’ordinateur."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Ils ont redémarré l’ordinateur."
       },
@@ -2477,7 +2477,7 @@
         "answers": [
           "J’ai mélangé les couleurs."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : J’ai mélangé les couleurs."
       },
@@ -2495,7 +2495,7 @@
         "answers": [
           "Tu as couru cinq kilomètres."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Avoir au présent + participe passé. Dans ces phrases, aucun COD ne précède : pas d’accord avec le sujet. Modèle : Tu as couru cinq kilomètres."
       }
@@ -2521,7 +2521,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe verbal et réécrivez la phrase entière."
+      "correct": "Corrigez le groupe verbal. Réécrivez toute la phrase."
     },
     "units": [
       {

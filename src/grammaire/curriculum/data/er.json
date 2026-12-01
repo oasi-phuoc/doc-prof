@@ -1496,7 +1496,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant le verbe au présent."
+      "correct": "Corrigez le verbe au présent. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -2571,7 +2571,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase correcte."
+      "order": "Remettez les mots dans l’ordre. Écrivez la phrase."
     },
     "units": [
       {
@@ -4581,7 +4581,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez chaque phrase avec le sujet indiqué. Conjuguez le verbe au présent et conservez les autres informations."
+      "transform": "Réécrivez chaque phrase avec le sujet indiqué. Conjuguez le verbe au présent et gardez les autres informations."
     },
     "units": [
       {

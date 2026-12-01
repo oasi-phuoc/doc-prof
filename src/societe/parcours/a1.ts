@@ -43,9 +43,9 @@ export const unitesA1: SocieteUnite[] = [
       lignes: ['Départ le matin à Genève, en Suisse.', 'Arrivée à Annemasse, en France.'],
       image: frontieres,
       questions: [
-        choix('Dans quel pays est le départ ?', ['En France', 'En Suisse', 'En Italie'], 1),
+        choix('De quel pays part le groupe ?', ['En France', 'En Suisse', 'En Italie'], 1),
         vraiFaux('La France touche la Suisse.', true),
-        reponse('Quel pays se trouve au nord de la Suisse sur la carte ?', 'L’Allemagne.'),
+        reponse('Regardez la carte. Quel pays est au nord de la Suisse ?', 'L’Allemagne.'),
       ],
     },
     ecoute: {
@@ -57,13 +57,13 @@ export const unitesA1: SocieteUnite[] = [
       ],
     },
     oral: {
-      consigne: 'Votre partenaire prépare une sortie. Regardez une carte et aidez-le à situer le départ et l’arrivée.',
-      actions: ['Demandez où se trouve la ville de départ.', 'Nommez le pays et un pays voisin.'],
+      consigne: 'Votre partenaire prépare une sortie.\nRegardez la carte ensemble.\nMontrez le départ.\nMontrez l’arrivée.',
+      actions: ['Demandez où est la ville de départ.', 'Nommez le pays et un pays voisin.'],
       exemple: '— Où est Genève ? — Genève est en Suisse. La France est un pays voisin.',
     },
     ecrit: {
-      consigne: 'Vous allez à Annemasse. Écrivez un petit message à un ami.',
-      actions: ['Écrivez votre ville de départ.', 'Indiquez le pays de destination et l’heure du départ.'],
+      consigne: 'Vous allez à Annemasse.\nÉcrivez un message court à un ami.',
+      actions: ['Écrivez votre ville de départ.', 'Dites dans quel pays vous allez.\nDonnez l’heure du départ.'],
       exemple: 'Salut ! Je pars de Genève à 9 heures. Je vais à Annemasse, en France.',
     },
   },
@@ -91,7 +91,7 @@ export const unitesA1: SocieteUnite[] = [
       questions: [
         choix('Quelle ville est dans le canton de Vaud ?', ['Genève', 'Sion', 'Lausanne'], 2),
         vraiFaux('VS est le sigle du canton du Valais.', true),
-        reponse('Quel jour le groupe va-t-il à Genève ?', 'Lundi.'),
+        reponse('Quel jour est-ce que le groupe va à Genève ?', 'Lundi.'),
       ],
     },
     ecoute: {
@@ -99,17 +99,17 @@ export const unitesA1: SocieteUnite[] = [
       questions: [
         choix('Où est Lina maintenant ?', ['À Sion', 'À Lausanne', 'À Genève'], 0),
         vraiFaux('Lina est dans le canton du Valais.', true),
-        reponse('Dans quelle ville va-t-elle demain ?', 'À Lausanne.'),
+        reponse('Où va Lina demain ?', 'À Lausanne.'),
       ],
     },
     oral: {
-      consigne: 'Présentez votre lieu de vie à une nouvelle personne. Utilisez une carte si besoin.',
-      actions: ['Dites votre ville ou votre village.', 'Nommez votre canton et posez la même question à votre partenaire.'],
+      consigne: 'Dites à une nouvelle personne où vous habitez.\nVous pouvez montrer le lieu sur une carte.',
+      actions: ['Dites votre ville ou votre village.', 'Nommez votre canton.\nDemandez à votre partenaire dans quel canton il habite.'],
       exemple: 'J’habite à Lausanne, dans le canton de Vaud. Et vous, dans quel canton habitez-vous ?',
     },
     ecrit: {
-      consigne: 'Écrivez deux phrases pour une carte de présentation. Vous pouvez utiliser le modèle.',
-      actions: ['Indiquez une ville et son canton.', 'Écrivez le sigle du canton.'],
+      consigne: 'Écrivez deux phrases pour vous présenter.\nVous pouvez utiliser le modèle.',
+      actions: ['Donnez une ville et son canton.', 'Écrivez le sigle du canton.'],
       exemple: 'J’habite à Sion, dans le canton du Valais. Le sigle du canton est VS.',
     },
   },
@@ -138,7 +138,7 @@ export const unitesA1: SocieteUnite[] = [
       titre: 'Trois idées de sorties',
       lignes: ['Le Sentier · Une randonnée dans le Jura.', 'Berne · Une visite de ville sur le Plateau.', 'Zermatt · Une promenade dans les Alpes.'],
       questions: [
-        choix('Où aller pour une promenade dans les Alpes ?', ['À Berne', 'À Zermatt', 'Au Sentier'], 1),
+        choix('Où peut-on se promener dans les Alpes ?', ['À Berne', 'À Zermatt', 'Au Sentier'], 1),
         vraiFaux('Berne est sur le Plateau.', true),
         reponse('Dans quelle région est la sortie au Sentier ?', 'Dans le Jura.'),
       ],
@@ -148,17 +148,17 @@ export const unitesA1: SocieteUnite[] = [
       questions: [
         choix('De quelle région parle le message ?', ['Du Plateau', 'Du Jura', 'Des Alpes'], 2),
         vraiFaux('Le groupe se retrouve à la gare.', true),
-        reponse('Que faut-il prendre ?', 'De bonnes chaussures.'),
+        reponse('Qu’est-ce qu’il faut prendre ?', 'De bonnes chaussures.'),
       ],
     },
     oral: {
-      consigne: 'Choisissez une sortie avec votre partenaire.',
+      consigne: 'Décidez avec votre partenaire où vous voulez sortir.',
       actions: ['Dites où vous voulez aller.', 'Nommez une chose que vous voulez voir.'],
       exemple: 'Je veux aller dans les Alpes. Je veux voir les montagnes.',
     },
     ecrit: {
-      consigne: 'Écrivez deux phrases pour proposer une sortie.',
-      actions: ['Nommez le lieu et sa région.', 'Indiquez une activité que vous voulez faire.'],
+      consigne: 'Proposez une sortie en deux phrases.',
+      actions: ['Nommez le lieu et sa région.', 'Donnez une activité que vous voulez faire.'],
       exemple: 'Je propose une sortie à Berne, sur le Plateau. Nous pouvons visiter la ville.',
     },
   },
@@ -184,9 +184,9 @@ export const unitesA1: SocieteUnite[] = [
       lignes: ['Genève · Promenade au bord du Léman. Le Rhône sort du lac.', 'Romanshorn · Promenade au bord du lac de Constance.'],
       image: eaux,
       questions: [
-        choix('Quel lac voit-on à Genève ?', ['Le lac de Constance', 'Le lac de Neuchâtel', 'Le Léman'], 2),
+        choix('Quel lac est-ce qu’on voit à Genève ?', ['Le lac de Constance', 'Le lac de Neuchâtel', 'Le Léman'], 2),
         vraiFaux('Le Rhône sort du Léman à Genève.', true),
-        reponse('De quel lac est proche Romanshorn ?', 'Du lac de Constance.'),
+        reponse('Près de quel lac est Romanshorn ?', 'Du lac de Constance.'),
       ],
     },
     ecoute: {
@@ -198,13 +198,13 @@ export const unitesA1: SocieteUnite[] = [
       ],
     },
     oral: {
-      consigne: 'Montrez un lac sur la carte et proposez une promenade.',
+      consigne: 'Montrez un lac sur la carte.\nProposez une promenade.',
       actions: ['Nommez le lac et une ville proche.', 'Proposez un lieu où retrouver votre partenaire.'],
       exemple: 'Voici le Léman. On peut se retrouver à Genève, près du pont.',
     },
     ecrit: {
-      consigne: 'Écrivez une invitation courte pour une promenade au bord d’un lac.',
-      actions: ['Écrivez le nom du lac et de la ville.', 'Indiquez le lieu ou l’heure du rendez-vous.'],
+      consigne: 'Invitez une personne à se promener au bord du lac.\nÉcrivez un petit message.',
+      actions: ['Écrivez le nom du lac et de la ville.', 'Donnez le lieu ou l’heure du rendez-vous.'],
       exemple: 'Venez au bord du Léman, à Genève. Rendez-vous près du pont à 14 heures.',
     },
   },
@@ -229,7 +229,7 @@ export const unitesA1: SocieteUnite[] = [
       lignes: ['Point d’accueil des cours', 'Rue des Ateliers 8', '2502 Bienne', 'Accueil en français et en allemand.'],
       questions: [
         choix('Dans quelle ville est le point d’accueil ?', ['À Berne', 'À Bienne', 'À Neuchâtel'], 1),
-        vraiFaux('Le service accueille en français.', true),
+        vraiFaux('On peut parler français à l’accueil.', true),
         reponse('Quel est le code postal ?', '2502.'),
       ],
     },
@@ -238,16 +238,16 @@ export const unitesA1: SocieteUnite[] = [
       questions: [
         choix('Quel est le numéro dans la rue ?', ['6', '8', '9'], 1),
         vraiFaux('Le service ouvre à neuf heures.', true),
-        reponse('Nommez une langue utilisée à l’accueil.', 'Le français ou l’allemand.'),
+        reponse('Quelle langue peut-on parler à l’accueil ? Donnez une langue.', 'Le français ou l’allemand.'),
       ],
     },
     oral: {
-      consigne: 'Vous cherchez le point d’accueil. Demandez des informations.',
+      consigne: 'Vous cherchez le point d’accueil.\nDemandez où il est et dans quelle langue on peut parler.',
       actions: ['Demandez l’adresse.', 'Demandez si vous pouvez parler français.'],
       exemple: 'Bonjour, quelle est votre adresse ? Est-ce que je peux parler français à l’accueil ?',
     },
     ecrit: {
-      consigne: 'Recopiez l’adresse du point d’accueil pour votre partenaire.',
+      consigne: 'Écrivez l’adresse du point d’accueil pour votre partenaire.',
       actions: ['Gardez le numéro de rue et le code postal.', 'Ajoutez une phrase sur la langue utilisée à l’accueil.'],
       exemple: 'Rue des Ateliers 8, 2502 Bienne. À l’accueil, on parle français et allemand.',
     },

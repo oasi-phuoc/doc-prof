@@ -3338,7 +3338,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Présentez les étapes dans un ordre cohérent, puis répondez à la relance."
+      "open-oral": "Présentez les étapes dans un ordre cohérent.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -3355,7 +3355,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je mouille mes mains ; je frotte avec du savon ; je rince mes mains. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la dernière étape ? »",
+        "task": "Actions à organiser : je mouille mes mains ; je frotte avec du savon ; je rince mes mains. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la dernière étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3395,7 +3395,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je chauffe l’eau ; je place le sachet dans la tasse ; je verse l’eau chaude. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand versez-vous l’eau ? »",
+        "task": "Actions à organiser : je chauffe l’eau ; je place le sachet dans la tasse ; je verse l’eau chaude. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand versez-vous l’eau ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3435,7 +3435,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je mets mes chaussettes ; je mets mes chaussures ; je ferme la porte. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que mettez-vous avant les chaussures ? »",
+        "task": "Actions à organiser : je mets mes chaussettes ; je mets mes chaussures ; je ferme la porte. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que mettez-vous avant les chaussures ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3475,7 +3475,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je sors mon cahier ; je prends mon stylo ; je note la date. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand notez-vous la date ? »",
+        "task": "Actions à organiser : je sors mon cahier ; je prends mon stylo ; je note la date. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand notez-vous la date ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3515,7 +3515,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rédige la lettre ; je ferme l’enveloppe ; je poste la lettre. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand postez-vous la lettre ? »",
+        "task": "Actions à organiser : je rédige la lettre ; je ferme l’enveloppe ; je poste la lettre. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand postez-vous la lettre ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3555,7 +3555,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare la table ; je sers le repas ; je mange. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de manger ? »",
+        "task": "Actions à organiser : je prépare la table ; je sers le repas ; je mange. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de manger ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3595,7 +3595,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lave la pomme ; je coupe la pomme ; je mange les morceaux. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de couper la pomme ? »",
+        "task": "Actions à organiser : je lave la pomme ; je coupe la pomme ; je mange les morceaux. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de couper la pomme ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3635,7 +3635,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lave les légumes ; je coupe les légumes ; je mélange la salade. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand mélangez-vous la salade ? »",
+        "task": "Actions à organiser : je lave les légumes ; je coupe les légumes ; je mélange la salade. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand mélangez-vous la salade ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3675,7 +3675,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je vais à l’arrêt ; je monte dans le bus ; je descends à la gare. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je vais à l’arrêt ; je monte dans le bus ; je descends à la gare. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3715,7 +3715,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte le panneau ; je trouve le quai ; je monte dans le train. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand montez-vous dans le train ? »",
+        "task": "Actions à organiser : je consulte le panneau ; je trouve le quai ; je monte dans le train. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand montez-vous dans le train ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3755,7 +3755,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je demande un formulaire ; je remplis le formulaire ; je rends le formulaire. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous entre la demande et la remise ? »",
+        "task": "Actions à organiser : je demande un formulaire ; je remplis le formulaire ; je rends le formulaire. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous entre la demande et la remise ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3795,7 +3795,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends le livre ; je vais à la bibliothèque ; je rends le livre. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand rendez-vous le livre ? »",
+        "task": "Actions à organiser : je prends le livre ; je vais à la bibliothèque ; je rends le livre. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand rendez-vous le livre ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3835,7 +3835,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis la consigne ; je lis le texte ; je réponds aux questions. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que lisez-vous avant le texte ? »",
+        "task": "Actions à organiser : je lis la consigne ; je lis le texte ; je réponds aux questions. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que lisez-vous avant le texte ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3875,7 +3875,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis la question ; je compare les choix ; je coche une réponse. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand cochez-vous une réponse ? »",
+        "task": "Actions à organiser : je lis la question ; je compare les choix ; je coche une réponse. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand cochez-vous une réponse ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3915,7 +3915,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis le document ; je vérifie les pages ; je lance l’impression. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que vérifiez-vous avant l’impression ? »",
+        "task": "Actions à organiser : je choisis le document ; je vérifie les pages ; je lance l’impression. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que vérifiez-vous avant l’impression ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3955,7 +3955,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis le message ; je prépare ma réponse ; je transmets ma réponse. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après la lecture ? »",
+        "task": "Actions à organiser : je lis le message ; je prépare ma réponse ; je transmets ma réponse. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après la lecture ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -3995,7 +3995,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends un panier ; je choisis les produits ; je paie mes courses. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand payez-vous les courses ? »",
+        "task": "Actions à organiser : je prends un panier ; je choisis les produits ; je paie mes courses. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand payez-vous les courses ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4035,7 +4035,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rapporte les courses ; je trie les produits frais ; je les range au réfrigérateur. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant le rangement au réfrigérateur ? »",
+        "task": "Actions à organiser : je rapporte les courses ; je trie les produits frais ; je les range au réfrigérateur. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant le rangement au réfrigérateur ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4075,7 +4075,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je demande du pain ; je paie ; je prends mon pain. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand prenez-vous le pain ? »",
+        "task": "Actions à organiser : je demande du pain ; je paie ; je prends mon pain. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand prenez-vous le pain ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4115,7 +4115,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends une photo ; je sélectionne la bonne image ; je transmets la photo. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je prends une photo ; je sélectionne la bonne image ; je transmets la photo. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4155,7 +4155,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je vérifie les pneus ; je mets mon casque ; je pars à vélo. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand partez-vous ? »",
+        "task": "Actions à organiser : je vérifie les pneus ; je mets mon casque ; je pars à vélo. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand partez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4195,7 +4195,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je mets mon maillot ; je prends une douche ; je commence à nager. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de nager ? »",
+        "task": "Actions à organiser : je mets mon maillot ; je prends une douche ; je commence à nager. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de nager ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4235,7 +4235,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je remplis le pot de terre ; je place la graine ; je verse un peu d’eau. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand versez-vous l’eau ? »",
+        "task": "Actions à organiser : je remplis le pot de terre ; je place la graine ; je verse un peu d’eau. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand versez-vous l’eau ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4275,7 +4275,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends l’arrosoir ; je le remplis d’eau ; je verse l’eau sur la terre. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je prends l’arrosoir ; je le remplis d’eau ; je verse l’eau sur la terre. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4315,7 +4315,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je trie les vêtements ; je remplis la machine ; je démarre la machine. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de remplir la machine ? »",
+        "task": "Actions à organiser : je trie les vêtements ; je remplis la machine ; je démarre la machine. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de remplir la machine ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4355,7 +4355,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je récupère le linge sec ; je plie les vêtements ; je range les vêtements. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand rangez-vous les vêtements ? »",
+        "task": "Actions à organiser : je récupère le linge sec ; je plie les vêtements ; je range les vêtements. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand rangez-vous les vêtements ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4395,7 +4395,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je ramasse les objets ; je nettoie la table ; je remets les objets à leur place. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après le nettoyage ? »",
+        "task": "Actions à organiser : je ramasse les objets ; je nettoie la table ; je remets les objets à leur place. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après le nettoyage ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4435,7 +4435,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis les vêtements ; je plie les vêtements ; je ferme la valise. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand fermez-vous la valise ? »",
+        "task": "Actions à organiser : je choisis les vêtements ; je plie les vêtements ; je ferme la valise. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand fermez-vous la valise ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4475,7 +4475,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends mes clés ; je sors de la maison ; je ferme la porte. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que prenez-vous avant de sortir ? »",
+        "task": "Actions à organiser : je prends mes clés ; je sors de la maison ; je ferme la porte. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que prenez-vous avant de sortir ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4515,7 +4515,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare le repas ; je range la cuisine ; je me couche. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après le repas ? »",
+        "task": "Actions à organiser : je prépare le repas ; je range la cuisine ; je me couche. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après le repas ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4555,7 +4555,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je me lève ; je me lave ; je prends mon petit déjeuner. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après le lever ? »",
+        "task": "Actions à organiser : je me lève ; je me lave ; je prends mon petit déjeuner. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après le lever ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4595,7 +4595,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je me présente à l’accueil ; je patiente dans la salle ; je rejoins le médecin. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après l’accueil ? »",
+        "task": "Actions à organiser : je me présente à l’accueil ; je patiente dans la salle ; je rejoins le médecin. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après l’accueil ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4635,7 +4635,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends rendez-vous ; je vais au salon ; je me fais couper les cheveux. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand allez-vous au salon ? »",
+        "task": "Actions à organiser : je prends rendez-vous ; je vais au salon ; je me fais couper les cheveux. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand allez-vous au salon ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4675,7 +4675,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends mon billet ; je trouve ma place ; je regarde le film. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de regarder le film ? »",
+        "task": "Actions à organiser : je prends mon billet ; je trouve ma place ; je regarde le film. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de regarder le film ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4715,7 +4715,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis un livre ; je présente ma carte ; je fais enregistrer le prêt. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand présentez-vous la carte ? »",
+        "task": "Actions à organiser : je choisis un livre ; je présente ma carte ; je fais enregistrer le prêt. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand présentez-vous la carte ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4755,7 +4755,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends mon billet ; je consulte le plan ; je visite les salles. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que consultez-vous avant la visite des salles ? »",
+        "task": "Actions à organiser : je prends mon billet ; je consulte le plan ; je visite les salles. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que consultez-vous avant la visite des salles ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4795,7 +4795,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare la salle ; je mets les boissons sur la table ; je reçois les invités. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant l’arrivée des invités ? »",
+        "task": "Actions à organiser : je prépare la salle ; je mets les boissons sur la table ; je reçois les invités. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant l’arrivée des invités ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4835,7 +4835,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je pose le gâteau ; je place les bougies ; je chante avec les invités. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je pose le gâteau ; je place les bougies ; je chante avec les invités. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4875,7 +4875,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je protège l’objet ; je ferme le carton ; je colle l’étiquette. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand collez-vous l’étiquette ? »",
+        "task": "Actions à organiser : je protège l’objet ; je ferme le carton ; je colle l’étiquette. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand collez-vous l’étiquette ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4915,7 +4915,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je présente mon avis ; je montre ma pièce d’identité ; je récupère mon colis. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que montrez-vous avant le retrait ? »",
+        "task": "Actions à organiser : je présente mon avis ; je montre ma pièce d’identité ; je récupère mon colis. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que montrez-vous avant le retrait ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4955,7 +4955,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis la recette ; je prépare les ingrédients ; je commence la préparation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je lis la recette ; je prépare les ingrédients ; je commence la préparation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -4995,7 +4995,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je coupe les légumes ; je fais cuire les légumes ; je sers la soupe. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand servez-vous la soupe ? »",
+        "task": "Actions à organiser : je coupe les légumes ; je fais cuire les légumes ; je sers la soupe. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand servez-vous la soupe ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5035,7 +5035,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je fais cuire les pâtes ; je les égoutte ; je les sers. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de servir les pâtes ? »",
+        "task": "Actions à organiser : je fais cuire les pâtes ; je les égoutte ; je les sers. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de servir les pâtes ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5075,7 +5075,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends une tranche de pain ; je tartine la confiture ; je mange la tartine. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle est la deuxième étape ? »",
+        "task": "Actions à organiser : je prends une tranche de pain ; je tartine la confiture ; je mange la tartine. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle est la deuxième étape ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5115,7 +5115,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je salue les participants ; je présente le programme ; je donne la parole. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand donnez-vous la parole ? »",
+        "task": "Actions à organiser : je salue les participants ; je présente le programme ; je donne la parole. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand donnez-vous la parole ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5155,7 +5155,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je cherche le numéro ; je compose le numéro ; je parle avec la personne. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de parler ? »",
+        "task": "Actions à organiser : je cherche le numéro ; je compose le numéro ; je parle avec la personne. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de parler ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5195,7 +5195,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je démarre l’ordinateur ; j’ouvre mon document ; je commence mon travail. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après le démarrage ? »",
+        "task": "Actions à organiser : je démarre l’ordinateur ; j’ouvre mon document ; je commence mon travail. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après le démarrage ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5235,7 +5235,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare le matériel ; je fais les exercices ; je range le matériel. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand rangez-vous le matériel ? »",
+        "task": "Actions à organiser : je prépare le matériel ; je fais les exercices ; je range le matériel. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand rangez-vous le matériel ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5275,7 +5275,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je relis la consigne ; je formule ma question ; je lève la main. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de lever la main ? »",
+        "task": "Actions à organiser : je relis la consigne ; je formule ma question ; je lève la main. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de lever la main ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5315,7 +5315,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je nettoie les pinceaux ; je les laisse sécher ; je les range. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand rangez-vous les pinceaux ? »",
+        "task": "Actions à organiser : je nettoie les pinceaux ; je les laisse sécher ; je les range. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand rangez-vous les pinceaux ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8925,7 +8925,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Présentez les étapes dans un ordre cohérent, puis répondez à la relance."
+      "open-oral": "Présentez les étapes dans un ordre cohérent.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -8942,7 +8942,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je vérifie le contenu du colis ; je protège l’objet ; je ferme le carton ; je colle l’étiquette de retour. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand collez-vous l’étiquette ? »",
+        "task": "Actions à organiser : je vérifie le contenu du colis ; je protège l’objet ; je ferme le carton ; je colle l’étiquette de retour. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand collez-vous l’étiquette ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -8982,7 +8982,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte la liste des pièces ; je rassemble les documents ; je remplis le formulaire ; je dépose le dossier complet. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faut-il faire avant de remplir le formulaire ? »",
+        "task": "Actions à organiser : je consulte la liste des pièces ; je rassemble les documents ; je remplis le formulaire ; je dépose le dossier complet. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faut-il faire avant de remplir le formulaire ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9022,7 +9022,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis le programme ; je choisis un horaire ; je règle les frais ; je reçois la confirmation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand recevez-vous la confirmation ? »",
+        "task": "Actions à organiser : je lis le programme ; je choisis un horaire ; je règle les frais ; je reçois la confirmation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand recevez-vous la confirmation ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9062,7 +9062,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis un vélo ; je contrôle les freins ; je paie la location ; je repars avec le vélo. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que contrôlez-vous avant de payer ? »",
+        "task": "Actions à organiser : je choisis un vélo ; je contrôle les freins ; je paie la location ; je repars avec le vélo. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que contrôlez-vous avant de payer ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9102,7 +9102,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les horaires ; je téléphone au cabinet ; je choisis un créneau disponible ; je note la confirmation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que notez-vous à la fin ? »",
+        "task": "Actions à organiser : je consulte les horaires ; je téléphone au cabinet ; je choisis un créneau disponible ; je note la confirmation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que notez-vous à la fin ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9142,7 +9142,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les justificatifs ; je décris le problème ; j’ajoute les pièces au message ; je transmets la réclamation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de transmettre le message ? »",
+        "task": "Actions à organiser : je rassemble les justificatifs ; je décris le problème ; j’ajoute les pièces au message ; je transmets la réclamation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de transmettre le message ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9182,7 +9182,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte la confirmation ; je montre ma carte ; je récupère le livre ; je vérifie la date de retour. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quelle date vérifiez-vous ? »",
+        "task": "Actions à organiser : je consulte la confirmation ; je montre ma carte ; je récupère le livre ; je vérifie la date de retour. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quelle date vérifiez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9222,7 +9222,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les départs ; je compare les horaires ; j’achète mon billet ; je rejoins le bon quai. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand achetez-vous votre billet ? »",
+        "task": "Actions à organiser : je consulte les départs ; je compare les horaires ; j’achète mon billet ; je rejoins le bon quai. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand achetez-vous votre billet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9262,7 +9262,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis une exposition ; je vérifie les horaires ; je réserve les places ; j’annonce le rendez-vous au groupe. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand annoncez-vous le rendez-vous ? »",
+        "task": "Actions à organiser : je choisis une exposition ; je vérifie les horaires ; je réserve les places ; j’annonce le rendez-vous au groupe. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand annoncez-vous le rendez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9302,7 +9302,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je compte les participants ; je choisis le menu ; je fais les achats ; je prépare le repas. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que choisissez-vous avant les achats ? »",
+        "task": "Actions à organiser : je compte les participants ; je choisis le menu ; je fais les achats ; je prépare le repas. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que choisissez-vous avant les achats ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9342,7 +9342,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis le sujet ; je cherche les informations ; je prépare le plan ; je crée les supports. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de créer les supports ? »",
+        "task": "Actions à organiser : je lis le sujet ; je cherche les informations ; je prépare le plan ; je crée les supports. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de créer les supports ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9382,7 +9382,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je définis les sujets ; je choisis le lieu ; je fixe l’heure ; je transmets les invitations. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand transmettez-vous les invitations ? »",
+        "task": "Actions à organiser : je définis les sujets ; je choisis le lieu ; je fixe l’heure ; je transmets les invitations. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand transmettez-vous les invitations ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9422,7 +9422,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte une offre ; j’adapte mon CV ; je relis ma lettre ; je transmets la candidature. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous juste avant l’envoi ? »",
+        "task": "Actions à organiser : je consulte une offre ; j’adapte mon CV ; je relis ma lettre ; je transmets la candidature. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous juste avant l’envoi ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9462,7 +9462,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les ingrédients ; je coupe les légumes ; je fais cuire la soupe ; je sers la soupe. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand servez-vous la soupe ? »",
+        "task": "Actions à organiser : je rassemble les ingrédients ; je coupe les légumes ; je fais cuire la soupe ; je sers la soupe. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand servez-vous la soupe ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9502,7 +9502,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je trie les vêtements ; je charge la machine ; je choisis le programme ; je démarre la machine. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que choisissez-vous avant le démarrage ? »",
+        "task": "Actions à organiser : je trie les vêtements ; je charge la machine ; je choisis le programme ; je démarre la machine. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que choisissez-vous avant le démarrage ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9542,7 +9542,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare le nouveau pot ; je retire la plante de l’ancien pot ; j’installe la plante dans le nouveau pot ; j’arrose la terre. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand arrosez-vous ? »",
+        "task": "Actions à organiser : je prépare le nouveau pot ; je retire la plante de l’ancien pot ; j’installe la plante dans le nouveau pot ; j’arrose la terre. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand arrosez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9582,7 +9582,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les photos ; je sélectionne les images ; j’imprime les photos ; j’accroche les photos. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après la sélection ? »",
+        "task": "Actions à organiser : je rassemble les photos ; je sélectionne les images ; j’imprime les photos ; j’accroche les photos. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après la sélection ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9622,7 +9622,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je reprends mes notes ; je classe les informations ; je rédige le compte rendu ; je transmets le document. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de rédiger ? »",
+        "task": "Actions à organiser : je reprends mes notes ; je classe les informations ; je rédige le compte rendu ; je transmets le document. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de rédiger ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9662,7 +9662,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte ma convocation ; je me présente à l’accueil ; je rejoins le groupe ; je reçois le programme. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand recevez-vous le programme ? »",
+        "task": "Actions à organiser : je consulte ma convocation ; je me présente à l’accueil ; je rejoins le groupe ; je reçois le programme. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand recevez-vous le programme ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9702,7 +9702,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je recense les dépenses ; je calcule le total ; je répartis les frais ; j’annonce le montant par personne. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand annoncez-vous le montant par personne ? »",
+        "task": "Actions à organiser : je recense les dépenses ; je calcule le total ; je répartis les frais ; j’annonce le montant par personne. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand annoncez-vous le montant par personne ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9742,7 +9742,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis les consignes de déclaration ; je décris le dommage ; je joins les photos ; j’envoie la déclaration. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Qu’ajoutez-vous avant l’envoi ? »",
+        "task": "Actions à organiser : je lis les consignes de déclaration ; je décris le dommage ; je joins les photos ; j’envoie la déclaration. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Qu’ajoutez-vous avant l’envoi ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9782,7 +9782,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je vérifie la date de fin ; je choisis la durée ; je paie le renouvellement ; je garde le justificatif. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quel document gardez-vous ? »",
+        "task": "Actions à organiser : je vérifie la date de fin ; je choisis la durée ; je paie le renouvellement ; je garde le justificatif. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quel document gardez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9822,7 +9822,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les livres ; je trie les ouvrages ; je fixe les prix ; j’installe le stand. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand fixez-vous les prix ? »",
+        "task": "Actions à organiser : je rassemble les livres ; je trie les ouvrages ; je fixe les prix ; j’installe le stand. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand fixez-vous les prix ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9862,7 +9862,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je décris la panne ; je demande un devis ; j’accepte le devis ; je confie l’appareil au réparateur. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après avoir accepté le devis ? »",
+        "task": "Actions à organiser : je décris la panne ; je demande un devis ; j’accepte le devis ; je confie l’appareil au réparateur. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après avoir accepté le devis ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9902,7 +9902,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis une date ; je vérifie la disponibilité ; j’envoie la demande ; je conserve la confirmation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand envoyez-vous la demande ? »",
+        "task": "Actions à organiser : je choisis une date ; je vérifie la disponibilité ; j’envoie la demande ; je conserve la confirmation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand envoyez-vous la demande ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9942,7 +9942,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les horaires ; je prends rendez-vous ; je prépare les documents ; je me présente au rendez-vous. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après avoir pris rendez-vous ? »",
+        "task": "Actions à organiser : je consulte les horaires ; je prends rendez-vous ; je prépare les documents ; je me présente au rendez-vous. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après avoir pris rendez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -9982,7 +9982,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je demande qui vient ; je compte les participants ; je téléphone au restaurant ; je note la réservation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de téléphoner ? »",
+        "task": "Actions à organiser : je demande qui vient ; je compte les participants ; je téléphone au restaurant ; je note la réservation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de téléphoner ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10022,7 +10022,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je recense les joueurs ; je constitue les équipes ; je prépare les rencontres ; j’annonce le programme. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous après avoir constitué les équipes ? »",
+        "task": "Actions à organiser : je recense les joueurs ; je constitue les équipes ; je prépare les rencontres ; j’annonce le programme. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous après avoir constitué les équipes ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10062,7 +10062,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les informations ; je rédige le texte ; je relis l’annonce ; je publie l’annonce. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous juste avant la publication ? »",
+        "task": "Actions à organiser : je rassemble les informations ; je rédige le texte ; je relis l’annonce ; je publie l’annonce. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous juste avant la publication ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10102,7 +10102,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je retrouve le ticket ; je présente le vêtement ; je montre la preuve d’achat ; je choisis un article de remplacement. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que montrez-vous au magasin ? »",
+        "task": "Actions à organiser : je retrouve le ticket ; je présente le vêtement ; je montre la preuve d’achat ; je choisis un article de remplacement. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que montrez-vous au magasin ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10142,7 +10142,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prends un formulaire ; je complète les informations ; je joins la photo ; je dépose la demande. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de joindre la photo ? »",
+        "task": "Actions à organiser : je prends un formulaire ; je complète les informations ; je joins la photo ; je dépose la demande. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de joindre la photo ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10182,7 +10182,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare mon document ; je choisis le dossier ; j’indique le nom du fichier ; je valide l’enregistrement. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de valider ? »",
+        "task": "Actions à organiser : je prépare mon document ; je choisis le dossier ; j’indique le nom du fichier ; je valide l’enregistrement. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de valider ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10222,7 +10222,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les missions ; je contacte l’association ; je choisis une mission ; je participe à l’accueil des bénévoles. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que choisissez-vous avant l’accueil ? »",
+        "task": "Actions à organiser : je consulte les missions ; je contacte l’association ; je choisis une mission ; je participe à l’accueil des bénévoles. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que choisissez-vous avant l’accueil ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10262,7 +10262,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis le parcours ; j’examine les difficultés ; je fixe l’heure du départ ; j’informe les participants. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand informez-vous les participants ? »",
+        "task": "Actions à organiser : je choisis le parcours ; j’examine les difficultés ; je fixe l’heure du départ ; j’informe les participants. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand informez-vous les participants ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10302,7 +10302,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte le programme ; je choisis une représentation ; je sélectionne une place ; je paie mon billet. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de payer ? »",
+        "task": "Actions à organiser : je consulte le programme ; je choisis une représentation ; je sélectionne une place ; je paie mon billet. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de payer ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10342,7 +10342,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je compte les invités ; je vérifie leurs besoins alimentaires ; je choisis les plats ; je prépare la liste des achats. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que vérifiez-vous avant le choix des plats ? »",
+        "task": "Actions à organiser : je compte les invités ; je vérifie leurs besoins alimentaires ; je choisis les plats ; je prépare la liste des achats. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que vérifiez-vous avant le choix des plats ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10382,7 +10382,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte le règlement ; je vérifie les créneaux ; je choisis un horaire ; je reçois la confirmation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que recevez-vous à la fin ? »",
+        "task": "Actions à organiser : je consulte le règlement ; je vérifie les créneaux ; je choisis un horaire ; je reçois la confirmation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que recevez-vous à la fin ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10422,7 +10422,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je retrouve une photo de l’objet ; je contacte le bureau des objets trouvés ; je décris l’objet ; je récupère mon bien. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de récupérer l’objet ? »",
+        "task": "Actions à organiser : je retrouve une photo de l’objet ; je contacte le bureau des objets trouvés ; je décris l’objet ; je récupère mon bien. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de récupérer l’objet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10462,7 +10462,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte mes rendez-vous ; je note les horaires fixes ; j’ajoute les autres activités ; je vérifie mon planning. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que notez-vous avant les autres activités ? »",
+        "task": "Actions à organiser : je consulte mes rendez-vous ; je note les horaires fixes ; j’ajoute les autres activités ; je vérifie mon planning. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que notez-vous avant les autres activités ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10502,7 +10502,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je trie les affaires ; je remplis les cartons ; je ferme les cartons ; je colle les étiquettes. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand collez-vous les étiquettes ? »",
+        "task": "Actions à organiser : je trie les affaires ; je remplis les cartons ; je ferme les cartons ; je colle les étiquettes. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand collez-vous les étiquettes ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10542,7 +10542,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les dates proposées ; je vérifie les transports ; je confirme la date ; je préviens le groupe. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand confirmez-vous la date ? »",
+        "task": "Actions à organiser : je consulte les dates proposées ; je vérifie les transports ; je confirme la date ; je préviens le groupe. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand confirmez-vous la date ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10582,7 +10582,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis les conditions ; je complète la demande ; je présente ma pièce d’identité ; je retire l’attestation. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que présentez-vous avant le retrait ? »",
+        "task": "Actions à organiser : je lis les conditions ; je complète la demande ; je présente ma pièce d’identité ; je retire l’attestation. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que présentez-vous avant le retrait ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10622,7 +10622,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : j’annonce la collecte ; je reçois les dons ; je classe le matériel ; je range les objets. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de ranger ? »",
+        "task": "Actions à organiser : j’annonce la collecte ; je reçois les dons ; je classe le matériel ; je range les objets. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de ranger ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10662,7 +10662,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je lis les consignes ; je réponds aux questions ; je relis mes réponses ; je rends ma copie. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de rendre la copie ? »",
+        "task": "Actions à organiser : je lis les consignes ; je réponds aux questions ; je relis mes réponses ; je rends ma copie. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de rendre la copie ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10702,7 +10702,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je choisis un outil ; je vérifie son état ; je signe le formulaire ; j’emporte l’outil. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de signer ? »",
+        "task": "Actions à organiser : je choisis un outil ; je vérifie son état ; je signe le formulaire ; j’emporte l’outil. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de signer ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10742,7 +10742,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je demande les inscriptions ; je compte les participants ; je réserve le véhicule ; j’annonce le départ. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand réservez-vous le véhicule ? »",
+        "task": "Actions à organiser : je demande les inscriptions ; je compte les participants ; je réserve le véhicule ; j’annonce le départ. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand réservez-vous le véhicule ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10782,7 +10782,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je prépare la salle ; je protège la table ; je distribue le matériel ; je présente l’activité. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de distribuer le matériel ? »",
+        "task": "Actions à organiser : je prépare la salle ; je protège la table ; je distribue le matériel ; je présente l’activité. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de distribuer le matériel ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10822,7 +10822,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les exigences ; je vérifie le format ; je prends les photos ; je retire les tirages. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que vérifiez-vous avant de prendre les photos ? »",
+        "task": "Actions à organiser : je consulte les exigences ; je vérifie le format ; je prends les photos ; je retire les tirages. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que vérifiez-vous avant de prendre les photos ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10862,7 +10862,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je consulte les activités ; je choisis une séance d’essai ; je participe à la séance ; je confirme mon inscription. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Quand confirmez-vous l’inscription ? »",
+        "task": "Actions à organiser : je consulte les activités ; je choisis une séance d’essai ; je participe à la séance ; je confirme mon inscription. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Quand confirmez-vous l’inscription ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10902,7 +10902,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Actions à organiser : je rassemble les résultats ; je compare les objectifs et les résultats ; je rédige les conclusions ; je présente le bilan. Présentez les étapes avec des connecteurs, puis répondez à votre partenaire : « Que faites-vous avant de rédiger les conclusions ? »",
+        "task": "Actions à organiser : je rassemble les résultats ; je compare les objectifs et les résultats ; je rédige les conclusions ; je présente le bilan. Présentez les étapes avec des connecteurs.\nRépondez à votre partenaire : « Que faites-vous avant de rédiger les conclusions ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -10967,7 +10967,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez le retour d’un colis. L’étiquette doit être collée après la fermeture du carton.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -10985,7 +10985,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez le dépôt d’un dossier. Les pièces doivent être réunies avant de remplir le formulaire.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11003,7 +11003,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez votre inscription à un atelier. Le paiement a lieu après le choix de l’horaire.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11021,7 +11021,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez la location d’un vélo. Vous repartez seulement après le contrôle du vélo et le paiement.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11039,7 +11039,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez comment organiser un rendez-vous. La confirmation vient après le choix du créneau.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11057,7 +11057,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez les étapes de votre réclamation. Le message doit décrire le problème avant d’être envoyé.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11075,7 +11075,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez le retrait d’un livre réservé. Vous montrez votre carte avant de recevoir le livre.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11093,7 +11093,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez la préparation d’un voyage. Vous achetez le billet après avoir comparé les horaires.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11111,7 +11111,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez l’organisation d’une visite. Vous annoncez le rendez-vous après la réservation.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11129,7 +11129,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez un repas collectif. Le menu est choisi avant les achats.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11147,7 +11147,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez comment préparer un exposé. Le plan est établi avant la préparation des supports.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11165,7 +11165,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez une réunion. Le lieu et l’heure sont fixés avant l’invitation des participants.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11183,7 +11183,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez une candidature. Vous relisez votre lettre avant d’envoyer le dossier.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11201,7 +11201,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez votre recette de soupe. Les légumes sont coupés avant la cuisson.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11219,7 +11219,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez l’organisation d’une lessive. Le programme est choisi avant le démarrage de la machine.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11237,7 +11237,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez le rempotage d’une plante. La plante est installée dans le pot avant l’arrosage.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11255,7 +11255,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez la préparation d’une exposition de photos. Vous imprimez les images après la sélection.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11273,7 +11273,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez votre compte rendu de réunion. Les notes sont classées avant la rédaction.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11291,7 +11291,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez votre arrivée en formation. Le groupe reçoit le programme après l’accueil.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11309,7 +11309,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez le budget d’une sortie. Le montant par personne est calculé après le total des frais.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11327,7 +11327,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez une déclaration de dommage. Vous joignez les photos avant l’envoi du dossier.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11345,7 +11345,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez le renouvellement d’un abonnement. La durée est choisie avant le paiement.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11363,7 +11363,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez une bourse aux livres. Les prix sont fixés après le tri des livres.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11381,7 +11381,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez la réparation d’un appareil. Le devis est accepté avant l’intervention.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11399,7 +11399,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez une réservation de salle. Vous vérifiez la disponibilité avant la demande écrite.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11417,7 +11417,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez un rendez-vous à la banque. Vous préparez les documents après la prise de rendez-vous.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11435,7 +11435,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez une réservation au restaurant. Le nombre de places est fixé avant l’appel.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11453,7 +11453,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez un tournoi. Les équipes sont constituées avant l’annonce des rencontres.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11471,7 +11471,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez comment publier une annonce. Le texte est relu avant la publication.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11489,7 +11489,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez le retour d’un vêtement. Le magasin contrôle l’achat avant de proposer l’échange.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11507,7 +11507,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez la création d’une carte de transport. Le formulaire est complété avant l’ajout de la photo.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11525,7 +11525,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez l’enregistrement d’un document. Le dossier de destination est choisi avant la validation.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11543,7 +11543,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez votre participation à une association. La mission est choisie avant la séance d’accueil.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11561,7 +11561,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez une randonnée. L’horaire du départ est annoncé après l’examen du parcours.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11579,7 +11579,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez une sortie au spectacle. La place est choisie avant le paiement.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11597,7 +11597,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez un menu collectif. Vous vérifiez les besoins des invités avant de fixer les plats.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11615,7 +11615,7 @@
         },
         "kind": "transform",
         "cue": "Vous réservez une cuisine partagée. Vous choisissez le créneau avant de recevoir la confirmation.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11633,7 +11633,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez la recherche d’un objet perdu. Vous décrivez l’objet avant de récupérer celui qui vous appartient.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11651,7 +11651,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez votre semaine. Les rendez-vous fixes sont notés avant les autres activités.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11669,7 +11669,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez un déménagement. Les cartons sont étiquetés après leur fermeture.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11687,7 +11687,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez une visite de verger. Vous confirmez la date après avoir vérifié les transports.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11705,7 +11705,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez une demande d’attestation. La pièce d’identité est présentée avant le retrait.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11723,7 +11723,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez une collecte de matériel. Le classement précède le rangement.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11741,7 +11741,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez votre préparation à un examen. Vous relisez vos réponses avant de rendre la copie.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11759,7 +11759,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez l’emprunt d’un outil. Vous vérifiez son état avant de signer le prêt.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11777,7 +11777,7 @@
         },
         "kind": "transform",
         "cue": "Vous organisez le transport d’un groupe. Le véhicule est réservé après le comptage des participants.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11795,7 +11795,7 @@
         },
         "kind": "transform",
         "cue": "Vous préparez un atelier de peinture. La table est protégée avant la distribution du matériel.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11813,7 +11813,7 @@
         },
         "kind": "transform",
         "cue": "Vous expliquez une commande de photos d’identité. Le format demandé est vérifié avant la prise de vue.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11831,7 +11831,7 @@
         },
         "kind": "transform",
         "cue": "Vous racontez le choix d’un nouveau loisir. Vous essayez l’activité avant de vous inscrire.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       },
@@ -11849,7 +11849,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez le bilan d’un projet. Les résultats sont examinés avant la rédaction des conclusions.",
-        "directive": "Réunissez les deux premières étapes avec « après avoir ». Puis ajoutez les deux dernières étapes avec ensuite et enfin. Conservez les quatre actions.",
+        "directive": "Reliez les deux premières étapes avec « après avoir ». Ajoutez les deux autres étapes avec ensuite et enfin. Gardez les quatre actions.",
         "responseLines": 2,
         "explanation": "Modèle possible ; toute formulation correcte respectant la construction demandée, les quatre actions et leur ordre est recevable."
       }
@@ -11875,7 +11875,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une courte procédure en quatre étapes avec des connecteurs."
+      "open-written": "Écrivez une courte procédure en quatre étapes avec des connecteurs."
     },
     "units": [
       {
@@ -11892,7 +11892,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je vérifie le contenu du colis ; je protège l’objet ; je ferme le carton ; je colle l’étiquette de retour. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je vérifie le contenu du colis ; je protège l’objet ; je ferme le carton ; je colle l’étiquette de retour. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -11928,7 +11928,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte la liste des pièces ; je rassemble les documents ; je remplis le formulaire ; je dépose le dossier complet. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte la liste des pièces ; je rassemble les documents ; je remplis le formulaire ; je dépose le dossier complet. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -11964,7 +11964,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je lis le programme ; je choisis un horaire ; je règle les frais ; je reçois la confirmation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je lis le programme ; je choisis un horaire ; je règle les frais ; je reçois la confirmation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12000,7 +12000,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je choisis un vélo ; je contrôle les freins ; je paie la location ; je repars avec le vélo. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je choisis un vélo ; je contrôle les freins ; je paie la location ; je repars avec le vélo. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12036,7 +12036,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les horaires ; je téléphone au cabinet ; je choisis un créneau disponible ; je note la confirmation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les horaires ; je téléphone au cabinet ; je choisis un créneau disponible ; je note la confirmation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12072,7 +12072,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les justificatifs ; je décris le problème ; j’ajoute les pièces au message ; je transmets la réclamation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les justificatifs ; je décris le problème ; j’ajoute les pièces au message ; je transmets la réclamation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12108,7 +12108,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte la confirmation ; je montre ma carte ; je récupère le livre ; je vérifie la date de retour. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte la confirmation ; je montre ma carte ; je récupère le livre ; je vérifie la date de retour. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12144,7 +12144,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les départs ; je compare les horaires ; j’achète mon billet ; je rejoins le bon quai. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les départs ; je compare les horaires ; j’achète mon billet ; je rejoins le bon quai. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12180,7 +12180,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je choisis une exposition ; je vérifie les horaires ; je réserve les places ; j’annonce le rendez-vous au groupe. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je choisis une exposition ; je vérifie les horaires ; je réserve les places ; j’annonce le rendez-vous au groupe. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12216,7 +12216,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je compte les participants ; je choisis le menu ; je fais les achats ; je prépare le repas. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je compte les participants ; je choisis le menu ; je fais les achats ; je prépare le repas. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12252,7 +12252,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je lis le sujet ; je cherche les informations ; je prépare le plan ; je crée les supports. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je lis le sujet ; je cherche les informations ; je prépare le plan ; je crée les supports. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12288,7 +12288,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je définis les sujets ; je choisis le lieu ; je fixe l’heure ; je transmets les invitations. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je définis les sujets ; je choisis le lieu ; je fixe l’heure ; je transmets les invitations. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12324,7 +12324,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte une offre ; j’adapte mon CV ; je relis ma lettre ; je transmets la candidature. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte une offre ; j’adapte mon CV ; je relis ma lettre ; je transmets la candidature. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12360,7 +12360,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les ingrédients ; je coupe les légumes ; je fais cuire la soupe ; je sers la soupe. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les ingrédients ; je coupe les légumes ; je fais cuire la soupe ; je sers la soupe. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12396,7 +12396,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je trie les vêtements ; je charge la machine ; je choisis le programme ; je démarre la machine. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je trie les vêtements ; je charge la machine ; je choisis le programme ; je démarre la machine. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12432,7 +12432,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je prépare le nouveau pot ; je retire la plante de l’ancien pot ; j’installe la plante dans le nouveau pot ; j’arrose la terre. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je prépare le nouveau pot ; je retire la plante de l’ancien pot ; j’installe la plante dans le nouveau pot ; j’arrose la terre. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12468,7 +12468,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les photos ; je sélectionne les images ; j’imprime les photos ; j’accroche les photos. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les photos ; je sélectionne les images ; j’imprime les photos ; j’accroche les photos. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12504,7 +12504,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je reprends mes notes ; je classe les informations ; je rédige le compte rendu ; je transmets le document. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je reprends mes notes ; je classe les informations ; je rédige le compte rendu ; je transmets le document. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12540,7 +12540,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte ma convocation ; je me présente à l’accueil ; je rejoins le groupe ; je reçois le programme. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte ma convocation ; je me présente à l’accueil ; je rejoins le groupe ; je reçois le programme. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12576,7 +12576,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je recense les dépenses ; je calcule le total ; je répartis les frais ; j’annonce le montant par personne. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je recense les dépenses ; je calcule le total ; je répartis les frais ; j’annonce le montant par personne. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12612,7 +12612,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je lis les consignes de déclaration ; je décris le dommage ; je joins les photos ; j’envoie la déclaration. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je lis les consignes de déclaration ; je décris le dommage ; je joins les photos ; j’envoie la déclaration. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12648,7 +12648,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je vérifie la date de fin ; je choisis la durée ; je paie le renouvellement ; je garde le justificatif. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je vérifie la date de fin ; je choisis la durée ; je paie le renouvellement ; je garde le justificatif. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12684,7 +12684,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les livres ; je trie les ouvrages ; je fixe les prix ; j’installe le stand. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les livres ; je trie les ouvrages ; je fixe les prix ; j’installe le stand. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12720,7 +12720,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je décris la panne ; je demande un devis ; j’accepte le devis ; je confie l’appareil au réparateur. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je décris la panne ; je demande un devis ; j’accepte le devis ; je confie l’appareil au réparateur. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12756,7 +12756,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je choisis une date ; je vérifie la disponibilité ; j’envoie la demande ; je conserve la confirmation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je choisis une date ; je vérifie la disponibilité ; j’envoie la demande ; je conserve la confirmation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12792,7 +12792,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les horaires ; je prends rendez-vous ; je prépare les documents ; je me présente au rendez-vous. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les horaires ; je prends rendez-vous ; je prépare les documents ; je me présente au rendez-vous. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12828,7 +12828,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je demande qui vient ; je compte les participants ; je téléphone au restaurant ; je note la réservation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je demande qui vient ; je compte les participants ; je téléphone au restaurant ; je note la réservation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12864,7 +12864,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je recense les joueurs ; je constitue les équipes ; je prépare les rencontres ; j’annonce le programme. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je recense les joueurs ; je constitue les équipes ; je prépare les rencontres ; j’annonce le programme. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12900,7 +12900,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les informations ; je rédige le texte ; je relis l’annonce ; je publie l’annonce. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les informations ; je rédige le texte ; je relis l’annonce ; je publie l’annonce. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12936,7 +12936,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je retrouve le ticket ; je présente le vêtement ; je montre la preuve d’achat ; je choisis un article de remplacement. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je retrouve le ticket ; je présente le vêtement ; je montre la preuve d’achat ; je choisis un article de remplacement. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -12972,7 +12972,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je prends un formulaire ; je complète les informations ; je joins la photo ; je dépose la demande. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je prends un formulaire ; je complète les informations ; je joins la photo ; je dépose la demande. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13008,7 +13008,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je prépare mon document ; je choisis le dossier ; j’indique le nom du fichier ; je valide l’enregistrement. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je prépare mon document ; je choisis le dossier ; j’indique le nom du fichier ; je valide l’enregistrement. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13044,7 +13044,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les missions ; je contacte l’association ; je choisis une mission ; je participe à l’accueil des bénévoles. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les missions ; je contacte l’association ; je choisis une mission ; je participe à l’accueil des bénévoles. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13080,7 +13080,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je choisis le parcours ; j’examine les difficultés ; je fixe l’heure du départ ; j’informe les participants. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je choisis le parcours ; j’examine les difficultés ; je fixe l’heure du départ ; j’informe les participants. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13116,7 +13116,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte le programme ; je choisis une représentation ; je sélectionne une place ; je paie mon billet. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte le programme ; je choisis une représentation ; je sélectionne une place ; je paie mon billet. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13152,7 +13152,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je compte les invités ; je vérifie leurs besoins alimentaires ; je choisis les plats ; je prépare la liste des achats. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je compte les invités ; je vérifie leurs besoins alimentaires ; je choisis les plats ; je prépare la liste des achats. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13188,7 +13188,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte le règlement ; je vérifie les créneaux ; je choisis un horaire ; je reçois la confirmation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte le règlement ; je vérifie les créneaux ; je choisis un horaire ; je reçois la confirmation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13224,7 +13224,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je retrouve une photo de l’objet ; je contacte le bureau des objets trouvés ; je décris l’objet ; je récupère mon bien. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je retrouve une photo de l’objet ; je contacte le bureau des objets trouvés ; je décris l’objet ; je récupère mon bien. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13260,7 +13260,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte mes rendez-vous ; je note les horaires fixes ; j’ajoute les autres activités ; je vérifie mon planning. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte mes rendez-vous ; je note les horaires fixes ; j’ajoute les autres activités ; je vérifie mon planning. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13296,7 +13296,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je trie les affaires ; je remplis les cartons ; je ferme les cartons ; je colle les étiquettes. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je trie les affaires ; je remplis les cartons ; je ferme les cartons ; je colle les étiquettes. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13332,7 +13332,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les dates proposées ; je vérifie les transports ; je confirme la date ; je préviens le groupe. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les dates proposées ; je vérifie les transports ; je confirme la date ; je préviens le groupe. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13368,7 +13368,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je lis les conditions ; je complète la demande ; je présente ma pièce d’identité ; je retire l’attestation. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je lis les conditions ; je complète la demande ; je présente ma pièce d’identité ; je retire l’attestation. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13404,7 +13404,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : j’annonce la collecte ; je reçois les dons ; je classe le matériel ; je range les objets. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : j’annonce la collecte ; je reçois les dons ; je classe le matériel ; je range les objets. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13440,7 +13440,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je lis les consignes ; je réponds aux questions ; je relis mes réponses ; je rends ma copie. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je lis les consignes ; je réponds aux questions ; je relis mes réponses ; je rends ma copie. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13476,7 +13476,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je choisis un outil ; je vérifie son état ; je signe le formulaire ; j’emporte l’outil. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je choisis un outil ; je vérifie son état ; je signe le formulaire ; j’emporte l’outil. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13512,7 +13512,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je demande les inscriptions ; je compte les participants ; je réserve le véhicule ; j’annonce le départ. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je demande les inscriptions ; je compte les participants ; je réserve le véhicule ; j’annonce le départ. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13548,7 +13548,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je prépare la salle ; je protège la table ; je distribue le matériel ; je présente l’activité. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je prépare la salle ; je protège la table ; je distribue le matériel ; je présente l’activité. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13584,7 +13584,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les exigences ; je vérifie le format ; je prends les photos ; je retire les tirages. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les exigences ; je vérifie le format ; je prends les photos ; je retire les tirages. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13620,7 +13620,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je consulte les activités ; je choisis une séance d’essai ; je participe à la séance ; je confirme mon inscription. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je consulte les activités ; je choisis une séance d’essai ; je participe à la séance ; je confirme mon inscription. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13656,7 +13656,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Actions à organiser : je rassemble les résultats ; je compare les objectifs et les résultats ; je rédige les conclusions ; je présente le bilan. Rédigez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
+        "task": "Actions à organiser : je rassemble les résultats ; je compare les objectifs et les résultats ; je rédige les conclusions ; je présente le bilan. Écrivez quatre phrases reliées par des connecteurs, en conservant les actions et leur ordre.",
         "writeLines": 6,
         "rubric": [
           {
@@ -13719,7 +13719,7 @@
         "questions": [
           {
             "id": "retour-colis-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je vérifie le contenu du colis"
             ],
@@ -13786,7 +13786,7 @@
         "questions": [
           {
             "id": "dossier-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte la liste des pièces"
             ],
@@ -13853,7 +13853,7 @@
         "questions": [
           {
             "id": "inscription-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je lis le programme"
             ],
@@ -13920,7 +13920,7 @@
         "questions": [
           {
             "id": "location-velo-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je choisis un vélo"
             ],
@@ -13987,7 +13987,7 @@
         "questions": [
           {
             "id": "rendezvous-medical-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte les horaires"
             ],
@@ -14054,7 +14054,7 @@
         "questions": [
           {
             "id": "reclamation-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je rassemble les justificatifs"
             ],
@@ -14121,7 +14121,7 @@
         "questions": [
           {
             "id": "bibliotheque-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte la confirmation"
             ],
@@ -14188,7 +14188,7 @@
         "questions": [
           {
             "id": "voyage-train-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte les départs"
             ],
@@ -14255,7 +14255,7 @@
         "questions": [
           {
             "id": "musee-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je choisis une exposition"
             ],
@@ -14322,7 +14322,7 @@
         "questions": [
           {
             "id": "repas-collectif-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je compte les participants"
             ],
@@ -14389,7 +14389,7 @@
         "questions": [
           {
             "id": "expose-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je lis le sujet"
             ],
@@ -14456,7 +14456,7 @@
         "questions": [
           {
             "id": "reunion-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je définis les sujets"
             ],
@@ -14523,7 +14523,7 @@
         "questions": [
           {
             "id": "emploi-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte une offre"
             ],
@@ -14590,7 +14590,7 @@
         "questions": [
           {
             "id": "recette-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je rassemble les ingrédients"
             ],
@@ -14657,7 +14657,7 @@
         "questions": [
           {
             "id": "linge-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je trie les vêtements"
             ],
@@ -14724,7 +14724,7 @@
         "questions": [
           {
             "id": "plantes-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je prépare le nouveau pot"
             ],
@@ -14791,7 +14791,7 @@
         "questions": [
           {
             "id": "photo-exposition-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je rassemble les photos"
             ],
@@ -14858,7 +14858,7 @@
         "questions": [
           {
             "id": "compte-rendu-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je reprends mes notes"
             ],
@@ -14925,7 +14925,7 @@
         "questions": [
           {
             "id": "formation-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je consulte ma convocation"
             ],
@@ -14992,7 +14992,7 @@
         "questions": [
           {
             "id": "budget-sortie-q1",
-            "prompt": "Quelle action est présentée en premier ?",
+            "prompt": "Quelle est la première action ?",
             "answers": [
               "je recense les dépenses"
             ],

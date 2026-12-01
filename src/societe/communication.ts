@@ -11,7 +11,7 @@ const niveaux: Record<SocieteNiveau, TcfNiveau> = { A1: 'A0-A1', A2: 'A1-A2', B1
 const lignes: Record<SocieteNiveau, number> = { A1: 4, A2: 6, B1: 9 }
 
 function productionPrompt({ consigne, actions }: SocieteProduction): string {
-  return [consigne, ...actions.map((action) => `• ${action}`)].join('\n')
+  return [consigne, ...actions.flatMap((action) => action.split('\n').map((step) => `• ${step}`))].join('\n')
 }
 
 export function societeCommunicationExercise(

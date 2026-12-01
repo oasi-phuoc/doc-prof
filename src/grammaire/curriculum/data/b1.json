@@ -19,7 +19,7 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez la phrase selon le contexte et le registre annoncé."
+      "gap": "Lisez la situation. Complétez la phrase avec le niveau de langue demandé."
     },
     "units": [
       {
@@ -1495,8 +1495,8 @@
       "gap"
     ],
     "instructions": {
-      "gap": "Complétez la phrase selon le contexte et le registre annoncé.",
-      "choice": "Choisissez la forme qui convient au contexte et au registre annoncé."
+      "gap": "Lisez la situation. Complétez la phrase avec le niveau de langue demandé.",
+      "choice": "Lisez la situation. Choisissez la forme qui va avec le niveau de langue demandé."
     },
     "units": [
       {
@@ -4454,7 +4454,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un livre à emprunter\nÀ la bibliothèque, vous demandez un roman. Convention de cet échange : vouvoiement.",
-        "task": "Demander si le roman est disponible. Votre partenaire joue l’interlocuteur et relance : « Pour quand en avez-vous besoin ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si le roman est disponible. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Pour quand en avez-vous besoin ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous avez ce roman ?"
@@ -4490,7 +4490,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chemin de la gare\nDans la rue, vous demandez votre chemin. Convention de cet échange : vouvoiement.",
-        "task": "Demander où est la gare. Votre partenaire joue l’interlocuteur et relance : « Vous y allez à pied ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander où est la gare. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous y allez à pied ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous savez où est la gare ?"
@@ -4526,7 +4526,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un stylo oublié\nUn camarade avec qui vous vous tutoyez a un stylo en plus. Convention de cet échange : tutoiement.",
-        "task": "Demander à emprunter un stylo. Votre partenaire joue l’interlocuteur et relance : « Tu le rends quand ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander à emprunter un stylo. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu le rends quand ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu peux me prêter un stylo ?"
@@ -4562,7 +4562,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un rendez-vous au guichet\nVous arrivez au guichet pour votre rendez-vous. Convention de cet échange : vouvoiement.",
-        "task": "Vérifier que la personne vous attend. Votre partenaire joue l’interlocuteur et relance : « Vous avez votre document ? » Répondez avec une courte phrase cohérente.",
+        "task": "Vérifier que la personne vous attend. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous avez votre document ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous m’attendez pour le rendez-vous ?"
@@ -4598,7 +4598,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La place dans le bus\nVous demandez à une personne si la place est libre. Convention de cet échange : vouvoiement.",
-        "task": "Demander si vous pouvez vous asseoir. Votre partenaire joue l’interlocuteur et relance : « Vous descendez à quel arrêt ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si vous pouvez vous asseoir. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous descendez à quel arrêt ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous gardez cette place ?"
@@ -4634,7 +4634,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une sortie avec un ami\nVous proposez une promenade à un ami que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Inviter votre ami à marcher au parc. Votre partenaire joue l’interlocuteur et relance : « On se retrouve où ? » Répondez avec une courte phrase cohérente.",
+        "task": "Inviter votre ami à marcher au parc. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « On se retrouve où ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu viens au parc avec moi ?"
@@ -4670,7 +4670,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La salle de cours\nVous cherchez la bonne salle au secrétariat. Convention de cet échange : vouvoiement.",
-        "task": "Demander si le cours est en salle deux. Votre partenaire joue l’interlocuteur et relance : « Vous cherchez quel cours ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si le cours est en salle deux. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous cherchez quel cours ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez me dire où est la salle deux ?"
@@ -4706,7 +4706,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le ballon du club\nVous retrouvez un partenaire de sport que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il a le ballon. Votre partenaire joue l’interlocuteur et relance : « On joue avec qui ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il a le ballon. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « On joue avec qui ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu as le ballon du club ?"
@@ -4742,7 +4742,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une explication en stage\nVotre responsable de stage et vous vous vouvoyez. Convention de cet échange : vouvoiement.",
-        "task": "Demander de montrer une tâche une nouvelle fois. Votre partenaire joue l’interlocuteur et relance : « Quelle étape est difficile ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander de montrer une tâche une nouvelle fois. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle étape est difficile ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez me montrer encore une fois ?"
@@ -4778,7 +4778,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un livre partagé\nUne amie que vous tutoyez lit le livre que vous cherchez. Convention de cet échange : tutoiement.",
-        "task": "Demander quand elle termine son livre. Votre partenaire joue l’interlocuteur et relance : « Tu veux le lire ensuite ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander quand elle termine son livre. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu veux le lire ensuite ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu termines ton livre quand ?"
@@ -4814,7 +4814,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une réservation de repas\nVous contactez la personne qui prépare les repas du foyer. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle prend les réservations. Votre partenaire joue l’interlocuteur et relance : « Vous voulez quel repas ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle prend les réservations. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous voulez quel repas ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous prenez les réservations pour midi ?"
@@ -4850,7 +4850,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un voisin au jardin\nVous et votre voisin avez convenu de vous tutoyer. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il a besoin d’aide. Votre partenaire joue l’interlocuteur et relance : « Tu peux venir quand ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il a besoin d’aide. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu peux venir quand ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu as besoin d’aide au jardin ?"
@@ -4886,7 +4886,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le formulaire à signer\nVous vous adressez à la personne de l’accueil. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle peut expliquer le formulaire. Votre partenaire joue l’interlocuteur et relance : « Quelle case voulez-vous remplir ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle peut expliquer le formulaire. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle case voulez-vous remplir ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez expliquer ce formulaire ?"
@@ -4922,7 +4922,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un jeu à choisir\nVous choisissez un jeu avec un camarade que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander quel jeu il préfère. Votre partenaire joue l’interlocuteur et relance : « On invite qui ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander quel jeu il préfère. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « On invite qui ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu préfères quel jeu ?"
@@ -4958,7 +4958,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une ordonnance à la pharmacie\nVous remettez une ordonnance à la personne au comptoir. Convention de cet échange : vouvoiement.",
-        "task": "Demander si les médicaments sont disponibles. Votre partenaire joue l’interlocuteur et relance : « Vous avez votre carte ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si les médicaments sont disponibles. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous avez votre carte ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous avez ces médicaments ?"
@@ -4994,7 +4994,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un appel à une sœur fictive\nVous jouez le rôle d’un frère ou d’une sœur qui tutoie son interlocutrice. Convention de cet échange : tutoiement.",
-        "task": "Demander si elle rentre pour le repas. Votre partenaire joue l’interlocuteur et relance : « Tu prépares quoi ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle rentre pour le repas. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu prépares quoi ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu rentres pour le repas ?"
@@ -5030,7 +5030,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le train du samedi\nVous demandez une information au guichet de la gare. Convention de cet échange : vouvoiement.",
-        "task": "Demander s’il y a un train le matin. Votre partenaire joue l’interlocuteur et relance : « Vous allez dans quelle ville ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il y a un train le matin. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous allez dans quelle ville ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez me donner les horaires de samedi ?"
@@ -5066,7 +5066,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une affiche en groupe\nVotre groupe a convenu de se tutoyer. Convention de cet échange : tutoiement.",
-        "task": "Demander à un membre s’il peut dessiner l’affiche. Votre partenaire joue l’interlocuteur et relance : « Quelle couleur choisit-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander à un membre s’il peut dessiner l’affiche. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle couleur choisit-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu peux dessiner l’affiche ?"
@@ -5102,7 +5102,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un atelier de musique\nVous arrivez au premier cours et vouvoyez votre interlocuteur. Convention de cet échange : vouvoiement.",
-        "task": "Demander s’il est le professeur de musique. Votre partenaire joue l’interlocuteur et relance : « Quel instrument voulez-vous essayer ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il est le professeur de musique. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel instrument voulez-vous essayer ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous êtes le professeur de musique ?"
@@ -5138,7 +5138,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le goûter avec un ami\nVous retrouvez un ami que vous tutoyez après le cours. Convention de cet échange : tutoiement.",
-        "task": "Proposer un goûter. Votre partenaire joue l’interlocuteur et relance : « Où va-t-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Proposer un goûter. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Où va-t-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu veux prendre un goûter ?"
@@ -5174,7 +5174,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une chambre à l’hôtel\nVous parlez à la personne de la réception. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle a reçu la réservation. Votre partenaire joue l’interlocuteur et relance : « Vous restez combien de nuits ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle a reçu la réservation. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous restez combien de nuits ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous avez ma réservation ?"
@@ -5210,7 +5210,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un trajet à vélo\nVous et un partenaire du club vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander quel trajet il propose. Votre partenaire joue l’interlocuteur et relance : « On part à quelle heure ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander quel trajet il propose. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « On part à quelle heure ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu proposes quel trajet à vélo ?"
@@ -5246,7 +5246,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La date d’une sortie\nVous demandez une information au secrétariat. Convention de cet échange : vouvoiement.",
-        "task": "Demander si la personne connaît la date de la sortie. Votre partenaire joue l’interlocuteur et relance : « Vous avez le formulaire ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si la personne connaît la date de la sortie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous avez le formulaire ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous connaissez la date de la sortie ?"
@@ -5282,7 +5282,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le devoir à faire ensemble\nVous proposez de travailler avec un camarade que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il veut travailler avec vous. Votre partenaire joue l’interlocuteur et relance : « Chez qui travaille-t-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il veut travailler avec vous. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Chez qui travaille-t-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu veux faire le devoir avec moi ?"
@@ -5318,7 +5318,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une veste à essayer\nVous parlez à la personne qui vous accueille dans un magasin. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle a une autre taille. Votre partenaire joue l’interlocuteur et relance : « Vous cherchez quelle taille ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle a une autre taille. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous cherchez quelle taille ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous avez cette veste dans une autre taille ?"
@@ -5354,7 +5354,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La chorale du quartier\nVous et une personne de la chorale avez convenu de vous tutoyer. Convention de cet échange : tutoiement.",
-        "task": "Demander si elle vient à la répétition. Votre partenaire joue l’interlocuteur et relance : « Quelle chanson prépare-t-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle vient à la répétition. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle chanson prépare-t-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu viens à la répétition ce soir ?"
@@ -5390,7 +5390,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une attestation à demander\nVous arrivez à l’accueil de la mairie. Convention de cet échange : vouvoiement.",
-        "task": "Demander si la personne peut vous aider pour une attestation. Votre partenaire joue l’interlocuteur et relance : « De quelle attestation avez-vous besoin ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si la personne peut vous aider pour une attestation. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « De quelle attestation avez-vous besoin ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez m’aider pour cette attestation ?"
@@ -5426,7 +5426,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un ordinateur en panne\nVous demandez de l’aide à un ami que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il sait réparer l’ordinateur. Votre partenaire joue l’interlocuteur et relance : « Quel est le problème ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il sait réparer l’ordinateur. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel est le problème ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu sais réparer cet ordinateur ?"
@@ -5462,7 +5462,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’heure d’un rendez-vous\nVous appelez un secrétariat médical. Convention de cet échange : vouvoiement.",
-        "task": "Demander de confirmer l’heure du rendez-vous. Votre partenaire joue l’interlocuteur et relance : « Quel est votre nom fictif ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander de confirmer l’heure du rendez-vous. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel est votre nom fictif ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez confirmer l’heure de mon rendez-vous ?"
@@ -5498,7 +5498,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une invitation au cinéma\nVous et votre ami vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander quel film il veut voir. Votre partenaire joue l’interlocuteur et relance : « Quelle séance choisit-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander quel film il veut voir. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle séance choisit-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu veux voir quel film ?"
@@ -5534,7 +5534,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le livre à rendre\nVous vous adressez à la personne à l’accueil de la bibliothèque. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle peut prolonger le prêt. Votre partenaire joue l’interlocuteur et relance : « Quel livre voulez-vous garder ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle peut prolonger le prêt. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel livre voulez-vous garder ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez prolonger mon prêt ?"
@@ -5570,7 +5570,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La recette d’un camarade\nVous et votre camarade vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander comment préparer sa recette. Votre partenaire joue l’interlocuteur et relance : « Tu veux essayer ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander comment préparer sa recette. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu veux essayer ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu prépares cette recette comment ?"
@@ -5606,7 +5606,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La sortie du musée\nVous parlez à la personne de l’accueil. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle peut indiquer la sortie. Votre partenaire joue l’interlocuteur et relance : « Vous cherchez aussi le vestiaire ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle peut indiquer la sortie. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous cherchez aussi le vestiaire ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez m’indiquer la sortie ?"
@@ -5642,7 +5642,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le sac d’un ami\nVous avez convenu de vous tutoyer et proposez votre aide. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il veut de l’aide pour porter son sac. Votre partenaire joue l’interlocuteur et relance : « Tu le poses où ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il veut de l’aide pour porter son sac. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu le poses où ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu veux de l’aide pour ton sac ?"
@@ -5678,7 +5678,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le colis au guichet\nVous demandez un renseignement à la poste. Convention de cet échange : vouvoiement.",
-        "task": "Demander si la personne peut envoyer ce colis. Votre partenaire joue l’interlocuteur et relance : « Vers quel pays l’envoyez-vous ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si la personne peut envoyer ce colis. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vers quel pays l’envoyez-vous ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez envoyer ce colis ?"
@@ -5714,7 +5714,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le travail de l’affiche\nVous discutez avec un camarade que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il termine le dessin aujourd’hui. Votre partenaire joue l’interlocuteur et relance : « Qui écrit le titre ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il termine le dessin aujourd’hui. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Qui écrit le titre ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu termines le dessin de l’affiche aujourd’hui ?"
@@ -5750,7 +5750,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une première visite au club\nVous vouvoyez la personne qui vous accueille au club. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle organise les inscriptions. Votre partenaire joue l’interlocuteur et relance : « Quelle activité vous intéresse ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle organise les inscriptions. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle activité vous intéresse ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous vous occupez des inscriptions ?"
@@ -5786,7 +5786,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un appel après les cours\nVous appelez un ami avec qui vous vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il est déjà à la maison. Votre partenaire joue l’interlocuteur et relance : « On se téléphone quand ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il est déjà à la maison. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « On se téléphone quand ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu es déjà à la maison ?"
@@ -5822,7 +5822,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un bus en retard\nVous parlez à la personne de l’information transport. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle sait quand arrive le bus. Votre partenaire joue l’interlocuteur et relance : « Quelle ligne attendez-vous ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle sait quand arrive le bus. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle ligne attendez-vous ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous savez quand arrive le bus ?"
@@ -5858,7 +5858,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le rangement du club\nVous et votre partenaire vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il peut ranger les cartes. Votre partenaire joue l’interlocuteur et relance : « Où range-t-on les autres jeux ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il peut ranger les cartes. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Où range-t-on les autres jeux ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu peux ranger les cartes ?"
@@ -5894,7 +5894,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le rendez-vous d’orientation\nVous vouvoyez la personne qui vous reçoit. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle peut expliquer les formations. Votre partenaire joue l’interlocuteur et relance : « Quel domaine vous intéresse ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle peut expliquer les formations. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quel domaine vous intéresse ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez expliquer ces formations ?"
@@ -5930,7 +5930,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La prochaine séance de sport\nVous demandez à un ami que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il vient à la prochaine séance. Votre partenaire joue l’interlocuteur et relance : « À quelle heure se retrouve-t-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il vient à la prochaine séance. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « À quelle heure se retrouve-t-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu viens au sport la semaine prochaine ?"
@@ -5966,7 +5966,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un casque en stage\nVous parlez à votre responsable avec le vouvoiement convenu. Convention de cet échange : vouvoiement.",
-        "task": "Demander où vous pouvez trouver un casque. Votre partenaire joue l’interlocuteur et relance : « Avez-vous aussi des gants ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander où vous pouvez trouver un casque. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Avez-vous aussi des gants ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous savez où je peux trouver un casque ?"
@@ -6002,7 +6002,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une promenade le dimanche\nVous proposez une sortie à un proche que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il est libre dimanche. Votre partenaire joue l’interlocuteur et relance : « Où va-t-on ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il est libre dimanche. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Où va-t-on ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu es libre dimanche pour une promenade ?"
@@ -6038,7 +6038,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le lieu d’une réunion\nVous vouvoyez la personne qui organise la réunion. Convention de cet échange : vouvoiement.",
-        "task": "Demander dans quelle salle se trouve la réunion. Votre partenaire joue l’interlocuteur et relance : « Vous faites partie de quel groupe ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander dans quelle salle se trouve la réunion. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Vous faites partie de quel groupe ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez me dire dans quelle salle est la réunion ?"
@@ -6074,7 +6074,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une nouvelle chanson\nVous et votre partenaire de musique vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il connaît la chanson. Votre partenaire joue l’interlocuteur et relance : « Qui commence ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il connaît la chanson. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Qui commence ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu connais cette chanson ?"
@@ -6110,7 +6110,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une facture à comprendre\nVous parlez à la personne du service clients. Convention de cet échange : vouvoiement.",
-        "task": "Demander si elle peut expliquer la facture. Votre partenaire joue l’interlocuteur et relance : « Quelle somme voulez-vous vérifier ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si elle peut expliquer la facture. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quelle somme voulez-vous vérifier ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez expliquer cette facture ?"
@@ -6146,7 +6146,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une place dans l’équipe\nVous parlez à un camarade avec qui vous vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander s’il manque une personne dans son équipe. Votre partenaire joue l’interlocuteur et relance : « Tu veux quel rôle ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander s’il manque une personne dans son équipe. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Tu veux quel rôle ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu cherches encore quelqu’un pour ton équipe ?"
@@ -6182,7 +6182,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La fin du stage\nVous et votre responsable avez convenu du vouvoiement. Convention de cet échange : vouvoiement.",
-        "task": "Demander si la personne peut signer le bilan. Votre partenaire joue l’interlocuteur et relance : « Quand se termine votre stage ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander si la personne peut signer le bilan. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Quand se termine votre stage ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Bonjour, vous pouvez signer mon bilan de stage ?"
@@ -6218,7 +6218,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le pique-nique du groupe\nVous préparez une sortie avec un ami que vous tutoyez. Convention de cet échange : tutoiement.",
-        "task": "Demander ce qu’il apporte au pique-nique. Votre partenaire joue l’interlocuteur et relance : « Combien serons-nous ? » Répondez avec une courte phrase cohérente.",
+        "task": "Demander ce qu’il apporte au pique-nique. Votre partenaire joue l’autre rôle.\nIl vous pose cette question : « Combien serons-nous ? » Répondez avec une courte phrase cohérente.",
         "writeLines": 0,
         "answers": [
           "Salut, tu apportes quoi pour le pique-nique ?"
@@ -6299,7 +6299,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Pour quand en avez-vous besoin ?",
           "Comment terminez-vous cet échange ?"
@@ -6359,7 +6359,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous y allez à pied ?",
           "Comment terminez-vous cet échange ?"
@@ -6419,7 +6419,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu le rends quand ?",
           "Comment terminez-vous cet échange ?"
@@ -6479,7 +6479,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous avez votre document ?",
           "Comment terminez-vous cet échange ?"
@@ -6539,7 +6539,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous descendez à quel arrêt ?",
           "Comment terminez-vous cet échange ?"
@@ -6599,7 +6599,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "On se retrouve où ?",
           "Comment terminez-vous cet échange ?"
@@ -6659,7 +6659,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous cherchez quel cours ?",
           "Comment terminez-vous cet échange ?"
@@ -6719,7 +6719,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "On joue avec qui ?",
           "Comment terminez-vous cet échange ?"
@@ -6779,7 +6779,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quelle étape est difficile ?",
           "Comment terminez-vous cet échange ?"
@@ -6839,7 +6839,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu veux le lire ensuite ?",
           "Comment terminez-vous cet échange ?"
@@ -6899,7 +6899,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous voulez quel repas ?",
           "Comment terminez-vous cet échange ?"
@@ -6959,7 +6959,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu peux venir quand ?",
           "Comment terminez-vous cet échange ?"
@@ -7019,7 +7019,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quelle case voulez-vous remplir ?",
           "Comment terminez-vous cet échange ?"
@@ -7079,7 +7079,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "On invite qui ?",
           "Comment terminez-vous cet échange ?"
@@ -7139,7 +7139,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous avez votre carte ?",
           "Comment terminez-vous cet échange ?"
@@ -7199,7 +7199,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu prépares quoi ?",
           "Comment terminez-vous cet échange ?"
@@ -7259,7 +7259,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous allez dans quelle ville ?",
           "Comment terminez-vous cet échange ?"
@@ -7319,9 +7319,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Quelle couleur choisit-on ?",
+          "Quelle couleur est-ce qu’on choisit ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -7379,7 +7379,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quel instrument voulez-vous essayer ?",
           "Comment terminez-vous cet échange ?"
@@ -7439,9 +7439,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Où va-t-on ?",
+          "Où est-ce qu’on va ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -7499,7 +7499,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous restez combien de nuits ?",
           "Comment terminez-vous cet échange ?"
@@ -7559,7 +7559,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "On part à quelle heure ?",
           "Comment terminez-vous cet échange ?"
@@ -7619,7 +7619,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous avez le formulaire ?",
           "Comment terminez-vous cet échange ?"
@@ -7679,9 +7679,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Chez qui travaille-t-on ?",
+          "Chez qui est-ce qu’on travaille ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -7739,7 +7739,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous cherchez quelle taille ?",
           "Comment terminez-vous cet échange ?"
@@ -7799,9 +7799,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Quelle chanson prépare-t-on ?",
+          "Quelle chanson est-ce qu’on prépare ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -7859,7 +7859,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "De quelle attestation avez-vous besoin ?",
           "Comment terminez-vous cet échange ?"
@@ -7919,7 +7919,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quel est le problème ?",
           "Comment terminez-vous cet échange ?"
@@ -7979,7 +7979,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quel est votre nom fictif ?",
           "Comment terminez-vous cet échange ?"
@@ -8039,9 +8039,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Quelle séance choisit-on ?",
+          "Quelle séance est-ce qu’on choisit ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -8099,7 +8099,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quel livre voulez-vous garder ?",
           "Comment terminez-vous cet échange ?"
@@ -8159,7 +8159,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu veux essayer ?",
           "Comment terminez-vous cet échange ?"
@@ -8219,7 +8219,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous cherchez aussi le vestiaire ?",
           "Comment terminez-vous cet échange ?"
@@ -8279,7 +8279,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu le poses où ?",
           "Comment terminez-vous cet échange ?"
@@ -8339,7 +8339,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vers quel pays l’envoyez-vous ?",
           "Comment terminez-vous cet échange ?"
@@ -8399,7 +8399,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Qui écrit le titre ?",
           "Comment terminez-vous cet échange ?"
@@ -8459,7 +8459,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quelle activité vous intéresse ?",
           "Comment terminez-vous cet échange ?"
@@ -8519,7 +8519,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "On se téléphone quand ?",
           "Comment terminez-vous cet échange ?"
@@ -8579,7 +8579,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quelle ligne attendez-vous ?",
           "Comment terminez-vous cet échange ?"
@@ -8639,9 +8639,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Où range-t-on les autres jeux ?",
+          "Où est-ce qu’on range les autres jeux ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -8699,7 +8699,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quel domaine vous intéresse ?",
           "Comment terminez-vous cet échange ?"
@@ -8759,9 +8759,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "À quelle heure se retrouve-t-on ?",
+          "À quelle heure est-ce qu’on se retrouve ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -8819,7 +8819,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Avez-vous aussi des gants ?",
           "Comment terminez-vous cet échange ?"
@@ -8879,9 +8879,9 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
-          "Où va-t-on ?",
+          "Où est-ce qu’on va ?",
           "Comment terminez-vous cet échange ?"
         ],
         "writeLines": 0,
@@ -8939,7 +8939,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Vous faites partie de quel groupe ?",
           "Comment terminez-vous cet échange ?"
@@ -8999,7 +8999,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Qui commence ?",
           "Comment terminez-vous cet échange ?"
@@ -9059,7 +9059,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quelle somme voulez-vous vérifier ?",
           "Comment terminez-vous cet échange ?"
@@ -9119,7 +9119,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Tu veux quel rôle ?",
           "Comment terminez-vous cet échange ?"
@@ -9179,7 +9179,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Quand se termine votre stage ?",
           "Comment terminez-vous cet échange ?"
@@ -9239,7 +9239,7 @@
             "text": "Bonjour !"
           }
         ],
-        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Conservez tu ou vous et l’accord des verbes dans tout l’échange.",
+        "task": "Saluez votre interlocuteur, puis adressez-lui la demande indiquée. Gardez tu ou vous et l’accord des verbes dans tout l’échange.",
         "followUps": [
           "Combien serons-nous ?",
           "Comment terminez-vous cet échange ?"

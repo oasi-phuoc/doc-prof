@@ -6253,7 +6253,7 @@
           },
           {
             "id": "invitation-q3",
-            "prompt": "Quel objet faut-il apporter ?",
+            "prompt": "Quel objet apporter ?",
             "answers": [
               "Un casque."
             ],
@@ -6320,7 +6320,7 @@
           },
           {
             "id": "club-q3",
-            "prompt": "Avant quel jour faut-il s’inscrire ?",
+            "prompt": "Avant quel jour s’inscrire ?",
             "answers": [
               "Avant jeudi."
             ],
@@ -6375,7 +6375,7 @@
           },
           {
             "id": "piscine-q2",
-            "prompt": "À quelle heure le cours commence-t-il désormais ?",
+            "prompt": "À quelle heure est-ce que le cours commence désormais ?",
             "answers": [
               "À 18 h."
             ],
@@ -6387,7 +6387,7 @@
           },
           {
             "id": "piscine-q3",
-            "prompt": "Dans quel bassin le cours a-t-il lieu ?",
+            "prompt": "Dans quel bassin est-ce que le cours a lieu ?",
             "answers": [
               "Dans le petit bassin."
             ],
@@ -6416,7 +6416,7 @@
         "questions": [
           {
             "id": "jardin-q1",
-            "prompt": "Que va-t-on planter ?",
+            "prompt": "Qu’est-ce qu’on va planter ?",
             "answers": [
               "Des salades."
             ],
@@ -6454,7 +6454,7 @@
           },
           {
             "id": "jardin-q3",
-            "prompt": "Que faut-il apporter ?",
+            "prompt": "Qu’est-ce qu’il faut apporter ?",
             "answers": [
               "Des gants."
             ],
@@ -6483,7 +6483,7 @@
         "questions": [
           {
             "id": "couture-q1",
-            "prompt": "Quel vêtement le texte donne-t-il comme exemple ?",
+            "prompt": "Quel vêtement est-ce que le texte donne comme exemple ?",
             "answers": [
               "Un pantalon."
             ],
@@ -6588,7 +6588,7 @@
           },
           {
             "id": "yoga-q3",
-            "prompt": "Pour qui la séance est-elle gratuite ?",
+            "prompt": "Pour qui est-ce que la séance est gratuite ?",
             "answers": [
               "Pour les membres du centre."
             ],
@@ -6617,7 +6617,7 @@
         "questions": [
           {
             "id": "danse-q1",
-            "prompt": "Pourquoi l’association propose-t-elle de danser ?",
+            "prompt": "Pourquoi est-ce que l’association propose de danser ?",
             "answers": [
               "Pour préparer le bal."
             ],
@@ -6777,7 +6777,7 @@
           },
           {
             "id": "peinture-q2",
-            "prompt": "Où faut-il se retrouver ?",
+            "prompt": "Où se retrouver ?",
             "answers": [
               "À l’entrée du parc."
             ],
@@ -6789,7 +6789,7 @@
           },
           {
             "id": "peinture-q3",
-            "prompt": "Où se déroule l’atelier s’il pleut ?",
+            "prompt": "Où se passe l’atelier s’il pleut ?",
             "answers": [
               "Au musée."
             ],
@@ -6818,7 +6818,7 @@
         "questions": [
           {
             "id": "dessin-q1",
-            "prompt": "Quel loisir Ana pratique-t-elle en voyage ?",
+            "prompt": "Quel loisir est-ce qu’Ana pratique en voyage ?",
             "answers": [
               "Le dessin."
             ],
@@ -6844,7 +6844,7 @@
           },
           {
             "id": "dessin-q2",
-            "prompt": "À quel moment dessine-t-elle ?",
+            "prompt": "À quel moment est-ce qu’elle dessine ?",
             "answers": [
               "Le matin."
             ],
@@ -6856,7 +6856,7 @@
           },
           {
             "id": "dessin-q3",
-            "prompt": "À qui montre-t-elle ses dessins ?",
+            "prompt": "À qui est-ce qu’elle montre ses dessins ?",
             "answers": [
               "À sa famille."
             ],
@@ -6923,7 +6923,7 @@
           },
           {
             "id": "gym-q3",
-            "prompt": "Où faut-il s’inscrire ?",
+            "prompt": "Où s’inscrire ?",
             "answers": [
               "À l’accueil."
             ],
@@ -6978,7 +6978,7 @@
           },
           {
             "id": "velo-q2",
-            "prompt": "Sur quelle voie le groupe doit-il rester ?",
+            "prompt": "Sur quelle voie est-ce que le groupe doit rester ?",
             "answers": [
               "Sur la piste cyclable."
             ],
@@ -7019,7 +7019,7 @@
         "questions": [
           {
             "id": "natation-q1",
-            "prompt": "Quel jour Lila nage-t-elle ?",
+            "prompt": "Quel jour est-ce que Lila nage ?",
             "answers": [
               "Le lundi."
             ],
@@ -7045,7 +7045,7 @@
           },
           {
             "id": "natation-q2",
-            "prompt": "Comment va-t-elle à la piscine ?",
+            "prompt": "Comment est-ce qu’elle va à la piscine ?",
             "answers": [
               "En bus."
             ],
@@ -7057,7 +7057,7 @@
           },
           {
             "id": "natation-q3",
-            "prompt": "Pourquoi son ami peut-il venir ?",
+            "prompt": "Pourquoi est-ce que son ami peut venir ?",
             "answers": [
               "Il reste des places."
             ],
@@ -7086,7 +7086,7 @@
         "questions": [
           {
             "id": "expo-q1",
-            "prompt": "Combien de tableaux le groupe veut-il montrer ?",
+            "prompt": "Combien de tableaux est-ce que le groupe veut montrer ?",
             "answers": [
               "Dix."
             ],
@@ -7112,7 +7112,7 @@
           },
           {
             "id": "expo-q2",
-            "prompt": "Où le groupe souhaite-t-il exposer ?",
+            "prompt": "Où est-ce que le groupe veut exposer ?",
             "answers": [
               "À la bibliothèque."
             ],
@@ -7124,7 +7124,7 @@
           },
           {
             "id": "expo-q3",
-            "prompt": "Quand peut-il installer les tableaux ?",
+            "prompt": "Quand est-ce qu’il peut installer les tableaux ?",
             "answers": [
               "Le vendredi matin."
             ],
@@ -7153,7 +7153,7 @@
         "questions": [
           {
             "id": "reparation-q1",
-            "prompt": "À qui l’atelier est-il réservé ?",
+            "prompt": "À qui est-ce que l’atelier est réservé ?",
             "answers": [
               "Aux adultes."
             ],
@@ -7191,7 +7191,7 @@
           },
           {
             "id": "reparation-q3",
-            "prompt": "Que faut-il faire pour un gros meuble ?",
+            "prompt": "Qu’est-ce qu’il faut faire pour un gros meuble ?",
             "answers": [
               "Contacter d’abord le responsable."
             ],
@@ -7313,7 +7313,7 @@
           },
           {
             "id": "portrait-q2",
-            "prompt": "À partir de quel âge peut-on participer ?",
+            "prompt": "À partir de quel âge est-ce qu’on peut participer ?",
             "answers": [
               "Douze ans."
             ],
@@ -7325,7 +7325,7 @@
           },
           {
             "id": "portrait-q3",
-            "prompt": "Comment faut-il réserver ?",
+            "prompt": "Comment réserver ?",
             "answers": [
               "Par téléphone."
             ],
@@ -7354,7 +7354,7 @@
         "questions": [
           {
             "id": "sortie-escalade-q1",
-            "prompt": "Pourquoi la sortie est-elle déplacée ?",
+            "prompt": "Pourquoi est-ce que la sortie est déplacée ?",
             "answers": [
               "À cause de la pluie."
             ],
@@ -7380,7 +7380,7 @@
           },
           {
             "id": "sortie-escalade-q2",
-            "prompt": "À quelle heure faut-il venir ?",
+            "prompt": "À quelle heure venir ?",
             "answers": [
               "À neuf heures."
             ],
@@ -7392,7 +7392,7 @@
           },
           {
             "id": "sortie-escalade-q3",
-            "prompt": "Où faut-il aller directement ?",
+            "prompt": "Où aller directement ?",
             "answers": [
               "À la salle du club."
             ],
@@ -7421,7 +7421,7 @@
         "questions": [
           {
             "id": "choix-q1",
-            "prompt": "Quelle activité Mina et Jo choisissent-ils ensemble ?",
+            "prompt": "Quelle activité est-ce que Mina et Jo choisissent ensemble ?",
             "answers": [
               "La danse."
             ],
@@ -7459,7 +7459,7 @@
           },
           {
             "id": "choix-q3",
-            "prompt": "À quelle heure se retrouvent-ils ?",
+            "prompt": "À quelle heure est-ce qu’ils se retrouvent ?",
             "answers": [
               "À 18 h 45."
             ],
@@ -7488,7 +7488,7 @@
         "questions": [
           {
             "id": "plantes-q1",
-            "prompt": "Où le texte propose-t-il de jardiner ?",
+            "prompt": "Où est-ce que le texte propose de jardiner ?",
             "answers": [
               "Sur un balcon."
             ],
@@ -7514,7 +7514,7 @@
           },
           {
             "id": "plantes-q2",
-            "prompt": "Avec combien de pots conseille-t-on de commencer ?",
+            "prompt": "Avec combien de pots est-ce qu’on conseille de commencer ?",
             "answers": [
               "Deux pots."
             ],
@@ -7526,7 +7526,7 @@
           },
           {
             "id": "plantes-q3",
-            "prompt": "Quel jour peut-on emprunter des outils ?",
+            "prompt": "Quel jour est-ce qu’on peut emprunter des outils ?",
             "answers": [
               "Le mercredi."
             ],

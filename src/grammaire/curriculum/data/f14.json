@@ -1562,7 +1562,7 @@
         "answers": [
           "La bibliothèque A a plus de livres que la bibliothèque B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La bibliothèque A a [comparatif] livres que la bibliothèque B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La bibliothèque A a [comparatif] livres que la bibliothèque B.",
         "responseLines": 2,
         "explanation": "La première quantité (120) est supérieure à la seconde (80). Devant un nom, le comparatif comporte de ou d’. Phrase : La bibliothèque A a plus de livres que la bibliothèque B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1579,7 +1579,7 @@
         "answers": [
           "La salle A contient moins de chaises que la salle B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salle A contient [comparatif] chaises que la salle B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salle A contient [comparatif] chaises que la salle B.",
         "responseLines": 2,
         "explanation": "La première quantité (18) est inférieure à la seconde (24). Devant un nom, le comparatif comporte de ou d’. Phrase : La salle A contient moins de chaises que la salle B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1596,7 +1596,7 @@
         "answers": [
           "La gourde A contient autant d’eau que la gourde B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La gourde A contient [comparatif]eau que la gourde B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La gourde A contient [comparatif]eau que la gourde B.",
         "responseLines": 2,
         "explanation": "La première quantité (50) est égale à la seconde (50). Devant un nom, le comparatif comporte de ou d’. Phrase : La gourde A contient autant d’eau que la gourde B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1613,7 +1613,7 @@
         "answers": [
           "Le panier A contient plus de pommes que le panier B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le panier A contient [comparatif] pommes que le panier B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le panier A contient [comparatif] pommes que le panier B.",
         "responseLines": 2,
         "explanation": "La première quantité (8) est supérieure à la seconde (5). Devant un nom, le comparatif comporte de ou d’. Phrase : Le panier A contient plus de pommes que le panier B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1630,7 +1630,7 @@
         "answers": [
           "La cuisine A prépare moins de repas que la cuisine B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La cuisine A prépare [comparatif] repas que la cuisine B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La cuisine A prépare [comparatif] repas que la cuisine B.",
         "responseLines": 2,
         "explanation": "La première quantité (40) est inférieure à la seconde (60). Devant un nom, le comparatif comporte de ou d’. Phrase : La cuisine A prépare moins de repas que la cuisine B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1647,7 +1647,7 @@
         "answers": [
           "Le groupe A accueille autant d’élèves que le groupe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A accueille [comparatif]élèves que le groupe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A accueille [comparatif]élèves que le groupe B.",
         "responseLines": 2,
         "explanation": "La première quantité (12) est égale à la seconde (12). Devant un nom, le comparatif comporte de ou d’. Phrase : Le groupe A accueille autant d’élèves que le groupe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1664,7 +1664,7 @@
         "answers": [
           "J’ai plus de temps libre lundi que mardi."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : J’ai [comparatif] temps libre lundi que mardi.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : J’ai [comparatif] temps libre lundi que mardi.",
         "responseLines": 2,
         "explanation": "La première quantité (90) est supérieure à la seconde (30). Devant un nom, le comparatif comporte de ou d’. Phrase : J’ai plus de temps libre lundi que mardi. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1681,7 +1681,7 @@
         "answers": [
           "La recette A utilise moins de sucre que la recette B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La recette A utilise [comparatif] sucre que la recette B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La recette A utilise [comparatif] sucre que la recette B.",
         "responseLines": 2,
         "explanation": "La première quantité (50) est inférieure à la seconde (80). Devant un nom, le comparatif comporte de ou d’. Phrase : La recette A utilise moins de sucre que la recette B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1698,7 +1698,7 @@
         "answers": [
           "La salade A demande autant d’huile que la salade B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salade A demande [comparatif]huile que la salade B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salade A demande [comparatif]huile que la salade B.",
         "responseLines": 2,
         "explanation": "La première quantité (2) est égale à la seconde (2). Devant un nom, le comparatif comporte de ou d’. Phrase : La salade A demande autant d’huile que la salade B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1715,7 +1715,7 @@
         "answers": [
           "La famille A achète plus de billets que la famille B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La famille A achète [comparatif] billets que la famille B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La famille A achète [comparatif] billets que la famille B.",
         "responseLines": 2,
         "explanation": "La première quantité (6) est supérieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : La famille A achète plus de billets que la famille B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1732,7 +1732,7 @@
         "answers": [
           "Le voyageur A transporte moins de bagages que le voyageur B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le voyageur A transporte [comparatif] bagages que le voyageur B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le voyageur A transporte [comparatif] bagages que le voyageur B.",
         "responseLines": 2,
         "explanation": "La première quantité (1) est inférieure à la seconde (3). Devant un nom, le comparatif comporte de ou d’. Phrase : Le voyageur A transporte moins de bagages que le voyageur B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1749,7 +1749,7 @@
         "answers": [
           "Le personnage A invite autant d’amis que le personnage B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage A invite [comparatif]amis que le personnage B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage A invite [comparatif]amis que le personnage B.",
         "responseLines": 2,
         "explanation": "La première quantité (5) est égale à la seconde (5). Devant un nom, le comparatif comporte de ou d’. Phrase : Le personnage A invite autant d’amis que le personnage B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1766,7 +1766,7 @@
         "answers": [
           "L’album A contient plus de photos que l’album B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’album A contient [comparatif] photos que l’album B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’album A contient [comparatif] photos que l’album B.",
         "responseLines": 2,
         "explanation": "La première quantité (45) est supérieure à la seconde (30). Devant un nom, le comparatif comporte de ou d’. Phrase : L’album A contient plus de photos que l’album B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1783,7 +1783,7 @@
         "answers": [
           "Le personnage reçoit moins de messages lundi que mardi."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage reçoit [comparatif] messages lundi que mardi.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage reçoit [comparatif] messages lundi que mardi.",
         "responseLines": 2,
         "explanation": "La première quantité (3) est inférieure à la seconde (7). Devant un nom, le comparatif comporte de ou d’. Phrase : Le personnage reçoit moins de messages lundi que mardi. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1800,7 +1800,7 @@
         "answers": [
           "Le tiroir A contient autant d’enveloppes que le tiroir B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le tiroir A contient [comparatif]enveloppes que le tiroir B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le tiroir A contient [comparatif]enveloppes que le tiroir B.",
         "responseLines": 2,
         "explanation": "La première quantité (10) est égale à la seconde (10). Devant un nom, le comparatif comporte de ou d’. Phrase : Le tiroir A contient autant d’enveloppes que le tiroir B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1817,7 +1817,7 @@
         "answers": [
           "Le vase A contient plus de fleurs que le vase B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le vase A contient [comparatif] fleurs que le vase B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le vase A contient [comparatif] fleurs que le vase B.",
         "responseLines": 2,
         "explanation": "La première quantité (9) est supérieure à la seconde (6). Devant un nom, le comparatif comporte de ou d’. Phrase : Le vase A contient plus de fleurs que le vase B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1834,7 +1834,7 @@
         "answers": [
           "Le minibus A a moins de places que le minibus B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le minibus A a [comparatif] places que le minibus B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le minibus A a [comparatif] places que le minibus B.",
         "responseLines": 2,
         "explanation": "La première quantité (8) est inférieure à la seconde (12). Devant un nom, le comparatif comporte de ou d’. Phrase : Le minibus A a moins de places que le minibus B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1851,7 +1851,7 @@
         "answers": [
           "Le cours A comprend autant d’heures que le cours B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cours A comprend [comparatif]heures que le cours B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cours A comprend [comparatif]heures que le cours B.",
         "responseLines": 2,
         "explanation": "La première quantité (6) est égale à la seconde (6). Devant un nom, le comparatif comporte de ou d’. Phrase : Le cours A comprend autant d’heures que le cours B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1868,7 +1868,7 @@
         "answers": [
           "Le cahier A contient plus de pages que le cahier B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cahier A contient [comparatif] pages que le cahier B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cahier A contient [comparatif] pages que le cahier B.",
         "responseLines": 2,
         "explanation": "La première quantité (96) est supérieure à la seconde (48). Devant un nom, le comparatif comporte de ou d’. Phrase : Le cahier A contient plus de pages que le cahier B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1885,7 +1885,7 @@
         "answers": [
           "La soupe A contient moins de sel que la soupe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La soupe A contient [comparatif] sel que la soupe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La soupe A contient [comparatif] sel que la soupe B.",
         "responseLines": 2,
         "explanation": "La première quantité (2) est inférieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : La soupe A contient moins de sel que la soupe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1902,7 +1902,7 @@
         "answers": [
           "Le personnage A a autant d’argent que le personnage B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage A a [comparatif]argent que le personnage B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le personnage A a [comparatif]argent que le personnage B.",
         "responseLines": 2,
         "explanation": "La première quantité (20) est égale à la seconde (20). Devant un nom, le comparatif comporte de ou d’. Phrase : Le personnage A a autant d’argent que le personnage B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1919,7 +1919,7 @@
         "answers": [
           "Le magasin A a plus de vélos en réserve que le magasin B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le magasin A a [comparatif] vélos en réserve que le magasin B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le magasin A a [comparatif] vélos en réserve que le magasin B.",
         "responseLines": 2,
         "explanation": "La première quantité (15) est supérieure à la seconde (9). Devant un nom, le comparatif comporte de ou d’. Phrase : Le magasin A a plus de vélos en réserve que le magasin B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1936,7 +1936,7 @@
         "answers": [
           "L’atelier A produit moins de déchets que l’atelier B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’atelier A produit [comparatif] déchets que l’atelier B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’atelier A produit [comparatif] déchets que l’atelier B.",
         "responseLines": 2,
         "explanation": "La première quantité (3) est inférieure à la seconde (8). Devant un nom, le comparatif comporte de ou d’. Phrase : L’atelier A produit moins de déchets que l’atelier B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1953,7 +1953,7 @@
         "answers": [
           "Le refuge A accueille autant d’animaux que le refuge B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le refuge A accueille [comparatif]animaux que le refuge B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le refuge A accueille [comparatif]animaux que le refuge B.",
         "responseLines": 2,
         "explanation": "La première quantité (14) est égale à la seconde (14). Devant un nom, le comparatif comporte de ou d’. Phrase : Le refuge A accueille autant d’animaux que le refuge B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1970,7 +1970,7 @@
         "answers": [
           "Le jardin A contient plus d’arbres que le jardin B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le jardin A contient [comparatif]arbres que le jardin B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le jardin A contient [comparatif]arbres que le jardin B.",
         "responseLines": 2,
         "explanation": "La première quantité (7) est supérieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : Le jardin A contient plus d’arbres que le jardin B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -1987,7 +1987,7 @@
         "answers": [
           "La boîte A contient moins de riz que la boîte B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La boîte A contient [comparatif] riz que la boîte B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La boîte A contient [comparatif] riz que la boîte B.",
         "responseLines": 2,
         "explanation": "La première quantité (250) est inférieure à la seconde (500). Devant un nom, le comparatif comporte de ou d’. Phrase : La boîte A contient moins de riz que la boîte B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -2004,7 +2004,7 @@
         "answers": [
           "Le trousseau A porte autant de clés que le trousseau B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le trousseau A porte [comparatif] clés que le trousseau B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le trousseau A porte [comparatif] clés que le trousseau B.",
         "responseLines": 2,
         "explanation": "La première quantité (3) est égale à la seconde (3). Devant un nom, le comparatif comporte de ou d’. Phrase : Le trousseau A porte autant de clés que le trousseau B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -2021,7 +2021,7 @@
         "answers": [
           "L’équipe A propose plus d’idées que l’équipe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’équipe A propose [comparatif]idées que l’équipe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’équipe A propose [comparatif]idées que l’équipe B.",
         "responseLines": 2,
         "explanation": "La première quantité (6) est supérieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : L’équipe A propose plus d’idées que l’équipe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -2038,7 +2038,7 @@
         "answers": [
           "La copie A contient moins d’erreurs que la copie B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La copie A contient [comparatif]erreurs que la copie B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La copie A contient [comparatif]erreurs que la copie B.",
         "responseLines": 2,
         "explanation": "La première quantité (2) est inférieure à la seconde (5). Devant un nom, le comparatif comporte de ou d’. Phrase : La copie A contient moins d’erreurs que la copie B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -2055,7 +2055,7 @@
         "answers": [
           "Le pain A demande autant de farine que le pain B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le pain A demande [comparatif] farine que le pain B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le pain A demande [comparatif] farine que le pain B.",
         "responseLines": 2,
         "explanation": "La première quantité (300) est égale à la seconde (300). Devant un nom, le comparatif comporte de ou d’. Phrase : Le pain A demande autant de farine que le pain B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -2438,7 +2438,7 @@
           "La bibliothèque A a plus de livres que la bibliothèque B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La bibliothèque A a [comparatif] livres que la bibliothèque B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La bibliothèque A a [comparatif] livres que la bibliothèque B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2470,7 +2470,7 @@
           "La salle A contient moins de chaises que la salle B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La salle A contient [comparatif] chaises que la salle B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La salle A contient [comparatif] chaises que la salle B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2502,7 +2502,7 @@
           "La gourde A contient autant d’eau que la gourde B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La gourde A contient [comparatif]eau que la gourde B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La gourde A contient [comparatif]eau que la gourde B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2534,7 +2534,7 @@
           "Le panier A contient plus de pommes que le panier B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le panier A contient [comparatif] pommes que le panier B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le panier A contient [comparatif] pommes que le panier B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2566,7 +2566,7 @@
           "La cuisine A prépare moins de repas que la cuisine B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La cuisine A prépare [comparatif] repas que la cuisine B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La cuisine A prépare [comparatif] repas que la cuisine B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2598,7 +2598,7 @@
           "Le groupe A accueille autant d’élèves que le groupe B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le groupe A accueille [comparatif]élèves que le groupe B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le groupe A accueille [comparatif]élèves que le groupe B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2630,7 +2630,7 @@
           "J’ai plus de temps libre lundi que mardi."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : J’ai [comparatif] temps libre lundi que mardi.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : J’ai [comparatif] temps libre lundi que mardi.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2662,7 +2662,7 @@
           "La recette A utilise moins de sucre que la recette B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La recette A utilise [comparatif] sucre que la recette B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La recette A utilise [comparatif] sucre que la recette B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2694,7 +2694,7 @@
           "La salade A demande autant d’huile que la salade B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La salade A demande [comparatif]huile que la salade B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La salade A demande [comparatif]huile que la salade B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2726,7 +2726,7 @@
           "La famille A achète plus de billets que la famille B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La famille A achète [comparatif] billets que la famille B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La famille A achète [comparatif] billets que la famille B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2758,7 +2758,7 @@
           "Le voyageur A transporte moins de bagages que le voyageur B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le voyageur A transporte [comparatif] bagages que le voyageur B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le voyageur A transporte [comparatif] bagages que le voyageur B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2790,7 +2790,7 @@
           "Le personnage A invite autant d’amis que le personnage B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage A invite [comparatif]amis que le personnage B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage A invite [comparatif]amis que le personnage B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2822,7 +2822,7 @@
           "L’album A contient plus de photos que l’album B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’album A contient [comparatif] photos que l’album B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’album A contient [comparatif] photos que l’album B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2854,7 +2854,7 @@
           "Le personnage reçoit moins de messages lundi que mardi."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage reçoit [comparatif] messages lundi que mardi.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage reçoit [comparatif] messages lundi que mardi.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2886,7 +2886,7 @@
           "Le tiroir A contient autant d’enveloppes que le tiroir B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le tiroir A contient [comparatif]enveloppes que le tiroir B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le tiroir A contient [comparatif]enveloppes que le tiroir B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2918,7 +2918,7 @@
           "Le vase A contient plus de fleurs que le vase B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le vase A contient [comparatif] fleurs que le vase B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le vase A contient [comparatif] fleurs que le vase B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2950,7 +2950,7 @@
           "Le minibus A a moins de places que le minibus B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le minibus A a [comparatif] places que le minibus B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le minibus A a [comparatif] places que le minibus B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -2982,7 +2982,7 @@
           "Le cours A comprend autant d’heures que le cours B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le cours A comprend [comparatif]heures que le cours B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le cours A comprend [comparatif]heures que le cours B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3014,7 +3014,7 @@
           "Le cahier A contient plus de pages que le cahier B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le cahier A contient [comparatif] pages que le cahier B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le cahier A contient [comparatif] pages que le cahier B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3046,7 +3046,7 @@
           "La soupe A contient moins de sel que la soupe B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La soupe A contient [comparatif] sel que la soupe B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La soupe A contient [comparatif] sel que la soupe B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3078,7 +3078,7 @@
           "Le personnage A a autant d’argent que le personnage B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage A a [comparatif]argent que le personnage B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le personnage A a [comparatif]argent que le personnage B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3110,7 +3110,7 @@
           "Le magasin A a plus de vélos en réserve que le magasin B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le magasin A a [comparatif] vélos en réserve que le magasin B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le magasin A a [comparatif] vélos en réserve que le magasin B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3142,7 +3142,7 @@
           "L’atelier A produit moins de déchets que l’atelier B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’atelier A produit [comparatif] déchets que l’atelier B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’atelier A produit [comparatif] déchets que l’atelier B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3174,7 +3174,7 @@
           "Le refuge A accueille autant d’animaux que le refuge B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le refuge A accueille [comparatif]animaux que le refuge B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le refuge A accueille [comparatif]animaux que le refuge B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3206,7 +3206,7 @@
           "Le jardin A contient plus d’arbres que le jardin B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le jardin A contient [comparatif]arbres que le jardin B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le jardin A contient [comparatif]arbres que le jardin B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3238,7 +3238,7 @@
           "La boîte A contient moins de riz que la boîte B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La boîte A contient [comparatif] riz que la boîte B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La boîte A contient [comparatif] riz que la boîte B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3270,7 +3270,7 @@
           "Le trousseau A porte autant de clés que le trousseau B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le trousseau A porte [comparatif] clés que le trousseau B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le trousseau A porte [comparatif] clés que le trousseau B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3302,7 +3302,7 @@
           "L’équipe A propose plus d’idées que l’équipe B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’équipe A propose [comparatif]idées que l’équipe B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : L’équipe A propose [comparatif]idées que l’équipe B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3334,7 +3334,7 @@
           "La copie A contient moins d’erreurs que la copie B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : La copie A contient [comparatif]erreurs que la copie B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : La copie A contient [comparatif]erreurs que la copie B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -3366,7 +3366,7 @@
           "Le pain A demande autant de farine que le pain B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le pain A demande [comparatif] farine que le pain B.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en conservant les éléments dans l’ordre : Le pain A demande [comparatif] farine que le pain B.",
         "writeLines": 3,
         "rubric": [
           {
@@ -5589,7 +5589,7 @@
         "answers": [
           "Le groupe A a plus de verres que le groupe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A a [comparatif] verres que le groupe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A a [comparatif] verres que le groupe B.",
         "responseLines": 2,
         "explanation": "La première quantité (35) est supérieure à la seconde (20). Devant un nom, le comparatif comporte de ou d’. Phrase : Le groupe A a plus de verres que le groupe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5606,7 +5606,7 @@
         "answers": [
           "Le sac A contient moins de riz que le sac B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le sac A contient [comparatif] riz que le sac B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le sac A contient [comparatif] riz que le sac B.",
         "responseLines": 2,
         "explanation": "La première quantité (2) est inférieure à la seconde (5). Devant un nom, le comparatif comporte de ou d’. Phrase : Le sac A contient moins de riz que le sac B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5623,7 +5623,7 @@
         "answers": [
           "Le point A distribue autant d’eau par heure que le point B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le point A distribue [comparatif]eau par heure que le point B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le point A distribue [comparatif]eau par heure que le point B.",
         "responseLines": 2,
         "explanation": "La première quantité (20) est égale à la seconde (20). Devant un nom, le comparatif comporte de ou d’. Phrase : Le point A distribue autant d’eau par heure que le point B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5640,7 +5640,7 @@
         "answers": [
           "La salle A contient plus de chaises que la salle B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salle A contient [comparatif] chaises que la salle B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La salle A contient [comparatif] chaises que la salle B.",
         "responseLines": 2,
         "explanation": "La première quantité (40) est supérieure à la seconde (25). Devant un nom, le comparatif comporte de ou d’. Phrase : La salle A contient plus de chaises que la salle B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5657,7 +5657,7 @@
         "answers": [
           "Le trajet A comporte moins de correspondances que le trajet B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le trajet A comporte [comparatif] correspondances que le trajet B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le trajet A comporte [comparatif] correspondances que le trajet B.",
         "responseLines": 2,
         "explanation": "La première quantité (1) est inférieure à la seconde (2). Devant un nom, le comparatif comporte de ou d’. Phrase : Le trajet A comporte moins de correspondances que le trajet B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5674,7 +5674,7 @@
         "answers": [
           "L’atelier A possède autant d’outils que l’atelier B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’atelier A possède [comparatif]outils que l’atelier B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’atelier A possède [comparatif]outils que l’atelier B.",
         "responseLines": 2,
         "explanation": "La première quantité (8) est égale à la seconde (8). Devant un nom, le comparatif comporte de ou d’. Phrase : L’atelier A possède autant d’outils que l’atelier B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5691,7 +5691,7 @@
         "answers": [
           "Le procédé A produit moins de déchets que le procédé B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le procédé A produit [comparatif] déchets que le procédé B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le procédé A produit [comparatif] déchets que le procédé B.",
         "responseLines": 2,
         "explanation": "La première quantité (4) est inférieure à la seconde (9). Devant un nom, le comparatif comporte de ou d’. Phrase : Le procédé A produit moins de déchets que le procédé B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5708,7 +5708,7 @@
         "answers": [
           "L’offre A comprend plus de nuits que l’offre B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’offre A comprend [comparatif] nuits que l’offre B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’offre A comprend [comparatif] nuits que l’offre B.",
         "responseLines": 2,
         "explanation": "La première quantité (3) est supérieure à la seconde (2). Devant un nom, le comparatif comporte de ou d’. Phrase : L’offre A comprend plus de nuits que l’offre B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5725,7 +5725,7 @@
         "answers": [
           "Le cours A comprend autant d’heures que le cours B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cours A comprend [comparatif]heures que le cours B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le cours A comprend [comparatif]heures que le cours B.",
         "responseLines": 2,
         "explanation": "La première quantité (12) est égale à la seconde (12). Devant un nom, le comparatif comporte de ou d’. Phrase : Le cours A comprend autant d’heures que le cours B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5742,7 +5742,7 @@
         "answers": [
           "La parcelle A porte moins d’arbres que la parcelle B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La parcelle A porte [comparatif]arbres que la parcelle B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La parcelle A porte [comparatif]arbres que la parcelle B.",
         "responseLines": 2,
         "explanation": "La première quantité (18) est inférieure à la seconde (25). Devant un nom, le comparatif comporte de ou d’. Phrase : La parcelle A porte moins d’arbres que la parcelle B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5759,7 +5759,7 @@
         "answers": [
           "Le livre A compte plus de pages que le livre B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le livre A compte [comparatif] pages que le livre B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le livre A compte [comparatif] pages que le livre B.",
         "responseLines": 2,
         "explanation": "La première quantité (160) est supérieure à la seconde (100). Devant un nom, le comparatif comporte de ou d’. Phrase : Le livre A compte plus de pages que le livre B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5776,7 +5776,7 @@
         "answers": [
           "Le bureau A possède autant d’enveloppes que le bureau B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le bureau A possède [comparatif]enveloppes que le bureau B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le bureau A possède [comparatif]enveloppes que le bureau B.",
         "responseLines": 2,
         "explanation": "La première quantité (50) est égale à la seconde (50). Devant un nom, le comparatif comporte de ou d’. Phrase : Le bureau A possède autant d’enveloppes que le bureau B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5793,7 +5793,7 @@
         "answers": [
           "Le repas A contient plus de légumes que le repas B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le repas A contient [comparatif] légumes que le repas B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le repas A contient [comparatif] légumes que le repas B.",
         "responseLines": 2,
         "explanation": "La première quantité (200) est supérieure à la seconde (100). Devant un nom, le comparatif comporte de ou d’. Phrase : Le repas A contient plus de légumes que le repas B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5810,7 +5810,7 @@
         "answers": [
           "La recette A demande moins d’œufs que la recette B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La recette A demande [comparatif]œufs que la recette B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La recette A demande [comparatif]œufs que la recette B.",
         "responseLines": 2,
         "explanation": "La première quantité (2) est inférieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : La recette A demande moins d’œufs que la recette B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5827,7 +5827,7 @@
         "answers": [
           "L’équipe A compte autant de participants que l’équipe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’équipe A compte [comparatif] participants que l’équipe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’équipe A compte [comparatif] participants que l’équipe B.",
         "responseLines": 2,
         "explanation": "La première quantité (6) est égale à la seconde (6). Devant un nom, le comparatif comporte de ou d’. Phrase : L’équipe A compte autant de participants que l’équipe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5844,7 +5844,7 @@
         "answers": [
           "Le logement A contient plus de meubles que le logement B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le logement A contient [comparatif] meubles que le logement B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le logement A contient [comparatif] meubles que le logement B.",
         "responseLines": 2,
         "explanation": "La première quantité (7) est supérieure à la seconde (4). Devant un nom, le comparatif comporte de ou d’. Phrase : Le logement A contient plus de meubles que le logement B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5861,7 +5861,7 @@
         "answers": [
           "L’option A utilise moins de feuilles que l’option B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’option A utilise [comparatif] feuilles que l’option B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’option A utilise [comparatif] feuilles que l’option B.",
         "responseLines": 2,
         "explanation": "La première quantité (20) est inférieure à la seconde (35). Devant un nom, le comparatif comporte de ou d’. Phrase : L’option A utilise moins de feuilles que l’option B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5878,7 +5878,7 @@
         "answers": [
           "Le dépôt A conserve autant de dossiers que le dépôt B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le dépôt A conserve [comparatif] dossiers que le dépôt B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le dépôt A conserve [comparatif] dossiers que le dépôt B.",
         "responseLines": 2,
         "explanation": "La première quantité (60) est égale à la seconde (60). Devant un nom, le comparatif comporte de ou d’. Phrase : Le dépôt A conserve autant de dossiers que le dépôt B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5895,7 +5895,7 @@
         "answers": [
           "Le lot A comprend plus de billets que le lot B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le lot A comprend [comparatif] billets que le lot B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le lot A comprend [comparatif] billets que le lot B.",
         "responseLines": 2,
         "explanation": "La première quantité (15) est supérieure à la seconde (10). Devant un nom, le comparatif comporte de ou d’. Phrase : Le lot A comprend plus de billets que le lot B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5912,7 +5912,7 @@
         "answers": [
           "Le groupe A a moins d’argent avant le transport que le groupe B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A a [comparatif]argent avant le transport que le groupe B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le groupe A a [comparatif]argent avant le transport que le groupe B.",
         "responseLines": 2,
         "explanation": "La première quantité (80) est inférieure à la seconde (100). Devant un nom, le comparatif comporte de ou d’. Phrase : Le groupe A a moins d’argent avant le transport que le groupe B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5929,7 +5929,7 @@
         "answers": [
           "A a autant de temps disponible avant le trajet que B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : A a [comparatif] temps disponible avant le trajet que B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : A a [comparatif] temps disponible avant le trajet que B.",
         "responseLines": 2,
         "explanation": "La première quantité (45) est égale à la seconde (45). Devant un nom, le comparatif comporte de ou d’. Phrase : A a autant de temps disponible avant le trajet que B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5946,7 +5946,7 @@
         "answers": [
           "La formation A propose moins d’exercices que la formation B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : La formation A propose [comparatif]exercices que la formation B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : La formation A propose [comparatif]exercices que la formation B.",
         "responseLines": 2,
         "explanation": "La première quantité (18) est inférieure à la seconde (25). Devant un nom, le comparatif comporte de ou d’. Phrase : La formation A propose moins d’exercices que la formation B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5963,7 +5963,7 @@
         "answers": [
           "Le système A produit moins d’erreurs que le système B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le système A produit [comparatif]erreurs que le système B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le système A produit [comparatif]erreurs que le système B.",
         "responseLines": 2,
         "explanation": "La première quantité (3) est inférieure à la seconde (8). Devant un nom, le comparatif comporte de ou d’. Phrase : Le système A produit moins d’erreurs que le système B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5980,7 +5980,7 @@
         "answers": [
           "Le véhicule A peut transporter autant de colis que le véhicule B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le véhicule A peut transporter [comparatif] colis que le véhicule B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : Le véhicule A peut transporter [comparatif] colis que le véhicule B.",
         "responseLines": 2,
         "explanation": "La première quantité (20) est égale à la seconde (20). Devant un nom, le comparatif comporte de ou d’. Phrase : Le véhicule A peut transporter autant de colis que le véhicule B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -5997,7 +5997,7 @@
         "answers": [
           "L’association A a plus d’appareils utilisables que l’association B."
         ],
-        "directive": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’association A a [comparatif]appareils utilisables que l’association B.",
+        "directive": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Écrivez une phrase complète en comparant les éléments dans cet ordre : L’association A a [comparatif]appareils utilisables que l’association B.",
         "responseLines": 2,
         "explanation": "La première quantité (14) est supérieure à la seconde (9). Devant un nom, le comparatif comporte de ou d’. Phrase : L’association A a plus d’appareils utilisables que l’association B. Les phrases équivalentes conservant les faits et l’ordre des éléments sont recevables."
       },
@@ -6465,7 +6465,7 @@
           "Le groupe A a plus de verres que le groupe B.\nJe prends le stock A : il suffit pour les trente personnes, contrairement au stock B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6501,7 +6501,7 @@
           "Le sac A contient moins de riz que le sac B.\nJe prends A : il contient moins de riz mais respecte le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6537,7 +6537,7 @@
           "Le point A distribue autant d’eau par heure que le point B.\nJe choisis A : le débit est identique et le point est plus proche."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6573,7 +6573,7 @@
           "La salle A contient plus de chaises que la salle B.\nJe réserve B : elle est disponible samedi et ses vingt-cinq chaises suffisent."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6609,7 +6609,7 @@
           "Le trajet A comporte moins de correspondances que le trajet B.\nJe choisis B pour respecter le délai, même si le trajet comporte plus de correspondances."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6645,7 +6645,7 @@
           "L’atelier A possède autant d’outils que l’atelier B.\nJe vais à B : le nombre d’outils est identique et l’atelier est encore ouvert."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6681,7 +6681,7 @@
           "Le procédé A produit moins de déchets que le procédé B.\nJe choisis A : il réduit les déchets et respecte le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6717,7 +6717,7 @@
           "L’offre A comprend plus de nuits que l’offre B.\nJe choisis A : elle couvre les trois nuits dans le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6753,7 +6753,7 @@
           "Le cours A comprend autant d’heures que le cours B.\nJe choisis A : le volume est identique et l’horaire convient."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6789,7 +6789,7 @@
           "La parcelle A porte moins d’arbres que la parcelle B.\nJe choisis A : il y a moins d’arbres, mais l’eau est disponible sur place."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6825,7 +6825,7 @@
           "Le livre A compte plus de pages que le livre B.\nJe prends A : son lexique répond au besoin et il reste sous la limite de pages."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6861,7 +6861,7 @@
           "Le bureau A possède autant d’enveloppes que le bureau B.\nJe vais à A : le stock est identique et le bureau ouvre assez tôt."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6897,7 +6897,7 @@
           "Le repas A contient plus de légumes que le repas B.\nJe choisis A : il contient davantage de légumes tout en respectant le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6933,7 +6933,7 @@
           "La recette A demande moins d’œufs que la recette B.\nJe prépare A : les trois œufs disponibles suffisent et le temps convient."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -6969,7 +6969,7 @@
           "L’équipe A compte autant de participants que l’équipe B.\nJe rejoins A : l’effectif est identique et le départ précède le transport."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7005,7 +7005,7 @@
           "Le logement A contient plus de meubles que le logement B.\nJe retiens B : il est moins meublé mais respecte le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7041,7 +7041,7 @@
           "L’option A utilise moins de feuilles que l’option B.\nJe choisis A pour économiser le papier à prix égal."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7077,7 +7077,7 @@
           "Le dépôt A conserve autant de dossiers que le dépôt B.\nJe choisis A : il conserve le même nombre de dossiers et permet la consultation à distance."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7113,7 +7113,7 @@
           "Le lot A comprend plus de billets que le lot B.\nJe prends A : les billets suffisent pour le groupe et le prix respecte le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7149,7 +7149,7 @@
           "Le groupe A a moins d’argent avant le transport que le groupe B.\nA peut payer l’activité ; après le transport, il ne reste que soixante-dix francs à B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7185,7 +7185,7 @@
           "A a autant de temps disponible avant le trajet que B.\nA peut faire le dossier : après le trajet, il reste trente-cinq minutes, contre vingt-cinq pour B."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7221,7 +7221,7 @@
           "La formation A propose moins d’exercices que la formation B.\nJe choisis A : il y a moins d’exercices mais les corrections répondent au besoin."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7257,7 +7257,7 @@
           "Le système A produit moins d’erreurs que le système B.\nJe choisis A : il produit moins d’erreurs et reste dans le budget."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7293,7 +7293,7 @@
           "Le véhicule A peut transporter autant de colis que le véhicule B.\nJe prends A : la capacité est identique et l’accès est possible."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {
@@ -7329,7 +7329,7 @@
           "L’association A a plus d’appareils utilisables que l’association B.\nJe m’adresse à A : elle peut fournir les douze appareils nécessaires."
         ],
         "mode": "written",
-        "task": "Comparez les quantités avec un nom : employez plus de, moins de ou autant de, avec l’élision si nécessaire. Choisissez une solution conforme aux conditions et justifiez ce choix.",
+        "task": "Comparez les quantités avec un nom : utilisez plus de, moins de ou autant de, avec l’élision si besoin. Choisissez une solution conforme aux conditions et justifiez ce choix.",
         "writeLines": 6,
         "rubric": [
           {

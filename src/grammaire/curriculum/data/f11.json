@@ -4066,7 +4066,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Donnez la consigne dans le rôle indiqué puis répondez à votre partenaire."
+      "open-oral": "Donnez la consigne dans le rôle indiqué.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -4083,7 +4083,7 @@
           "Ferme la porte de la classe.\nPour mieux entendre dans la classe."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec fermer. Partenaire : « Pourquoi fermer la porte ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec fermer. Partenaire : « Pourquoi fermer la porte ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4115,7 +4115,7 @@
           "Écoutez la consigne avant de commencer.\nCommencer l’exercice selon la consigne."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec écouter. Partenaire : « Que faire ensuite ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec écouter. Partenaire : « Que faire ensuite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4147,7 +4147,7 @@
           "Parlons français pendant le jeu.\nAvec les autres membres du groupe."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec parler. Partenaire : « Avec qui parler ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec parler. Partenaire : « Avec qui parler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4179,7 +4179,7 @@
           "Ouvre ton livre à la page dix.\nLa page dix."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec ouvrir. Partenaire : « Quelle page regarder ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec ouvrir. Partenaire : « Quelle page regarder ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4211,7 +4211,7 @@
           "Lisez la première phrase à voix haute.\nÀ voix haute."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec lire. Partenaire : « Comment lire ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec lire. Partenaire : « Comment lire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4243,7 +4243,7 @@
           "Écris ce mot dans ton cahier.\nDans ton cahier."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec écrire. Partenaire : « Où écrire le mot ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec écrire. Partenaire : « Où écrire le mot ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4275,7 +4275,7 @@
           "Regardez l’image au tableau.\nL’image au tableau."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec regarder. Partenaire : « Que regarder ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec regarder. Partenaire : « Que regarder ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4307,7 +4307,7 @@
           "Souligne la date dans le texte.\nLa date."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec souligner. Partenaire : « Quelle information repérer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec souligner. Partenaire : « Quelle information repérer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4339,7 +4339,7 @@
           "Répondez aux deux questions sous le texte.\nDeux questions."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec répondre. Partenaire : « Combien de questions ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec répondre. Partenaire : « Combien de questions ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4371,7 +4371,7 @@
           "Travaillons par deux pour comparer les réponses.\nPour comparer les réponses."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec travailler. Partenaire : « Pourquoi travailler à deux ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec travailler. Partenaire : « Pourquoi travailler à deux ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4403,7 +4403,7 @@
           "Prends ton stylo bleu.\nIl est bleu."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec prendre. Partenaire : « De quelle couleur est le stylo ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec prendre. Partenaire : « De quelle couleur est le stylo ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4435,7 +4435,7 @@
           "Apportez vos documents demain.\nDemain."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec apporter. Partenaire : « Quand apporter les documents ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec apporter. Partenaire : « Quand apporter les documents ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4467,7 +4467,7 @@
           "Pose ton sac sous la table.\nSous la table."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec poser. Partenaire : « Où poser le sac ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec poser. Partenaire : « Où poser le sac ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4499,7 +4499,7 @@
           "Choisissez une place près de la table.\nPrès de la table."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec choisir. Partenaire : « Près de quoi s’installer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec choisir. Partenaire : « Près de quoi s’installer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4531,7 +4531,7 @@
           "Faisons une pause de cinq minutes.\nCinq minutes."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec faire. Partenaire : « Combien de temps dure la pause ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec faire. Partenaire : « Combien de temps dure la pause ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4563,7 +4563,7 @@
           "Remplis ta bouteille avant de partir.\nAvant le départ."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec remplir. Partenaire : « Quand remplir la bouteille ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec remplir. Partenaire : « Quand remplir la bouteille ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4595,7 +4595,7 @@
           "Attendez le groupe devant l’entrée.\nDevant l’entrée."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec attendre. Partenaire : « Où attendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec attendre. Partenaire : « Où attendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4627,7 +4627,7 @@
           "Regarde l’heure de départ sur le panneau.\nL’heure de départ du bus."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec regarder. Partenaire : « Quelle heure faut-il chercher ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec regarder. Partenaire : « Quelle heure faut-il chercher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4659,7 +4659,7 @@
           "Suivons les flèches bleues jusqu’à la salle.\nElles sont bleues."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec suivre. Partenaire : « De quelle couleur sont les flèches ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec suivre. Partenaire : « De quelle couleur sont les flèches ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4691,7 +4691,7 @@
           "Tournez à droite après la banque.\nAprès la banque."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec tourner. Partenaire : « À quel endroit tourner ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec tourner. Partenaire : « À quel endroit tourner ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4723,7 +4723,7 @@
           "Descends la marche doucement.\nDoucement."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec descendre. Partenaire : « Comment descendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec descendre. Partenaire : « Comment descendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4755,7 +4755,7 @@
           "Passez par la porte près de l’accueil.\nLa porte près de l’accueil."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec passer. Partenaire : « Quelle porte utiliser ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec passer. Partenaire : « Quelle porte utiliser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4787,7 +4787,7 @@
           "Rentrons avant la pluie.\nPour revenir avant la pluie."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec rentrer. Partenaire : « Pourquoi rentrer maintenant ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec rentrer. Partenaire : « Pourquoi rentrer maintenant ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4819,7 +4819,7 @@
           "Lave les tomates avant de les couper.\nLaver les tomates."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec laver. Partenaire : « Que faire avant de couper ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec laver. Partenaire : « Que faire avant de couper ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4851,7 +4851,7 @@
           "Ajoutez deux cuillères d’eau.\nDeux cuillères d’eau."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec ajouter. Partenaire : « Quelle quantité ajouter ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec ajouter. Partenaire : « Quelle quantité ajouter ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4883,7 +4883,7 @@
           "Mélange les ingrédients lentement.\nLentement."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec mélanger. Partenaire : « Comment mélanger ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec mélanger. Partenaire : « Comment mélanger ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4915,7 +4915,7 @@
           "Préparons la table pour le repas.\nPour le repas commun."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec préparer. Partenaire : « Pour quelle activité ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec préparer. Partenaire : « Pour quelle activité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4947,7 +4947,7 @@
           "Posez les assiettes sur la grande table.\nSur la grande table."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec poser. Partenaire : « Sur quelle table ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec poser. Partenaire : « Sur quelle table ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4979,7 +4979,7 @@
           "Range les livres sur l’étagère.\nSur l’étagère."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec ranger. Partenaire : « Où ranger les livres ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec ranger. Partenaire : « Où ranger les livres ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5011,7 +5011,7 @@
           "Séparez les feuilles des cartons.\nLes feuilles et les cartons."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec séparer. Partenaire : « Quels matériaux séparer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec séparer. Partenaire : « Quels matériaux séparer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5043,7 +5043,7 @@
           "Nettoyons la table après l’activité.\nAprès l’activité de peinture."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec nettoyer. Partenaire : « Quand nettoyer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec nettoyer. Partenaire : « Quand nettoyer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5075,7 +5075,7 @@
           "Regarde vers l’appareil pour la photo.\nPour la photo de groupe."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec regarder. Partenaire : « Pour quoi faire ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec regarder. Partenaire : « Pour quoi faire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5107,7 +5107,7 @@
           "Baissez le volume de la musique.\nPour entendre l’annonce."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec baisser. Partenaire : « Pourquoi baisser le volume ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec baisser. Partenaire : « Pourquoi baisser le volume ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5139,7 +5139,7 @@
           "Envoie un message au groupe avant de partir.\nAvant de partir."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec envoyer. Partenaire : « Quand envoyer le message ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec envoyer. Partenaire : « Quand envoyer le message ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5171,7 +5171,7 @@
           "Notez l’adresse de la salle.\nCelle de la salle du rendez-vous."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec noter. Partenaire : « Quelle adresse noter ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec noter. Partenaire : « Quelle adresse noter ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5203,7 +5203,7 @@
           "Appelle l’accueil pour vérifier l’horaire.\nPour vérifier l’horaire."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec appeler. Partenaire : « Pourquoi appeler ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec appeler. Partenaire : « Pourquoi appeler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5235,7 +5235,7 @@
           "Enregistrez votre fichier avant de fermer le programme.\nAvant de fermer le programme."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec enregistrer. Partenaire : « Quand enregistrer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec enregistrer. Partenaire : « Quand enregistrer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5267,7 +5267,7 @@
           "Choisissons un nom clair pour le fichier.\nPour retrouver le fichier plus facilement."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec choisir. Partenaire : « Pourquoi un nom clair ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec choisir. Partenaire : « Pourquoi un nom clair ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5299,7 +5299,7 @@
           "Coupe la feuille en deux.\nEn deux parties."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec couper. Partenaire : « En combien de parties ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec couper. Partenaire : « En combien de parties ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5331,7 +5331,7 @@
           "Tracez un trait avec la règle.\nUne règle."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec tracer. Partenaire : « Quel outil utiliser ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec tracer. Partenaire : « Quel outil utiliser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5363,7 +5363,7 @@
           "Dessine un cercle sous le titre.\nSous le titre."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec dessiner. Partenaire : « Où placer le cercle ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec dessiner. Partenaire : « Où placer le cercle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5395,7 +5395,7 @@
           "Distribuez une carte à chaque joueur.\nUne carte."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec distribuer. Partenaire : « Combien de cartes par joueur ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec distribuer. Partenaire : « Combien de cartes par joueur ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5427,7 +5427,7 @@
           "Attends ton tour pour jouer.\nQuand c’est ton tour."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec attendre. Partenaire : « Quand jouer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec attendre. Partenaire : « Quand jouer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5459,7 +5459,7 @@
           "Vérifions nos réponses avec le corrigé.\nLe corrigé."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec vérifier. Partenaire : « Quel document utiliser ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec vérifier. Partenaire : « Quel document utiliser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5491,7 +5491,7 @@
           "Arrivez dix minutes avant la visite.\nDix minutes avant la visite."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec arriver. Partenaire : « Combien de minutes avant ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec arriver. Partenaire : « Combien de minutes avant ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5523,7 +5523,7 @@
           "Viens près de notre table.\nPrès de la table."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec venir. Partenaire : « Où rejoindre le groupe ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec venir. Partenaire : « Où rejoindre le groupe ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5555,7 +5555,7 @@
           "Soyez calmes pendant l’explication.\nPendant l’explication."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec être. Partenaire : « Pendant quel moment ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec être. Partenaire : « Pendant quel moment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5587,7 +5587,7 @@
           "Aie un peu de patience.\nLe programme est en train de s’ouvrir."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec avoir. Partenaire : « Pourquoi attendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec avoir. Partenaire : « Pourquoi attendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5619,7 +5619,7 @@
           "Finissez la dernière phrase avant la pause.\nLa dernière phrase."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec finir. Partenaire : « Que faut-il terminer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec finir. Partenaire : « Que faut-il terminer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5651,7 +5651,7 @@
           "Commençons le jeu maintenant.\nToutes les cartes ont été distribuées."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec commencer. Partenaire : « Pourquoi peut-on commencer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec commencer. Partenaire : « Pourquoi peut-on commencer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9770,7 +9770,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Donnez la consigne dans le rôle indiqué puis répondez à votre partenaire."
+      "open-oral": "Donnez la consigne dans le rôle indiqué.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -9787,7 +9787,7 @@
           "Donne-le-moi avant le cours.\nAvant le cours."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec donner. Partenaire : « Quand faut-il donner la fiche ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec donner. Partenaire : « Quand faut-il donner la fiche ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9819,7 +9819,7 @@
           "Montrez-la-nous maintenant.\nNotre groupe."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec montrer. Partenaire : « Qui veut voir la photo ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec montrer. Partenaire : « Qui veut voir la photo ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9851,7 +9851,7 @@
           "Prends-en deux pour la sortie.\nDeux pommes."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec prendre. Partenaire : « Combien de pommes prendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec prendre. Partenaire : « Combien de pommes prendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9883,7 +9883,7 @@
           "Manges-en un peu avant de choisir.\nPour choisir ensuite."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec manger. Partenaire : « Pourquoi en goûter un peu ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec manger. Partenaire : « Pourquoi en goûter un peu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9915,7 +9915,7 @@
           "Vas-y cet après-midi.\nCet après-midi."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec aller. Partenaire : « Quand aller au bureau ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec aller. Partenaire : « Quand aller au bureau ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9947,7 +9947,7 @@
           "Pensez-y avant de choisir un trajet.\nAvant le choix du trajet."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec penser. Partenaire : « Avant quelle décision ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec penser. Partenaire : « Avant quelle décision ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -9979,7 +9979,7 @@
           "Parles-en à la réunion.\nÀ la réunion."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec parler. Partenaire : « À quel moment parler du projet ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec parler. Partenaire : « À quel moment parler du projet ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10011,7 +10011,7 @@
           "Offre-lui cette place libre.\nLa place qui est libre."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec offrir. Partenaire : « Quelle place proposer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec offrir. Partenaire : « Quelle place proposer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10043,7 +10043,7 @@
           "Ouvrez-le avant de répondre.\nLire le message puis répondre."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec ouvrir. Partenaire : « Que faire après l’ouverture ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec ouvrir. Partenaire : « Que faire après l’ouverture ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10075,7 +10075,7 @@
           "Allez-y avant neuf heures.\nAvant neuf heures."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec aller. Partenaire : « À quelle limite horaire ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec aller. Partenaire : « À quelle limite horaire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10107,7 +10107,7 @@
           "Repose-toi pendant la pause.\nPendant les dix minutes de pause."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se reposer. Partenaire : « Pendant combien de temps ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se reposer. Partenaire : « Pendant combien de temps ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10139,7 +10139,7 @@
           "Asseyez-vous près de la fenêtre.\nSur les chaises près de la fenêtre."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec s’asseoir. Partenaire : « Où s’installer ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec s’asseoir. Partenaire : « Où s’installer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10171,7 +10171,7 @@
           "Levons-nous pour rejoindre l’accueil.\nÀ l’accueil."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se lever. Partenaire : « Où aller ensuite ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se lever. Partenaire : « Où aller ensuite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10203,7 +10203,7 @@
           "Prépare-toi avant l’arrivée du bus.\nSon sac."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se préparer. Partenaire : « Que reste-t-il à prendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se préparer. Partenaire : « Que reste-t-il à prendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10235,7 +10235,7 @@
           "Lave-toi les mains avant le repas.\nAvant de préparer le repas."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se laver. Partenaire : « À quel moment se laver les mains ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se laver. Partenaire : « À quel moment se laver les mains ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10267,7 +10267,7 @@
           "Fais-le avant de regarder le corrigé.\nAprès avoir fait l’exercice."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec faire. Partenaire : « Quand regarder le corrigé ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec faire. Partenaire : « Quand regarder le corrigé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10299,7 +10299,7 @@
           "Dites-le-moi à la fin de la réunion.\nÀ la fin de la réunion."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec dire. Partenaire : « Quand donner le renseignement ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec dire. Partenaire : « Quand donner le renseignement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10331,7 +10331,7 @@
           "Sachez que chaque joueur attend son tour.\nChaque joueur attend son tour."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec savoir. Partenaire : « Quelle règle faut-il retenir ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec savoir. Partenaire : « Quelle règle faut-il retenir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10363,7 +10363,7 @@
           "Soyons calmes pendant l’écoute du message.\nPour écouter le message."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec être. Partenaire : « Pourquoi être calmes ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec être. Partenaire : « Pourquoi être calmes ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10395,7 +10395,7 @@
           "Ayez un peu de patience pendant le chargement.\nLa fin du chargement du fichier."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec avoir. Partenaire : « Qu’attend-on ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec avoir. Partenaire : « Qu’attend-on ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10427,7 +10427,7 @@
           "Achètes-en pour deux personnes.\nPour deux personnes."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec acheter. Partenaire : « Pour combien de personnes ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec acheter. Partenaire : « Pour combien de personnes ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10459,7 +10459,7 @@
           "Souviens-toi de la date du rendez-vous.\nLa date du rendez-vous."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se souvenir. Partenaire : « Quelle information retenir ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se souvenir. Partenaire : « Quelle information retenir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10491,7 +10491,7 @@
           "Rends-les-moi avant la pause.\nLes clés."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec rendre. Partenaire : « Que faut-il rendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec rendre. Partenaire : « Que faut-il rendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10523,7 +10523,7 @@
           "Envoyez-le-lui par courrier.\nLe courrier."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec envoyer. Partenaire : « Quel moyen d’envoi utiliser ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec envoyer. Partenaire : « Quel moyen d’envoi utiliser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10555,7 +10555,7 @@
           "Donne-m’en un peu.\nUn peu de gâteau."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec donner. Partenaire : « Quelle quantité demandes-tu ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec donner. Partenaire : « Quelle quantité demandes-tu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10587,7 +10587,7 @@
           "Ne me le donne pas maintenant.\nMaintenant."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec donner. Partenaire : « Quand ne faut-il pas la donner ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec donner. Partenaire : « Quand ne faut-il pas la donner ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10619,7 +10619,7 @@
           "Ne les oubliez pas demain.\nLes documents."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec oublier. Partenaire : « Que faut-il apporter demain ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec oublier. Partenaire : « Que faut-il apporter demain ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10651,7 +10651,7 @@
           "N’y va pas ce matin.\nLe bureau est fermé ce matin."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec aller. Partenaire : « Pourquoi ne pas y aller ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec aller. Partenaire : « Pourquoi ne pas y aller ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10683,7 +10683,7 @@
           "N’en mange pas maintenant.\nPour le repas du soir."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec manger. Partenaire : « Pour quand garder la soupe ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec manger. Partenaire : « Pour quand garder la soupe ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10715,7 +10715,7 @@
           "Ne lui en parle pas avant la réunion.\nPendant la réunion."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec parler. Partenaire : « Quand présenter le projet ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec parler. Partenaire : « Quand présenter le projet ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10747,7 +10747,7 @@
           "Ne vous levez pas pendant la projection.\nRester assises pendant la projection."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se lever. Partenaire : « Que doivent faire les personnes ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se lever. Partenaire : « Que doivent faire les personnes ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10779,7 +10779,7 @@
           "Ne te couche pas après minuit.\nLe départ est prévu tôt le lendemain."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec se coucher. Partenaire : « Pourquoi éviter de se coucher tard ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec se coucher. Partenaire : « Pourquoi éviter de se coucher tard ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10811,7 +10811,7 @@
           "Ne nous arrêtons pas devant l’entrée.\nJusqu’à la place."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec s’arrêter. Partenaire : « Où continuer à marcher ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec s’arrêter. Partenaire : « Où continuer à marcher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10843,7 +10843,7 @@
           "Ne l’ouvre pas avant la réunion.\nÀ la réunion."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec ouvrir. Partenaire : « Quand peut-on ouvrir l’enveloppe ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec ouvrir. Partenaire : « Quand peut-on ouvrir l’enveloppe ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10875,7 +10875,7 @@
           "Ne leur envoyez pas de message ce soir.\nCe soir."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec envoyer. Partenaire : « Quand ne faut-il pas envoyer le message ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec envoyer. Partenaire : « Quand ne faut-il pas envoyer le message ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10907,7 +10907,7 @@
           "Ne me les montre pas avant la fin du travail.\nQuand le travail sera terminé."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec montrer. Partenaire : « Quand regarder les photos ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec montrer. Partenaire : « Quand regarder les photos ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10939,7 +10939,7 @@
           "Ne vous inquiétez pas pour votre dossier.\nDemain."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec s’inquiéter. Partenaire : « Quand le dossier sera-t-il traité ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec s’inquiéter. Partenaire : « Quand le dossier sera-t-il traité ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -10971,7 +10971,7 @@
           "N’en prenez pas sur cette table.\nÀ un autre groupe."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec prendre. Partenaire : « À qui les feuilles sont-elles réservées ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec prendre. Partenaire : « À qui les feuilles sont-elles réservées ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11003,7 +11003,7 @@
           "Ne t’en va pas avant la fin de l’explication.\nJusqu’à la fin de l’explication."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec s’en aller. Partenaire : « Jusqu’à quand rester ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec s’en aller. Partenaire : « Jusqu’à quand rester ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11035,7 +11035,7 @@
           "Ne le fais pas avant de lire la consigne.\nLire la consigne."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec faire. Partenaire : « Quelle est la première étape ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec faire. Partenaire : « Quelle est la première étape ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11067,7 +11067,7 @@
           "Ne dites pas la réponse pendant la réflexion.\nPendant le temps de réflexion."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec dire. Partenaire : « Quand garder la réponse pour soi ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec dire. Partenaire : « Quand garder la réponse pour soi ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11099,7 +11099,7 @@
           "Ne sois pas inquiet avant l’explication.\nL’explication et l’exemple."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec être. Partenaire : « Qu’est-ce qui va aider ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec être. Partenaire : « Qu’est-ce qui va aider ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11131,7 +11131,7 @@
           "N’ayez pas peur de poser une question.\nQuand une consigne n’est pas claire."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec avoir. Partenaire : « Dans quel cas poser une question ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec avoir. Partenaire : « Dans quel cas poser une question ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11163,7 +11163,7 @@
           "N’oublions pas le matériel avant de partir.\nAvant de quitter la salle."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec oublier. Partenaire : « Quand vérifier le matériel ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec oublier. Partenaire : « Quand vérifier le matériel ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11195,7 +11195,7 @@
           "Ne prends pas la sortie habituelle.\nLes panneaux vers l’autre sortie."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec prendre. Partenaire : « Quelle autre indication suivre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec prendre. Partenaire : « Quelle autre indication suivre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11227,7 +11227,7 @@
           "N’en parlons pas avant le vote.\nAprès le vote."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec parler. Partenaire : « Quand parler de la décision ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec parler. Partenaire : « Quand parler de la décision ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11259,7 +11259,7 @@
           "Ne le lui donnez pas avant la validation.\nLa validation du dossier."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec donner. Partenaire : « Que faut-il attendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec donner. Partenaire : « Que faut-il attendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11291,7 +11291,7 @@
           "Ne t’assieds pas sur la chaise réservée.\nUne chaise qui n’est pas réservée."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec s’asseoir. Partenaire : « Quelle chaise choisir ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec s’asseoir. Partenaire : « Quelle chaise choisir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11323,7 +11323,7 @@
           "Ne me l’envoyez pas avant la correction.\nLa correction du fichier."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec envoyer. Partenaire : « Quelle étape faut-il attendre ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec envoyer. Partenaire : « Quelle étape faut-il attendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -11355,7 +11355,7 @@
           "Ne leur en proposez pas encore.\nLe groupe a déjà reçu les parts prévues."
         ],
         "mode": "oral",
-        "task": "Donnez la consigne avec proposer. Partenaire : « Pourquoi ne pas en proposer encore ? » Répondez puis échangez les rôles.",
+        "task": "Donnez la consigne avec proposer. Partenaire : « Pourquoi ne pas en proposer encore ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {

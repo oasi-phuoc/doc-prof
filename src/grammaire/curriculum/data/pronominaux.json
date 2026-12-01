@@ -1496,7 +1496,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre et écrivez la phrase entière."
+      "order": "Remettez les mots dans l’ordre. Écrivez toute la phrase."
     },
     "units": [
       {
@@ -3891,7 +3891,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant le verbe au présent."
+      "correct": "Corrigez le verbe au présent. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -5891,7 +5891,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez la routine d’un personnage fictif et répondez à la relance du partenaire."
+      "open-oral": "Décrivez la routine d’un personnage fictif et répondez à la question suivante du partenaire."
     },
     "units": [
       {

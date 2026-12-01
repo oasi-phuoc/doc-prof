@@ -3038,7 +3038,7 @@
         },
         "kind": "transform",
         "cue": "Dans ce rôle, vous parlez de votre propre sac en disant je. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3056,7 +3056,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de votre propre clé dans ce rôle. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3074,7 +3074,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs livres à vous. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3092,7 +3092,7 @@
         },
         "kind": "transform",
         "cue": "Vous donnez votre propre adresse fictive. Le nom adresse est féminin. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3110,7 +3110,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez d’une amie à vous, sans dire que la personne vous appartient. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3128,7 +3128,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs chaussures à vous. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3146,7 +3146,7 @@
         },
         "kind": "transform",
         "cue": "Dans ce rôle, vous décrivez votre propre téléphone. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3164,7 +3164,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de l’école que vous fréquentez dans ce rôle fictif. Le nom école est féminin. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3182,7 +3182,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs photos à vous. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3200,7 +3200,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à un proche en disant tu et parlez de son sac. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3218,7 +3218,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à la personne qui possède la veste et vous la tutoyez. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3236,7 +3236,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à la personne qui possède ces clés en disant tu. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3254,7 +3254,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à un proche en disant tu. Vous parlez de son adresse, un nom féminin. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3272,7 +3272,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à la personne qui raconte l’histoire et vous la tutoyez. Le h de histoire est muet. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3290,7 +3290,7 @@
         },
         "kind": "transform",
         "cue": "Vous dites tu à la personne qui possède les stylos. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3308,7 +3308,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à la personne qui possède l’ordinateur en disant tu. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3326,7 +3326,7 @@
         },
         "kind": "transform",
         "cue": "Vous dites tu à la personne dont vous décrivez la chambre. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3344,7 +3344,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à un proche en disant tu et désignez plusieurs affaires à lui. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3362,7 +3362,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Nora à une autre personne. Le nom sac est masculin, même si Nora est une femme. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3380,7 +3380,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Paul à une autre personne. Le nom voiture est féminin, même si Paul est un homme. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3398,7 +3398,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Léa à quelqu’un d’autre et désignez plusieurs documents. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3416,7 +3416,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Karim à une autre personne. Le nom adresse est féminin. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3434,7 +3434,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de l’histoire racontée par Nora. Le h de histoire est muet. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3452,7 +3452,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Hugo à une autre personne et désignez plusieurs chaussures. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3470,7 +3470,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez du téléphone de Samia à quelqu’un d’autre. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3488,7 +3488,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de Luc à une autre personne. Le nom haie est féminin et son h est aspiré : la haie. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3506,7 +3506,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez d’Anna à une autre personne et désignez plusieurs outils. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3524,7 +3524,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez au nom de votre groupe en disant nous. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3542,7 +3542,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de la salle de votre groupe en disant nous. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3560,7 +3560,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez au nom d’un groupe qui possède plusieurs livres. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3578,7 +3578,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez l’activité de votre groupe en disant nous. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3596,7 +3596,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez des clés de votre groupe en disant nous. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3614,7 +3614,7 @@
         },
         "kind": "transform",
         "cue": "Vous décrivez les horaires de votre groupe en disant nous. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3632,7 +3632,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez au nom d’un groupe qui partage un ordinateur. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3650,7 +3650,7 @@
         },
         "kind": "transform",
         "cue": "Vous présentez les photos de votre groupe en disant nous. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3668,7 +3668,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à tout un groupe en disant vous. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3686,7 +3686,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à plusieurs voyageurs de leurs billets en disant vous. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3704,7 +3704,7 @@
         },
         "kind": "transform",
         "cue": "Vous vouvoyez une personne et parlez de son adresse. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3722,7 +3722,7 @@
         },
         "kind": "transform",
         "cue": "Vous vouvoyez la personne qui possède le téléphone. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3740,7 +3740,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à un groupe en disant vous et désignez ses affaires. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3758,7 +3758,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à plusieurs élèves de leur école en disant vous. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3776,7 +3776,7 @@
         },
         "kind": "transform",
         "cue": "Vous vouvoyez la personne qui possède la clé. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3794,7 +3794,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez des documents d’un groupe en vous adressant à ses membres. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3812,7 +3812,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs bénévoles à quelqu’un d’autre. Les bénévoles partagent un seul local. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3830,7 +3830,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de deux voisines à une autre personne. Elles partagent une seule voiture. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3848,7 +3848,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de deux amis à une autre personne. Il y a plusieurs vélos. Nom : masculin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3866,7 +3866,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs participantes à quelqu’un d’autre. Elles fréquentent une seule classe. Nom : féminin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3884,7 +3884,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez des clés de plusieurs voisins à une autre personne. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3902,7 +3902,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez des affiches de plusieurs élèves à une autre personne. Nom : féminin pluriel.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       },
@@ -3920,7 +3920,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez de plusieurs habitants à une autre personne. Ils partagent un seul jardin. Nom : masculin singulier.",
-        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Conservez le fait donné.",
+        "directive": "Réunissez les informations en une phrase avec un déterminant possessif adapté au rôle et au nom. Gardez le fait donné.",
         "responseLines": 2,
         "explanation": "Modèle possible. Pour une relation (amie, école, activité), le possessif n’indique pas la propriété d’une personne. Le genre du possesseur ne détermine pas mon/ma ou son/sa."
       }

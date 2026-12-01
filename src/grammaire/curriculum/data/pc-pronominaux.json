@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal au passé composé selon la situation.",
-      "gap": "Écrivez le groupe verbal complet au passé composé, selon la situation."
+      "choice": "Lisez la situation. Choisissez le bon groupe verbal au passé composé.",
+      "gap": "Lisez la situation. Écrivez tout le groupe verbal au passé composé."
     },
     "units": [
       {
@@ -4536,7 +4536,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -4553,7 +4553,7 @@
         "answers": [
           "Je me suis levée à sept heures."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je me suis levée à sept heures."
       },
@@ -4571,7 +4571,7 @@
         "answers": [
           "Tu t’es réveillé avant la sonnerie."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu t’es réveillé avant la sonnerie."
       },
@@ -4589,7 +4589,7 @@
         "answers": [
           "Elle s’est lavée avant le repas."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elle s’est lavée avant le repas."
       },
@@ -4607,7 +4607,7 @@
         "answers": [
           "Nous nous sommes habillés pour sortir."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous nous sommes habillés pour sortir."
       },
@@ -4625,7 +4625,7 @@
         "answers": [
           "Vous vous êtes promenée autour du lac."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous vous êtes promenée autour du lac."
       },
@@ -4643,7 +4643,7 @@
         "answers": [
           "Ils se sont reposés après le trajet."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils se sont reposés après le trajet."
       },
@@ -4661,7 +4661,7 @@
         "answers": [
           "Je me suis préparé pour l’entretien."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je me suis préparé pour l’entretien."
       },
@@ -4679,7 +4679,7 @@
         "answers": [
           "Tu t’es dépêchée pour prendre le train."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu t’es dépêchée pour prendre le train."
       },
@@ -4697,7 +4697,7 @@
         "answers": [
           "Il s’est trompé de numéro."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Il s’est trompé de numéro."
       },
@@ -4715,7 +4715,7 @@
         "answers": [
           "Nous nous sommes souvenues du code."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous nous sommes souvenues du code."
       },
@@ -4733,7 +4733,7 @@
         "answers": [
           "Vous vous êtes installés près de la fenêtre."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous vous êtes installés près de la fenêtre."
       },
@@ -4751,7 +4751,7 @@
         "answers": [
           "Elles se sont endormies pendant le trajet."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elles se sont endormies pendant le trajet."
       },
@@ -4769,7 +4769,7 @@
         "answers": [
           "Je me suis arrêtée à la fontaine."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je me suis arrêtée à la fontaine."
       },
@@ -4787,7 +4787,7 @@
         "answers": [
           "Tu t’es assis sur le banc."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu t’es assis sur le banc."
       },
@@ -4805,7 +4805,7 @@
         "answers": [
           "Elle s’est baignée dans le lac."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elle s’est baignée dans le lac."
       },
@@ -4823,7 +4823,7 @@
         "answers": [
           "Nous nous sommes levées tôt pour la randonnée."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous nous sommes levées tôt pour la randonnée."
       },
@@ -4841,7 +4841,7 @@
         "answers": [
           "Vous vous êtes coiffé avant la photo."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous vous êtes coiffé avant la photo."
       },
@@ -4859,7 +4859,7 @@
         "answers": [
           "Ils se sont réunis au centre."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils se sont réunis au centre."
       },
@@ -4877,7 +4877,7 @@
         "answers": [
           "Je me suis lavé les mains."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le COD (mains/cheveux) suit le verbe ; le pronom est COI. Le participe reste invariable. Modèle : Je me suis lavé les mains."
       },
@@ -4895,7 +4895,7 @@
         "answers": [
           "Tu t’es séché les mains."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le COD (mains/cheveux) suit le verbe ; le pronom est COI. Le participe reste invariable. Modèle : Tu t’es séché les mains."
       },
@@ -4913,7 +4913,7 @@
         "answers": [
           "Elles se sont parlé après le cours."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom est COI : parler/téléphoner à quelqu’un. Le participe reste invariable, avec être. Modèle : Elles se sont parlé après le cours."
       },
@@ -4931,7 +4931,7 @@
         "answers": [
           "Nous nous sommes téléphoné après le travail."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom est COI : parler/téléphoner à quelqu’un. Le participe reste invariable, avec être. Modèle : Nous nous sommes téléphoné après le travail."
       },
@@ -4949,7 +4949,7 @@
         "answers": [
           "Elles se sont rencontrées à l’atelier."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elles se sont rencontrées à l’atelier."
       },
@@ -4967,7 +4967,7 @@
         "answers": [
           "Ils se sont amusés pendant la fête."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils se sont amusés pendant la fête."
       },
@@ -4985,7 +4985,7 @@
         "answers": [
           "Je me suis inscrite au cours."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je me suis inscrite au cours."
       },
@@ -5003,7 +5003,7 @@
         "answers": [
           "Je ne me suis pas levé à six heures."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je ne me suis pas levé à six heures."
       },
@@ -5021,7 +5021,7 @@
         "answers": [
           "Tu ne t’es pas réveillée pendant la nuit."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu ne t’es pas réveillée pendant la nuit."
       },
@@ -5039,7 +5039,7 @@
         "answers": [
           "Il ne s’est pas préparé pour le test."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Il ne s’est pas préparé pour le test."
       },
@@ -5057,7 +5057,7 @@
         "answers": [
           "Nous ne nous sommes pas promenées sous la pluie."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous ne nous sommes pas promenées sous la pluie."
       },
@@ -5075,7 +5075,7 @@
         "answers": [
           "Vous ne vous êtes pas reposée avant le départ."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous ne vous êtes pas reposée avant le départ."
       },
@@ -5093,7 +5093,7 @@
         "answers": [
           "Ils ne se sont pas habillés pour la fête."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils ne se sont pas habillés pour la fête."
       },
@@ -5111,7 +5111,7 @@
         "answers": [
           "Je ne me suis pas dépêchée à la sortie."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je ne me suis pas dépêchée à la sortie."
       },
@@ -5129,7 +5129,7 @@
         "answers": [
           "Tu ne t’es pas trompé de quai."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu ne t’es pas trompé de quai."
       },
@@ -5147,7 +5147,7 @@
         "answers": [
           "Elle ne s’est pas souvenue de l’adresse."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elle ne s’est pas souvenue de l’adresse."
       },
@@ -5165,7 +5165,7 @@
         "answers": [
           "Nous ne nous sommes pas installés sur la terrasse."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous ne nous sommes pas installés sur la terrasse."
       },
@@ -5183,7 +5183,7 @@
         "answers": [
           "Vous ne vous êtes pas endormies dans le train."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous ne vous êtes pas endormies dans le train."
       },
@@ -5201,7 +5201,7 @@
         "answers": [
           "Elles ne se sont pas arrêtées à la gare."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elles ne se sont pas arrêtées à la gare."
       },
@@ -5219,7 +5219,7 @@
         "answers": [
           "Je ne me suis pas assise dans le bus."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je ne me suis pas assise dans le bus."
       },
@@ -5237,7 +5237,7 @@
         "answers": [
           "Tu ne t’es pas baigné dans la rivière."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Tu ne t’es pas baigné dans la rivière."
       },
@@ -5255,7 +5255,7 @@
         "answers": [
           "Elle ne s’est pas coiffée avant la course."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elle ne s’est pas coiffée avant la course."
       },
@@ -5273,7 +5273,7 @@
         "answers": [
           "Nous ne nous sommes pas réunies à distance."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Nous ne nous sommes pas réunies à distance."
       },
@@ -5291,7 +5291,7 @@
         "answers": [
           "Vous ne vous êtes pas inscrit au tournoi."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Vous ne vous êtes pas inscrit au tournoi."
       },
@@ -5309,7 +5309,7 @@
         "answers": [
           "Ils ne se sont pas amusés avec ce jeu."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils ne se sont pas amusés avec ce jeu."
       },
@@ -5327,7 +5327,7 @@
         "answers": [
           "Je ne me suis pas lavée après le trajet."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Je ne me suis pas lavée après le trajet."
       },
@@ -5345,7 +5345,7 @@
         "answers": [
           "Tu ne t’es pas lavé les mains."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le COD (mains/cheveux) suit le verbe ; le pronom est COI. Le participe reste invariable. Modèle : Tu ne t’es pas lavé les mains."
       },
@@ -5363,7 +5363,7 @@
         "answers": [
           "Elles ne se sont pas séché les cheveux."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le COD (mains/cheveux) suit le verbe ; le pronom est COI. Le participe reste invariable. Modèle : Elles ne se sont pas séché les cheveux."
       },
@@ -5381,7 +5381,7 @@
         "answers": [
           "Nous ne nous sommes pas parlé pendant le trajet."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom est COI : parler/téléphoner à quelqu’un. Le participe reste invariable, avec être. Modèle : Nous ne nous sommes pas parlé pendant le trajet."
       },
@@ -5399,7 +5399,7 @@
         "answers": [
           "Vous ne vous êtes pas téléphoné après le cours."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom est COI : parler/téléphoner à quelqu’un. Le participe reste invariable, avec être. Modèle : Vous ne vous êtes pas téléphoné après le cours."
       },
@@ -5417,7 +5417,7 @@
         "answers": [
           "Elles ne se sont pas rencontrées à la sortie du théâtre."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Elles ne se sont pas rencontrées à la sortie du théâtre."
       },
@@ -5435,7 +5435,7 @@
         "answers": [
           "Ils ne se sont pas approchés de la barrière."
         ],
-        "directive": "Mettez le verbe pronominal au passé composé. Conservez le pronom, la négation et les faits du rôle.",
+        "directive": "Mettez le verbe pronominal au passé composé. Gardez le pronom, la négation et les faits du rôle.",
         "responseLines": 2,
         "explanation": "Le pronom précède être ; à la négation, ne/n’ précède le pronom et pas suit l’auxiliaire. Dans ce cas, accord du participe avec le sujet indiqué. Modèle : Ils ne se sont pas approchés de la barrière."
       }
@@ -5461,7 +5461,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe verbal et réécrivez la phrase entière."
+      "correct": "Corrigez le groupe verbal. Réécrivez toute la phrase."
     },
     "units": [
       {

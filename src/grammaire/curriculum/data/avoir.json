@@ -1446,7 +1446,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la forme du verbe avoir et réécrivez la phrase entière."
+      "correct": "Corrigez la forme du verbe avoir et réécrivez la phrase complète."
     },
     "units": [
       {
@@ -2471,7 +2471,7 @@
       "order"
     ],
     "instructions": {
-      "order": "Remettez les mots dans l’ordre puis écrivez la phrase."
+      "order": "Remettez les mots dans l’ordre.\nÉcrivez la phrase."
     },
     "units": [
       {

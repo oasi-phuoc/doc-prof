@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1846,7 +1846,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -1859,7 +1859,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la cour était inondée.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la cour était inondée."
         ],
@@ -1876,7 +1876,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : ajouter une navette entre les deux gares.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de ajouter une navette entre les deux gares."
         ],
@@ -1893,7 +1893,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : ajouter une sonnette près de la porte latérale.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : ajouter une sonnette près de la porte latérale."
         ],
@@ -1910,7 +1910,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le village a prêté une place de stationnement.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le village a prêté une place de stationnement."
         ],
@@ -1927,7 +1927,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : transférer les cartons dans la petite réserve.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de transférer les cartons dans la petite réserve."
         ],
@@ -1944,7 +1944,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : afficher la direction du chemin autorisé.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : afficher la direction du chemin autorisé."
         ],
@@ -1961,7 +1961,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le public du fond entendait mal.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le public du fond entendait mal."
         ],
@@ -1978,7 +1978,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : garder le guichet ouvert après les cours.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de garder le guichet ouvert après les cours."
         ],
@@ -1995,7 +1995,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : marquer les sacs prêtés avec un numéro.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : marquer les sacs prêtés avec un numéro."
         ],
@@ -2012,7 +2012,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : des taches sont apparues près de la fresque.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : des taches sont apparues près de la fresque."
         ],
@@ -2029,7 +2029,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : afficher les horaires en grands caractères.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de afficher les horaires en grands caractères."
         ],
@@ -2046,7 +2046,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : ajouter des étiquettes aux objets prêtés.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : ajouter des étiquettes aux objets prêtés."
         ],
@@ -2063,7 +2063,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le terrain était détrempé.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le terrain était détrempé."
         ],
@@ -2080,7 +2080,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : prévoir une table sous les arbres.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de prévoir une table sous les arbres."
         ],
@@ -2097,7 +2097,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : indiquer un accès sans escalier.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : indiquer un accès sans escalier."
         ],
@@ -2114,7 +2114,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la bibliothèque fermait avant le retour du car.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la bibliothèque fermait avant le retour du car."
         ],
@@ -2131,7 +2131,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : préparer des gilets dans plusieurs tailles.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de préparer des gilets dans plusieurs tailles."
         ],
@@ -2148,7 +2148,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : prêter des couvertures au vestiaire.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : prêter des couvertures au vestiaire."
         ],
@@ -2165,7 +2165,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le vent avait emporté une flèche.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le vent avait emporté une flèche."
         ],
@@ -2182,7 +2182,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : annoncer le détour avant l’entrée du parc.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de annoncer le détour avant l’entrée du parc."
         ],
@@ -2199,7 +2199,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : distribuer de l’eau pendant le chantier.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : distribuer de l’eau pendant le chantier."
         ],
@@ -2216,7 +2216,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le réparateur a donné dix pinces.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le réparateur a donné dix pinces."
         ],
@@ -2233,7 +2233,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : installer des tables près de l’entrée.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de installer des tables près de l’entrée."
         ],
@@ -2250,7 +2250,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : mettre une prise à disposition au café.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : mettre une prise à disposition au café."
         ],
@@ -2267,7 +2267,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le camion était trop haut.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le camion était trop haut."
         ],
@@ -2284,7 +2284,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : arroser le jardin avant le cours.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de arroser le jardin avant le cours."
         ],
@@ -2301,7 +2301,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : imprimer des badges avant la rencontre.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : imprimer des badges avant la rencontre."
         ],
@@ -2318,7 +2318,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : une élève ne mangeait pas d’œufs.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : une élève ne mangeait pas d’œufs."
         ],
@@ -2335,7 +2335,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : afficher un plan de la salle d’exposition.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de afficher un plan de la salle d’exposition."
         ],
@@ -2352,7 +2352,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : signaler la présence de branches au sol.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : signaler la présence de branches au sol."
         ],
@@ -2369,7 +2369,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la lampe du bord ne fonctionnait plus.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la lampe du bord ne fonctionnait plus."
         ],
@@ -2386,7 +2386,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : emprunter une rampe pour la fête.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de emprunter une rampe pour la fête."
         ],
@@ -2403,7 +2403,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : envoyer la liste des tâches la veille.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : envoyer la liste des tâches la veille."
         ],
@@ -2420,7 +2420,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la pluie a mouillé les serviettes.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la pluie a mouillé les serviettes."
         ],
@@ -2437,7 +2437,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : afficher le nom des personnes inscrites au bureau.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de afficher le nom des personnes inscrites au bureau."
         ],
@@ -2454,7 +2454,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : placer un chariot près du portail.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : placer un chariot près du portail."
         ],
@@ -2471,7 +2471,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la porte du petit local était étroite.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la porte du petit local était étroite."
         ],
@@ -2488,7 +2488,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : tester l’écran avant l’arrivée du public.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de tester l’écran avant l’arrivée du public."
         ],
@@ -2505,7 +2505,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : présenter le dessin sous la vitre.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : présenter le dessin sous la vitre."
         ],
@@ -2522,7 +2522,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : les fruits étaient restés en plein soleil.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : les fruits étaient restés en plein soleil."
         ],
@@ -2539,7 +2539,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : décaler le ramassage pendant les travaux.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de décaler le ramassage pendant les travaux."
         ],
@@ -2556,7 +2556,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : proposer une carte papier pour la sortie.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : proposer une carte papier pour la sortie."
         ],
@@ -2573,7 +2573,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le clavier de l’élève ne marchait plus.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le clavier de l’élève ne marchait plus."
         ],
@@ -2590,7 +2590,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : déplacer les tables près de la fenêtre.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de déplacer les tables près de la fenêtre."
         ],
@@ -2607,7 +2607,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : garder des gants de rechange au dépôt.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : garder des gants de rechange au dépôt."
         ],
@@ -2624,7 +2624,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : la boutique avait reçu beaucoup de clients.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : la boutique avait reçu beaucoup de clients."
         ],
@@ -2641,7 +2641,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : préparer une fiche pour les plantes du jardin.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de préparer une fiche pour les plantes du jardin."
         ],
@@ -2658,7 +2658,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : utiliser une salle plus grande pour la rencontre.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : utiliser une salle plus grande pour la rencontre."
         ],
@@ -2675,7 +2675,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le chiot avait peur du bruit.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le chiot avait peur du bruit."
         ],
@@ -2692,7 +2692,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : prévenir les voyageurs avant un changement de quai.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de prévenir les voyageurs avant un changement de quai."
         ],
@@ -2709,7 +2709,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : mettre un plan tactile à l’entrée.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : mettre un plan tactile à l’entrée."
         ],
@@ -2726,7 +2726,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : les bandes magnétiques se détérioraient.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : les bandes magnétiques se détérioraient."
         ],
@@ -2743,7 +2743,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : donner un numéro à chaque casier.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de donner un numéro à chaque casier."
         ],
@@ -2760,7 +2760,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : prévoir de l’ombre pour les semis.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : prévoir de l’ombre pour les semis."
         ],
@@ -2777,7 +2777,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le micro du guichet était en panne.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le micro du guichet était en panne."
         ],
@@ -2794,7 +2794,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : prêter des protections auditives pendant la visite.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de prêter des protections auditives pendant la visite."
         ],
@@ -2811,7 +2811,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : imprimer les consignes avant l’évaluation.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : imprimer les consignes avant l’évaluation."
         ],
@@ -2828,7 +2828,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le point qui explique la décision : le prix était affiché seulement par kilo.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce qui explique la décision, c’est le fait suivant : le prix était affiché seulement par kilo."
         ],
@@ -2845,7 +2845,7 @@
         },
         "kind": "transform",
         "prompt": "Voici le contenu de la proposition : installer une rampe pour l’arrivée du bateau.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce que l’on propose, c’est de installer une rampe pour l’arrivée du bateau."
         ],
@@ -2862,7 +2862,7 @@
         },
         "kind": "transform",
         "prompt": "Les personnes parlent de cette proposition : mettre la boîte du journal sous le porche.",
-        "directive": "Reformulez en commençant par le pronom relatif neutre adapté : ce qui, ce que ou ce dont.",
+        "directive": "Réécrivez la phrase. Commencez par le bon pronom relatif neutre : ce qui, ce que ou ce dont.",
         "answers": [
           "Ce dont on parle, c’est de la proposition suivante : mettre la boîte du journal sous le porche."
         ],
@@ -2891,7 +2891,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le passage signalé puis réécrivez l’énoncé."
+      "correct": "Corrigez la partie indiquée. Réécrivez la phrase."
     },
     "units": [
       {

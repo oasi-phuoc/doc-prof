@@ -43,7 +43,7 @@ function source(typeId: string, position: number) {
 }
 
 function reading(def: Definition, documents: Document[]): GrammarBank {
-  return bank(def, 'document-set', 'Lisez le document. Répondez brièvement ou choisissez la réponse qui convient.', activityId =>
+  return bank(def, 'document-set', 'Lisez le document.\nFaites une réponse courte ou choisissez la bonne réponse.', activityId =>
     documents.map(([title, text, definitions], position) => {
       const id = `${activityId}-${position + 1}`
       const questions: GrammarReadingQuestion[] = definitions.map(([prompt, answer, evidence, ...alternatives], index) => {
@@ -66,7 +66,7 @@ function reading(def: Definition, documents: Document[]): GrammarBank {
 }
 
 function transform(def: Definition, rows: Transformation[]): GrammarBank {
-  return bank(def, 'transform', 'Réécrivez chaque phrase selon l’indication. Gardez les informations données.', activityId =>
+  return bank(def, 'transform', 'Lisez la consigne de chaque phrase.\nRéécrivez la phrase.\nGardez les informations données.', activityId =>
     rows.map(([prompt, directive, answer, explanation], position) => ({
       id: `${activityId}-${position + 1}`,
       kind: 'transform',
@@ -101,9 +101,9 @@ const contact = reading({
   `Une rencontre ${place}`,
   `${name} arrive ${place} ${when}.\n— ${greeting} !\n— ${greeting}, ça va ?\n— Très bien, merci.\nEn partant, ${name} dit : « ${goodbye} ! »`,
   [
-    ['Quel mot ouvre le dialogue ?', greeting, `— ${greeting} !`, goodbye, 'Bonne nuit'],
-    ['Quel mot sert à remercier dans la réponse à « Ça va ? »', 'merci', 'Très bien, merci.'],
-    ['Quelle formule indique le départ ?', goodbye, `${goodbye} !`, 'Bienvenue', greeting],
+    ['Quel est le premier mot du dialogue ?', greeting, `— ${greeting} !`, goodbye, 'Bonne nuit'],
+    ['Dans la réponse à « Ça va ? », quel mot veut dire merci ?', 'merci', 'Très bien, merci.'],
+    ['Que dit la personne quand elle part ?', goodbye, `${goodbye} !`, 'Bienvenue', greeting],
   ],
 ]))
 
@@ -134,9 +134,9 @@ const articles = reading({
   return [
     'Du choix au rangement', `${introduction} ${reprise}`,
     [
-      ['Quel groupe de mots présente ce que la personne choisit ?', first, introduction, second],
-      ['Quel groupe reprend ce que la personne a choisi ?', second, reprise, first],
-      ['Où la personne le pose-t-elle ?', place, reprise],
+      ['Quels mots montrent ce que la personne choisit ?', first, introduction, second],
+      ['Quels mots parlent à nouveau de l’objet choisi ?', second, reprise, first],
+      ['Où est-ce que la personne le pose ?', place, reprise],
     ],
   ]
 }))
@@ -193,9 +193,9 @@ const rules = reading({
     'Règles du lieu',
     `${heading}. Lieu : ${place}. ${permission} ${obligation} ${interdiction}`,
     [
-      ['Que peut-on faire ?', permitted, permission, required, banned],
-      ['Que faut-il faire ?', required, obligation, permitted, banned],
-      ['Que ne peut-on pas faire ?', banned, interdiction, permitted, required],
+      ['Qu’est-ce qu’on peut faire ?', permitted, permission, required, banned],
+      ['Qu’est-ce qu’il faut faire ?', required, obligation, permitted, banned],
+      ['Qu’est-ce qu’on ne peut pas faire ?', banned, interdiction, permitted, required],
     ],
   ]
 }))
@@ -207,7 +207,7 @@ const routines = reading({
   `Le matin de ${name}`,
   `${name} dit : « Je me lève à ${time}. Ensuite, je me prépare. Je ne me presse pas. »`,
   [
-    ['À quelle heure cette personne se lève-t-elle ?', time, `Je me lève à ${time}.`],
+    ['À quelle heure est-ce que cette personne se lève ?', time, `Je me lève à ${time}.`],
     ['Quel verbe suit « Ensuite » ?', 'se préparer', 'Ensuite, je me prépare.', 'se lever', 'se coucher'],
     ['Quelle action est niée ?', 'se presser', 'Je ne me presse pas.', 'se lever', 'se préparer'],
   ],
@@ -240,7 +240,7 @@ const quantities = reading({
     [
       ['Quel groupe nomme le produit sans préciser de mesure ?', partitive, unknown, `${measure} ${complement}`],
       ['Quelle quantité est mesurée ?', `${measure} ${complement}`, exact],
-      ['Dans quelle préparation le produit manque-t-il ?', 'la seconde préparation', none, 'la première préparation'],
+      ['Dans quelle préparation est-ce que le produit manque ?', 'la seconde préparation', none, 'la première préparation'],
     ],
   ]
 }))
@@ -258,7 +258,7 @@ const future = reading({
   return [
     `Une invitation de ${people[index]}`, `Salut ! ${plan} ${next} Tu veux venir ?`,
     [
-      ['Quel jour l’activité est-elle prévue ?', day, plan],
+      ['Quel jour est-ce que l’activité est prévue ?', day, plan],
       ['Qu’est-ce que la personne va faire avant ?', preparation, next, activity],
       ['Quel verbe conjugué annonce un projet dans « je vais … » ?', 'vais', next, 'faire', 'avant'],
     ],
@@ -284,7 +284,7 @@ const comparison = reading({
       [
         ['Quel lieu est le plus grand ?', second, b, first.toLowerCase()],
         ['Quel lieu accueille moins de personnes ?', first.toLowerCase(), a, second],
-        ['Quelle capacité faut-il retenir pour le plus petit lieu ?', `${seatsA} personnes`, a, `${seatsB} personnes`],
+        ['Quelle capacité retenir pour le plus petit lieu ?', `${seatsA} personnes`, a, `${seatsB} personnes`],
       ],
     ]
   },
@@ -326,7 +326,7 @@ const time = reading({
     'Les étapes de la séance', `${start} ${current} ${next}`,
     [
       ['Quelle expression situe le début dans le passé ?', 'il y a', start, 'dans', 'pendant'],
-      ['Depuis combien de minutes l’action est-elle en cours ?', `${duration} minutes`, current],
+      ['Depuis combien de minutes est-ce que l’action est en cours ?', `${duration} minutes`, current],
       ['Quelle expression situe la suite dans le futur ?', 'dans cinq minutes', next, 'il y a cinq minutes'],
     ],
   ]
@@ -370,7 +370,7 @@ const pronouns = transform({
 const invitations = bank({
   subthemeId: 'f3', topic: 'gram-demander', slug: 'invitation-questions', level: 'A2',
   title: 'Accepter une invitation et poser deux questions', objective: 'Répondre à une invitation et demander les détails manquants.', pages: '98',
-}, 'open-written', 'Écrivez une réponse courte. Acceptez l’invitation et posez deux questions pratiques.', activityId =>
+}, 'open-written', 'Écrivez une réponse courte.\nAcceptez l’invitation.\nPosez deux questions sur les détails.', activityId =>
   ['un goûter', 'un pique-nique', 'un repas', 'une fête', 'une sortie', 'un atelier', 'une soirée', 'un tournoi', 'une visite', 'une rencontre']
     .flatMap(event => moments.map(day => ({ event, day })))
     .map(({ event, day }, position) => ({
@@ -378,7 +378,7 @@ const invitations = bank({
       kind: 'production',
       mode: 'written',
       prompt: `« Salut ! Je t’invite à ${event} ${day}. Tu peux venir ? »`,
-      task: 'Acceptez. Posez deux questions parmi les informations suivantes : lieu, heure, objet à apporter.',
+      task: 'Dites oui à l’invitation.\nPosez deux questions. Choisissez parmi le lieu, l’heure et ce qu’il faut apporter.',
       answers: [`Salut ! Merci pour l’invitation. Je viens ${day} ! Où est le rendez-vous ? À quelle heure ?`],
       explanation: 'Réponse modèle. Toute acceptation claire accompagnée de deux questions pratiques différentes est recevable.',
       rubric: [
@@ -405,8 +405,8 @@ const leisure = reading({
   return [
     'Mes activités de la semaine', `${a} ${b} ${c}`,
     [
-      ['Quel groupe suit « jouer » pour le jeu ou le sport ?', game, a, instrument, activity],
-      ['Quel groupe suit « jouer » pour l’instrument ?', instrument, b, game, activity],
+      ['Quels mots viennent après « jouer » pour le jeu ou le sport ?', game, a, instrument, activity],
+      ['Quels mots viennent après « jouer » pour l’instrument ?', instrument, b, game, activity],
       ['Quelle activité va avec « faire » ?', activity, c, instrument, game],
     ],
   ]

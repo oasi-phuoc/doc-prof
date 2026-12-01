@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1872,7 +1872,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -1885,7 +1885,7 @@
         },
         "kind": "transform",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause dehors.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que la cour soit inondée, les élèves ont pris leur pause dehors."
         ],
@@ -1902,7 +1902,7 @@
         },
         "kind": "transform",
         "prompt": "La ligne de tram était coupée. Des voyageurs sont arrivés à l’heure.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si la ligne de tram était coupée, des voyageurs sont arrivés à l’heure."
         ],
@@ -1919,7 +1919,7 @@
         },
         "kind": "transform",
         "prompt": "Le bouton était trop haut. L’équipe a accueilli tout le monde.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que le bouton soit trop haut, l’équipe a accueilli tout le monde."
         ],
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "Le choix de livres était réduit. Les lecteurs ont trouvé des ouvrages qui leur convenaient.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le petit choix de livres, les lecteurs ont trouvé des ouvrages qui leur convenaient."
         ],
@@ -1953,7 +1953,7 @@
         },
         "kind": "transform",
         "prompt": "Une fuite a mouillé le plafond. Les emprunts ont continué dans le hall.",
-        "directive": "Reliez les informations avec la construction « Bien qu’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien qu’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien qu’une fuite ait mouillé le plafond, les emprunts ont continué dans le hall."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "La passerelle était fermée. Les familles ont atteint la plage par un détour.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La passerelle était fermée. Pourtant, les familles ont atteint la plage par un détour."
         ],
@@ -1987,7 +1987,7 @@
         },
         "kind": "transform",
         "prompt": "Le public du fond entendait mal. Le concert a pu aller jusqu’au dernier morceau.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le volume trop faible, le concert a pu aller jusqu’au dernier morceau."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "Le guichet fermait à seize heures. Une élève a réussi à remettre le dossier avant la fermeture.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le guichet fermait à seize heures, une élève a réussi à remettre le dossier avant la fermeture."
         ],
@@ -2021,7 +2021,7 @@
         },
         "kind": "transform",
         "prompt": "Les sacs étaient presque identiques. Une monitrice a retrouvé le bon sac grâce à un indice.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que les sacs soient presque identiques, une monitrice a retrouvé le bon sac grâce à un indice."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "Des taches sont apparues près de la fresque. Les artistes ont terminé la fresque à l’heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré les éclaboussures, les artistes ont terminé la fresque à l’heure."
         ],
@@ -2055,7 +2055,7 @@
         },
         "kind": "transform",
         "prompt": "Le texte était trop petit. Un voyageur a retrouvé son bus en consultant le tableau intérieur.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que le texte soit trop petit, un voyageur a retrouvé son bus en consultant le tableau intérieur."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Les objets n’avaient pas tous d’étiquette. Une bénévole a reconnu le modèle même sans étiquette.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les objets n’avaient pas tous d’étiquette. Pourtant, une bénévole a reconnu le modèle même sans étiquette."
         ],
@@ -2089,7 +2089,7 @@
         },
         "kind": "transform",
         "prompt": "Le terrain était détrempé. Les équipes ont terminé le tournoi le même jour.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que le terrain soit détrempé, les équipes ont terminé le tournoi le même jour."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil chauffait les bancs. Le groupe a partagé son repas à l’heure.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le soleil chauffait les bancs, le groupe a partagé son repas à l’heure."
         ],
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "prompt": "L’ascenseur était en panne. Un parent en fauteuil a rejoint la réunion par la cour.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que l’ascenseur soit en panne, un parent en fauteuil a rejoint la réunion par la cour."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothèque fermait avant le retour du car. Une lectrice a remis son livre dans la boîte de retour.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’horaire de fermeture, une lectrice a remis son livre dans la boîte de retour."
         ],
@@ -2157,7 +2157,7 @@
         },
         "kind": "transform",
         "prompt": "Les gilets étaient trop grands. Tous les enfants ont pu prendre part à la sortie.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si les gilets étaient trop grands, tous les enfants ont pu prendre part à la sortie."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’équipe a terminé son entraînement.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. Pourtant, l’équipe a terminé son entraînement."
         ],
@@ -2191,7 +2191,7 @@
         },
         "kind": "transform",
         "prompt": "Le vent avait emporté une flèche. Les trois premiers coureurs ont suivi le bon chemin.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le vent, les trois premiers coureurs ont suivi le bon chemin."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Le chemin de la digue était barré. Des cyclistes ont rejoint le parc par l’autre entrée.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le chemin de la digue était barré, des cyclistes ont rejoint le parc par l’autre entrée."
         ],
@@ -2225,7 +2225,7 @@
         },
         "kind": "transform",
         "prompt": "La conduite devait être changée. La cantine a servi le repas en utilisant la réserve.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que la conduite doive être changée, la cantine a servi le repas en utilisant la réserve."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier avait peu de matériel. Des débutants sont venus même avec peu de matériel.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le manque de matériel, des débutants sont venus même avec peu de matériel."
         ],
@@ -2259,7 +2259,7 @@
         },
         "kind": "transform",
         "prompt": "De nombreux visiteurs sont arrivés en même temps. Les bénévoles ont accueilli tout le monde avant midi.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si de nombreux visiteurs sont arrivés en même temps, les bénévoles ont accueilli tout le monde avant midi."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "Le téléphone de la guide était déchargé. La guide a terminé sa visite avec un plan papier.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le téléphone de la guide était déchargé. Pourtant, la guide a terminé sa visite avec un plan papier."
         ],
@@ -2293,7 +2293,7 @@
         },
         "kind": "transform",
         "prompt": "Le camion était trop haut. Les livreuses ont remis le colis le jour prévu.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que le camion soit trop haut, les livreuses ont remis le colis le jour prévu."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil avait séché le sol. Plusieurs fleurs ont passé la journée sans problème.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le soleil avait séché le sol, plusieurs fleurs ont passé la journée sans problème."
         ],
@@ -2327,7 +2327,7 @@
         },
         "kind": "transform",
         "prompt": "La livraison était en retard. Les visiteurs ont été accueillis.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La livraison était en retard. Pourtant, les visiteurs ont été accueillis."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "Une élève ne mangeait pas d’œufs. La classe a mangé ensemble à la même heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré une allergie aux œufs, la classe a mangé ensemble à la même heure."
         ],
@@ -2361,7 +2361,7 @@
         },
         "kind": "transform",
         "prompt": "La salle du haut était difficile à trouver. Plusieurs visiteurs ont trouvé l’exposition seuls.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si la salle du haut était difficile à trouver, plusieurs visiteurs ont trouvé l’exposition seuls."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "La tempête avait fait tomber des branches. Le groupe a atteint le refuge avant midi.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que la tempête ait fait tomber des branches, le groupe a atteint le refuge avant midi."
         ],
@@ -2395,7 +2395,7 @@
         },
         "kind": "transform",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont pu monter dans le dernier train.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne de la lampe, les voyageurs ont pu monter dans le dernier train."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Un escalier bloquait le passage vers la scène. Les musiciens ont joué sur la scène le soir même.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si un escalier bloquait le passage vers la scène, les musiciens ont joué sur la scène le soir même."
         ],
@@ -2429,7 +2429,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. Les deux équipes ont quitté le dépôt ensemble.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que plusieurs personnes n’aient pas reçu le planning, les deux équipes ont quitté le dépôt ensemble."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "La pluie a mouillé les serviettes. L’équipe a remis des serviettes propres à l’heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’averse, l’équipe a remis des serviettes propres à l’heure."
         ],
@@ -2463,7 +2463,7 @@
         },
         "kind": "transform",
         "prompt": "Le bureau avait reçu des messages en double. Le secrétariat a constitué les groupes avant la visite.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le bureau avait reçu des messages en double, le secrétariat a constitué les groupes avant la visite."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont vidé le camion avant la pause.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les caisses étaient trop lourdes. Pourtant, les apprentis ont vidé le camion avant la pause."
         ],
@@ -2497,7 +2497,7 @@
         },
         "kind": "transform",
         "prompt": "La porte du petit local était étroite. Les employés ont emporté l’armoire le même jour.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que la porte du petit local soit étroite, les employés ont emporté l’armoire le même jour."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "Le fichier était dans un format inconnu. La projection a débuté peu après l’heure prévue.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le fichier était dans un format inconnu, la projection a débuté peu après l’heure prévue."
         ],
@@ -2531,7 +2531,7 @@
         },
         "kind": "transform",
         "prompt": "Le corridor prenait l’humidité. Les familles ont vu le dessin pendant la visite.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le corridor prenait l’humidité. Pourtant, les familles ont vu le dessin pendant la visite."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a gardé des fruits en bon état.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le soleil sur le stand, la vendeuse a gardé des fruits en bon état."
         ],
@@ -2565,7 +2565,7 @@
         },
         "kind": "transform",
         "prompt": "La rue était trop étroite pour le camion. Les habitants ont déposé leur verre avant midi.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si la rue était trop étroite pour le camion, les habitants ont déposé leur verre avant midi."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "La borne ne lisait plus les billets. Les élèves ont pris le bus à l’heure.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La borne ne lisait plus les billets. Pourtant, les élèves ont pris le bus à l’heure."
         ],
@@ -2599,7 +2599,7 @@
         },
         "kind": "transform",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a remis son texte à temps.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne du clavier, l’élève a remis son texte à temps."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "Le vent faisait tomber les gobelets. Les clients ont terminé leur repas.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le vent faisait tomber les gobelets, les clients ont terminé leur repas."
         ],
@@ -2633,7 +2633,7 @@
         },
         "kind": "transform",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. L’apprentie a commencé son travail à l’heure.",
-        "directive": "Reliez les informations avec la construction « Bien que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Bien que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Bien que les gants d’une apprentie aient pris l’eau, l’apprentie a commencé son travail à l’heure."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "La boutique avait reçu beaucoup de clients. Les clients ont fait leurs achats avant la fermeture.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’affluence, les clients ont fait leurs achats avant la fermeture."
         ],
@@ -2667,7 +2667,7 @@
         },
         "kind": "transform",
         "prompt": "Les outils habituels manquaient. Les enfants ont planté les graines.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si les outils habituels manquaient, les enfants ont planté les graines."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "La salle était trop petite. Tous les inscrits ont assisté à la rencontre.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La salle était trop petite. Pourtant, tous les inscrits ont assisté à la rencontre."
         ],
@@ -2701,7 +2701,7 @@
         },
         "kind": "transform",
         "prompt": "Le chiot avait peur du bruit. La soigneuse a réussi à lui donner son repas.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le bruit à l’entrée, la soigneuse a réussi à lui donner son repas."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "Le quai principal était en travaux. Les voyageurs ont rejoint leur train à temps.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si le quai principal était en travaux, les voyageurs ont rejoint leur train à temps."
         ],
@@ -2735,7 +2735,7 @@
         },
         "kind": "transform",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont trouvé leur chemin grâce à un agent.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. Pourtant, des visiteurs ont trouvé leur chemin grâce à un agent."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Les bandes magnétiques se détérioraient. Le public a entendu les témoignages.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’usure des bandes, le public a entendu les témoignages."
         ],
@@ -2769,7 +2769,7 @@
         },
         "kind": "transform",
         "prompt": "Des sacs gênaient le passage. Les élèves ont pu atteindre la cantine à l’heure.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si des sacs gênaient le passage, les élèves ont pu atteindre la cantine à l’heure."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil desséchait la terre en surface. Les enfants ont réussi à sauver plusieurs plants.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le soleil desséchait la terre en surface. Pourtant, les enfants ont réussi à sauver plusieurs plants."
         ],
@@ -2803,7 +2803,7 @@
         },
         "kind": "transform",
         "prompt": "Le micro du guichet était en panne. Tous les dossiers ont été remis à temps.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne du micro, tous les dossiers ont été remis à temps."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Les machines faisaient trop de bruit. Les élèves ont pu suivre la démonstration depuis le couloir.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si les machines faisaient trop de bruit, les élèves ont pu suivre la démonstration depuis le couloir."
         ],
@@ -2837,7 +2837,7 @@
         },
         "kind": "transform",
         "prompt": "Le réseau de l’école était inaccessible. Les élèves ont pu commencer à l’heure.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le réseau de l’école était inaccessible. Pourtant, les élèves ont pu commencer à l’heure."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "Le prix était affiché seulement par kilo. La vendeuse a terminé toutes les commandes.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le mode d’affichage du prix, la vendeuse a terminé toutes les commandes."
         ],
@@ -2871,7 +2871,7 @@
         },
         "kind": "transform",
         "prompt": "La marche du quai était trop haute. Les passagers ont tous gagné la rive.",
-        "directive": "Reliez les informations avec la construction « Même si ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Même si ». Gardez le lien et le sens des faits.",
         "answers": [
           "Même si la marche du quai était trop haute, les passagers ont tous gagné la rive."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs numéros avaient pris l’eau. L’équipe a distribué les exemplaires restés secs.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. Pourtant, l’équipe a distribué les exemplaires restés secs."
         ],
@@ -2917,7 +2917,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le passage signalé puis réécrivez l’énoncé."
+      "correct": "Corrigez la partie indiquée. Réécrivez la phrase."
     },
     "units": [
       {
@@ -4322,7 +4322,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -6267,7 +6267,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -6281,7 +6281,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause dehors.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que la cour soit inondée, les élèves ont pris leur pause dehors.\nRéponse possible à la relance : La cour était inondée."
         ],
@@ -6313,7 +6313,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La ligne de tram était coupée. Des voyageurs sont arrivés à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si la ligne de tram était coupée, des voyageurs sont arrivés à l’heure.\nRéponse possible à la relance : La ligne de tram était coupée."
         ],
@@ -6345,7 +6345,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bouton était trop haut. L’équipe a accueilli tout le monde.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que le bouton soit trop haut, l’équipe a accueilli tout le monde.\nRéponse possible à la relance : Le bouton était trop haut."
         ],
@@ -6377,7 +6377,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le choix de livres était réduit. Les lecteurs ont trouvé des ouvrages qui leur convenaient.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le petit choix de livres, les lecteurs ont trouvé des ouvrages qui leur convenaient.\nRéponse possible à la relance : Le choix de livres était réduit."
         ],
@@ -6409,7 +6409,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une fuite a mouillé le plafond. Les emprunts ont continué dans le hall.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien qu’une fuite ait mouillé le plafond, les emprunts ont continué dans le hall.\nRéponse possible à la relance : Une fuite a mouillé le plafond."
         ],
@@ -6441,7 +6441,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La passerelle était fermée. Les familles ont atteint la plage par un détour.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "La passerelle était fermée. Pourtant, les familles ont atteint la plage par un détour.\nRéponse possible à la relance : La passerelle était fermée."
         ],
@@ -6473,7 +6473,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le public du fond entendait mal. Le concert a pu aller jusqu’au dernier morceau.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le volume trop faible, le concert a pu aller jusqu’au dernier morceau.\nRéponse possible à la relance : Le public du fond entendait mal."
         ],
@@ -6505,7 +6505,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le guichet fermait à seize heures. Une élève a réussi à remettre le dossier avant la fermeture.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le guichet fermait à seize heures, une élève a réussi à remettre le dossier avant la fermeture.\nRéponse possible à la relance : Le guichet fermait à seize heures."
         ],
@@ -6537,7 +6537,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les sacs étaient presque identiques. Une monitrice a retrouvé le bon sac grâce à un indice.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que les sacs soient presque identiques, une monitrice a retrouvé le bon sac grâce à un indice.\nRéponse possible à la relance : Les sacs étaient presque identiques."
         ],
@@ -6569,7 +6569,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des taches sont apparues près de la fresque. Les artistes ont terminé la fresque à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré les éclaboussures, les artistes ont terminé la fresque à l’heure.\nRéponse possible à la relance : Des taches sont apparues près de la fresque."
         ],
@@ -6601,7 +6601,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le texte était trop petit. Un voyageur a retrouvé son bus en consultant le tableau intérieur.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que le texte soit trop petit, un voyageur a retrouvé son bus en consultant le tableau intérieur.\nRéponse possible à la relance : Le texte était trop petit."
         ],
@@ -6633,7 +6633,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les objets n’avaient pas tous d’étiquette. Une bénévole a reconnu le modèle même sans étiquette.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Les objets n’avaient pas tous d’étiquette. Pourtant, une bénévole a reconnu le modèle même sans étiquette.\nRéponse possible à la relance : Les objets n’avaient pas tous d’étiquette."
         ],
@@ -6665,7 +6665,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le terrain était détrempé. Les équipes ont terminé le tournoi le même jour.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que le terrain soit détrempé, les équipes ont terminé le tournoi le même jour.\nRéponse possible à la relance : Le terrain était détrempé."
         ],
@@ -6697,7 +6697,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le soleil chauffait les bancs. Le groupe a partagé son repas à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le soleil chauffait les bancs, le groupe a partagé son repas à l’heure.\nRéponse possible à la relance : Le soleil chauffait les bancs."
         ],
@@ -6729,7 +6729,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’ascenseur était en panne. Un parent en fauteuil a rejoint la réunion par la cour.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que l’ascenseur soit en panne, un parent en fauteuil a rejoint la réunion par la cour.\nRéponse possible à la relance : L’ascenseur était en panne."
         ],
@@ -6761,7 +6761,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La bibliothèque fermait avant le retour du car. Une lectrice a remis son livre dans la boîte de retour.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré l’horaire de fermeture, une lectrice a remis son livre dans la boîte de retour.\nRéponse possible à la relance : La bibliothèque fermait avant le retour du car."
         ],
@@ -6793,7 +6793,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les gilets étaient trop grands. Tous les enfants ont pu prendre part à la sortie.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si les gilets étaient trop grands, tous les enfants ont pu prendre part à la sortie.\nRéponse possible à la relance : Les gilets étaient trop grands."
         ],
@@ -6825,7 +6825,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’équipe a terminé son entraînement.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. Pourtant, l’équipe a terminé son entraînement.\nRéponse possible à la relance : Les radiateurs ne fonctionnaient plus."
         ],
@@ -6857,7 +6857,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le vent avait emporté une flèche. Les trois premiers coureurs ont suivi le bon chemin.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le vent, les trois premiers coureurs ont suivi le bon chemin.\nRéponse possible à la relance : Le vent avait emporté une flèche."
         ],
@@ -6889,7 +6889,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chemin de la digue était barré. Des cyclistes ont rejoint le parc par l’autre entrée.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le chemin de la digue était barré, des cyclistes ont rejoint le parc par l’autre entrée.\nRéponse possible à la relance : Le chemin de la digue était barré."
         ],
@@ -6921,7 +6921,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La conduite devait être changée. La cantine a servi le repas en utilisant la réserve.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que la conduite doive être changée, la cantine a servi le repas en utilisant la réserve.\nRéponse possible à la relance : La conduite devait être changée."
         ],
@@ -6953,7 +6953,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’atelier avait peu de matériel. Des débutants sont venus même avec peu de matériel.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le manque de matériel, des débutants sont venus même avec peu de matériel.\nRéponse possible à la relance : L’atelier avait peu de matériel."
         ],
@@ -6985,7 +6985,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "De nombreux visiteurs sont arrivés en même temps. Les bénévoles ont accueilli tout le monde avant midi.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si de nombreux visiteurs sont arrivés en même temps, les bénévoles ont accueilli tout le monde avant midi.\nRéponse possible à la relance : De nombreux visiteurs sont arrivés en même temps."
         ],
@@ -7017,7 +7017,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le téléphone de la guide était déchargé. La guide a terminé sa visite avec un plan papier.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Le téléphone de la guide était déchargé. Pourtant, la guide a terminé sa visite avec un plan papier.\nRéponse possible à la relance : Le téléphone de la guide était déchargé."
         ],
@@ -7049,7 +7049,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le camion était trop haut. Les livreuses ont remis le colis le jour prévu.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que le camion soit trop haut, les livreuses ont remis le colis le jour prévu.\nRéponse possible à la relance : Le camion était trop haut."
         ],
@@ -7081,7 +7081,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le soleil avait séché le sol. Plusieurs fleurs ont passé la journée sans problème.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le soleil avait séché le sol, plusieurs fleurs ont passé la journée sans problème.\nRéponse possible à la relance : Le soleil avait séché le sol."
         ],
@@ -7113,7 +7113,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La livraison était en retard. Les visiteurs ont été accueillis.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "La livraison était en retard. Pourtant, les visiteurs ont été accueillis.\nRéponse possible à la relance : La livraison était en retard."
         ],
@@ -7145,7 +7145,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une élève ne mangeait pas d’œufs. La classe a mangé ensemble à la même heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré une allergie aux œufs, la classe a mangé ensemble à la même heure.\nRéponse possible à la relance : Une élève ne mangeait pas d’œufs."
         ],
@@ -7177,7 +7177,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La salle du haut était difficile à trouver. Plusieurs visiteurs ont trouvé l’exposition seuls.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si la salle du haut était difficile à trouver, plusieurs visiteurs ont trouvé l’exposition seuls.\nRéponse possible à la relance : La salle du haut était difficile à trouver."
         ],
@@ -7209,7 +7209,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La tempête avait fait tomber des branches. Le groupe a atteint le refuge avant midi.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que la tempête ait fait tomber des branches, le groupe a atteint le refuge avant midi.\nRéponse possible à la relance : La tempête avait fait tomber des branches."
         ],
@@ -7241,7 +7241,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont pu monter dans le dernier train.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré la panne de la lampe, les voyageurs ont pu monter dans le dernier train.\nRéponse possible à la relance : La lampe du bord ne fonctionnait plus."
         ],
@@ -7273,7 +7273,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Un escalier bloquait le passage vers la scène. Les musiciens ont joué sur la scène le soir même.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si un escalier bloquait le passage vers la scène, les musiciens ont joué sur la scène le soir même.\nRéponse possible à la relance : Un escalier bloquait le passage vers la scène."
         ],
@@ -7305,7 +7305,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. Les deux équipes ont quitté le dépôt ensemble.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que plusieurs personnes n’aient pas reçu le planning, les deux équipes ont quitté le dépôt ensemble.\nRéponse possible à la relance : Plusieurs personnes n’avaient pas reçu le planning."
         ],
@@ -7337,7 +7337,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La pluie a mouillé les serviettes. L’équipe a remis des serviettes propres à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré l’averse, l’équipe a remis des serviettes propres à l’heure.\nRéponse possible à la relance : La pluie a mouillé les serviettes."
         ],
@@ -7369,7 +7369,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bureau avait reçu des messages en double. Le secrétariat a constitué les groupes avant la visite.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le bureau avait reçu des messages en double, le secrétariat a constitué les groupes avant la visite.\nRéponse possible à la relance : Le bureau avait reçu des messages en double."
         ],
@@ -7401,7 +7401,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont vidé le camion avant la pause.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Les caisses étaient trop lourdes. Pourtant, les apprentis ont vidé le camion avant la pause.\nRéponse possible à la relance : Les caisses étaient trop lourdes."
         ],
@@ -7433,7 +7433,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La porte du petit local était étroite. Les employés ont emporté l’armoire le même jour.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que la porte du petit local soit étroite, les employés ont emporté l’armoire le même jour.\nRéponse possible à la relance : La porte du petit local était étroite."
         ],
@@ -7465,7 +7465,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le fichier était dans un format inconnu. La projection a débuté peu après l’heure prévue.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le fichier était dans un format inconnu, la projection a débuté peu après l’heure prévue.\nRéponse possible à la relance : Le fichier était dans un format inconnu."
         ],
@@ -7497,7 +7497,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le corridor prenait l’humidité. Les familles ont vu le dessin pendant la visite.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Le corridor prenait l’humidité. Pourtant, les familles ont vu le dessin pendant la visite.\nRéponse possible à la relance : Le corridor prenait l’humidité."
         ],
@@ -7529,7 +7529,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a gardé des fruits en bon état.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le soleil sur le stand, la vendeuse a gardé des fruits en bon état.\nRéponse possible à la relance : Les fruits étaient restés en plein soleil."
         ],
@@ -7561,7 +7561,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La rue était trop étroite pour le camion. Les habitants ont déposé leur verre avant midi.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si la rue était trop étroite pour le camion, les habitants ont déposé leur verre avant midi.\nRéponse possible à la relance : La rue était trop étroite pour le camion."
         ],
@@ -7593,7 +7593,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La borne ne lisait plus les billets. Les élèves ont pris le bus à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "La borne ne lisait plus les billets. Pourtant, les élèves ont pris le bus à l’heure.\nRéponse possible à la relance : La borne ne lisait plus les billets."
         ],
@@ -7625,7 +7625,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a remis son texte à temps.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré la panne du clavier, l’élève a remis son texte à temps.\nRéponse possible à la relance : Le clavier de l’élève ne marchait plus."
         ],
@@ -7657,7 +7657,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le vent faisait tomber les gobelets. Les clients ont terminé leur repas.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le vent faisait tomber les gobelets, les clients ont terminé leur repas.\nRéponse possible à la relance : Le vent faisait tomber les gobelets."
         ],
@@ -7689,7 +7689,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. L’apprentie a commencé son travail à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Bien que les gants d’une apprentie aient pris l’eau, l’apprentie a commencé son travail à l’heure.\nRéponse possible à la relance : Les gants d’une apprentie avaient pris l’eau."
         ],
@@ -7721,7 +7721,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La boutique avait reçu beaucoup de clients. Les clients ont fait leurs achats avant la fermeture.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré l’affluence, les clients ont fait leurs achats avant la fermeture.\nRéponse possible à la relance : La boutique avait reçu beaucoup de clients."
         ],
@@ -7753,7 +7753,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les outils habituels manquaient. Les enfants ont planté les graines.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si les outils habituels manquaient, les enfants ont planté les graines.\nRéponse possible à la relance : Les outils habituels manquaient."
         ],
@@ -7785,7 +7785,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La salle était trop petite. Tous les inscrits ont assisté à la rencontre.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "La salle était trop petite. Pourtant, tous les inscrits ont assisté à la rencontre.\nRéponse possible à la relance : La salle était trop petite."
         ],
@@ -7817,7 +7817,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chiot avait peur du bruit. La soigneuse a réussi à lui donner son repas.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le bruit à l’entrée, la soigneuse a réussi à lui donner son repas.\nRéponse possible à la relance : Le chiot avait peur du bruit."
         ],
@@ -7849,7 +7849,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le quai principal était en travaux. Les voyageurs ont rejoint leur train à temps.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si le quai principal était en travaux, les voyageurs ont rejoint leur train à temps.\nRéponse possible à la relance : Le quai principal était en travaux."
         ],
@@ -7881,7 +7881,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont trouvé leur chemin grâce à un agent.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. Pourtant, des visiteurs ont trouvé leur chemin grâce à un agent.\nRéponse possible à la relance : L’affiche était illisible à plusieurs mètres."
         ],
@@ -7913,7 +7913,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bandes magnétiques se détérioraient. Le public a entendu les témoignages.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré l’usure des bandes, le public a entendu les témoignages.\nRéponse possible à la relance : Les bandes magnétiques se détérioraient."
         ],
@@ -7945,7 +7945,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des sacs gênaient le passage. Les élèves ont pu atteindre la cantine à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si des sacs gênaient le passage, les élèves ont pu atteindre la cantine à l’heure.\nRéponse possible à la relance : Des sacs gênaient le passage."
         ],
@@ -7977,7 +7977,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le soleil desséchait la terre en surface. Les enfants ont réussi à sauver plusieurs plants.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Le soleil desséchait la terre en surface. Pourtant, les enfants ont réussi à sauver plusieurs plants.\nRéponse possible à la relance : Le soleil desséchait la terre en surface."
         ],
@@ -8009,7 +8009,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le micro du guichet était en panne. Tous les dossiers ont été remis à temps.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré la panne du micro, tous les dossiers ont été remis à temps.\nRéponse possible à la relance : Le micro du guichet était en panne."
         ],
@@ -8041,7 +8041,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les machines faisaient trop de bruit. Les élèves ont pu suivre la démonstration depuis le couloir.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si les machines faisaient trop de bruit, les élèves ont pu suivre la démonstration depuis le couloir.\nRéponse possible à la relance : Les machines faisaient trop de bruit."
         ],
@@ -8073,7 +8073,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le réseau de l’école était inaccessible. Les élèves ont pu commencer à l’heure.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Le réseau de l’école était inaccessible. Pourtant, les élèves ont pu commencer à l’heure.\nRéponse possible à la relance : Le réseau de l’école était inaccessible."
         ],
@@ -8105,7 +8105,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le prix était affiché seulement par kilo. La vendeuse a terminé toutes les commandes.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Malgré le mode d’affichage du prix, la vendeuse a terminé toutes les commandes.\nRéponse possible à la relance : Le prix était affiché seulement par kilo."
         ],
@@ -8137,7 +8137,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La marche du quai était trop haute. Les passagers ont tous gagné la rive.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Même si la marche du quai était trop haute, les passagers ont tous gagné la rive.\nRéponse possible à la relance : La marche du quai était trop haute."
         ],
@@ -8169,7 +8169,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs numéros avaient pris l’eau. L’équipe a distribué les exemplaires restés secs.",
-        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Relance : « Quel obstacle fallait-il surmonter ? »",
+        "task": "Expliquez à un camarade ce qui s’est produit malgré l’obstacle. Marquez la concession. Question suivante : « Quel obstacle fallait-il surmonter ? »",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. Pourtant, l’équipe a distribué les exemplaires restés secs.\nRéponse possible à la relance : Plusieurs numéros avaient pris l’eau."
         ],

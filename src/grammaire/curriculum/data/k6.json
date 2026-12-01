@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1967,8 +1967,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -3819,7 +3819,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -3832,7 +3832,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont pris leur pause sous le préau. Les élèves du bâtiment B sont rentrés en classe.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont pris leur pause sous le préau, mais les élèves du bâtiment B sont rentrés en classe."
         ],
@@ -3849,7 +3849,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont pris la navette. Les cyclistes ont suivi la route du lac.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont pris la navette, alors que les cyclistes ont suivi la route du lac."
         ],
@@ -3866,7 +3866,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé de l’aide, tandis que la porte arrière avait une sonnette basse."
         ],
@@ -3883,7 +3883,7 @@
         },
         "kind": "transform",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le car scolaire a conservé son trajet habituel.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le bibliobus s’est arrêté au hameau, mais le car scolaire a conservé son trajet habituel."
         ],
@@ -3900,7 +3900,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothécaire a fermé la réserve. La salle de lecture est restée ouverte.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La bibliothécaire a fermé la réserve, alors que la salle de lecture est restée ouverte."
         ],
@@ -3917,7 +3917,7 @@
         },
         "kind": "transform",
         "prompt": "Les familles ont suivi le sentier du bois. Les marcheurs du matin avaient traversé par le pont.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les familles ont suivi le sentier du bois, tandis que les marcheurs du matin avaient traversé par le pont."
         ],
@@ -3934,7 +3934,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public des premiers rangs entendait bien.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a déplacé un haut-parleur, mais le public des premiers rangs entendait bien."
         ],
@@ -3951,7 +3951,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Leurs formateurs ont pu passer pendant la pause.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi, alors que leurs formateurs ont pu passer pendant la pause."
         ],
@@ -3968,7 +3968,7 @@
         },
         "kind": "transform",
         "prompt": "Les moniteurs ont confondu deux affaires. Les vestes portaient toutes un prénom.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les moniteurs ont confondu deux affaires, tandis que les vestes portaient toutes un prénom."
         ],
@@ -3985,7 +3985,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a déplacé un stand. Le stand des livres n’a pas bougé.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a déplacé un stand, mais le stand des livres n’a pas bougé."
         ],
@@ -4002,7 +4002,7 @@
         },
         "kind": "transform",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet, alors que les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -4019,7 +4019,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont identifié les objets. Les documents papier sont restés à l’atelier.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont identifié les objets, tandis que les documents papier sont restés à l’atelier."
         ],
@@ -4036,7 +4036,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a déplacé les matchs au gymnase. Le club voisin a reporté son tournoi.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a déplacé les matchs au gymnase, mais le club voisin a reporté son tournoi."
         ],
@@ -4053,7 +4053,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a mangé sous les arbres. Les coureurs ont pris leur pause dans la salle.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a mangé sous les arbres, alors que les coureurs ont pris leur pause dans la salle."
         ],
@@ -4070,7 +4070,7 @@
         },
         "kind": "transform",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour, tandis que l’entrée principale était plus proche du parking."
         ],
@@ -4087,7 +4087,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a décalé la date de retour. Les habitants du centre ont rendu les livres le samedi.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a décalé la date de retour, mais les habitants du centre ont rendu les livres le samedi."
         ],
@@ -4104,7 +4104,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les adultes ont gardé les gilets du club.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe, alors que les adultes ont gardé les gilets du club."
         ],
@@ -4121,7 +4121,7 @@
         },
         "kind": "transform",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les équipes du haut ont gardé leur ancienne salle.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement, tandis que les équipes du haut ont gardé leur ancienne salle."
         ],
@@ -4138,7 +4138,7 @@
         },
         "kind": "transform",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Les marcheurs disposaient déjà d’un plan.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol, mais les marcheurs disposaient déjà d’un plan."
         ],
@@ -4155,7 +4155,7 @@
         },
         "kind": "transform",
         "prompt": "Les cyclistes ont contourné le parc. Les piétons sont passés devant la mairie.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les cyclistes ont contourné le parc, alors que les piétons sont passés devant la mairie."
         ],
@@ -4172,7 +4172,7 @@
         },
         "kind": "transform",
         "prompt": "Les techniciens ont coupé l’eau. Le bâtiment voisin est resté alimenté.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les techniciens ont coupé l’eau, tandis que le bâtiment voisin est resté alimenté."
         ],
@@ -4189,7 +4189,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le cours de peinture a gardé un petit groupe.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois, mais le cours de peinture a gardé un petit groupe."
         ],
@@ -4206,7 +4206,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse, alors que la caisse de la buvette est restée fermée."
         ],
@@ -4223,7 +4223,7 @@
         },
         "kind": "transform",
         "prompt": "La guide a imprimé les adresses. Les visiteurs utilisaient leurs téléphones.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La guide a imprimé les adresses, tandis que les visiteurs utilisaient leurs téléphones."
         ],
@@ -4240,7 +4240,7 @@
         },
         "kind": "transform",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Les camionnettes sont entrées dans le dépôt.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour, mais les camionnettes sont entrées dans le dépôt."
         ],
@@ -4257,7 +4257,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le carré d’herbes est resté assez humide.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs, alors que le carré d’herbes est resté assez humide."
         ],
@@ -4274,7 +4274,7 @@
         },
         "kind": "transform",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les badges des journalistes ont été préparés à part.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures, tandis que les badges des journalistes ont été préparés à part."
         ],
@@ -4291,7 +4291,7 @@
         },
         "kind": "transform",
         "prompt": "La cantine a préparé une autre entrée. Les autres élèves ont pris l’entrée habituelle.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cantine a préparé une autre entrée, mais les autres élèves ont pris l’entrée habituelle."
         ],
@@ -4308,7 +4308,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé leur chemin. La galerie du bas était bien indiquée.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé leur chemin, alors que la galerie du bas était bien indiquée."
         ],
@@ -4325,7 +4325,7 @@
         },
         "kind": "transform",
         "prompt": "Les marcheurs ont pris un autre chemin. Les agents sont passés par la route de service.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les marcheurs ont pris un autre chemin, tandis que les agents sont passés par la route de service."
         ],
@@ -4342,7 +4342,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont attendu sous l’abri. Les personnes au guichet avaient assez de lumière.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont attendu sous l’abri, mais les personnes au guichet avaient assez de lumière."
         ],
@@ -4359,7 +4359,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a inventé un autre trajet. Les instruments légers sont passés par l’escalier.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a inventé un autre trajet, alors que les instruments légers sont passés par l’escalier."
         ],
@@ -4376,7 +4376,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a organisé un bref échange. Les personnes du matin avaient déjà leur liste.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a organisé un bref échange, tandis que les personnes du matin avaient déjà leur liste."
         ],
@@ -4393,7 +4393,7 @@
         },
         "kind": "transform",
         "prompt": "Les agents les ont étendues dans la salle chauffée. Les draps sont restés secs dans leur armoire.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée, mais les draps sont restés secs dans leur armoire."
         ],
@@ -4410,7 +4410,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions, alors que le groupe du soir avait rempli une feuille sur place."
         ],
@@ -4427,7 +4427,7 @@
         },
         "kind": "transform",
         "prompt": "Les apprentis ont demandé un chariot. Les clients ont porté les petites boîtes.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les apprentis ont demandé un chariot, tandis que les clients ont porté les petites boîtes."
         ],
@@ -4444,7 +4444,7 @@
         },
         "kind": "transform",
         "prompt": "Les employés ont démonté une armoire. Les étagères sont passées sans difficulté.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les employés ont démonté une armoire, mais les étagères sont passées sans difficulté."
         ],
@@ -4461,7 +4461,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier de musique s’ouvrait normalement.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a préparé une nouvelle copie, alors que le fichier de musique s’ouvrait normalement."
         ],
@@ -4478,7 +4478,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont retiré leur affiche. Le panneau de bois n’était pas abîmé.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont retiré leur affiche, tandis que le panneau de bois n’était pas abîmé."
         ],
@@ -4495,7 +4495,7 @@
         },
         "kind": "transform",
         "prompt": "La vendeuse a déplacé les paniers. Le stand de fleurs est resté près de la rue.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "La vendeuse a déplacé les paniers, mais le stand de fleurs est resté près de la rue."
         ],
@@ -4512,7 +4512,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. Les rues voisines ont gardé leur horaire habituel.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard, alors que les rues voisines ont gardé leur horaire habituel."
         ],
@@ -4529,7 +4529,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ouvert le guichet. L’application continuait à vendre des billets.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ouvert le guichet, tandis que l’application continuait à vendre des billets."
         ],
@@ -4546,7 +4546,7 @@
         },
         "kind": "transform",
         "prompt": "L’élève a utilisé un clavier prêté. Les autres élèves ont gardé leur matériel.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’élève a utilisé un clavier prêté, mais les autres élèves ont gardé leur matériel."
         ],
@@ -4563,7 +4563,7 @@
         },
         "kind": "transform",
         "prompt": "Le serveur a fermé la terrasse. La salle intérieure est restée ouverte.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le serveur a fermé la terrasse, alors que la salle intérieure est restée ouverte."
         ],
@@ -4580,7 +4580,7 @@
         },
         "kind": "transform",
         "prompt": "Elle a pris une paire sèche au dépôt. Les autres ont gardé leurs gants.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Elle a pris une paire sèche au dépôt, tandis que les autres ont gardé leurs gants."
         ],
@@ -4597,7 +4597,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a ouvert une autre caisse. Le rayon du haut est resté calme.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a ouvert une autre caisse, mais le rayon du haut est resté calme."
         ],
@@ -4614,7 +4614,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont reconnu chaque plante, alors que les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -4631,7 +4631,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a changé de salle. La troupe de danse a gardé sa salle habituelle.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a changé de salle, tandis que la troupe de danse a gardé sa salle habituelle."
         ],
@@ -4648,7 +4648,7 @@
         },
         "kind": "transform",
         "prompt": "Une bénévole l’a déplacé dans un coin calme. Les grands chiens sont restés près du portail.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une bénévole l’a déplacé dans un coin calme, mais les grands chiens sont restés près du portail."
         ],
@@ -4665,7 +4665,7 @@
         },
         "kind": "transform",
         "prompt": "Les trains sont partis du quai quatre. Les cars sont partis de la même gare routière.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les trains sont partis du quai quatre, alors que les cars sont partis de la même gare routière."
         ],
@@ -4682,7 +4682,7 @@
         },
         "kind": "transform",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. Le groupe guidé avait reçu un plan lisible.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours, tandis que le groupe guidé avait reçu un plan lisible."
         ],
@@ -4699,7 +4699,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a limité les écoutes des originaux. Les fichiers numériques sont restés accessibles en ligne.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a limité les écoutes des originaux, mais les fichiers numériques sont restés accessibles en ligne."
         ],
@@ -4716,7 +4716,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Les classes du bâtiment B avaient déjà un vestiaire.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs, alors que les classes du bâtiment B avaient déjà un vestiaire."
         ],
@@ -4733,7 +4733,7 @@
         },
         "kind": "transform",
         "prompt": "Les bacs ont été déplacés près du mur. Les plantes de la serre ont gardé leur place.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bacs ont été déplacés près du mur, tandis que les plantes de la serre ont gardé leur place."
         ],
@@ -4750,7 +4750,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le numéro du guichet voisin s’affichait à l’écran.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau, mais le numéro du guichet voisin s’affichait à l’écran."
         ],
@@ -4767,7 +4767,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a quitté le hall principal. Les deux mécaniciens sont restés à leur poste.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a quitté le hall principal, alors que les deux mécaniciens sont restés à leur poste."
         ],
@@ -4784,7 +4784,7 @@
         },
         "kind": "transform",
         "prompt": "La classe a reçu une version papier. Une autre classe avait déjà téléchargé le document.",
-        "directive": "Reliez les informations avec la construction « tandis qu’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis qu’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "La classe a reçu une version papier, tandis qu’une autre classe avait déjà téléchargé le document."
         ],
@@ -4801,7 +4801,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Les clients du stand voisin connaissaient le prix à la pièce.",
-        "directive": "Reliez les informations avec la construction « mais ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « mais ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche, mais les clients du stand voisin connaissaient le prix à la pièce."
         ],
@@ -4818,7 +4818,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.",
-        "directive": "Reliez les informations avec la construction « alors que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « alors que ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre, alors que le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -4835,7 +4835,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Les fiches de la bibliothèque étaient protégées à l’intérieur.",
-        "directive": "Reliez les informations avec la construction « tandis que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « tandis que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux, tandis que les fiches de la bibliothèque étaient protégées à l’intérieur."
         ],
@@ -4864,7 +4864,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -4877,7 +4877,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont pris leur pause sous le préau. Les élèves du bâtiment B sont rentrés en classe.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont pris leur pause sous le préau. En revanche, les élèves du bâtiment B sont rentrés en classe."
         ],
@@ -4894,7 +4894,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont pris la navette. Les cyclistes ont suivi la route du lac.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont pris la navette. En revanche, les cyclistes ont suivi la route du lac."
         ],
@@ -4911,7 +4911,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse."
         ],
@@ -4928,7 +4928,7 @@
         },
         "kind": "transform",
         "prompt": "Le choix de livres était réduit. Les lecteurs ont trouvé des ouvrages qui leur convenaient.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le petit choix de livres, les lecteurs ont trouvé des ouvrages qui leur convenaient."
         ],
@@ -4945,7 +4945,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothécaire a fermé la réserve. La salle de lecture est restée ouverte.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "La bibliothécaire a fermé la réserve. En revanche, la salle de lecture est restée ouverte."
         ],
@@ -4962,7 +4962,7 @@
         },
         "kind": "transform",
         "prompt": "La passerelle était fermée. Les familles ont atteint la plage par un détour.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La passerelle était fermée. Pourtant, les familles ont atteint la plage par un détour."
         ],
@@ -4979,7 +4979,7 @@
         },
         "kind": "transform",
         "prompt": "Le public du fond entendait mal. Le concert a pu aller jusqu’au dernier morceau.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le volume trop faible, le concert a pu aller jusqu’au dernier morceau."
         ],
@@ -4996,7 +4996,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Leurs formateurs ont pu passer pendant la pause.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. En revanche, leurs formateurs ont pu passer pendant la pause."
         ],
@@ -5013,7 +5013,7 @@
         },
         "kind": "transform",
         "prompt": "Les moniteurs ont confondu deux affaires. Les vestes portaient toutes un prénom.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les moniteurs ont confondu deux affaires. En revanche, les vestes portaient toutes un prénom."
         ],
@@ -5030,7 +5030,7 @@
         },
         "kind": "transform",
         "prompt": "Des taches sont apparues près de la fresque. Les artistes ont terminé la fresque à l’heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré les éclaboussures, les artistes ont terminé la fresque à l’heure."
         ],
@@ -5047,7 +5047,7 @@
         },
         "kind": "transform",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -5064,7 +5064,7 @@
         },
         "kind": "transform",
         "prompt": "Les objets n’avaient pas tous d’étiquette. Une bénévole a reconnu le modèle même sans étiquette.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les objets n’avaient pas tous d’étiquette. Pourtant, une bénévole a reconnu le modèle même sans étiquette."
         ],
@@ -5081,7 +5081,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a déplacé les matchs au gymnase. Le club voisin a reporté son tournoi.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a déplacé les matchs au gymnase. En revanche, le club voisin a reporté son tournoi."
         ],
@@ -5098,7 +5098,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a mangé sous les arbres. Les coureurs ont pris leur pause dans la salle.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a mangé sous les arbres. En revanche, les coureurs ont pris leur pause dans la salle."
         ],
@@ -5115,7 +5115,7 @@
         },
         "kind": "transform",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking."
         ],
@@ -5132,7 +5132,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothèque fermait avant le retour du car. Une lectrice a remis son livre dans la boîte de retour.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’horaire de fermeture, une lectrice a remis son livre dans la boîte de retour."
         ],
@@ -5149,7 +5149,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les adultes ont gardé les gilets du club.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe. En revanche, les adultes ont gardé les gilets du club."
         ],
@@ -5166,7 +5166,7 @@
         },
         "kind": "transform",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’équipe a terminé son entraînement.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. Pourtant, l’équipe a terminé son entraînement."
         ],
@@ -5183,7 +5183,7 @@
         },
         "kind": "transform",
         "prompt": "Le vent avait emporté une flèche. Les trois premiers coureurs ont suivi le bon chemin.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le vent, les trois premiers coureurs ont suivi le bon chemin."
         ],
@@ -5200,7 +5200,7 @@
         },
         "kind": "transform",
         "prompt": "Les cyclistes ont contourné le parc. Les piétons sont passés devant la mairie.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les cyclistes ont contourné le parc. En revanche, les piétons sont passés devant la mairie."
         ],
@@ -5217,7 +5217,7 @@
         },
         "kind": "transform",
         "prompt": "Les techniciens ont coupé l’eau. Le bâtiment voisin est resté alimenté.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les techniciens ont coupé l’eau. En revanche, le bâtiment voisin est resté alimenté."
         ],
@@ -5234,7 +5234,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier avait peu de matériel. Des débutants sont venus même avec peu de matériel.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le manque de matériel, des débutants sont venus même avec peu de matériel."
         ],
@@ -5251,7 +5251,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée."
         ],
@@ -5268,7 +5268,7 @@
         },
         "kind": "transform",
         "prompt": "Le téléphone de la guide était déchargé. La guide a terminé sa visite avec un plan papier.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le téléphone de la guide était déchargé. Pourtant, la guide a terminé sa visite avec un plan papier."
         ],
@@ -5285,7 +5285,7 @@
         },
         "kind": "transform",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Les camionnettes sont entrées dans le dépôt.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour. En revanche, les camionnettes sont entrées dans le dépôt."
         ],
@@ -5302,7 +5302,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le carré d’herbes est resté assez humide.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En revanche, le carré d’herbes est resté assez humide."
         ],
@@ -5319,7 +5319,7 @@
         },
         "kind": "transform",
         "prompt": "La livraison était en retard. Les visiteurs ont été accueillis.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La livraison était en retard. Pourtant, les visiteurs ont été accueillis."
         ],
@@ -5336,7 +5336,7 @@
         },
         "kind": "transform",
         "prompt": "Une élève ne mangeait pas d’œufs. La classe a mangé ensemble à la même heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré une allergie aux œufs, la classe a mangé ensemble à la même heure."
         ],
@@ -5353,7 +5353,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé leur chemin. La galerie du bas était bien indiquée.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé leur chemin. En revanche, la galerie du bas était bien indiquée."
         ],
@@ -5370,7 +5370,7 @@
         },
         "kind": "transform",
         "prompt": "Les marcheurs ont pris un autre chemin. Les agents sont passés par la route de service.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En revanche, les agents sont passés par la route de service."
         ],
@@ -5387,7 +5387,7 @@
         },
         "kind": "transform",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont pu monter dans le dernier train.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne de la lampe, les voyageurs ont pu monter dans le dernier train."
         ],
@@ -5404,7 +5404,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a inventé un autre trajet. Les instruments légers sont passés par l’escalier.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a inventé un autre trajet. En revanche, les instruments légers sont passés par l’escalier."
         ],
@@ -5421,7 +5421,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a organisé un bref échange. Les personnes du matin avaient déjà leur liste.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a organisé un bref échange. En revanche, les personnes du matin avaient déjà leur liste."
         ],
@@ -5438,7 +5438,7 @@
         },
         "kind": "transform",
         "prompt": "La pluie a mouillé les serviettes. L’équipe a remis des serviettes propres à l’heure.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’averse, l’équipe a remis des serviettes propres à l’heure."
         ],
@@ -5455,7 +5455,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place."
         ],
@@ -5472,7 +5472,7 @@
         },
         "kind": "transform",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont vidé le camion avant la pause.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les caisses étaient trop lourdes. Pourtant, les apprentis ont vidé le camion avant la pause."
         ],
@@ -5489,7 +5489,7 @@
         },
         "kind": "transform",
         "prompt": "Les employés ont démonté une armoire. Les étagères sont passées sans difficulté.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les employés ont démonté une armoire. En revanche, les étagères sont passées sans difficulté."
         ],
@@ -5506,7 +5506,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier de musique s’ouvrait normalement.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En revanche, le fichier de musique s’ouvrait normalement."
         ],
@@ -5523,7 +5523,7 @@
         },
         "kind": "transform",
         "prompt": "Le corridor prenait l’humidité. Les familles ont vu le dessin pendant la visite.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le corridor prenait l’humidité. Pourtant, les familles ont vu le dessin pendant la visite."
         ],
@@ -5540,7 +5540,7 @@
         },
         "kind": "transform",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a gardé des fruits en bon état.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le soleil sur le stand, la vendeuse a gardé des fruits en bon état."
         ],
@@ -5557,7 +5557,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. Les rues voisines ont gardé leur horaire habituel.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard. En revanche, les rues voisines ont gardé leur horaire habituel."
         ],
@@ -5574,7 +5574,7 @@
         },
         "kind": "transform",
         "prompt": "La borne ne lisait plus les billets. Les élèves ont pris le bus à l’heure.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La borne ne lisait plus les billets. Pourtant, les élèves ont pris le bus à l’heure."
         ],
@@ -5591,7 +5591,7 @@
         },
         "kind": "transform",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a remis son texte à temps.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne du clavier, l’élève a remis son texte à temps."
         ],
@@ -5608,7 +5608,7 @@
         },
         "kind": "transform",
         "prompt": "Le serveur a fermé la terrasse. La salle intérieure est restée ouverte.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le serveur a fermé la terrasse. En revanche, la salle intérieure est restée ouverte."
         ],
@@ -5625,7 +5625,7 @@
         },
         "kind": "transform",
         "prompt": "Elle a pris une paire sèche au dépôt. Les autres ont gardé leurs gants.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Elle a pris une paire sèche au dépôt. En revanche, les autres ont gardé leurs gants."
         ],
@@ -5642,7 +5642,7 @@
         },
         "kind": "transform",
         "prompt": "La boutique avait reçu beaucoup de clients. Les clients ont fait leurs achats avant la fermeture.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’affluence, les clients ont fait leurs achats avant la fermeture."
         ],
@@ -5659,7 +5659,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -5676,7 +5676,7 @@
         },
         "kind": "transform",
         "prompt": "La salle était trop petite. Tous les inscrits ont assisté à la rencontre.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "La salle était trop petite. Pourtant, tous les inscrits ont assisté à la rencontre."
         ],
@@ -5693,7 +5693,7 @@
         },
         "kind": "transform",
         "prompt": "Le chiot avait peur du bruit. La soigneuse a réussi à lui donner son repas.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le bruit à l’entrée, la soigneuse a réussi à lui donner son repas."
         ],
@@ -5710,7 +5710,7 @@
         },
         "kind": "transform",
         "prompt": "Les trains sont partis du quai quatre. Les cars sont partis de la même gare routière.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les trains sont partis du quai quatre. En revanche, les cars sont partis de la même gare routière."
         ],
@@ -5727,7 +5727,7 @@
         },
         "kind": "transform",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont trouvé leur chemin grâce à un agent.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. Pourtant, des visiteurs ont trouvé leur chemin grâce à un agent."
         ],
@@ -5744,7 +5744,7 @@
         },
         "kind": "transform",
         "prompt": "Les bandes magnétiques se détérioraient. Le public a entendu les témoignages.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré l’usure des bandes, le public a entendu les témoignages."
         ],
@@ -5761,7 +5761,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Les classes du bâtiment B avaient déjà un vestiaire.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs. En revanche, les classes du bâtiment B avaient déjà un vestiaire."
         ],
@@ -5778,7 +5778,7 @@
         },
         "kind": "transform",
         "prompt": "Le soleil desséchait la terre en surface. Les enfants ont réussi à sauver plusieurs plants.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le soleil desséchait la terre en surface. Pourtant, les enfants ont réussi à sauver plusieurs plants."
         ],
@@ -5795,7 +5795,7 @@
         },
         "kind": "transform",
         "prompt": "Le micro du guichet était en panne. Tous les dossiers ont été remis à temps.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré la panne du micro, tous les dossiers ont été remis à temps."
         ],
@@ -5812,7 +5812,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a quitté le hall principal. Les deux mécaniciens sont restés à leur poste.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a quitté le hall principal. En revanche, les deux mécaniciens sont restés à leur poste."
         ],
@@ -5829,7 +5829,7 @@
         },
         "kind": "transform",
         "prompt": "Le réseau de l’école était inaccessible. Les élèves ont pu commencer à l’heure.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le réseau de l’école était inaccessible. Pourtant, les élèves ont pu commencer à l’heure."
         ],
@@ -5846,7 +5846,7 @@
         },
         "kind": "transform",
         "prompt": "Le prix était affiché seulement par kilo. La vendeuse a terminé toutes les commandes.",
-        "directive": "Reliez les informations avec la construction « Malgré ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Malgré ». Gardez le lien et le sens des faits.",
         "answers": [
           "Malgré le mode d’affichage du prix, la vendeuse a terminé toutes les commandes."
         ],
@@ -5863,7 +5863,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -5880,7 +5880,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs numéros avaient pris l’eau. L’équipe a distribué les exemplaires restés secs.",
-        "directive": "Reliez les informations avec la construction « Pourtant ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Pourtant ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. Pourtant, l’équipe a distribué les exemplaires restés secs."
         ],
@@ -5909,7 +5909,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -5955,7 +5955,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-cour-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La prof a ouvert le préau."
             ],
@@ -5967,7 +5967,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-cour-q3",
-            "prompt": "Par quelle porte les élèves sont-ils sortis mardi ?",
+            "prompt": "Par quelle porte est-ce que les élèves sont sortis mardi ?",
             "answers": [
               "Par la porte de la cantine."
             ],
@@ -6024,7 +6024,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-tram-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La régie a ajouté un départ à huit heures."
             ],
@@ -6093,7 +6093,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-porte-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La concierge a installé un bouton plus bas."
             ],
@@ -6105,7 +6105,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-porte-q3",
-            "prompt": "Pendant quelles heures l’entrée latérale est-elle ouverte ?",
+            "prompt": "Pendant quelles heures est-ce que l’entrée latérale est ouverte ?",
             "answers": [
               "De dix heures à seize heures."
             ],
@@ -6162,7 +6162,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-bibliobus-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le conducteur a préparé un itinéraire plus court."
             ],
@@ -6174,7 +6174,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-bibliobus-q3",
-            "prompt": "Où les habitants se sont-ils réunis ?",
+            "prompt": "Où est-ce que les habitants se sont réunis ?",
             "answers": [
               "Près du four communal."
             ],
@@ -6231,7 +6231,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-fuite-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Les employés ont sorti les cartons."
             ],
@@ -6243,7 +6243,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-fuite-q3",
-            "prompt": "Où l’équipe a-t-elle trouvé une flaque ?",
+            "prompt": "Où est-ce que l’équipe a trouvé une flaque ?",
             "answers": [
               "Sous l’étagère du fond."
             ],
@@ -6300,7 +6300,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-plage-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La commune a posé une flèche au croisement."
             ],
@@ -6312,7 +6312,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-plage-q3",
-            "prompt": "Vers quelle heure le groupe est-il arrivé du côté du bois ?",
+            "prompt": "Vers quelle heure est-ce que le groupe est arrivé du côté du bois ?",
             "answers": [
               "Vers onze heures."
             ],
@@ -6369,7 +6369,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-concert-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La régie a fait un essai avant l’ouverture."
             ],
@@ -6438,7 +6438,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-courrier-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le secrétariat a proposé un rendez-vous à dix-sept heures."
             ],
@@ -6450,7 +6450,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-courrier-q3",
-            "prompt": "Quel document faut-il apporter ?",
+            "prompt": "Quel document apporter ?",
             "answers": [
               "Sa carte."
             ],
@@ -6507,7 +6507,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-sacs-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le club a cousu des étiquettes."
             ],
@@ -6576,7 +6576,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-fresque-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Une bénévole a fixé une bâche."
             ],
@@ -6588,7 +6588,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-fresque-q3",
-            "prompt": "Que représente la fresque ?",
+            "prompt": "Qu’est-ce qu’on voit sur la fresque ?",
             "answers": [
               "Le lac en hiver."
             ],
@@ -6645,7 +6645,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-horaire-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La gare a imprimé un nouvel horaire."
             ],
@@ -6657,7 +6657,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-horaire-q3",
-            "prompt": "À quel moment l’horaire change-t-il ?",
+            "prompt": "Quand est-ce que l’horaire change ?",
             "answers": [
               "Lundi à cinq heures."
             ],
@@ -6714,7 +6714,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-vitrine-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La conservatrice a placé les étiquettes sous les objets."
             ],
@@ -6783,7 +6783,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-tournoi-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le club a réservé le gymnase."
             ],
@@ -6852,7 +6852,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-pique-nique-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Une animatrice a déplacé une table."
             ],
@@ -6864,7 +6864,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-pique-nique-q3",
-            "prompt": "Pourquoi mon amie voulait-elle s’asseoir près des jeux ?",
+            "prompt": "Pourquoi est-ce que mon amie voulait s’asseoir près des jeux ?",
             "answers": [
               "Pour garder les sacs en vue."
             ],
@@ -6921,7 +6921,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-ascenseur-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La directrice a annoncé le nouvel accès à l’entrée."
             ],
@@ -6990,7 +6990,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-livres-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La mairie a fixé une boîte à côté du portail."
             ],
@@ -7059,7 +7059,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-gilets-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le guide a classé les gilets par taille."
             ],
@@ -7071,7 +7071,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-gilets-q3",
-            "prompt": "Quel jour le guide travaille-t-il avec ces groupes ?",
+            "prompt": "Quel jour est-ce que le guide travaille avec ces groupes ?",
             "answers": [
               "Le mercredi."
             ],
@@ -7128,7 +7128,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-froid-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Le gardien a apporté des couvertures."
             ],
@@ -7197,7 +7197,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-piste-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "Une bénévole a montré le parcours sur un plan."
             ],
@@ -7209,7 +7209,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-piste-q3",
-            "prompt": "De quel endroit la course est-elle partie ?",
+            "prompt": "De quel endroit est-ce que la course est partie ?",
             "answers": [
               "Près du banc vert."
             ],
@@ -7266,7 +7266,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-digue-q2",
-            "prompt": "Quelle action a été menée pour répondre à la situation ?",
+            "prompt": "Quelle action a été faite dans cette situation ?",
             "answers": [
               "La commune a prévenu le club."
             ],
@@ -7278,7 +7278,7 @@
           },
           {
             "id": "gram-ex-k6-curriculum-d-b1-digue-q3",
-            "prompt": "Quelle règle s’applique aux chiens près du lac ?",
+            "prompt": "Quelle est la règle pour les chiens près du lac ?",
             "answers": [
               "Ils doivent être tenus en laisse."
             ],
@@ -7314,7 +7314,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -7328,7 +7328,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont pris leur pause sous le préau. Les élèves du bâtiment B sont rentrés en classe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les élèves ont pris leur pause sous le préau. En revanche, les élèves du bâtiment B sont rentrés en classe."
         ],
@@ -7360,7 +7360,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageurs ont pris la navette. Les cyclistes ont suivi la route du lac.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les voyageurs ont pris la navette. En revanche, les cyclistes ont suivi la route du lac."
         ],
@@ -7392,7 +7392,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse."
         ],
@@ -7424,7 +7424,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le choix de livres était réduit. Les lecteurs ont trouvé des ouvrages qui leur convenaient.\nAutre information : Le car scolaire a conservé son trajet habituel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le petit choix de livres, les lecteurs ont trouvé des ouvrages qui leur convenaient."
         ],
@@ -7456,7 +7456,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La bibliothécaire a fermé la réserve. La salle de lecture est restée ouverte.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La bibliothécaire a fermé la réserve. En revanche, la salle de lecture est restée ouverte."
         ],
@@ -7488,7 +7488,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La passerelle était fermée. Les familles ont atteint la plage par un détour.\nAutre information : Les marcheurs du matin avaient traversé par le pont.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La passerelle était fermée. Pourtant, les familles ont atteint la plage par un détour."
         ],
@@ -7520,7 +7520,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le public du fond entendait mal. Le concert a pu aller jusqu’au dernier morceau.\nAutre information : Le public des premiers rangs entendait bien.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le volume trop faible, le concert a pu aller jusqu’au dernier morceau."
         ],
@@ -7552,7 +7552,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Leurs formateurs ont pu passer pendant la pause.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. En revanche, leurs formateurs ont pu passer pendant la pause."
         ],
@@ -7584,7 +7584,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les moniteurs ont confondu deux affaires. Les vestes portaient toutes un prénom.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les moniteurs ont confondu deux affaires. En revanche, les vestes portaient toutes un prénom."
         ],
@@ -7616,7 +7616,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des taches sont apparues près de la fresque. Les artistes ont terminé la fresque à l’heure.\nAutre information : Le stand des livres n’a pas bougé.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré les éclaboussures, les artistes ont terminé la fresque à l’heure."
         ],
@@ -7648,7 +7648,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -7680,7 +7680,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les objets n’avaient pas tous d’étiquette. Une bénévole a reconnu le modèle même sans étiquette.\nAutre information : Les documents papier sont restés à l’atelier.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les objets n’avaient pas tous d’étiquette. Pourtant, une bénévole a reconnu le modèle même sans étiquette."
         ],
@@ -7712,7 +7712,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le club a déplacé les matchs au gymnase. Le club voisin a reporté son tournoi.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le club a déplacé les matchs au gymnase. En revanche, le club voisin a reporté son tournoi."
         ],
@@ -7744,7 +7744,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a mangé sous les arbres. Les coureurs ont pris leur pause dans la salle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le groupe a mangé sous les arbres. En revanche, les coureurs ont pris leur pause dans la salle."
         ],
@@ -7776,7 +7776,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking."
         ],
@@ -7808,7 +7808,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La bibliothèque fermait avant le retour du car. Une lectrice a remis son livre dans la boîte de retour.\nAutre information : Les habitants du centre ont rendu les livres le samedi.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré l’horaire de fermeture, une lectrice a remis son livre dans la boîte de retour."
         ],
@@ -7840,7 +7840,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les adultes ont gardé les gilets du club.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe. En revanche, les adultes ont gardé les gilets du club."
         ],
@@ -7872,7 +7872,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’équipe a terminé son entraînement.\nAutre information : Les équipes du haut ont gardé leur ancienne salle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. Pourtant, l’équipe a terminé son entraînement."
         ],
@@ -7904,7 +7904,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le vent avait emporté une flèche. Les trois premiers coureurs ont suivi le bon chemin.\nAutre information : Les marcheurs disposaient déjà d’un plan.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le vent, les trois premiers coureurs ont suivi le bon chemin."
         ],
@@ -7936,7 +7936,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cyclistes ont contourné le parc. Les piétons sont passés devant la mairie.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les cyclistes ont contourné le parc. En revanche, les piétons sont passés devant la mairie."
         ],
@@ -7968,7 +7968,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les techniciens ont coupé l’eau. Le bâtiment voisin est resté alimenté.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les techniciens ont coupé l’eau. En revanche, le bâtiment voisin est resté alimenté."
         ],
@@ -8000,7 +8000,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier avait peu de matériel. Des débutants sont venus même avec peu de matériel.\nAutre information : Le cours de peinture a gardé un petit groupe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le manque de matériel, des débutants sont venus même avec peu de matériel."
         ],
@@ -8032,7 +8032,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée."
         ],
@@ -8064,7 +8064,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le téléphone de la guide était déchargé. La guide a terminé sa visite avec un plan papier.\nAutre information : Les visiteurs utilisaient leurs téléphones.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le téléphone de la guide était déchargé. Pourtant, la guide a terminé sa visite avec un plan papier."
         ],
@@ -8096,7 +8096,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Les camionnettes sont entrées dans le dépôt.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour. En revanche, les camionnettes sont entrées dans le dépôt."
         ],
@@ -8128,7 +8128,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le carré d’herbes est resté assez humide.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En revanche, le carré d’herbes est resté assez humide."
         ],
@@ -8160,7 +8160,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La livraison était en retard. Les visiteurs ont été accueillis.\nAutre information : Les badges des journalistes ont été préparés à part.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La livraison était en retard. Pourtant, les visiteurs ont été accueillis."
         ],
@@ -8192,7 +8192,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une élève ne mangeait pas d’œufs. La classe a mangé ensemble à la même heure.\nAutre information : Les autres élèves ont pris l’entrée habituelle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré une allergie aux œufs, la classe a mangé ensemble à la même heure."
         ],
@@ -8224,7 +8224,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont demandé leur chemin. La galerie du bas était bien indiquée.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les visiteurs ont demandé leur chemin. En revanche, la galerie du bas était bien indiquée."
         ],
@@ -8256,7 +8256,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les marcheurs ont pris un autre chemin. Les agents sont passés par la route de service.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En revanche, les agents sont passés par la route de service."
         ],
@@ -8288,7 +8288,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont pu monter dans le dernier train.\nAutre information : Les personnes au guichet avaient assez de lumière.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré la panne de la lampe, les voyageurs ont pu monter dans le dernier train."
         ],
@@ -8320,7 +8320,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipe a inventé un autre trajet. Les instruments légers sont passés par l’escalier.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "L’équipe a inventé un autre trajet. En revanche, les instruments légers sont passés par l’escalier."
         ],
@@ -8352,7 +8352,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La responsable a organisé un bref échange. Les personnes du matin avaient déjà leur liste.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La responsable a organisé un bref échange. En revanche, les personnes du matin avaient déjà leur liste."
         ],
@@ -8384,7 +8384,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La pluie a mouillé les serviettes. L’équipe a remis des serviettes propres à l’heure.\nAutre information : Les draps sont restés secs dans leur armoire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré l’averse, l’équipe a remis des serviettes propres à l’heure."
         ],
@@ -8416,7 +8416,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place."
         ],
@@ -8448,7 +8448,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont vidé le camion avant la pause.\nAutre information : Les clients ont porté les petites boîtes.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les caisses étaient trop lourdes. Pourtant, les apprentis ont vidé le camion avant la pause."
         ],
@@ -8480,7 +8480,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les employés ont démonté une armoire. Les étagères sont passées sans difficulté.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les employés ont démonté une armoire. En revanche, les étagères sont passées sans difficulté."
         ],
@@ -8512,7 +8512,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier de musique s’ouvrait normalement.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En revanche, le fichier de musique s’ouvrait normalement."
         ],
@@ -8544,7 +8544,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le corridor prenait l’humidité. Les familles ont vu le dessin pendant la visite.\nAutre information : Le panneau de bois n’était pas abîmé.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le corridor prenait l’humidité. Pourtant, les familles ont vu le dessin pendant la visite."
         ],
@@ -8576,7 +8576,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a gardé des fruits en bon état.\nAutre information : Le stand de fleurs est resté près de la rue.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le soleil sur le stand, la vendeuse a gardé des fruits en bon état."
         ],
@@ -8608,7 +8608,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. Les rues voisines ont gardé leur horaire habituel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard. En revanche, les rues voisines ont gardé leur horaire habituel."
         ],
@@ -8640,7 +8640,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La borne ne lisait plus les billets. Les élèves ont pris le bus à l’heure.\nAutre information : L’application continuait à vendre des billets.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La borne ne lisait plus les billets. Pourtant, les élèves ont pris le bus à l’heure."
         ],
@@ -8672,7 +8672,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a remis son texte à temps.\nAutre information : Les autres élèves ont gardé leur matériel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré la panne du clavier, l’élève a remis son texte à temps."
         ],
@@ -8704,7 +8704,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le serveur a fermé la terrasse. La salle intérieure est restée ouverte.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le serveur a fermé la terrasse. En revanche, la salle intérieure est restée ouverte."
         ],
@@ -8736,7 +8736,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elle a pris une paire sèche au dépôt. Les autres ont gardé leurs gants.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Elle a pris une paire sèche au dépôt. En revanche, les autres ont gardé leurs gants."
         ],
@@ -8768,7 +8768,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La boutique avait reçu beaucoup de clients. Les clients ont fait leurs achats avant la fermeture.\nAutre information : Le rayon du haut est resté calme.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré l’affluence, les clients ont fait leurs achats avant la fermeture."
         ],
@@ -8800,7 +8800,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -8832,7 +8832,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle était trop petite. Tous les inscrits ont assisté à la rencontre.\nAutre information : La troupe de danse a gardé sa salle habituelle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "La salle était trop petite. Pourtant, tous les inscrits ont assisté à la rencontre."
         ],
@@ -8864,7 +8864,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chiot avait peur du bruit. La soigneuse a réussi à lui donner son repas.\nAutre information : Les grands chiens sont restés près du portail.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le bruit à l’entrée, la soigneuse a réussi à lui donner son repas."
         ],
@@ -8896,7 +8896,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les trains sont partis du quai quatre. Les cars sont partis de la même gare routière.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Les trains sont partis du quai quatre. En revanche, les cars sont partis de la même gare routière."
         ],
@@ -8928,7 +8928,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont trouvé leur chemin grâce à un agent.\nAutre information : Le groupe guidé avait reçu un plan lisible.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. Pourtant, des visiteurs ont trouvé leur chemin grâce à un agent."
         ],
@@ -8960,7 +8960,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bandes magnétiques se détérioraient. Le public a entendu les témoignages.\nAutre information : Les fichiers numériques sont restés accessibles en ligne.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré l’usure des bandes, le public a entendu les témoignages."
         ],
@@ -8992,7 +8992,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Les classes du bâtiment B avaient déjà un vestiaire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs. En revanche, les classes du bâtiment B avaient déjà un vestiaire."
         ],
@@ -9024,7 +9024,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le soleil desséchait la terre en surface. Les enfants ont réussi à sauver plusieurs plants.\nAutre information : Les plantes de la serre ont gardé leur place.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le soleil desséchait la terre en surface. Pourtant, les enfants ont réussi à sauver plusieurs plants."
         ],
@@ -9056,7 +9056,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le micro du guichet était en panne. Tous les dossiers ont été remis à temps.\nAutre information : Le numéro du guichet voisin s’affichait à l’écran.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré la panne du micro, tous les dossiers ont été remis à temps."
         ],
@@ -9088,7 +9088,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a quitté le hall principal. Les deux mécaniciens sont restés à leur poste.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le groupe a quitté le hall principal. En revanche, les deux mécaniciens sont restés à leur poste."
         ],
@@ -9120,7 +9120,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le réseau de l’école était inaccessible. Les élèves ont pu commencer à l’heure.\nAutre information : Une autre classe avait déjà téléchargé le document.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Le réseau de l’école était inaccessible. Pourtant, les élèves ont pu commencer à l’heure."
         ],
@@ -9152,7 +9152,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le prix était affiché seulement par kilo. La vendeuse a terminé toutes les commandes.\nAutre information : Les clients du stand voisin connaissaient le prix à la pièce.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Malgré le mode d’affichage du prix, la vendeuse a terminé toutes les commandes."
         ],
@@ -9184,7 +9184,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -9216,7 +9216,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs numéros avaient pris l’eau. L’équipe a distribué les exemplaires restés secs.\nAutre information : Les fiches de la bibliothèque étaient protégées à l’intérieur.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste.",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence.",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. Pourtant, l’équipe a distribué les exemplaires restés secs."
         ],
@@ -9259,7 +9259,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -9273,7 +9273,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont pris leur pause sous le préau. Les élèves du bâtiment B sont rentrés en classe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les élèves ont pris leur pause sous le préau. En revanche, les élèves du bâtiment B sont rentrés en classe.\nRéponse possible à la relance : Les élèves du bâtiment B sont rentrés en classe."
         ],
@@ -9305,7 +9305,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les voyageurs ont pris la navette. Les cyclistes ont suivi la route du lac.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les voyageurs ont pris la navette. En revanche, les cyclistes ont suivi la route du lac.\nRéponse possible à la relance : Les cyclistes ont suivi la route du lac."
         ],
@@ -9337,7 +9337,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse.\nRéponse possible à la relance : La porte arrière avait une sonnette basse."
         ],
@@ -9369,7 +9369,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le choix de livres était réduit. Les lecteurs ont trouvé des ouvrages qui leur convenaient.\nAutre information : Le car scolaire a conservé son trajet habituel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le petit choix de livres, les lecteurs ont trouvé des ouvrages qui leur convenaient.\nRéponse possible à la relance : Le car scolaire a conservé son trajet habituel."
         ],
@@ -9401,7 +9401,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La bibliothécaire a fermé la réserve. La salle de lecture est restée ouverte.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La bibliothécaire a fermé la réserve. En revanche, la salle de lecture est restée ouverte.\nRéponse possible à la relance : La salle de lecture est restée ouverte."
         ],
@@ -9433,7 +9433,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La passerelle était fermée. Les familles ont atteint la plage par un détour.\nAutre information : Les marcheurs du matin avaient traversé par le pont.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La passerelle était fermée. Pourtant, les familles ont atteint la plage par un détour.\nRéponse possible à la relance : Les marcheurs du matin avaient traversé par le pont."
         ],
@@ -9465,7 +9465,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le public du fond entendait mal. Le concert a pu aller jusqu’au dernier morceau.\nAutre information : Le public des premiers rangs entendait bien.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le volume trop faible, le concert a pu aller jusqu’au dernier morceau.\nRéponse possible à la relance : Le public des premiers rangs entendait bien."
         ],
@@ -9497,7 +9497,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Leurs formateurs ont pu passer pendant la pause.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. En revanche, leurs formateurs ont pu passer pendant la pause.\nRéponse possible à la relance : Leurs formateurs ont pu passer pendant la pause."
         ],
@@ -9529,7 +9529,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les moniteurs ont confondu deux affaires. Les vestes portaient toutes un prénom.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les moniteurs ont confondu deux affaires. En revanche, les vestes portaient toutes un prénom.\nRéponse possible à la relance : Les vestes portaient toutes un prénom."
         ],
@@ -9561,7 +9561,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des taches sont apparues près de la fresque. Les artistes ont terminé la fresque à l’heure.\nAutre information : Le stand des livres n’a pas bougé.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré les éclaboussures, les artistes ont terminé la fresque à l’heure.\nRéponse possible à la relance : Le stand des livres n’a pas bougé."
         ],
@@ -9593,7 +9593,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire.\nRéponse possible à la relance : Les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -9625,7 +9625,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les objets n’avaient pas tous d’étiquette. Une bénévole a reconnu le modèle même sans étiquette.\nAutre information : Les documents papier sont restés à l’atelier.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les objets n’avaient pas tous d’étiquette. Pourtant, une bénévole a reconnu le modèle même sans étiquette.\nRéponse possible à la relance : Les documents papier sont restés à l’atelier."
         ],
@@ -9657,7 +9657,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a déplacé les matchs au gymnase. Le club voisin a reporté son tournoi.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le club a déplacé les matchs au gymnase. En revanche, le club voisin a reporté son tournoi.\nRéponse possible à la relance : Le club voisin a reporté son tournoi."
         ],
@@ -9689,7 +9689,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a mangé sous les arbres. Les coureurs ont pris leur pause dans la salle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le groupe a mangé sous les arbres. En revanche, les coureurs ont pris leur pause dans la salle.\nRéponse possible à la relance : Les coureurs ont pris leur pause dans la salle."
         ],
@@ -9721,7 +9721,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking.\nRéponse possible à la relance : L’entrée principale était plus proche du parking."
         ],
@@ -9753,7 +9753,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La bibliothèque fermait avant le retour du car. Une lectrice a remis son livre dans la boîte de retour.\nAutre information : Les habitants du centre ont rendu les livres le samedi.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré l’horaire de fermeture, une lectrice a remis son livre dans la boîte de retour.\nRéponse possible à la relance : Les habitants du centre ont rendu les livres le samedi."
         ],
@@ -9785,7 +9785,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les adultes ont gardé les gilets du club.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe. En revanche, les adultes ont gardé les gilets du club.\nRéponse possible à la relance : Les adultes ont gardé les gilets du club."
         ],
@@ -9817,7 +9817,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les radiateurs ne fonctionnaient plus. L’équipe a terminé son entraînement.\nAutre information : Les équipes du haut ont gardé leur ancienne salle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les radiateurs ne fonctionnaient plus. Pourtant, l’équipe a terminé son entraînement.\nRéponse possible à la relance : Les équipes du haut ont gardé leur ancienne salle."
         ],
@@ -9849,7 +9849,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le vent avait emporté une flèche. Les trois premiers coureurs ont suivi le bon chemin.\nAutre information : Les marcheurs disposaient déjà d’un plan.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le vent, les trois premiers coureurs ont suivi le bon chemin.\nRéponse possible à la relance : Les marcheurs disposaient déjà d’un plan."
         ],
@@ -9881,7 +9881,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les cyclistes ont contourné le parc. Les piétons sont passés devant la mairie.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les cyclistes ont contourné le parc. En revanche, les piétons sont passés devant la mairie.\nRéponse possible à la relance : Les piétons sont passés devant la mairie."
         ],
@@ -9913,7 +9913,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les techniciens ont coupé l’eau. Le bâtiment voisin est resté alimenté.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les techniciens ont coupé l’eau. En revanche, le bâtiment voisin est resté alimenté.\nRéponse possible à la relance : Le bâtiment voisin est resté alimenté."
         ],
@@ -9945,7 +9945,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’atelier avait peu de matériel. Des débutants sont venus même avec peu de matériel.\nAutre information : Le cours de peinture a gardé un petit groupe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le manque de matériel, des débutants sont venus même avec peu de matériel.\nRéponse possible à la relance : Le cours de peinture a gardé un petit groupe."
         ],
@@ -9977,7 +9977,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée.\nRéponse possible à la relance : La caisse de la buvette est restée fermée."
         ],
@@ -10009,7 +10009,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le téléphone de la guide était déchargé. La guide a terminé sa visite avec un plan papier.\nAutre information : Les visiteurs utilisaient leurs téléphones.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le téléphone de la guide était déchargé. Pourtant, la guide a terminé sa visite avec un plan papier.\nRéponse possible à la relance : Les visiteurs utilisaient leurs téléphones."
         ],
@@ -10041,7 +10041,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Les camionnettes sont entrées dans le dépôt.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour. En revanche, les camionnettes sont entrées dans le dépôt.\nRéponse possible à la relance : Les camionnettes sont entrées dans le dépôt."
         ],
@@ -10073,7 +10073,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le carré d’herbes est resté assez humide.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En revanche, le carré d’herbes est resté assez humide.\nRéponse possible à la relance : Le carré d’herbes est resté assez humide."
         ],
@@ -10105,7 +10105,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La livraison était en retard. Les visiteurs ont été accueillis.\nAutre information : Les badges des journalistes ont été préparés à part.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La livraison était en retard. Pourtant, les visiteurs ont été accueillis.\nRéponse possible à la relance : Les badges des journalistes ont été préparés à part."
         ],
@@ -10137,7 +10137,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une élève ne mangeait pas d’œufs. La classe a mangé ensemble à la même heure.\nAutre information : Les autres élèves ont pris l’entrée habituelle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré une allergie aux œufs, la classe a mangé ensemble à la même heure.\nRéponse possible à la relance : Les autres élèves ont pris l’entrée habituelle."
         ],
@@ -10169,7 +10169,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont demandé leur chemin. La galerie du bas était bien indiquée.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les visiteurs ont demandé leur chemin. En revanche, la galerie du bas était bien indiquée.\nRéponse possible à la relance : La galerie du bas était bien indiquée."
         ],
@@ -10201,7 +10201,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les marcheurs ont pris un autre chemin. Les agents sont passés par la route de service.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En revanche, les agents sont passés par la route de service.\nRéponse possible à la relance : Les agents sont passés par la route de service."
         ],
@@ -10233,7 +10233,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La lampe du bord ne fonctionnait plus. Les voyageurs ont pu monter dans le dernier train.\nAutre information : Les personnes au guichet avaient assez de lumière.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré la panne de la lampe, les voyageurs ont pu monter dans le dernier train.\nRéponse possible à la relance : Les personnes au guichet avaient assez de lumière."
         ],
@@ -10265,7 +10265,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipe a inventé un autre trajet. Les instruments légers sont passés par l’escalier.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "L’équipe a inventé un autre trajet. En revanche, les instruments légers sont passés par l’escalier.\nRéponse possible à la relance : Les instruments légers sont passés par l’escalier."
         ],
@@ -10297,7 +10297,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a organisé un bref échange. Les personnes du matin avaient déjà leur liste.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La responsable a organisé un bref échange. En revanche, les personnes du matin avaient déjà leur liste.\nRéponse possible à la relance : Les personnes du matin avaient déjà leur liste."
         ],
@@ -10329,7 +10329,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La pluie a mouillé les serviettes. L’équipe a remis des serviettes propres à l’heure.\nAutre information : Les draps sont restés secs dans leur armoire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré l’averse, l’équipe a remis des serviettes propres à l’heure.\nRéponse possible à la relance : Les draps sont restés secs dans leur armoire."
         ],
@@ -10361,7 +10361,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place.\nRéponse possible à la relance : Le groupe du soir avait rempli une feuille sur place."
         ],
@@ -10393,7 +10393,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les caisses étaient trop lourdes. Les apprentis ont vidé le camion avant la pause.\nAutre information : Les clients ont porté les petites boîtes.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les caisses étaient trop lourdes. Pourtant, les apprentis ont vidé le camion avant la pause.\nRéponse possible à la relance : Les clients ont porté les petites boîtes."
         ],
@@ -10425,7 +10425,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les employés ont démonté une armoire. Les étagères sont passées sans difficulté.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les employés ont démonté une armoire. En revanche, les étagères sont passées sans difficulté.\nRéponse possible à la relance : Les étagères sont passées sans difficulté."
         ],
@@ -10457,7 +10457,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier de musique s’ouvrait normalement.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En revanche, le fichier de musique s’ouvrait normalement.\nRéponse possible à la relance : Le fichier de musique s’ouvrait normalement."
         ],
@@ -10489,7 +10489,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le corridor prenait l’humidité. Les familles ont vu le dessin pendant la visite.\nAutre information : Le panneau de bois n’était pas abîmé.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le corridor prenait l’humidité. Pourtant, les familles ont vu le dessin pendant la visite.\nRéponse possible à la relance : Le panneau de bois n’était pas abîmé."
         ],
@@ -10521,7 +10521,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les fruits étaient restés en plein soleil. La vendeuse a gardé des fruits en bon état.\nAutre information : Le stand de fleurs est resté près de la rue.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le soleil sur le stand, la vendeuse a gardé des fruits en bon état.\nRéponse possible à la relance : Le stand de fleurs est resté près de la rue."
         ],
@@ -10553,7 +10553,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. Les rues voisines ont gardé leur horaire habituel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard. En revanche, les rues voisines ont gardé leur horaire habituel.\nRéponse possible à la relance : Les rues voisines ont gardé leur horaire habituel."
         ],
@@ -10585,7 +10585,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La borne ne lisait plus les billets. Les élèves ont pris le bus à l’heure.\nAutre information : L’application continuait à vendre des billets.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La borne ne lisait plus les billets. Pourtant, les élèves ont pris le bus à l’heure.\nRéponse possible à la relance : L’application continuait à vendre des billets."
         ],
@@ -10617,7 +10617,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le clavier de l’élève ne marchait plus. L’élève a remis son texte à temps.\nAutre information : Les autres élèves ont gardé leur matériel.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré la panne du clavier, l’élève a remis son texte à temps.\nRéponse possible à la relance : Les autres élèves ont gardé leur matériel."
         ],
@@ -10649,7 +10649,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le serveur a fermé la terrasse. La salle intérieure est restée ouverte.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le serveur a fermé la terrasse. En revanche, la salle intérieure est restée ouverte.\nRéponse possible à la relance : La salle intérieure est restée ouverte."
         ],
@@ -10681,7 +10681,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a pris une paire sèche au dépôt. Les autres ont gardé leurs gants.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Elle a pris une paire sèche au dépôt. En revanche, les autres ont gardé leurs gants.\nRéponse possible à la relance : Les autres ont gardé leurs gants."
         ],
@@ -10713,7 +10713,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La boutique avait reçu beaucoup de clients. Les clients ont fait leurs achats avant la fermeture.\nAutre information : Le rayon du haut est resté calme.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré l’affluence, les clients ont fait leurs achats avant la fermeture.\nRéponse possible à la relance : Le rayon du haut est resté calme."
         ],
@@ -10745,7 +10745,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage.\nRéponse possible à la relance : Les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -10777,7 +10777,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La salle était trop petite. Tous les inscrits ont assisté à la rencontre.\nAutre information : La troupe de danse a gardé sa salle habituelle.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "La salle était trop petite. Pourtant, tous les inscrits ont assisté à la rencontre.\nRéponse possible à la relance : La troupe de danse a gardé sa salle habituelle."
         ],
@@ -10809,7 +10809,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chiot avait peur du bruit. La soigneuse a réussi à lui donner son repas.\nAutre information : Les grands chiens sont restés près du portail.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le bruit à l’entrée, la soigneuse a réussi à lui donner son repas.\nRéponse possible à la relance : Les grands chiens sont restés près du portail."
         ],
@@ -10841,7 +10841,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les trains sont partis du quai quatre. Les cars sont partis de la même gare routière.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Les trains sont partis du quai quatre. En revanche, les cars sont partis de la même gare routière.\nRéponse possible à la relance : Les cars sont partis de la même gare routière."
         ],
@@ -10873,7 +10873,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’affiche était illisible à plusieurs mètres. Des visiteurs ont trouvé leur chemin grâce à un agent.\nAutre information : Le groupe guidé avait reçu un plan lisible.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "L’affiche était illisible à plusieurs mètres. Pourtant, des visiteurs ont trouvé leur chemin grâce à un agent.\nRéponse possible à la relance : Le groupe guidé avait reçu un plan lisible."
         ],
@@ -10905,7 +10905,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bandes magnétiques se détérioraient. Le public a entendu les témoignages.\nAutre information : Les fichiers numériques sont restés accessibles en ligne.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré l’usure des bandes, le public a entendu les témoignages.\nRéponse possible à la relance : Les fichiers numériques sont restés accessibles en ligne."
         ],
@@ -10937,7 +10937,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Les classes du bâtiment B avaient déjà un vestiaire.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs. En revanche, les classes du bâtiment B avaient déjà un vestiaire.\nRéponse possible à la relance : Les classes du bâtiment B avaient déjà un vestiaire."
         ],
@@ -10969,7 +10969,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le soleil desséchait la terre en surface. Les enfants ont réussi à sauver plusieurs plants.\nAutre information : Les plantes de la serre ont gardé leur place.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le soleil desséchait la terre en surface. Pourtant, les enfants ont réussi à sauver plusieurs plants.\nRéponse possible à la relance : Les plantes de la serre ont gardé leur place."
         ],
@@ -11001,7 +11001,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le micro du guichet était en panne. Tous les dossiers ont été remis à temps.\nAutre information : Le numéro du guichet voisin s’affichait à l’écran.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré la panne du micro, tous les dossiers ont été remis à temps.\nRéponse possible à la relance : Le numéro du guichet voisin s’affichait à l’écran."
         ],
@@ -11033,7 +11033,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a quitté le hall principal. Les deux mécaniciens sont restés à leur poste.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le groupe a quitté le hall principal. En revanche, les deux mécaniciens sont restés à leur poste.\nRéponse possible à la relance : Les deux mécaniciens sont restés à leur poste."
         ],
@@ -11065,7 +11065,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le réseau de l’école était inaccessible. Les élèves ont pu commencer à l’heure.\nAutre information : Une autre classe avait déjà téléchargé le document.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Le réseau de l’école était inaccessible. Pourtant, les élèves ont pu commencer à l’heure.\nRéponse possible à la relance : Une autre classe avait déjà téléchargé le document."
         ],
@@ -11097,7 +11097,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le prix était affiché seulement par kilo. La vendeuse a terminé toutes les commandes.\nAutre information : Les clients du stand voisin connaissaient le prix à la pièce.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Malgré le mode d’affichage du prix, la vendeuse a terminé toutes les commandes.\nRéponse possible à la relance : Les clients du stand voisin connaissaient le prix à la pièce."
         ],
@@ -11129,7 +11129,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe.\nRéponse possible à la relance : Le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -11161,7 +11161,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs numéros avaient pris l’eau. L’équipe a distribué les exemplaires restés secs.\nAutre information : Les fiches de la bibliothèque étaient protégées à l’intérieur.",
-        "task": "Présentez les deux faits à une personne de votre groupe et mettez-les en contraste. Relance : « Quelle situation différente peut-on aussi observer ? »",
+        "task": "Présentez les deux faits à une personne de votre groupe. Montrez leur différence. Question suivante : « Quelle situation différente peut-on aussi observer ? »",
         "answers": [
           "Plusieurs numéros avaient pris l’eau. Pourtant, l’équipe a distribué les exemplaires restés secs.\nRéponse possible à la relance : Les fiches de la bibliothèque étaient protégées à l’intérieur."
         ],

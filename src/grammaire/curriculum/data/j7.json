@@ -14,8 +14,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme qui convient selon la situation et la consigne.",
-      "gap": "Complétez le texte selon la situation et la consigne."
+      "choice": "Lisez la situation et la consigne. Choisissez la bonne forme.",
+      "gap": "Lisez la situation et la consigne. Complétez le texte."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1854,7 +1854,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne."
+      "transform": "Dites la même chose avec les mots ou la forme demandés."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1873,7 +1873,7 @@
         },
         "kind": "transform",
         "prompt": "Hier matin, Lina a dit : « Je vérifie le compteur. » La vérification était en cours à ce moment-là.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Lina a dit qu’elle vérifiait le compteur."
         ],
@@ -1890,7 +1890,7 @@
         },
         "kind": "transform",
         "prompt": "Hier, Idris a dit : « Nous cherchons la fuite. » Il parlait pendant les recherches.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Idris a dit que son équipe et lui cherchaient la fuite."
         ],
@@ -1907,7 +1907,7 @@
         },
         "kind": "transform",
         "prompt": "Le 12 juin, Salomé a dit : « Je surveille ce barrage depuis ce matin. » Rapportez ses paroles le lendemain.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Salomé a dit qu’elle surveillait ce barrage depuis le matin même."
         ],
@@ -1924,7 +1924,7 @@
         },
         "kind": "transform",
         "prompt": "Hier, Noah a expliqué : « Je ne peux pas retirer la roue. » Il parlait de la difficulté de ce moment-là.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Noah a expliqué qu’il ne pouvait pas retirer la roue."
         ],
@@ -1941,7 +1941,7 @@
         },
         "kind": "transform",
         "prompt": "Hier à midi, Maëlle a dit : « Les volontaires attendent devant la salle. » Elle les voyait au moment de parler.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Maëlle a dit que les volontaires attendaient devant la salle."
         ],
@@ -1958,7 +1958,7 @@
         },
         "kind": "transform",
         "prompt": "Au moment de partir, Hugo a expliqué : « La fumée vient du local à vélos. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Hugo a expliqué que la fumée venait du local à vélos."
         ],
@@ -1975,7 +1975,7 @@
         },
         "kind": "transform",
         "prompt": "Au téléphone, Nora a dit : « J’ai la clé du portail dans ma poche. » Elle l’avait avec elle pendant l’appel.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Nora a dit qu’elle avait la clé du portail dans sa poche."
         ],
@@ -1992,7 +1992,7 @@
         },
         "kind": "transform",
         "prompt": "Dimanche, Amir a raconté : « Mes frères jouent sur le terrain derrière la gare. » Ils jouaient au moment de l’appel.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Amir a raconté que ses frères jouaient sur le terrain derrière la gare."
         ],
@@ -2009,7 +2009,7 @@
         },
         "kind": "transform",
         "prompt": "En rentrant, Ana a dit : « Les routes sont glissantes. » Elle décrivait leur état à cet instant.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Ana a dit que les routes étaient glissantes."
         ],
@@ -2026,7 +2026,7 @@
         },
         "kind": "transform",
         "prompt": "Au début de la course, Sami a dit : « J’aperçois la balise rouge. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Sami a dit qu’il apercevait la balise rouge."
         ],
@@ -2043,7 +2043,7 @@
         },
         "kind": "transform",
         "prompt": "Le lundi, Emma a annoncé : « Je couperai l’eau demain. » Rapportez l’annonce le mercredi.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le lundi, Emma a annoncé qu’elle couperait l’eau le lendemain."
         ],
@@ -2060,7 +2060,7 @@
         },
         "kind": "transform",
         "prompt": "À huit heures, Louis a dit : « J’enverrai le signal après votre appel. » Après huit heures, rapportez l’ordre annoncé.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Louis a dit qu’il enverrait le signal après notre appel."
         ],
@@ -2077,7 +2077,7 @@
         },
         "kind": "transform",
         "prompt": "La veille du contrôle, Sara a annoncé : « Nous inspecterons l’ascenseur demain. » Rapportez son annonce après le contrôle.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Sara a annoncé que ses collègues et elle inspecteraient l’ascenseur le lendemain."
         ],
@@ -2094,7 +2094,7 @@
         },
         "kind": "transform",
         "prompt": "À la réunion, Chloé a promis : « Je dessinerai un nouveau plan. » Le dessin devait suivre la réunion.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Chloé a promis qu’elle dessinerait un nouveau plan."
         ],
@@ -2111,7 +2111,7 @@
         },
         "kind": "transform",
         "prompt": "Lundi, Jérémy a dit : « Notre tournée commencera la semaine prochaine. » Vous rapportez cette annonce quinze jours après.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Jérémy a dit que leur tournée commencerait la semaine suivante."
         ],
@@ -2128,7 +2128,7 @@
         },
         "kind": "transform",
         "prompt": "Au point presse, la maire a dit : « Nous lèverons la barrière après l’essai. » L’essai n’avait pas encore eu lieu.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La maire a dit que son équipe et elle lèveraient la barrière après l’essai."
         ],
@@ -2145,7 +2145,7 @@
         },
         "kind": "transform",
         "prompt": "Mardi à la gare, Zoé a prévenu : « Le tram passera plus tard ce soir. » Vous en parlez le jeudi.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Zoé a prévenu que le tram passerait plus tard ce soir-là."
         ],
@@ -2162,7 +2162,7 @@
         },
         "kind": "transform",
         "prompt": "Avant l’exercice, Mélanie a précisé : « Mes deux collègues reviendront après la pause. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Mélanie a précisé que ses deux collègues reviendraient après la pause."
         ],
@@ -2179,7 +2179,7 @@
         },
         "kind": "transform",
         "prompt": "Vendredi, le concierge a indiqué : « Je rendrai les clés dans deux jours. » Vous rapportez cette annonce une semaine plus tard.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le concierge a indiqué qu’il rendrait les clés deux jours plus tard."
         ],
@@ -2196,7 +2196,7 @@
         },
         "kind": "transform",
         "prompt": "Avant le départ, Irina a promis : « J’apporterai une lampe. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Irina a promis qu’elle apporterait une lampe."
         ],
@@ -2213,7 +2213,7 @@
         },
         "kind": "transform",
         "prompt": "À midi, Simon a déclaré : « J’ai vu la vitre se casser à onze heures. » La scène précédait sa déclaration.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Simon a déclaré qu’il avait vu la vitre se casser à onze heures."
         ],
@@ -2230,7 +2230,7 @@
         },
         "kind": "transform",
         "prompt": "Mercredi, Lila a raconté : « J’ai quitté l’atelier mardi soir. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Lila a raconté qu’elle avait quitté l’atelier la veille au soir."
         ],
@@ -2247,7 +2247,7 @@
         },
         "kind": "transform",
         "prompt": "Jeudi, Malik a dit : « J’ai remis le document hier. » Vous transmettez cette information le lundi suivant.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Malik a dit qu’il avait remis le document la veille."
         ],
@@ -2264,7 +2264,7 @@
         },
         "kind": "transform",
         "prompt": "Après l’arrivée du car, Aya a expliqué : « Nous avons chargé les sacs avant le départ. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Aya a expliqué que ses camarades et elle avaient chargé les sacs avant le départ."
         ],
@@ -2281,7 +2281,7 @@
         },
         "kind": "transform",
         "prompt": "Le lendemain de l’ouverture, Rose a raconté : « Je suis passée devant l’affiche pendant la pause. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Rose a raconté qu’elle était passée devant l’affiche pendant la pause."
         ],
@@ -2298,7 +2298,7 @@
         },
         "kind": "transform",
         "prompt": "Mardi, Yanis a déclaré : « J’ai laissé le boîtier ici lundi. » Vous rapportez ses paroles depuis un autre bâtiment.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Yanis a déclaré qu’il avait laissé le boîtier à cet endroit-là lundi."
         ],
@@ -2315,7 +2315,7 @@
         },
         "kind": "transform",
         "prompt": "Après la panne, Aïcha a expliqué : « Je n’ai pas reçu le message avant la coupure. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Aïcha a expliqué qu’elle n’avait pas reçu le message avant la coupure."
         ],
@@ -2332,7 +2332,7 @@
         },
         "kind": "transform",
         "prompt": "Mardi, Pavel a rapporté : « Nous avons levé le rideau à 19 h lundi. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Pavel a rapporté que son équipe et lui avaient levé le rideau lundi à 19 h."
         ],
@@ -2349,7 +2349,7 @@
         },
         "kind": "transform",
         "prompt": "Devant le service des objets trouvés, Inès a dit à Loïc : « As-tu retrouvé ta pochette ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Inès a demandé à Loïc s’il avait retrouvé sa pochette."
         ],
@@ -2366,7 +2366,7 @@
         },
         "kind": "transform",
         "prompt": "Au guichet, Omar a demandé : « Est-ce que le bus s’arrête près du stade ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Omar a demandé si le bus s’arrêtait près du stade."
         ],
@@ -2383,7 +2383,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a demandé aux apprentis : « Avez-vous tous votre badge ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La responsable a demandé aux apprentis s’ils avaient tous leur badge."
         ],
@@ -2400,7 +2400,7 @@
         },
         "kind": "transform",
         "prompt": "Au téléphone, Mia a demandé à sa voisine : « Est-ce que vous pourrez recevoir mon colis demain ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Mia a demandé à sa voisine si elle pourrait recevoir son colis le lendemain."
         ],
@@ -2417,7 +2417,7 @@
         },
         "kind": "transform",
         "prompt": "Avant le départ, Aline a demandé à Tim : « As-tu signé la feuille ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Aline a demandé à Tim s’il avait signé la feuille."
         ],
@@ -2434,7 +2434,7 @@
         },
         "kind": "transform",
         "prompt": "À la gare, Léo a demandé : « Où est le quai de secours ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Léo a demandé où se trouvait le quai de secours."
         ],
@@ -2451,7 +2451,7 @@
         },
         "kind": "transform",
         "prompt": "Clara a demandé à la gardienne : « Pourquoi la grille reste-t-elle ouverte ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Clara a demandé à la gardienne pourquoi la grille restait ouverte."
         ],
@@ -2468,7 +2468,7 @@
         },
         "kind": "transform",
         "prompt": "Le journaliste a demandé aux témoins : « Quand avez-vous remarqué la fumée ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le journaliste a demandé aux témoins quand ils avaient remarqué la fumée."
         ],
@@ -2485,7 +2485,7 @@
         },
         "kind": "transform",
         "prompt": "Devant un arbre tombé, Léa a demandé : « Qu’est-ce qui bloque le chemin ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Léa a demandé ce qui bloquait le chemin."
         ],
@@ -2502,7 +2502,7 @@
         },
         "kind": "transform",
         "prompt": "Nadine a demandé à Adam : « Qu’est-ce que tu as entendu ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Nadine a demandé à Adam ce qu’il avait entendu."
         ],
@@ -2519,7 +2519,7 @@
         },
         "kind": "transform",
         "prompt": "Un automobiliste a demandé : « Par quelle rue dois-je passer ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Un automobiliste a demandé par quelle rue il devait passer."
         ],
@@ -2536,7 +2536,7 @@
         },
         "kind": "transform",
         "prompt": "Une enquêtrice a demandé aux deux bénévoles : « Comment avez-vous récupéré la caméra ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Une enquêtrice a demandé aux deux bénévoles comment ils avaient récupéré la caméra."
         ],
@@ -2553,7 +2553,7 @@
         },
         "kind": "transform",
         "prompt": "Au bureau, Anna a demandé à Loris : « Ferme la fenêtre, s’il te plaît. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Anna a demandé à Loris de fermer la fenêtre."
         ],
@@ -2570,7 +2570,7 @@
         },
         "kind": "transform",
         "prompt": "La monitrice a dit aux cyclistes : « Mettez votre casque avant le départ. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La monitrice a demandé aux cyclistes de mettre leur casque avant le départ."
         ],
@@ -2587,7 +2587,7 @@
         },
         "kind": "transform",
         "prompt": "Le gardien a dit à deux visiteurs : « Ne faites pas de bruit dans le couloir. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le gardien leur a demandé de ne pas faire de bruit dans le couloir."
         ],
@@ -2604,7 +2604,7 @@
         },
         "kind": "transform",
         "prompt": "Au guichet, Eva a dit à la cliente : « Notez le numéro du dossier. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Eva a demandé à la cliente de noter le numéro du dossier."
         ],
@@ -2621,7 +2621,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a dit à Amel : « Attends derrière la porte. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le technicien a demandé à Amel d’attendre derrière la porte."
         ],
@@ -2638,7 +2638,7 @@
         },
         "kind": "transform",
         "prompt": "La référente a demandé à Jonas : « Rends-moi ma clé avant la pause. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La référente a demandé à Jonas de lui rendre sa clé avant la pause."
         ],
@@ -2655,7 +2655,7 @@
         },
         "kind": "transform",
         "prompt": "L’agente a dit aux élèves : « Ne traversez pas avant que je lève la main. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "L’agente a demandé aux élèves de ne pas traverser avant son signal."
         ],
@@ -2672,7 +2672,7 @@
         },
         "kind": "transform",
         "prompt": "Au dépôt, Jade a dit à son collègue : « Pose cette caisse au sol. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Jade a demandé à son collègue de poser cette caisse au sol."
         ],
@@ -2689,7 +2689,7 @@
         },
         "kind": "transform",
         "prompt": "La journaliste a demandé à Jules : « Peux-tu me montrer la photo ? » Elle voulait voir la photo. Rapportez sa demande d’action.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La journaliste a demandé à Jules de lui montrer la photo."
         ],
@@ -2706,7 +2706,7 @@
         },
         "kind": "transform",
         "prompt": "En entrant, le directeur a demandé aux enfants : « Laissez vos chaussures sur le tapis. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le directeur a demandé aux enfants de laisser leurs chaussures sur le tapis."
         ],
@@ -2723,7 +2723,7 @@
         },
         "kind": "transform",
         "prompt": "Vendredi, Elsa a dit : « Je classe les timbres de la collection. » Elle parlait pendant le classement.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Elsa a dit qu’elle classait les timbres de la collection."
         ],
@@ -2740,7 +2740,7 @@
         },
         "kind": "transform",
         "prompt": "L’inspectrice a expliqué jeudi : « J’ai déjà examiné la cabine ce matin. » L’examen était terminé au moment de l’entretien.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Jeudi, l’inspectrice a expliqué qu’elle avait déjà examiné la cabine le matin même."
         ],
@@ -2757,7 +2757,7 @@
         },
         "kind": "transform",
         "prompt": "Lundi, les responsables ont annoncé : « Nous vérifierons les balances demain. » Rapportez cette annonce le jeudi suivant.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Lundi, les responsables ont annoncé qu’ils vérifieraient les balances le lendemain."
         ],
@@ -2774,7 +2774,7 @@
         },
         "kind": "transform",
         "prompt": "Mercredi, Mina a affirmé : « J’ai laissé mon écharpe au club hier. » Rapportez ses paroles le vendredi suivant en utilisant un repère relatif au mercredi.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Mina a affirmé qu’elle avait laissé son écharpe au club la veille."
         ],
@@ -2791,7 +2791,7 @@
         },
         "kind": "transform",
         "prompt": "Après la modification des horaires, le reporter a demandé : « Le guichet reste-t-il ouvert après dix-huit heures ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le reporter a demandé si le guichet restait ouvert après dix-huit heures."
         ],
@@ -2808,7 +2808,7 @@
         },
         "kind": "transform",
         "prompt": "Le conseiller a demandé à Malik : « Pourquoi avez-vous refusé la nouvelle carte ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le conseiller a demandé à Malik pourquoi il avait refusé la nouvelle carte."
         ],
@@ -2825,7 +2825,7 @@
         },
         "kind": "transform",
         "prompt": "Après un bruit dans l’atelier, la journaliste a demandé : « Qu’est-ce qui a provoqué ce grondement ? »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La journaliste a demandé ce qui avait provoqué ce grondement."
         ],
@@ -2842,7 +2842,7 @@
         },
         "kind": "transform",
         "prompt": "Avant de fermer le local, le moniteur a dit aux stagiaires : « Rangez les draps dans l’armoire, s’il vous plaît. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le moniteur a demandé aux stagiaires de ranger les draps dans l’armoire."
         ],
@@ -2859,7 +2859,7 @@
         },
         "kind": "transform",
         "prompt": "En voyant les travaux, la directrice a demandé à deux conducteurs : « Pouvez-vous passer par la route du lac ? » Elle voulait savoir si ce trajet était possible.",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "La directrice leur a demandé s’ils pouvaient passer par la route du lac."
         ],
@@ -2876,7 +2876,7 @@
         },
         "kind": "transform",
         "prompt": "Le régisseur a ordonné aux deux techniciens : « Ne déplacez pas l’estrade pendant la répétition. »",
-        "directive": "Rapportez cette parole au discours indirect. Gardez le sens et les repères.",
+        "directive": "Rapportez ces paroles au discours indirect. Gardez le sens, le moment et le lieu.",
         "answers": [
           "Le régisseur a demandé aux techniciens de ne pas déplacer l’estrade pendant la répétition."
         ],
@@ -2899,7 +2899,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant la partie signalée."
+      "correct": "Réécrivez la phrase complète en corrigeant la partie signalée."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4355,7 +4355,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-panne-q2",
-            "prompt": "Que le concierge a-t-il signalé sur les lampes ?",
+            "prompt": "Qu’est-ce que le concierge a signalé sur les lampes ?",
             "answers": [
               "Celles du couloir fonctionnaient encore."
             ],
@@ -4367,7 +4367,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-panne-q3",
-            "prompt": "Pourquoi une salle reste-t-elle fermée à onze heures ?",
+            "prompt": "Pourquoi est-ce qu’une salle reste fermée à onze heures ?",
             "answers": [
               "Il faut encore effectuer une deuxième vérification."
             ],
@@ -4423,7 +4423,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-fuite-q2",
-            "prompt": "Quel endroit Idris a-t-il indiqué comme origine du bruit ?",
+            "prompt": "Quel endroit est-ce qu’Idris a indiqué comme origine du bruit ?",
             "answers": [
               "Le plafond de la réserve."
             ],
@@ -4465,7 +4465,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-barrage-q1",
-            "prompt": "Quand Salomé avait-elle commencé à surveiller le barrage ?",
+            "prompt": "Quand est-ce que Salomé avait commencé à surveiller le barrage ?",
             "answers": [
               "Le matin du 12 juin"
             ],
@@ -4533,7 +4533,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-roue-q1",
-            "prompt": "Que Noah ne pouvait-il pas retirer ?",
+            "prompt": "Qu’est-ce que Noah ne pouvait pas retirer ?",
             "answers": [
               "La roue arrière"
             ],
@@ -4559,7 +4559,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-roue-q2",
-            "prompt": "Que devait-on contrôler avant de promettre une heure ?",
+            "prompt": "Qu’est-ce qu’on devait contrôler avant de promettre une heure ?",
             "answers": [
               "L’état de la vis."
             ],
@@ -4639,7 +4639,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-relais-q3",
-            "prompt": "Pourquoi ont-ils laissé une petite caisse ?",
+            "prompt": "Pourquoi est-ce qu’ils ont laissé une petite caisse ?",
             "answers": [
               "Pour les personnes arrivant plus tard."
             ],
@@ -4695,7 +4695,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-feu-q2",
-            "prompt": "Pourquoi devait-on se déplacer côté rue ?",
+            "prompt": "Pourquoi est-ce qu’on devait se déplacer côté rue ?",
             "answers": [
               "Pour laisser l’entrée libre."
             ],
@@ -4775,7 +4775,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-portail-q3",
-            "prompt": "Quelle condition le responsable a-t-il imposée ?",
+            "prompt": "Quelle condition est-ce que le responsable a imposée ?",
             "answers": [
               "Rendre la clé avant midi."
             ],
@@ -4831,7 +4831,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-match-q2",
-            "prompt": "Pourquoi le parc ne convenait-il pas ?",
+            "prompt": "Pourquoi est-ce que le parc ne convenait pas ?",
             "answers": [
               "Son sol était trop humide."
             ],
@@ -4843,7 +4843,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-match-q3",
-            "prompt": "Pourquoi l’entraîneuse a-t-elle repoussé le début ?",
+            "prompt": "Pourquoi est-ce que l’entraîneuse a repoussé le début ?",
             "answers": [
               "Pour que tout le monde puisse s’échauffer."
             ],
@@ -4873,7 +4873,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-neige-q1",
-            "prompt": "Comment Ana a-t-elle décrit les routes ?",
+            "prompt": "Comment est-ce qu’Ana a décrit les routes ?",
             "answers": [
               "Glissantes"
             ],
@@ -4899,7 +4899,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-neige-q2",
-            "prompt": "Où la ligne s’arrêtait-elle provisoirement ?",
+            "prompt": "Où est-ce que la ligne s’arrêtait provisoirement ?",
             "answers": [
               "Au niveau de l’école."
             ],
@@ -4911,7 +4911,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-neige-q3",
-            "prompt": "Quand le bus a-t-il repris l’itinéraire complet ?",
+            "prompt": "Quand est-ce que le bus a repris l’itinéraire complet ?",
             "answers": [
               "Après la pause de midi."
             ],
@@ -5009,7 +5009,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-coupure-q1",
-            "prompt": "Quel jour l’eau devait-elle être coupée ?",
+            "prompt": "Quel jour est-ce que l’eau devait être coupée ?",
             "answers": [
               "Mardi"
             ],
@@ -5047,7 +5047,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-coupure-q3",
-            "prompt": "Jusqu’à quand les habitants peuvent-ils signaler un problème ?",
+            "prompt": "Jusqu’à quand est-ce que les habitants peuvent signaler un problème ?",
             "answers": [
               "Jusqu’à jeudi soir."
             ],
@@ -5077,7 +5077,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-signal-q1",
-            "prompt": "Quand Louis devait-il envoyer le signal ?",
+            "prompt": "Quand est-ce que Louis devait envoyer le signal ?",
             "answers": [
               "Après notre appel"
             ],
@@ -5115,7 +5115,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-signal-q3",
-            "prompt": "Quelle information faut-il envoyer à l’équipe suivante ?",
+            "prompt": "Quelle information envoyer à l’équipe suivante ?",
             "answers": [
               "Le lieu précis où elle devra attendre."
             ],
@@ -5145,7 +5145,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-inspection-q1",
-            "prompt": "Quel équipement Sara avait-elle annoncé vouloir contrôler ?",
+            "prompt": "Quel équipement est-ce que Sara avait annoncé vouloir contrôler ?",
             "answers": [
               "L’ascenseur"
             ],
@@ -5171,7 +5171,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-inspection-q2",
-            "prompt": "Où les visiteurs pouvaient-ils trouver un autre ascenseur ?",
+            "prompt": "Où est-ce que les visiteurs pouvaient trouver un autre ascenseur ?",
             "answers": [
               "Dans le bâtiment voisin."
             ],
@@ -5183,7 +5183,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-inspection-q3",
-            "prompt": "Jusqu’à quel jour la fermeture a-t-elle été annoncée ?",
+            "prompt": "Jusqu’à quel jour est-ce que la fermeture a été annoncée ?",
             "answers": [
               "Vendredi."
             ],
@@ -5213,7 +5213,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-plan-q1",
-            "prompt": "Quel travail Chloé a-t-elle promis de faire ?",
+            "prompt": "Quel travail est-ce que Chloé a promis de faire ?",
             "answers": [
               "Dessiner un nouveau plan"
             ],
@@ -5239,7 +5239,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-plan-q2",
-            "prompt": "Quel autre itinéraire l’apprentie voulait-elle voir apparaître ?",
+            "prompt": "Quel autre itinéraire est-ce que l’apprentie voulait voir apparaître ?",
             "answers": [
               "L’itinéraire sans escalier."
             ],
@@ -5281,7 +5281,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-tournee-q1",
-            "prompt": "Quand la tournée devait-elle commencer selon Jérémy ?",
+            "prompt": "Quand est-ce que la tournée devait commencer selon Jérémy ?",
             "answers": [
               "La semaine suivante"
             ],
@@ -5307,7 +5307,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-tournee-q2",
-            "prompt": "Où le bibliobus s’arrêtera-t-il au lieu du magasin ?",
+            "prompt": "Où est-ce que le bibliobus s’arrêtera au lieu du magasin ?",
             "answers": [
               "Devant l’ancienne poste."
             ],
@@ -5349,7 +5349,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-barriere-q1",
-            "prompt": "À quel moment la maire a-t-elle dit que la barrière serait levée ?",
+            "prompt": "À quel moment est-ce que la maire a dit que la barrière serait levée ?",
             "answers": [
               "Après l’essai"
             ],
@@ -5375,7 +5375,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-barriere-q2",
-            "prompt": "Quel chemin la maire a-t-elle recommandé aux piétons ?",
+            "prompt": "Quel chemin est-ce que la maire a recommandé aux piétons ?",
             "answers": [
               "Le chemin derrière la mairie."
             ],
@@ -5417,7 +5417,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-tram-q1",
-            "prompt": "De quel soir Zoé parlait-elle ?",
+            "prompt": "De quel soir est-ce que Zoé parlait ?",
             "answers": [
               "De mardi soir"
             ],
@@ -5443,7 +5443,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-tram-q2",
-            "prompt": "Que l’agent a-t-il proposé ?",
+            "prompt": "Qu’est-ce que l’agent a proposé ?",
             "answers": [
               "De rejoindre l’arrêt suivant à pied."
             ],
@@ -5485,7 +5485,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-equipe-q1",
-            "prompt": "Quand les deux collègues devaient-ils revenir, selon Mélanie ?",
+            "prompt": "Quand est-ce que les deux collègues devaient revenir, selon Mélanie ?",
             "answers": [
               "Après la pause"
             ],
@@ -5511,7 +5511,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-equipe-q2",
-            "prompt": "Pourquoi fallait-il comparer les deux plans ?",
+            "prompt": "Pourquoi est-ce qu’il fallait comparer les deux plans ?",
             "answers": [
               "L’un des plans portait une ancienne date."
             ],
@@ -5523,7 +5523,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-equipe-q3",
-            "prompt": "Quel document le responsable a-t-il gardé ?",
+            "prompt": "Quel document est-ce que le responsable a gardé ?",
             "answers": [
               "L’ancien plan."
             ],
@@ -5553,7 +5553,7 @@
         "questions": [
           {
             "id": "gram-ex-j7-communication-ce-b1-stade-q1",
-            "prompt": "Quel jour le concierge prévoyait-il de rendre les clés ?",
+            "prompt": "Quel jour est-ce que le concierge prévoyait de rendre les clés ?",
             "answers": [
               "Dimanche"
             ],
@@ -5591,7 +5591,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-stade-q3",
-            "prompt": "Pourquoi le concierge apportera-t-il sa liste ?",
+            "prompt": "Pourquoi est-ce que le concierge apportera sa liste ?",
             "answers": [
               "Pour distinguer les deux clés portant le même numéro."
             ],
@@ -5647,7 +5647,7 @@
           },
           {
             "id": "gram-ex-j7-communication-ce-b1-lampe-q2",
-            "prompt": "Pourquoi son groupe est-il reparti en dernier ?",
+            "prompt": "Pourquoi est-ce que son groupe est reparti en dernier ?",
             "answers": [
               "Une chaussure s’était détachée."
             ],
@@ -7634,7 +7634,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Rapportez la parole et répondez à la relance."
+      "open-oral": "Rapportez la parole et répondez à la question suivante."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -7654,7 +7654,7 @@
         "kind": "production",
         "prompt": "Hier matin, Lina a dit : « Je vérifie le compteur. » La vérification était en cours à ce moment-là.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qu’est-ce qu’elle vérifiait ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qu’est-ce qu’elle vérifiait ? »",
         "answers": [
           "Lina a dit qu’elle vérifiait le compteur.\nRéponse possible à la relance : Elle vérifiait le compteur."
         ],
@@ -7686,7 +7686,7 @@
         "kind": "production",
         "prompt": "Hier, Idris a dit : « Nous cherchons la fuite. » Il parlait pendant les recherches.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qui cherchait la fuite ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qui cherchait la fuite ? »",
         "answers": [
           "Idris a dit que son équipe et lui cherchaient la fuite.\nRéponse possible à la relance : Idris et son équipe."
         ],
@@ -7718,7 +7718,7 @@
         "kind": "production",
         "prompt": "Le 12 juin, Salomé a dit : « Je surveille ce barrage depuis ce matin. » Rapportez ses paroles le lendemain.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Depuis quel moment surveillait-elle le barrage ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Depuis quel moment surveillait-elle le barrage ? »",
         "answers": [
           "Salomé a dit qu’elle surveillait ce barrage depuis le matin même.\nRéponse possible à la relance : Depuis le matin du 12 juin."
         ],
@@ -7750,7 +7750,7 @@
         "kind": "production",
         "prompt": "Hier, Noah a expliqué : « Je ne peux pas retirer la roue. » Il parlait de la difficulté de ce moment-là.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel objet posait problème ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel objet posait problème ? »",
         "answers": [
           "Noah a expliqué qu’il ne pouvait pas retirer la roue.\nRéponse possible à la relance : La roue."
         ],
@@ -7782,7 +7782,7 @@
         "kind": "production",
         "prompt": "Hier à midi, Maëlle a dit : « Les volontaires attendent devant la salle. » Elle les voyait au moment de parler.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Où se trouvaient les volontaires ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Où se trouvaient les volontaires ? »",
         "answers": [
           "Maëlle a dit que les volontaires attendaient devant la salle.\nRéponse possible à la relance : Devant la salle."
         ],
@@ -7814,7 +7814,7 @@
         "kind": "production",
         "prompt": "Au moment de partir, Hugo a expliqué : « La fumée vient du local à vélos. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « D’où venait la fumée, d’après lui ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « D’où venait la fumée, d’après lui ? »",
         "answers": [
           "Hugo a expliqué que la fumée venait du local à vélos.\nRéponse possible à la relance : Du local à vélos."
         ],
@@ -7846,7 +7846,7 @@
         "kind": "production",
         "prompt": "Au téléphone, Nora a dit : « J’ai la clé du portail dans ma poche. » Elle l’avait avec elle pendant l’appel.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Où avait-elle mis la clé ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Où avait-elle mis la clé ? »",
         "answers": [
           "Nora a dit qu’elle avait la clé du portail dans sa poche.\nRéponse possible à la relance : Dans sa poche."
         ],
@@ -7878,7 +7878,7 @@
         "kind": "production",
         "prompt": "Dimanche, Amir a raconté : « Mes frères jouent sur le terrain derrière la gare. » Ils jouaient au moment de l’appel.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel terrain désignait Amir ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel terrain désignait Amir ? »",
         "answers": [
           "Amir a raconté que ses frères jouaient sur le terrain derrière la gare.\nRéponse possible à la relance : Celui derrière la gare."
         ],
@@ -7910,7 +7910,7 @@
         "kind": "production",
         "prompt": "En rentrant, Ana a dit : « Les routes sont glissantes. » Elle décrivait leur état à cet instant.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel état des routes Ana signalait-elle ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel état des routes Ana signalait-elle ? »",
         "answers": [
           "Ana a dit que les routes étaient glissantes.\nRéponse possible à la relance : Elles étaient glissantes."
         ],
@@ -7942,7 +7942,7 @@
         "kind": "production",
         "prompt": "Au début de la course, Sami a dit : « J’aperçois la balise rouge. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « De quelle couleur était la balise ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « De quelle couleur était la balise ? »",
         "answers": [
           "Sami a dit qu’il apercevait la balise rouge.\nRéponse possible à la relance : Elle était rouge."
         ],
@@ -7974,7 +7974,7 @@
         "kind": "production",
         "prompt": "Le lundi, Emma a annoncé : « Je couperai l’eau demain. » Rapportez l’annonce le mercredi.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « De quel jour parlait Emma ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « De quel jour parlait Emma ? »",
         "answers": [
           "Le lundi, Emma a annoncé qu’elle couperait l’eau le lendemain.\nRéponse possible à la relance : Du mardi."
         ],
@@ -8006,7 +8006,7 @@
         "kind": "production",
         "prompt": "À huit heures, Louis a dit : « J’enverrai le signal après votre appel. » Après huit heures, rapportez l’ordre annoncé.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qu’est-ce qui devait avoir lieu en premier ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qu’est-ce qui devait avoir lieu en premier ? »",
         "answers": [
           "Louis a dit qu’il enverrait le signal après notre appel.\nRéponse possible à la relance : Notre appel."
         ],
@@ -8038,7 +8038,7 @@
         "kind": "production",
         "prompt": "La veille du contrôle, Sara a annoncé : « Nous inspecterons l’ascenseur demain. » Rapportez son annonce après le contrôle.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel équipement devait être contrôlé ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel équipement devait être contrôlé ? »",
         "answers": [
           "Sara a annoncé que ses collègues et elle inspecteraient l’ascenseur le lendemain.\nRéponse possible à la relance : L’ascenseur."
         ],
@@ -8070,7 +8070,7 @@
         "kind": "production",
         "prompt": "À la réunion, Chloé a promis : « Je dessinerai un nouveau plan. » Le dessin devait suivre la réunion.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qu’est-ce que Chloé avait promis de dessiner ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qu’est-ce que Chloé avait promis de dessiner ? »",
         "answers": [
           "Chloé a promis qu’elle dessinerait un nouveau plan.\nRéponse possible à la relance : Un nouveau plan."
         ],
@@ -8102,7 +8102,7 @@
         "kind": "production",
         "prompt": "Lundi, Jérémy a dit : « Notre tournée commencera la semaine prochaine. » Vous rapportez cette annonce quinze jours après.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Combien de temps après cette annonce la tournée devait-elle commencer ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Combien de temps après cette annonce la tournée devait-elle commencer ? »",
         "answers": [
           "Jérémy a dit que leur tournée commencerait la semaine suivante.\nRéponse possible à la relance : La semaine suivante."
         ],
@@ -8134,7 +8134,7 @@
         "kind": "production",
         "prompt": "Au point presse, la maire a dit : « Nous lèverons la barrière après l’essai. » L’essai n’avait pas encore eu lieu.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand devait-on lever la barrière ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand devait-on lever la barrière ? »",
         "answers": [
           "La maire a dit que son équipe et elle lèveraient la barrière après l’essai.\nRéponse possible à la relance : Après l’essai."
         ],
@@ -8166,7 +8166,7 @@
         "kind": "production",
         "prompt": "Mardi à la gare, Zoé a prévenu : « Le tram passera plus tard ce soir. » Vous en parlez le jeudi.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « De quelle soirée s’agissait-il ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « De quelle soirée s’agissait-il ? »",
         "answers": [
           "Zoé a prévenu que le tram passerait plus tard ce soir-là.\nRéponse possible à la relance : Du mardi soir."
         ],
@@ -8198,7 +8198,7 @@
         "kind": "production",
         "prompt": "Avant l’exercice, Mélanie a précisé : « Mes deux collègues reviendront après la pause. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand le retour était-il prévu ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand le retour était-il prévu ? »",
         "answers": [
           "Mélanie a précisé que ses deux collègues reviendraient après la pause.\nRéponse possible à la relance : Après la pause."
         ],
@@ -8230,7 +8230,7 @@
         "kind": "production",
         "prompt": "Vendredi, le concierge a indiqué : « Je rendrai les clés dans deux jours. » Vous rapportez cette annonce une semaine plus tard.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel jour devait-il rendre les clés ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel jour devait-il rendre les clés ? »",
         "answers": [
           "Le concierge a indiqué qu’il rendrait les clés deux jours plus tard.\nRéponse possible à la relance : Le dimanche."
         ],
@@ -8262,7 +8262,7 @@
         "kind": "production",
         "prompt": "Avant le départ, Irina a promis : « J’apporterai une lampe. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel objet avait-elle promis d’apporter ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel objet avait-elle promis d’apporter ? »",
         "answers": [
           "Irina a promis qu’elle apporterait une lampe.\nRéponse possible à la relance : Une lampe."
         ],
@@ -8294,7 +8294,7 @@
         "kind": "production",
         "prompt": "À midi, Simon a déclaré : « J’ai vu la vitre se casser à onze heures. » La scène précédait sa déclaration.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « À quelle heure la vitre s’était-elle cassée ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « À quelle heure la vitre s’était-elle cassée ? »",
         "answers": [
           "Simon a déclaré qu’il avait vu la vitre se casser à onze heures.\nRéponse possible à la relance : À onze heures."
         ],
@@ -8326,7 +8326,7 @@
         "kind": "production",
         "prompt": "Mercredi, Lila a raconté : « J’ai quitté l’atelier mardi soir. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand était-elle partie ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand était-elle partie ? »",
         "answers": [
           "Lila a raconté qu’elle avait quitté l’atelier la veille au soir.\nRéponse possible à la relance : Le mardi soir."
         ],
@@ -8358,7 +8358,7 @@
         "kind": "production",
         "prompt": "Jeudi, Malik a dit : « J’ai remis le document hier. » Vous transmettez cette information le lundi suivant.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel jour a-t-il dit avoir remis le document ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel jour a-t-il dit avoir remis le document ? »",
         "answers": [
           "Malik a dit qu’il avait remis le document la veille.\nRéponse possible à la relance : Le mercredi."
         ],
@@ -8390,7 +8390,7 @@
         "kind": "production",
         "prompt": "Après l’arrivée du car, Aya a expliqué : « Nous avons chargé les sacs avant le départ. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Que s’était-il passé avant le départ ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Que s’était-il passé avant le départ ? »",
         "answers": [
           "Aya a expliqué que ses camarades et elle avaient chargé les sacs avant le départ.\nRéponse possible à la relance : Ils avaient chargé les sacs."
         ],
@@ -8422,7 +8422,7 @@
         "kind": "production",
         "prompt": "Le lendemain de l’ouverture, Rose a raconté : « Je suis passée devant l’affiche pendant la pause. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand était-elle passée devant l’affiche ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand était-elle passée devant l’affiche ? »",
         "answers": [
           "Rose a raconté qu’elle était passée devant l’affiche pendant la pause.\nRéponse possible à la relance : Pendant la pause."
         ],
@@ -8454,7 +8454,7 @@
         "kind": "production",
         "prompt": "Mardi, Yanis a déclaré : « J’ai laissé le boîtier ici lundi. » Vous rapportez ses paroles depuis un autre bâtiment.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel jour avait-il laissé le boîtier ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel jour avait-il laissé le boîtier ? »",
         "answers": [
           "Yanis a déclaré qu’il avait laissé le boîtier à cet endroit-là lundi.\nRéponse possible à la relance : Le lundi."
         ],
@@ -8486,7 +8486,7 @@
         "kind": "production",
         "prompt": "Après la panne, Aïcha a expliqué : « Je n’ai pas reçu le message avant la coupure. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qu’est-ce qu’elle n’avait pas reçu ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qu’est-ce qu’elle n’avait pas reçu ? »",
         "answers": [
           "Aïcha a expliqué qu’elle n’avait pas reçu le message avant la coupure.\nRéponse possible à la relance : Le message."
         ],
@@ -8518,7 +8518,7 @@
         "kind": "production",
         "prompt": "Mardi, Pavel a rapporté : « Nous avons levé le rideau à 19 h lundi. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « À quelle heure le rideau avait-il été levé ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « À quelle heure le rideau avait-il été levé ? »",
         "answers": [
           "Pavel a rapporté que son équipe et lui avaient levé le rideau lundi à 19 h.\nRéponse possible à la relance : À 19 h."
         ],
@@ -8550,7 +8550,7 @@
         "kind": "production",
         "prompt": "Devant le service des objets trouvés, Inès a dit à Loïc : « As-tu retrouvé ta pochette ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « À qui Inès a-t-elle posé cette question ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « À qui Inès a-t-elle posé cette question ? »",
         "answers": [
           "Inès a demandé à Loïc s’il avait retrouvé sa pochette.\nRéponse possible à la relance : À Loïc."
         ],
@@ -8582,7 +8582,7 @@
         "kind": "production",
         "prompt": "Au guichet, Omar a demandé : « Est-ce que le bus s’arrête près du stade ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Où se trouve l’arrêt évoqué dans la question ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Où se trouve l’arrêt évoqué dans la question ? »",
         "answers": [
           "Omar a demandé si le bus s’arrêtait près du stade.\nRéponse possible à la relance : Près du stade."
         ],
@@ -8614,7 +8614,7 @@
         "kind": "production",
         "prompt": "La responsable a demandé aux apprentis : « Avez-vous tous votre badge ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « À qui la responsable s’adressait-elle ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « À qui la responsable s’adressait-elle ? »",
         "answers": [
           "La responsable a demandé aux apprentis s’ils avaient tous leur badge.\nRéponse possible à la relance : Aux apprentis."
         ],
@@ -8646,7 +8646,7 @@
         "kind": "production",
         "prompt": "Au téléphone, Mia a demandé à sa voisine : « Est-ce que vous pourrez recevoir mon colis demain ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Pour quel jour Mia demandait-elle ce service ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Pour quel jour Mia demandait-elle ce service ? »",
         "answers": [
           "Mia a demandé à sa voisine si elle pourrait recevoir son colis le lendemain.\nRéponse possible à la relance : Pour le lendemain de son appel."
         ],
@@ -8678,7 +8678,7 @@
         "kind": "production",
         "prompt": "Avant le départ, Aline a demandé à Tim : « As-tu signé la feuille ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel document est mentionné ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel document est mentionné ? »",
         "answers": [
           "Aline a demandé à Tim s’il avait signé la feuille.\nRéponse possible à la relance : La feuille à signer."
         ],
@@ -8710,7 +8710,7 @@
         "kind": "production",
         "prompt": "À la gare, Léo a demandé : « Où est le quai de secours ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Léo cherchait-il une heure ou un lieu ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Léo cherchait-il une heure ou un lieu ? »",
         "answers": [
           "Léo a demandé où se trouvait le quai de secours.\nRéponse possible à la relance : Un lieu."
         ],
@@ -8742,7 +8742,7 @@
         "kind": "production",
         "prompt": "Clara a demandé à la gardienne : « Pourquoi la grille reste-t-elle ouverte ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Clara demandait quel type d’information ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Clara demandait quel type d’information ? »",
         "answers": [
           "Clara a demandé à la gardienne pourquoi la grille restait ouverte.\nRéponse possible à la relance : La raison pour laquelle la grille restait ouverte."
         ],
@@ -8774,7 +8774,7 @@
         "kind": "production",
         "prompt": "Le journaliste a demandé aux témoins : « Quand avez-vous remarqué la fumée ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Cherchait-il l’heure ou la cause ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Cherchait-il l’heure ou la cause ? »",
         "answers": [
           "Le journaliste a demandé aux témoins quand ils avaient remarqué la fumée.\nRéponse possible à la relance : Le moment où ils avaient remarqué la fumée."
         ],
@@ -8806,7 +8806,7 @@
         "kind": "production",
         "prompt": "Devant un arbre tombé, Léa a demandé : « Qu’est-ce qui bloque le chemin ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Léa a-t-elle identifié l’obstacle dans sa question ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Léa a-t-elle identifié l’obstacle dans sa question ? »",
         "answers": [
           "Léa a demandé ce qui bloquait le chemin.\nRéponse possible à la relance : Non, elle demande ce qui bloque le chemin."
         ],
@@ -8838,7 +8838,7 @@
         "kind": "production",
         "prompt": "Nadine a demandé à Adam : « Qu’est-ce que tu as entendu ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Sur quel sens portait la question ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Sur quel sens portait la question ? »",
         "answers": [
           "Nadine a demandé à Adam ce qu’il avait entendu.\nRéponse possible à la relance : L’ouïe."
         ],
@@ -8870,7 +8870,7 @@
         "kind": "production",
         "prompt": "Un automobiliste a demandé : « Par quelle rue dois-je passer ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Que souhaitait-il savoir ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Que souhaitait-il savoir ? »",
         "answers": [
           "Un automobiliste a demandé par quelle rue il devait passer.\nRéponse possible à la relance : Par quelle rue il devait passer."
         ],
@@ -8902,7 +8902,7 @@
         "kind": "production",
         "prompt": "Une enquêtrice a demandé aux deux bénévoles : « Comment avez-vous récupéré la caméra ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « S’intéressait-elle au moyen ou au moment ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « S’intéressait-elle au moyen ou au moment ? »",
         "answers": [
           "Une enquêtrice a demandé aux deux bénévoles comment ils avaient récupéré la caméra.\nRéponse possible à la relance : Au moyen utilisé."
         ],
@@ -8934,7 +8934,7 @@
         "kind": "production",
         "prompt": "Au bureau, Anna a demandé à Loris : « Ferme la fenêtre, s’il te plaît. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qui devait fermer la fenêtre ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qui devait fermer la fenêtre ? »",
         "answers": [
           "Anna a demandé à Loris de fermer la fenêtre.\nRéponse possible à la relance : Loris."
         ],
@@ -8966,7 +8966,7 @@
         "kind": "production",
         "prompt": "La monitrice a dit aux cyclistes : « Mettez votre casque avant le départ. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand devaient-ils mettre leur casque ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand devaient-ils mettre leur casque ? »",
         "answers": [
           "La monitrice a demandé aux cyclistes de mettre leur casque avant le départ.\nRéponse possible à la relance : Avant le départ."
         ],
@@ -8998,7 +8998,7 @@
         "kind": "production",
         "prompt": "Le gardien a dit à deux visiteurs : « Ne faites pas de bruit dans le couloir. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Dans quel endroit fallait-il rester silencieux ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Dans quel endroit fallait-il rester silencieux ? »",
         "answers": [
           "Le gardien leur a demandé de ne pas faire de bruit dans le couloir.\nRéponse possible à la relance : Dans le couloir."
         ],
@@ -9030,7 +9030,7 @@
         "kind": "production",
         "prompt": "Au guichet, Eva a dit à la cliente : « Notez le numéro du dossier. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel numéro fallait-il noter ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel numéro fallait-il noter ? »",
         "answers": [
           "Eva a demandé à la cliente de noter le numéro du dossier.\nRéponse possible à la relance : Celui du dossier."
         ],
@@ -9062,7 +9062,7 @@
         "kind": "production",
         "prompt": "Le technicien a dit à Amel : « Attends derrière la porte. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « De quel côté Amel devait-elle attendre ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « De quel côté Amel devait-elle attendre ? »",
         "answers": [
           "Le technicien a demandé à Amel d’attendre derrière la porte.\nRéponse possible à la relance : Derrière la porte."
         ],
@@ -9094,7 +9094,7 @@
         "kind": "production",
         "prompt": "La référente a demandé à Jonas : « Rends-moi ma clé avant la pause. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand Jonas devait-il rendre la clé ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand Jonas devait-il rendre la clé ? »",
         "answers": [
           "La référente a demandé à Jonas de lui rendre sa clé avant la pause.\nRéponse possible à la relance : Avant la pause."
         ],
@@ -9126,7 +9126,7 @@
         "kind": "production",
         "prompt": "L’agente a dit aux élèves : « Ne traversez pas avant que je lève la main. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel geste annonçait le passage autorisé ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel geste annonçait le passage autorisé ? »",
         "answers": [
           "L’agente a demandé aux élèves de ne pas traverser avant son signal.\nRéponse possible à la relance : L’agente devait lever la main."
         ],
@@ -9158,7 +9158,7 @@
         "kind": "production",
         "prompt": "Au dépôt, Jade a dit à son collègue : « Pose cette caisse au sol. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Où devait-il poser la caisse ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Où devait-il poser la caisse ? »",
         "answers": [
           "Jade a demandé à son collègue de poser cette caisse au sol.\nRéponse possible à la relance : Au sol."
         ],
@@ -9190,7 +9190,7 @@
         "kind": "production",
         "prompt": "La journaliste a demandé à Jules : « Peux-tu me montrer la photo ? » Elle voulait voir la photo. Rapportez sa demande d’action.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Que voulait la journaliste ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Que voulait la journaliste ? »",
         "answers": [
           "La journaliste a demandé à Jules de lui montrer la photo.\nRéponse possible à la relance : Voir la photo."
         ],
@@ -9222,7 +9222,7 @@
         "kind": "production",
         "prompt": "En entrant, le directeur a demandé aux enfants : « Laissez vos chaussures sur le tapis. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel emplacement leur a-t-il indiqué ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel emplacement leur a-t-il indiqué ? »",
         "answers": [
           "Le directeur a demandé aux enfants de laisser leurs chaussures sur le tapis.\nRéponse possible à la relance : Le tapis."
         ],
@@ -9254,7 +9254,7 @@
         "kind": "production",
         "prompt": "Vendredi, Elsa a dit : « Je classe les timbres de la collection. » Elle parlait pendant le classement.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Qu’était-elle en train de classer ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Qu’était-elle en train de classer ? »",
         "answers": [
           "Elsa a dit qu’elle classait les timbres de la collection.\nRéponse possible à la relance : Les timbres de la collection."
         ],
@@ -9286,7 +9286,7 @@
         "kind": "production",
         "prompt": "L’inspectrice a expliqué jeudi : « J’ai déjà examiné la cabine ce matin. » L’examen était terminé au moment de l’entretien.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « L’examen avait-il commencé après l’entretien ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « L’examen avait-il commencé après l’entretien ? »",
         "answers": [
           "Jeudi, l’inspectrice a expliqué qu’elle avait déjà examiné la cabine le matin même.\nRéponse possible à la relance : Non, il était déjà terminé."
         ],
@@ -9318,7 +9318,7 @@
         "kind": "production",
         "prompt": "Lundi, les responsables ont annoncé : « Nous vérifierons les balances demain. » Rapportez cette annonce le jeudi suivant.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel jour était prévu pour la vérification ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel jour était prévu pour la vérification ? »",
         "answers": [
           "Lundi, les responsables ont annoncé qu’ils vérifieraient les balances le lendemain.\nRéponse possible à la relance : Le mardi."
         ],
@@ -9350,7 +9350,7 @@
         "kind": "production",
         "prompt": "Mercredi, Mina a affirmé : « J’ai laissé mon écharpe au club hier. » Rapportez ses paroles le vendredi suivant en utilisant un repère relatif au mercredi.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel jour a-t-elle affirmé cela ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel jour a-t-elle affirmé cela ? »",
         "answers": [
           "Mina a affirmé qu’elle avait laissé son écharpe au club la veille.\nRéponse possible à la relance : Le mercredi."
         ],
@@ -9382,7 +9382,7 @@
         "kind": "production",
         "prompt": "Après la modification des horaires, le reporter a demandé : « Le guichet reste-t-il ouvert après dix-huit heures ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Sur quelle heure portait sa question ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Sur quelle heure portait sa question ? »",
         "answers": [
           "Le reporter a demandé si le guichet restait ouvert après dix-huit heures.\nRéponse possible à la relance : Dix-huit heures."
         ],
@@ -9414,7 +9414,7 @@
         "kind": "production",
         "prompt": "Le conseiller a demandé à Malik : « Pourquoi avez-vous refusé la nouvelle carte ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « De quel document parle-t-il ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « De quel document parle-t-il ? »",
         "answers": [
           "Le conseiller a demandé à Malik pourquoi il avait refusé la nouvelle carte.\nRéponse possible à la relance : De la nouvelle carte."
         ],
@@ -9446,7 +9446,7 @@
         "kind": "production",
         "prompt": "Après un bruit dans l’atelier, la journaliste a demandé : « Qu’est-ce qui a provoqué ce grondement ? »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Que voulait-elle connaître ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Que voulait-elle connaître ? »",
         "answers": [
           "La journaliste a demandé ce qui avait provoqué ce grondement.\nRéponse possible à la relance : L’origine du bruit."
         ],
@@ -9478,7 +9478,7 @@
         "kind": "production",
         "prompt": "Avant de fermer le local, le moniteur a dit aux stagiaires : « Rangez les draps dans l’armoire, s’il vous plaît. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Où devaient-ils mettre les draps ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Où devaient-ils mettre les draps ? »",
         "answers": [
           "Le moniteur a demandé aux stagiaires de ranger les draps dans l’armoire.\nRéponse possible à la relance : Dans l’armoire."
         ],
@@ -9510,7 +9510,7 @@
         "kind": "production",
         "prompt": "En voyant les travaux, la directrice a demandé à deux conducteurs : « Pouvez-vous passer par la route du lac ? » Elle voulait savoir si ce trajet était possible.",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quel trajet la directrice envisageait-elle ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quel trajet la directrice envisageait-elle ? »",
         "answers": [
           "La directrice leur a demandé s’ils pouvaient passer par la route du lac.\nRéponse possible à la relance : La route du lac."
         ],
@@ -9542,7 +9542,7 @@
         "kind": "production",
         "prompt": "Le régisseur a ordonné aux deux techniciens : « Ne déplacez pas l’estrade pendant la répétition. »",
         "mode": "oral",
-        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Relance : « Quand ne fallait-il pas déplacer l’estrade ? »",
+        "task": "Rapportez cette parole au discours indirect à une personne qui ne l’a pas entendue. Question suivante : « Quand ne fallait-il pas déplacer l’estrade ? »",
         "answers": [
           "Le régisseur a demandé aux techniciens de ne pas déplacer l’estrade pendant la répétition.\nRéponse possible à la relance : Pendant la répétition."
         ],

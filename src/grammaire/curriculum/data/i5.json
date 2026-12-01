@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -1563,7 +1563,7 @@
         "answers": [
           "Je lui parle."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Parler à quelqu’un : lui au singulier. Modèle : Je lui parle. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1581,7 +1581,7 @@
         "answers": [
           "Je leur téléphone."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Téléphoner à des personnes : leur, sans s. Modèle : Je leur téléphone. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1599,7 +1599,7 @@
         "answers": [
           "Tu lui réponds."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Répondre à quelqu’un : lui. Modèle : Tu lui réponds. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1617,7 +1617,7 @@
         "answers": [
           "Elle leur explique la règle."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le COI des destinataires devient leur. Modèle : Elle leur explique la règle. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1635,7 +1635,7 @@
         "answers": [
           "Nous lui écrivons."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Écrire à quelqu’un : lui. Modèle : Nous lui écrivons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1653,7 +1653,7 @@
         "answers": [
           "Vous leur envoyez une invitation."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le COI des destinataires devient leur. Modèle : Vous leur envoyez une invitation. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1671,7 +1671,7 @@
         "answers": [
           "Ils lui racontent les faits."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Raconter quelque chose à quelqu’un : lui. Modèle : Ils lui racontent les faits. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1689,7 +1689,7 @@
         "answers": [
           "La vendeuse leur donne un reçu."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Donner quelque chose à des personnes : leur. Modèle : La vendeuse leur donne un reçu. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1707,7 +1707,7 @@
         "answers": [
           "Je lui prête un livre."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Prêter à quelqu’un : lui. Modèle : Je lui prête un livre. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1725,7 +1725,7 @@
         "answers": [
           "Tu leur demandes de l’aide."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Demander à des personnes : leur. Modèle : Tu leur demandes de l’aide. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1743,7 +1743,7 @@
         "answers": [
           "Elle lui pose une question."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Poser une question à quelqu’un : lui. Modèle : Elle lui pose une question. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1761,7 +1761,7 @@
         "answers": [
           "Nous leur distribuons les fiches."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Distribuer quelque chose à des personnes : leur. Modèle : Nous leur distribuons les fiches. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1779,7 +1779,7 @@
         "answers": [
           "Vous lui montrez le plan."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Montrer quelque chose à quelqu’un : lui. Modèle : Vous lui montrez le plan. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1797,7 +1797,7 @@
         "answers": [
           "Ils leur lisent une histoire."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Lire quelque chose à des personnes : leur. Modèle : Ils leur lisent une histoire. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1815,7 +1815,7 @@
         "answers": [
           "On lui propose un stage."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Proposer à quelqu’un : lui. Modèle : On lui propose un stage. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1833,7 +1833,7 @@
         "answers": [
           "La mairie leur offre du matériel."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Offrir quelque chose à des destinataires : leur. Modèle : La mairie leur offre du matériel. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1851,7 +1851,7 @@
         "answers": [
           "Je lui souhaite un bon voyage."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Souhaiter quelque chose à quelqu’un : lui. Modèle : Je lui souhaite un bon voyage. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1869,7 +1869,7 @@
         "answers": [
           "Tu leur indiques le quai."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Indiquer quelque chose à des personnes : leur. Modèle : Tu leur indiques le quai. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1887,7 +1887,7 @@
         "answers": [
           "Elle lui rend le livre."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Rendre quelque chose à quelqu’un : lui. Modèle : Elle lui rend le livre. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1905,7 +1905,7 @@
         "answers": [
           "Nous leur apportons un repas."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Apporter quelque chose à des personnes : leur. Modèle : Nous leur apportons un repas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1923,7 +1923,7 @@
         "answers": [
           "Je ne lui parle pas."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le COI se place entre ne et le verbe. Modèle : Je ne lui parle pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1941,7 +1941,7 @@
         "answers": [
           "Elle ne leur téléphone pas."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le COI se place entre ne et le verbe. Modèle : Elle ne leur téléphone pas. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1959,7 +1959,7 @@
         "answers": [
           "Nous ne lui avons pas répondu."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom COI précède l’auxiliaire ; pas le suit. Modèle : Nous ne lui avons pas répondu. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1977,7 +1977,7 @@
         "answers": [
           "Vous ne leur avez pas écrit."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom COI précède l’auxiliaire. Modèle : Vous ne leur avez pas écrit. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -1995,7 +1995,7 @@
         "answers": [
           "Je lui ai déjà envoyé le plan."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Lui précède ai ; pas d’élision de lui. Modèle : Je lui ai déjà envoyé le plan. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2013,7 +2013,7 @@
         "answers": [
           "Tu leur as déjà parlé."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Leur précède l’auxiliaire. Modèle : Tu leur as déjà parlé. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2031,7 +2031,7 @@
         "answers": [
           "Je vais lui répondre."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom précède l’infinitif répondre. Modèle : Je vais lui répondre. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2049,7 +2049,7 @@
         "answers": [
           "Elle va leur expliquer le jeu."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom précède l’infinitif expliquer. Modèle : Elle va leur expliquer le jeu. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2067,7 +2067,7 @@
         "answers": [
           "Nous pouvons lui prêter le matériel."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom précède l’infinitif prêter. Modèle : Nous pouvons lui prêter le matériel. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2085,7 +2085,7 @@
         "answers": [
           "Vous voulez leur demander un outil."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Le pronom précède l’infinitif demander. Modèle : Vous voulez leur demander un outil. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2103,7 +2103,7 @@
         "answers": [
           "Je la vois."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Voir quelqu’un : COD, donc la. Modèle : Je la vois. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2121,7 +2121,7 @@
         "answers": [
           "Je les vois."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Voir des personnes : COD, donc les. Modèle : Je les vois. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2139,7 +2139,7 @@
         "answers": [
           "Tu l’invites."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Inviter quelqu’un : COD ; le s’élide devant invites. Modèle : Tu l’invites. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2157,7 +2157,7 @@
         "answers": [
           "Nous les invitons."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Inviter des personnes : COD, donc les. Modèle : Nous les invitons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2175,7 +2175,7 @@
         "answers": [
           "Je l’écoute."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Écouter quelqu’un : COD ; la s’élide devant écoute. Modèle : Je l’écoute. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2193,7 +2193,7 @@
         "answers": [
           "Elle les aide."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Aider quelqu’un : COD, donc les. Modèle : Elle les aide. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2211,7 +2211,7 @@
         "answers": [
           "Nous l’attendons."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Attendre quelqu’un : COD ; le s’élide devant attendons. Modèle : Nous l’attendons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2229,7 +2229,7 @@
         "answers": [
           "Il les salue."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Saluer des personnes : COD, donc les. Modèle : Il les salue. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2247,7 +2247,7 @@
         "answers": [
           "Tu le connais."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Connaître quelqu’un : COD, donc le. Modèle : Tu le connais. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2265,7 +2265,7 @@
         "answers": [
           "Vous les remerciez."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Remercier des personnes : COD, donc les. Modèle : Vous les remerciez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2283,7 +2283,7 @@
         "answers": [
           "Je lui manque."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Manquer à quelqu’un : COI lui, sans changer les rôles. Modèle : Je lui manque. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2301,7 +2301,7 @@
         "answers": [
           "Le spectacle leur plaît."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Plaire à des personnes : leur. Modèle : Le spectacle leur plaît. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2319,7 +2319,7 @@
         "answers": [
           "L’horaire lui convient."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Convenir à quelqu’un : lui. Modèle : L’horaire lui convient. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2337,7 +2337,7 @@
         "answers": [
           "Tu leur ressembles."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Ressembler à des personnes : leur. Modèle : Tu leur ressembles. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2355,7 +2355,7 @@
         "answers": [
           "Le vélo lui appartient."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Appartenir à quelqu’un : lui. Modèle : Le vélo lui appartient. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2373,7 +2373,7 @@
         "answers": [
           "Elle leur sert le dessert."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Servir quelque chose à des personnes : leur. Modèle : Elle leur sert le dessert. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2391,7 +2391,7 @@
         "answers": [
           "Nous lui annonçons le résultat."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Annoncer quelque chose à quelqu’un : lui. Modèle : Nous lui annonçons le résultat. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2409,7 +2409,7 @@
         "answers": [
           "Je leur confie les clés."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Confier quelque chose à des personnes : leur. Modèle : Je leur confie les clés. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2427,7 +2427,7 @@
         "answers": [
           "Tu lui expliques le problème."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Expliquer quelque chose à quelqu’un : lui. Modèle : Tu lui expliques le problème. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -2445,7 +2445,7 @@
         "answers": [
           "On leur a répondu."
         ],
-        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps, la négation, les rôles et le reste de la phrase.",
+        "directive": "Remplacez le complément indiqué par un pronom. Gardez le temps du verbe. Gardez la négation, les rôles et les autres mots de la phrase.",
         "responseLines": 2,
         "explanation": "Leur précède l’auxiliaire a. Modèle : On leur a répondu. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       }
@@ -2471,7 +2471,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la reprise du complément indiqué et réécrivez la phrase entière."
+      "correct": "Corrigez les mots qui reprennent le complément indiqué. Réécrivez toute la phrase."
     },
     "units": [
       {

@@ -2009,7 +2009,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le formulaire » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le formulaire » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je le signe avant de partir."
         ],
@@ -2031,7 +2031,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le dossier » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le dossier » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous le vérifions une dernière fois."
         ],
@@ -2053,7 +2053,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le manteau » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le manteau » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle le suspend près de la porte."
         ],
@@ -2075,7 +2075,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le vélo » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le vélo » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je vais le réparer dans le garage."
         ],
@@ -2097,7 +2097,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le pain » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le pain » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Il le coupe en tranches fines."
         ],
@@ -2119,7 +2119,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le film » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le film » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous ne le regardons pas sur le téléphone."
         ],
@@ -2141,7 +2141,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le billet » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le billet » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je le conserve dans mon portefeuille."
         ],
@@ -2163,7 +2163,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le robinet » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le robinet » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je le ferme après la vaisselle."
         ],
@@ -2185,7 +2185,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le repas » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le repas » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle le sert à midi précis."
         ],
@@ -2207,7 +2207,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le colis » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le colis » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je peux le porter jusqu’à l’ascenseur."
         ],
@@ -2229,7 +2229,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le rapport » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le rapport » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous devons le lire avant la réunion."
         ],
@@ -2251,7 +2251,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le drapeau » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le drapeau » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous le hissons avant l’arrivée du public."
         ],
@@ -2273,7 +2273,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la commande » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la commande » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous allons la récupérer à midi."
         ],
@@ -2295,7 +2295,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la porte » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la porte » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je la ferme avant le dîner."
         ],
@@ -2317,7 +2317,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la facture » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la facture » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je la classe dans le dossier du logement."
         ],
@@ -2339,7 +2339,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la valise » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la valise » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je la prépare ce soir."
         ],
@@ -2361,7 +2361,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la chemise » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la chemise » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je ne la repasse pas avant ce soir."
         ],
@@ -2383,7 +2383,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la photo » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la photo » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je peux la montrer à l’agent d’accueil."
         ],
@@ -2405,7 +2405,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la voiture » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la voiture » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous la garons près de la sortie."
         ],
@@ -2427,7 +2427,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la lettre » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la lettre » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous devons la relire avant l’envoi."
         ],
@@ -2449,7 +2449,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la musique » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la musique » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je la baisse après vingt-deux heures."
         ],
@@ -2471,7 +2471,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la date » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la date » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je la confirme par courriel."
         ],
@@ -2493,7 +2493,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la plante » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la plante » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nora la pose près de la fenêtre du salon."
         ],
@@ -2515,7 +2515,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « la salle » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « la salle » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous la nettoyons après le cours."
         ],
@@ -2537,7 +2537,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les couverts » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les couverts » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle les range dans le tiroir."
         ],
@@ -2559,7 +2559,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les clés » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les clés » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je ne les retrouve pas dans l’entrée."
         ],
@@ -2581,7 +2581,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les voisins » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les voisins » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je les invite au repas de dimanche."
         ],
@@ -2603,7 +2603,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les enfants » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les enfants » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous les accompagnons jusqu’à la grille."
         ],
@@ -2625,7 +2625,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les chaussures » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les chaussures » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je vais les enlever dans l’entrée."
         ],
@@ -2647,7 +2647,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les billets » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les billets » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle va les acheter au guichet."
         ],
@@ -2669,7 +2669,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les livres » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les livres » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous les rapportons vendredi."
         ],
@@ -2691,7 +2691,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les pommes » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les pommes » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je les lave avant de les couper."
         ],
@@ -2713,7 +2713,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les fenêtres » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les fenêtres » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous les ouvrons pendant la pause."
         ],
@@ -2735,7 +2735,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les gants » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les gants » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je les mets avant de toucher le plat."
         ],
@@ -2757,7 +2757,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les serviettes » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les serviettes » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle les plie après le déjeuner."
         ],
@@ -2779,7 +2779,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les documents » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les documents » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous devons les imprimer avant quinze heures."
         ],
@@ -2801,7 +2801,7 @@
           "gender": "feminine",
           "number": "plural"
         },
-        "directive": "Remplacez « les bouteilles » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les bouteilles » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je les recycle au point de collecte."
         ],
@@ -2823,7 +2823,7 @@
           "gender": "masculine",
           "number": "plural"
         },
-        "directive": "Remplacez « les médecins » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « les médecins » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous les contactons avant lundi."
         ],
@@ -2845,7 +2845,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’affiche » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’affiche » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je l’accroche près de l’entrée."
         ],
@@ -2867,7 +2867,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’article » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’article » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous allons l’envoyer aux participants."
         ],
@@ -2889,7 +2889,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’adresse » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’adresse » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je dois l’écrire sur l’enveloppe."
         ],
@@ -2911,7 +2911,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’ami » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’ami » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous l’attendons devant la gare."
         ],
@@ -2933,7 +2933,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’enregistrement » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’enregistrement » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous l’écoutons avec un casque."
         ],
@@ -2955,7 +2955,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’histoire » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’histoire » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle l’imagine pendant le trajet."
         ],
@@ -2977,7 +2977,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’ordinateur » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’ordinateur » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous l’utilisons pour chercher un logement."
         ],
@@ -2999,7 +2999,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’eau » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’eau » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous l’économisons dans la cuisine."
         ],
@@ -3021,7 +3021,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’invitation » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’invitation » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je l’accepte avec plaisir."
         ],
@@ -3043,7 +3043,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « le courriel » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « le courriel » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Nous l’archivons dans le dossier du client."
         ],
@@ -3065,7 +3065,7 @@
           "gender": "feminine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’étiquette » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’étiquette » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Je l’enlève avant d’offrir le cadeau."
         ],
@@ -3087,7 +3087,7 @@
           "gender": "masculine",
           "number": "singular"
         },
-        "directive": "Remplacez « l’exercice » par un pronom COD. Conservez les autres informations et faites les élisions nécessaires.",
+        "directive": "Remplacez « l’exercice » par un pronom COD. Gardez les autres informations et faites les élisions nécessaires.",
         "answers": [
           "Elle va l’expliquer au tableau."
         ],
@@ -4644,7 +4644,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le manteau\nNora prépare son départ pour le travail. Elle suspend le manteau près de la porte.",
-        "task": "Dans un message à sa colocataire, indiquez où Nora met le manteau. Utilisez un pronom pour cet objet.",
+        "task": "Dans un message à sa colocataire, dites où Nora met le manteau. Utilisez un pronom pour cet objet.",
         "writeLines": 3,
         "reference": {
           "text": "le manteau",
@@ -4734,7 +4734,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le pain\nKarim prépare le petit-déjeuner pour ses invités. Il coupe le pain en tranches fines.",
-        "task": "Écrivez dans le cahier de cuisine comment Karim prépare le pain. Employez un pronom COD.",
+        "task": "Écrivez dans le cahier de cuisine comment Karim prépare le pain. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "le pain",
@@ -4779,7 +4779,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le film\nLe film commence à vingt heures. Nous ne regardons pas le film sur le téléphone.",
-        "task": "Dans une réponse à vos amis, précisez l’écran que vous n’utilisez pas pour regarder le film. Reprenez le titre générique par un pronom.",
+        "task": "Dans une réponse à vos amis, dites clairement l’écran que vous n’utilisez pas pour regarder le film. Reprenez le titre générique par un pronom.",
         "writeLines": 3,
         "reference": {
           "text": "le film",
@@ -4824,7 +4824,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le billet\nLe billet doit être présenté pendant tout le voyage. Je conserve le billet dans mon portefeuille.",
-        "task": "Rédigez un rappel personnel sur l’endroit où vous gardez le billet. Utilisez un pronom COD.",
+        "task": "Écrivez un rappel personnel sur l’endroit où vous gardez le billet. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "le billet",
@@ -4869,7 +4869,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le robinet\nLe robinet de la cuisine coule encore. Je ferme le robinet après la vaisselle.",
-        "task": "Dans un mot à votre colocataire, précisez à quel moment vous fermez le robinet. Reprenez-le par un pronom.",
+        "task": "Dans un mot à votre colocataire, dites clairement à quel moment vous fermez le robinet. Reprenez-le par un pronom.",
         "writeLines": 3,
         "reference": {
           "text": "le robinet",
@@ -5049,7 +5049,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le drapeau\nLe drapeau est au pied du mât pour la cérémonie. Nous hissons le drapeau avant l’arrivée du public.",
-        "task": "Rédigez une ligne du programme pour expliquer quand votre groupe hisse le drapeau. Utilisez un pronom COD.",
+        "task": "Écrivez une ligne du programme pour expliquer quand votre groupe hisse le drapeau. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "le drapeau",
@@ -5139,7 +5139,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La porte\nLa porte du jardin doit rester fermée le soir. Je ferme la porte avant le dîner.",
-        "task": "Dans un mot à votre colocataire, précisez quand vous fermez la porte du jardin. Reprenez-la par un pronom.",
+        "task": "Dans un mot à votre colocataire, dites clairement quand vous fermez la porte du jardin. Reprenez-la par un pronom.",
         "writeLines": 3,
         "reference": {
           "text": "la porte",
@@ -5274,7 +5274,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La chemise\nLa chemise d’entretien est propre mais froissée. Je ne repasse pas la chemise avant ce soir.",
-        "task": "Dans un message personnel, précisez quand vous ne pouvez pas encore repasser la chemise. Gardez la négation et utilisez un pronom COD.",
+        "task": "Dans un message personnel, dites clairement quand vous ne pouvez pas encore repasser la chemise. Gardez la négation et utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la chemise",
@@ -5364,7 +5364,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La voiture\nLe parking est accessible derrière l’hôtel. Nous garons la voiture près de la sortie.",
-        "task": "Envoyez à vos amis un message indiquant où vous garez la voiture. Employez un pronom COD.",
+        "task": "Envoyez à vos amis un message indiquant où vous garez la voiture. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la voiture",
@@ -5409,7 +5409,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La lettre\nLa lettre doit être envoyée à la commune. Nous devons relire la lettre avant l’envoi.",
-        "task": "Dans un courriel à votre partenaire, rappelez la dernière vérification de la lettre. Employez un pronom COD.",
+        "task": "Dans un courriel à votre partenaire, rappelez la dernière vérification de la lettre. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la lettre",
@@ -5454,7 +5454,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La musique\nLa musique est trop forte pour le voisin du dessous. Je baisse la musique après vingt-deux heures.",
-        "task": "Dans une réponse au voisin, indiquez quand vous baissez la musique. Reprenez ce nom par un pronom.",
+        "task": "Dans une réponse au voisin, dites quand vous baissez la musique. Reprenez ce nom par un pronom.",
         "writeLines": 3,
         "reference": {
           "text": "la musique",
@@ -5499,7 +5499,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La date\nLa date du rendez-vous est maintenant fixée. Je confirme la date par courriel.",
-        "task": "Rédigez une réponse courte au secrétariat sur le moyen utilisé pour confirmer la date. Utilisez un pronom COD.",
+        "task": "Écrivez une réponse courte au secrétariat sur le moyen utilisé pour confirmer la date. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la date",
@@ -5544,7 +5544,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La plante\nLa plante a besoin de lumière mais supporte mal le soleil direct. Nora pose la plante près de la fenêtre du salon.",
-        "task": "Écrivez un mot à votre colocataire pour indiquer où Nora place la plante. Employez un pronom COD.",
+        "task": "Écrivez un mot à votre colocataire pour indiquer où Nora place la plante. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la plante",
@@ -5589,7 +5589,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle\nLa salle doit être propre pour le groupe du soir. Nous nettoyons la salle après le cours.",
-        "task": "Dans le cahier du centre, précisez quand votre groupe nettoie la salle. Utilisez un pronom COD.",
+        "task": "Dans le cahier du centre, dites clairement quand votre groupe nettoie la salle. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "la salle",
@@ -5634,7 +5634,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les couverts\nLes couverts sont propres après le repas. Elle range les couverts dans le tiroir.",
-        "task": "Dans une note à l’équipe de cuisine, indiquez où votre collègue range les couverts. Reprenez ce groupe par un pronom.",
+        "task": "Dans une note à l’équipe de cuisine, dites où votre collègue range les couverts. Reprenez ce groupe par un pronom.",
         "writeLines": 3,
         "reference": {
           "text": "les couverts",
@@ -5679,7 +5679,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les clés\nLes clés ne sont plus dans votre sac. Je ne retrouve pas les clés dans l’entrée.",
-        "task": "Dans un message à votre famille, précisez où vous ne retrouvez pas les clés. Gardez la négation et utilisez un pronom COD.",
+        "task": "Dans un message à votre famille, dites clairement où vous ne retrouvez pas les clés. Gardez la négation et utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les clés",
@@ -5724,7 +5724,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voisins\nLes voisins participent à la vie du quartier. J’invite les voisins au repas de dimanche.",
-        "task": "Dans un message au comité du quartier, annoncez l’invitation des voisins pour dimanche. Employez un pronom COD.",
+        "task": "Dans un message au comité du quartier, annoncez l’invitation des voisins pour dimanche. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les voisins",
@@ -5949,7 +5949,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les pommes\nLes pommes sont prêtes pour la préparation du dessert. Je lave les pommes avant de les couper.",
-        "task": "Dans un conseil de cuisine, précisez ce que vous faites avant de couper les pommes. Reprenez ce nom par un pronom COD.",
+        "task": "Dans un conseil de cuisine, dites clairement ce que vous faites avant de couper les pommes. Reprenez ce nom par un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les pommes",
@@ -5994,7 +5994,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les fenêtres\nLes fenêtres doivent être ouvertes après l’atelier de peinture. Nous ouvrons les fenêtres pendant la pause.",
-        "task": "Dans une note au responsable, indiquez quand vous ouvrez les fenêtres. Utilisez un pronom COD.",
+        "task": "Dans une note au responsable, dites quand vous ouvrez les fenêtres. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les fenêtres",
@@ -6039,7 +6039,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les gants\nLes gants sont nécessaires pour sortir les plats chauds. Je mets les gants avant de toucher le plat.",
-        "task": "Rédigez une consigne personnelle sur le moment où vous mettez les gants. Utilisez un pronom COD.",
+        "task": "Écrivez une consigne personnelle sur le moment où vous mettez les gants. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les gants",
@@ -6129,7 +6129,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les documents\nLes documents sont nécessaires pour le rendez-vous de demain. Nous devons imprimer les documents avant quinze heures.",
-        "task": "Envoyez un rappel à votre groupe sur l’impression des documents. Employez un pronom COD devant l’infinitif.",
+        "task": "Envoyez un rappel à votre groupe sur l’impression des documents. Utilisez un pronom COD devant l’infinitif.",
         "writeLines": 3,
         "reference": {
           "text": "les documents",
@@ -6174,7 +6174,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bouteilles\nLes bouteilles en verre ne vont pas dans les ordures ordinaires. Je recycle les bouteilles au point de collecte.",
-        "task": "Dans un message à votre voisin, précisez où vous recyclez les bouteilles. Utilisez un pronom COD.",
+        "task": "Dans un message à votre voisin, dites clairement où vous recyclez les bouteilles. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "les bouteilles",
@@ -6264,7 +6264,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’affiche\nL’affiche annonce la fête du centre. J’accroche l’affiche près de l’entrée.",
-        "task": "Dans un message au comité, indiquez où vous accrochez l’affiche. Employez le pronom COD avec l’élision nécessaire.",
+        "task": "Dans un message au comité, dites où vous accrochez l’affiche. Utilisez le pronom COD avec l’élision nécessaire.",
         "writeLines": 3,
         "reference": {
           "text": "l’affiche",
@@ -6354,7 +6354,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’adresse\nL’adresse du bureau doit figurer sur l’enveloppe. Je dois écrire l’adresse sur l’enveloppe.",
-        "task": "Dans un rappel personnel, précisez où vous devez écrire l’adresse. Reprenez-la par un pronom COD.",
+        "task": "Dans un rappel personnel, dites clairement où vous devez écrire l’adresse. Reprenez-la par un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "l’adresse",
@@ -6399,7 +6399,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’ami\nL’ami de votre fille arrive à la gare cet après-midi. Nous attendons l’ami devant la gare.",
-        "task": "Dans un message à votre fille, indiquez où vous attendez son ami. Reprenez l’ami par un pronom COD.",
+        "task": "Dans un message à votre fille, dites où vous attendez son ami. Reprenez l’ami par un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "l’ami",
@@ -6444,7 +6444,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’enregistrement\nL’enregistrement du cours est disponible sur le site. Nous écoutons l’enregistrement avec un casque.",
-        "task": "Dans une réponse à un camarade, précisez comment vous écoutez l’enregistrement. Utilisez un pronom COD élidé.",
+        "task": "Dans une réponse à un camarade, dites clairement comment vous écoutez l’enregistrement. Utilisez un pronom COD élidé.",
         "writeLines": 3,
         "reference": {
           "text": "l’enregistrement",
@@ -6579,7 +6579,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’eau\nL’eau doit être économisée pendant la sécheresse. Nous économisons l’eau dans la cuisine.",
-        "task": "Dans une réponse au propriétaire, indiquez dans quelle pièce vous économisez l’eau. Utilisez un pronom COD.",
+        "task": "Dans une réponse au propriétaire, donnez dans quelle pièce vous économisez l’eau. Utilisez un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "l’eau",
@@ -6624,7 +6624,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’invitation\nL’invitation propose un repas dimanche midi. J’accepte l’invitation avec plaisir.",
-        "task": "Rédigez une réponse à votre hôte en acceptant l’invitation avec un pronom COD.",
+        "task": "Écrivez une réponse à votre hôte en acceptant l’invitation avec un pronom COD.",
         "writeLines": 3,
         "reference": {
           "text": "l’invitation",
@@ -6714,7 +6714,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’étiquette\nL’étiquette du prix est encore collée sur le cadeau. J’enlève l’étiquette avant d’offrir le cadeau.",
-        "task": "Dans un message à votre partenaire, rappelez quand vous enlevez l’étiquette. Employez un pronom COD élidé.",
+        "task": "Dans un message à votre partenaire, rappelez quand vous enlevez l’étiquette. Utilisez un pronom COD élidé.",
         "writeLines": 3,
         "reference": {
           "text": "l’étiquette",
@@ -6759,7 +6759,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’exercice\nNora aide un camarade avec l’exercice de mathématiques. Elle va expliquer l’exercice au tableau.",
-        "task": "Dans un message au groupe, indiquez où Nora va expliquer l’exercice. Utilisez un pronom COD devant l’infinitif.",
+        "task": "Dans un message au groupe, dites où Nora va expliquer l’exercice. Utilisez un pronom COD devant l’infinitif.",
         "writeLines": 3,
         "reference": {
           "text": "l’exercice",
@@ -7234,7 +7234,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le colis\nLe colis est trop lourd pour votre voisine. Je peux porter le colis jusqu’à l’ascenseur.",
-        "task": "Proposez oralement votre aide à la voisine pour son colis. Employez un pronom COD devant l’infinitif.",
+        "task": "Proposez oralement votre aide à la voisine pour son colis. Utilisez un pronom COD devant l’infinitif.",
         "writeLines": 0,
         "reference": {
           "text": "le colis",
@@ -7459,7 +7459,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La facture\nLa facture est réglée et doit être conservée. Je classe la facture dans le dossier du logement.",
-        "task": "Le propriétaire demande où vous conservez la facture. Répondez avec un pronom COD.",
+        "task": "Le propriétaire demande où vous gardez la facture. Répondez avec un pronom COD.",
         "writeLines": 0,
         "reference": {
           "text": "la facture",
@@ -7504,7 +7504,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La valise\nVotre départ est prévu demain matin. Je prépare la valise ce soir.",
-        "task": "Votre compagnon demande si la valise est prête. Précisez quand vous la préparez, avec un pronom COD.",
+        "task": "Votre compagnon demande si la valise est prête. Dites clairement quand vous la préparez, avec un pronom COD.",
         "writeLines": 0,
         "reference": {
           "text": "la valise",
@@ -7639,7 +7639,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La voiture\nLe parking est accessible derrière l’hôtel. Nous garons la voiture près de la sortie.",
-        "task": "Vos amis cherchent la voiture. Indiquez où vous la garez, sans répéter le nom.",
+        "task": "Vos amis cherchent la voiture. Dites où vous la garez, sans répéter le nom.",
         "writeLines": 0,
         "reference": {
           "text": "la voiture",
@@ -7729,7 +7729,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La musique\nLa musique est trop forte pour le voisin du dessous. Je baisse la musique après vingt-deux heures.",
-        "task": "Le voisin parle du volume sonore. Précisez votre habitude après vingt-deux heures avec un pronom COD.",
+        "task": "Le voisin parle du volume sonore. Dites clairement votre habitude après vingt-deux heures avec un pronom COD.",
         "writeLines": 0,
         "reference": {
           "text": "la musique",
@@ -8854,7 +8854,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’eau\nL’eau doit être économisée pendant la sécheresse. Nous économisons l’eau dans la cuisine.",
-        "task": "Le propriétaire s’intéresse à vos habitudes pendant la sécheresse. Précisez où vous économisez l’eau avec un pronom COD.",
+        "task": "Le propriétaire s’intéresse à vos habitudes pendant la sécheresse. Dites clairement où vous économisez l’eau avec un pronom COD.",
         "writeLines": 0,
         "reference": {
           "text": "l’eau",
@@ -8944,7 +8944,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le courriel\nLe courriel contient la confirmation du rendez-vous. Nous archivons le courriel dans le dossier du client.",
-        "task": "Un collègue cherche la confirmation du rendez-vous. Indiquez où vous archivez le courriel sans répéter ce nom.",
+        "task": "Un collègue cherche la confirmation du rendez-vous. Dites où vous archivez le courriel sans répéter ce nom.",
         "writeLines": 0,
         "reference": {
           "text": "le courriel",
@@ -9096,7 +9096,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque texte puis répondez à toutes ses questions. Repérez ce que les pronoms remplacent."
+      "document-set": "Lisez chaque texte.\nRépondez à toutes ses questions. Repérez ce que les pronoms remplacent."
     },
     "units": [
       {
@@ -9136,7 +9136,7 @@
           },
           {
             "id": "gp-i4-a2-doc-001-q2",
-            "prompt": "Quand la personne peut-elle retirer la commande et quand doit-elle payer ?",
+            "prompt": "Quand est-ce que la personne peut retirer la commande et quand doit-elle payer ?",
             "response": "short",
             "answers": [
               "Dimanche entre huit et onze heures ; elle paie au retrait."
@@ -9149,7 +9149,7 @@
           },
           {
             "id": "gp-i4-a2-doc-001-q3",
-            "prompt": "Que faut-il faire pour changer le nombre de croissants ?",
+            "prompt": "Qu’est-ce qu’il faut faire pour changer le nombre de croissants ?",
             "response": "short",
             "answers": [
               "Téléphoner avant vendredi midi."
@@ -9204,7 +9204,7 @@
           },
           {
             "id": "gp-i4-a2-doc-002-q2",
-            "prompt": "Quel document Malik doit-il apporter, et pour quelle démarche ?",
+            "prompt": "Quel document est-ce que Malik doit apporter, et pour quelle démarche ?",
             "response": "short",
             "answers": [
               "Sa carte de lecteur pour retirer les livres."
@@ -9272,7 +9272,7 @@
           },
           {
             "id": "gp-i4-a2-doc-003-q2",
-            "prompt": "Pourquoi faut-il éviter l’éponge métallique ?",
+            "prompt": "Pourquoi éviter l’éponge métallique ?",
             "response": "short",
             "answers": [
               "Elle peut abîmer la surface du bol."
@@ -9284,7 +9284,7 @@
           },
           {
             "id": "gp-i4-a2-doc-003-q3",
-            "prompt": "Quelles précautions faut-il prendre avec la base électrique ?",
+            "prompt": "Quelles précautions prendre avec la base électrique ?",
             "response": "short",
             "answers": [
               "Ne pas la plonger dans l’eau et débrancher l’appareil avant le nettoyage."
@@ -9408,7 +9408,7 @@
           },
           {
             "id": "gp-i4-a2-doc-005-q2",
-            "prompt": "Quand peut-on passer à l’accueil pour récupérer le trousseau ?",
+            "prompt": "Quand est-ce qu’on peut passer à l’accueil pour récupérer le trousseau ?",
             "response": "short",
             "answers": [
               "Du lundi au vendredi, entre quatorze et dix-neuf heures."
@@ -9420,7 +9420,7 @@
           },
           {
             "id": "gp-i4-a2-doc-005-q3",
-            "prompt": "Pourquoi l’annonce ne montre-t-elle pas de photographie ?",
+            "prompt": "Pourquoi est-ce que l’annonce ne montre pas de photographie ?",
             "response": "short",
             "answers": [
               "La personne doit pouvoir décrire le porte-clés pour prouver que le trousseau est le sien."
@@ -9487,7 +9487,7 @@
           },
           {
             "id": "gp-i4-a2-doc-006-q3",
-            "prompt": "Que faut-il faire si la même somme a déjà été payée ?",
+            "prompt": "Qu’est-ce qu’il faut faire si la même somme a déjà été payée ?",
             "response": "short",
             "answers": [
               "Contacter le service avant de faire un second virement."
@@ -9610,7 +9610,7 @@
           },
           {
             "id": "gp-i4-a2-doc-008-q2",
-            "prompt": "Quel outil ne faut-il pas utiliser et où se trouve-t-il ?",
+            "prompt": "Quel outil est-ce qu’il ne faut pas utiliser et où se trouve-t-il ?",
             "response": "short",
             "answers": [
               "Le tournevis dont la poignée est abîmée ; il est sur le bureau du responsable."
@@ -9622,7 +9622,7 @@
           },
           {
             "id": "gp-i4-a2-doc-008-q3",
-            "prompt": "Pourquoi l’équipe compte-t-elle le matériel après les séances ?",
+            "prompt": "Pourquoi est-ce que l’équipe compte le matériel après les séances ?",
             "response": "short",
             "answers": [
               "Pour vérifier qu’il ne manque rien."
@@ -9677,7 +9677,7 @@
           },
           {
             "id": "gp-i4-a2-doc-009-q2",
-            "prompt": "Comment les débutants sont-ils accompagnés le mercredi ?",
+            "prompt": "Comment est-ce que les débutants sont accompagnés le mercredi ?",
             "response": "short",
             "answers": [
               "Un joueur expérimenté accompagne chaque débutant pendant une partie des exercices."
@@ -9689,7 +9689,7 @@
           },
           {
             "id": "gp-i4-a2-doc-009-q3",
-            "prompt": "Pourquoi les familles peuvent-elles assister à la fin de la séance ?",
+            "prompt": "Pourquoi est-ce que les familles peuvent assister à la fin de la séance ?",
             "response": "short",
             "answers": [
               "Pour voir les progrès du groupe."
@@ -9744,7 +9744,7 @@
           },
           {
             "id": "gp-i4-a2-doc-010-q2",
-            "prompt": "Où et à quelle heure le repas commence-t-il ?",
+            "prompt": "Où est-ce qu’et à quelle heure le repas commence ?",
             "response": "short",
             "answers": [
               "Dans la salle commune du rez-de-chaussée, à dix-neuf heures."
@@ -9757,7 +9757,7 @@
           },
           {
             "id": "gp-i4-a2-doc-010-q3",
-            "prompt": "Pourquoi faut-il noter les ingrédients du plat apporté ?",
+            "prompt": "Pourquoi noter les ingrédients du plat apporté ?",
             "response": "short",
             "answers": [
               "Pour informer les personnes qui ont des allergies."
@@ -9813,7 +9813,7 @@
           },
           {
             "id": "gp-i4-a2-doc-011-q2",
-            "prompt": "Quelles informations faut-il envoyer pour participer à la visite et avant quand ?",
+            "prompt": "Quelles informations envoyer pour participer à la visite et avant quand ?",
             "response": "short",
             "answers": [
               "Son nom et son numéro de téléphone avant vendredi soir."
@@ -9825,7 +9825,7 @@
           },
           {
             "id": "gp-i4-a2-doc-011-q3",
-            "prompt": "Pourquoi les visiteurs doivent-ils respecter le créneau annoncé ?",
+            "prompt": "Pourquoi est-ce que les visiteurs doivent respecter le créneau annoncé ?",
             "response": "short",
             "answers": [
               "Un autre locataire occupe encore le logement."
@@ -9880,7 +9880,7 @@
           },
           {
             "id": "gp-i4-a2-doc-012-q2",
-            "prompt": "Pourquoi la cliente porte-t-elle son gros pull pendant l’essayage ?",
+            "prompt": "Pourquoi est-ce que la cliente porte son gros pull pendant l’essayage ?",
             "response": "short",
             "answers": [
               "Pour vérifier la taille du manteau avec ce vêtement dessous."
@@ -9948,7 +9948,7 @@
           },
           {
             "id": "gp-i4-a2-doc-013-q2",
-            "prompt": "Quand et où le rendez-vous doit-il avoir lieu ?",
+            "prompt": "Quand est-ce qu’et où le rendez- vous doit avoir lieu ?",
             "response": "short",
             "answers": [
               "Mardi à dix heures, dans le bureau du destinataire."
@@ -9960,7 +9960,7 @@
           },
           {
             "id": "gp-i4-a2-doc-013-q3",
-            "prompt": "Pourquoi Nadia demande-t-elle quelle entrée utiliser ?",
+            "prompt": "Pourquoi est-ce que Nadia demande quelle entrée utiliser ?",
             "response": "short",
             "answers": [
               "Le bâtiment possède deux accès."
@@ -10015,7 +10015,7 @@
           },
           {
             "id": "gp-i4-a2-doc-014-q2",
-            "prompt": "Pourquoi la personne garde-t-elle une version papier en plus de la version numérique ?",
+            "prompt": "Pourquoi est-ce que la personne garde une version papier en plus de la version numérique ?",
             "response": "short",
             "answers": [
               "Pour avoir une solution si la batterie du téléphone est vide."
@@ -10083,7 +10083,7 @@
           },
           {
             "id": "gp-i4-a2-doc-015-q2",
-            "prompt": "Pourquoi faut-il apporter l’ordonnance à la pharmacie ?",
+            "prompt": "Pourquoi apporter l’ordonnance à la pharmacie ?",
             "response": "short",
             "answers": [
               "Pour obtenir le traitement prévu."
@@ -10217,7 +10217,7 @@
           },
           {
             "id": "gp-i4-a2-doc-017-q2",
-            "prompt": "Pourquoi les morceaux de tomates sont-ils ajoutés seulement à la fin ?",
+            "prompt": "Pourquoi est-ce que les morceaux de tomates sont ajoutés seulement à la fin ?",
             "response": "short",
             "answers": [
               "Pour garder leur forme."
@@ -10229,7 +10229,7 @@
           },
           {
             "id": "gp-i4-a2-doc-017-q3",
-            "prompt": "Quand faut-il ajouter le basilic ?",
+            "prompt": "Quand ajouter le basilic ?",
             "response": "short",
             "answers": [
               "Juste avant de servir, après les dix minutes au frais."
@@ -10285,7 +10285,7 @@
           },
           {
             "id": "gp-i4-a2-doc-018-q2",
-            "prompt": "Où et quand la grande affiche doit-elle être installée ?",
+            "prompt": "Où est-ce qu’et quand la grande affiche doit être installée ?",
             "response": "short",
             "answers": [
               "Dans le hall lundi matin, avant l’ouverture."
@@ -10297,7 +10297,7 @@
           },
           {
             "id": "gp-i4-a2-doc-018-q3",
-            "prompt": "Pourquoi faut-il signaler une erreur avant seize heures aujourd’hui ?",
+            "prompt": "Pourquoi signaler une erreur avant seize heures aujourd’hui ?",
             "response": "short",
             "answers": [
               "L’impression définitive est prévue demain et ne pourra plus être modifiée."
@@ -10353,7 +10353,7 @@
           },
           {
             "id": "gp-i4-a2-doc-019-q2",
-            "prompt": "Comment Nina prépare-t-elle les séances ?",
+            "prompt": "Comment est-ce que Nina prépare les séances ?",
             "response": "short",
             "answers": [
               "Elle choisit un thème simple et apporte des objets à observer."
@@ -10365,7 +10365,7 @@
           },
           {
             "id": "gp-i4-a2-doc-019-q3",
-            "prompt": "Peut-on venir sans expérience et sans inscription ?",
+            "prompt": "Est-ce qu’on peut venir sans expérience et sans inscription ?",
             "response": "short",
             "answers": [
               "L’expérience n’est pas nécessaire, mais il faut s’inscrire."
@@ -10421,7 +10421,7 @@
           },
           {
             "id": "gp-i4-a2-doc-020-q2",
-            "prompt": "Comment le matériel est-il transporté et par qui ?",
+            "prompt": "Comment est-ce que le matériel est transporté et par qui ?",
             "response": "short",
             "answers": [
               "Par deux bénévoles avec une camionnette."
@@ -10433,7 +10433,7 @@
           },
           {
             "id": "gp-i4-a2-doc-020-q3",
-            "prompt": "Quand les tables sont-elles rendues et que faut-il vérifier ?",
+            "prompt": "Quand est-ce que les tables sont rendues et que faut-il vérifier ?",
             "response": "short",
             "answers": [
               "Le dimanche matin ; le nombre et l’état du matériel."

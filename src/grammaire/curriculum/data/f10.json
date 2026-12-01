@@ -3221,7 +3221,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Donnez un conseil poli avec le verbe demandé puis répondez à votre partenaire."
+      "open-oral": "Donnez un conseil poli avec le verbe demandé.\nRépondez à votre partenaire."
     },
     "units": [
       {
@@ -3238,7 +3238,7 @@
           "Tu devrais mettre tes clés dans la boîte près de la porte.\nDès que tu rentres, pour les retrouver au même endroit."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quand les ranger ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quand les ranger ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3270,7 +3270,7 @@
           "Vous pourriez noter vos rendez-vous dans votre carnet.\nLa date, l’heure et le lieu du rendez-vous."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quelles informations noter ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quelles informations noter ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3302,7 +3302,7 @@
           "Tu pourrais partir de chez toi à sept heures quarante-cinq.\nPour arriver à l’arrêt cinq minutes avant le départ."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Pourquoi aussi tôt ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Pourquoi aussi tôt ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3334,7 +3334,7 @@
           "Vous devriez préparer vos trois documents ce soir.\nDans une pochette, puis dans votre sac."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Où les mettre ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Où les mettre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3366,7 +3366,7 @@
           "Tu devrais commencer par un texte court de la bibliothèque.\nEn regardant quelques pages et en demandant conseil à la bibliothèque."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment le choisir ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment le choisir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3398,7 +3398,7 @@
           "Vous pourriez chercher ce mot dans le dictionnaire de l’accueil.\nRelisez le message avec le sens que vous avez trouvé."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que faire ensuite ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que faire ensuite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3430,7 +3430,7 @@
           "Tu pourrais discuter dix minutes avec ton voisin chaque soir.\nDe ta journée ou d’une activité que vous connaissez tous les deux."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « De quoi parler ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « De quoi parler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3462,7 +3462,7 @@
           "Vous devriez demander à la professeure de relire la phrase lentement.\nVous pourriez dire : « Pourriez-vous relire cette phrase, s’il vous plaît ? »"
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Comment le demander poliment ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Comment le demander poliment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3494,7 +3494,7 @@
           "Tu devrais vérifier tes réserves avant de faire une liste de courses.\nPour éviter d’acheter des produits que tu as déjà."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Pourquoi vérifier d’abord ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Pourquoi vérifier d’abord ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3526,7 +3526,7 @@
           "Vous pourriez comparer les deux prix avant de choisir votre abonnement.\nLa durée de validité et les conditions de chaque offre."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel autre point vérifier ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel autre point vérifier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3558,7 +3558,7 @@
           "Tu pourrais prendre ton parapluie dans le placard.\nDans l’entrée, après l’avoir fait sécher."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Où le remettre au retour ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Où le remettre au retour ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3590,7 +3590,7 @@
           "Vous devriez demander un plan au bureau d’information.\nVotre destination et le point où vous vous trouvez."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quel lieu repérer en premier ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quel lieu repérer en premier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3622,7 +3622,7 @@
           "Tu devrais écrire son adresse sur un papier avant de partir.\nLe nom de la personne et un numéro de contact."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quelle autre information garder ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quelle autre information garder ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3654,7 +3654,7 @@
           "Vous pourriez enregistrer votre billet dès aujourd’hui.\nPour pouvoir le retrouver plus facilement au moment du départ."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Pourquoi le faire maintenant ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Pourquoi le faire maintenant ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3686,7 +3686,7 @@
           "Tu pourrais recharger ton téléphone avant de sortir.\nPrès de la prise, dans un endroit où tu ne l’oublieras pas."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Où poser le téléphone ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Où poser le téléphone ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3718,7 +3718,7 @@
           "Vous devriez sauvegarder une copie de votre texte dans un autre dossier.\nAprès les modifications importantes."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quand refaire une sauvegarde ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quand refaire une sauvegarde ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3750,7 +3750,7 @@
           "Tu devrais refaire la photo sur la table bien éclairée.\nQue le document entier et les informations sont lisibles."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que vérifier avant l’envoi ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que vérifier avant l’envoi ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3782,7 +3782,7 @@
           "Vous pourriez vérifier la pièce jointe avant d’envoyer le courriel.\nLe nom du fichier et sa présence dans le message."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il regarder ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il regarder ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3814,7 +3814,7 @@
           "Tu pourrais créer un dossier pour les messages du cours.\nAvec un nom simple, par exemple « Cours de français »."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment le nommer ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment le nommer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3846,7 +3846,7 @@
           "Vous devriez demander à la médiathèque comment imprimer votre fiche.\nLe prix et les formats de fichier acceptés."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quelle information demander aussi ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Quelle information demander aussi ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3878,7 +3878,7 @@
           "Tu devrais aller réviser dans la salle de lecture.\nTes notes et le matériel nécessaire pour réviser."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que prendre avec toi ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que prendre avec toi ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3910,7 +3910,7 @@
           "Vous pourriez répartir les révisions sur les deux semaines.\nVingt minutes, selon votre disponibilité."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Combien de temps prévoir chaque soir ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Combien de temps prévoir chaque soir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3942,7 +3942,7 @@
           "Tu pourrais faire une courte pause avant de reprendre l’exercice.\nRelire la consigne et reprendre une étape à la fois."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Que faire après la pause ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Que faire après la pause ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3974,7 +3974,7 @@
           "Vous devriez diviser la préparation en petites étapes.\nChoisir le sujet et faire un plan simple."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Par quelle étape commencer ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Par quelle étape commencer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4006,7 +4006,7 @@
           "Tu devrais demander à ton partenaire de relire la consigne avec toi.\nDemander une explication à l’enseignant."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que faire si elle reste difficile ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que faire si elle reste difficile ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4038,7 +4038,7 @@
           "Vous pourriez poser votre question à la professeure maintenant.\nPar « Excusez-moi, j’ai une question sur la leçon »."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Comment commencer ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Comment commencer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4070,7 +4070,7 @@
           "Tu pourrais écrire les deux idées sur une petite note.\nNon, quelques mots pour chaque idée peuvent suffire."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Faut-il écrire tout le discours ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Faut-il écrire tout le discours ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4102,7 +4102,7 @@
           "Vous devriez vérifier l’adresse et l’heure de votre entretien ce soir.\nVotre trajet et les documents demandés."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que préparer ensuite ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que préparer ensuite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4134,7 +4134,7 @@
           "Tu devrais prévenir la personne de ton retard.\nTon nom, le rendez-vous concerné et ton heure d’arrivée prévue."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quelles informations donner ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quelles informations donner ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4166,7 +4166,7 @@
           "Vous pourriez appeler l’accueil pour vérifier les horaires.\nPendant les heures de réponse annoncées sur le site."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quand appeler ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quand appeler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4198,7 +4198,7 @@
           "Tu pourrais préparer une liste avant d’aller au magasin.\nAvant de quitter le magasin pour vérifier les achats."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Quand la relire ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Quand la relire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4230,7 +4230,7 @@
           "Vous devriez choisir une recette rapide avec les ingrédients que vous avez.\nLa durée totale de préparation et de cuisson."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que vérifier dans la recette ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que vérifier dans la recette ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4262,7 +4262,7 @@
           "Tu devrais ranger tes affaires de cours sur l’étagère libre.\nEn gardant les mêmes affaires au même endroit."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment les retrouver plus vite ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment les retrouver plus vite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4294,7 +4294,7 @@
           "Vous pourriez prévenir vos voisins avec un petit message.\nLa date et l’heure de fin prévue."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que préciser dans le message ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que préciser dans le message ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4326,7 +4326,7 @@
           "Tu pourrais contacter le service des objets trouvés aujourd’hui.\nLa ligne du bus, l’heure du trajet et une description de l’écharpe."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Quels détails donner ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Quels détails donner ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4358,7 +4358,7 @@
           "Vous devriez demander une prolongation avant la fin du prêt.\nLa nouvelle date de retour indiquée dans votre compte."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il vérifier ensuite ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il vérifier ensuite ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4390,7 +4390,7 @@
           "Tu devrais demander les disponibilités de tes amis avant de fixer la date.\nEn les notant dans un même tableau."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment les comparer ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Comment les comparer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4422,7 +4422,7 @@
           "Vous pourriez aller à la séance d’information du centre associatif.\nLes horaires, le prix et les conditions d’inscription des activités."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que demander sur place ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Que demander sur place ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4454,7 +4454,7 @@
           "Tu pourrais lui demander si elle est libre samedi avant de préparer la sortie.\nUne autre date qui vous convient à tous les deux."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Que proposer si elle n’est pas libre ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Que proposer si elle n’est pas libre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4486,7 +4486,7 @@
           "Vous devriez demander une explication à l’organisateur avant de valider le formulaire.\nLe nom du formulaire et l’intitulé du champ concerné, sans information personnelle inutile."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que joindre à votre question ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que joindre à votre question ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4518,7 +4518,7 @@
           "Tu devrais repérer l’itinéraire cyclable avant de partir.\nL’endroit où tu pourras garer ton vélo à l’arrivée."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quel autre point préparer ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quel autre point préparer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4550,7 +4550,7 @@
           "Vous pourriez consulter les informations d’accès avant de choisir le trajet.\nLa présence d’un accès sans marche et son emplacement."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel détail vérifier ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel détail vérifier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4582,7 +4582,7 @@
           "Tu pourrais mettre la règle dans ton sac dès ce soir.\nEn vérifiant la liste du matériel avant de fermer le sac."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment éviter d’oublier d’autres objets ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment éviter d’oublier d’autres objets ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4614,7 +4614,7 @@
           "Vous devriez choisir une salle d’au moins douze places.\nSa disponibilité à la date et à l’heure souhaitées."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il vérifier aussi ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que faut-il vérifier aussi ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4646,7 +4646,7 @@
           "Tu devrais relire ton texte avant de le rendre.\nQue toutes les phrases sont complètes et que la consigne est respectée."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que vérifier d’abord ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Que vérifier d’abord ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4678,7 +4678,7 @@
           "Vous pourriez demander au service comment envoyer la pièce manquante.\nLa référence du dossier et le nom du document demandé."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quelle information rappeler ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quelle information rappeler ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4710,7 +4710,7 @@
           "Tu pourrais apprendre les mots avec les phrases de ton cahier.\nEn relisant les phrases puis en essayant de les réutiliser."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment les revoir ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en tutoyant. Partenaire : « Comment les revoir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4742,7 +4742,7 @@
           "Vous devriez proposer vos deux créneaux dans un message poli.\nLe rendez-vous initial et votre demande de changement."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que rappeler dans le message ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en vouvoyant. Partenaire : « Que rappeler dans le message ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4774,7 +4774,7 @@
           "Tu devrais définir avec ton partenaire qui fait chaque tâche.\nAprès une première étape, pour vérifier que les deux parties avancent."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quand faire le point ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec devoir au conditionnel, en tutoyant. Partenaire : « Quand faire le point ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4806,7 +4806,7 @@
           "Vous pourriez vérifier la date limite et préparer votre ticket avant de vous déplacer.\nLes conditions de retour annoncées par le magasin."
         ],
         "mode": "oral",
-        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel autre point lire ? » Répondez puis échangez les rôles.",
+        "task": "Conseillez oralement avec pouvoir au conditionnel, en vouvoyant. Partenaire : « Quel autre point lire ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4883,7 +4883,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand les ranger ?"
         ],
@@ -4938,7 +4938,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelles informations noter ?"
         ],
@@ -4993,7 +4993,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi aussi tôt ?"
         ],
@@ -5048,7 +5048,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Où les mettre ?"
         ],
@@ -5103,7 +5103,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment le choisir ?"
         ],
@@ -5158,7 +5158,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que faire ensuite ?"
         ],
@@ -5213,7 +5213,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "De quoi parler ?"
         ],
@@ -5268,7 +5268,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment le demander poliment ?"
         ],
@@ -5323,7 +5323,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi vérifier d’abord ?"
         ],
@@ -5378,7 +5378,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel autre point vérifier ?"
         ],
@@ -5433,7 +5433,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Où le remettre au retour ?"
         ],
@@ -5488,7 +5488,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel lieu repérer en premier ?"
         ],
@@ -5543,7 +5543,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelle autre information garder ?"
         ],
@@ -5598,7 +5598,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi le faire maintenant ?"
         ],
@@ -5653,7 +5653,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Où poser le téléphone ?"
         ],
@@ -5708,7 +5708,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand refaire une sauvegarde ?"
         ],
@@ -5763,7 +5763,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que vérifier avant l’envoi ?"
         ],
@@ -5818,9 +5818,9 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il regarder ?"
+          "Qu’est-ce qu’il faut regarder ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5873,7 +5873,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment le nommer ?"
         ],
@@ -5928,7 +5928,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelle information demander aussi ?"
         ],
@@ -5983,7 +5983,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que prendre avec toi ?"
         ],
@@ -6038,7 +6038,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Combien de temps prévoir chaque soir ?"
         ],
@@ -6093,7 +6093,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que faire après la pause ?"
         ],
@@ -6148,7 +6148,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Par quelle étape commencer ?"
         ],
@@ -6203,7 +6203,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que faire si elle reste difficile ?"
         ],
@@ -6258,7 +6258,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment commencer ?"
         ],
@@ -6313,9 +6313,9 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il écrire tout le discours ?"
+          "Est-ce qu’il faut écrire tout le discours ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6368,7 +6368,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que préparer ensuite ?"
         ],
@@ -6423,7 +6423,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelles informations donner ?"
         ],
@@ -6478,7 +6478,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand appeler ?"
         ],
@@ -6533,7 +6533,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand la relire ?"
         ],
@@ -6588,7 +6588,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que vérifier dans la recette ?"
         ],
@@ -6643,7 +6643,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment les retrouver plus vite ?"
         ],
@@ -6698,7 +6698,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que préciser dans le message ?"
         ],
@@ -6753,7 +6753,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quels détails donner ?"
         ],
@@ -6808,9 +6808,9 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il vérifier ensuite ?"
+          "Qu’est-ce qu’il faut vérifier ensuite ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6863,7 +6863,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment les comparer ?"
         ],
@@ -6918,7 +6918,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que demander sur place ?"
         ],
@@ -6973,7 +6973,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que proposer si elle n’est pas libre ?"
         ],
@@ -7028,7 +7028,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que joindre à votre question ?"
         ],
@@ -7083,7 +7083,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel autre point préparer ?"
         ],
@@ -7138,7 +7138,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel détail vérifier ?"
         ],
@@ -7193,7 +7193,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment éviter d’oublier d’autres objets ?"
         ],
@@ -7248,9 +7248,9 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il vérifier aussi ?"
+          "Qu’est-ce qu’il faut vérifier aussi ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7303,7 +7303,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que vérifier d’abord ?"
         ],
@@ -7358,7 +7358,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quelle information rappeler ?"
         ],
@@ -7413,7 +7413,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Comment les revoir ?"
         ],
@@ -7468,7 +7468,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Que rappeler dans le message ?"
         ],
@@ -7523,7 +7523,7 @@
             "text": "Quel conseil me proposes-tu ?"
           }
         ],
-        "task": "Conseillez avec devoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec devoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quand faire le point ?"
         ],
@@ -7578,7 +7578,7 @@
             "text": "Quel conseil pouvez-vous me donner ?"
           }
         ],
-        "task": "Conseillez avec pouvoir au conditionnel, répondez à la relance puis inversez les rôles.",
+        "task": "Conseillez avec pouvoir au conditionnel, répondez à la question suivante.\nÉchangez les rôles.",
         "followUps": [
           "Quel autre point lire ?"
         ],
@@ -7640,7 +7640,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-cles-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu devrais mettre tes clés dans la boîte près de la porte."
             ],
@@ -7721,7 +7721,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-carnet-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous pourriez noter vos rendez-vous dans votre carnet."
             ],
@@ -7747,7 +7747,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-carnet-q2",
-            "prompt": "Quel objet la personne garde-t-elle dans son sac ?",
+            "prompt": "Quel objet est-ce que la personne garde dans son sac ?",
             "answers": [
               "Un carnet."
             ],
@@ -7802,7 +7802,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-depart-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu pourrais partir de chez toi à sept heures quarante-cinq."
             ],
@@ -7828,7 +7828,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-depart-q2",
-            "prompt": "À quelle heure le bus part-il ?",
+            "prompt": "À quelle heure est-ce que le bus part ?",
             "answers": [
               "À huit heures."
             ],
@@ -7883,7 +7883,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-dossier-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous devriez préparer vos trois documents ce soir."
             ],
@@ -7909,7 +7909,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-dossier-q2",
-            "prompt": "Combien de documents faut-il apporter ?",
+            "prompt": "Combien de documents apporter ?",
             "answers": [
               "Trois documents."
             ],
@@ -7964,7 +7964,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-lecture-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu devrais commencer par un texte court de la bibliothèque."
             ],
@@ -7990,7 +7990,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-lecture-q2",
-            "prompt": "Quels textes la bibliothèque propose-t-elle ?",
+            "prompt": "Quels textes est-ce que la bibliothèque propose ?",
             "answers": [
               "Des textes courts."
             ],
@@ -8045,7 +8045,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-mot-inconnu-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous pourriez chercher ce mot dans le dictionnaire de l’accueil."
             ],
@@ -8071,7 +8071,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-mot-inconnu-q2",
-            "prompt": "Où le dictionnaire est-il disponible ?",
+            "prompt": "Où est-ce que le dictionnaire est disponible ?",
             "answers": [
               "À l’accueil."
             ],
@@ -8126,7 +8126,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-conversation-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu pourrais discuter dix minutes avec ton voisin chaque soir."
             ],
@@ -8152,7 +8152,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-conversation-q2",
-            "prompt": "Quand le voisin accepte-t-il de parler ?",
+            "prompt": "Quand est-ce que le voisin accepte de parler ?",
             "answers": [
               "Chaque soir."
             ],
@@ -8207,7 +8207,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-prononciation-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous devriez demander à la professeure de relire la phrase lentement."
             ],
@@ -8288,7 +8288,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-budget-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu devrais vérifier tes réserves avant de faire une liste de courses."
             ],
@@ -8314,7 +8314,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-budget-q2",
-            "prompt": "Que faut-il vérifier avant la liste ?",
+            "prompt": "Qu’est-ce qu’il faut vérifier avant la liste ?",
             "answers": [
               "Les produits déjà présents à la maison."
             ],
@@ -8369,7 +8369,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-prix-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous pourriez comparer les deux prix avant de choisir votre abonnement."
             ],
@@ -8450,7 +8450,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-pluie-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu pourrais prendre ton parapluie dans le placard."
             ],
@@ -8476,7 +8476,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-pluie-q2",
-            "prompt": "Quel temps fait-il dans la situation ?",
+            "prompt": "Quel temps est-ce qu’il fait dans la situation ?",
             "answers": [
               "Il pleut."
             ],
@@ -8531,7 +8531,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-parcours-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous devriez demander un plan au bureau d’information."
             ],
@@ -8612,7 +8612,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-adresse-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu devrais écrire son adresse sur un papier avant de partir."
             ],
@@ -8693,7 +8693,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-billet-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous pourriez enregistrer votre billet dès aujourd’hui."
             ],
@@ -8719,7 +8719,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-billet-q2",
-            "prompt": "Quand le voyage est-il prévu ?",
+            "prompt": "Quand est-ce que le voyage est prévu ?",
             "answers": [
               "Demain matin."
             ],
@@ -8774,7 +8774,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-batterie-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu pourrais recharger ton téléphone avant de sortir."
             ],
@@ -8800,7 +8800,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-batterie-q2",
-            "prompt": "Où la personne se trouve-t-elle encore ?",
+            "prompt": "Où est-ce que la personne se trouve encore ?",
             "answers": [
               "Chez elle."
             ],
@@ -8855,7 +8855,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-copie-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous devriez sauvegarder une copie de votre texte dans un autre dossier."
             ],
@@ -8881,7 +8881,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-copie-q2",
-            "prompt": "Où peut-on garder une seconde copie ?",
+            "prompt": "Où est-ce qu’on peut garder une seconde copie ?",
             "answers": [
               "Dans un autre dossier."
             ],
@@ -8936,7 +8936,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-photo-document-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu devrais refaire la photo sur la table bien éclairée."
             ],
@@ -9017,7 +9017,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-piece-jointe-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous pourriez vérifier la pièce jointe avant d’envoyer le courriel."
             ],
@@ -9069,7 +9069,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-piece-jointe-q3",
-            "prompt": "Que faut-il regarder ?",
+            "prompt": "Qu’est-ce qu’il faut regarder ?",
             "answers": [
               "Le nom du fichier et sa présence dans le message."
             ],
@@ -9098,7 +9098,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-boite-mail-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Tu pourrais créer un dossier pour les messages du cours."
             ],
@@ -9124,7 +9124,7 @@
           },
           {
             "id": "gram-ex-f10-communication-ce-conseil-boite-mail-q2",
-            "prompt": "Quels messages faut-il mieux retrouver ?",
+            "prompt": "Quels messages est-ce qu’il faut mieux retrouver ?",
             "answers": [
               "Ceux du cours."
             ],
@@ -9179,7 +9179,7 @@
         "questions": [
           {
             "id": "gram-ex-f10-communication-ce-conseil-impression-q1",
-            "prompt": "Quel conseil est donné dans ce dialogue ?",
+            "prompt": "Quel conseil donne la personne dans ce dialogue ?",
             "answers": [
               "Vous devriez demander à la médiathèque comment imprimer votre fiche."
             ],

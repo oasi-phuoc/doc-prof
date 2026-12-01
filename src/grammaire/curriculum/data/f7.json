@@ -2550,7 +2550,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les chaussures » avec l’adjectif « noir » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les chaussures » avec l’adjectif « noir » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2582,7 +2582,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « La veste » avec l’adjectif « bleu » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « La veste » avec l’adjectif « bleu » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2614,7 +2614,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les sacs » avec l’adjectif « lourd » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les sacs » avec l’adjectif « lourd » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2646,7 +2646,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette boîte » avec l’adjectif « léger » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette boîte » avec l’adjectif « léger » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2678,7 +2678,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cet appartement » avec l’adjectif « petit » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cet appartement » avec l’adjectif « petit » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2710,7 +2710,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les salles » avec l’adjectif « grand » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les salles » avec l’adjectif « grand » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2742,7 +2742,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « La table » avec l’adjectif « bas » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « La table » avec l’adjectif « bas » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2774,7 +2774,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces murs » avec l’adjectif « haut » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces murs » avec l’adjectif « haut » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2806,7 +2806,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Le trajet » avec l’adjectif « court » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Le trajet » avec l’adjectif « court » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2838,7 +2838,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les files » avec l’adjectif « long » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les files » avec l’adjectif « long » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2870,7 +2870,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ce gâteau » avec l’adjectif « bon » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ce gâteau » avec l’adjectif « bon » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2902,7 +2902,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Nos voisines » avec l’adjectif « nouveau » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Nos voisines » avec l’adjectif « nouveau » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2934,7 +2934,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les vélos » avec l’adjectif « neuf » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les vélos » avec l’adjectif « neuf » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2966,7 +2966,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « La chemise » avec l’adjectif « blanc » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « La chemise » avec l’adjectif « blanc » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -2998,7 +2998,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces fleurs » avec l’adjectif « beau » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces fleurs » avec l’adjectif « beau » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3030,7 +3030,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ce bâtiment » avec l’adjectif « ancien » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ce bâtiment » avec l’adjectif « ancien » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3062,7 +3062,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette voiture » avec l’adjectif « vert » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette voiture » avec l’adjectif « vert » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3094,7 +3094,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces boutons » avec l’adjectif « rond » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces boutons » avec l’adjectif « rond » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3126,7 +3126,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces boîtes » avec l’adjectif « carré » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces boîtes » avec l’adjectif « carré » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3158,7 +3158,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Le linge » avec l’adjectif « sec » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Le linge » avec l’adjectif « sec » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3190,7 +3190,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les serviettes » avec l’adjectif « sec » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les serviettes » avec l’adjectif « sec » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3222,7 +3222,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « La boisson » avec l’adjectif « chaud » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « La boisson » avec l’adjectif « chaud » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3254,7 +3254,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les repas » avec l’adjectif « froid » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les repas » avec l’adjectif « froid » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3286,7 +3286,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette veste » avec l’adjectif « cher » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette veste » avec l’adjectif « cher » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3318,7 +3318,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les salles » avec l’adjectif « clair » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les salles » avec l’adjectif « clair » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3350,7 +3350,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les chambres » avec l’adjectif « calme » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les chambres » avec l’adjectif « calme » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3382,7 +3382,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cet exercice » avec l’adjectif « facile » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cet exercice » avec l’adjectif « facile » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3414,7 +3414,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces consignes » avec l’adjectif « difficile » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces consignes » avec l’adjectif « difficile » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3446,7 +3446,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Le local » avec l’adjectif « propre » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Le local » avec l’adjectif « propre » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3478,7 +3478,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les chaussures » avec l’adjectif « sale » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les chaussures » avec l’adjectif « sale » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3510,7 +3510,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les participants » avec l’adjectif « content » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les participants » avec l’adjectif « content » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3542,7 +3542,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « La voisine » avec l’adjectif « heureux » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « La voisine » avec l’adjectif « heureux » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3574,7 +3574,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les collègues » avec l’adjectif « fatigué » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les collègues » avec l’adjectif « fatigué » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3606,7 +3606,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette équipe » avec l’adjectif « actif » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette équipe » avec l’adjectif « actif » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3638,7 +3638,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Le guichet » avec l’adjectif « ouvert » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Le guichet » avec l’adjectif « ouvert » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3670,7 +3670,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les portes » avec l’adjectif « fermé » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les portes » avec l’adjectif « fermé » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3702,7 +3702,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les chemises » avec l’adjectif « gris » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les chemises » avec l’adjectif « gris » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3734,7 +3734,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette robe » avec l’adjectif « violet » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette robe » avec l’adjectif « violet » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3766,7 +3766,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette veste » avec l’adjectif « doux » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette veste » avec l’adjectif « doux » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3798,7 +3798,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces trains » avec l’adjectif « rapide » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces trains » avec l’adjectif « rapide » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3830,7 +3830,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cet ordinateur » avec l’adjectif « lent » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cet ordinateur » avec l’adjectif « lent » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3862,7 +3862,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces exemples » avec l’adjectif « utile » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces exemples » avec l’adjectif « utile » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3894,7 +3894,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette place » avec l’adjectif « libre » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette place » avec l’adjectif « libre » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3926,7 +3926,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les membres du groupe » avec l’adjectif « prêt » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les membres du groupe » avec l’adjectif « prêt » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3958,7 +3958,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ma carte » avec l’adjectif « perdu » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ma carte » avec l’adjectif « perdu » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3990,7 +3990,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les bouteilles » avec l’adjectif « vide » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les bouteilles » avec l’adjectif « vide » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4022,7 +4022,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette boîte » avec l’adjectif « plein » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette boîte » avec l’adjectif « plein » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4054,7 +4054,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Les voisins » avec l’adjectif « gentil » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Les voisins » avec l’adjectif « gentil » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4086,7 +4086,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Cette image » avec l’adjectif « net » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Cette image » avec l’adjectif « net » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4118,7 +4118,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Écrivez deux phrases : décrivez « Ces règles » avec l’adjectif « important » accordé, puis ajoutez l’autre information donnée.",
+        "task": "Écrivez deux phrases : décrivez « Ces règles » avec l’adjectif « important » accordé.\nAjoutez l’autre information donnée.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4158,7 +4158,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Décrivez avec un adjectif accordé puis répondez à la relance."
+      "open-oral": "Décrivez avec un adjectif accordé.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -4175,7 +4175,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les chaussures » avec l’adjectif « noir » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les chaussures » avec l’adjectif « noir » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4207,7 +4207,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « La veste » avec l’adjectif « bleu » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « La veste » avec l’adjectif « bleu » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4239,7 +4239,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les sacs » avec l’adjectif « lourd » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les sacs » avec l’adjectif « lourd » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4271,7 +4271,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette boîte » avec l’adjectif « léger » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette boîte » avec l’adjectif « léger » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4303,7 +4303,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cet appartement » avec l’adjectif « petit » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cet appartement » avec l’adjectif « petit » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4335,7 +4335,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les salles » avec l’adjectif « grand » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les salles » avec l’adjectif « grand » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4367,7 +4367,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « La table » avec l’adjectif « bas » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « La table » avec l’adjectif « bas » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4399,7 +4399,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces murs » avec l’adjectif « haut » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces murs » avec l’adjectif « haut » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4431,7 +4431,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Le trajet » avec l’adjectif « court » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Le trajet » avec l’adjectif « court » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4463,7 +4463,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les files » avec l’adjectif « long » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les files » avec l’adjectif « long » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4495,7 +4495,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ce gâteau » avec l’adjectif « bon » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ce gâteau » avec l’adjectif « bon » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4527,7 +4527,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Nos voisines » avec l’adjectif « nouveau » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Nos voisines » avec l’adjectif « nouveau » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4559,7 +4559,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les vélos » avec l’adjectif « neuf » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les vélos » avec l’adjectif « neuf » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4591,7 +4591,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « La chemise » avec l’adjectif « blanc » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « La chemise » avec l’adjectif « blanc » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4623,7 +4623,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces fleurs » avec l’adjectif « beau » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces fleurs » avec l’adjectif « beau » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4655,7 +4655,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ce bâtiment » avec l’adjectif « ancien » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ce bâtiment » avec l’adjectif « ancien » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4687,7 +4687,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette voiture » avec l’adjectif « vert » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette voiture » avec l’adjectif « vert » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4719,7 +4719,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces boutons » avec l’adjectif « rond » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces boutons » avec l’adjectif « rond » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4751,7 +4751,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces boîtes » avec l’adjectif « carré » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces boîtes » avec l’adjectif « carré » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4783,7 +4783,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Le linge » avec l’adjectif « sec » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Le linge » avec l’adjectif « sec » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4815,7 +4815,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les serviettes » avec l’adjectif « sec » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les serviettes » avec l’adjectif « sec » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4847,7 +4847,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « La boisson » avec l’adjectif « chaud » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « La boisson » avec l’adjectif « chaud » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4879,7 +4879,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les repas » avec l’adjectif « froid » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les repas » avec l’adjectif « froid » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4911,7 +4911,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette veste » avec l’adjectif « cher » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette veste » avec l’adjectif « cher » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4943,7 +4943,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les salles » avec l’adjectif « clair » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les salles » avec l’adjectif « clair » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4975,7 +4975,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les chambres » avec l’adjectif « calme » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les chambres » avec l’adjectif « calme » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5007,7 +5007,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cet exercice » avec l’adjectif « facile » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cet exercice » avec l’adjectif « facile » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5039,7 +5039,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces consignes » avec l’adjectif « difficile » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces consignes » avec l’adjectif « difficile » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5071,7 +5071,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Le local » avec l’adjectif « propre » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Le local » avec l’adjectif « propre » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5103,7 +5103,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les chaussures » avec l’adjectif « sale » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les chaussures » avec l’adjectif « sale » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5135,7 +5135,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les participants » avec l’adjectif « content » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les participants » avec l’adjectif « content » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5167,7 +5167,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « La voisine » avec l’adjectif « heureux » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « La voisine » avec l’adjectif « heureux » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5199,7 +5199,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les collègues » avec l’adjectif « fatigué » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les collègues » avec l’adjectif « fatigué » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5231,7 +5231,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette équipe » avec l’adjectif « actif » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette équipe » avec l’adjectif « actif » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5263,7 +5263,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Le guichet » avec l’adjectif « ouvert » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Le guichet » avec l’adjectif « ouvert » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5295,7 +5295,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les portes » avec l’adjectif « fermé » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les portes » avec l’adjectif « fermé » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5327,7 +5327,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les chemises » avec l’adjectif « gris » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les chemises » avec l’adjectif « gris » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5359,7 +5359,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette robe » avec l’adjectif « violet » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette robe » avec l’adjectif « violet » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5391,7 +5391,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette veste » avec l’adjectif « doux » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette veste » avec l’adjectif « doux » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5423,7 +5423,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces trains » avec l’adjectif « rapide » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces trains » avec l’adjectif « rapide » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5455,7 +5455,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cet ordinateur » avec l’adjectif « lent » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cet ordinateur » avec l’adjectif « lent » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5487,7 +5487,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces exemples » avec l’adjectif « utile » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces exemples » avec l’adjectif « utile » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5519,7 +5519,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette place » avec l’adjectif « libre » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette place » avec l’adjectif « libre » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5551,7 +5551,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les membres du groupe » avec l’adjectif « prêt » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les membres du groupe » avec l’adjectif « prêt » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5583,7 +5583,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ma carte » avec l’adjectif « perdu » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ma carte » avec l’adjectif « perdu » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5615,7 +5615,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les bouteilles » avec l’adjectif « vide » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les bouteilles » avec l’adjectif « vide » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5647,7 +5647,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette boîte » avec l’adjectif « plein » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette boîte » avec l’adjectif « plein » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5679,7 +5679,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Les voisins » avec l’adjectif « gentil » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Les voisins » avec l’adjectif « gentil » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5711,7 +5711,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Cette image » avec l’adjectif « net » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Cette image » avec l’adjectif « net » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5743,7 +5743,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Dites deux phrases : décrivez « Ces règles » avec l’adjectif « important » accordé, puis ajoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
+        "task": "Dites deux phrases : décrivez « Ces règles » avec l’adjectif « important » accordé.\nAjoutez l’autre information donnée. Votre partenaire demande : « Que pouvez-vous ajouter ? » Donnez alors la seconde information.",
         "writeLines": 0,
         "rubric": [
           {

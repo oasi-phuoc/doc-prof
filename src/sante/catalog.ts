@@ -24,39 +24,39 @@ const activities: SanteActivity[] = [
   { id: 'douleurs-theorie-a1', topic: 'douleurs', label: 'Théorie — Dire où j’ai mal', level: 'A1' },
   {
     id: 'douleurs-co-ventre-a1', topic: 'douleurs', label: 'CO — Le mal de ventre', level: 'A1',
-    sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez l’échange, puis répondez aux questions.',
+    sourceId: 'tcf-delf-actif-a1-030-02', instruction: 'Écoutez la conversation. Répondez aux questions.',
   },
   { id: 'specialistes-theorie-a1', topic: 'specialistes', label: 'Théorie — Les professionnels de la santé', level: 'A1' },
   {
     id: 'specialistes-co-cabinet-a1', topic: 'specialistes', label: 'CO — Les professionnels du cabinet', level: 'A1',
     sourceId: 'gram-co-medecin-piste147', grammarCoSource: 'medecin',
-    instruction: 'Écoutez le message du cabinet, puis répondez aux questions.',
+    instruction: 'Écoutez le message du cabinet. Répondez aux questions.',
   },
   { id: 'soins-theorie-a1', topic: 'soins', label: 'Théorie — Prendre rendez-vous', level: 'A1' },
   { id: 'soins-vocabulaire-a1', topic: 'soins', label: 'Vocabulaire — Le cabinet et la pharmacie', level: 'A1' },
   {
     id: 'soins-ce-adresse-a1', topic: 'soins', label: 'CE — La pharmacie déménage', level: 'A1',
-    sourceId: 'delf-a1v-ce-032', questionIndexes: [0, 1, 5, 7], instruction: 'Lisez l’annonce, puis répondez aux questions.',
+    sourceId: 'delf-a1v-ce-032', questionIndexes: [0, 1, 5, 7], instruction: 'Lisez l’annonce. Répondez aux questions.',
   },
   {
     id: 'soins-co-rendez-vous-a1', topic: 'soins', label: 'CO — Le rendez-vous est déplacé', level: 'A1',
-    sourceId: 'tcf-delf-actif-a1-008-01', instruction: 'Écoutez le message, puis répondez aux questions.',
+    sourceId: 'tcf-delf-actif-a1-008-01', instruction: 'Écoutez le message. Répondez aux questions.',
   },
   {
     id: 'soins-pe-pharmacie-a1', topic: 'soins', label: 'PE — Un échange à la pharmacie', level: 'A1',
-    sourceId: 'tcf-a1-tpa-pe-3', instruction: 'Complétez les réponses du client ou de la cliente.',
+    sourceId: 'tcf-a1-tpa-pe-3', instruction: 'Lisez le dialogue à la pharmacie. Écrivez les réponses qui manquent.',
   },
   {
     id: 'soins-po-rendez-vous-a1', topic: 'soins', label: 'PO — Appeler le cabinet', level: 'A1',
-    sourceId: 'tcf-a0a1-po-img-prendre-rendez-vous', instruction: 'Décrivez les images, puis jouez l’appel.',
+    sourceId: 'tcf-a0a1-po-img-prendre-rendez-vous', instruction: 'Décrivez les images. Jouez l’appel à deux.',
   },
   {
     id: 'soins-co-dentiste-a2', topic: 'soins', label: 'CO — Le dentiste annule un rendez-vous', level: 'A2',
-    sourceId: 'tcf-a2j-s1-co-3', instruction: 'Écoutez le message, puis répondez aux questions.',
+    sourceId: 'tcf-a2j-s1-co-3', instruction: 'Écoutez le message. Répondez aux questions.',
   },
   {
     id: 'soins-po-consultation-a2', topic: 'soins', label: 'PO — La consultation', level: 'A2',
-    sourceId: 'tcf-a1a2-po-img-medecin', instruction: 'Décrivez l’image, puis jouez la consultation.',
+    sourceId: 'tcf-a1a2-po-img-medecin', instruction: 'Décrivez l’image. Jouez la consultation à deux.',
   },
   ...santeSequenceActivities,
 ]

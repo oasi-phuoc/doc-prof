@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal au passé composé selon la situation.",
-      "gap": "Écrivez le groupe verbal complet au passé composé, selon la situation."
+      "choice": "Lisez la situation. Choisissez le bon groupe verbal au passé composé.",
+      "gap": "Lisez la situation. Écrivez tout le groupe verbal au passé composé."
     },
     "units": [
       {
@@ -1598,7 +1598,7 @@
     ],
     "instructions": {
       "choice": "Identifiez la construction du verbe et expliquez oralement le choix de l’auxiliaire.",
-      "gap": "Écrivez transitive directe ou intransitive, puis expliquez oralement le choix de l’auxiliaire."
+      "gap": "Écrivez transitive directe ou intransitive.\nExpliquez oralement le choix de l’auxiliaire."
     },
     "units": [
       {
@@ -3123,7 +3123,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe verbal et réécrivez la phrase entière. Expliquez ensuite le choix de l’auxiliaire."
+      "correct": "Corrigez le groupe verbal. Réécrivez toute la phrase. Expliquez ensuite le choix de l’auxiliaire."
     },
     "units": [
       {
@@ -4298,7 +4298,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -4315,7 +4315,7 @@
         "answers": [
           "Elle a monté une valise à l’étage.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elle a monté une valise à l’étage."
       },
@@ -4333,7 +4333,7 @@
         "answers": [
           "Elle est montée à l’étage.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elle est montée à l’étage."
       },
@@ -4351,7 +4351,7 @@
         "answers": [
           "Le livreur a descendu une caisse.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Le livreur a descendu une caisse."
       },
@@ -4369,7 +4369,7 @@
         "answers": [
           "Le livreur est descendu du camion.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Le livreur est descendu du camion."
       },
@@ -4387,7 +4387,7 @@
         "answers": [
           "Elle a sorti la poubelle.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elle a sorti la poubelle."
       },
@@ -4405,7 +4405,7 @@
         "answers": [
           "Elle est sortie de la maison.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elle est sortie de la maison."
       },
@@ -4423,7 +4423,7 @@
         "answers": [
           "Nous avons rentré les chaises.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Nous avons rentré les chaises."
       },
@@ -4441,7 +4441,7 @@
         "answers": [
           "Nous sommes rentrés dans le local.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Nous sommes rentrés dans le local."
       },
@@ -4459,7 +4459,7 @@
         "answers": [
           "Elle a retourné la crêpe.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elle a retourné la crêpe."
       },
@@ -4477,7 +4477,7 @@
         "answers": [
           "Elle est retournée à son bureau.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elle est retournée à son bureau."
       },
@@ -4495,7 +4495,7 @@
         "answers": [
           "Il a passé le sel à sa voisine.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Il a passé le sel à sa voisine."
       },
@@ -4513,7 +4513,7 @@
         "answers": [
           "Il est passé à la poste.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Il est passé à la poste."
       },
@@ -4531,7 +4531,7 @@
         "answers": [
           "Ils ont monté l’étagère.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Ils ont monté l’étagère."
       },
@@ -4549,7 +4549,7 @@
         "answers": [
           "Ils sont montés au refuge.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Ils sont montés au refuge."
       },
@@ -4567,7 +4567,7 @@
         "answers": [
           "J’ai descendu les sacs au sous-sol.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : J’ai descendu les sacs au sous-sol."
       },
@@ -4585,7 +4585,7 @@
         "answers": [
           "Je suis descendu au sous-sol.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Je suis descendu au sous-sol."
       },
@@ -4603,7 +4603,7 @@
         "answers": [
           "Tu as sorti ton vélo du garage.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Tu as sorti ton vélo du garage."
       },
@@ -4621,7 +4621,7 @@
         "answers": [
           "Tu es sortie du garage.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Tu es sortie du garage."
       },
@@ -4639,7 +4639,7 @@
         "answers": [
           "Vous avez rentré le linge.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Vous avez rentré le linge."
       },
@@ -4657,7 +4657,7 @@
         "answers": [
           "Vous êtes rentrés de la piscine.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Vous êtes rentrés de la piscine."
       },
@@ -4675,7 +4675,7 @@
         "answers": [
           "J’ai retourné la feuille.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : J’ai retourné la feuille."
       },
@@ -4693,7 +4693,7 @@
         "answers": [
           "Je suis retournée dans la salle.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Je suis retournée dans la salle."
       },
@@ -4711,7 +4711,7 @@
         "answers": [
           "Nous avons passé une commande.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Nous avons passé une commande."
       },
@@ -4729,7 +4729,7 @@
         "answers": [
           "Nous sommes passées chez le boulanger.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Nous sommes passées chez le boulanger."
       },
@@ -4747,7 +4747,7 @@
         "answers": [
           "Elle a entré le code.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elle a entré le code."
       },
@@ -4765,7 +4765,7 @@
         "answers": [
           "Elle est entrée dans le bâtiment.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elle est entrée dans le bâtiment."
       },
@@ -4783,7 +4783,7 @@
         "answers": [
           "Elles ont monté les cartons au grenier.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elles ont monté les cartons au grenier."
       },
@@ -4801,7 +4801,7 @@
         "answers": [
           "Elles sont montées au grenier.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elles sont montées au grenier."
       },
@@ -4819,7 +4819,7 @@
         "answers": [
           "Vous avez descendu le matériel au jardin.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Vous avez descendu le matériel au jardin."
       },
@@ -4837,7 +4837,7 @@
         "answers": [
           "Vous êtes descendue au jardin.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Vous êtes descendue au jardin."
       },
@@ -4855,7 +4855,7 @@
         "answers": [
           "Ils ont sorti le gâteau du four.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Ils ont sorti le gâteau du four."
       },
@@ -4873,7 +4873,7 @@
         "answers": [
           "Ils sont sortis du restaurant.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Ils sont sortis du restaurant."
       },
@@ -4891,7 +4891,7 @@
         "answers": [
           "Il a rentré la voiture au garage.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Il a rentré la voiture au garage."
       },
@@ -4909,7 +4909,7 @@
         "answers": [
           "Il est rentré chez lui.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Il est rentré chez lui."
       },
@@ -4927,7 +4927,7 @@
         "answers": [
           "Elle a retourné la terre du potager.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elle a retourné la terre du potager."
       },
@@ -4945,7 +4945,7 @@
         "answers": [
           "Elle est retournée au potager.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elle est retournée au potager."
       },
@@ -4963,7 +4963,7 @@
         "answers": [
           "Tu as passé un examen.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Tu as passé un examen."
       },
@@ -4981,7 +4981,7 @@
         "answers": [
           "Tu es passé au secrétariat.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Tu es passé au secrétariat."
       },
@@ -4999,7 +4999,7 @@
         "answers": [
           "Nous avons entré les données.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Nous avons entré les données."
       },
@@ -5017,7 +5017,7 @@
         "answers": [
           "Nous sommes entrées au musée.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Nous sommes entrées au musée."
       },
@@ -5035,7 +5035,7 @@
         "answers": [
           "Tu as monté la tente.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Tu as monté la tente."
       },
@@ -5053,7 +5053,7 @@
         "answers": [
           "Tu es montée dans la cabine.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Tu es montée dans la cabine."
       },
@@ -5071,7 +5071,7 @@
         "answers": [
           "Il a descendu un paquet.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Il a descendu un paquet."
       },
@@ -5089,7 +5089,7 @@
         "answers": [
           "Il est descendu à l’accueil.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Il est descendu à l’accueil."
       },
@@ -5107,7 +5107,7 @@
         "answers": [
           "Nous avons sorti les livres du sac.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Nous avons sorti les livres du sac."
       },
@@ -5125,7 +5125,7 @@
         "answers": [
           "Nous sommes sortis de la salle de sport.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Nous sommes sortis de la salle de sport."
       },
@@ -5143,7 +5143,7 @@
         "answers": [
           "Elles ont rentré les plantes.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Elles ont rentré les plantes."
       },
@@ -5161,7 +5161,7 @@
         "answers": [
           "Elles sont rentrées du cours.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Elles sont rentrées du cours."
       },
@@ -5179,7 +5179,7 @@
         "answers": [
           "Vous avez retourné le coussin.\nAvoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Avoir : le verbe est transitif direct ; le complément désigne l’objet déplacé, transmis ou traité. Modèle : Vous avez retourné le coussin."
       },
@@ -5197,7 +5197,7 @@
         "answers": [
           "Vous êtes retourné au centre.\nÊtre : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD."
         ],
-        "directive": "Mettez le verbe au passé composé, puis expliquez le choix de l’auxiliaire selon la construction.",
+        "directive": "Mettez le verbe au passé composé. Expliquez pourquoi vous choisissez être ou avoir dans cette phrase.",
         "responseLines": 2,
         "explanation": "Être : le verbe est intransitif dans cette phrase ; il décrit le déplacement du sujet, sans COD. Modèle : Vous êtes retourné au centre."
       }

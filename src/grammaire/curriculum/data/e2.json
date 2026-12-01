@@ -2346,7 +2346,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Écrivez une seule phrase adaptée à la demande et au repère temporel."
+      "open-written": "Écrivez une seule phrase adaptée à la demande et au repère de temps."
     },
     "units": [
       {
@@ -3771,7 +3771,7 @@
         },
         "kind": "production",
         "mode": "written",
-        "task": "Indiquez votre heure de disponibilité. Écrivez une seule phrase.",
+        "task": "Donnez votre heure de disponibilité. Écrivez une seule phrase.",
         "writeLines": 2,
         "rubric": [
           {
@@ -3971,7 +3971,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Dites une seule phrase adaptée à la demande et au repère temporel."
+      "open-oral": "Dites une seule phrase adaptée à la demande et au repère de temps."
     },
     "units": [
       {
@@ -5396,7 +5396,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Indiquez votre heure de disponibilité. Dites une seule phrase.",
+        "task": "Donnez votre heure de disponibilité. Dites une seule phrase.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5596,7 +5596,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document. Cochez une réponse, puis écrivez trois réponses courtes."
+      "document-set": "Lisez chaque document. Cochez une réponse.\nÉcrivez trois réponses courtes."
     },
     "units": [
       {
@@ -5653,7 +5653,7 @@
           },
           {
             "id": "rdv-q3",
-            "prompt": "Avant quelle date faut-il téléphoner pour annuler ?",
+            "prompt": "Avant quelle date téléphoner pour annuler ?",
             "answers": [
               "Avant le 10 mai."
             ],
@@ -5665,7 +5665,7 @@
           },
           {
             "id": "rdv-q4",
-            "prompt": "Combien de minutes avant le rendez-vous faut-il arriver ?",
+            "prompt": "Combien de minutes avant le rendez- est-ce qu’il vous faut arriver ?",
             "answers": [
               "Dix minutes."
             ],
@@ -5694,7 +5694,7 @@
         "questions": [
           {
             "id": "train-q1",
-            "prompt": "À quelle date le billet est-il valable ?",
+            "prompt": "À quelle date est-ce que le billet est valable ?",
             "answers": [
               "Le 1er juillet."
             ],
@@ -5744,7 +5744,7 @@
           },
           {
             "id": "train-q4",
-            "prompt": "Où faut-il se présenter avant le départ ?",
+            "prompt": "Où se présenter avant le départ ?",
             "answers": [
               "Sur le quai."
             ],
@@ -5839,7 +5839,7 @@
           },
           {
             "id": "inscriptions-q4",
-            "prompt": "Que faut-il apporter à l’accueil ?",
+            "prompt": "Qu’est-ce qu’il faut apporter à l’accueil ?",
             "answers": [
               "Votre dossier."
             ],
@@ -5906,7 +5906,7 @@
           },
           {
             "id": "fete-q3",
-            "prompt": "À quelle heure la fête se termine-t-elle ?",
+            "prompt": "À quelle heure est-ce que la fête se termine ?",
             "answers": [
               "À 22 h."
             ],
@@ -5947,7 +5947,7 @@
         "questions": [
           {
             "id": "bibliotheque-q1",
-            "prompt": "Quel jour la bibliothèque est-elle fermée ?",
+            "prompt": "Quel jour est-ce que la bibliothèque est fermée ?",
             "answers": [
               "Le dimanche."
             ],
@@ -5973,7 +5973,7 @@
           },
           {
             "id": "bibliotheque-q2",
-            "prompt": "À quelle heure ouvre-t-elle le samedi ?",
+            "prompt": "À quelle heure est-ce qu’elle ouvre le samedi ?",
             "answers": [
               "À 9 h."
             ],
@@ -5985,7 +5985,7 @@
           },
           {
             "id": "bibliotheque-q3",
-            "prompt": "À quelle heure ferme-t-elle le lundi ?",
+            "prompt": "À quelle heure est-ce qu’elle ferme le lundi ?",
             "answers": [
               "À 18 h."
             ],
@@ -5997,7 +5997,7 @@
           },
           {
             "id": "bibliotheque-q4",
-            "prompt": "Quand peut-on rendre les livres ?",
+            "prompt": "Quand est-ce qu’on peut rendre les livres ?",
             "answers": [
               "Pendant les heures d’ouverture."
             ],
@@ -6068,7 +6068,7 @@
           },
           {
             "id": "formation-q2",
-            "prompt": "En quelle année commence-t-elle ?",
+            "prompt": "En quelle année est-ce qu’elle commence ?",
             "answers": [
               "En 2027."
             ],
@@ -6171,7 +6171,7 @@
           },
           {
             "id": "journee-q4",
-            "prompt": "À quelle heure le centre ferme-t-il ?",
+            "prompt": "À quelle heure est-ce que le centre ferme ?",
             "answers": [
               "À 18 h."
             ],
@@ -6250,7 +6250,7 @@
           },
           {
             "id": "couture-q4",
-            "prompt": "Que faut-il apporter à la première séance ?",
+            "prompt": "Qu’est-ce qu’il faut apporter à la première séance ?",
             "answers": [
               "Votre matériel."
             ],
@@ -6279,7 +6279,7 @@
         "questions": [
           {
             "id": "saisons-q1",
-            "prompt": "En quelle saison le camping ouvre-t-il ?",
+            "prompt": "En quelle saison est-ce que le camping ouvre ?",
             "answers": [
               "Au printemps."
             ],
@@ -6317,7 +6317,7 @@
           },
           {
             "id": "saisons-q3",
-            "prompt": "En quelle saison le camping ferme-t-il ?",
+            "prompt": "En quelle saison est-ce que le camping ferme ?",
             "answers": [
               "En automne."
             ],
@@ -6329,7 +6329,7 @@
           },
           {
             "id": "saisons-q4",
-            "prompt": "Où peut-on trouver les dates précises ?",
+            "prompt": "Où est-ce qu’on peut trouver les dates précises ?",
             "answers": [
               "Dans le programme du camping."
             ],
@@ -6408,7 +6408,7 @@
           },
           {
             "id": "ateliers-q4",
-            "prompt": "Quand les inscriptions à un atelier ferment-elles ?",
+            "prompt": "Quand est-ce que les inscriptions à un atelier ferment ?",
             "answers": [
               "Une semaine avant le début de l’atelier."
             ],
@@ -6437,7 +6437,7 @@
         "questions": [
           {
             "id": "approximation-q1",
-            "prompt": "L’heure d’arrivée annoncée est-elle exacte ?",
+            "prompt": "Est-ce que L’heure d’arrivée annoncée est exacte ?",
             "answers": [
               "Non, elle est approximative."
             ],
@@ -6516,7 +6516,7 @@
         "questions": [
           {
             "id": "lendemain-q1",
-            "prompt": "Quand la visite a-t-elle lieu par rapport à lundi ?",
+            "prompt": "Quand est-ce que la visite a lieu par rapport à lundi ?",
             "answers": [
               "Demain."
             ],
@@ -6554,7 +6554,7 @@
           },
           {
             "id": "lendemain-q3",
-            "prompt": "Quand Léa va-t-elle téléphoner ?",
+            "prompt": "Quand est-ce que Léa va téléphoner ?",
             "answers": [
               "Ce soir."
             ],
@@ -6633,7 +6633,7 @@
           },
           {
             "id": "anniversaire-q3",
-            "prompt": "Avant quelle date faut-il répondre ?",
+            "prompt": "Avant quelle date répondre ?",
             "answers": [
               "Avant le 1er avril."
             ],
@@ -6700,7 +6700,7 @@
           },
           {
             "id": "benevolat-q2",
-            "prompt": "À quelle heure commence-t-elle habituellement ?",
+            "prompt": "À quelle heure est-ce qu’elle commence habituellement ?",
             "answers": [
               "À 10 h."
             ],
@@ -6712,7 +6712,7 @@
           },
           {
             "id": "benevolat-q3",
-            "prompt": "À quelle date la séance est-elle annulée ?",
+            "prompt": "À quelle date est-ce que la séance est annulée ?",
             "answers": [
               "Le 5 décembre."
             ],
@@ -6724,7 +6724,7 @@
           },
           {
             "id": "benevolat-q4",
-            "prompt": "Quand la collecte reprend-elle après l’annulation ?",
+            "prompt": "Quand est-ce que la collecte reprend après l’annulation ?",
             "answers": [
               "Le samedi suivant."
             ],
@@ -6779,7 +6779,7 @@
           },
           {
             "id": "travaux-q2",
-            "prompt": "À quelle date se terminent-ils ?",
+            "prompt": "À quelle date est-ce qu’ils se terminent ?",
             "answers": [
               "Le 26 octobre."
             ],
@@ -6791,7 +6791,7 @@
           },
           {
             "id": "travaux-q3",
-            "prompt": "À quelle heure la circulation reprend-elle le 27 octobre ?",
+            "prompt": "À quelle heure est-ce que la circulation reprend le 27 octobre ?",
             "answers": [
               "À 7 h."
             ],
@@ -6803,7 +6803,7 @@
           },
           {
             "id": "travaux-q4",
-            "prompt": "Que faut-il prévoir pendant les travaux ?",
+            "prompt": "Qu’est-ce qu’il faut prévoir pendant les travaux ?",
             "answers": [
               "Un autre trajet."
             ],
@@ -6832,7 +6832,7 @@
         "questions": [
           {
             "id": "rappel-q1",
-            "prompt": "Quel jour faut-il téléphoner ?",
+            "prompt": "Quel jour téléphoner ?",
             "answers": [
               "Le mardi."
             ],
@@ -6870,7 +6870,7 @@
           },
           {
             "id": "rappel-q3",
-            "prompt": "Quel jour faut-il rapporter le document ?",
+            "prompt": "Quel jour rapporter le document ?",
             "answers": [
               "Le jeudi."
             ],
@@ -6882,7 +6882,7 @@
           },
           {
             "id": "rappel-q4",
-            "prompt": "Où faut-il rapporter le document signé ?",
+            "prompt": "Où rapporter le document signé ?",
             "answers": [
               "À l’accueil."
             ],
@@ -6937,7 +6937,7 @@
           },
           {
             "id": "trimestre-q2",
-            "prompt": "À quelle date se termine-t-il ?",
+            "prompt": "À quelle date est-ce qu’il se termine ?",
             "answers": [
               "Le 30 mars."
             ],
@@ -7016,7 +7016,7 @@
           },
           {
             "id": "marche-q2",
-            "prompt": "À quelle heure les stands ouvrent-ils ?",
+            "prompt": "À quelle heure est-ce que les stands ouvrent ?",
             "answers": [
               "À 8 h."
             ],
@@ -7028,7 +7028,7 @@
           },
           {
             "id": "marche-q3",
-            "prompt": "À quelle heure ferment-ils ?",
+            "prompt": "À quelle heure est-ce qu’ils ferment ?",
             "answers": [
               "À midi."
             ],
@@ -7040,7 +7040,7 @@
           },
           {
             "id": "marche-q4",
-            "prompt": "Qui peut-on rencontrer au marché ?",
+            "prompt": "Qui est-ce qu’on peut rencontrer au marché ?",
             "answers": [
               "Les commerçants."
             ],
@@ -7135,7 +7135,7 @@
           },
           {
             "id": "sortie-q4",
-            "prompt": "Que faut-il prévoir pour le repas de midi ?",
+            "prompt": "Qu’est-ce qu’il faut prévoir pour le repas de midi ?",
             "answers": [
               "Un pique-nique."
             ],
@@ -7164,7 +7164,7 @@
         "questions": [
           {
             "id": "fetes-q1",
-            "prompt": "À quelle date la piscine ferme-t-elle pour les fêtes ?",
+            "prompt": "À quelle date est-ce que la piscine ferme pour les fêtes ?",
             "answers": [
               "Le 24 décembre."
             ],
@@ -7190,7 +7190,7 @@
           },
           {
             "id": "fetes-q2",
-            "prompt": "À quelle heure ferme-t-elle le 24 décembre ?",
+            "prompt": "À quelle heure est-ce qu’elle ferme le 24 décembre ?",
             "answers": [
               "À 17 h."
             ],
@@ -7202,7 +7202,7 @@
           },
           {
             "id": "fetes-q3",
-            "prompt": "À quelle date rouvre-t-elle ?",
+            "prompt": "À quelle date est-ce qu’elle rouvre ?",
             "answers": [
               "Le 27 décembre."
             ],
@@ -7214,7 +7214,7 @@
           },
           {
             "id": "fetes-q4",
-            "prompt": "À quelle heure la piscine rouvre-t-elle le 27 décembre ?",
+            "prompt": "À quelle heure est-ce que la piscine rouvre le 27 décembre ?",
             "answers": [
               "À 9 h."
             ],

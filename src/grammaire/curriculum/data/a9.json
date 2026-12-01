@@ -8993,7 +8993,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant la place de la négation ou du déterminant négatif."
+      "correct": "Réécrivez la phrase complète en corrigeant la place de la négation ou du déterminant négatif."
     },
     "units": [
       {
@@ -10226,7 +10226,7 @@
         "kind": "transform",
         "prompt": "Le conducteur téléphone parfois au volant.",
         "cue": "Le conducteur respecte la règle à chaque trajet, même sur une route vide.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "téléphoner",
         "responseLines": 2,
         "answers": [
@@ -10245,7 +10245,7 @@
         "kind": "transform",
         "prompt": "Je travaille parfois le dimanche dans ce magasin.",
         "cue": "Le magasin ferme tous les dimanches et aucun employé ne vient ce jour-là.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "travailler",
         "responseLines": 2,
         "answers": [
@@ -10264,7 +10264,7 @@
         "kind": "transform",
         "prompt": "Les apprentis mangent parfois dans le laboratoire.",
         "cue": "La règle du laboratoire interdit les repas à toutes les séances, sans exception.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "manger",
         "responseLines": 2,
         "answers": [
@@ -10283,7 +10283,7 @@
         "kind": "transform",
         "prompt": "Tu pars parfois sans prévenir ton responsable.",
         "cue": "Avant chaque départ, tu préviens toujours ton responsable.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "partir",
         "responseLines": 2,
         "answers": [
@@ -10302,7 +10302,7 @@
         "kind": "transform",
         "prompt": "Nous parlons parfois fort dans cette salle.",
         "cue": "La salle reste calme pendant toutes les lectures, y compris pendant les pauses.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "parler",
         "responseLines": 2,
         "answers": [
@@ -10321,7 +10321,7 @@
         "kind": "transform",
         "prompt": "Vous laissez parfois les outils sur le sol.",
         "cue": "À chaque utilisation, vous rangez tous les outils avant de sortir.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "laisser",
         "responseLines": 2,
         "answers": [
@@ -10340,7 +10340,7 @@
         "kind": "transform",
         "prompt": "Le guide oublie parfois de compter les participants.",
         "cue": "Le guide vérifie systématiquement que tous les participants sont présents.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "oublier",
         "responseLines": 2,
         "answers": [
@@ -10359,7 +10359,7 @@
         "kind": "transform",
         "prompt": "Les enfants se couchent parfois après minuit.",
         "cue": "Même pendant les vacances, les enfants vont au lit avant minuit.",
-        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « jamais » pour exprimer : À aucune occasion. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "se coucher",
         "responseLines": 2,
         "answers": [
@@ -10378,7 +10378,7 @@
         "kind": "transform",
         "prompt": "La secrétaire consulte encore cette ancienne boîte.",
         "cue": "Depuis le déménagement du service, le courrier arrive dans une autre boîte.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "consulter",
         "responseLines": 2,
         "answers": [
@@ -10397,7 +10397,7 @@
         "kind": "transform",
         "prompt": "Tu prends encore le bus pour aller au stage.",
         "cue": "Tu utilisais ce bus avant le changement de ligne ; maintenant tu prends le tram.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "prendre",
         "responseLines": 2,
         "answers": [
@@ -10416,7 +10416,7 @@
         "kind": "transform",
         "prompt": "Nous utilisons encore ce logiciel pour les affiches.",
         "cue": "L’abonnement est terminé : l’équipe a arrêté d’utiliser ce logiciel.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "utiliser",
         "responseLines": 2,
         "answers": [
@@ -10435,7 +10435,7 @@
         "kind": "transform",
         "prompt": "Les membres se retrouvent encore le soir dans cette salle.",
         "cue": "Le club a remplacé les séances du soir par une séance le samedi.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "se retrouver",
         "responseLines": 2,
         "answers": [
@@ -10454,7 +10454,7 @@
         "kind": "transform",
         "prompt": "Vous achetez encore des billets en papier.",
         "cue": "La nouvelle carte remplace les anciens billets en papier.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "acheter",
         "responseLines": 2,
         "answers": [
@@ -10473,7 +10473,7 @@
         "kind": "transform",
         "prompt": "Le cuisinier prépare encore ce plat pour le déjeuner.",
         "cue": "La cantine a remplacé ce plat par une autre recette.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "préparer",
         "responseLines": 2,
         "answers": [
@@ -10492,7 +10492,7 @@
         "kind": "transform",
         "prompt": "Je reste encore au bureau après vingt heures.",
         "cue": "Depuis le nouveau règlement, les réunions ont lieu en journée.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "rester",
         "responseLines": 2,
         "answers": [
@@ -10511,7 +10511,7 @@
         "kind": "transform",
         "prompt": "Ma sœur et moi nous inscrivons encore à la séance du mercredi.",
         "cue": "L’atelier est fermé le mercredi ; notre inscription à cette séance est arrêtée.",
-        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « plus » pour exprimer : L’activité est arrêtée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "s’inscrire",
         "responseLines": 2,
         "answers": [
@@ -10530,7 +10530,7 @@
         "kind": "transform",
         "prompt": "Les élèves reçoivent déjà leur carte de transport.",
         "cue": "La livraison est prévue demain ; pour le moment, les cartes ne sont pas arrivées.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "recevoir",
         "responseLines": 2,
         "answers": [
@@ -10549,7 +10549,7 @@
         "kind": "transform",
         "prompt": "Le gardien ouvre déjà la salle au public.",
         "cue": "La salle ouvre à neuf heures et il est seulement huit heures.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "ouvrir",
         "responseLines": 2,
         "answers": [
@@ -10568,7 +10568,7 @@
         "kind": "transform",
         "prompt": "Tu connais déjà le nouveau formateur.",
         "cue": "La formation commence lundi prochain ; tu attends le premier cours.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "connaître",
         "responseLines": 2,
         "answers": [
@@ -10587,7 +10587,7 @@
         "kind": "transform",
         "prompt": "Nous savons déjà la date du tournoi.",
         "cue": "La date sera annoncée cet après-midi ; nous attendons la réponse.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "savoir",
         "responseLines": 2,
         "answers": [
@@ -10606,7 +10606,7 @@
         "kind": "transform",
         "prompt": "Vous servez déjà le repas aux invités.",
         "cue": "Le four est en train de chauffer : le repas sera prêt dans vingt minutes.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "servir",
         "responseLines": 2,
         "answers": [
@@ -10625,7 +10625,7 @@
         "kind": "transform",
         "prompt": "Je rends déjà mon dossier au secrétariat.",
         "cue": "Je dois d’abord relire la dernière partie avant de donner le document.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "rendre",
         "responseLines": 2,
         "answers": [
@@ -10644,7 +10644,7 @@
         "kind": "transform",
         "prompt": "La responsable accepte déjà les inscriptions pour le voyage.",
         "cue": "Les inscriptions ouvrent la semaine prochaine ; le formulaire reste fermé aujourd’hui.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "accepter",
         "responseLines": 2,
         "answers": [
@@ -10663,7 +10663,7 @@
         "kind": "transform",
         "prompt": "Les techniciens commencent déjà les travaux dans la salle.",
         "cue": "Les plans sont en préparation ; l’équipe commencera les travaux le mois prochain.",
-        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « pas encore » pour exprimer : L’action est attendue mais non réalisée. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "commencer",
         "responseLines": 2,
         "answers": [
@@ -10682,7 +10682,7 @@
         "kind": "transform",
         "prompt": "Tu trouves quelque chose dans cette boîte.",
         "cue": "La boîte est vide : tu cherches un objet, mais elle ne contient aucune chose.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "trouver",
         "responseLines": 2,
         "answers": [
@@ -10701,7 +10701,7 @@
         "kind": "transform",
         "prompt": "Je vois quelque chose derrière cette vitre.",
         "cue": "La vitre est complètement opaque : aucune chose n’est visible de l’autre côté.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "voir",
         "responseLines": 2,
         "answers": [
@@ -10720,7 +10720,7 @@
         "kind": "transform",
         "prompt": "Nous ajoutons quelque chose dans le sac pour la sortie.",
         "cue": "Le sac est déjà complet ; aucun objet supplémentaire n’est nécessaire.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "ajouter",
         "responseLines": 2,
         "answers": [
@@ -10739,7 +10739,7 @@
         "kind": "transform",
         "prompt": "Vous achetez quelque chose pour cet atelier.",
         "cue": "La liste indique que tout le matériel est fourni : aucun achat n’est nécessaire.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "acheter",
         "responseLines": 2,
         "answers": [
@@ -10758,7 +10758,7 @@
         "kind": "transform",
         "prompt": "Les voyageurs prennent quelque chose dans ce distributeur.",
         "cue": "Le distributeur est vide et l’écran n’affiche aucun article disponible.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "prendre",
         "responseLines": 2,
         "answers": [
@@ -10777,7 +10777,7 @@
         "kind": "transform",
         "prompt": "La collègue lit quelque chose sur cet écran.",
         "cue": "L’écran reste entièrement blanc : aucun message ne s’affiche.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "lire",
         "responseLines": 2,
         "answers": [
@@ -10796,7 +10796,7 @@
         "kind": "transform",
         "prompt": "On peut imprimer quelque chose avec cette machine.",
         "cue": "La panne bloque toutes les impressions : aucune chose ne peut être imprimée.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "pouvoir",
         "responseLines": 2,
         "answers": [
@@ -10815,7 +10815,7 @@
         "kind": "transform",
         "prompt": "Je peux changer quelque chose dans ce fichier.",
         "cue": "Le fichier est protégé et toutes les modifications sont bloquées.",
-        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « rien » pour exprimer : Aucune chose. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "pouvoir",
         "responseLines": 2,
         "answers": [
@@ -10834,7 +10834,7 @@
         "kind": "transform",
         "prompt": "Le surveillant voit quelqu’un dans la cour après le départ.",
         "cue": "Tous les participants sont déjà partis ; aucune personne ne reste dans la cour.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "voir",
         "responseLines": 2,
         "answers": [
@@ -10853,7 +10853,7 @@
         "kind": "transform",
         "prompt": "Nous attendons quelqu’un ce matin au bureau.",
         "cue": "La réunion est annulée et tous les rendez-vous de ce matin sont supprimés.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "attendre",
         "responseLines": 2,
         "answers": [
@@ -10872,7 +10872,7 @@
         "kind": "transform",
         "prompt": "Les élèves connaissent quelqu’un dans ce nouveau quartier.",
         "cue": "La classe vient d’arriver dans un nouveau quartier où elle n’a aucun contact.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "connaître",
         "responseLines": 2,
         "answers": [
@@ -10891,7 +10891,7 @@
         "kind": "transform",
         "prompt": "Tu appelles quelqu’un pour préparer cet exposé.",
         "cue": "Tu préfères travailler seul aujourd’hui et tu ne demandes l’aide d’aucune personne.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "appeler",
         "responseLines": 2,
         "answers": [
@@ -10910,7 +10910,7 @@
         "kind": "transform",
         "prompt": "Vous accueillez quelqu’un dans cette salle pendant les travaux.",
         "cue": "La salle reste fermée au public pendant les travaux.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "accueillir",
         "responseLines": 2,
         "answers": [
@@ -10929,7 +10929,7 @@
         "kind": "transform",
         "prompt": "Je reçois quelqu’un à la maison ce soir.",
         "cue": "Tous mes rendez-vous sont annulés : aucune personne ne vient chez moi ce soir.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "recevoir",
         "responseLines": 2,
         "answers": [
@@ -10948,7 +10948,7 @@
         "kind": "transform",
         "prompt": "Elle invite quelqu’un de l’autre club à la fête.",
         "cue": "L’organisatrice a choisi une fête privée sans invité extérieur.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "inviter",
         "responseLines": 2,
         "answers": [
@@ -10967,7 +10967,7 @@
         "kind": "transform",
         "prompt": "Les employés reçoivent quelqu’un après midi au guichet.",
         "cue": "Le service ferme à midi et aucun visiteur n’entre après cette heure.",
-        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « personne » pour exprimer : Aucune personne. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "recevoir",
         "responseLines": 2,
         "answers": [
@@ -10986,7 +10986,7 @@
         "kind": "transform",
         "prompt": "Le guichet propose un billet pour samedi.",
         "cue": "Tous les billets sont vendus : il ne reste pas un seul billet pour samedi.",
-        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "proposer",
         "responseLines": 2,
         "answers": [
@@ -11005,7 +11005,7 @@
         "kind": "transform",
         "prompt": "Le mécanicien signale un défaut sur ce vélo.",
         "cue": "Le garage a vérifié le vélo : il n’y a pas un seul défaut.",
-        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "signaler",
         "responseLines": 2,
         "answers": [
@@ -11024,7 +11024,7 @@
         "kind": "transform",
         "prompt": "Nous trouvons un local pour la réunion.",
         "cue": "Toutes les salles sont occupées : il ne reste pas un seul local disponible.",
-        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "trouver",
         "responseLines": 2,
         "answers": [
@@ -11043,7 +11043,7 @@
         "kind": "transform",
         "prompt": "Tu as un stylo dans ton sac.",
         "cue": "Le sac est vide : tu ne peux prendre aucun objet pour écrire.",
-        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "avoir",
         "responseLines": 2,
         "answers": [
@@ -11062,7 +11062,7 @@
         "kind": "transform",
         "prompt": "Vous demandez un document supplémentaire aux élèves.",
         "cue": "Tous les dossiers sont complets : pas un seul document supplémentaire n’est nécessaire.",
-        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucun » pour exprimer : Pas un seul élément masculin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "demander",
         "responseLines": 2,
         "answers": [
@@ -11081,7 +11081,7 @@
         "kind": "transform",
         "prompt": "Le secrétariat donne une information sur le changement de salle.",
         "cue": "La responsable est absente et aucune nouvelle information n’est disponible.",
-        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "donner",
         "responseLines": 2,
         "answers": [
@@ -11100,7 +11100,7 @@
         "kind": "transform",
         "prompt": "Je trouve une place libre dans cette salle.",
         "cue": "Toutes les places sont réservées : il ne reste pas une seule place libre.",
-        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "trouver",
         "responseLines": 2,
         "answers": [
@@ -11119,7 +11119,7 @@
         "kind": "transform",
         "prompt": "Tu écris une réponse dans cette case.",
         "cue": "Le formulaire est facultatif et cette case ne demande pas de réponse.",
-        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "écrire",
         "responseLines": 2,
         "answers": [
@@ -11138,7 +11138,7 @@
         "kind": "transform",
         "prompt": "Les stagiaires ont une tâche pour aujourd’hui.",
         "cue": "Le stage commence la semaine prochaine : aucune tâche n’est encore attribuée.",
-        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "avoir",
         "responseLines": 2,
         "answers": [
@@ -11157,7 +11157,7 @@
         "kind": "transform",
         "prompt": "Nous achetons une nouvelle carte pour ce trajet.",
         "cue": "La carte fonctionne sur tout le réseau sans frais : aucun achat de carte n’est nécessaire.",
-        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et conservez les autres informations.",
+        "directive": "Réécrivez avec « aucune » pour exprimer : Pas un seul élément féminin. Remplacez les mots affirmatifs nécessaires et gardez les autres informations.",
         "givenVerb": "acheter",
         "responseLines": 2,
         "answers": [

@@ -2383,7 +2383,7 @@
             "text": "Que voulez-vous manger ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel repas ?"
         ],
@@ -2438,7 +2438,7 @@
             "text": "Qu’ajoutez-vous aux légumes ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Avec quoi le servir ?"
         ],
@@ -2493,7 +2493,7 @@
             "text": "Que voulez-vous ajouter à votre boisson ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quoi l’ajouter ?"
         ],
@@ -2548,7 +2548,7 @@
             "text": "Que souhaitez-vous boire ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour qui ?"
         ],
@@ -2603,7 +2603,7 @@
             "text": "Que versez-vous dans la poêle ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle étape ?"
         ],
@@ -2658,7 +2658,7 @@
             "text": "Que prenez-vous pour votre tartine ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Sur quoi le mettre ?"
         ],
@@ -2713,9 +2713,9 @@
             "text": "Que faut-il ajouter à la pâte ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Faut-il donner un poids dans ce rôle ?"
+          "Est-ce qu’il faut donner un poids dans ce rôle ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2768,7 +2768,7 @@
             "text": "Que faut-il pour le dessert ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle préparation ?"
         ],
@@ -2823,7 +2823,7 @@
             "text": "Que souhaitez-vous sur le pain ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel moment ?"
         ],
@@ -2878,7 +2878,7 @@
             "text": "Que prenez-vous après le plat ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un fromage entier ?"
         ],
@@ -2933,9 +2933,9 @@
             "text": "Qu’ajoutez-vous à votre boisson ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité est-elle annoncée ?"
+          "Est-ce que La quantité est annoncée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2988,7 +2988,7 @@
             "text": "Que prenez-vous pour le goûter ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel moment ?"
         ],
@@ -3043,7 +3043,7 @@
             "text": "Que désirez-vous en entrée ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "En entrée ou en dessert ?"
         ],
@@ -3098,7 +3098,7 @@
             "text": "Qu’ajoutez-vous au plat ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quelle préparation ?"
         ],
@@ -3153,7 +3153,7 @@
             "text": "Que souhaitez-vous manger ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Un poisson entier ?"
         ],
@@ -3208,9 +3208,9 @@
             "text": "Que prenez-vous au buffet ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Le poulet est-il entier ?"
+          "Est-ce que Le poulet est entier ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3263,7 +3263,7 @@
             "text": "Que faites-vous fondre ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle préparation ?"
         ],
@@ -3318,9 +3318,9 @@
             "text": "Que versez-vous dans votre tasse ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité est-elle mesurée ?"
+          "Est-ce que La quantité est mesurée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3373,7 +3373,7 @@
             "text": "Que désirez-vous boire ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Comptez-vous les tasses dans cette phrase ?"
         ],
@@ -3428,7 +3428,7 @@
             "text": "Que servez-vous aux invités ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel moment ?"
         ],
@@ -3483,9 +3483,9 @@
             "text": "Que versez-vous dans votre tasse ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La boisson est-elle prête ?"
+          "Est-ce que La boisson est prête ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3538,7 +3538,7 @@
             "text": "Que souhaitez-vous boire ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Précisez-vous le volume ?"
         ],
@@ -3593,7 +3593,7 @@
             "text": "Qu’ajoutez-vous à la sauce ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle préparation ?"
         ],
@@ -3648,7 +3648,7 @@
             "text": "Que souhaitez-vous comme accompagnement ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Demandez-vous un pot entier ?"
         ],
@@ -3703,7 +3703,7 @@
             "text": "Qu’ajoutez-vous à la préparation ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Donnez-vous une mesure ?"
         ],
@@ -3758,7 +3758,7 @@
             "text": "Quelle sauce souhaitez-vous ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Une bouteille entière ?"
         ],
@@ -3813,7 +3813,7 @@
             "text": "Qu’ajoutez-vous à la salade ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel plat ?"
         ],
@@ -3868,9 +3868,9 @@
             "text": "Que prenez-vous comme poisson ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Le poisson est-il préparé ?"
+          "Est-ce que Le poisson est préparé ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3923,7 +3923,7 @@
             "text": "Que souhaitez-vous manger ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Demandez-vous plusieurs assiettes ?"
         ],
@@ -3978,7 +3978,7 @@
             "text": "Qu’apportez-vous pour le groupe ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Comment est préparé le pain ?"
         ],
@@ -4033,7 +4033,7 @@
             "text": "Qu’ajoutez-vous à la pâte ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pourquoi ajouter de l’eau ?"
         ],
@@ -4088,7 +4088,7 @@
             "text": "Qu’utilisez-vous pour les légumes ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle étape ?"
         ],
@@ -4143,7 +4143,7 @@
             "text": "Que mettez-vous sur la table ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Que faire ensuite ?"
         ],
@@ -4198,7 +4198,7 @@
             "text": "Que faites-vous fondre dans la poêle ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quoi faire ?"
         ],
@@ -4253,7 +4253,7 @@
             "text": "Que mettez-vous dans le bocal ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Donnez-vous un poids ?"
         ],
@@ -4308,7 +4308,7 @@
             "text": "Que versez-vous dans le bol ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Est-ce toute la marmite ?"
         ],
@@ -4363,7 +4363,7 @@
             "text": "Que mettez-vous pour terminer le plat ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Sous quelle forme est le fromage ?"
         ],
@@ -4418,9 +4418,9 @@
             "text": "Que servez-vous au dessert ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La quantité est-elle mesurée ?"
+          "Est-ce que La quantité est mesurée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4473,7 +4473,7 @@
             "text": "Que versez-vous dans la pâte ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle pâte préparez-vous ?"
         ],
@@ -4528,7 +4528,7 @@
             "text": "Que mettez-vous sur votre tartine ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Utilisez-vous tout le pot ?"
         ],
@@ -4583,7 +4583,7 @@
             "text": "Voulez-vous du lait dans votre boisson ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle est votre demande ?"
         ],
@@ -4638,7 +4638,7 @@
             "text": "Prenez-vous du sucre ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quelle boisson ?"
         ],
@@ -4693,9 +4693,9 @@
             "text": "Ajoutez-vous de l’huile ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "La préparation contient-elle de l’huile ajoutée ?"
+          "Est-ce que La préparation contient de l’huile ajoutée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4748,7 +4748,7 @@
             "text": "Ajoutez-vous de l’eau à la sauce ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pourquoi ne pas en ajouter ?"
         ],
@@ -4803,7 +4803,7 @@
             "text": "Utilisez-vous de la farine pour cette étape ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle étape ?"
         ],
@@ -4858,7 +4858,7 @@
             "text": "Mettez-vous du beurre sur la tartine ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Sur quoi ne pas en mettre ?"
         ],
@@ -4913,7 +4913,7 @@
             "text": "Ajoutez-vous du vinaigre à la sauce ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pourquoi ne pas en ajouter ?"
         ],
@@ -4968,7 +4968,7 @@
             "text": "Prenez-vous de la compote ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel moment ?"
         ],
@@ -5023,9 +5023,9 @@
             "text": "Utilisez-vous du chocolat ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Le refus porte-t-il sur un chocolat particulier ?"
+          "Est-ce que Le refus porte sur un chocolat particulier ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5078,7 +5078,7 @@
             "text": "Prenez-vous de la confiture ?"
           }
         ],
-        "task": "Exprimez la quantité ou le refus selon la situation, répondez à la relance puis inversez les rôles.",
+        "task": "Selon la situation, donnez la quantité ou dites que vous refusez. Répondez à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle tartine préparez-vous ?"
         ],

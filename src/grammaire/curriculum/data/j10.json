@@ -14,8 +14,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme qui convient selon la situation et la consigne.",
-      "gap": "Complétez le texte selon la situation et la consigne."
+      "choice": "Lisez la situation et la consigne. Choisissez la bonne forme.",
+      "gap": "Lisez la situation et la consigne. Complétez le texte."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1900,7 +1900,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne."
+      "transform": "Dites la même chose avec les mots ou la forme demandés."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1919,7 +1919,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai pris un autre chemin et j’ai raté le dernier train.\nIdée à exprimer avec « vouloir » : arriver avant le départ.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais voulu arriver avant le départ."
         ],
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "Le guichet était fermé. Votre collègue le savait et ne vous a pas prévenu.\nIdée à exprimer avec « devoir » : me prévenir avant le déplacement.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez dû me prévenir avant le déplacement."
         ],
@@ -1953,7 +1953,7 @@
         },
         "kind": "transform",
         "prompt": "Le chronomètre était cassé, alors l’arbitre n’a pas mesuré les tours.\nIdée à exprimer avec « mesurer » : chaque tour. Condition : Le chronomètre avait fonctionné.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le chronomètre avait fonctionné, l’arbitre aurait mesuré chaque tour."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons laissé la clé à la maison et nous sommes restés dehors.\nIdée à exprimer avec « devoir » : emporter la clé.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû emporter la clé."
         ],
@@ -1987,7 +1987,7 @@
         },
         "kind": "transform",
         "prompt": "Les techniciens ont quitté les lieux sans signaler une dalle cassée.\nIdée à exprimer avec « devoir » : signaler la dalle cassée.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Les techniciens auraient dû signaler la dalle cassée."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "La place était inondée et les vendeuses ne sont pas venues.\nIdée à exprimer avec « venir » : sur la place. Condition : La place n’avait pas été inondée.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la place n’avait pas été inondée, les vendeuses seraient venues sur la place."
         ],
@@ -2021,7 +2021,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai suivi des flèches anciennes et j’ai tourné en rond.\nIdée à exprimer avec « devoir » : lire le nouveau plan.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû lire le nouveau plan."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "Tu as déplacé le carton sans vérifier que la corde tenait.\nIdée à exprimer avec « devoir » : vérifier la corde avant de le déplacer.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Tu aurais dû vérifier la corde avant de le déplacer."
         ],
@@ -2055,7 +2055,7 @@
         },
         "kind": "transform",
         "prompt": "La barrière est restée fermée après les travaux. Les bus ne sont pas revenus.\nIdée à exprimer avec « revenir » : sur cette ligne. Condition : La barrière avait été ouverte.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la barrière avait été ouverte, les bus seraient revenus sur cette ligne."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Pour son entretien, Lina a noté l’heure mais n’a pas relu ses notes.\nIdée à exprimer avec « préférer » : relire ses notes avant l’entretien.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Lina aurait préféré relire ses notes avant l’entretien."
         ],
@@ -2089,7 +2089,7 @@
         },
         "kind": "transform",
         "prompt": "La rédaction a publié une rumeur en se fondant sur un seul appel.\nIdée à exprimer avec « devoir » : vérifier l’origine de la rumeur.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "La rédaction aurait dû vérifier l’origine de la rumeur."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "Une tempête a bloqué l’accès au phare. Elles ne sont pas montées au sommet.\nIdée à exprimer avec « monter » : jusqu’au sommet du phare. Condition : La tempête n’avait pas bloqué l’accès.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la tempête n’avait pas bloqué l’accès, elles seraient montées jusqu’au sommet du phare."
         ],
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "prompt": "Un coureur a gardé ses chaussures mouillées et a dû s’arrêter.\nIdée à exprimer avec « devoir » : changer de chaussures avant le départ.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Il aurait dû changer de chaussures avant le départ."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "Tu as emprunté le chargeur commun et tu l’as gardé jusqu’au lendemain.\nIdée à exprimer avec « devoir » : le rendre à la fin du cours.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Tu aurais dû le rendre à la fin du cours."
         ],
@@ -2157,7 +2157,7 @@
         },
         "kind": "transform",
         "prompt": "Le ponton a été fermé pour entretien. Nous ne sommes pas descendues sur le ponton.\nIdée à exprimer avec « descendre » : sur le ponton. Condition : Le ponton était resté ouvert.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le ponton était resté ouvert, nous serions descendues sur le ponton."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "Vous êtes partis trop tard et l’exposition était déjà fermée à votre arrivée.\nIdée à exprimer avec « préférer » : partir plus tôt.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez préféré partir plus tôt."
         ],
@@ -2191,7 +2191,7 @@
         },
         "kind": "transform",
         "prompt": "Deux apprentis ont utilisé une pièce sans vérifier ses dimensions.\nIdée à exprimer avec « devoir » : mesurer la pièce avant de la placer.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Les apprentis auraient dû mesurer la pièce avant de la placer."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Le réseau est tombé en panne. Salomé n’a pas envoyé son compte rendu.\nIdée à exprimer avec « envoyer » : son compte rendu à temps. Condition : Le réseau n’était pas tombé en panne.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le réseau n’était pas tombé en panne, Salomé aurait envoyé son compte rendu à temps."
         ],
@@ -2225,7 +2225,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons oublié l’eau pour la marche et nous avons eu soif.\nIdée à exprimer avec « devoir » : prendre une gourde chacun.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû prendre une gourde chacun."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "Le gardien a placé la clé dans une boîte ouverte à tous.\nIdée à exprimer avec « devoir » : mettre la clé dans l’armoire fermée.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Le gardien aurait dû mettre la clé dans l’armoire fermée."
         ],
@@ -2259,7 +2259,7 @@
         },
         "kind": "transform",
         "prompt": "La vitre s’est brisée avant le passage du livreur. Il est resté dehors.\nIdée à exprimer avec « entrer » : par la porte du hall. Condition : La vitre ne s’était pas brisée.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la vitre ne s’était pas brisée, le livreur serait entré par la porte du hall."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai jeté le billet portant l’adresse et je n’ai pas trouvé la salle.\nIdée à exprimer avec « devoir » : garder le billet jusqu’à mon arrivée.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû garder le billet jusqu’à mon arrivée."
         ],
@@ -2293,7 +2293,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a peint le banc sans indiquer que la peinture était encore humide.\nIdée à exprimer avec « devoir » : placer un avertissement devant le banc.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "L’équipe aurait dû placer un avertissement devant le banc."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "Vous étiez à la gare, mais votre train a été annulé et vous n’avez pas vu le concert.\nIdée à exprimer avec « voir » : le concert. Condition : Votre train n’avait pas été annulé.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si votre train n’avait pas été annulé, vous auriez vu le concert."
         ],
@@ -2327,7 +2327,7 @@
         },
         "kind": "transform",
         "prompt": "Il a laissé son sac dans un casier ouvert et a dû le chercher.\nIdée à exprimer avec « devoir » : fermer le casier.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Il aurait dû fermer le casier."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "Vous avez changé la date sans corriger le site de l’association.\nIdée à exprimer avec « devoir » : indiquer la nouvelle date sur le site.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez dû indiquer la nouvelle date sur le site."
         ],
@@ -2361,7 +2361,7 @@
         },
         "kind": "transform",
         "prompt": "Le camion est arrivé après l’ouverture. Les bénévoles n’ont pas monté les stands à temps.\nIdée à exprimer avec « monter » : les stands avant l’ouverture. Condition : Le camion était arrivé plus tôt.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le camion était arrivé plus tôt, les bénévoles auraient monté les stands avant l’ouverture."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai oublié mon manteau et j’ai pris la pluie en rentrant.\nIdée à exprimer avec « devoir » : prendre mon manteau.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû prendre mon manteau."
         ],
@@ -2395,7 +2395,7 @@
         },
         "kind": "transform",
         "prompt": "La direction a enlevé un objet de la vitrine sans changer l’étiquette.\nIdée à exprimer avec « devoir » : changer l’étiquette de la vitrine.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "La direction aurait dû changer l’étiquette de la vitrine."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Le cabinet avait la mauvaise adresse. Tu n’as pas reçu la lettre.\nIdée à exprimer avec « recevoir » : la lettre du cabinet. Condition : Le cabinet avait eu la bonne adresse.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le cabinet avait eu la bonne adresse, tu aurais reçu la lettre du cabinet."
         ],
@@ -2429,7 +2429,7 @@
         },
         "kind": "transform",
         "prompt": "Sofia n’a porté que de fines mitaines au marché et elle a eu froid.\nIdée à exprimer avec « aimer » : mettre ses gants épais.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Sofia aurait aimé mettre ses gants épais."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons ouvert l’atelier sans faire un essai de la nouvelle lampe.\nIdée à exprimer avec « devoir » : essayer la lampe avant l’ouverture.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû essayer la lampe avant l’ouverture."
         ],
@@ -2463,7 +2463,7 @@
         },
         "kind": "transform",
         "prompt": "La grille du parking était restée fermée. Les deux musiciennes ne sont pas entrées.\nIdée à exprimer avec « entrer » : dans le parking. Condition : La grille avait été ouverte.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la grille avait été ouverte, les deux musiciennes seraient entrées dans le parking."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Ils ont choisi un exercice trop long pour les dix minutes disponibles.\nIdée à exprimer avec « préférer » : choisir un exercice plus court.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Ils auraient préféré choisir un exercice plus court."
         ],
@@ -2497,7 +2497,7 @@
         },
         "kind": "transform",
         "prompt": "Tu as ôté le ruban sans attendre l’avis de la responsable.\nIdée à exprimer avec « pouvoir » : attendre son avis avant d’ôter le ruban.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Tu aurais pu attendre son avis avant d’ôter le ruban."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "La neige a bloqué la navette. Vous êtes restée sur le quai avec votre enfant.\nIdée à exprimer avec « partir » : avec votre enfant. Condition : La neige n’avait pas bloqué la navette.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la neige n’avait pas bloqué la navette, vous seriez partie avec votre enfant."
         ],
@@ -2531,7 +2531,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons fait la sortie après une alerte météo que nous n’avons pas lue.\nIdée à exprimer avec « devoir » : consulter le bulletin météo avant de partir.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû consulter le bulletin météo avant de partir."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "Le journal a publié une photo ancienne comme image de l’événement du jour.\nIdée à exprimer avec « devoir » : vérifier la date de la photo.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Le journal aurait dû vérifier la date de la photo."
         ],
@@ -2565,7 +2565,7 @@
         },
         "kind": "transform",
         "prompt": "Le car n’avait plus de place. Nous étions deux à attendre et sommes restées à la gare.\nIdée à exprimer avec « partir » : avec le groupe. Condition : Le car avait eu deux places libres.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le car avait eu deux places libres, nous serions parties avec le groupe."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai tenté de régler le problème par message et la réponse est arrivée trop tard.\nIdée à exprimer avec « devoir » : téléphoner au lieu d’écrire.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû téléphoner au lieu d’écrire."
         ],
@@ -2599,7 +2599,7 @@
         },
         "kind": "transform",
         "prompt": "Le stagiaire a utilisé le vélo alors qu’une roue bougeait.\nIdée à exprimer avec « devoir » : faire contrôler la roue avant son départ.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Le stagiaire aurait dû faire contrôler la roue avant son départ."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "Tu n’as pas trouvé de remplaçant et tu es restée au guichet.\nIdée à exprimer avec « aller » : à l’entretien en personne. Condition : Tu avais trouvé quelqu’un pour tenir le guichet.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si tu avais trouvé quelqu’un pour tenir le guichet, tu serais allée à l’entretien en personne."
         ],
@@ -2633,7 +2633,7 @@
         },
         "kind": "transform",
         "prompt": "J’ai acheté une valise lourde que je ne peux pas porter longtemps.\nIdée à exprimer avec « devoir » : essayer de porter la valise avant l’achat.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû essayer de porter la valise avant l’achat."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "Les organisatrices ont fermé le passage sans installer de flèches pour le détour.\nIdée à exprimer avec « devoir » : indiquer le nouveau passage avant la fermeture.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Les organisatrices auraient dû indiquer le nouveau passage avant la fermeture."
         ],
@@ -2667,7 +2667,7 @@
         },
         "kind": "transform",
         "prompt": "Le document était incomplet. Les clients ne l’ont pas signé.\nIdée à exprimer avec « signer » : le document au rendez-vous. Condition : Le document avait été complet.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le document avait été complet, les clients auraient signé le document au rendez-vous."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "Elle a rangé son appareil avant l’arrivée du groupe et n’a pas pris la photo.\nIdée à exprimer avec « vouloir » : photographier le groupe à son arrivée.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Elle aurait voulu photographier le groupe à son arrivée."
         ],
@@ -2701,7 +2701,7 @@
         },
         "kind": "transform",
         "prompt": "Vous avez préparé la conférence sans tester le son au fond de la salle.\nIdée à exprimer avec « devoir » : tester le son au fond de la salle.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez dû tester le son au fond de la salle."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "Le service avait annulé la traversée. La famille n’est pas arrivée sur l’autre rive.\nIdée à exprimer avec « arriver » : sur l’autre rive avant midi. Condition : La traversée avait été maintenue.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si la traversée avait été maintenue, la famille serait arrivée sur l’autre rive avant midi."
         ],
@@ -2735,7 +2735,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons laissé le paquet devant la porte et la pluie l’a abîmé.\nIdée à exprimer avec « devoir » : mettre le paquet à l’abri.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû mettre le paquet à l’abri."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Les guides n’ont pas pris de boussole et ont perdu du temps au croisement.\nIdée à exprimer avec « trouver » : le bon chemin plus vite. Condition : Les guides avaient pris une boussole.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si les guides avaient pris une boussole, les guides auraient trouvé le bon chemin plus vite."
         ],
@@ -2769,7 +2769,7 @@
         },
         "kind": "transform",
         "prompt": "Je suis rentré à vélo après la tombée de la nuit. J’avais laissé mes lampes au local.\nIdée à exprimer avec « devoir » : prendre mes lampes.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "J’aurais dû prendre mes lampes."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "Votre collègue connaissait la fermeture du barrage. Vous avez appris la nouvelle en arrivant sur place.\nIdée à exprimer avec « pouvoir » : m’envoyer un message avant mon départ.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez pu m’envoyer un message avant mon départ."
         ],
@@ -2803,7 +2803,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe n’a pas apporté de tapis. Les élèves ont suivi la séance debout.\nIdée à exprimer avec « pouvoir » : faire les exercices au sol. Condition : Le groupe avait apporté des tapis.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le groupe avait apporté des tapis, les élèves auraient pu faire les exercices au sol."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Les deux sœurs sont parties après vingt heures. Elles ont manqué le début du film.\nIdée à exprimer avec « arriver » : avant le début du film. Condition : Elles étaient parties à dix-neuf heures.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si elles étaient parties à dix-neuf heures, les deux sœurs seraient arrivées avant le début du film."
         ],
@@ -2837,7 +2837,7 @@
         },
         "kind": "transform",
         "prompt": "Nous avons oublié la pièce d’identité. Le guichet a refusé d’ouvrir le compte.\nIdée à exprimer avec « devoir » : apporter notre pièce d’identité.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions dû apporter notre pièce d’identité."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "Le responsable de salle a coupé l’alarme sans prévenir les autres équipes. Elles ont interrompu leur travail.\nIdée à exprimer avec « devoir » : avertir les autres équipes avant de couper l’alarme.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Il aurait dû avertir les autres équipes avant de couper l’alarme."
         ],
@@ -2871,7 +2871,7 @@
         },
         "kind": "transform",
         "prompt": "Yasmine n’a pas reçu le message. Elle n’est pas venue aider l’équipe du port.\nIdée à exprimer avec « venir » : aider l’équipe du port. Condition : Elle avait reçu le message.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si elle avait reçu le message, Yasmine serait venue aider l’équipe du port."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a réservé la grande salle. Elle était trop bruyante pour l’enregistrement.\nIdée à exprimer avec « préférer » : travailler dans la petite salle.",
-        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Nous aurions préféré travailler dans la petite salle."
         ],
@@ -2905,7 +2905,7 @@
         },
         "kind": "transform",
         "prompt": "Vous saviez que le dossier partagé avait été modifié. Vous avez pourtant envoyé la version de la veille.\nIdée à exprimer avec « devoir » : envoyer la version mise à jour.",
-        "directive": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé.",
+        "directive": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé.",
         "answers": [
           "Vous auriez dû envoyer la version mise à jour."
         ],
@@ -2922,7 +2922,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe n’avait aucun abri. Les deux exposantes sont reparties avant la fin du marché.\nIdée à exprimer avec « rester » : jusqu’à la fin du marché. Condition : Le groupe avait trouvé un abri.",
-        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé.",
+        "directive": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé.",
         "answers": [
           "Si le groupe avait trouvé un abri, les deux exposantes seraient restées jusqu’à la fin du marché."
         ],
@@ -2945,7 +2945,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Réécrivez la phrase entière en corrigeant la partie signalée."
+      "correct": "Réécrivez la phrase complète en corrigeant la partie signalée."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4350,7 +4350,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez dans l’espace prévu en suivant la consigne."
+      "open-written": "Écrivez dans l’espace prévu en suivant la consigne."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4370,7 +4370,7 @@
         "kind": "production",
         "prompt": "J’ai pris un autre chemin et j’ai raté le dernier train.\nIdée à exprimer avec « vouloir » : arriver avant le départ.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais voulu arriver avant le départ."
         ],
@@ -4402,7 +4402,7 @@
         "kind": "production",
         "prompt": "Le guichet était fermé. Votre collègue le savait et ne vous a pas prévenu.\nIdée à exprimer avec « devoir » : me prévenir avant le déplacement.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez dû me prévenir avant le déplacement."
         ],
@@ -4434,7 +4434,7 @@
         "kind": "production",
         "prompt": "Le chronomètre était cassé, alors l’arbitre n’a pas mesuré les tours.\nIdée à exprimer avec « mesurer » : chaque tour. Condition : Le chronomètre avait fonctionné.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le chronomètre avait fonctionné, l’arbitre aurait mesuré chaque tour."
         ],
@@ -4466,7 +4466,7 @@
         "kind": "production",
         "prompt": "Nous avons laissé la clé à la maison et nous sommes restés dehors.\nIdée à exprimer avec « devoir » : emporter la clé.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû emporter la clé."
         ],
@@ -4498,7 +4498,7 @@
         "kind": "production",
         "prompt": "Les techniciens ont quitté les lieux sans signaler une dalle cassée.\nIdée à exprimer avec « devoir » : signaler la dalle cassée.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Les techniciens auraient dû signaler la dalle cassée."
         ],
@@ -4530,7 +4530,7 @@
         "kind": "production",
         "prompt": "La place était inondée et les vendeuses ne sont pas venues.\nIdée à exprimer avec « venir » : sur la place. Condition : La place n’avait pas été inondée.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la place n’avait pas été inondée, les vendeuses seraient venues sur la place."
         ],
@@ -4562,7 +4562,7 @@
         "kind": "production",
         "prompt": "J’ai suivi des flèches anciennes et j’ai tourné en rond.\nIdée à exprimer avec « devoir » : lire le nouveau plan.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû lire le nouveau plan."
         ],
@@ -4594,7 +4594,7 @@
         "kind": "production",
         "prompt": "Tu as déplacé le carton sans vérifier que la corde tenait.\nIdée à exprimer avec « devoir » : vérifier la corde avant de le déplacer.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Tu aurais dû vérifier la corde avant de le déplacer."
         ],
@@ -4626,7 +4626,7 @@
         "kind": "production",
         "prompt": "La barrière est restée fermée après les travaux. Les bus ne sont pas revenus.\nIdée à exprimer avec « revenir » : sur cette ligne. Condition : La barrière avait été ouverte.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la barrière avait été ouverte, les bus seraient revenus sur cette ligne."
         ],
@@ -4658,7 +4658,7 @@
         "kind": "production",
         "prompt": "Pour son entretien, Lina a noté l’heure mais n’a pas relu ses notes.\nIdée à exprimer avec « préférer » : relire ses notes avant l’entretien.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Lina aurait préféré relire ses notes avant l’entretien."
         ],
@@ -4690,7 +4690,7 @@
         "kind": "production",
         "prompt": "La rédaction a publié une rumeur en se fondant sur un seul appel.\nIdée à exprimer avec « devoir » : vérifier l’origine de la rumeur.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "La rédaction aurait dû vérifier l’origine de la rumeur."
         ],
@@ -4722,7 +4722,7 @@
         "kind": "production",
         "prompt": "Une tempête a bloqué l’accès au phare. Elles ne sont pas montées au sommet.\nIdée à exprimer avec « monter » : jusqu’au sommet du phare. Condition : La tempête n’avait pas bloqué l’accès.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la tempête n’avait pas bloqué l’accès, elles seraient montées jusqu’au sommet du phare."
         ],
@@ -4754,7 +4754,7 @@
         "kind": "production",
         "prompt": "Un coureur a gardé ses chaussures mouillées et a dû s’arrêter.\nIdée à exprimer avec « devoir » : changer de chaussures avant le départ.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Il aurait dû changer de chaussures avant le départ."
         ],
@@ -4786,7 +4786,7 @@
         "kind": "production",
         "prompt": "Tu as emprunté le chargeur commun et tu l’as gardé jusqu’au lendemain.\nIdée à exprimer avec « devoir » : le rendre à la fin du cours.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Tu aurais dû le rendre à la fin du cours."
         ],
@@ -4818,7 +4818,7 @@
         "kind": "production",
         "prompt": "Le ponton a été fermé pour entretien. Nous ne sommes pas descendues sur le ponton.\nIdée à exprimer avec « descendre » : sur le ponton. Condition : Le ponton était resté ouvert.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le ponton était resté ouvert, nous serions descendues sur le ponton."
         ],
@@ -4850,7 +4850,7 @@
         "kind": "production",
         "prompt": "Vous êtes partis trop tard et l’exposition était déjà fermée à votre arrivée.\nIdée à exprimer avec « préférer » : partir plus tôt.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez préféré partir plus tôt."
         ],
@@ -4882,7 +4882,7 @@
         "kind": "production",
         "prompt": "Deux apprentis ont utilisé une pièce sans vérifier ses dimensions.\nIdée à exprimer avec « devoir » : mesurer la pièce avant de la placer.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Les apprentis auraient dû mesurer la pièce avant de la placer."
         ],
@@ -4914,7 +4914,7 @@
         "kind": "production",
         "prompt": "Le réseau est tombé en panne. Salomé n’a pas envoyé son compte rendu.\nIdée à exprimer avec « envoyer » : son compte rendu à temps. Condition : Le réseau n’était pas tombé en panne.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le réseau n’était pas tombé en panne, Salomé aurait envoyé son compte rendu à temps."
         ],
@@ -4946,7 +4946,7 @@
         "kind": "production",
         "prompt": "Nous avons oublié l’eau pour la marche et nous avons eu soif.\nIdée à exprimer avec « devoir » : prendre une gourde chacun.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû prendre une gourde chacun."
         ],
@@ -4978,7 +4978,7 @@
         "kind": "production",
         "prompt": "Le gardien a placé la clé dans une boîte ouverte à tous.\nIdée à exprimer avec « devoir » : mettre la clé dans l’armoire fermée.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Le gardien aurait dû mettre la clé dans l’armoire fermée."
         ],
@@ -5010,7 +5010,7 @@
         "kind": "production",
         "prompt": "La vitre s’est brisée avant le passage du livreur. Il est resté dehors.\nIdée à exprimer avec « entrer » : par la porte du hall. Condition : La vitre ne s’était pas brisée.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la vitre ne s’était pas brisée, le livreur serait entré par la porte du hall."
         ],
@@ -5042,7 +5042,7 @@
         "kind": "production",
         "prompt": "J’ai jeté le billet portant l’adresse et je n’ai pas trouvé la salle.\nIdée à exprimer avec « devoir » : garder le billet jusqu’à mon arrivée.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû garder le billet jusqu’à mon arrivée."
         ],
@@ -5074,7 +5074,7 @@
         "kind": "production",
         "prompt": "L’équipe a peint le banc sans indiquer que la peinture était encore humide.\nIdée à exprimer avec « devoir » : placer un avertissement devant le banc.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "L’équipe aurait dû placer un avertissement devant le banc."
         ],
@@ -5106,7 +5106,7 @@
         "kind": "production",
         "prompt": "Vous étiez à la gare, mais votre train a été annulé et vous n’avez pas vu le concert.\nIdée à exprimer avec « voir » : le concert. Condition : Votre train n’avait pas été annulé.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si votre train n’avait pas été annulé, vous auriez vu le concert."
         ],
@@ -5138,7 +5138,7 @@
         "kind": "production",
         "prompt": "Il a laissé son sac dans un casier ouvert et a dû le chercher.\nIdée à exprimer avec « devoir » : fermer le casier.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Il aurait dû fermer le casier."
         ],
@@ -5170,7 +5170,7 @@
         "kind": "production",
         "prompt": "Vous avez changé la date sans corriger le site de l’association.\nIdée à exprimer avec « devoir » : indiquer la nouvelle date sur le site.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez dû indiquer la nouvelle date sur le site."
         ],
@@ -5202,7 +5202,7 @@
         "kind": "production",
         "prompt": "Le camion est arrivé après l’ouverture. Les bénévoles n’ont pas monté les stands à temps.\nIdée à exprimer avec « monter » : les stands avant l’ouverture. Condition : Le camion était arrivé plus tôt.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le camion était arrivé plus tôt, les bénévoles auraient monté les stands avant l’ouverture."
         ],
@@ -5234,7 +5234,7 @@
         "kind": "production",
         "prompt": "J’ai oublié mon manteau et j’ai pris la pluie en rentrant.\nIdée à exprimer avec « devoir » : prendre mon manteau.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû prendre mon manteau."
         ],
@@ -5266,7 +5266,7 @@
         "kind": "production",
         "prompt": "La direction a enlevé un objet de la vitrine sans changer l’étiquette.\nIdée à exprimer avec « devoir » : changer l’étiquette de la vitrine.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "La direction aurait dû changer l’étiquette de la vitrine."
         ],
@@ -5298,7 +5298,7 @@
         "kind": "production",
         "prompt": "Le cabinet avait la mauvaise adresse. Tu n’as pas reçu la lettre.\nIdée à exprimer avec « recevoir » : la lettre du cabinet. Condition : Le cabinet avait eu la bonne adresse.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le cabinet avait eu la bonne adresse, tu aurais reçu la lettre du cabinet."
         ],
@@ -5330,7 +5330,7 @@
         "kind": "production",
         "prompt": "Sofia n’a porté que de fines mitaines au marché et elle a eu froid.\nIdée à exprimer avec « aimer » : mettre ses gants épais.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Sofia aurait aimé mettre ses gants épais."
         ],
@@ -5362,7 +5362,7 @@
         "kind": "production",
         "prompt": "Nous avons ouvert l’atelier sans faire un essai de la nouvelle lampe.\nIdée à exprimer avec « devoir » : essayer la lampe avant l’ouverture.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû essayer la lampe avant l’ouverture."
         ],
@@ -5394,7 +5394,7 @@
         "kind": "production",
         "prompt": "La grille du parking était restée fermée. Les deux musiciennes ne sont pas entrées.\nIdée à exprimer avec « entrer » : dans le parking. Condition : La grille avait été ouverte.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la grille avait été ouverte, les deux musiciennes seraient entrées dans le parking."
         ],
@@ -5426,7 +5426,7 @@
         "kind": "production",
         "prompt": "Ils ont choisi un exercice trop long pour les dix minutes disponibles.\nIdée à exprimer avec « préférer » : choisir un exercice plus court.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Ils auraient préféré choisir un exercice plus court."
         ],
@@ -5458,7 +5458,7 @@
         "kind": "production",
         "prompt": "Tu as ôté le ruban sans attendre l’avis de la responsable.\nIdée à exprimer avec « pouvoir » : attendre son avis avant d’ôter le ruban.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Tu aurais pu attendre son avis avant d’ôter le ruban."
         ],
@@ -5490,7 +5490,7 @@
         "kind": "production",
         "prompt": "La neige a bloqué la navette. Vous êtes restée sur le quai avec votre enfant.\nIdée à exprimer avec « partir » : avec votre enfant. Condition : La neige n’avait pas bloqué la navette.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la neige n’avait pas bloqué la navette, vous seriez partie avec votre enfant."
         ],
@@ -5522,7 +5522,7 @@
         "kind": "production",
         "prompt": "Nous avons fait la sortie après une alerte météo que nous n’avons pas lue.\nIdée à exprimer avec « devoir » : consulter le bulletin météo avant de partir.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû consulter le bulletin météo avant de partir."
         ],
@@ -5554,7 +5554,7 @@
         "kind": "production",
         "prompt": "Le journal a publié une photo ancienne comme image de l’événement du jour.\nIdée à exprimer avec « devoir » : vérifier la date de la photo.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Le journal aurait dû vérifier la date de la photo."
         ],
@@ -5586,7 +5586,7 @@
         "kind": "production",
         "prompt": "Le car n’avait plus de place. Nous étions deux à attendre et sommes restées à la gare.\nIdée à exprimer avec « partir » : avec le groupe. Condition : Le car avait eu deux places libres.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le car avait eu deux places libres, nous serions parties avec le groupe."
         ],
@@ -5618,7 +5618,7 @@
         "kind": "production",
         "prompt": "J’ai tenté de régler le problème par message et la réponse est arrivée trop tard.\nIdée à exprimer avec « devoir » : téléphoner au lieu d’écrire.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû téléphoner au lieu d’écrire."
         ],
@@ -5650,7 +5650,7 @@
         "kind": "production",
         "prompt": "Le stagiaire a utilisé le vélo alors qu’une roue bougeait.\nIdée à exprimer avec « devoir » : faire contrôler la roue avant son départ.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Le stagiaire aurait dû faire contrôler la roue avant son départ."
         ],
@@ -5682,7 +5682,7 @@
         "kind": "production",
         "prompt": "Tu n’as pas trouvé de remplaçant et tu es restée au guichet.\nIdée à exprimer avec « aller » : à l’entretien en personne. Condition : Tu avais trouvé quelqu’un pour tenir le guichet.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si tu avais trouvé quelqu’un pour tenir le guichet, tu serais allée à l’entretien en personne."
         ],
@@ -5714,7 +5714,7 @@
         "kind": "production",
         "prompt": "J’ai acheté une valise lourde que je ne peux pas porter longtemps.\nIdée à exprimer avec « devoir » : essayer de porter la valise avant l’achat.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû essayer de porter la valise avant l’achat."
         ],
@@ -5746,7 +5746,7 @@
         "kind": "production",
         "prompt": "Les organisatrices ont fermé le passage sans installer de flèches pour le détour.\nIdée à exprimer avec « devoir » : indiquer le nouveau passage avant la fermeture.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Les organisatrices auraient dû indiquer le nouveau passage avant la fermeture."
         ],
@@ -5778,7 +5778,7 @@
         "kind": "production",
         "prompt": "Le document était incomplet. Les clients ne l’ont pas signé.\nIdée à exprimer avec « signer » : le document au rendez-vous. Condition : Le document avait été complet.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le document avait été complet, les clients auraient signé le document au rendez-vous."
         ],
@@ -5810,7 +5810,7 @@
         "kind": "production",
         "prompt": "Elle a rangé son appareil avant l’arrivée du groupe et n’a pas pris la photo.\nIdée à exprimer avec « vouloir » : photographier le groupe à son arrivée.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Elle aurait voulu photographier le groupe à son arrivée."
         ],
@@ -5842,7 +5842,7 @@
         "kind": "production",
         "prompt": "Vous avez préparé la conférence sans tester le son au fond de la salle.\nIdée à exprimer avec « devoir » : tester le son au fond de la salle.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez dû tester le son au fond de la salle."
         ],
@@ -5874,7 +5874,7 @@
         "kind": "production",
         "prompt": "Le service avait annulé la traversée. La famille n’est pas arrivée sur l’autre rive.\nIdée à exprimer avec « arriver » : sur l’autre rive avant midi. Condition : La traversée avait été maintenue.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si la traversée avait été maintenue, la famille serait arrivée sur l’autre rive avant midi."
         ],
@@ -5906,7 +5906,7 @@
         "kind": "production",
         "prompt": "Nous avons laissé le paquet devant la porte et la pluie l’a abîmé.\nIdée à exprimer avec « devoir » : mettre le paquet à l’abri.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû mettre le paquet à l’abri."
         ],
@@ -5938,7 +5938,7 @@
         "kind": "production",
         "prompt": "Les guides n’ont pas pris de boussole et ont perdu du temps au croisement.\nIdée à exprimer avec « trouver » : le bon chemin plus vite. Condition : Les guides avaient pris une boussole.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si les guides avaient pris une boussole, les guides auraient trouvé le bon chemin plus vite."
         ],
@@ -5970,7 +5970,7 @@
         "kind": "production",
         "prompt": "Je suis rentré à vélo après la tombée de la nuit. J’avais laissé mes lampes au local.\nIdée à exprimer avec « devoir » : prendre mes lampes.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "J’aurais dû prendre mes lampes."
         ],
@@ -6002,7 +6002,7 @@
         "kind": "production",
         "prompt": "Votre collègue connaissait la fermeture du barrage. Vous avez appris la nouvelle en arrivant sur place.\nIdée à exprimer avec « pouvoir » : m’envoyer un message avant mon départ.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez pu m’envoyer un message avant mon départ."
         ],
@@ -6034,7 +6034,7 @@
         "kind": "production",
         "prompt": "Le groupe n’a pas apporté de tapis. Les élèves ont suivi la séance debout.\nIdée à exprimer avec « pouvoir » : faire les exercices au sol. Condition : Le groupe avait apporté des tapis.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le groupe avait apporté des tapis, les élèves auraient pu faire les exercices au sol."
         ],
@@ -6066,7 +6066,7 @@
         "kind": "production",
         "prompt": "Les deux sœurs sont parties après vingt heures. Elles ont manqué le début du film.\nIdée à exprimer avec « arriver » : avant le début du film. Condition : Elles étaient parties à dix-neuf heures.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si elles étaient parties à dix-neuf heures, les deux sœurs seraient arrivées avant le début du film."
         ],
@@ -6098,7 +6098,7 @@
         "kind": "production",
         "prompt": "Nous avons oublié la pièce d’identité. Le guichet a refusé d’ouvrir le compte.\nIdée à exprimer avec « devoir » : apporter notre pièce d’identité.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions dû apporter notre pièce d’identité."
         ],
@@ -6130,7 +6130,7 @@
         "kind": "production",
         "prompt": "Le responsable de salle a coupé l’alarme sans prévenir les autres équipes. Elles ont interrompu leur travail.\nIdée à exprimer avec « devoir » : avertir les autres équipes avant de couper l’alarme.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Il aurait dû avertir les autres équipes avant de couper l’alarme."
         ],
@@ -6162,7 +6162,7 @@
         "kind": "production",
         "prompt": "Yasmine n’a pas reçu le message. Elle n’est pas venue aider l’équipe du port.\nIdée à exprimer avec « venir » : aider l’équipe du port. Condition : Elle avait reçu le message.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si elle avait reçu le message, Yasmine serait venue aider l’équipe du port."
         ],
@@ -6194,7 +6194,7 @@
         "kind": "production",
         "prompt": "Le groupe a réservé la grande salle. Elle était trop bruyante pour l’enregistrement.\nIdée à exprimer avec « préférer » : travailler dans la petite salle.",
         "mode": "written",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Nous aurions préféré travailler dans la petite salle."
         ],
@@ -6226,7 +6226,7 @@
         "kind": "production",
         "prompt": "Vous saviez que le dossier partagé avait été modifié. Vous avez pourtant envoyé la version de la veille.\nIdée à exprimer avec « devoir » : envoyer la version mise à jour.",
         "mode": "written",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Vous auriez dû envoyer la version mise à jour."
         ],
@@ -6258,7 +6258,7 @@
         "kind": "production",
         "prompt": "Le groupe n’avait aucun abri. Les deux exposantes sont reparties avant la fin du marché.\nIdée à exprimer avec « rester » : jusqu’à la fin du marché. Condition : Le groupe avait trouvé un abri.",
         "mode": "written",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement.",
         "answers": [
           "Si le groupe avait trouvé un abri, les deux exposantes seraient restées jusqu’à la fin du marché."
         ],
@@ -6295,7 +6295,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Présentez votre réponse et répondez à la relance."
+      "open-oral": "Présentez votre réponse. Répondez à la question suivante."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -6315,7 +6315,7 @@
         "kind": "production",
         "prompt": "J’ai pris un autre chemin et j’ai raté le dernier train.\nIdée à exprimer avec « vouloir » : arriver avant le départ.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui t’a pris du temps ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui t’a pris du temps ? »",
         "answers": [
           "J’aurais voulu arriver avant le départ.\nRéponse possible à la relance : Le détour."
         ],
@@ -6347,7 +6347,7 @@
         "kind": "production",
         "prompt": "Le guichet était fermé. Votre collègue le savait et ne vous a pas prévenu.\nIdée à exprimer avec « devoir » : me prévenir avant le déplacement.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’était-il possible de faire ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’était-il possible de faire ? »",
         "answers": [
           "Vous auriez dû me prévenir avant le déplacement.\nRéponse possible à la relance : Envoyer un message avant mon départ."
         ],
@@ -6379,7 +6379,7 @@
         "kind": "production",
         "prompt": "Le chronomètre était cassé, alors l’arbitre n’a pas mesuré les tours.\nIdée à exprimer avec « mesurer » : chaque tour. Condition : Le chronomètre avait fonctionné.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quelle conséquence a eue la panne ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quelle conséquence a eue la panne ? »",
         "answers": [
           "Si le chronomètre avait fonctionné, l’arbitre aurait mesuré chaque tour.\nRéponse possible à la relance : L’arbitre n’a pas mesuré les tours."
         ],
@@ -6411,7 +6411,7 @@
         "kind": "production",
         "prompt": "Nous avons laissé la clé à la maison et nous sommes restés dehors.\nIdée à exprimer avec « devoir » : emporter la clé.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’avez-vous dû faire ensuite ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’avez-vous dû faire ensuite ? »",
         "answers": [
           "Nous aurions dû emporter la clé.\nRéponse possible à la relance : Attendre devant la porte."
         ],
@@ -6443,7 +6443,7 @@
         "kind": "production",
         "prompt": "Les techniciens ont quitté les lieux sans signaler une dalle cassée.\nIdée à exprimer avec « devoir » : signaler la dalle cassée.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi était-ce utile ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi était-ce utile ? »",
         "answers": [
           "Les techniciens auraient dû signaler la dalle cassée.\nRéponse possible à la relance : Pour éviter qu’une personne trébuche."
         ],
@@ -6475,7 +6475,7 @@
         "kind": "production",
         "prompt": "La place était inondée et les vendeuses ne sont pas venues.\nIdée à exprimer avec « venir » : sur la place. Condition : La place n’avait pas été inondée.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi sont-elles restées ailleurs ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi sont-elles restées ailleurs ? »",
         "answers": [
           "Si la place n’avait pas été inondée, les vendeuses seraient venues sur la place.\nRéponse possible à la relance : La place était inondée."
         ],
@@ -6507,7 +6507,7 @@
         "kind": "production",
         "prompt": "J’ai suivi des flèches anciennes et j’ai tourné en rond.\nIdée à exprimer avec « devoir » : lire le nouveau plan.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui t’aurait aidé ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui t’aurait aidé ? »",
         "answers": [
           "J’aurais dû lire le nouveau plan.\nRéponse possible à la relance : Le nouveau plan."
         ],
@@ -6539,7 +6539,7 @@
         "kind": "production",
         "prompt": "Tu as déplacé le carton sans vérifier que la corde tenait.\nIdée à exprimer avec « devoir » : vérifier la corde avant de le déplacer.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui aurait pu être abîmé ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui aurait pu être abîmé ? »",
         "answers": [
           "Tu aurais dû vérifier la corde avant de le déplacer.\nRéponse possible à la relance : Le carton ou son contenu."
         ],
@@ -6571,7 +6571,7 @@
         "kind": "production",
         "prompt": "La barrière est restée fermée après les travaux. Les bus ne sont pas revenus.\nIdée à exprimer avec « revenir » : sur cette ligne. Condition : La barrière avait été ouverte.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quelle décision aurait permis le retour des bus ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quelle décision aurait permis le retour des bus ? »",
         "answers": [
           "Si la barrière avait été ouverte, les bus seraient revenus sur cette ligne.\nRéponse possible à la relance : Ouvrir la barrière."
         ],
@@ -6603,7 +6603,7 @@
         "kind": "production",
         "prompt": "Pour son entretien, Lina a noté l’heure mais n’a pas relu ses notes.\nIdée à exprimer avec « préférer » : relire ses notes avant l’entretien.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi voulait-elle relire ses notes ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi voulait-elle relire ses notes ? »",
         "answers": [
           "Lina aurait préféré relire ses notes avant l’entretien.\nRéponse possible à la relance : Pour arriver avec ses idées en tête."
         ],
@@ -6635,7 +6635,7 @@
         "kind": "production",
         "prompt": "La rédaction a publié une rumeur en se fondant sur un seul appel.\nIdée à exprimer avec « devoir » : vérifier l’origine de la rumeur.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qui pouvait-elle contacter ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qui pouvait-elle contacter ? »",
         "answers": [
           "La rédaction aurait dû vérifier l’origine de la rumeur.\nRéponse possible à la relance : Une autre source ou le service concerné."
         ],
@@ -6667,7 +6667,7 @@
         "kind": "production",
         "prompt": "Une tempête a bloqué l’accès au phare. Elles ne sont pas montées au sommet.\nIdée à exprimer avec « monter » : jusqu’au sommet du phare. Condition : La tempête n’avait pas bloqué l’accès.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui a empêché la visite ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui a empêché la visite ? »",
         "answers": [
           "Si la tempête n’avait pas bloqué l’accès, elles seraient montées jusqu’au sommet du phare.\nRéponse possible à la relance : La tempête."
         ],
@@ -6699,7 +6699,7 @@
         "kind": "production",
         "prompt": "Un coureur a gardé ses chaussures mouillées et a dû s’arrêter.\nIdée à exprimer avec « devoir » : changer de chaussures avant le départ.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Que pouvait-il changer ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Que pouvait-il changer ? »",
         "answers": [
           "Il aurait dû changer de chaussures avant le départ.\nRéponse possible à la relance : Ses chaussures."
         ],
@@ -6731,7 +6731,7 @@
         "kind": "production",
         "prompt": "Tu as emprunté le chargeur commun et tu l’as gardé jusqu’au lendemain.\nIdée à exprimer avec « devoir » : le rendre à la fin du cours.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi fallait-il le rendre ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi fallait-il le rendre ? »",
         "answers": [
           "Tu aurais dû le rendre à la fin du cours.\nRéponse possible à la relance : D’autres personnes en avaient besoin."
         ],
@@ -6763,7 +6763,7 @@
         "kind": "production",
         "prompt": "Le ponton a été fermé pour entretien. Nous ne sommes pas descendues sur le ponton.\nIdée à exprimer avec « descendre » : sur le ponton. Condition : Le ponton était resté ouvert.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi n’êtes-vous pas descendues ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi n’êtes-vous pas descendues ? »",
         "answers": [
           "Si le ponton était resté ouvert, nous serions descendues sur le ponton.\nRéponse possible à la relance : Le ponton était en entretien."
         ],
@@ -6795,7 +6795,7 @@
         "kind": "production",
         "prompt": "Vous êtes partis trop tard et l’exposition était déjà fermée à votre arrivée.\nIdée à exprimer avec « préférer » : partir plus tôt.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « À votre arrivée, l’exposition était-elle ouverte ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « À votre arrivée, l’exposition était-elle ouverte ? »",
         "answers": [
           "Vous auriez préféré partir plus tôt.\nRéponse possible à la relance : Non, elle était déjà fermée."
         ],
@@ -6827,7 +6827,7 @@
         "kind": "production",
         "prompt": "Deux apprentis ont utilisé une pièce sans vérifier ses dimensions.\nIdée à exprimer avec « devoir » : mesurer la pièce avant de la placer.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quelle vérification manquait ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quelle vérification manquait ? »",
         "answers": [
           "Les apprentis auraient dû mesurer la pièce avant de la placer.\nRéponse possible à la relance : Comparer ses dimensions aux mesures du plan."
         ],
@@ -6859,7 +6859,7 @@
         "kind": "production",
         "prompt": "Le réseau est tombé en panne. Salomé n’a pas envoyé son compte rendu.\nIdée à exprimer avec « envoyer » : son compte rendu à temps. Condition : Le réseau n’était pas tombé en panne.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel document n’est pas arrivé ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel document n’est pas arrivé ? »",
         "answers": [
           "Si le réseau n’était pas tombé en panne, Salomé aurait envoyé son compte rendu à temps.\nRéponse possible à la relance : Le compte rendu."
         ],
@@ -6891,7 +6891,7 @@
         "kind": "production",
         "prompt": "Nous avons oublié l’eau pour la marche et nous avons eu soif.\nIdée à exprimer avec « devoir » : prendre une gourde chacun.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui vous a manqué ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui vous a manqué ? »",
         "answers": [
           "Nous aurions dû prendre une gourde chacun.\nRéponse possible à la relance : De l’eau."
         ],
@@ -6923,7 +6923,7 @@
         "kind": "production",
         "prompt": "Le gardien a placé la clé dans une boîte ouverte à tous.\nIdée à exprimer avec « devoir » : mettre la clé dans l’armoire fermée.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi cette armoire ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi cette armoire ? »",
         "answers": [
           "Le gardien aurait dû mettre la clé dans l’armoire fermée.\nRéponse possible à la relance : Elle permet de protéger la clé."
         ],
@@ -6955,7 +6955,7 @@
         "kind": "production",
         "prompt": "La vitre s’est brisée avant le passage du livreur. Il est resté dehors.\nIdée à exprimer avec « entrer » : par la porte du hall. Condition : La vitre ne s’était pas brisée.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Où a-t-il attendu ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Où a-t-il attendu ? »",
         "answers": [
           "Si la vitre ne s’était pas brisée, le livreur serait entré par la porte du hall.\nRéponse possible à la relance : Dehors."
         ],
@@ -6987,7 +6987,7 @@
         "kind": "production",
         "prompt": "J’ai jeté le billet portant l’adresse et je n’ai pas trouvé la salle.\nIdée à exprimer avec « devoir » : garder le billet jusqu’à mon arrivée.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Que disait le billet ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Que disait le billet ? »",
         "answers": [
           "J’aurais dû garder le billet jusqu’à mon arrivée.\nRéponse possible à la relance : Il portait l’adresse de la salle."
         ],
@@ -7019,7 +7019,7 @@
         "kind": "production",
         "prompt": "L’équipe a peint le banc sans indiquer que la peinture était encore humide.\nIdée à exprimer avec « devoir » : placer un avertissement devant le banc.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « À quoi cet avertissement aurait-il servi ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « À quoi cet avertissement aurait-il servi ? »",
         "answers": [
           "L’équipe aurait dû placer un avertissement devant le banc.\nRéponse possible à la relance : À éviter que les gens s’assoient sur la peinture humide."
         ],
@@ -7051,7 +7051,7 @@
         "kind": "production",
         "prompt": "Vous étiez à la gare, mais votre train a été annulé et vous n’avez pas vu le concert.\nIdée à exprimer avec « voir » : le concert. Condition : Votre train n’avait pas été annulé.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel trajet n’avez-vous pas pu faire ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel trajet n’avez-vous pas pu faire ? »",
         "answers": [
           "Si votre train n’avait pas été annulé, vous auriez vu le concert.\nRéponse possible à la relance : Le trajet en train vers le concert."
         ],
@@ -7083,7 +7083,7 @@
         "kind": "production",
         "prompt": "Il a laissé son sac dans un casier ouvert et a dû le chercher.\nIdée à exprimer avec « devoir » : fermer le casier.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Où avait-il laissé le sac ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Où avait-il laissé le sac ? »",
         "answers": [
           "Il aurait dû fermer le casier.\nRéponse possible à la relance : Dans le casier."
         ],
@@ -7115,7 +7115,7 @@
         "kind": "production",
         "prompt": "Vous avez changé la date sans corriger le site de l’association.\nIdée à exprimer avec « devoir » : indiquer la nouvelle date sur le site.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qui pouvait se tromper ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qui pouvait se tromper ? »",
         "answers": [
           "Vous auriez dû indiquer la nouvelle date sur le site.\nRéponse possible à la relance : Les personnes qui consultaient le site."
         ],
@@ -7147,7 +7147,7 @@
         "kind": "production",
         "prompt": "Le camion est arrivé après l’ouverture. Les bénévoles n’ont pas monté les stands à temps.\nIdée à exprimer avec « monter » : les stands avant l’ouverture. Condition : Le camion était arrivé plus tôt.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Que transportait le camion ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Que transportait le camion ? »",
         "answers": [
           "Si le camion était arrivé plus tôt, les bénévoles auraient monté les stands avant l’ouverture.\nRéponse possible à la relance : Le matériel pour les stands."
         ],
@@ -7179,7 +7179,7 @@
         "kind": "production",
         "prompt": "J’ai oublié mon manteau et j’ai pris la pluie en rentrant.\nIdée à exprimer avec « devoir » : prendre mon manteau.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « À quel moment as-tu été mouillé ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « À quel moment as-tu été mouillé ? »",
         "answers": [
           "J’aurais dû prendre mon manteau.\nRéponse possible à la relance : En rentrant."
         ],
@@ -7211,7 +7211,7 @@
         "kind": "production",
         "prompt": "La direction a enlevé un objet de la vitrine sans changer l’étiquette.\nIdée à exprimer avec « devoir » : changer l’étiquette de la vitrine.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel problème risquait de se produire ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel problème risquait de se produire ? »",
         "answers": [
           "La direction aurait dû changer l’étiquette de la vitrine.\nRéponse possible à la relance : Les visiteurs pouvaient croire que l’objet était encore là."
         ],
@@ -7243,7 +7243,7 @@
         "kind": "production",
         "prompt": "Le cabinet avait la mauvaise adresse. Tu n’as pas reçu la lettre.\nIdée à exprimer avec « recevoir » : la lettre du cabinet. Condition : Le cabinet avait eu la bonne adresse.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi la lettre ne t’est-elle pas parvenue ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi la lettre ne t’est-elle pas parvenue ? »",
         "answers": [
           "Si le cabinet avait eu la bonne adresse, tu aurais reçu la lettre du cabinet.\nRéponse possible à la relance : Le cabinet avait la mauvaise adresse."
         ],
@@ -7275,7 +7275,7 @@
         "kind": "production",
         "prompt": "Sofia n’a porté que de fines mitaines au marché et elle a eu froid.\nIdée à exprimer avec « aimer » : mettre ses gants épais.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi aurait-elle choisi ces gants ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi aurait-elle choisi ces gants ? »",
         "answers": [
           "Sofia aurait aimé mettre ses gants épais.\nRéponse possible à la relance : Ils lui auraient tenu plus chaud."
         ],
@@ -7307,7 +7307,7 @@
         "kind": "production",
         "prompt": "Nous avons ouvert l’atelier sans faire un essai de la nouvelle lampe.\nIdée à exprimer avec « devoir » : essayer la lampe avant l’ouverture.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi faire un essai ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi faire un essai ? »",
         "answers": [
           "Nous aurions dû essayer la lampe avant l’ouverture.\nRéponse possible à la relance : Pour vérifier que la lampe fonctionne."
         ],
@@ -7339,7 +7339,7 @@
         "kind": "production",
         "prompt": "La grille du parking était restée fermée. Les deux musiciennes ne sont pas entrées.\nIdée à exprimer avec « entrer » : dans le parking. Condition : La grille avait été ouverte.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel obstacle leur a barré le passage ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel obstacle leur a barré le passage ? »",
         "answers": [
           "Si la grille avait été ouverte, les deux musiciennes seraient entrées dans le parking.\nRéponse possible à la relance : La grille fermée."
         ],
@@ -7371,7 +7371,7 @@
         "kind": "production",
         "prompt": "Ils ont choisi un exercice trop long pour les dix minutes disponibles.\nIdée à exprimer avec « préférer » : choisir un exercice plus court.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Combien de temps avaient-ils ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Combien de temps avaient-ils ? »",
         "answers": [
           "Ils auraient préféré choisir un exercice plus court.\nRéponse possible à la relance : Dix minutes."
         ],
@@ -7403,7 +7403,7 @@
         "kind": "production",
         "prompt": "Tu as ôté le ruban sans attendre l’avis de la responsable.\nIdée à exprimer avec « pouvoir » : attendre son avis avant d’ôter le ruban.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « De qui fallait-il attendre l’avis ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « De qui fallait-il attendre l’avis ? »",
         "answers": [
           "Tu aurais pu attendre son avis avant d’ôter le ruban.\nRéponse possible à la relance : De la responsable."
         ],
@@ -7435,7 +7435,7 @@
         "kind": "production",
         "prompt": "La neige a bloqué la navette. Vous êtes restée sur le quai avec votre enfant.\nIdée à exprimer avec « partir » : avec votre enfant. Condition : La neige n’avait pas bloqué la navette.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Où avez-vous attendu ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Où avez-vous attendu ? »",
         "answers": [
           "Si la neige n’avait pas bloqué la navette, vous seriez partie avec votre enfant.\nRéponse possible à la relance : Sur le quai."
         ],
@@ -7467,7 +7467,7 @@
         "kind": "production",
         "prompt": "Nous avons fait la sortie après une alerte météo que nous n’avons pas lue.\nIdée à exprimer avec « devoir » : consulter le bulletin météo avant de partir.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’a publié le service météo ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’a publié le service météo ? »",
         "answers": [
           "Nous aurions dû consulter le bulletin météo avant de partir.\nRéponse possible à la relance : Une alerte."
         ],
@@ -7499,7 +7499,7 @@
         "kind": "production",
         "prompt": "Le journal a publié une photo ancienne comme image de l’événement du jour.\nIdée à exprimer avec « devoir » : vérifier la date de la photo.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quelle information devait être contrôlée ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quelle information devait être contrôlée ? »",
         "answers": [
           "Le journal aurait dû vérifier la date de la photo.\nRéponse possible à la relance : La date de la prise de vue."
         ],
@@ -7531,7 +7531,7 @@
         "kind": "production",
         "prompt": "Le car n’avait plus de place. Nous étions deux à attendre et sommes restées à la gare.\nIdée à exprimer avec « partir » : avec le groupe. Condition : Le car avait eu deux places libres.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi êtes-vous restées à la gare ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi êtes-vous restées à la gare ? »",
         "answers": [
           "Si le car avait eu deux places libres, nous serions parties avec le groupe.\nRéponse possible à la relance : Il ne restait plus de place dans le car."
         ],
@@ -7563,7 +7563,7 @@
         "kind": "production",
         "prompt": "J’ai tenté de régler le problème par message et la réponse est arrivée trop tard.\nIdée à exprimer avec « devoir » : téléphoner au lieu d’écrire.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pour quelle raison le message n’a-t-il pas suffi ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pour quelle raison le message n’a-t-il pas suffi ? »",
         "answers": [
           "J’aurais dû téléphoner au lieu d’écrire.\nRéponse possible à la relance : La réponse est arrivée trop tard."
         ],
@@ -7595,7 +7595,7 @@
         "kind": "production",
         "prompt": "Le stagiaire a utilisé le vélo alors qu’une roue bougeait.\nIdée à exprimer avec « devoir » : faire contrôler la roue avant son départ.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui n’était pas stable ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui n’était pas stable ? »",
         "answers": [
           "Le stagiaire aurait dû faire contrôler la roue avant son départ.\nRéponse possible à la relance : Une roue du vélo."
         ],
@@ -7627,7 +7627,7 @@
         "kind": "production",
         "prompt": "Tu n’as pas trouvé de remplaçant et tu es restée au guichet.\nIdée à exprimer avec « aller » : à l’entretien en personne. Condition : Tu avais trouvé quelqu’un pour tenir le guichet.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’est-ce qui t’a empêchée de partir ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’est-ce qui t’a empêchée de partir ? »",
         "answers": [
           "Si tu avais trouvé quelqu’un pour tenir le guichet, tu serais allée à l’entretien en personne.\nRéponse possible à la relance : Personne ne pouvait me remplacer."
         ],
@@ -7659,7 +7659,7 @@
         "kind": "production",
         "prompt": "J’ai acheté une valise lourde que je ne peux pas porter longtemps.\nIdée à exprimer avec « devoir » : essayer de porter la valise avant l’achat.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’aurais-tu découvert en l’essayant ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’aurais-tu découvert en l’essayant ? »",
         "answers": [
           "J’aurais dû essayer de porter la valise avant l’achat.\nRéponse possible à la relance : Qu’elle était trop lourde pour moi."
         ],
@@ -7691,7 +7691,7 @@
         "kind": "production",
         "prompt": "Les organisatrices ont fermé le passage sans installer de flèches pour le détour.\nIdée à exprimer avec « devoir » : indiquer le nouveau passage avant la fermeture.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « À quoi les flèches devaient-elles servir ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « À quoi les flèches devaient-elles servir ? »",
         "answers": [
           "Les organisatrices auraient dû indiquer le nouveau passage avant la fermeture.\nRéponse possible à la relance : À guider les personnes vers le détour."
         ],
@@ -7723,7 +7723,7 @@
         "kind": "production",
         "prompt": "Le document était incomplet. Les clients ne l’ont pas signé.\nIdée à exprimer avec « signer » : le document au rendez-vous. Condition : Le document avait été complet.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi ont-ils attendu ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi ont-ils attendu ? »",
         "answers": [
           "Si le document avait été complet, les clients auraient signé le document au rendez-vous.\nRéponse possible à la relance : Le document était incomplet."
         ],
@@ -7755,7 +7755,7 @@
         "kind": "production",
         "prompt": "Elle a rangé son appareil avant l’arrivée du groupe et n’a pas pris la photo.\nIdée à exprimer avec « vouloir » : photographier le groupe à son arrivée.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quand a-t-elle rangé son appareil ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quand a-t-elle rangé son appareil ? »",
         "answers": [
           "Elle aurait voulu photographier le groupe à son arrivée.\nRéponse possible à la relance : Avant l’arrivée du groupe."
         ],
@@ -7787,7 +7787,7 @@
         "kind": "production",
         "prompt": "Vous avez préparé la conférence sans tester le son au fond de la salle.\nIdée à exprimer avec « devoir » : tester le son au fond de la salle.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi fallait-il tester depuis le fond ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi fallait-il tester depuis le fond ? »",
         "answers": [
           "Vous auriez dû tester le son au fond de la salle.\nRéponse possible à la relance : Pour savoir si le public y entendait bien."
         ],
@@ -7819,7 +7819,7 @@
         "kind": "production",
         "prompt": "Le service avait annulé la traversée. La famille n’est pas arrivée sur l’autre rive.\nIdée à exprimer avec « arriver » : sur l’autre rive avant midi. Condition : La traversée avait été maintenue.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Où la famille voulait-elle aller ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Où la famille voulait-elle aller ? »",
         "answers": [
           "Si la traversée avait été maintenue, la famille serait arrivée sur l’autre rive avant midi.\nRéponse possible à la relance : Sur l’autre rive."
         ],
@@ -7851,7 +7851,7 @@
         "kind": "production",
         "prompt": "Nous avons laissé le paquet devant la porte et la pluie l’a abîmé.\nIdée à exprimer avec « devoir » : mettre le paquet à l’abri.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel élément a abîmé le paquet ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel élément a abîmé le paquet ? »",
         "answers": [
           "Nous aurions dû mettre le paquet à l’abri.\nRéponse possible à la relance : La pluie."
         ],
@@ -7883,7 +7883,7 @@
         "kind": "production",
         "prompt": "Les guides n’ont pas pris de boussole et ont perdu du temps au croisement.\nIdée à exprimer avec « trouver » : le bon chemin plus vite. Condition : Les guides avaient pris une boussole.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « De quel objet avaient-ils besoin ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « De quel objet avaient-ils besoin ? »",
         "answers": [
           "Si les guides avaient pris une boussole, les guides auraient trouvé le bon chemin plus vite.\nRéponse possible à la relance : D’une boussole."
         ],
@@ -7915,7 +7915,7 @@
         "kind": "production",
         "prompt": "Je suis rentré à vélo après la tombée de la nuit. J’avais laissé mes lampes au local.\nIdée à exprimer avec « devoir » : prendre mes lampes.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Où étaient les lampes ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Où étaient les lampes ? »",
         "answers": [
           "J’aurais dû prendre mes lampes.\nRéponse possible à la relance : Au local."
         ],
@@ -7947,7 +7947,7 @@
         "kind": "production",
         "prompt": "Votre collègue connaissait la fermeture du barrage. Vous avez appris la nouvelle en arrivant sur place.\nIdée à exprimer avec « pouvoir » : m’envoyer un message avant mon départ.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quand avez-vous découvert la fermeture ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quand avez-vous découvert la fermeture ? »",
         "answers": [
           "Vous auriez pu m’envoyer un message avant mon départ.\nRéponse possible à la relance : En arrivant au barrage."
         ],
@@ -7979,7 +7979,7 @@
         "kind": "production",
         "prompt": "Le groupe n’a pas apporté de tapis. Les élèves ont suivi la séance debout.\nIdée à exprimer avec « pouvoir » : faire les exercices au sol. Condition : Le groupe avait apporté des tapis.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi sont-ils restés debout ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi sont-ils restés debout ? »",
         "answers": [
           "Si le groupe avait apporté des tapis, les élèves auraient pu faire les exercices au sol.\nRéponse possible à la relance : Le groupe n’avait pas de tapis."
         ],
@@ -8011,7 +8011,7 @@
         "kind": "production",
         "prompt": "Les deux sœurs sont parties après vingt heures. Elles ont manqué le début du film.\nIdée à exprimer avec « arriver » : avant le début du film. Condition : Elles étaient parties à dix-neuf heures.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « À quelle heure sont-elles parties ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « À quelle heure sont-elles parties ? »",
         "answers": [
           "Si elles étaient parties à dix-neuf heures, les deux sœurs seraient arrivées avant le début du film.\nRéponse possible à la relance : Après vingt heures."
         ],
@@ -8043,7 +8043,7 @@
         "kind": "production",
         "prompt": "Nous avons oublié la pièce d’identité. Le guichet a refusé d’ouvrir le compte.\nIdée à exprimer avec « devoir » : apporter notre pièce d’identité.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quel document manquait ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quel document manquait ? »",
         "answers": [
           "Nous aurions dû apporter notre pièce d’identité.\nRéponse possible à la relance : Une pièce d’identité."
         ],
@@ -8075,7 +8075,7 @@
         "kind": "production",
         "prompt": "Le responsable de salle a coupé l’alarme sans prévenir les autres équipes. Elles ont interrompu leur travail.\nIdée à exprimer avec « devoir » : avertir les autres équipes avant de couper l’alarme.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Qu’ont fait les autres équipes ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Qu’ont fait les autres équipes ? »",
         "answers": [
           "Il aurait dû avertir les autres équipes avant de couper l’alarme.\nRéponse possible à la relance : Elles ont interrompu leur travail."
         ],
@@ -8107,7 +8107,7 @@
         "kind": "production",
         "prompt": "Yasmine n’a pas reçu le message. Elle n’est pas venue aider l’équipe du port.\nIdée à exprimer avec « venir » : aider l’équipe du port. Condition : Elle avait reçu le message.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi Yasmine n’est-elle pas venue ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi Yasmine n’est-elle pas venue ? »",
         "answers": [
           "Si elle avait reçu le message, Yasmine serait venue aider l’équipe du port.\nRéponse possible à la relance : Elle n’avait pas reçu le message."
         ],
@@ -8139,7 +8139,7 @@
         "kind": "production",
         "prompt": "Le groupe a réservé la grande salle. Elle était trop bruyante pour l’enregistrement.\nIdée à exprimer avec « préférer » : travailler dans la petite salle.",
         "mode": "oral",
-        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi la grande salle convenait-elle mal ? »",
+        "task": "Exprimez le regret ou le souhait non réalisé lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi la grande salle convenait-elle mal ? »",
         "answers": [
           "Nous aurions préféré travailler dans la petite salle.\nRéponse possible à la relance : Elle était trop bruyante."
         ],
@@ -8171,7 +8171,7 @@
         "kind": "production",
         "prompt": "Vous saviez que le dossier partagé avait été modifié. Vous avez pourtant envoyé la version de la veille.\nIdée à exprimer avec « devoir » : envoyer la version mise à jour.",
         "mode": "oral",
-        "task": "Exprimez le reproche lié à ce fait passé. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Quelle version a été envoyée ? »",
+        "task": "Exprimez le reproche lié à ce fait passé. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Quelle version a été envoyée ? »",
         "answers": [
           "Vous auriez dû envoyer la version mise à jour.\nRéponse possible à la relance : La version de la veille."
         ],
@@ -8203,7 +8203,7 @@
         "kind": "production",
         "prompt": "Le groupe n’avait aucun abri. Les deux exposantes sont reparties avant la fin du marché.\nIdée à exprimer avec « rester » : jusqu’à la fin du marché. Condition : Le groupe avait trouvé un abri.",
         "mode": "oral",
-        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Employez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Relance : « Pourquoi sont-elles reparties ? »",
+        "task": "Exprimez la conséquence qui ne s’est pas réalisée. Utilisez le conditionnel passé. Adressez votre réponse à un camarade qui connaît l’événement. Question suivante : « Pourquoi sont-elles reparties ? »",
         "answers": [
           "Si le groupe avait trouvé un abri, les deux exposantes seraient restées jusqu’à la fin du marché.\nRéponse possible à la relance : Elles n’avaient aucun abri."
         ],

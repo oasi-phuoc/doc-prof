@@ -14,8 +14,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme qui convient selon la situation et la consigne.",
-      "gap": "Complétez le texte selon la situation et la consigne."
+      "choice": "Lisez la situation et la consigne. Choisissez la bonne forme.",
+      "gap": "Lisez la situation et la consigne. Complétez le texte."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1900,7 +1900,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne."
+      "transform": "Dites la même chose avec les mots ou la forme demandés."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -1919,7 +1919,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La digue est ouverte.\nConséquence à exprimer : Les visiteurs (passer) par le chemin du lac.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la digue est ouverte, les visiteurs passeront par le chemin du lac."
         ],
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Nous avons une réservation.\nConséquence à exprimer : Nous (entrer) à l’entrée.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si nous avons une réservation, nous entrerons à l’entrée."
         ],
@@ -1953,7 +1953,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Ton vélo est prêt.\nConséquence à exprimer : Tu (pouvoir) nous rejoindre à vélo.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si ton vélo est prêt, tu pourras nous rejoindre à vélo."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le col ouvre.\nConséquence à exprimer : Le car (passer) par la montagne.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le col ouvre, le car passera par la montagne."
         ],
@@ -1987,7 +1987,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le téléphone capte le réseau.\nConséquence à exprimer : Nous (joindre) le gardien.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le téléphone capte le réseau, nous joindrons le gardien."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Elle reçoit son badge.\nConséquence à exprimer : La stagiaire (entrer) dans le laboratoire.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si elle reçoit son badge, la stagiaire entrera dans le laboratoire."
         ],
@@ -2021,7 +2021,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le bus direct circule.\nConséquence à exprimer : J’ (arriver) au théâtre avant vingt heures.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le bus direct circule, j’arriverai au théâtre avant vingt heures."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La cour sèche.\nConséquence à exprimer : Les élèves y (jouer) pendant la pause.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la cour sèche, les élèves y joueront pendant la pause."
         ],
@@ -2055,7 +2055,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Vous retrouvez la clé.\nConséquence à exprimer : Vous (ouvrir) le casier.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si vous retrouvez la clé, vous ouvrirez le casier."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La petite salle libère deux places.\nConséquence à exprimer : Mes cousins (assister) au spectacle.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la petite salle libère deux places, mes cousins assisteront au spectacle."
         ],
@@ -2089,7 +2089,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le guichet rouvre.\nConséquence à exprimer : Nadia (retirer) son colis sur place.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le guichet rouvre, Nadia retirera son colis sur place."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La batterie tient jusqu’au bout.\nConséquence à exprimer : Jules (rentrer) sans s’arrêter à la borne.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la batterie tient jusqu’au bout, Jules rentrera sans s’arrêter à la borne."
         ],
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : L’association trouve une salle.\nConséquence à exprimer : Les membres (se réunir) sur place.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si l’association trouve une salle, les membres se réuniront sur place."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les élèves reçoivent le lien.\nConséquence à exprimer : Ils (pouvoir) rejoindre le cours à distance.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les élèves reçoivent le lien, ils pourront rejoindre le cours à distance."
         ],
@@ -2157,7 +2157,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le magasin a la pièce.\nConséquence à exprimer : Vous (réparer) le chariot ce soir.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le magasin a la pièce, vous réparerez le chariot ce soir."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Je trouve du bois sec.\nConséquence à exprimer : Je (fabriquer) une boîte pour les outils.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si je trouve du bois sec, je fabriquerai une boîte pour les outils."
         ],
@@ -2191,7 +2191,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le chronomètre fonctionne.\nConséquence à exprimer : L’arbitre (chronométrer) chaque tour.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le chronomètre fonctionne, l’arbitre chronométrera chaque tour."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La rédaction dispose d’une deuxième source.\nConséquence à exprimer : Elle (vérifier) le fait auprès des deux personnes.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la rédaction dispose d’une deuxième source, elle vérifiera le fait auprès des deux personnes."
         ],
@@ -2225,7 +2225,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La commune autorise les stands.\nConséquence à exprimer : Les commerçants (s’installer) sur la place.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la commune autorise les stands, les commerçants s’installeront sur la place."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La porte s’ouvre.\nConséquence à exprimer : La voisine (garer) sa voiture dans le garage.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la porte s’ouvre, la voisine garera sa voiture dans le garage."
         ],
@@ -2259,7 +2259,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le tram dessert ce quartier.\nConséquence à exprimer : Vous (venir) au marché en tram.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le tram dessert ce quartier, vous viendrez au marché en tram."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Il ne pleut pas.\nConséquence à exprimer : Le club (organiser) le tournoi dehors.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "S’il ne pleut pas, le club organisera le tournoi dehors."
         ],
@@ -2293,7 +2293,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Je retrouve le reçu.\nConséquence à exprimer : Je (pouvoir) montrer mon paiement.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si je retrouve le reçu, je pourrai montrer mon paiement."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les panneaux sont en place.\nConséquence à exprimer : Les coureurs (suivre) facilement le parcours.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les panneaux sont en place, les coureurs suivront facilement le parcours."
         ],
@@ -2327,7 +2327,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le musée accueille les groupes.\nConséquence à exprimer : Notre classe (visiter) l’exposition mercredi.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le musée accueille les groupes, notre classe visitera l’exposition mercredi."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le micro fonctionne.\nConséquence à exprimer : Le public (entendre) mieux les questions.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le micro fonctionne, le public entendra mieux les questions."
         ],
@@ -2361,7 +2361,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Vous avez une copie.\nConséquence à exprimer : Vous (pouvoir) la remettre au guichet.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si vous avez une copie, vous pourrez la remettre au guichet."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Il y a assez d’eau.\nConséquence à exprimer : Les maraîchers (arroser) le champ chaque matin.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "S’il y a assez d’eau, les maraîchers arroseront le champ chaque matin."
         ],
@@ -2395,7 +2395,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les gardes dégagent l’entrée.\nConséquence à exprimer : Les visiteurs (venir) par l’entrée principale.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les gardes dégagent l’entrée, les visiteurs viendront par l’entrée principale."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : J’ai des vêtements secs.\nConséquence à exprimer : Je (se changer) avant le trajet.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si j’ai des vêtements secs, je me changerai avant le trajet."
         ],
@@ -2429,7 +2429,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le club obtient une aide.\nConséquence à exprimer : L’équipe (louer) un car pour le déplacement.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le club obtient une aide, l’équipe louera un car pour le déplacement."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le four chauffe à nouveau.\nConséquence à exprimer : Le personnel (cuire) du pain pour midi.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le four chauffe à nouveau, le personnel cuira du pain pour midi."
         ],
@@ -2463,7 +2463,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : J’ai du temps cet après-midi.\nConséquence à exprimer : J’ (aider) ma voisine à porter ses cartons.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si j’ai du temps cet après-midi, j’aiderai ma voisine à porter ses cartons."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La gravure est prête.\nConséquence à exprimer : Nous (remettre) la médaille pendant la fête.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la gravure est prête, nous remettrons la médaille pendant la fête."
         ],
@@ -2497,7 +2497,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le projecteur est remplacé.\nConséquence à exprimer : Le public (voir) les photos depuis le fond.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le projecteur est remplacé, le public verra les photos depuis le fond."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les piles arrivent.\nConséquence à exprimer : Vous (pouvoir) tester le robot.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les piles arrivent, vous pourrez tester le robot."
         ],
@@ -2531,7 +2531,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le sentier est dégagé.\nConséquence à exprimer : Les promeneurs (pouvoir) longer la rivière.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le sentier est dégagé, les promeneurs pourront longer la rivière."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les lampes se rallument.\nConséquence à exprimer : Le match (continuer) jusqu’à la fin.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les lampes se rallument, le match continuera jusqu’à la fin."
         ],
@@ -2565,7 +2565,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : L’automate accepte ma carte.\nConséquence à exprimer : J’ (acheter) mon billet ici.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si l’automate accepte ma carte, j’achèterai mon billet ici."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La maison de quartier a des tables pliantes.\nConséquence à exprimer : Nous (organiser) une brocante dans la cour.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la maison de quartier a des tables pliantes, nous organiserons une brocante dans la cour."
         ],
@@ -2599,7 +2599,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Mehdi reçoit l’adresse.\nConséquence à exprimer : Il (chercher) l’itinéraire à pied.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si Mehdi reçoit l’adresse, il cherchera l’itinéraire à pied."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les dates sont affichées.\nConséquence à exprimer : Les habitants (pouvoir) choisir leur jour de visite.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les dates sont affichées, les habitants pourront choisir leur jour de visite."
         ],
@@ -2633,7 +2633,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le vent tombe.\nConséquence à exprimer : Le canot (quitter) le port.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le vent tombe, le canot quittera le port."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Une rampe est installée.\nConséquence à exprimer : Les visiteurs en fauteuil (emprunter) cette entrée.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si une rampe est installée, les visiteurs en fauteuil emprunteront cette entrée."
         ],
@@ -2667,7 +2667,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La rue est dégagée.\nConséquence à exprimer : Le camion (déposer) les caisses devant le dépôt.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la rue est dégagée, le camion déposera les caisses devant le dépôt."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : L’eau chaude revient.\nConséquence à exprimer : Les joueurs (se doucher) après le match.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si l’eau chaude revient, les joueurs se doucheront après le match."
         ],
@@ -2701,7 +2701,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La commande fonctionne.\nConséquence à exprimer : Le régisseur (lever) le rideau à temps.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la commande fonctionne, le régisseur lèvera le rideau à temps."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La bibliothèque reste ouverte.\nConséquence à exprimer : Je (rendre) les livres avant de rentrer.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la bibliothèque reste ouverte, je rendrai les livres avant de rentrer."
         ],
@@ -2735,7 +2735,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le prix baisse.\nConséquence à exprimer : Nous (prendre) le bateau du soir.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le prix baisse, nous prendrons le bateau du soir."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La ville autorise le passage.\nConséquence à exprimer : Les cyclistes (rouler) par le pont.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la ville autorise le passage, les cyclistes rouleront par le pont."
         ],
@@ -2769,7 +2769,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le club reçoit la subvention.\nConséquence à exprimer : Il (acheter) des lampes pour le terrain.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le club reçoit la subvention, il achètera des lampes pour le terrain."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Les trois musiciennes sont libres samedi.\nConséquence à exprimer : Elles (jouer) pour la fête du quartier.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si les trois musiciennes sont libres samedi, elles joueront pour la fête du quartier."
         ],
@@ -2803,7 +2803,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La bibliothèque installe un bac de retour.\nConséquence à exprimer : Les lecteurs (déposer) leurs livres après la fermeture.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la bibliothèque installe un bac de retour, les lecteurs déposeront leurs livres après la fermeture."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le prix de l’électricité baisse.\nConséquence à exprimer : Nous (dépenser) moins pour chauffer la salle.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le prix de l’électricité baisse, nous dépenserons moins pour chauffer la salle."
         ],
@@ -2837,7 +2837,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : La piste est élargie.\nConséquence à exprimer : Les deux groupes (s’entraîner) en même temps.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si la piste est élargie, les deux groupes s’entraîneront en même temps."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Tu retrouves la télécommande.\nConséquence à exprimer : Tu (allumer) le projecteur depuis le fond de la salle.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si tu retrouves la télécommande, tu allumeras le projecteur depuis le fond de la salle."
         ],
@@ -2871,7 +2871,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Il reste assez de toiles.\nConséquence à exprimer : Les deux groupes (peindre) le même après-midi.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "S’il reste assez de toiles, les deux groupes peindront le même après-midi."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Le film est sous-titré.\nConséquence à exprimer : Le public (comprendre) mieux les dialogues.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si le film est sous-titré, le public comprendra mieux les dialogues."
         ],
@@ -2905,7 +2905,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : Je termine mon travail avant midi.\nConséquence à exprimer : Je (venir) pour la visite de treize heures.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si je termine mon travail avant midi, je viendrai pour la visite de treize heures."
         ],
@@ -2922,7 +2922,7 @@
         },
         "kind": "transform",
         "prompt": "Condition envisagée : L’atelier possède des bacs solides.\nConséquence à exprimer : L’équipe (pouvoir) trier le verre sur place.",
-        "directive": "Reliez les deux faits avec si, au présent dans la condition et au futur simple dans la conséquence.",
+        "directive": "Reliez les deux faits avec si. Mettez la condition au présent. Mettez la conséquence au futur simple.",
         "answers": [
           "Si l’atelier possède des bacs solides, l’équipe pourra trier le verre sur place."
         ],
@@ -2946,8 +2946,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme qui convient selon la situation et la consigne.",
-      "gap": "Complétez le texte selon la situation et la consigne."
+      "choice": "Lisez la situation et la consigne. Choisissez la bonne forme.",
+      "gap": "Lisez la situation et la consigne. Complétez le texte."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4832,7 +4832,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne."
+      "transform": "Dites la même chose avec les mots ou la forme demandés."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -4851,7 +4851,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La digue est fermée aujourd’hui.\nCondition envisagée : La digue est ouverte.\nConséquence à exprimer : Les visiteurs (passer) par le chemin du lac.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la digue était ouverte, les visiteurs passeraient par le chemin du lac."
         ],
@@ -4868,7 +4868,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Nous n’avons pas de réservation pour ce soir.\nCondition envisagée : Nous avons une réservation.\nConséquence à exprimer : Nous (entrer) à l’entrée.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si nous avions une réservation, nous entrerions à l’entrée."
         ],
@@ -4885,7 +4885,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Ton vélo est en réparation jusqu’à lundi.\nCondition envisagée : Ton vélo est prêt.\nConséquence à exprimer : Tu (pouvoir) nous rejoindre à vélo.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si ton vélo était prêt, tu pourrais nous rejoindre à vélo."
         ],
@@ -4902,7 +4902,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le col est fermé ce matin.\nCondition envisagée : Le col ouvre.\nConséquence à exprimer : Le car (passer) par la montagne.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le col ouvrait, le car passerait par la montagne."
         ],
@@ -4919,7 +4919,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le téléphone n’a pas de réseau dans ce tunnel.\nCondition envisagée : Le téléphone capte le réseau.\nConséquence à exprimer : Nous (joindre) le gardien.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le téléphone captait le réseau, nous joindrions le gardien."
         ],
@@ -4936,7 +4936,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La stagiaire ne possède pas encore le badge du laboratoire.\nCondition envisagée : Elle reçoit son badge.\nConséquence à exprimer : La stagiaire (entrer) dans le laboratoire.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si elle recevait son badge, la stagiaire entrerait dans le laboratoire."
         ],
@@ -4953,7 +4953,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le bus direct ne circule pas ce soir.\nCondition envisagée : Le bus direct circule.\nConséquence à exprimer : J’ (arriver) au théâtre avant vingt heures.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le bus direct circulait, j’arriverais au théâtre avant vingt heures."
         ],
@@ -4970,7 +4970,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La cour est inondée.\nCondition envisagée : La cour sèche.\nConséquence à exprimer : Les élèves y (jouer) pendant la pause.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la cour séchait, les élèves y joueraient pendant la pause."
         ],
@@ -4987,7 +4987,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Vous avez perdu la clé du casier.\nCondition envisagée : Vous retrouvez la clé.\nConséquence à exprimer : Vous (ouvrir) le casier.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si vous retrouviez la clé, vous ouvririez le casier."
         ],
@@ -5004,7 +5004,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La petite salle n’a plus de places.\nCondition envisagée : La petite salle libère deux places.\nConséquence à exprimer : Mes cousins (assister) au spectacle.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la petite salle libérait deux places, mes cousins assisteraient au spectacle."
         ],
@@ -5021,7 +5021,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le guichet est fermé pendant les travaux.\nCondition envisagée : Le guichet rouvre.\nConséquence à exprimer : Nadia (retirer) son colis sur place.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le guichet rouvrait, Nadia retirerait son colis sur place."
         ],
@@ -5038,7 +5038,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La batterie du vélo est déchargée.\nCondition envisagée : La batterie tient jusqu’au bout.\nConséquence à exprimer : Jules (rentrer) sans s’arrêter à la borne.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la batterie tenait jusqu’au bout, Jules rentrerait sans s’arrêter à la borne."
         ],
@@ -5055,7 +5055,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : L’association n’a pas de local pour ce soir.\nCondition envisagée : L’association trouve une salle.\nConséquence à exprimer : Les membres (se réunir) sur place.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si l’association trouvait une salle, les membres se réuniraient sur place."
         ],
@@ -5072,7 +5072,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Les élèves n’ont pas reçu le nouveau lien.\nCondition envisagée : Les élèves reçoivent le lien.\nConséquence à exprimer : Ils (pouvoir) rejoindre le cours à distance.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les élèves recevaient le lien, ils pourraient rejoindre le cours à distance."
         ],
@@ -5089,7 +5089,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il manque une pièce du chariot.\nCondition envisagée : Le magasin a la pièce.\nConséquence à exprimer : Vous (réparer) le chariot ce soir.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le magasin avait la pièce, vous répareriez le chariot ce soir."
         ],
@@ -5106,7 +5106,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Je n’ai pas de bois sec pour l’atelier.\nCondition envisagée : Je trouve du bois sec.\nConséquence à exprimer : Je (fabriquer) une boîte pour les outils.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si je trouvais du bois sec, je fabriquerais une boîte pour les outils."
         ],
@@ -5123,7 +5123,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le chronomètre affiche une erreur.\nCondition envisagée : Le chronomètre fonctionne.\nConséquence à exprimer : L’arbitre (chronométrer) chaque tour.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le chronomètre fonctionnait, l’arbitre chronométrerait chaque tour."
         ],
@@ -5140,7 +5140,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La rédaction ne dispose pas d’une deuxième source.\nCondition envisagée : La rédaction dispose d’une deuxième source.\nConséquence à exprimer : Elle (vérifier) le fait auprès des deux personnes.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la rédaction disposait d’une deuxième source, elle vérifierait le fait auprès des deux personnes."
         ],
@@ -5157,7 +5157,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La commune n’a pas autorisé les stands sur la place.\nCondition envisagée : La commune autorise les stands.\nConséquence à exprimer : Les commerçants (s’installer) sur la place.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la commune autorisait les stands, les commerçants s’installeraient sur la place."
         ],
@@ -5174,7 +5174,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La porte du garage est bloquée.\nCondition envisagée : La porte s’ouvre.\nConséquence à exprimer : La voisine (garer) sa voiture dans le garage.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la porte s’ouvrait, la voisine garerait sa voiture dans le garage."
         ],
@@ -5191,7 +5191,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le tram ne dessert pas ce quartier le dimanche.\nCondition envisagée : Le tram dessert ce quartier.\nConséquence à exprimer : Vous (venir) au marché en tram.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le tram desservait ce quartier, vous viendriez au marché en tram."
         ],
@@ -5208,7 +5208,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il pleut et la pelouse est trempée.\nCondition envisagée : Il ne pleut pas.\nConséquence à exprimer : Le club (organiser) le tournoi dehors.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "S’il ne pleuvait pas, le club organiserait le tournoi dehors."
         ],
@@ -5225,7 +5225,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Je n’ai pas de preuve de paiement.\nCondition envisagée : Je retrouve le reçu.\nConséquence à exprimer : Je (pouvoir) montrer mon paiement.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si je retrouvais le reçu, je pourrais montrer mon paiement."
         ],
@@ -5242,7 +5242,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le balisage n’est pas installé.\nCondition envisagée : Les panneaux sont en place.\nConséquence à exprimer : Les coureurs (suivre) facilement le parcours.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les panneaux étaient en place, les coureurs suivraient facilement le parcours."
         ],
@@ -5259,7 +5259,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le musée est fermé pour l’inventaire.\nCondition envisagée : Le musée accueille les groupes.\nConséquence à exprimer : Notre classe (visiter) l’exposition mercredi.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le musée accueillait les groupes, notre classe visiterait l’exposition mercredi."
         ],
@@ -5276,7 +5276,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le micro de la salle ne fonctionne plus.\nCondition envisagée : Le micro fonctionne.\nConséquence à exprimer : Le public (entendre) mieux les questions.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le micro fonctionnait, le public entendrait mieux les questions."
         ],
@@ -5293,7 +5293,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Vous n’avez pas de copie de votre dossier.\nCondition envisagée : Vous avez une copie.\nConséquence à exprimer : Vous (pouvoir) la remettre au guichet.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si vous aviez une copie, vous pourriez la remettre au guichet."
         ],
@@ -5310,7 +5310,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il n’y a pas assez d’eau pour les cultures cette semaine.\nCondition envisagée : Il y a assez d’eau.\nConséquence à exprimer : Les maraîchers (arroser) le champ chaque matin.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "S’il y avait assez d’eau, les maraîchers arroseraient le champ chaque matin."
         ],
@@ -5327,7 +5327,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Les gardes n’ont pas dégagé l’entrée.\nCondition envisagée : Les gardes dégagent l’entrée.\nConséquence à exprimer : Les visiteurs (venir) par l’entrée principale.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les gardes dégageaient l’entrée, les visiteurs viendraient par l’entrée principale."
         ],
@@ -5344,7 +5344,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La pluie a mouillé mes vêtements et je n’ai rien pour me changer.\nCondition envisagée : J’ai des vêtements secs.\nConséquence à exprimer : Je (se changer) avant le trajet.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si j’avais des vêtements secs, je me changerais avant le trajet."
         ],
@@ -5361,7 +5361,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le club n’a pas les moyens de louer un car.\nCondition envisagée : Le club obtient une aide.\nConséquence à exprimer : L’équipe (louer) un car pour le déplacement.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le club obtenait une aide, l’équipe louerait un car pour le déplacement."
         ],
@@ -5378,7 +5378,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le four de la cantine est hors service.\nCondition envisagée : Le four chauffe à nouveau.\nConséquence à exprimer : Le personnel (cuire) du pain pour midi.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le four chauffait à nouveau, le personnel cuirait du pain pour midi."
         ],
@@ -5395,7 +5395,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Ma voisine déménage aujourd’hui et je n’ai pas de temps libre.\nCondition envisagée : J’ai du temps cet après-midi.\nConséquence à exprimer : J’ (aider) ma voisine à porter ses cartons.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si j’avais du temps cet après-midi, j’aiderais ma voisine à porter ses cartons."
         ],
@@ -5412,7 +5412,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La gravure n’est pas terminée.\nCondition envisagée : La gravure est prête.\nConséquence à exprimer : Nous (remettre) la médaille pendant la fête.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la gravure était prête, nous remettrions la médaille pendant la fête."
         ],
@@ -5429,7 +5429,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La régie n’a pas remplacé le projecteur.\nCondition envisagée : Le projecteur est remplacé.\nConséquence à exprimer : Le public (voir) les photos depuis le fond.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le projecteur était remplacé, le public verrait les photos depuis le fond."
         ],
@@ -5446,7 +5446,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il n’y a plus de piles au dépôt.\nCondition envisagée : Les piles arrivent.\nConséquence à exprimer : Vous (pouvoir) tester le robot.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les piles arrivaient, vous pourriez tester le robot."
         ],
@@ -5463,7 +5463,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : L’arbre tombé bloque toujours le sentier.\nCondition envisagée : Le sentier est dégagé.\nConséquence à exprimer : Les promeneurs (pouvoir) longer la rivière.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le sentier était dégagé, les promeneurs pourraient longer la rivière."
         ],
@@ -5480,7 +5480,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Les lampes du stade sont en panne.\nCondition envisagée : Les lampes se rallument.\nConséquence à exprimer : Le match (continuer) jusqu’à la fin.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les lampes se rallumaient, le match continuerait jusqu’à la fin."
         ],
@@ -5497,7 +5497,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : L’automate n’accepte plus les cartes.\nCondition envisagée : L’automate accepte ma carte.\nConséquence à exprimer : J’ (acheter) mon billet ici.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si l’automate acceptait ma carte, j’achèterais mon billet ici."
         ],
@@ -5514,7 +5514,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La maison de quartier ne dispose pas de tables pliantes.\nCondition envisagée : La maison de quartier a des tables pliantes.\nConséquence à exprimer : Nous (organiser) une brocante dans la cour.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la maison de quartier avait des tables pliantes, nous organiserions une brocante dans la cour."
         ],
@@ -5531,7 +5531,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Mehdi ne connaît pas l’adresse de son stage.\nCondition envisagée : Mehdi reçoit l’adresse.\nConséquence à exprimer : Il (chercher) l’itinéraire à pied.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si Mehdi recevait l’adresse, il chercherait l’itinéraire à pied."
         ],
@@ -5548,7 +5548,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : On n’a pas encore affiché les nouvelles dates.\nCondition envisagée : Les dates sont affichées.\nConséquence à exprimer : Les habitants (pouvoir) choisir leur jour de visite.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les dates étaient affichées, les habitants pourraient choisir leur jour de visite."
         ],
@@ -5565,7 +5565,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le canot ne peut pas quitter le port par grand vent.\nCondition envisagée : Le vent tombe.\nConséquence à exprimer : Le canot (quitter) le port.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le vent tombait, le canot quitterait le port."
         ],
@@ -5582,7 +5582,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le rez-de-chaussée n’a pas de rampe d’accès.\nCondition envisagée : Une rampe est installée.\nConséquence à exprimer : Les visiteurs en fauteuil (emprunter) cette entrée.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si une rampe était installée, les visiteurs en fauteuil emprunteraient cette entrée."
         ],
@@ -5599,7 +5599,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le camion ne peut pas passer dans la rue barrée.\nCondition envisagée : La rue est dégagée.\nConséquence à exprimer : Le camion (déposer) les caisses devant le dépôt.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la rue était dégagée, le camion déposerait les caisses devant le dépôt."
         ],
@@ -5616,7 +5616,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il n’y a pas d’eau chaude au vestiaire.\nCondition envisagée : L’eau chaude revient.\nConséquence à exprimer : Les joueurs (se doucher) après le match.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si l’eau chaude revenait, les joueurs se doucheraient après le match."
         ],
@@ -5633,7 +5633,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La commande à distance ne fonctionne plus.\nCondition envisagée : La commande fonctionne.\nConséquence à exprimer : Le régisseur (lever) le rideau à temps.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la commande fonctionnait, le régisseur lèverait le rideau à temps."
         ],
@@ -5650,7 +5650,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La bibliothèque a fermé plus tôt aujourd’hui.\nCondition envisagée : La bibliothèque reste ouverte.\nConséquence à exprimer : Je (rendre) les livres avant de rentrer.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la bibliothèque restait ouverte, je rendrais les livres avant de rentrer."
         ],
@@ -5667,7 +5667,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le billet est trop cher pour notre groupe.\nCondition envisagée : Le prix baisse.\nConséquence à exprimer : Nous (prendre) le bateau du soir.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le prix baissait, nous prendrions le bateau du soir."
         ],
@@ -5684,7 +5684,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La ville interdit encore le passage sur le pont.\nCondition envisagée : La ville autorise le passage.\nConséquence à exprimer : Les cyclistes (rouler) par le pont.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la ville autorisait le passage, les cyclistes rouleraient par le pont."
         ],
@@ -5701,7 +5701,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le club n’a reçu aucune subvention cette année.\nCondition envisagée : Le club reçoit la subvention.\nConséquence à exprimer : Il (acheter) des lampes pour le terrain.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le club recevait la subvention, il achèterait des lampes pour le terrain."
         ],
@@ -5718,7 +5718,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Les trois musiciennes ne sont pas libres samedi.\nCondition envisagée : Les trois musiciennes sont libres samedi.\nConséquence à exprimer : Elles (jouer) pour la fête du quartier.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si les trois musiciennes étaient libres samedi, elles joueraient pour la fête du quartier."
         ],
@@ -5735,7 +5735,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La bibliothèque n’a pas de bac de retour à l’extérieur.\nCondition envisagée : La bibliothèque installe un bac de retour.\nConséquence à exprimer : Les lecteurs (déposer) leurs livres après la fermeture.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la bibliothèque installait un bac de retour, les lecteurs déposeraient leurs livres après la fermeture."
         ],
@@ -5752,7 +5752,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Le prix de l’électricité ne baisse pas cette année.\nCondition envisagée : Le prix de l’électricité baisse.\nConséquence à exprimer : Nous (dépenser) moins pour chauffer la salle.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le prix de l’électricité baissait, nous dépenserions moins pour chauffer la salle."
         ],
@@ -5769,7 +5769,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : La piste est trop étroite pour deux groupes.\nCondition envisagée : La piste est élargie.\nConséquence à exprimer : Les deux groupes (s’entraîner) en même temps.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si la piste était élargie, les deux groupes s’entraîneraient en même temps."
         ],
@@ -5786,7 +5786,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Tu n’as pas retrouvé la télécommande.\nCondition envisagée : Tu retrouves la télécommande.\nConséquence à exprimer : Tu (allumer) le projecteur depuis le fond de la salle.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si tu retrouvais la télécommande, tu allumerais le projecteur depuis le fond de la salle."
         ],
@@ -5803,7 +5803,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Il ne reste aucune toile en réserve.\nCondition envisagée : Il reste assez de toiles.\nConséquence à exprimer : Les deux groupes (peindre) le même après-midi.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "S’il restait assez de toiles, les deux groupes peindraient le même après-midi."
         ],
@@ -5820,7 +5820,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Pour le moment, le film n’a pas de sous-titres.\nCondition envisagée : Le film est sous-titré.\nConséquence à exprimer : Le public (comprendre) mieux les dialogues.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si le film était sous-titré, le public comprendrait mieux les dialogues."
         ],
@@ -5837,7 +5837,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : Je ne peux pas terminer mon travail avant midi.\nCondition envisagée : Je termine mon travail avant midi.\nConséquence à exprimer : Je (venir) pour la visite de treize heures.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si je terminais mon travail avant midi, je viendrais pour la visite de treize heures."
         ],
@@ -5854,7 +5854,7 @@
         },
         "kind": "transform",
         "prompt": "Fait réel : L’atelier ne possède pas de bacs solides pour le verre.\nCondition envisagée : L’atelier possède des bacs solides.\nConséquence à exprimer : L’équipe (pouvoir) trier le verre sur place.",
-        "directive": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent.",
+        "directive": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent.",
         "answers": [
           "Si l’atelier possédait des bacs solides, l’équipe pourrait trier le verre sur place."
         ],
@@ -5877,7 +5877,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez dans l’espace prévu en suivant la consigne."
+      "open-written": "Écrivez dans l’espace prévu en suivant la consigne."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -5897,7 +5897,7 @@
         "kind": "production",
         "prompt": "Fait réel : La digue est fermée aujourd’hui.\nCondition envisagée : La digue est ouverte.\nConséquence à exprimer : Les visiteurs (passer) par le chemin du lac.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la digue était ouverte, les visiteurs passeraient par le chemin du lac."
         ],
@@ -5929,7 +5929,7 @@
         "kind": "production",
         "prompt": "Fait réel : Nous n’avons pas de réservation pour ce soir.\nCondition envisagée : Nous avons une réservation.\nConséquence à exprimer : Nous (entrer) à l’entrée.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si nous avions une réservation, nous entrerions à l’entrée."
         ],
@@ -5961,7 +5961,7 @@
         "kind": "production",
         "prompt": "Fait réel : Ton vélo est en réparation jusqu’à lundi.\nCondition envisagée : Ton vélo est prêt.\nConséquence à exprimer : Tu (pouvoir) nous rejoindre à vélo.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si ton vélo était prêt, tu pourrais nous rejoindre à vélo."
         ],
@@ -5993,7 +5993,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le col est fermé ce matin.\nCondition envisagée : Le col ouvre.\nConséquence à exprimer : Le car (passer) par la montagne.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le col ouvrait, le car passerait par la montagne."
         ],
@@ -6025,7 +6025,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le téléphone n’a pas de réseau dans ce tunnel.\nCondition envisagée : Le téléphone capte le réseau.\nConséquence à exprimer : Nous (joindre) le gardien.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le téléphone captait le réseau, nous joindrions le gardien."
         ],
@@ -6057,7 +6057,7 @@
         "kind": "production",
         "prompt": "Fait réel : La stagiaire ne possède pas encore le badge du laboratoire.\nCondition envisagée : Elle reçoit son badge.\nConséquence à exprimer : La stagiaire (entrer) dans le laboratoire.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si elle recevait son badge, la stagiaire entrerait dans le laboratoire."
         ],
@@ -6089,7 +6089,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le bus direct ne circule pas ce soir.\nCondition envisagée : Le bus direct circule.\nConséquence à exprimer : J’ (arriver) au théâtre avant vingt heures.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le bus direct circulait, j’arriverais au théâtre avant vingt heures."
         ],
@@ -6121,7 +6121,7 @@
         "kind": "production",
         "prompt": "Fait réel : La cour est inondée.\nCondition envisagée : La cour sèche.\nConséquence à exprimer : Les élèves y (jouer) pendant la pause.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la cour séchait, les élèves y joueraient pendant la pause."
         ],
@@ -6153,7 +6153,7 @@
         "kind": "production",
         "prompt": "Fait réel : Vous avez perdu la clé du casier.\nCondition envisagée : Vous retrouvez la clé.\nConséquence à exprimer : Vous (ouvrir) le casier.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si vous retrouviez la clé, vous ouvririez le casier."
         ],
@@ -6185,7 +6185,7 @@
         "kind": "production",
         "prompt": "Fait réel : La petite salle n’a plus de places.\nCondition envisagée : La petite salle libère deux places.\nConséquence à exprimer : Mes cousins (assister) au spectacle.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la petite salle libérait deux places, mes cousins assisteraient au spectacle."
         ],
@@ -6217,7 +6217,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le guichet est fermé pendant les travaux.\nCondition envisagée : Le guichet rouvre.\nConséquence à exprimer : Nadia (retirer) son colis sur place.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le guichet rouvrait, Nadia retirerait son colis sur place."
         ],
@@ -6249,7 +6249,7 @@
         "kind": "production",
         "prompt": "Fait réel : La batterie du vélo est déchargée.\nCondition envisagée : La batterie tient jusqu’au bout.\nConséquence à exprimer : Jules (rentrer) sans s’arrêter à la borne.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la batterie tenait jusqu’au bout, Jules rentrerait sans s’arrêter à la borne."
         ],
@@ -6281,7 +6281,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’association n’a pas de local pour ce soir.\nCondition envisagée : L’association trouve une salle.\nConséquence à exprimer : Les membres (se réunir) sur place.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si l’association trouvait une salle, les membres se réuniraient sur place."
         ],
@@ -6313,7 +6313,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les élèves n’ont pas reçu le nouveau lien.\nCondition envisagée : Les élèves reçoivent le lien.\nConséquence à exprimer : Ils (pouvoir) rejoindre le cours à distance.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les élèves recevaient le lien, ils pourraient rejoindre le cours à distance."
         ],
@@ -6345,7 +6345,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il manque une pièce du chariot.\nCondition envisagée : Le magasin a la pièce.\nConséquence à exprimer : Vous (réparer) le chariot ce soir.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le magasin avait la pièce, vous répareriez le chariot ce soir."
         ],
@@ -6377,7 +6377,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je n’ai pas de bois sec pour l’atelier.\nCondition envisagée : Je trouve du bois sec.\nConséquence à exprimer : Je (fabriquer) une boîte pour les outils.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si je trouvais du bois sec, je fabriquerais une boîte pour les outils."
         ],
@@ -6409,7 +6409,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le chronomètre affiche une erreur.\nCondition envisagée : Le chronomètre fonctionne.\nConséquence à exprimer : L’arbitre (chronométrer) chaque tour.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le chronomètre fonctionnait, l’arbitre chronométrerait chaque tour."
         ],
@@ -6441,7 +6441,7 @@
         "kind": "production",
         "prompt": "Fait réel : La rédaction ne dispose pas d’une deuxième source.\nCondition envisagée : La rédaction dispose d’une deuxième source.\nConséquence à exprimer : Elle (vérifier) le fait auprès des deux personnes.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la rédaction disposait d’une deuxième source, elle vérifierait le fait auprès des deux personnes."
         ],
@@ -6473,7 +6473,7 @@
         "kind": "production",
         "prompt": "Fait réel : La commune n’a pas autorisé les stands sur la place.\nCondition envisagée : La commune autorise les stands.\nConséquence à exprimer : Les commerçants (s’installer) sur la place.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la commune autorisait les stands, les commerçants s’installeraient sur la place."
         ],
@@ -6505,7 +6505,7 @@
         "kind": "production",
         "prompt": "Fait réel : La porte du garage est bloquée.\nCondition envisagée : La porte s’ouvre.\nConséquence à exprimer : La voisine (garer) sa voiture dans le garage.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la porte s’ouvrait, la voisine garerait sa voiture dans le garage."
         ],
@@ -6537,7 +6537,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le tram ne dessert pas ce quartier le dimanche.\nCondition envisagée : Le tram dessert ce quartier.\nConséquence à exprimer : Vous (venir) au marché en tram.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le tram desservait ce quartier, vous viendriez au marché en tram."
         ],
@@ -6569,7 +6569,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il pleut et la pelouse est trempée.\nCondition envisagée : Il ne pleut pas.\nConséquence à exprimer : Le club (organiser) le tournoi dehors.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "S’il ne pleuvait pas, le club organiserait le tournoi dehors."
         ],
@@ -6601,7 +6601,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je n’ai pas de preuve de paiement.\nCondition envisagée : Je retrouve le reçu.\nConséquence à exprimer : Je (pouvoir) montrer mon paiement.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si je retrouvais le reçu, je pourrais montrer mon paiement."
         ],
@@ -6633,7 +6633,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le balisage n’est pas installé.\nCondition envisagée : Les panneaux sont en place.\nConséquence à exprimer : Les coureurs (suivre) facilement le parcours.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les panneaux étaient en place, les coureurs suivraient facilement le parcours."
         ],
@@ -6665,7 +6665,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le musée est fermé pour l’inventaire.\nCondition envisagée : Le musée accueille les groupes.\nConséquence à exprimer : Notre classe (visiter) l’exposition mercredi.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le musée accueillait les groupes, notre classe visiterait l’exposition mercredi."
         ],
@@ -6697,7 +6697,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le micro de la salle ne fonctionne plus.\nCondition envisagée : Le micro fonctionne.\nConséquence à exprimer : Le public (entendre) mieux les questions.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le micro fonctionnait, le public entendrait mieux les questions."
         ],
@@ -6729,7 +6729,7 @@
         "kind": "production",
         "prompt": "Fait réel : Vous n’avez pas de copie de votre dossier.\nCondition envisagée : Vous avez une copie.\nConséquence à exprimer : Vous (pouvoir) la remettre au guichet.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si vous aviez une copie, vous pourriez la remettre au guichet."
         ],
@@ -6761,7 +6761,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a pas assez d’eau pour les cultures cette semaine.\nCondition envisagée : Il y a assez d’eau.\nConséquence à exprimer : Les maraîchers (arroser) le champ chaque matin.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "S’il y avait assez d’eau, les maraîchers arroseraient le champ chaque matin."
         ],
@@ -6793,7 +6793,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les gardes n’ont pas dégagé l’entrée.\nCondition envisagée : Les gardes dégagent l’entrée.\nConséquence à exprimer : Les visiteurs (venir) par l’entrée principale.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les gardes dégageaient l’entrée, les visiteurs viendraient par l’entrée principale."
         ],
@@ -6825,7 +6825,7 @@
         "kind": "production",
         "prompt": "Fait réel : La pluie a mouillé mes vêtements et je n’ai rien pour me changer.\nCondition envisagée : J’ai des vêtements secs.\nConséquence à exprimer : Je (se changer) avant le trajet.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si j’avais des vêtements secs, je me changerais avant le trajet."
         ],
@@ -6857,7 +6857,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le club n’a pas les moyens de louer un car.\nCondition envisagée : Le club obtient une aide.\nConséquence à exprimer : L’équipe (louer) un car pour le déplacement.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le club obtenait une aide, l’équipe louerait un car pour le déplacement."
         ],
@@ -6889,7 +6889,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le four de la cantine est hors service.\nCondition envisagée : Le four chauffe à nouveau.\nConséquence à exprimer : Le personnel (cuire) du pain pour midi.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le four chauffait à nouveau, le personnel cuirait du pain pour midi."
         ],
@@ -6921,7 +6921,7 @@
         "kind": "production",
         "prompt": "Fait réel : Ma voisine déménage aujourd’hui et je n’ai pas de temps libre.\nCondition envisagée : J’ai du temps cet après-midi.\nConséquence à exprimer : J’ (aider) ma voisine à porter ses cartons.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si j’avais du temps cet après-midi, j’aiderais ma voisine à porter ses cartons."
         ],
@@ -6953,7 +6953,7 @@
         "kind": "production",
         "prompt": "Fait réel : La gravure n’est pas terminée.\nCondition envisagée : La gravure est prête.\nConséquence à exprimer : Nous (remettre) la médaille pendant la fête.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la gravure était prête, nous remettrions la médaille pendant la fête."
         ],
@@ -6985,7 +6985,7 @@
         "kind": "production",
         "prompt": "Fait réel : La régie n’a pas remplacé le projecteur.\nCondition envisagée : Le projecteur est remplacé.\nConséquence à exprimer : Le public (voir) les photos depuis le fond.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le projecteur était remplacé, le public verrait les photos depuis le fond."
         ],
@@ -7017,7 +7017,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a plus de piles au dépôt.\nCondition envisagée : Les piles arrivent.\nConséquence à exprimer : Vous (pouvoir) tester le robot.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les piles arrivaient, vous pourriez tester le robot."
         ],
@@ -7049,7 +7049,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’arbre tombé bloque toujours le sentier.\nCondition envisagée : Le sentier est dégagé.\nConséquence à exprimer : Les promeneurs (pouvoir) longer la rivière.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le sentier était dégagé, les promeneurs pourraient longer la rivière."
         ],
@@ -7081,7 +7081,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les lampes du stade sont en panne.\nCondition envisagée : Les lampes se rallument.\nConséquence à exprimer : Le match (continuer) jusqu’à la fin.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les lampes se rallumaient, le match continuerait jusqu’à la fin."
         ],
@@ -7113,7 +7113,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’automate n’accepte plus les cartes.\nCondition envisagée : L’automate accepte ma carte.\nConséquence à exprimer : J’ (acheter) mon billet ici.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si l’automate acceptait ma carte, j’achèterais mon billet ici."
         ],
@@ -7145,7 +7145,7 @@
         "kind": "production",
         "prompt": "Fait réel : La maison de quartier ne dispose pas de tables pliantes.\nCondition envisagée : La maison de quartier a des tables pliantes.\nConséquence à exprimer : Nous (organiser) une brocante dans la cour.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la maison de quartier avait des tables pliantes, nous organiserions une brocante dans la cour."
         ],
@@ -7177,7 +7177,7 @@
         "kind": "production",
         "prompt": "Fait réel : Mehdi ne connaît pas l’adresse de son stage.\nCondition envisagée : Mehdi reçoit l’adresse.\nConséquence à exprimer : Il (chercher) l’itinéraire à pied.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si Mehdi recevait l’adresse, il chercherait l’itinéraire à pied."
         ],
@@ -7209,7 +7209,7 @@
         "kind": "production",
         "prompt": "Fait réel : On n’a pas encore affiché les nouvelles dates.\nCondition envisagée : Les dates sont affichées.\nConséquence à exprimer : Les habitants (pouvoir) choisir leur jour de visite.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les dates étaient affichées, les habitants pourraient choisir leur jour de visite."
         ],
@@ -7241,7 +7241,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le canot ne peut pas quitter le port par grand vent.\nCondition envisagée : Le vent tombe.\nConséquence à exprimer : Le canot (quitter) le port.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le vent tombait, le canot quitterait le port."
         ],
@@ -7273,7 +7273,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le rez-de-chaussée n’a pas de rampe d’accès.\nCondition envisagée : Une rampe est installée.\nConséquence à exprimer : Les visiteurs en fauteuil (emprunter) cette entrée.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si une rampe était installée, les visiteurs en fauteuil emprunteraient cette entrée."
         ],
@@ -7305,7 +7305,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le camion ne peut pas passer dans la rue barrée.\nCondition envisagée : La rue est dégagée.\nConséquence à exprimer : Le camion (déposer) les caisses devant le dépôt.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la rue était dégagée, le camion déposerait les caisses devant le dépôt."
         ],
@@ -7337,7 +7337,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a pas d’eau chaude au vestiaire.\nCondition envisagée : L’eau chaude revient.\nConséquence à exprimer : Les joueurs (se doucher) après le match.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si l’eau chaude revenait, les joueurs se doucheraient après le match."
         ],
@@ -7369,7 +7369,7 @@
         "kind": "production",
         "prompt": "Fait réel : La commande à distance ne fonctionne plus.\nCondition envisagée : La commande fonctionne.\nConséquence à exprimer : Le régisseur (lever) le rideau à temps.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la commande fonctionnait, le régisseur lèverait le rideau à temps."
         ],
@@ -7401,7 +7401,7 @@
         "kind": "production",
         "prompt": "Fait réel : La bibliothèque a fermé plus tôt aujourd’hui.\nCondition envisagée : La bibliothèque reste ouverte.\nConséquence à exprimer : Je (rendre) les livres avant de rentrer.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la bibliothèque restait ouverte, je rendrais les livres avant de rentrer."
         ],
@@ -7433,7 +7433,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le billet est trop cher pour notre groupe.\nCondition envisagée : Le prix baisse.\nConséquence à exprimer : Nous (prendre) le bateau du soir.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le prix baissait, nous prendrions le bateau du soir."
         ],
@@ -7465,7 +7465,7 @@
         "kind": "production",
         "prompt": "Fait réel : La ville interdit encore le passage sur le pont.\nCondition envisagée : La ville autorise le passage.\nConséquence à exprimer : Les cyclistes (rouler) par le pont.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la ville autorisait le passage, les cyclistes rouleraient par le pont."
         ],
@@ -7497,7 +7497,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le club n’a reçu aucune subvention cette année.\nCondition envisagée : Le club reçoit la subvention.\nConséquence à exprimer : Il (acheter) des lampes pour le terrain.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le club recevait la subvention, il achèterait des lampes pour le terrain."
         ],
@@ -7529,7 +7529,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les trois musiciennes ne sont pas libres samedi.\nCondition envisagée : Les trois musiciennes sont libres samedi.\nConséquence à exprimer : Elles (jouer) pour la fête du quartier.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si les trois musiciennes étaient libres samedi, elles joueraient pour la fête du quartier."
         ],
@@ -7561,7 +7561,7 @@
         "kind": "production",
         "prompt": "Fait réel : La bibliothèque n’a pas de bac de retour à l’extérieur.\nCondition envisagée : La bibliothèque installe un bac de retour.\nConséquence à exprimer : Les lecteurs (déposer) leurs livres après la fermeture.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la bibliothèque installait un bac de retour, les lecteurs déposeraient leurs livres après la fermeture."
         ],
@@ -7593,7 +7593,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le prix de l’électricité ne baisse pas cette année.\nCondition envisagée : Le prix de l’électricité baisse.\nConséquence à exprimer : Nous (dépenser) moins pour chauffer la salle.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le prix de l’électricité baissait, nous dépenserions moins pour chauffer la salle."
         ],
@@ -7625,7 +7625,7 @@
         "kind": "production",
         "prompt": "Fait réel : La piste est trop étroite pour deux groupes.\nCondition envisagée : La piste est élargie.\nConséquence à exprimer : Les deux groupes (s’entraîner) en même temps.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si la piste était élargie, les deux groupes s’entraîneraient en même temps."
         ],
@@ -7657,7 +7657,7 @@
         "kind": "production",
         "prompt": "Fait réel : Tu n’as pas retrouvé la télécommande.\nCondition envisagée : Tu retrouves la télécommande.\nConséquence à exprimer : Tu (allumer) le projecteur depuis le fond de la salle.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si tu retrouvais la télécommande, tu allumerais le projecteur depuis le fond de la salle."
         ],
@@ -7689,7 +7689,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il ne reste aucune toile en réserve.\nCondition envisagée : Il reste assez de toiles.\nConséquence à exprimer : Les deux groupes (peindre) le même après-midi.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "S’il restait assez de toiles, les deux groupes peindraient le même après-midi."
         ],
@@ -7721,7 +7721,7 @@
         "kind": "production",
         "prompt": "Fait réel : Pour le moment, le film n’a pas de sous-titres.\nCondition envisagée : Le film est sous-titré.\nConséquence à exprimer : Le public (comprendre) mieux les dialogues.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si le film était sous-titré, le public comprendrait mieux les dialogues."
         ],
@@ -7753,7 +7753,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je ne peux pas terminer mon travail avant midi.\nCondition envisagée : Je termine mon travail avant midi.\nConséquence à exprimer : Je (venir) pour la visite de treize heures.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si je terminais mon travail avant midi, je viendrais pour la visite de treize heures."
         ],
@@ -7785,7 +7785,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’atelier ne possède pas de bacs solides pour le verre.\nCondition envisagée : L’atelier possède des bacs solides.\nConséquence à exprimer : L’équipe (pouvoir) trier le verre sur place.",
         "mode": "written",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade.",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade.",
         "answers": [
           "Si l’atelier possédait des bacs solides, l’équipe pourrait trier le verre sur place."
         ],
@@ -7822,7 +7822,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Présentez votre réponse et répondez à la relance."
+      "open-oral": "Présentez votre réponse. Répondez à la question suivante."
     },
     "review": {
       "reviewer": "Codex — revue linguistique et fonctionnelle",
@@ -7842,7 +7842,7 @@
         "kind": "production",
         "prompt": "Fait réel : La digue est fermée aujourd’hui.\nCondition envisagée : La digue est ouverte.\nConséquence à exprimer : Les visiteurs (passer) par le chemin du lac.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel chemin faut-il prendre aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel chemin faut-il prendre aujourd’hui ? »",
         "answers": [
           "Si la digue était ouverte, les visiteurs passeraient par le chemin du lac.\nRéponse possible à la relance : Un autre chemin, puisque la digue est fermée."
         ],
@@ -7874,7 +7874,7 @@
         "kind": "production",
         "prompt": "Fait réel : Nous n’avons pas de réservation pour ce soir.\nCondition envisagée : Nous avons une réservation.\nConséquence à exprimer : Nous (entrer) à l’entrée.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que manque-t-il ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que manque-t-il ? »",
         "answers": [
           "Si nous avions une réservation, nous entrerions à l’entrée.\nRéponse possible à la relance : Une réservation."
         ],
@@ -7906,7 +7906,7 @@
         "kind": "production",
         "prompt": "Fait réel : Ton vélo est en réparation jusqu’à lundi.\nCondition envisagée : Ton vélo est prêt.\nConséquence à exprimer : Tu (pouvoir) nous rejoindre à vélo.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Comment peux-tu venir aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Comment peux-tu venir aujourd’hui ? »",
         "answers": [
           "Si ton vélo était prêt, tu pourrais nous rejoindre à vélo.\nRéponse possible à la relance : Je peux venir en bus."
         ],
@@ -7938,7 +7938,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le col est fermé ce matin.\nCondition envisagée : Le col ouvre.\nConséquence à exprimer : Le car (passer) par la montagne.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Le car peut-il prendre le col aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Le car peut-il prendre le col aujourd’hui ? »",
         "answers": [
           "Si le col ouvrait, le car passerait par la montagne.\nRéponse possible à la relance : Non, il doit prendre un autre itinéraire."
         ],
@@ -7970,7 +7970,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le téléphone n’a pas de réseau dans ce tunnel.\nCondition envisagée : Le téléphone capte le réseau.\nConséquence à exprimer : Nous (joindre) le gardien.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que faire pour joindre le gardien ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que faire pour joindre le gardien ? »",
         "answers": [
           "Si le téléphone captait le réseau, nous joindrions le gardien.\nRéponse possible à la relance : Sortir du tunnel et réessayer."
         ],
@@ -8002,7 +8002,7 @@
         "kind": "production",
         "prompt": "Fait réel : La stagiaire ne possède pas encore le badge du laboratoire.\nCondition envisagée : Elle reçoit son badge.\nConséquence à exprimer : La stagiaire (entrer) dans le laboratoire.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quelle chose manque à la stagiaire ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quelle chose manque à la stagiaire ? »",
         "answers": [
           "Si elle recevait son badge, la stagiaire entrerait dans le laboratoire.\nRéponse possible à la relance : Le badge."
         ],
@@ -8034,7 +8034,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le bus direct ne circule pas ce soir.\nCondition envisagée : Le bus direct circule.\nConséquence à exprimer : J’ (arriver) au théâtre avant vingt heures.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi l’arrivée est-elle plus difficile ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi l’arrivée est-elle plus difficile ? »",
         "answers": [
           "Si le bus direct circulait, j’arriverais au théâtre avant vingt heures.\nRéponse possible à la relance : Le bus direct ne circule pas."
         ],
@@ -8066,7 +8066,7 @@
         "kind": "production",
         "prompt": "Fait réel : La cour est inondée.\nCondition envisagée : La cour sèche.\nConséquence à exprimer : Les élèves y (jouer) pendant la pause.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Où peuvent-ils jouer maintenant ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Où peuvent-ils jouer maintenant ? »",
         "answers": [
           "Si la cour séchait, les élèves y joueraient pendant la pause.\nRéponse possible à la relance : Dans un autre espace, par exemple sous le préau."
         ],
@@ -8098,7 +8098,7 @@
         "kind": "production",
         "prompt": "Fait réel : Vous avez perdu la clé du casier.\nCondition envisagée : Vous retrouvez la clé.\nConséquence à exprimer : Vous (ouvrir) le casier.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que manque-t-il pour l’ouvrir ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que manque-t-il pour l’ouvrir ? »",
         "answers": [
           "Si vous retrouviez la clé, vous ouvririez le casier.\nRéponse possible à la relance : La clé du casier."
         ],
@@ -8130,7 +8130,7 @@
         "kind": "production",
         "prompt": "Fait réel : La petite salle n’a plus de places.\nCondition envisagée : La petite salle libère deux places.\nConséquence à exprimer : Mes cousins (assister) au spectacle.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi mes cousins ne peuvent-ils pas y aller ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi mes cousins ne peuvent-ils pas y aller ? »",
         "answers": [
           "Si la petite salle libérait deux places, mes cousins assisteraient au spectacle.\nRéponse possible à la relance : Il n’y a plus de places."
         ],
@@ -8162,7 +8162,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le guichet est fermé pendant les travaux.\nCondition envisagée : Le guichet rouvre.\nConséquence à exprimer : Nadia (retirer) son colis sur place.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que peut-elle vérifier ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que peut-elle vérifier ? »",
         "answers": [
           "Si le guichet rouvrait, Nadia retirerait son colis sur place.\nRéponse possible à la relance : Le lieu où retirer son colis pendant les travaux."
         ],
@@ -8194,7 +8194,7 @@
         "kind": "production",
         "prompt": "Fait réel : La batterie du vélo est déchargée.\nCondition envisagée : La batterie tient jusqu’au bout.\nConséquence à exprimer : Jules (rentrer) sans s’arrêter à la borne.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi Jules devrait-il s’arrêter ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi Jules devrait-il s’arrêter ? »",
         "answers": [
           "Si la batterie tenait jusqu’au bout, Jules rentrerait sans s’arrêter à la borne.\nRéponse possible à la relance : Pour recharger la batterie."
         ],
@@ -8226,7 +8226,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’association n’a pas de local pour ce soir.\nCondition envisagée : L’association trouve une salle.\nConséquence à exprimer : Les membres (se réunir) sur place.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que doivent chercher les membres ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que doivent chercher les membres ? »",
         "answers": [
           "Si l’association trouvait une salle, les membres se réuniraient sur place.\nRéponse possible à la relance : Une salle."
         ],
@@ -8258,7 +8258,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les élèves n’ont pas reçu le nouveau lien.\nCondition envisagée : Les élèves reçoivent le lien.\nConséquence à exprimer : Ils (pouvoir) rejoindre le cours à distance.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que faut-il leur envoyer ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que faut-il leur envoyer ? »",
         "answers": [
           "Si les élèves recevaient le lien, ils pourraient rejoindre le cours à distance.\nRéponse possible à la relance : Le lien du cours."
         ],
@@ -8290,7 +8290,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il manque une pièce du chariot.\nCondition envisagée : Le magasin a la pièce.\nConséquence à exprimer : Vous (réparer) le chariot ce soir.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi la réparation est-elle bloquée ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi la réparation est-elle bloquée ? »",
         "answers": [
           "Si le magasin avait la pièce, vous répareriez le chariot ce soir.\nRéponse possible à la relance : Il manque une pièce."
         ],
@@ -8322,7 +8322,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je n’ai pas de bois sec pour l’atelier.\nCondition envisagée : Je trouve du bois sec.\nConséquence à exprimer : Je (fabriquer) une boîte pour les outils.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel matériau est nécessaire ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel matériau est nécessaire ? »",
         "answers": [
           "Si je trouvais du bois sec, je fabriquerais une boîte pour les outils.\nRéponse possible à la relance : Du bois sec."
         ],
@@ -8354,7 +8354,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le chronomètre affiche une erreur.\nCondition envisagée : Le chronomètre fonctionne.\nConséquence à exprimer : L’arbitre (chronométrer) chaque tour.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi l’arbitre doit-il chercher un autre appareil ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi l’arbitre doit-il chercher un autre appareil ? »",
         "answers": [
           "Si le chronomètre fonctionnait, l’arbitre chronométrerait chaque tour.\nRéponse possible à la relance : Le chronomètre actuel ne fonctionne pas."
         ],
@@ -8386,7 +8386,7 @@
         "kind": "production",
         "prompt": "Fait réel : La rédaction ne dispose pas d’une deuxième source.\nCondition envisagée : La rédaction dispose d’une deuxième source.\nConséquence à exprimer : Elle (vérifier) le fait auprès des deux personnes.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Combien de sources sont nécessaires ici ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Combien de sources sont nécessaires ici ? »",
         "answers": [
           "Si la rédaction disposait d’une deuxième source, elle vérifierait le fait auprès des deux personnes.\nRéponse possible à la relance : Deux sources."
         ],
@@ -8418,7 +8418,7 @@
         "kind": "production",
         "prompt": "Fait réel : La commune n’a pas autorisé les stands sur la place.\nCondition envisagée : La commune autorise les stands.\nConséquence à exprimer : Les commerçants (s’installer) sur la place.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel document attendent-ils ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel document attendent-ils ? »",
         "answers": [
           "Si la commune autorisait les stands, les commerçants s’installeraient sur la place.\nRéponse possible à la relance : L’autorisation de la commune."
         ],
@@ -8450,7 +8450,7 @@
         "kind": "production",
         "prompt": "Fait réel : La porte du garage est bloquée.\nCondition envisagée : La porte s’ouvre.\nConséquence à exprimer : La voisine (garer) sa voiture dans le garage.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que doit-elle faire aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que doit-elle faire aujourd’hui ? »",
         "answers": [
           "Si la porte s’ouvrait, la voisine garerait sa voiture dans le garage.\nRéponse possible à la relance : Se garer ailleurs."
         ],
@@ -8482,7 +8482,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le tram ne dessert pas ce quartier le dimanche.\nCondition envisagée : Le tram dessert ce quartier.\nConséquence à exprimer : Vous (venir) au marché en tram.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel autre moyen de transport pouvez-vous prendre ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel autre moyen de transport pouvez-vous prendre ? »",
         "answers": [
           "Si le tram desservait ce quartier, vous viendriez au marché en tram.\nRéponse possible à la relance : Le bus, par exemple."
         ],
@@ -8514,7 +8514,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il pleut et la pelouse est trempée.\nCondition envisagée : Il ne pleut pas.\nConséquence à exprimer : Le club (organiser) le tournoi dehors.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Où peut-on organiser le tournoi autrement ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Où peut-on organiser le tournoi autrement ? »",
         "answers": [
           "S’il ne pleuvait pas, le club organiserait le tournoi dehors.\nRéponse possible à la relance : Dans une salle."
         ],
@@ -8546,7 +8546,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je n’ai pas de preuve de paiement.\nCondition envisagée : Je retrouve le reçu.\nConséquence à exprimer : Je (pouvoir) montrer mon paiement.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel document faut-il retrouver ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel document faut-il retrouver ? »",
         "answers": [
           "Si je retrouvais le reçu, je pourrais montrer mon paiement.\nRéponse possible à la relance : Le reçu."
         ],
@@ -8578,7 +8578,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le balisage n’est pas installé.\nCondition envisagée : Les panneaux sont en place.\nConséquence à exprimer : Les coureurs (suivre) facilement le parcours.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi peuvent-ils se tromper aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi peuvent-ils se tromper aujourd’hui ? »",
         "answers": [
           "Si les panneaux étaient en place, les coureurs suivraient facilement le parcours.\nRéponse possible à la relance : Les panneaux ne sont pas installés."
         ],
@@ -8610,7 +8610,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le musée est fermé pour l’inventaire.\nCondition envisagée : Le musée accueille les groupes.\nConséquence à exprimer : Notre classe (visiter) l’exposition mercredi.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pour quelle raison le musée est-il fermé ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pour quelle raison le musée est-il fermé ? »",
         "answers": [
           "Si le musée accueillait les groupes, notre classe visiterait l’exposition mercredi.\nRéponse possible à la relance : Il fait son inventaire."
         ],
@@ -8642,7 +8642,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le micro de la salle ne fonctionne plus.\nCondition envisagée : Le micro fonctionne.\nConséquence à exprimer : Le public (entendre) mieux les questions.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel problème rencontre le public ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel problème rencontre le public ? »",
         "answers": [
           "Si le micro fonctionnait, le public entendrait mieux les questions.\nRéponse possible à la relance : Il entend mal les questions."
         ],
@@ -8674,7 +8674,7 @@
         "kind": "production",
         "prompt": "Fait réel : Vous n’avez pas de copie de votre dossier.\nCondition envisagée : Vous avez une copie.\nConséquence à exprimer : Vous (pouvoir) la remettre au guichet.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel document pouvez-vous demander ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel document pouvez-vous demander ? »",
         "answers": [
           "Si vous aviez une copie, vous pourriez la remettre au guichet.\nRéponse possible à la relance : Une copie du dossier."
         ],
@@ -8706,7 +8706,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a pas assez d’eau pour les cultures cette semaine.\nCondition envisagée : Il y a assez d’eau.\nConséquence à exprimer : Les maraîchers (arroser) le champ chaque matin.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quelle ressource manque ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quelle ressource manque ? »",
         "answers": [
           "S’il y avait assez d’eau, les maraîchers arroseraient le champ chaque matin.\nRéponse possible à la relance : L’eau."
         ],
@@ -8738,7 +8738,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les gardes n’ont pas dégagé l’entrée.\nCondition envisagée : Les gardes dégagent l’entrée.\nConséquence à exprimer : Les visiteurs (venir) par l’entrée principale.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Par où peut-on faire entrer les visiteurs aujourd’hui ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Par où peut-on faire entrer les visiteurs aujourd’hui ? »",
         "answers": [
           "Si les gardes dégageaient l’entrée, les visiteurs viendraient par l’entrée principale.\nRéponse possible à la relance : Par une autre entrée."
         ],
@@ -8770,7 +8770,7 @@
         "kind": "production",
         "prompt": "Fait réel : La pluie a mouillé mes vêtements et je n’ai rien pour me changer.\nCondition envisagée : J’ai des vêtements secs.\nConséquence à exprimer : Je (se changer) avant le trajet.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que pourrais-tu emprunter ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que pourrais-tu emprunter ? »",
         "answers": [
           "Si j’avais des vêtements secs, je me changerais avant le trajet.\nRéponse possible à la relance : Des vêtements secs."
         ],
@@ -8802,7 +8802,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le club n’a pas les moyens de louer un car.\nCondition envisagée : Le club obtient une aide.\nConséquence à exprimer : L’équipe (louer) un car pour le déplacement.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui empêche la location ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui empêche la location ? »",
         "answers": [
           "Si le club obtenait une aide, l’équipe louerait un car pour le déplacement.\nRéponse possible à la relance : Le budget du club."
         ],
@@ -8834,7 +8834,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le four de la cantine est hors service.\nCondition envisagée : Le four chauffe à nouveau.\nConséquence à exprimer : Le personnel (cuire) du pain pour midi.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui est en panne ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui est en panne ? »",
         "answers": [
           "Si le four chauffait à nouveau, le personnel cuirait du pain pour midi.\nRéponse possible à la relance : Le four."
         ],
@@ -8866,7 +8866,7 @@
         "kind": "production",
         "prompt": "Fait réel : Ma voisine déménage aujourd’hui et je n’ai pas de temps libre.\nCondition envisagée : J’ai du temps cet après-midi.\nConséquence à exprimer : J’ (aider) ma voisine à porter ses cartons.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quand pourrais-tu lui proposer une autre aide ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quand pourrais-tu lui proposer une autre aide ? »",
         "answers": [
           "Si j’avais du temps cet après-midi, j’aiderais ma voisine à porter ses cartons.\nRéponse possible à la relance : Ce week-end, par exemple."
         ],
@@ -8898,7 +8898,7 @@
         "kind": "production",
         "prompt": "Fait réel : La gravure n’est pas terminée.\nCondition envisagée : La gravure est prête.\nConséquence à exprimer : Nous (remettre) la médaille pendant la fête.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi la médaille ne peut-elle pas être remise ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi la médaille ne peut-elle pas être remise ? »",
         "answers": [
           "Si la gravure était prête, nous remettrions la médaille pendant la fête.\nRéponse possible à la relance : La gravure n’est pas encore prête."
         ],
@@ -8930,7 +8930,7 @@
         "kind": "production",
         "prompt": "Fait réel : La régie n’a pas remplacé le projecteur.\nCondition envisagée : Le projecteur est remplacé.\nConséquence à exprimer : Le public (voir) les photos depuis le fond.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui manque pour bien voir les photos ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui manque pour bien voir les photos ? »",
         "answers": [
           "Si le projecteur était remplacé, le public verrait les photos depuis le fond.\nRéponse possible à la relance : Un projecteur qui fonctionne."
         ],
@@ -8962,7 +8962,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a plus de piles au dépôt.\nCondition envisagée : Les piles arrivent.\nConséquence à exprimer : Vous (pouvoir) tester le robot.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « De quoi avez-vous besoin pour le test ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « De quoi avez-vous besoin pour le test ? »",
         "answers": [
           "Si les piles arrivaient, vous pourriez tester le robot.\nRéponse possible à la relance : De piles."
         ],
@@ -8994,7 +8994,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’arbre tombé bloque toujours le sentier.\nCondition envisagée : Le sentier est dégagé.\nConséquence à exprimer : Les promeneurs (pouvoir) longer la rivière.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel obstacle bloque le trajet ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel obstacle bloque le trajet ? »",
         "answers": [
           "Si le sentier était dégagé, les promeneurs pourraient longer la rivière.\nRéponse possible à la relance : Un arbre tombé."
         ],
@@ -9026,7 +9026,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les lampes du stade sont en panne.\nCondition envisagée : Les lampes se rallument.\nConséquence à exprimer : Le match (continuer) jusqu’à la fin.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui manque pour poursuivre le match ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui manque pour poursuivre le match ? »",
         "answers": [
           "Si les lampes se rallumaient, le match continuerait jusqu’à la fin.\nRéponse possible à la relance : Un éclairage suffisant."
         ],
@@ -9058,7 +9058,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’automate n’accepte plus les cartes.\nCondition envisagée : L’automate accepte ma carte.\nConséquence à exprimer : J’ (acheter) mon billet ici.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Où peux-tu acheter ton billet autrement ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Où peux-tu acheter ton billet autrement ? »",
         "answers": [
           "Si l’automate acceptait ma carte, j’achèterais mon billet ici.\nRéponse possible à la relance : Au guichet."
         ],
@@ -9090,7 +9090,7 @@
         "kind": "production",
         "prompt": "Fait réel : La maison de quartier ne dispose pas de tables pliantes.\nCondition envisagée : La maison de quartier a des tables pliantes.\nConséquence à exprimer : Nous (organiser) une brocante dans la cour.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel matériel manque ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel matériel manque ? »",
         "answers": [
           "Si la maison de quartier avait des tables pliantes, nous organiserions une brocante dans la cour.\nRéponse possible à la relance : Des tables pliantes."
         ],
@@ -9122,7 +9122,7 @@
         "kind": "production",
         "prompt": "Fait réel : Mehdi ne connaît pas l’adresse de son stage.\nCondition envisagée : Mehdi reçoit l’adresse.\nConséquence à exprimer : Il (chercher) l’itinéraire à pied.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quelle information doit-il demander ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quelle information doit-il demander ? »",
         "answers": [
           "Si Mehdi recevait l’adresse, il chercherait l’itinéraire à pied.\nRéponse possible à la relance : L’adresse du stage."
         ],
@@ -9154,7 +9154,7 @@
         "kind": "production",
         "prompt": "Fait réel : On n’a pas encore affiché les nouvelles dates.\nCondition envisagée : Les dates sont affichées.\nConséquence à exprimer : Les habitants (pouvoir) choisir leur jour de visite.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel renseignement est encore attendu ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel renseignement est encore attendu ? »",
         "answers": [
           "Si les dates étaient affichées, les habitants pourraient choisir leur jour de visite.\nRéponse possible à la relance : Les dates de visite."
         ],
@@ -9186,7 +9186,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le canot ne peut pas quitter le port par grand vent.\nCondition envisagée : Le vent tombe.\nConséquence à exprimer : Le canot (quitter) le port.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui empêche le départ ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui empêche le départ ? »",
         "answers": [
           "Si le vent tombait, le canot quitterait le port.\nRéponse possible à la relance : Le vent."
         ],
@@ -9218,7 +9218,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le rez-de-chaussée n’a pas de rampe d’accès.\nCondition envisagée : Une rampe est installée.\nConséquence à exprimer : Les visiteurs en fauteuil (emprunter) cette entrée.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel aménagement manque ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel aménagement manque ? »",
         "answers": [
           "Si une rampe était installée, les visiteurs en fauteuil emprunteraient cette entrée.\nRéponse possible à la relance : Une rampe."
         ],
@@ -9250,7 +9250,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le camion ne peut pas passer dans la rue barrée.\nCondition envisagée : La rue est dégagée.\nConséquence à exprimer : Le camion (déposer) les caisses devant le dépôt.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui empêche la livraison devant le dépôt ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui empêche la livraison devant le dépôt ? »",
         "answers": [
           "Si la rue était dégagée, le camion déposerait les caisses devant le dépôt.\nRéponse possible à la relance : La rue est barrée."
         ],
@@ -9282,7 +9282,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il n’y a pas d’eau chaude au vestiaire.\nCondition envisagée : L’eau chaude revient.\nConséquence à exprimer : Les joueurs (se doucher) après le match.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui manque au vestiaire ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui manque au vestiaire ? »",
         "answers": [
           "Si l’eau chaude revenait, les joueurs se doucheraient après le match.\nRéponse possible à la relance : L’eau chaude."
         ],
@@ -9314,7 +9314,7 @@
         "kind": "production",
         "prompt": "Fait réel : La commande à distance ne fonctionne plus.\nCondition envisagée : La commande fonctionne.\nConséquence à exprimer : Le régisseur (lever) le rideau à temps.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel objet pose problème ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel objet pose problème ? »",
         "answers": [
           "Si la commande fonctionnait, le régisseur lèverait le rideau à temps.\nRéponse possible à la relance : La commande à distance."
         ],
@@ -9346,7 +9346,7 @@
         "kind": "production",
         "prompt": "Fait réel : La bibliothèque a fermé plus tôt aujourd’hui.\nCondition envisagée : La bibliothèque reste ouverte.\nConséquence à exprimer : Je (rendre) les livres avant de rentrer.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel service faut-il utiliser si la porte est fermée ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel service faut-il utiliser si la porte est fermée ? »",
         "answers": [
           "Si la bibliothèque restait ouverte, je rendrais les livres avant de rentrer.\nRéponse possible à la relance : La boîte de retour, si elle est accessible."
         ],
@@ -9378,7 +9378,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le billet est trop cher pour notre groupe.\nCondition envisagée : Le prix baisse.\nConséquence à exprimer : Nous (prendre) le bateau du soir.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi le groupe ne réserve-t-il pas ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi le groupe ne réserve-t-il pas ? »",
         "answers": [
           "Si le prix baissait, nous prendrions le bateau du soir.\nRéponse possible à la relance : Le billet dépasse son budget."
         ],
@@ -9410,7 +9410,7 @@
         "kind": "production",
         "prompt": "Fait réel : La ville interdit encore le passage sur le pont.\nCondition envisagée : La ville autorise le passage.\nConséquence à exprimer : Les cyclistes (rouler) par le pont.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi les cyclistes font-ils un détour ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi les cyclistes font-ils un détour ? »",
         "answers": [
           "Si la ville autorisait le passage, les cyclistes rouleraient par le pont.\nRéponse possible à la relance : Le passage est interdit."
         ],
@@ -9442,7 +9442,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le club n’a reçu aucune subvention cette année.\nCondition envisagée : Le club reçoit la subvention.\nConséquence à exprimer : Il (acheter) des lampes pour le terrain.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que faut-il attendre ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que faut-il attendre ? »",
         "answers": [
           "Si le club recevait la subvention, il achèterait des lampes pour le terrain.\nRéponse possible à la relance : La décision sur la subvention."
         ],
@@ -9474,7 +9474,7 @@
         "kind": "production",
         "prompt": "Fait réel : Les trois musiciennes ne sont pas libres samedi.\nCondition envisagée : Les trois musiciennes sont libres samedi.\nConséquence à exprimer : Elles (jouer) pour la fête du quartier.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi ne jouent-elles pas samedi ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi ne jouent-elles pas samedi ? »",
         "answers": [
           "Si les trois musiciennes étaient libres samedi, elles joueraient pour la fête du quartier.\nRéponse possible à la relance : Elles ne sont pas libres."
         ],
@@ -9506,7 +9506,7 @@
         "kind": "production",
         "prompt": "Fait réel : La bibliothèque n’a pas de bac de retour à l’extérieur.\nCondition envisagée : La bibliothèque installe un bac de retour.\nConséquence à exprimer : Les lecteurs (déposer) leurs livres après la fermeture.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quelle installation manque ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quelle installation manque ? »",
         "answers": [
           "Si la bibliothèque installait un bac de retour, les lecteurs déposeraient leurs livres après la fermeture.\nRéponse possible à la relance : Un bac de retour extérieur."
         ],
@@ -9538,7 +9538,7 @@
         "kind": "production",
         "prompt": "Fait réel : Le prix de l’électricité ne baisse pas cette année.\nCondition envisagée : Le prix de l’électricité baisse.\nConséquence à exprimer : Nous (dépenser) moins pour chauffer la salle.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi ne prévoyez-vous pas d’économie ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi ne prévoyez-vous pas d’économie ? »",
         "answers": [
           "Si le prix de l’électricité baissait, nous dépenserions moins pour chauffer la salle.\nRéponse possible à la relance : Le prix ne baisse pas."
         ],
@@ -9570,7 +9570,7 @@
         "kind": "production",
         "prompt": "Fait réel : La piste est trop étroite pour deux groupes.\nCondition envisagée : La piste est élargie.\nConséquence à exprimer : Les deux groupes (s’entraîner) en même temps.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Quel est l’obstacle actuel ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Quel est l’obstacle actuel ? »",
         "answers": [
           "Si la piste était élargie, les deux groupes s’entraîneraient en même temps.\nRéponse possible à la relance : La piste est trop étroite."
         ],
@@ -9602,7 +9602,7 @@
         "kind": "production",
         "prompt": "Fait réel : Tu n’as pas retrouvé la télécommande.\nCondition envisagée : Tu retrouves la télécommande.\nConséquence à exprimer : Tu (allumer) le projecteur depuis le fond de la salle.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que cherches-tu ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que cherches-tu ? »",
         "answers": [
           "Si tu retrouvais la télécommande, tu allumerais le projecteur depuis le fond de la salle.\nRéponse possible à la relance : La télécommande."
         ],
@@ -9634,7 +9634,7 @@
         "kind": "production",
         "prompt": "Fait réel : Il ne reste aucune toile en réserve.\nCondition envisagée : Il reste assez de toiles.\nConséquence à exprimer : Les deux groupes (peindre) le même après-midi.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui manque ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui manque ? »",
         "answers": [
           "S’il restait assez de toiles, les deux groupes peindraient le même après-midi.\nRéponse possible à la relance : Des toiles."
         ],
@@ -9666,7 +9666,7 @@
         "kind": "production",
         "prompt": "Fait réel : Pour le moment, le film n’a pas de sous-titres.\nCondition envisagée : Le film est sous-titré.\nConséquence à exprimer : Le public (comprendre) mieux les dialogues.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Qu’est-ce qui rend le film difficile à suivre ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Qu’est-ce qui rend le film difficile à suivre ? »",
         "answers": [
           "Si le film était sous-titré, le public comprendrait mieux les dialogues.\nRéponse possible à la relance : L’absence de sous-titres."
         ],
@@ -9698,7 +9698,7 @@
         "kind": "production",
         "prompt": "Fait réel : Je ne peux pas terminer mon travail avant midi.\nCondition envisagée : Je termine mon travail avant midi.\nConséquence à exprimer : Je (venir) pour la visite de treize heures.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Pourquoi ne viens-tu pas ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Pourquoi ne viens-tu pas ? »",
         "answers": [
           "Si je terminais mon travail avant midi, je viendrais pour la visite de treize heures.\nRéponse possible à la relance : Je dois encore terminer mon travail."
         ],
@@ -9730,7 +9730,7 @@
         "kind": "production",
         "prompt": "Fait réel : L’atelier ne possède pas de bacs solides pour le verre.\nCondition envisagée : L’atelier possède des bacs solides.\nConséquence à exprimer : L’équipe (pouvoir) trier le verre sur place.",
         "mode": "oral",
-        "task": "Imaginez la conséquence de cette condition contraire aux faits. Employez si + imparfait et le conditionnel présent. Présentez cette situation à un camarade. Relance : « Que faudrait-il acheter ? »",
+        "task": "Imaginez ce qui se passerait dans cette situation. Écrivez la condition avec si + imparfait. Écrivez la conséquence au conditionnel présent. Présentez cette situation à un camarade. Question suivante : « Que faudrait-il acheter ? »",
         "answers": [
           "Si l’atelier possédait des bacs solides, l’équipe pourrait trier le verre sur place.\nRéponse possible à la relance : Des bacs solides pour le verre."
         ],

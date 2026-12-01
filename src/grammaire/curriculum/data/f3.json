@@ -5973,7 +5973,7 @@
             "text": "Vous voulez un café ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Avec ou sans sucre ?"
         ],
@@ -6032,7 +6032,7 @@
             "text": "Tu viens au cinéma samedi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "On se retrouve à quelle heure ?"
         ],
@@ -6091,7 +6091,7 @@
             "text": "Tu participes à la sortie au parc ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Que vas-tu apporter ?"
         ],
@@ -6150,7 +6150,7 @@
             "text": "Vous voulez du jus de pomme ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Un grand ou un petit verre ?"
         ],
@@ -6209,7 +6209,7 @@
             "text": "Vous voulez de l’aide pour ce sac ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quel étage allez-vous ?"
         ],
@@ -6268,7 +6268,7 @@
             "text": "Vous venez dîner vendredi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Que pouvez-vous apporter ?"
         ],
@@ -6327,7 +6327,7 @@
             "text": "Tu joues aux cartes avec nous ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Tu connais les règles ?"
         ],
@@ -6386,7 +6386,7 @@
             "text": "Tu viens au marché avec moi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure partons-nous ?"
         ],
@@ -6445,7 +6445,7 @@
             "text": "Vous pouvez garder mon chat demain ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand puis-je vous apporter sa nourriture ?"
         ],
@@ -6504,7 +6504,7 @@
             "text": "On utilise le même livre ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle page devons-nous lire ?"
         ],
@@ -6563,7 +6563,7 @@
             "text": "Tu viens à l’atelier de dessin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure commence l’atelier ?"
         ],
@@ -6622,7 +6622,7 @@
             "text": "Je peux fermer la fenêtre ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi la fermons-nous ?"
         ],
@@ -6681,7 +6681,7 @@
             "text": "On fait une promenade à vélo dimanche ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où partons-nous ?"
         ],
@@ -6740,7 +6740,7 @@
             "text": "Vous voulez encore de la soupe ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous en voulez beaucoup ?"
         ],
@@ -6799,7 +6799,7 @@
             "text": "Tu viens au musée avec le groupe ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "As-tu déjà ton billet ?"
         ],
@@ -6858,7 +6858,7 @@
             "text": "Vous voulez cette place ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous avez mal à la jambe ?"
         ],
@@ -6917,7 +6917,7 @@
             "text": "Vous nous aidez à préparer le repas ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle partie pouvez-vous préparer ?"
         ],
@@ -6976,7 +6976,7 @@
             "text": "On va se promener au bord du lac ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure partons-nous ?"
         ],
@@ -7035,7 +7035,7 @@
             "text": "Vous participez à la réunion mardi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où avons-nous rendez-vous ?"
         ],
@@ -7094,7 +7094,7 @@
             "text": "On prépare cette recette ensemble ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quelle recette avons-nous choisie ?"
         ],
@@ -7153,7 +7153,7 @@
             "text": "Vous participez au nettoyage du jardin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Que pouvez-vous apporter ?"
         ],
@@ -7212,7 +7212,7 @@
             "text": "Tu veux que je te montre comment imprimer ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Combien de pages veux-tu imprimer ?"
         ],
@@ -7271,7 +7271,7 @@
             "text": "Tu viens sur la photo de groupe ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où veux-tu te placer ?"
         ],
@@ -7330,7 +7330,7 @@
             "text": "Tu joues au football avec nous ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où allons-nous jouer ?"
         ],
@@ -7389,7 +7389,7 @@
             "text": "Vous voulez visiter le quartier avec moi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel lieu voulez-vous découvrir ?"
         ],
@@ -7448,7 +7448,7 @@
             "text": "Vous voulez un café ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous préférez quelle boisson ?"
         ],
@@ -7507,7 +7507,7 @@
             "text": "Tu viens au cinéma samedi soir ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Tu es libre un autre jour ?"
         ],
@@ -7566,7 +7566,7 @@
             "text": "Tu participes à la sortie demain ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure est ton rendez-vous ?"
         ],
@@ -7625,9 +7625,9 @@
             "text": "Vous voulez une part de gâteau ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Vous souhaitez quelque chose à boire ?"
+          "Vous voulez quelque chose à boire ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7684,7 +7684,7 @@
             "text": "Vous pouvez porter cette caisse ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Qui pouvons-nous appeler ?"
         ],
@@ -7743,7 +7743,7 @@
             "text": "Vous venez au repas de vendredi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous êtes disponible samedi ?"
         ],
@@ -7802,7 +7802,7 @@
             "text": "Tu viens à la piscine aujourd’hui ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Que vas-tu faire aujourd’hui ?"
         ],
@@ -7861,7 +7861,7 @@
             "text": "Tu joues aux cartes avec nous ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure part ton train ?"
         ],
@@ -7920,7 +7920,7 @@
             "text": "Vous venez à vélo avec nous ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand récupérez-vous votre vélo ?"
         ],
@@ -7979,7 +7979,7 @@
             "text": "Tu viens au musée mardi matin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Tu es libre l’après-midi ?"
         ],
@@ -8038,7 +8038,7 @@
             "text": "Vous venez à l’atelier mercredi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Voulez-vous venir à une autre séance ?"
         ],
@@ -8097,7 +8097,7 @@
             "text": "Vous voulez prendre ma place ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous descendez où ?"
         ],
@@ -8156,7 +8156,7 @@
             "text": "Je peux ouvrir la fenêtre ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand pourrons-nous l’ouvrir ?"
         ],
@@ -8215,7 +8215,7 @@
             "text": "Vous voulez suivre la formation en juin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel mois vous convient ?"
         ],
@@ -8274,7 +8274,7 @@
             "text": "Vous voulez mon vélo pour aller au marché ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où allez-vous à pied ?"
         ],
@@ -8333,7 +8333,7 @@
             "text": "Vous pouvez aider samedi matin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quand êtes-vous disponible ?"
         ],
@@ -8392,7 +8392,7 @@
             "text": "Vous venez sur la photo de groupe ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Vous voulez rester avec nous ?"
         ],
@@ -8451,7 +8451,7 @@
             "text": "Tu viens danser maintenant ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Tu veux faire une pause ?"
         ],
@@ -8510,7 +8510,7 @@
             "text": "On cuisine ensemble ce soir ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où vas-tu ?"
         ],
@@ -8569,7 +8569,7 @@
             "text": "Tu viens au marché demain matin ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où as-tu rendez-vous ?"
         ],
@@ -8628,7 +8628,7 @@
             "text": "Vous pouvez garder mon chien ce week-end ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Connaissez-vous quelqu’un qui peut aider ?"
         ],
@@ -8687,7 +8687,7 @@
             "text": "Vous voulez venir en voiture avec moi ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où allez-vous à pied ?"
         ],
@@ -8746,7 +8746,7 @@
             "text": "Tu veux cette grande armoire ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi ne peux-tu pas la prendre ?"
         ],
@@ -8805,9 +8805,9 @@
             "text": "Vous pouvez venir à la réunion de 17 h ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Souhaitez-vous le compte rendu ?"
+          "Voulez-vous le compte rendu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -8864,7 +8864,7 @@
             "text": "Tu viens à la montagne avec nous ?"
           }
         ],
-        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la relance. Personne A : répondez, puis inversez les rôles.",
+        "task": "Personne A : acceptez ou refusez selon votre rôle. Personne B : posez la question suivante. Personne A : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où souhaites-tu rester ?"
         ],
@@ -12380,7 +12380,7 @@
         "questions": [
           {
             "id": "cinema-q1",
-            "prompt": "Sami accepte-t-il l’invitation ?",
+            "prompt": "Est-ce que Sami accepte l’invitation ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -12418,7 +12418,7 @@
           },
           {
             "id": "cinema-q3",
-            "prompt": "Où les amis se retrouvent-ils ?",
+            "prompt": "Où est-ce que les amis se retrouvent ?",
             "answers": [
               "Devant le cinéma."
             ],
@@ -12447,7 +12447,7 @@
         "questions": [
           {
             "id": "repas-q1",
-            "prompt": "Nora accepte-t-elle l’invitation ?",
+            "prompt": "Est-ce que Nora accepte l’invitation ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -12514,7 +12514,7 @@
         "questions": [
           {
             "id": "travail-q1",
-            "prompt": "Zoé accepte-t-elle le concert de vendredi ?",
+            "prompt": "Est-ce que Zoé accepte le concert de vendredi ?",
             "answers": [
               "Non, elle refuse."
             ],
@@ -12540,7 +12540,7 @@
           },
           {
             "id": "travail-q2",
-            "prompt": "Pourquoi ne peut-elle pas venir ?",
+            "prompt": "Pourquoi est-ce qu’elle ne peut pas venir ?",
             "answers": [
               "Elle travaille vendredi soir."
             ],
@@ -12552,7 +12552,7 @@
           },
           {
             "id": "travail-q3",
-            "prompt": "Quel jour est-elle libre ?",
+            "prompt": "Quel jour est-ce qu’elle est libre ?",
             "answers": [
               "Samedi."
             ],
@@ -12581,7 +12581,7 @@
         "questions": [
           {
             "id": "soupe-q1",
-            "prompt": "Le visiteur accepte-t-il encore de la soupe ?",
+            "prompt": "Est-ce que Le visiteur accepte encore de la soupe ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -12607,7 +12607,7 @@
           },
           {
             "id": "soupe-q2",
-            "prompt": "Pourquoi refuse-t-il ?",
+            "prompt": "Pourquoi est-ce qu’il refuse ?",
             "answers": [
               "Il n’a plus faim."
             ],
@@ -12619,7 +12619,7 @@
           },
           {
             "id": "soupe-q3",
-            "prompt": "Que souhaite-t-il boire ?",
+            "prompt": "Qu’est-ce qu’il veut boire ?",
             "answers": [
               "De l’eau."
             ],
@@ -12648,7 +12648,7 @@
         "questions": [
           {
             "id": "portage-q1",
-            "prompt": "L’habitante accepte-t-elle l’aide ?",
+            "prompt": "Est-ce que L’habitante accepte l’aide ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -12686,7 +12686,7 @@
           },
           {
             "id": "portage-q3",
-            "prompt": "À quel étage va-t-elle ?",
+            "prompt": "À quel étage est-ce qu’elle va ?",
             "answers": [
               "Au deuxième étage."
             ],
@@ -12715,7 +12715,7 @@
         "questions": [
           {
             "id": "promenade-q1",
-            "prompt": "Luc accepte-t-il la promenade de ce matin ?",
+            "prompt": "Est-ce que Luc accepte la promenade de ce matin ?",
             "answers": [
               "Non, il refuse ce matin."
             ],
@@ -12741,7 +12741,7 @@
           },
           {
             "id": "promenade-q2",
-            "prompt": "Où Luc a-t-il rendez-vous ?",
+            "prompt": "Où est-ce que Luc a rendez-vous ?",
             "answers": [
               "À la banque."
             ],
@@ -12782,7 +12782,7 @@
         "questions": [
           {
             "id": "atelier-q1",
-            "prompt": "Léa accepte-t-elle de participer ?",
+            "prompt": "Est-ce que Léa accepte de participer ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -12820,7 +12820,7 @@
           },
           {
             "id": "atelier-q3",
-            "prompt": "Que faut-il apporter ?",
+            "prompt": "Qu’est-ce qu’il faut apporter ?",
             "answers": [
               "Un crayon."
             ],
@@ -12849,7 +12849,7 @@
         "questions": [
           {
             "id": "velo-q1",
-            "prompt": "Mina accepte-t-elle la sortie à vélo dimanche ?",
+            "prompt": "Est-ce que Mina accepte la sortie à vélo dimanche ?",
             "answers": [
               "Non, elle refuse."
             ],
@@ -12875,7 +12875,7 @@
           },
           {
             "id": "velo-q2",
-            "prompt": "Pourquoi ne peut-elle pas venir à vélo ?",
+            "prompt": "Pourquoi est-ce qu’elle ne peut pas venir à vélo ?",
             "answers": [
               "Son vélo est en réparation."
             ],
@@ -12887,7 +12887,7 @@
           },
           {
             "id": "velo-q3",
-            "prompt": "Quand récupère-t-elle son vélo ?",
+            "prompt": "Quand est-ce qu’elle récupère son vélo ?",
             "answers": [
               "Lundi."
             ],
@@ -12916,7 +12916,7 @@
         "questions": [
           {
             "id": "chat-q1",
-            "prompt": "Le voisin accepte-t-il de garder le chat ?",
+            "prompt": "Est-ce que Le voisin accepte de garder le chat ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -12942,7 +12942,7 @@
           },
           {
             "id": "chat-q2",
-            "prompt": "Où peut-il garder le chat ?",
+            "prompt": "Où est-ce qu’il peut garder le chat ?",
             "answers": [
               "Chez lui."
             ],
@@ -12954,7 +12954,7 @@
           },
           {
             "id": "chat-q3",
-            "prompt": "Quand faut-il apporter la nourriture ?",
+            "prompt": "Quand apporter la nourriture ?",
             "answers": [
               "Ce soir."
             ],
@@ -12983,7 +12983,7 @@
         "questions": [
           {
             "id": "formation-q1",
-            "prompt": "Ali accepte-t-il la session de juin ?",
+            "prompt": "Est-ce qu’Ali accepte la session de juin ?",
             "answers": [
               "Non, il refuse cette session."
             ],
@@ -13050,7 +13050,7 @@
         "questions": [
           {
             "id": "jardin-q1",
-            "prompt": "Eva accepte-t-elle de participer ?",
+            "prompt": "Est-ce qu’Eva accepte de participer ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -13076,7 +13076,7 @@
           },
           {
             "id": "jardin-q2",
-            "prompt": "Que doit-elle apporter ?",
+            "prompt": "Qu’est-ce qu’elle doit apporter ?",
             "answers": [
               "Des gants."
             ],
@@ -13088,7 +13088,7 @@
           },
           {
             "id": "jardin-q3",
-            "prompt": "Jusqu’à quelle heure peut-elle rester ?",
+            "prompt": "Jusqu’à quelle heure est-ce qu’elle peut rester ?",
             "answers": [
               "Jusqu’à midi."
             ],
@@ -13117,7 +13117,7 @@
         "questions": [
           {
             "id": "photo-q1",
-            "prompt": "Le participant accepte-t-il d’être sur la photo ?",
+            "prompt": "Est-ce que Le participant accepte d’être sur la photo ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13155,7 +13155,7 @@
           },
           {
             "id": "photo-q3",
-            "prompt": "Que souhaite faire le participant ?",
+            "prompt": "Que veut faire le participant ?",
             "answers": [
               "Rester et regarder."
             ],
@@ -13184,7 +13184,7 @@
         "questions": [
           {
             "id": "cuisine-q1",
-            "prompt": "Nina accepte-t-elle de cuisiner ?",
+            "prompt": "Est-ce que Nina accepte de cuisiner ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -13210,7 +13210,7 @@
           },
           {
             "id": "cuisine-q2",
-            "prompt": "À quelle heure peut-elle venir ?",
+            "prompt": "À quelle heure est-ce qu’elle peut venir ?",
             "answers": [
               "À 15 h."
             ],
@@ -13222,7 +13222,7 @@
           },
           {
             "id": "cuisine-q3",
-            "prompt": "Que propose-t-elle d’apporter ?",
+            "prompt": "Qu’est-ce qu’elle propose d’apporter ?",
             "answers": [
               "Les pommes."
             ],
@@ -13251,7 +13251,7 @@
         "questions": [
           {
             "id": "reunion-q1",
-            "prompt": "Hugo accepte-t-il de venir à 17 h ?",
+            "prompt": "Est-ce que Hugo accepte de venir à 17 h ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13289,7 +13289,7 @@
           },
           {
             "id": "reunion-q3",
-            "prompt": "Que demande-t-il de recevoir ?",
+            "prompt": "Qu’est-ce qu’il demande de recevoir ?",
             "answers": [
               "Le compte rendu."
             ],
@@ -13318,7 +13318,7 @@
         "questions": [
           {
             "id": "place-q1",
-            "prompt": "Le voyageur accepte-t-il la place ?",
+            "prompt": "Est-ce que Le voyageur accepte la place ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -13344,7 +13344,7 @@
           },
           {
             "id": "place-q2",
-            "prompt": "Pourquoi prend-il la place ?",
+            "prompt": "Pourquoi est-ce qu’il prend la place ?",
             "answers": [
               "Il a mal au pied."
             ],
@@ -13356,7 +13356,7 @@
           },
           {
             "id": "place-q3",
-            "prompt": "Où descend-il ?",
+            "prompt": "Où est-ce qu’il descend ?",
             "answers": [
               "À la gare."
             ],
@@ -13385,7 +13385,7 @@
         "questions": [
           {
             "id": "meuble-q1",
-            "prompt": "Malik accepte-t-il l’armoire ?",
+            "prompt": "Est-ce que Malik accepte l’armoire ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13423,7 +13423,7 @@
           },
           {
             "id": "meuble-q3",
-            "prompt": "À qui Sarah peut-elle proposer le meuble ?",
+            "prompt": "À qui est-ce que Sarah peut proposer le meuble ?",
             "answers": [
               "À Nadia."
             ],
@@ -13452,7 +13452,7 @@
         "questions": [
           {
             "id": "quartier-q1",
-            "prompt": "L’habitante accepte-t-elle la visite ?",
+            "prompt": "Est-ce que L’habitante accepte la visite ?",
             "answers": [
               "Oui, elle accepte."
             ],
@@ -13478,7 +13478,7 @@
           },
           {
             "id": "quartier-q2",
-            "prompt": "Quel lieu veut-elle voir ?",
+            "prompt": "Quel lieu est-ce qu’elle veut voir ?",
             "answers": [
               "La bibliothèque."
             ],
@@ -13519,7 +13519,7 @@
         "questions": [
           {
             "id": "sport-q1",
-            "prompt": "Noé accepte-t-il de jouer ?",
+            "prompt": "Est-ce que Noé accepte de jouer ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13545,7 +13545,7 @@
           },
           {
             "id": "sport-q2",
-            "prompt": "Pourquoi ne peut-il pas jouer ?",
+            "prompt": "Pourquoi est-ce qu’il ne peut pas jouer ?",
             "answers": [
               "Il est malade."
             ],
@@ -13557,7 +13557,7 @@
           },
           {
             "id": "sport-q3",
-            "prompt": "Où va-t-il se reposer ?",
+            "prompt": "Où est-ce qu’il va se reposer ?",
             "answers": [
               "Chez lui."
             ],
@@ -13586,7 +13586,7 @@
         "questions": [
           {
             "id": "imprimer-q1",
-            "prompt": "L’élève accepte-t-il l’aide ?",
+            "prompt": "Est-ce que L’élève accepte l’aide ?",
             "answers": [
               "Oui, il accepte."
             ],
@@ -13612,7 +13612,7 @@
           },
           {
             "id": "imprimer-q2",
-            "prompt": "Combien de pages doit-il imprimer ?",
+            "prompt": "Combien de pages est-ce qu’il doit imprimer ?",
             "answers": [
               "Deux pages."
             ],
@@ -13624,7 +13624,7 @@
           },
           {
             "id": "imprimer-q3",
-            "prompt": "Quel appareil vont-ils utiliser ?",
+            "prompt": "Quel appareil est-ce qu’ils vont utiliser ?",
             "answers": [
               "Un ordinateur."
             ],
@@ -13653,7 +13653,7 @@
         "questions": [
           {
             "id": "chien-q1",
-            "prompt": "Le voisin accepte-t-il de garder le chien ?",
+            "prompt": "Est-ce que Le voisin accepte de garder le chien ?",
             "answers": [
               "Non, il refuse."
             ],
@@ -13679,7 +13679,7 @@
           },
           {
             "id": "chien-q2",
-            "prompt": "Pourquoi n’est-il pas disponible ?",
+            "prompt": "Pourquoi est-ce qu’il n’est pas disponible ?",
             "answers": [
               "Il part en voyage."
             ],
@@ -13691,7 +13691,7 @@
           },
           {
             "id": "chien-q3",
-            "prompt": "Que souhaite recevoir la voisine ?",
+            "prompt": "Que veut recevoir la voisine ?",
             "answers": [
               "Le numéro de la personne qui peut aider."
             ],

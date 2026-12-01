@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal au passé composé selon la situation.",
-      "gap": "Écrivez le groupe verbal complet au passé composé, selon la situation."
+      "choice": "Lisez la situation. Choisissez le bon groupe verbal au passé composé.",
+      "gap": "Lisez la situation. Écrivez tout le groupe verbal au passé composé."
     },
     "units": [
       {
@@ -1597,8 +1597,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal au passé composé selon la situation.",
-      "gap": "Écrivez le groupe verbal complet au passé composé, selon la situation."
+      "choice": "Lisez la situation. Choisissez le bon groupe verbal au passé composé.",
+      "gap": "Lisez la situation. Écrivez tout le groupe verbal au passé composé."
     },
     "units": [
       {
@@ -3173,7 +3173,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez la phrase selon le temps, la construction et les faits demandés."
+      "transform": "Réécrivez la phrase. Utilisez le temps et la construction demandés. Gardez les faits."
     },
     "units": [
       {
@@ -3190,7 +3190,7 @@
         "answers": [
           "Les techniciennes sont arrivées après la fermeture."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les techniciennes sont arrivées après la fermeture."
       },
@@ -3208,7 +3208,7 @@
         "answers": [
           "Nous sommes revenus du stage ensemble."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous sommes revenus du stage ensemble."
       },
@@ -3226,7 +3226,7 @@
         "answers": [
           "Je suis allée dans un autre établissement."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Je suis allée dans un autre établissement."
       },
@@ -3244,7 +3244,7 @@
         "answers": [
           "Elles sont sorties par la sortie de secours."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elles sont sorties par la sortie de secours."
       },
@@ -3262,7 +3262,7 @@
         "answers": [
           "Vous êtes arrivé à l’heure prévue."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes arrivé à l’heure prévue."
       },
@@ -3280,7 +3280,7 @@
         "answers": [
           "Vous êtes entrée sans faire de bruit."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes entrée sans faire de bruit."
       },
@@ -3298,7 +3298,7 @@
         "answers": [
           "Les participantes sont parties avant l’orage."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les participantes sont parties avant l’orage."
       },
@@ -3316,7 +3316,7 @@
         "answers": [
           "Nous sommes restés trois jours au refuge."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous sommes restés trois jours au refuge."
       },
@@ -3334,7 +3334,7 @@
         "answers": [
           "Le livreur est descendu du camion."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Le livreur est descendu du camion."
       },
@@ -3352,7 +3352,7 @@
         "answers": [
           "Les voyageuses sont montées dans le bus."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les voyageuses sont montées dans le bus."
       },
@@ -3370,7 +3370,7 @@
         "answers": [
           "Je suis passée à la poste avant le travail."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Je suis passée à la poste avant le travail."
       },
@@ -3388,7 +3388,7 @@
         "answers": [
           "Tu es retourné au bureau chercher ton sac."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Tu es retourné au bureau chercher ton sac."
       },
@@ -3406,7 +3406,7 @@
         "answers": [
           "Le cahier est tombé de la table."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Le cahier est tombé de la table."
       },
@@ -3424,7 +3424,7 @@
         "answers": [
           "Les agentes sont venues vérifier la porte."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les agentes sont venues vérifier la porte."
       },
@@ -3442,7 +3442,7 @@
         "answers": [
           "Les jumelles sont nées au printemps."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les jumelles sont nées au printemps."
       },
@@ -3460,7 +3460,7 @@
         "answers": [
           "Vous êtes rentrés à vélo malgré la pluie."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes rentrés à vélo malgré la pluie."
       },
@@ -3478,7 +3478,7 @@
         "answers": [
           "Ils sont repartis avec le dernier train."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Ils sont repartis avec le dernier train."
       },
@@ -3496,7 +3496,7 @@
         "answers": [
           "Elle est devenue guide de montagne."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elle est devenue guide de montagne."
       },
@@ -3514,7 +3514,7 @@
         "answers": [
           "Les marcheurs sont parvenus au refuge."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les marcheurs sont parvenus au refuge."
       },
@@ -3532,7 +3532,7 @@
         "answers": [
           "Je ne suis restée pas après le cours."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Je ne suis restée pas après le cours."
       },
@@ -3550,7 +3550,7 @@
         "answers": [
           "Tu n’es sortie pas de la maison."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Tu n’es sortie pas de la maison."
       },
@@ -3568,7 +3568,7 @@
         "answers": [
           "Il n’est venu pas à la répétition."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Il n’est venu pas à la répétition."
       },
@@ -3586,7 +3586,7 @@
         "answers": [
           "Nous ne sommes parties pas en excursion."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous ne sommes parties pas en excursion."
       },
@@ -3604,7 +3604,7 @@
         "answers": [
           "Vous n’êtes entrée pas dans le laboratoire."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous n’êtes entrée pas dans le laboratoire."
       },
@@ -3622,7 +3622,7 @@
         "answers": [
           "Les verres ne sont tombés pas de l’étagère."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les verres ne sont tombés pas de l’étagère."
       },
@@ -3640,7 +3640,7 @@
         "answers": [
           "Les bénévoles sont arrivés avant midi."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les bénévoles sont arrivés avant midi."
       },
@@ -3658,7 +3658,7 @@
         "answers": [
           "Je suis allé au marché pour acheter du pain."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Je suis allé au marché pour acheter du pain."
       },
@@ -3676,7 +3676,7 @@
         "answers": [
           "Nous sommes revenues du tournoi avec le trophée."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous sommes revenues du tournoi avec le trophée."
       },
@@ -3694,7 +3694,7 @@
         "answers": [
           "Les spectateurs sont sortis après le rappel."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les spectateurs sont sortis après le rappel."
       },
@@ -3712,7 +3712,7 @@
         "answers": [
           "Elle est rentrée après sa garde."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elle est rentrée après sa garde."
       },
@@ -3730,7 +3730,7 @@
         "answers": [
           "Vous êtes montée à l’étage de l’exposition."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes montée à l’étage de l’exposition."
       },
@@ -3748,7 +3748,7 @@
         "answers": [
           "Tu es descendu à la cave."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Tu es descendu à la cave."
       },
@@ -3766,7 +3766,7 @@
         "answers": [
           "Elles sont passées chez le médecin."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elles sont passées chez le médecin."
       },
@@ -3784,7 +3784,7 @@
         "answers": [
           "Je suis repartie après avoir reçu le plan."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Je suis repartie après avoir reçu le plan."
       },
@@ -3802,7 +3802,7 @@
         "answers": [
           "Elles sont retournées dans leur village."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elles sont retournées dans leur village."
       },
@@ -3820,7 +3820,7 @@
         "answers": [
           "La valise est restée dans le hall."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : La valise est restée dans le hall."
       },
@@ -3838,7 +3838,7 @@
         "answers": [
           "Vous êtes entrés par la porte principale."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes entrés par la porte principale."
       },
@@ -3856,7 +3856,7 @@
         "answers": [
           "Mon frère est né à Genève."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Mon frère est né à Genève."
       },
@@ -3874,7 +3874,7 @@
         "answers": [
           "Elles sont devenues adultes."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Elles sont devenues adultes."
       },
@@ -3892,7 +3892,7 @@
         "answers": [
           "Nous sommes parvenus au sommet avant la nuit."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous sommes parvenus au sommet avant la nuit."
       },
@@ -3910,7 +3910,7 @@
         "answers": [
           "Les lettres sont arrivées ce matin."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les lettres sont arrivées ce matin."
       },
@@ -3928,7 +3928,7 @@
         "answers": [
           "Les deux sœurs sont parties pour une formation."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les deux sœurs sont parties pour une formation."
       },
@@ -3946,7 +3946,7 @@
         "answers": [
           "Vous êtes revenu de la gare à pied."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Vous êtes revenu de la gare à pied."
       },
@@ -3964,7 +3964,7 @@
         "answers": [
           "Tu es allée au stade avec ta classe."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Tu es allée au stade avec ta classe."
       },
@@ -3982,7 +3982,7 @@
         "answers": [
           "Nous sommes sortis après la sonnerie."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Nous sommes sortis après la sonnerie."
       },
@@ -4000,7 +4000,7 @@
         "answers": [
           "Les feuilles sont tombées pendant la nuit."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les feuilles sont tombées pendant la nuit."
       },
@@ -4018,7 +4018,7 @@
         "answers": [
           "Ils sont venus aider au déménagement."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Ils sont venus aider au déménagement."
       },
@@ -4036,7 +4036,7 @@
         "answers": [
           "Les voitures sont rentrées au garage."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les voitures sont rentrées au garage."
       },
@@ -4054,7 +4054,7 @@
         "answers": [
           "Les cabines sont montées au niveau supérieur."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : Les cabines sont montées au niveau supérieur."
       },
@@ -4072,7 +4072,7 @@
         "answers": [
           "L’ascenseur est descendu au sous-sol."
         ],
-        "directive": "Racontez le fait au passé composé. Conservez les faits, la personne et la forme indiqués.",
+        "directive": "Racontez ce qui s’est passé. Utilisez le passé composé. Gardez les faits, la personne et la forme indiqués.",
         "responseLines": 2,
         "explanation": "Être au présent + participe passé accordé avec le sujet précisé dans la situation. Vous peut désigner une seule personne. Modèle : L’ascenseur est descendu au sous-sol."
       }
@@ -4098,7 +4098,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le groupe verbal et réécrivez la phrase entière."
+      "correct": "Corrigez le groupe verbal. Réécrivez toute la phrase."
     },
     "units": [
       {
@@ -5273,7 +5273,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Écrivez selon les faits et les contraintes de la situation. Le corrigé propose un modèle possible."
+      "open-written": "Lisez la situation et les consignes. Écrivez votre réponse. Le corrigé donne un exemple."
     },
     "units": [
       {

@@ -1558,7 +1558,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "voisine-paire-1",
@@ -1587,7 +1587,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "bus-paire-1",
@@ -1616,7 +1616,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "vendeuse-paire-1",
@@ -1645,7 +1645,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "livre-paire-1",
@@ -1674,7 +1674,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "chien-paire-1",
@@ -1703,7 +1703,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "affiche-paire-1",
@@ -1732,7 +1732,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "eleves-paire-1",
@@ -1761,7 +1761,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "train-paire-1",
@@ -1790,7 +1790,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "plantes-paire-1",
@@ -1819,7 +1819,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "collegue-paire-1",
@@ -1848,7 +1848,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "porte-paire-1",
@@ -1877,7 +1877,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "equipe-paire-1",
@@ -1906,7 +1906,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "message-paire-1",
@@ -1935,7 +1935,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "personnes-paire-1",
@@ -1964,7 +1964,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "cle-paire-1",
@@ -1993,7 +1993,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "soupe-paire-1",
@@ -2022,7 +2022,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "film-paire-1",
@@ -2051,7 +2051,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "velo-paire-1",
@@ -2080,7 +2080,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "chanson-paire-1",
@@ -2109,7 +2109,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "legumes-paire-1",
@@ -2138,7 +2138,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "lettre-paire-1",
@@ -2167,7 +2167,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "plan-paire-1",
@@ -2196,7 +2196,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "table-paire-1",
@@ -2225,7 +2225,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "livres-paire-1",
@@ -2254,7 +2254,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "dossier-paire-1",
@@ -2283,7 +2283,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "maison-paire-1",
@@ -2312,7 +2312,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "billets-paire-1",
@@ -2341,7 +2341,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "valise-paire-1",
@@ -2370,7 +2370,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "photos-paire-1",
@@ -2399,7 +2399,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "ville-visite-paire-1",
@@ -2428,7 +2428,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "roman-paire-1",
@@ -2457,7 +2457,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "adresse-paire-1",
@@ -2486,7 +2486,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "exercice-paire-1",
@@ -2515,7 +2515,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "gateau-paire-1",
@@ -2544,7 +2544,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "cle-objet-paire-1",
@@ -2573,7 +2573,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "plats-paire-1",
@@ -2602,7 +2602,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "objet-paire-1",
@@ -2631,7 +2631,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "horaires-paire-1",
@@ -2660,7 +2660,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "lettres-paire-1",
@@ -2689,7 +2689,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "repas-paire-1",
@@ -2718,7 +2718,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "quartier-paire-1",
@@ -2747,7 +2747,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "ecole-paire-1",
@@ -2776,7 +2776,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "salle-paire-1",
@@ -2805,7 +2805,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "parc-paire-1",
@@ -2834,7 +2834,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "cafe-paire-1",
@@ -2863,7 +2863,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "bureau-paire-1",
@@ -2892,7 +2892,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "jour-paire-1",
@@ -2921,7 +2921,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "moment-paire-1",
@@ -2950,7 +2950,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "hotel-paire-1",
@@ -2979,7 +2979,7 @@
           "partition": "a2"
         },
         "kind": "match",
-        "prompt": "Deux constructions indépendantes.",
+        "prompt": "Associez chaque début à sa suite.",
         "pairs": [
           {
             "id": "village-paire-1",
@@ -3021,7 +3021,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -3038,7 +3038,7 @@
         "answers": [
           "Je salue la voisine qui habite ici."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de habite. Modèle : Je salue la voisine qui habite ici. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3056,7 +3056,7 @@
         "answers": [
           "Je prends le bus qui passe devant l’école."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de passe. Modèle : Je prends le bus qui passe devant l’école. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3074,7 +3074,7 @@
         "answers": [
           "Voici la vendeuse qui sert les clients."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de sert. Modèle : Voici la vendeuse qui sert les clients. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3092,7 +3092,7 @@
         "answers": [
           "Je lis un livre qui explique les règles."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de explique. Modèle : Je lis un livre qui explique les règles. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3110,7 +3110,7 @@
         "answers": [
           "Je regarde le chien qui court dans le parc."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de court. Modèle : Je regarde le chien qui court dans le parc. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3128,7 +3128,7 @@
         "answers": [
           "Nous lisons l’affiche qui annonce le concert."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de annonce. Modèle : Nous lisons l’affiche qui annonce le concert. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3146,7 +3146,7 @@
         "answers": [
           "Je vois les élèves qui attendent devant la salle."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de attendent. Modèle : Je vois les élèves qui attendent devant la salle. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3164,7 +3164,7 @@
         "answers": [
           "C’est le train qui relie Sion à Lausanne."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de relie. Modèle : C’est le train qui relie Sion à Lausanne. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3182,7 +3182,7 @@
         "answers": [
           "J’arrose les plantes qui ont besoin d’eau."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de ont. Modèle : J’arrose les plantes qui ont besoin d’eau. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3200,7 +3200,7 @@
         "answers": [
           "Je remercie la collègue qui ouvre le local."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de ouvre. Modèle : Je remercie la collègue qui ouvre le local. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3218,7 +3218,7 @@
         "answers": [
           "Nous réparons la porte qui donne sur la cour."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de donne. Modèle : Nous réparons la porte qui donne sur la cour. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3236,7 +3236,7 @@
         "answers": [
           "Je connais l’équipe qui organise la fête."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de organise. Modèle : Je connais l’équipe qui organise la fête. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3254,7 +3254,7 @@
         "answers": [
           "Tu gardes le message qui confirme le rendez-vous."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de confirme. Modèle : Tu gardes le message qui confirme le rendez-vous. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3272,7 +3272,7 @@
         "answers": [
           "Nous accueillons les personnes qui apportent le matériel."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de apportent. Modèle : Nous accueillons les personnes qui apportent le matériel. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3290,7 +3290,7 @@
         "answers": [
           "Je cherche la clé qui ouvre cette armoire."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le relatif est sujet de ouvre. Modèle : Je cherche la clé qui ouvre cette armoire. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3308,7 +3308,7 @@
         "answers": [
           "Je goûte la soupe que tu prépares."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Tu est le sujet ; le relatif reprend le COD. Modèle : Je goûte la soupe que tu prépares. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3326,7 +3326,7 @@
         "answers": [
           "Voici le film que nous regardons."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Nous est le sujet ; le relatif reprend le COD. Modèle : Voici le film que nous regardons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3344,7 +3344,7 @@
         "answers": [
           "Je récupère le vélo que le mécanicien répare."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le mécanicien est le sujet ; le relatif est COD. Modèle : Je récupère le vélo que le mécanicien répare. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3362,7 +3362,7 @@
         "answers": [
           "Je connais la chanson que la classe chante."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "La classe est le sujet ; le relatif est COD. Modèle : Je connais la chanson que la classe chante. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3380,7 +3380,7 @@
         "answers": [
           "Je lave les légumes que les élèves coupent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le groupe « les élèves » est le sujet ; le relatif est COD. Modèle : Je lave les légumes que les élèves coupent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3398,7 +3398,7 @@
         "answers": [
           "Je relis la lettre que vous signez."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Vous est le sujet ; le relatif est COD. Modèle : Je relis la lettre que vous signez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3416,7 +3416,7 @@
         "answers": [
           "Nous suivons le plan que la guide dessine."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "La guide est le sujet ; le relatif est COD. Modèle : Nous suivons le plan que la guide dessine. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3434,7 +3434,7 @@
         "answers": [
           "Je déplace la table que mon voisin nettoie."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Mon voisin est le sujet ; le relatif est COD. Modèle : Je déplace la table que mon voisin nettoie. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3452,7 +3452,7 @@
         "answers": [
           "Voici les livres que vous choisissez."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Vous est le sujet ; le relatif est COD. Modèle : Voici les livres que vous choisissez. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3470,7 +3470,7 @@
         "answers": [
           "C’est le dossier que nous cherchons."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Nous est le sujet ; le relatif est COD. Modèle : C’est le dossier que nous cherchons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3488,7 +3488,7 @@
         "answers": [
           "Voici la maison que les ouvriers construisent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le groupe « les ouvriers » est le sujet ; le relatif est COD. Modèle : Voici la maison que les ouvriers construisent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3506,7 +3506,7 @@
         "answers": [
           "Je paie les billets que tu réserves."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Tu est le sujet ; le relatif est COD. Modèle : Je paie les billets que tu réserves. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3524,7 +3524,7 @@
         "answers": [
           "Je vois la valise que cette personne porte."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Cette personne est le sujet ; le relatif est COD. Modèle : Je vois la valise que cette personne porte. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3542,7 +3542,7 @@
         "answers": [
           "Je retrouve les photos que nous montrons."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Nous est le sujet ; le relatif est COD. Modèle : Je retrouve les photos que nous montrons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3560,7 +3560,7 @@
         "answers": [
           "C’est la ville que le groupe visite."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Le groupe est le sujet ; le relatif est COD. Modèle : C’est la ville que le groupe visite. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3578,7 +3578,7 @@
         "answers": [
           "Voici le roman qu’elle lit."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant elle. Modèle : Voici le roman qu’elle lit. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3596,7 +3596,7 @@
         "answers": [
           "Je garde l’adresse qu’ils utilisent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant ils. Modèle : Je garde l’adresse qu’ils utilisent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3614,7 +3614,7 @@
         "answers": [
           "C’est l’exercice qu’il termine."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant il. Modèle : C’est l’exercice qu’il termine. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3632,7 +3632,7 @@
         "answers": [
           "Je coupe le gâteau qu’elle partage."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant elle. Modèle : Je coupe le gâteau qu’elle partage. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3650,7 +3650,7 @@
         "answers": [
           "Voici la clé qu’on cherche."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant on. Modèle : Voici la clé qu’on cherche. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3668,7 +3668,7 @@
         "answers": [
           "Je prépare les plats qu’elle apporte."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant elle. Modèle : Je prépare les plats qu’elle apporte. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3686,7 +3686,7 @@
         "answers": [
           "C’est l’objet qu’il répare."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant il. Modèle : C’est l’objet qu’il répare. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3704,7 +3704,7 @@
         "answers": [
           "Je vérifie les horaires qu’on affiche."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant on. Modèle : Je vérifie les horaires qu’on affiche. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3722,7 +3722,7 @@
         "answers": [
           "Voici les lettres qu’elles reçoivent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant elles. Modèle : Voici les lettres qu’elles reçoivent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3740,7 +3740,7 @@
         "answers": [
           "Je paie le repas qu’il prépare."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Que s’élide devant il. Modèle : Je paie le repas qu’il prépare. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3758,7 +3758,7 @@
         "answers": [
           "C’est le quartier où nous résidons."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend le lieu introduit par dans. Modèle : C’est le quartier où nous résidons. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3776,7 +3776,7 @@
         "answers": [
           "Voici l’école où ma sœur travaille."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Voici l’école où ma sœur travaille. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3794,7 +3794,7 @@
         "answers": [
           "Je nettoie la salle où le groupe répète."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Je nettoie la salle où le groupe répète. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3812,7 +3812,7 @@
         "answers": [
           "Nous traversons le parc où les enfants jouent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Nous traversons le parc où les enfants jouent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3830,7 +3830,7 @@
         "answers": [
           "Voici le café où nous avons rendez-vous."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Voici le café où nous avons rendez-vous. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3848,7 +3848,7 @@
         "answers": [
           "C’est le bureau où le secrétariat travaille."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : C’est le bureau où le secrétariat travaille. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3866,7 +3866,7 @@
         "answers": [
           "Je me souviens du jour où nous avons fait connaissance."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où peut reprendre un repère de temps. Modèle : Je me souviens du jour où nous avons fait connaissance. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3884,7 +3884,7 @@
         "answers": [
           "Voici le moment où le car est arrivé."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un repère de temps. Modèle : Voici le moment où le car est arrivé. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3902,7 +3902,7 @@
         "answers": [
           "Nous retrouvons l’hôtel où nous avons dormi."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Nous retrouvons l’hôtel où nous avons dormi. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       },
@@ -3920,7 +3920,7 @@
         "answers": [
           "Je visite le village où mes grands-parents vivent."
         ],
-        "directive": "Réunissez les deux phrases par qui, que/qu’ ou où. Conservez les faits et la construction indiquée.",
+        "directive": "Reliez les deux phrases avec qui, que, qu’ ou où. Gardez les faits et la construction demandée.",
         "responseLines": 2,
         "explanation": "Où reprend un lieu. Modèle : Je visite le village où mes grands-parents vivent. Les autres formulations qui respectent les faits et la consigne sont appréciées par l’enseignant."
       }

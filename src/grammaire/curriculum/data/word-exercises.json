@@ -4265,7 +4265,7 @@
           },
           {
             "id": "word-boulangerie-croissants-46-q2",
-            "prompt": "Qu’achète-t-elle aussi ?",
+            "prompt": "Qu’est-ce qu’elle achète aussi ?",
             "answers": [
               "Elle achète un petit pain au lait."
             ],
@@ -4330,7 +4330,7 @@
           },
           {
             "id": "word-poste-timbres-43-q3",
-            "prompt": "Combien de timbres avec des monuments demande-t-elle ?",
+            "prompt": "Combien de timbres avec des monuments est-ce qu’elle demande ?",
             "answers": [
               "Elle en demande cinq."
             ],
@@ -4365,7 +4365,7 @@
         "questions": [
           {
             "id": "word-boulangerie-horaire-87-q1",
-            "prompt": "À quel moment de la journée la personne va-t-elle à la boulangerie ?",
+            "prompt": "À quel moment de la journée est-ce que la personne va à la boulangerie ?",
             "answers": [
               "Elle y va le matin."
             ],
@@ -4415,7 +4415,7 @@
           },
           {
             "id": "word-boulangerie-horaire-87-q4",
-            "prompt": "Y a-t-il déjà des clients quand elle arrive ?",
+            "prompt": "Est-ce qu’il y a déjà des clients quand elle arrive ?",
             "answers": [
               "Oui, il y a déjà des clients."
             ],
@@ -4571,7 +4571,7 @@
         "questions": [
           {
             "id": "word-regles-de-classe-91-q1",
-            "prompt": "Quelle obligation l’élève a-t-il le matin ?",
+            "prompt": "Quelle obligation est-ce que l’élève a le matin ?",
             "answers": [
               "Il doit arriver à l’heure."
             ],
@@ -4583,7 +4583,7 @@
           },
           {
             "id": "word-regles-de-classe-91-q2",
-            "prompt": "Que doit-il faire quand le professeur explique ?",
+            "prompt": "Qu’est-ce qu’il doit faire quand le professeur explique ?",
             "answers": [
               "Il doit écouter et travailler en silence."
             ],
@@ -4595,7 +4595,7 @@
           },
           {
             "id": "word-regles-de-classe-91-q3",
-            "prompt": "Le professeur peut-il prendre le téléphone si l’élève l’utilise ?",
+            "prompt": "Est-ce que Le professeur peut prendre le téléphone si l’élève l’utilise ?",
             "answers": [
               "Oui, il peut le prendre."
             ],
@@ -4642,7 +4642,7 @@
           },
           {
             "id": "word-loisirs-week-end-124-q2",
-            "prompt": "Quelles activités de la maison n’aime-t-elle pas faire ?",
+            "prompt": "Quelles activités de la maison est-ce qu’elle n’aime pas faire ?",
             "answers": [
               "Elle n’aime pas faire le ménage ni les courses."
             ],
@@ -4654,7 +4654,7 @@
           },
           {
             "id": "word-loisirs-week-end-124-q3",
-            "prompt": "Où va-t-elle plutôt le soir ?",
+            "prompt": "Où est-ce qu’elle va plutôt le soir ?",
             "answers": [
               "Elle va plutôt au restaurant."
             ],
@@ -4689,7 +4689,7 @@
         "questions": [
           {
             "id": "word-meteo-veste-48-q1",
-            "prompt": "Quel conseil Elia donne-t-il à Irina ?",
+            "prompt": "Quel conseil est-ce qu’Elia donne à Irina ?",
             "answers": [
               "Il lui conseille de prendre une veste."
             ],
@@ -4701,7 +4701,7 @@
           },
           {
             "id": "word-meteo-veste-48-q2",
-            "prompt": "Pourquoi lui donne-t-il ce conseil ?",
+            "prompt": "Pourquoi est-ce qu’il lui donne ce conseil ?",
             "answers": [
               "Parce qu’il fait plutôt frais ce matin."
             ],
@@ -4727,7 +4727,7 @@
           },
           {
             "id": "word-meteo-veste-48-q3",
-            "prompt": "Quel temps faisait-il la veille au soir ?",
+            "prompt": "Quel temps est-ce qu’il faisait la veille au soir ?",
             "answers": [
               "Il a plu toute la soirée."
             ],

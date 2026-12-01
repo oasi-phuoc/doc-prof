@@ -20,7 +20,7 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Lisez les repères puis choisissez l’indication qui convient. Le schéma illustre la relation, sans représenter les lieux réels.",
+      "choice": "Lisez les repères.\nChoisissez l’indication qui convient. Le schéma illustre la relation, sans représenter les lieux réels.",
       "gap": "Complétez selon les repères. Utilisez près de, loin de ou à côté de, avec les contractions nécessaires."
     },
     "units": [
@@ -2356,7 +2356,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Jouez l’échange à deux : donnez une indication, puis répondez à la relance. Le texte fixe les lieux ; l’image est un schéma de relation."
+      "open-oral": "Jouez l’échange à deux : donnez une indication.\nRépondez à la question suivante. Le texte fixe les lieux ; l’image est un schéma de relation."
     },
     "units": [
       {
@@ -2373,7 +2373,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on y aller à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on y aller à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2409,7 +2409,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre un transport ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre un transport ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2445,7 +2445,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il traverser une rue entre les deux bâtiments ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il traverser une rue entre les deux bâtiments ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2481,7 +2481,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet est-il long ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet est-il long ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2517,7 +2517,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il en bus ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il en bus ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2553,7 +2553,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Y a-t-il un autre local entre les deux ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Y a-t-il un autre local entre les deux ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2589,7 +2589,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La classe peut-elle marcher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La classe peut-elle marcher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2625,7 +2625,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire une petite promenade à pied jusqu’à la mer ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire une petite promenade à pied jusqu’à la mer ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2661,7 +2661,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les deux magasins sont-ils dans le même bâtiment ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les deux magasins sont-ils dans le même bâtiment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2697,7 +2697,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment aller de l’arrêt à la bibliothèque ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment aller de l’arrêt à la bibliothèque ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2733,7 +2733,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport faut-il prévoir ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport faut-il prévoir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2769,7 +2769,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il changer de trottoir ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il changer de trottoir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2805,7 +2805,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on aller faire les courses à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on aller faire les courses à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2841,7 +2841,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet à pied est-il court ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet à pied est-il court ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2877,7 +2877,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Un autre bâtiment sépare-t-il la mairie et la poste ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Un autre bâtiment sépare-t-il la mairie et la poste ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2913,7 +2913,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2949,7 +2949,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport peut-on prendre ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport peut-on prendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -2985,7 +2985,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Sont-ils dans le même hall ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Sont-ils dans le même hall ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3021,7 +3021,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il un bus pour ce très court trajet ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il un bus pour ce très court trajet ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3057,7 +3057,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prévoir un trajet en voiture ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prévoir un trajet en voiture ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3093,7 +3093,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les pièces partagent-elles un mur ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les pièces partagent-elles un mur ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3129,7 +3129,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment y aller avec le groupe ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment y aller avec le groupe ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3165,7 +3165,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport utilisez-vous ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport utilisez-vous ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3201,7 +3201,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les deux pièces sont-elles voisines ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les deux pièces sont-elles voisines ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3237,7 +3237,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les élèves peuvent-ils marcher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Les élèves peuvent-ils marcher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3273,7 +3273,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il prévoir ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il prévoir ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3309,7 +3309,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Y a-t-il un commerce entre les deux ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Y a-t-il un commerce entre les deux ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3345,7 +3345,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3381,7 +3381,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La randonnée est-elle courte ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La randonnée est-elle courte ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3417,7 +3417,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Sont-elles dans le même logement ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Sont-elles dans le même logement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3453,7 +3453,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet à pied est-il long ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet à pied est-il long ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3489,7 +3489,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire ce trajet rapidement à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire ce trajet rapidement à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3525,7 +3525,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment rejoindre la salle ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment rejoindre la salle ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3561,7 +3561,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure le trajet en voiture ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure le trajet en voiture ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3597,7 +3597,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-elle y aller à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-elle y aller à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3633,7 +3633,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le cinéma est-il dans votre quartier ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le cinéma est-il dans votre quartier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3669,7 +3669,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure la promenade ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure la promenade ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3705,7 +3705,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pouvez-vous faire une toute petite promenade jusqu’à la plage ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pouvez-vous faire une toute petite promenade jusqu’à la plage ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3741,7 +3741,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel trajet peut faire la classe ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel trajet peut faire la classe ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3777,7 +3777,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il organiser un déplacement ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il organiser un déplacement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3813,7 +3813,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pouvez-vous envoyer un colis à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pouvez-vous envoyer un colis à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3849,7 +3849,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pourquoi les élèves doivent-ils partir tôt ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Pourquoi les élèves doivent-ils partir tôt ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3885,7 +3885,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher après le repas ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher après le repas ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3921,7 +3921,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet est-il rapide à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le trajet est-il rapide à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3957,7 +3957,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire une petite course rapidement ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on faire une petite course rapidement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -3993,7 +3993,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il prévoir en voiture ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il prévoir en voiture ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4029,7 +4029,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment les enfants peuvent-ils y aller ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment les enfants peuvent-ils y aller ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4065,7 +4065,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport faut-il prendre ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel transport faut-il prendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4101,7 +4101,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher après le bus ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps faut-il marcher après le bus ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4137,7 +4137,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le voyage jusqu’à la frontière est-il court ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le voyage jusqu’à la frontière est-il court ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4182,7 +4182,7 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Lisez les repères puis choisissez l’indication qui convient. Le schéma illustre la relation, sans représenter les lieux réels.",
+      "choice": "Lisez les repères.\nChoisissez l’indication qui convient. Le schéma illustre la relation, sans représenter les lieux réels.",
       "gap": "Complétez selon les repères. Donnez une indication précise et faites les contractions nécessaires."
     },
     "units": [
@@ -6546,7 +6546,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Jouez l’échange à deux : donnez une indication, puis répondez à la relance. Le texte fixe les lieux ; l’image est un schéma de relation."
+      "open-oral": "Jouez l’échange à deux : donnez une indication.\nRépondez à la question suivante. Le texte fixe les lieux ; l’image est un schéma de relation."
     },
     "units": [
       {
@@ -6563,7 +6563,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure le trajet ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Combien de temps dure le trajet ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6599,7 +6599,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le musée est-il accessible à pied ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le musée est-il accessible à pied ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6635,7 +6635,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quelle distance se trouve la mairie ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quelle distance se trouve la mairie ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6671,7 +6671,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quelle heure commence le match ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quelle heure commence le match ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6707,7 +6707,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où se trouve l’arrêt ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où se trouve l’arrêt ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6743,7 +6743,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel étage est-il ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel étage est-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6779,7 +6779,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel niveau débouche l’escalier ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel niveau débouche l’escalier ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6815,7 +6815,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il chercher un autre bâtiment ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il chercher un autre bâtiment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6851,7 +6851,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où mène ce chemin ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où mène ce chemin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6887,7 +6887,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel ponton se trouve le bateau ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel ponton se trouve le bateau ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6923,7 +6923,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on continuer au-delà en voiture ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Peut-on continuer au-delà en voiture ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6959,7 +6959,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il descendre avant l’hôpital ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il descendre avant l’hôpital ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6995,7 +6995,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Dans quel espace faut-il chercher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Dans quel espace faut-il chercher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7031,7 +7031,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quelle salle faut-il chercher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quelle salle faut-il chercher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7067,7 +7067,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le groupe est-il à l’intérieur ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Le groupe est-il à l’intérieur ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7103,7 +7103,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il rester devant la façade principale ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il rester devant la façade principale ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7139,7 +7139,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel repère faut-il dépasser ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel repère faut-il dépasser ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7175,7 +7175,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre la première rue ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre la première rue ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7211,7 +7211,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner immédiatement ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner immédiatement ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7247,7 +7247,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro porte son entrée ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro porte son entrée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7283,7 +7283,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Qui m’attend à cet endroit ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Qui m’attend à cet endroit ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7319,7 +7319,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel panneau permet de le reconnaître ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel panneau permet de le reconnaître ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7355,7 +7355,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il monter depuis la salle de sport ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il monter depuis la salle de sport ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7391,7 +7391,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro faut-il chercher ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro faut-il chercher ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7427,7 +7427,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il entrer dans le musée ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il entrer dans le musée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7463,7 +7463,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « De quel côté faut-il rester ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « De quel côté faut-il rester ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7499,7 +7499,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il contourner le bâtiment depuis la façade ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il contourner le bâtiment depuis la façade ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7535,7 +7535,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner au premier feu ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner au premier feu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7571,7 +7571,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel magasin sert de repère ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel magasin sert de repère ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7607,7 +7607,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre un chemin de côté ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il prendre un chemin de côté ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7643,7 +7643,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il dépasser les autres magasins ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il dépasser les autres magasins ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7679,7 +7679,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il dépasser ce point ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il dépasser ce point ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7715,7 +7715,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel niveau commence l’indication ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « À quel niveau commence l’indication ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7751,7 +7751,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il regarder depuis le hall ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il regarder depuis le hall ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7787,7 +7787,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il entrer dans une boutique ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il entrer dans une boutique ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7823,7 +7823,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Que faut-il traverser pour la rejoindre ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Que faut-il traverser pour la rejoindre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7859,7 +7859,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Qui m’attend à cet endroit ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Qui m’attend à cet endroit ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7895,7 +7895,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro porte la porte ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel numéro porte la porte ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7931,7 +7931,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il descendre depuis le hall ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il descendre depuis le hall ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -7967,7 +7967,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Un bâtiment sépare-t-il les deux lieux ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Un bâtiment sépare-t-il les deux lieux ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8003,7 +8003,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Dans quelle salle faut-il aller ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Dans quelle salle faut-il aller ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8039,7 +8039,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Attend-il dehors ou à l’intérieur ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Attend-il dehors ou à l’intérieur ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8075,7 +8075,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il aller du côté de la façade principale ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il aller du côté de la façade principale ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8111,7 +8111,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « D’où l’indication est-elle donnée ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « D’où l’indication est-elle donnée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8147,7 +8147,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel repère doit-on regarder ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Quel repère doit-on regarder ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8183,7 +8183,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner avant le kiosque ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Faut-il tourner avant le kiosque ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8219,7 +8219,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La route continue-t-elle après son entrée ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « La route continue-t-elle après son entrée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8255,7 +8255,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où le groupe vous rejoint-il ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Où le groupe vous rejoint-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8291,7 +8291,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment reconnaître sa porte ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Comment reconnaître sa porte ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8327,7 +8327,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Précisez le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Depuis quelle pièce faut-il descendre ? » Répondez, puis échangez les rôles.",
+        "task": "Dites clairement le lieu ou le trajet à votre partenaire. Votre partenaire demande : « Depuis quelle pièce faut-il descendre ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -8389,7 +8389,7 @@
         },
         "kind": "transform",
         "cue": "Vous êtes devant la poste, face à la rue. Le parcours prend la première rue à droite. Le trajet dure cinq minutes.",
-        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après la poste, prenez la première rue à droite. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8408,7 +8408,7 @@
         },
         "kind": "transform",
         "cue": "Vous sortez de la gare en regardant la place. Le parcours prend la rue de gauche après la fontaine. Le musée est à dix minutes.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après la fontaine, prenez la rue à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8426,7 +8426,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez l’avenue depuis l’arrêt. Il faut continuer sans tourner après le carrefour. La mairie est à cinq cents mètres.",
-        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après le carrefour, continuez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8445,7 +8445,7 @@
         },
         "kind": "transform",
         "cue": "La rue se termine devant le stade. L’entrée du stade est à l’extrémité de cette rue. Le match commence à quinze heures.",
-        "directive": "Remplacez « à la fin de la rue » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin de la rue » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’entrée du stade est au bout de la rue. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8463,7 +8463,7 @@
         },
         "kind": "transform",
         "cue": "Vous devez rester dans le bus et descendre à la poste, pas avant. Le bus s’arrête devant ce bâtiment.",
-        "directive": "Remplacez « et descendez à la poste » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et descendez à la poste » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Restez dans le bus jusqu’à la poste. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8482,7 +8482,7 @@
         },
         "kind": "transform",
         "cue": "Vous êtes au pied de l’escalier. Le bureau recherché se trouve à son extrémité supérieure, au premier étage.",
-        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le bureau se trouve en haut de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8501,7 +8501,7 @@
         },
         "kind": "transform",
         "cue": "Vous êtes en haut de l’escalier. La sortie est à son extrémité inférieure, au rez-de-chaussée.",
-        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La sortie est en bas de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8520,7 +8520,7 @@
         },
         "kind": "transform",
         "cue": "Vous faites face à la pharmacie depuis le trottoir opposé. La banque est sur votre droite, dans le bâtiment voisin.",
-        "directive": "Remplacez « du côté droit de la pharmacie » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit de la pharmacie » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La banque est à droite de la pharmacie. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8539,7 +8539,7 @@
         },
         "kind": "transform",
         "cue": "Vous avancez vers le parc. À la grille, le chemin à suivre part sur votre gauche et mène au lac.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : À la grille, tournez à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8557,7 +8557,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez le quai depuis son entrée. Il faut avancer sans changer de direction. Le bateau est au dernier ponton.",
-        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Sur le quai, avancez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8576,7 +8576,7 @@
         },
         "kind": "transform",
         "cue": "Le cabinet médical occupe la dernière maison de l’impasse. L’impasse n’a pas d’autre sortie.",
-        "directive": "Remplacez « à la fin de l’impasse » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin de l’impasse » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le cabinet médical est au bout de l’impasse. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8594,7 +8594,7 @@
         },
         "kind": "transform",
         "cue": "Le tram doit vous conduire à l’hôpital. Vous devez y descendre, et non aux arrêts précédents.",
-        "directive": "Remplacez « et descendez à l’hôpital » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et descendez à l’hôpital » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Prenez le tram jusqu’à l’hôpital. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8613,7 +8613,7 @@
         },
         "kind": "transform",
         "cue": "L’accueil et l’ascenseur occupent deux espaces voisins dans le même hall. Le texte décrit leur voisinage immédiat.",
-        "directive": "Remplacez « dans l’espace immédiatement voisin de l’ascenseur » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « dans l’espace immédiatement voisin de l’ascenseur » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’accueil est à côté de l’ascenseur. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8632,7 +8632,7 @@
         },
         "kind": "transform",
         "cue": "L’atelier se trouve à l’intérieur du centre, dans la salle 3. On n’y accède pas par la cour.",
-        "directive": "Remplacez « à l’intérieur du bâtiment du centre » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’intérieur du bâtiment du centre » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’atelier est dans le centre. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8651,7 +8651,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez la façade principale du cinéma depuis la rue. Le groupe attend du côté de cette façade, dehors.",
-        "directive": "Remplacez « du côté de la façade principale du cinéma » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté de la façade principale du cinéma » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le groupe attend devant le cinéma. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8670,7 +8670,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez la façade principale du théâtre. Le parking est du côté opposé, à l’arrière du bâtiment.",
-        "directive": "Remplacez « du côté arrière du théâtre » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté arrière du théâtre » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le parking est derrière le théâtre. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8689,7 +8689,7 @@
         },
         "kind": "transform",
         "cue": "Vous avancez depuis la mairie vers le carrefour. La rue à prendre part à votre droite après le café.",
-        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après le café, tournez à droite. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8708,7 +8708,7 @@
         },
         "kind": "transform",
         "cue": "Vous sortez du parking face à la rue. Le marché se rejoint en prenant la deuxième rue à gauche.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Prenez la deuxième rue à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8726,7 +8726,7 @@
         },
         "kind": "transform",
         "cue": "Vous êtes à l’entrée du pont, face à l’autre rive. Le parcours continue sans tourner après le pont.",
-        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après le pont, allez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8745,7 +8745,7 @@
         },
         "kind": "transform",
         "cue": "La salle de spectacle est à l’extrémité du couloir, après les autres salles. Son entrée porte le numéro 8.",
-        "directive": "Remplacez « à la fin du couloir » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin du couloir » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La salle de spectacle est au bout du couloir. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8763,7 +8763,7 @@
         },
         "kind": "transform",
         "cue": "Vous devez marcher de la place à la gare. Votre trajet à pied s’arrête à la gare, où votre amie vous attend.",
-        "directive": "Remplacez « et arrêtez-vous à la gare » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et arrêtez-vous à la gare » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Marchez jusqu’à la gare. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8782,7 +8782,7 @@
         },
         "kind": "transform",
         "cue": "Depuis l’entrée, un escalier monte vers l’accueil. L’accueil est à son extrémité supérieure, près du panneau bleu.",
-        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’accueil est en haut de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8801,7 +8801,7 @@
         },
         "kind": "transform",
         "cue": "Depuis la salle de sport, l’escalier descend au vestiaire. Le vestiaire est à son extrémité inférieure.",
-        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le vestiaire est en bas de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8820,7 +8820,7 @@
         },
         "kind": "transform",
         "cue": "La réserve et l’atelier sont deux pièces voisines qui partagent un mur. La réserve porte le numéro 5.",
-        "directive": "Remplacez « dans la pièce immédiatement voisine de l’atelier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « dans la pièce immédiatement voisine de l’atelier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La réserve est à côté de l’atelier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8839,7 +8839,7 @@
         },
         "kind": "transform",
         "cue": "Le restaurant se trouve à l’intérieur du musée. Il faut entrer dans le musée pour y accéder, puis suivre les panneaux.",
-        "directive": "Remplacez « à l’intérieur du bâtiment du musée » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’intérieur du bâtiment du musée » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le restaurant est dans le musée. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8858,7 +8858,7 @@
         },
         "kind": "transform",
         "cue": "Depuis la rue, vous regardez la façade principale de l’école. L’arrêt de bus est de ce côté de l’école, dehors.",
-        "directive": "Remplacez « du côté de la façade principale de l’école » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté de la façade principale de l’école » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’arrêt est devant l’école. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8877,7 +8877,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez la façade principale de la mairie. La cour recherchée se trouve du côté opposé, à l’arrière.",
-        "directive": "Remplacez « du côté arrière de la mairie » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté arrière de la mairie » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La cour est derrière la mairie. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8896,7 +8896,7 @@
         },
         "kind": "transform",
         "cue": "Vous partez du centre sportif, face à l’avenue. Pour la piscine, il faut tourner à droite au deuxième feu.",
-        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Au deuxième feu, tournez à droite. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8915,7 +8915,7 @@
         },
         "kind": "transform",
         "cue": "Vous avancez depuis la gare vers la place. Après la librairie, le parcours prend la première rue à gauche.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Après la librairie, prenez la première rue à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8933,7 +8933,7 @@
         },
         "kind": "transform",
         "cue": "Vous entrez dans le parc, face à l’allée centrale. Vous devez suivre cette allée sans tourner vers les chemins de côté.",
-        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Dans l’allée centrale, continuez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8952,7 +8952,7 @@
         },
         "kind": "transform",
         "cue": "La pharmacie est le dernier commerce de la rue. Il faut dépasser les autres magasins pour y arriver.",
-        "directive": "Remplacez « à la fin de la rue » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin de la rue » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La pharmacie est au bout de la rue. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8970,7 +8970,7 @@
         },
         "kind": "transform",
         "cue": "Depuis l’hôtel, vous marchez jusqu’au carrefour et vous y attendez votre groupe. Il ne faut pas le dépasser.",
-        "directive": "Remplacez « et arrêtez-vous au carrefour » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et arrêtez-vous au carrefour » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Marchez jusqu’au carrefour. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -8989,7 +8989,7 @@
         },
         "kind": "transform",
         "cue": "Vous arrivez au bas de l’escalier, face aux quais. Pour le quai 4, il faut aller sur votre droite.",
-        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Pour le quai 4, allez à droite. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9008,7 +9008,7 @@
         },
         "kind": "transform",
         "cue": "Vous faites face au guichet depuis le hall. La sortie se trouve sur votre gauche.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Depuis le hall, la sortie est à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9026,7 +9026,7 @@
         },
         "kind": "transform",
         "cue": "Vous êtes devant le passage couvert, face à son entrée. Le chemin le traverse sans tourner vers les boutiques.",
-        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans changer de direction » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Dans le passage couvert, avancez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9045,7 +9045,7 @@
         },
         "kind": "transform",
         "cue": "La terrasse occupe l’extrémité du jardin. Il faut traverser le jardin pour la rejoindre.",
-        "directive": "Remplacez « à la fin du jardin » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin du jardin » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La terrasse est au bout du jardin. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9063,7 +9063,7 @@
         },
         "kind": "transform",
         "cue": "Vous devez rester dans le tram jusqu’au centre sportif, où vous rejoignez votre équipe.",
-        "directive": "Remplacez « et descendez au centre sportif » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et descendez au centre sportif » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Prenez le tram jusqu’au centre sportif. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9082,7 +9082,7 @@
         },
         "kind": "transform",
         "cue": "La classe est à l’extrémité supérieure de l’escalier. La porte porte le numéro 12.",
-        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La classe est en haut de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9101,7 +9101,7 @@
         },
         "kind": "transform",
         "cue": "Depuis le hall, l’escalier descend au parking. L’accès au parking est à l’extrémité inférieure.",
-        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’accès au parking est en bas de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9120,7 +9120,7 @@
         },
         "kind": "transform",
         "cue": "La poste occupe le bâtiment immédiatement voisin de la mairie. Aucune autre construction ne les sépare.",
-        "directive": "Remplacez « dans le bâtiment immédiatement voisin de la mairie » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « dans le bâtiment immédiatement voisin de la mairie » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La poste est à côté de la mairie. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9139,7 +9139,7 @@
         },
         "kind": "transform",
         "cue": "L’exposition est à l’intérieur de la bibliothèque, dans la salle du fond. Elle est accessible pendant l’ouverture de la bibliothèque.",
-        "directive": "Remplacez « à l’intérieur du bâtiment de la bibliothèque » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’intérieur du bâtiment de la bibliothèque » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : L’exposition est dans la bibliothèque. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9158,7 +9158,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez la façade principale de la mairie depuis la place. Votre ami vous attend dehors de ce côté du bâtiment.",
-        "directive": "Remplacez « du côté de la façade principale de la mairie » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté de la façade principale de la mairie » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Mon ami attend devant la mairie. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9177,7 +9177,7 @@
         },
         "kind": "transform",
         "cue": "Depuis la rue, vous regardez la façade principale de la maison. Le garage est du côté opposé, à l’arrière.",
-        "directive": "Remplacez « du côté arrière de la maison » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté arrière de la maison » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le garage est derrière la maison. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9196,7 +9196,7 @@
         },
         "kind": "transform",
         "cue": "Vous regardez la vitrine de la boulangerie depuis le trottoir opposé. La librairie se trouve sur votre droite.",
-        "directive": "Remplacez « du côté droit de la boulangerie » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté droit de la boulangerie » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La librairie est à droite de la boulangerie. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9215,7 +9215,7 @@
         },
         "kind": "transform",
         "cue": "Vous entrez dans le hall, face au panneau d’information. L’ascenseur se trouve sur votre gauche.",
-        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « du côté gauche » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : En entrant dans le hall, l’ascenseur est à gauche. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9233,7 +9233,7 @@
         },
         "kind": "transform",
         "cue": "Vous partez de l’entrée de la promenade, face au lac. Il faut avancer sans tourner avant d’atteindre le kiosque.",
-        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « sans tourner » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Sur la promenade, continuez tout droit. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9252,7 +9252,7 @@
         },
         "kind": "transform",
         "cue": "Le camping est à l’extrémité de la route qui longe le lac. La route se termine à son entrée.",
-        "directive": "Remplacez « à la fin de la route » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à la fin de la route » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Le camping est au bout de la route. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9270,7 +9270,7 @@
         },
         "kind": "transform",
         "cue": "Vous devez longer la rivière à pied et vous arrêter au pont. Le groupe vous rejoint à cet endroit.",
-        "directive": "Remplacez « et arrêtez-vous au pont » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « et arrêtez-vous au pont » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : Marchez le long de la rivière jusqu’au pont. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9289,7 +9289,7 @@
         },
         "kind": "transform",
         "cue": "La chambre se trouve à l’extrémité supérieure de l’escalier. La porte est verte.",
-        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité supérieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La chambre est en haut de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       },
@@ -9308,7 +9308,7 @@
         },
         "kind": "transform",
         "cue": "La cave se trouve à l’extrémité inférieure de l’escalier. Pour y accéder, il faut descendre depuis la cuisine.",
-        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Conservez les autres informations.",
+        "directive": "Remplacez « à l’extrémité inférieure de l’escalier » par une autre expression de lieu ou de direction. Gardez les autres informations.",
         "responseLines": 2,
         "explanation": "Formulation possible : La cave est en bas de l’escalier. Les formulations équivalentes sont recevables si elles conservent le point de vue, les lieux et les limites du trajet."
       }
@@ -9334,7 +9334,7 @@
       "scenario-set"
     ],
     "instructions": {
-      "scenario-set": "Jouez la situation à deux : demandez une indication, guidez la personne puis précisez votre réponse."
+      "scenario-set": "Jouez la situation à deux : demandez une indication, guidez la personne.\nDites clairement votre réponse."
     },
     "units": [
       {
@@ -9371,7 +9371,7 @@
             "text": "Quel chemin faut-il prendre après la poste ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Combien de temps dure le trajet ?"
         ],
@@ -9430,9 +9430,9 @@
             "text": "Que faut-il faire après la fontaine ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Le musée est-il accessible à pied ?"
+          "Est-ce que Le musée est accessible à pied ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -9489,7 +9489,7 @@
             "text": "Que dois-je faire après le carrefour ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle distance se trouve la mairie ?"
         ],
@@ -9548,7 +9548,7 @@
             "text": "Où se trouve l’entrée du stade ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure commence le match ?"
         ],
@@ -9607,7 +9607,7 @@
             "text": "Jusqu’où dois-je rester dans le bus ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où se trouve l’arrêt ?"
         ],
@@ -9666,9 +9666,9 @@
             "text": "Où se trouve le bureau ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "À quel étage est-il ?"
+          "À quel étage est-ce qu’il est ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -9725,7 +9725,7 @@
             "text": "Où se trouve la sortie ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quel niveau débouche l’escalier ?"
         ],
@@ -9784,9 +9784,9 @@
             "text": "Où est la banque par rapport à la pharmacie ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il chercher un autre bâtiment ?"
+          "Est-ce qu’il faut chercher un autre bâtiment ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -9843,7 +9843,7 @@
             "text": "Que faut-il faire à la grille ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Où mène ce chemin ?"
         ],
@@ -9902,7 +9902,7 @@
             "text": "Comment avancer sur le quai ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quel ponton se trouve le bateau ?"
         ],
@@ -9961,9 +9961,9 @@
             "text": "Où se trouve le cabinet médical ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Peut-on continuer au-delà en voiture ?"
+          "Est-ce qu’on peut continuer au-delà en voiture ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10020,9 +10020,9 @@
             "text": "Jusqu’où dois-je prendre le tram ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il descendre avant l’hôpital ?"
+          "Est-ce qu’il faut descendre avant l’hôpital ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10079,9 +10079,9 @@
             "text": "Où se trouve l’accueil ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Dans quel espace faut-il chercher ?"
+          "Dans quel espace chercher ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10138,9 +10138,9 @@
             "text": "Où se trouve l’atelier ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quelle salle faut-il chercher ?"
+          "Quelle salle chercher ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10197,9 +10197,9 @@
             "text": "Où attend le groupe ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Le groupe est-il à l’intérieur ?"
+          "Est-ce que Le groupe est à l’intérieur ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10256,9 +10256,9 @@
             "text": "Où se trouve le parking ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il rester devant la façade principale ?"
+          "Est-ce qu’il faut rester devant la façade principale ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10315,9 +10315,9 @@
             "text": "Que faut-il faire après le café ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel repère faut-il dépasser ?"
+          "Quel repère dépasser ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10374,9 +10374,9 @@
             "text": "Quelle rue faut-il prendre pour le marché ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il prendre la première rue ?"
+          "Est-ce qu’il faut prendre la première rue ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10433,9 +10433,9 @@
             "text": "Que faut-il faire après le pont ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il tourner immédiatement ?"
+          "Est-ce qu’il faut tourner immédiatement ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10492,7 +10492,7 @@
             "text": "Où se trouve la salle de spectacle ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel numéro porte son entrée ?"
         ],
@@ -10551,7 +10551,7 @@
             "text": "Jusqu’où dois-je marcher ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Qui m’attend à cet endroit ?"
         ],
@@ -10610,7 +10610,7 @@
             "text": "Où se trouve l’accueil ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel panneau permet de le reconnaître ?"
         ],
@@ -10669,9 +10669,9 @@
             "text": "Où est le vestiaire ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il monter depuis la salle de sport ?"
+          "Est-ce qu’il faut monter depuis la salle de sport ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10728,9 +10728,9 @@
             "text": "Où se trouve la réserve ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel numéro faut-il chercher ?"
+          "Quel numéro chercher ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10787,9 +10787,9 @@
             "text": "Où se trouve le restaurant ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il entrer dans le musée ?"
+          "Est-ce qu’il faut entrer dans le musée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10846,9 +10846,9 @@
             "text": "Où est l’arrêt de bus ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "De quel côté faut-il rester ?"
+          "De quel côté rester ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10905,9 +10905,9 @@
             "text": "Où se trouve la cour ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il contourner le bâtiment depuis la façade ?"
+          "Est-ce qu’il faut contourner le bâtiment depuis la façade ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -10964,9 +10964,9 @@
             "text": "Que faut-il faire au deuxième feu ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il tourner au premier feu ?"
+          "Est-ce qu’il faut tourner au premier feu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11023,7 +11023,7 @@
             "text": "Que faut-il faire après la librairie ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel magasin sert de repère ?"
         ],
@@ -11082,9 +11082,9 @@
             "text": "Comment suivre l’allée centrale ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il prendre un chemin de côté ?"
+          "Est-ce qu’il faut prendre un chemin de côté ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11141,9 +11141,9 @@
             "text": "Où est la pharmacie ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il dépasser les autres magasins ?"
+          "Est-ce qu’il faut dépasser les autres magasins ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11200,9 +11200,9 @@
             "text": "Jusqu’où dois-je marcher ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il dépasser ce point ?"
+          "Est-ce qu’il faut dépasser ce point ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11259,7 +11259,7 @@
             "text": "De quel côté faut-il aller pour le quai 4 ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "À quel niveau commence l’indication ?"
         ],
@@ -11318,9 +11318,9 @@
             "text": "Où est la sortie quand on regarde le guichet ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il regarder depuis le hall ?"
+          "Est-ce qu’il faut regarder depuis le hall ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11377,9 +11377,9 @@
             "text": "Comment avancer dans le passage ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il entrer dans une boutique ?"
+          "Est-ce qu’il faut entrer dans une boutique ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11436,9 +11436,9 @@
             "text": "Où est la terrasse ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il traverser pour la rejoindre ?"
+          "Qu’est-ce qu’il faut traverser pour la rejoindre ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11495,7 +11495,7 @@
             "text": "Jusqu’où dois-je prendre le tram ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Qui m’attend à cet endroit ?"
         ],
@@ -11554,7 +11554,7 @@
             "text": "Où se trouve la classe ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Quel numéro porte la porte ?"
         ],
@@ -11613,9 +11613,9 @@
             "text": "Où est l’accès au parking ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il descendre depuis le hall ?"
+          "Est-ce qu’il faut descendre depuis le hall ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11672,9 +11672,9 @@
             "text": "Où est la poste ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Un bâtiment sépare-t-il les deux lieux ?"
+          "Est-ce qu’Un bâtiment sépare les deux lieux ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11731,9 +11731,9 @@
             "text": "Où a lieu l’exposition ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Dans quelle salle faut-il aller ?"
+          "Dans quelle salle aller ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11790,9 +11790,9 @@
             "text": "Où votre ami attend-il ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Attend-il dehors ou à l’intérieur ?"
+          "Est-ce qu’il attend dehors ou à l’intérieur ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11849,9 +11849,9 @@
             "text": "Où se trouve le garage ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il aller du côté de la façade principale ?"
+          "Est-ce qu’il faut aller du côté de la façade principale ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11908,9 +11908,9 @@
             "text": "Où est la librairie par rapport à la boulangerie ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "D’où l’indication est-elle donnée ?"
+          "D’où est-ce que l’indication est donnée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11967,9 +11967,9 @@
             "text": "Où est l’ascenseur quand on entre dans le hall ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Quel repère doit-on regarder ?"
+          "Quel repère est-ce qu’on doit regarder ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -12026,9 +12026,9 @@
             "text": "Comment avancer vers le kiosque ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il tourner avant le kiosque ?"
+          "Est-ce qu’il faut tourner avant le kiosque ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -12085,9 +12085,9 @@
             "text": "Où est le camping ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "La route continue-t-elle après son entrée ?"
+          "Est-ce que La route continue après son entrée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -12144,9 +12144,9 @@
             "text": "Jusqu’où faut-il longer la rivière ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Où le groupe vous rejoint-il ?"
+          "Où est-ce que le groupe vous rejoint ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -12203,7 +12203,7 @@
             "text": "Où est la chambre ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
           "Comment reconnaître sa porte ?"
         ],
@@ -12262,9 +12262,9 @@
             "text": "Où est la cave ?"
           }
         ],
-        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez, puis inversez les rôles.",
+        "task": "Guide : répondez par une indication précise. Visiteur : demandez la précision proposée. Guide : répondez.\nÉchangez les rôles.",
         "followUps": [
-          "Depuis quelle pièce faut-il descendre ?"
+          "Depuis quelle pièce descendre ?"
         ],
         "writeLines": 0,
         "rubric": [

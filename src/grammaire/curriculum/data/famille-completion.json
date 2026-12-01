@@ -2084,7 +2084,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Famille de Sofia\nDaniel est le père de Sofia. Fatima est la mère de Sofia. Tom est le frère de Sofia.\nDaniel et Fatima viennent à la fête de l’école avec Tom.",
-        "task": "Présentez la famille de Sofia à l’enseignante pendant la fête de l’école. Indiquez qui accompagne les parents.",
+        "task": "Présentez la famille de Sofia à l’enseignante pendant la fête de l’école. Dites qui accompagne les parents.",
         "answers": [
           "Voici la famille de Sofia. Son père s’appelle Daniel. Sa mère s’appelle Fatima. Son frère s’appelle Tom. Daniel et Fatima viennent à la fête de l’école avec Tom."
         ],
@@ -2644,7 +2644,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Famille d’Elsa\nMarie est la mère d’Elsa. Henri est le père d’Elsa. Pablo est le frère d’Elsa.\nCette famille visite un musée avec Elsa.",
-        "task": "Présentez la famille d’Elsa au guide du musée. Indiquez ce que le groupe fait ensemble.",
+        "task": "Présentez la famille d’Elsa au guide du musée. Dites ce que le groupe fait ensemble.",
         "answers": [
           "Voici la famille d’Elsa. Sa mère s’appelle Marie. Son père s’appelle Henri. Son frère s’appelle Pablo. Cette famille visite un musée avec Elsa."
         ],
@@ -3869,7 +3869,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Lina : Marc est le père de Lina. Salomé est la sœur de Marc. Nora est la fille de Salomé. La famille prépare un album de photos.",
-        "task": "Écrivez une petite légende pour la page de Lina. Présentez chaque personne et indiquez le projet commun.",
+        "task": "Écrivez une petite légende pour la page de Lina. Présentez chaque personne et donnez le projet commun.",
         "answers": [
           "Voici la famille de Lina. Son père s’appelle Marc. Sa tante s’appelle Salomé. Sa cousine s’appelle Nora. La famille prépare un album de photos."
         ],
@@ -4069,7 +4069,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Jules : Clara est la sœur de Jules. Maël est le fils de Clara. Rose est la fille de Clara. Jules prépare un appel vidéo avec Clara et ses enfants.",
-        "task": "Écrivez un message de présentation pour le groupe de l’appel vidéo. Indiquez les liens avec Jules.",
+        "task": "Écrivez un message de présentation pour le groupe de l’appel vidéo. Donnez les liens avec Jules.",
         "answers": [
           "Bonjour,\nVoici la famille de Jules. Sa sœur s’appelle Clara. Son neveu s’appelle Maël. Sa nièce s’appelle Rose. Jules prépare un appel vidéo avec Clara et ses enfants.\nÀ bientôt."
         ],
@@ -4109,7 +4109,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Sofia : Daniel est le père de Sofia. Fatima est la mère de Sofia. Tom est le frère de Sofia. Daniel et Fatima viennent à la fête de l’école avec Tom.",
-        "task": "Rédigez une courte présentation de cette famille pour le journal de la fête de l’école.",
+        "task": "Écrivez une courte présentation de cette famille pour le journal de la fête de l’école.",
         "answers": [
           "Voici la famille de Sofia. Son père s’appelle Daniel. Sa mère s’appelle Fatima. Son frère s’appelle Tom. Daniel et Fatima viennent à la fête de l’école avec Tom."
         ],
@@ -4269,7 +4269,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille d’Emma : Léo est le frère d’Emma. Célia est la fille d’Emma. Jeanne est la mère d’Emma. Emma donne des nouvelles de ces trois personnes à une amie.",
-        "task": "Rédigez un email à une amie pour présenter la famille d’Emma. Présentez Léo, Célia et Jeanne sans inventer d’autres liens.",
+        "task": "Écrivez un email à une amie pour présenter la famille d’Emma. Présentez Léo, Célia et Jeanne sans inventer d’autres liens.",
         "answers": [
           "Bonjour,\nVoici la famille d’Emma. Son frère s’appelle Léo. Sa fille s’appelle Célia. Sa mère s’appelle Jeanne. Emma donne des nouvelles de ces trois personnes à une amie.\nÀ bientôt."
         ],
@@ -4389,7 +4389,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille d’Omar : Camille est la mère d’Omar. Idris est le père de Camille. Jade est la sœur d’Omar. Omar prépare une sortie au bord du lac avec eux.",
-        "task": "Rédigez un court portrait de la famille d’Omar pour le carnet de la sortie.",
+        "task": "Écrivez un court portrait de la famille d’Omar pour le carnet de la sortie.",
         "answers": [
           "Voici la famille d’Omar. Sa mère s’appelle Camille. Son grand-père s’appelle Idris. Sa sœur s’appelle Jade. Omar prépare une sortie au bord du lac avec eux."
         ],
@@ -4549,7 +4549,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille d’Arthur : Nora est la mère d’Arthur. Simon est le frère de Nora. Eva est la fille d’Arthur. Ces personnes viennent découvrir le lieu de stage d’Arthur.",
-        "task": "Rédigez la courte note d’accueil des visiteurs pour la responsable du stage.",
+        "task": "Écrivez la courte note d’accueil des visiteurs pour la responsable du stage.",
         "answers": [
           "Voici la famille d’Arthur. Sa mère s’appelle Nora. Son oncle s’appelle Simon. Sa fille s’appelle Eva. Ces personnes viennent découvrir le lieu de stage d’Arthur."
         ],
@@ -4629,7 +4629,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Tom : Zoé est la fille de Tom. Karim est le fils de Tom. Émilie est la sœur de Tom. Ils viennent voir Tom jouer dans un petit spectacle.",
-        "task": "Rédigez le mot qui accompagne leurs invitations au spectacle. Présentez les invités par rapport à Tom.",
+        "task": "Écrivez le mot qui accompagne leurs invitations au spectacle. Présentez les invités par rapport à Tom.",
         "answers": [
           "Bonjour,\nVoici la famille de Tom. Sa fille s’appelle Zoé. Son fils s’appelle Karim. Sa sœur s’appelle Émilie. Ils viennent voir Tom jouer dans un petit spectacle.\nÀ bientôt."
         ],
@@ -4829,7 +4829,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille d’Alice : Hugo est le frère d’Alice. Éva est la mère d’Alice. Adam est le fils du frère d’Éva. Alice choisit des photos pour un petit album numérique.",
-        "task": "Rédigez les légendes d’une page de l’album numérique d’Alice.",
+        "task": "Écrivez les légendes d’une page de l’album numérique d’Alice.",
         "answers": [
           "Voici la famille d’Alice. Son frère s’appelle Hugo. Sa mère s’appelle Éva. Son cousin s’appelle Adam. Alice choisit des photos pour un petit album numérique."
         ],
@@ -4989,7 +4989,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille d’Axel : Léa est la fille d’Axel. Sami est le fils d’Axel. Juliette est la sœur d’Axel. Ils préparent une soupe avec Axel.",
-        "task": "Rédigez la légende de la photo de la préparation de la soupe.",
+        "task": "Écrivez la légende de la photo de la préparation de la soupe.",
         "answers": [
           "Voici la famille d’Axel. Sa fille s’appelle Léa. Son fils s’appelle Sami. Sa sœur s’appelle Juliette. Ils préparent une soupe avec Axel."
         ],
@@ -5109,7 +5109,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Jeanne : Malo est le fils de Jeanne. Nina est la sœur de Jeanne. André est le père de Jeanne. Jeanne les invite à un concert.",
-        "task": "Rédigez un petit mot d’invitation au concert qui présente les trois personnes.",
+        "task": "Écrivez un petit mot d’invitation au concert qui présente les trois personnes.",
         "answers": [
           "Bonjour,\nVoici la famille de Jeanne. Son fils s’appelle Malo. Sa sœur s’appelle Nina. Son père s’appelle André. Jeanne les invite à un concert.\nÀ bientôt."
         ],
@@ -5189,7 +5189,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Lola : Hugo est le père de Lola. Nadia est la mère de Lola. Émile est le frère de Lola. Sara est la mère de Nadia. Luc est le frère d’Hugo. La famille prépare la fête de l’école de Lola.",
-        "task": "Rédigez une présentation des cinq personnes pour le carnet de la fête de l’école.",
+        "task": "Écrivez une présentation des cinq personnes pour le carnet de la fête de l’école.",
         "answers": [
           "Voici la famille de Lola. Son père s’appelle Hugo. Sa mère s’appelle Nadia. Son frère s’appelle Émile. Sa grand-mère s’appelle Sara. Son oncle s’appelle Luc. La famille prépare la fête de l’école de Lola."
         ],
@@ -5349,7 +5349,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Marie : Jules est le fils de Marie. Éva est la fille de Marie. Anne est la mère de Marie. Ils choisissent des livres à la bibliothèque avec Marie.",
-        "task": "Rédigez une petite présentation familiale pour le carnet de lecture.",
+        "task": "Écrivez une petite présentation familiale pour le carnet de lecture.",
         "answers": [
           "Voici la famille de Marie. Son fils s’appelle Jules. Sa fille s’appelle Éva. Sa mère s’appelle Anne. Ils choisissent des livres à la bibliothèque avec Marie."
         ],
@@ -5429,7 +5429,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Célia : Marc est le père de Célia. Inès est la sœur de Marc. Zoé est la mère de Marc. Célia envoie une photo de ces personnes à une amie.",
-        "task": "Rédigez le message qui accompagne la photo envoyée par Célia.",
+        "task": "Écrivez le message qui accompagne la photo envoyée par Célia.",
         "answers": [
           "Bonjour,\nVoici la famille de Célia. Son père s’appelle Marc. Sa tante s’appelle Inès. Sa grand-mère s’appelle Zoé. Célia envoie une photo de ces personnes à une amie.\nÀ bientôt."
         ],
@@ -5629,7 +5629,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Lisa : Paul est le père de Lisa. Anna est la sœur de Paul. Émile est le fils d’Anna. Ils aident Lisa à préparer son jardin.",
-        "task": "Rédigez une courte présentation de cette famille pour le carnet du jardin.",
+        "task": "Écrivez une courte présentation de cette famille pour le carnet du jardin.",
         "answers": [
           "Voici la famille de Lisa. Son père s’appelle Paul. Sa tante s’appelle Anna. Son cousin s’appelle Émile. Ils aident Lisa à préparer son jardin."
         ],
@@ -5789,7 +5789,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Famille de Rose : Jules est le fils de Rose. Fatima est la mère de Rose. Tom est le frère de Rose. Rose prépare un petit livret de présentation pour une rencontre.",
-        "task": "Rédigez le portrait familial de Rose pour ce petit livret.",
+        "task": "Écrivez le portrait familial de Rose pour ce petit livret.",
         "answers": [
           "Voici la famille de Rose. Son fils s’appelle Jules. Sa mère s’appelle Fatima. Son frère s’appelle Tom. Rose prépare un petit livret de présentation pour une rencontre."
         ],

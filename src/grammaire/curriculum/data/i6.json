@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -2508,9 +2508,9 @@
             "text": "Qui attend devant la porte ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "La personne est-elle identifiée ?"
+          "Est-ce que La personne est identifiée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2563,7 +2563,7 @@
             "text": "Qui appelle ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Quel service appelle cette personne ?"
         ],
@@ -2618,7 +2618,7 @@
             "text": "Y a-t-il une personne à l’accueil ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "À quel endroit ?"
         ],
@@ -2673,7 +2673,7 @@
             "text": "Qui frappe à la porte ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Connaissez-vous son nom ?"
         ],
@@ -2728,9 +2728,9 @@
             "text": "Qui peut aider ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Que faut-il porter ?"
+          "Qu’est-ce qu’il faut porter ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2783,9 +2783,9 @@
             "text": "Qui connaît la réponse ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Cette personne est-elle identifiée ?"
+          "Est-ce que Cette personne est identifiée ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2838,9 +2838,9 @@
             "text": "Qui vous attend ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Où faut-il retrouver cette personne ?"
+          "Où retrouver cette personne ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -2893,7 +2893,7 @@
             "text": "Qui a envoyé un message ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Connaissez-vous son identité ?"
         ],
@@ -2948,7 +2948,7 @@
             "text": "Qui cherchez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Pour quelle aide ?"
         ],
@@ -3003,7 +3003,7 @@
             "text": "Qui répare le vélo ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Quel objet est réparé ?"
         ],
@@ -3058,9 +3058,9 @@
             "text": "Y a-t-il quelqu’un dans la salle ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Y a-t-il des chaises ?"
+          "Est-ce qu’il y a des chaises ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3113,9 +3113,9 @@
             "text": "Qui attend devant la porte ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "L’espace est-il occupé par une personne ?"
+          "Est-ce que L’espace est occupé par une personne ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3168,7 +3168,7 @@
             "text": "Voyez-vous quelqu’un ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Voyez-vous les tables ?"
         ],
@@ -3223,9 +3223,9 @@
             "text": "Qui répond au téléphone ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Quelqu’un a-t-il répondu ?"
+          "Est-ce que quelqu’un a répondu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3278,9 +3278,9 @@
             "text": "Connaissez-vous quelqu’un dans le groupe ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le groupe est-il nouveau pour vous ?"
+          "Est-ce que Le groupe est nouveau pour vous ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3333,7 +3333,7 @@
             "text": "Attendez-vous quelqu’un ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Que devient le rendez-vous ?"
         ],
@@ -3388,9 +3388,9 @@
             "text": "Y a-t-il quelqu’un au restaurant ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Les tables sont-elles là ?"
+          "Est-ce que Les tables sont là ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3443,7 +3443,7 @@
             "text": "Qui peut aider ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Est-ce possible maintenant ?"
         ],
@@ -3498,9 +3498,9 @@
             "text": "Qui s’est inscrit ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "La liste comporte-t-elle un nom ?"
+          "Est-ce que La liste comporte un nom ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3553,9 +3553,9 @@
             "text": "Y a-t-il quelqu’un dans le bus ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le bus est-il à l’arrêt ?"
+          "Est-ce que Le bus est à l’arrêt ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3608,7 +3608,7 @@
             "text": "Que contient le sac ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Savez-vous quel objet ?"
         ],
@@ -3663,7 +3663,7 @@
             "text": "Qu’est-ce qui fait du bruit ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Où est l’objet ?"
         ],
@@ -3718,9 +3718,9 @@
             "text": "Qu’y a-t-il sur la table ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "L’objet est-il identifié ?"
+          "Est-ce que L’objet est identifié ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3773,9 +3773,9 @@
             "text": "Qu’avez-vous oublié ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "S’agit-il d’une personne ?"
+          "Est-ce qu’il s’agit d’une personne ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3828,9 +3828,9 @@
             "text": "Que manque-t-il ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Les personnes sont-elles présentes ?"
+          "Est-ce que Les personnes sont présentes ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -3883,7 +3883,7 @@
             "text": "Qu’avez-vous trouvé ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Où l’avez-vous trouvé ?"
         ],
@@ -3938,7 +3938,7 @@
             "text": "Que préparez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Pour quelle occasion ?"
         ],
@@ -3993,7 +3993,7 @@
             "text": "Qu’apportez-vous au groupe ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "L’avez-vous précisée ?"
         ],
@@ -4048,9 +4048,9 @@
             "text": "Que contient le sac ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le sac est-il vide ?"
+          "Est-ce que Le sac est vide ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4103,9 +4103,9 @@
             "text": "Que voyez-vous sur la table ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Y a-t-il un objet ?"
+          "Est-ce qu’il y a un objet ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4158,9 +4158,9 @@
             "text": "Avez-vous oublié quelque chose ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le matériel est-il complet ?"
+          "Est-ce que Le matériel est complet ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4213,9 +4213,9 @@
             "text": "Que reste-t-il dans le plat ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le plat est-il vide ?"
+          "Est-ce que Le plat est vide ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4268,9 +4268,9 @@
             "text": "Qu’est-ce qui a changé ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le programme est-il identique ?"
+          "Est-ce que Le programme est identique ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4323,7 +4323,7 @@
             "text": "Qu’avez-vous acheté ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Avez-vous fait un achat ?"
         ],
@@ -4378,9 +4378,9 @@
             "text": "Que comprenez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Faut-il expliquer à nouveau ?"
+          "Est-ce qu’il faut expliquer à nouveau ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4433,9 +4433,9 @@
             "text": "Que manque-t-il au matériel ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Le matériel est-il complet ?"
+          "Est-ce que Le matériel est complet ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4488,9 +4488,9 @@
             "text": "Que comprenez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Y a-t-il une partie incomprise ?"
+          "Est-ce qu’il y a une partie incomprise ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4543,9 +4543,9 @@
             "text": "Que rangez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Faut-il laisser un objet dehors ?"
+          "Est-ce qu’il faut laisser un objet dehors ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4598,9 +4598,9 @@
             "text": "Que vérifiez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Un document est-il exclu ?"
+          "Est-ce qu’Un document est exclu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4653,9 +4653,9 @@
             "text": "Que lis-tu ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Un message est-il laissé de côté ?"
+          "Est-ce qu’Un message est laissé de côté ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4708,9 +4708,9 @@
             "text": "Qu’emportent-ils ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Reste-t-il du matériel prévu ?"
+          "Est-ce qu’il reste du matériel prévu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4763,9 +4763,9 @@
             "text": "Que notez-vous ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Y a-t-il une information utile à exclure ?"
+          "Est-ce qu’il y a une information utile à exclure ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4818,9 +4818,9 @@
             "text": "Qui est prêt ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Une personne n’est-elle pas prête ?"
+          "Est-ce qu’Une personne n’est pas prête ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4873,9 +4873,9 @@
             "text": "Qui est arrivé ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Un voyageur est-il encore attendu ?"
+          "Est-ce qu’Un voyageur est encore attendu ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4928,9 +4928,9 @@
             "text": "Quels exercices sont rendus ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Un exercice manque-t-il ?"
+          "Est-ce qu’Un exercice manque ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4983,9 +4983,9 @@
             "text": "Qui est prêt ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Une participante n’est-elle pas prête ?"
+          "Est-ce qu’Une participante n’est pas prête ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5038,9 +5038,9 @@
             "text": "Quelles boîtes sont rangées ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Une boîte reste-t-elle dehors ?"
+          "Est-ce qu’Une boîte reste dehors ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5093,7 +5093,7 @@
             "text": "Comment les fiches sont-elles distribuées ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Combien de fiches par participant ?"
         ],
@@ -5148,7 +5148,7 @@
             "text": "Comment les badges sont-ils distribués ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
           "Combien de badges par visiteur ?"
         ],
@@ -5203,9 +5203,9 @@
             "text": "Comment la parole est-elle organisée ?"
           }
         ],
-        "task": "Répondez avec un pronom indéfini adapté aux faits, puis répondez à la relance. Échangez ensuite les rôles.",
+        "task": "Répondez avec un pronom indéfini adapté aux faits.\nRépondez à la question suivante. Échangez ensuite les rôles.",
         "followUps": [
-          "Les élèves parlent-ils tous en même temps ?"
+          "Est-ce que Les élèves parlent tous en même temps ?"
         ],
         "writeLines": 0,
         "rubric": [

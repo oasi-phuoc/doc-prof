@@ -3490,7 +3490,7 @@
         },
         "kind": "transform",
         "cue": "Votre frère vous accompagne en train. Votre partenaire organise le départ.",
-        "directive": "Reprenez « avec mon frère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec mon frère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3508,7 +3508,7 @@
         },
         "kind": "transform",
         "cue": "Votre collègue prépare un atelier avec vous. Votre partenaire répartit le travail.",
-        "directive": "Reprenez « avec ma collègue » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec ma collègue » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3526,7 +3526,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux voisins participent à la présentation du projet. Votre partenaire coordonne la réunion.",
-        "directive": "Reprenez « avec nos voisins » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec nos voisins » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3544,7 +3544,7 @@
         },
         "kind": "transform",
         "cue": "Vos amies vous accompagnent à la chorale. Votre partenaire organise une répétition.",
-        "directive": "Reprenez « avec mes amies » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec mes amies » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3562,7 +3562,7 @@
         },
         "kind": "transform",
         "cue": "Votre frère travaille et ne part pas en vacances. Votre partenaire vérifie le voyage.",
-        "directive": "Reprenez « sans mon frère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sans mon frère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sans lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3580,7 +3580,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur arrive tard à une réunion familiale. Votre partenaire demande s’il faut l’attendre.",
-        "directive": "Reprenez « sans notre sœur » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sans notre sœur » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sans elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3598,7 +3598,7 @@
         },
         "kind": "transform",
         "cue": "Vos cousins sont malades et ne jouent pas aujourd’hui. Votre partenaire prépare les équipes.",
-        "directive": "Reprenez « sans mes cousins » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sans mes cousins » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sans eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3616,7 +3616,7 @@
         },
         "kind": "transform",
         "cue": "Vos voisines ont un rendez-vous et ne peuvent pas déjeuner avec vous. Votre partenaire réserve la table.",
-        "directive": "Reprenez « sans nos voisines » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sans nos voisines » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sans elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3634,7 +3634,7 @@
         },
         "kind": "transform",
         "cue": "Votre oncle accueille la famille pour le repas. Votre partenaire prépare le trajet.",
-        "directive": "Reprenez « chez mon oncle » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez mon oncle » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3652,7 +3652,7 @@
         },
         "kind": "transform",
         "cue": "Votre tante prête son salon pour une répétition. Votre partenaire cherche le lieu.",
-        "directive": "Reprenez « chez ma tante » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez ma tante » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3670,7 +3670,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux amis gardent votre vélo pendant un voyage. Votre partenaire vous aide à préparer le départ.",
-        "directive": "Reprenez « chez mes amis » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez mes amis » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3688,7 +3688,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux amies accueillent la fête dans leur appartement. Votre partenaire aide à l’organiser.",
-        "directive": "Reprenez « chez mes amies » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez mes amies » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3706,7 +3706,7 @@
         },
         "kind": "transform",
         "cue": "Votre ami aime lire. Vous choisissez un livre avec votre partenaire.",
-        "directive": "Reprenez « pour mon ami » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour mon ami » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3724,7 +3724,7 @@
         },
         "kind": "transform",
         "cue": "Votre amie vous rejoint au cinéma. Votre partenaire choisit les places.",
-        "directive": "Reprenez « pour mon amie » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour mon amie » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3742,7 +3742,7 @@
         },
         "kind": "transform",
         "cue": "Vos voisins viennent d’emménager. Votre partenaire prépare leur accueil avec vous.",
-        "directive": "Reprenez « pour nos voisins » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour nos voisins » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3760,7 +3760,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux collègues, deux femmes, animent une formation. Votre partenaire gère les salles.",
-        "directive": "Reprenez « pour mes collègues » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour mes collègues » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3778,7 +3778,7 @@
         },
         "kind": "transform",
         "cue": "Votre père habite loin. Votre partenaire demande de qui vous parlez.",
-        "directive": "Reprenez « à mon père » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à mon père » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3796,7 +3796,7 @@
         },
         "kind": "transform",
         "cue": "Votre mère voyage à l’étranger. Votre partenaire prend de ses nouvelles.",
-        "directive": "Reprenez « à notre mère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à notre mère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3814,7 +3814,7 @@
         },
         "kind": "transform",
         "cue": "Vos cousins passent un examen aujourd’hui. Votre partenaire parle de votre famille.",
-        "directive": "Reprenez « à mes cousins » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à mes cousins » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3832,7 +3832,7 @@
         },
         "kind": "transform",
         "cue": "Un ami vous parle de ses sœurs parties étudier. Votre partenaire demande qui lui manque.",
-        "directive": "Reprenez « à ses sœurs » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à ses sœurs » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3850,7 +3850,7 @@
         },
         "kind": "transform",
         "cue": "Votre frère est votre adversaire au tennis. Votre partenaire prépare le tournoi.",
-        "directive": "Reprenez « contre mon frère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « contre mon frère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « contre lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3868,7 +3868,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur joue aux échecs avec vous. Votre partenaire prépare une rencontre.",
-        "directive": "Reprenez « contre ma sœur » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « contre ma sœur » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « contre elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3886,7 +3886,7 @@
         },
         "kind": "transform",
         "cue": "Votre ami est sur le siège derrière vous dans le bus. Votre partenaire vous cherche.",
-        "directive": "Reprenez « devant mon ami » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « devant mon ami » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « devant lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3904,7 +3904,7 @@
         },
         "kind": "transform",
         "cue": "Votre amie ouvre la marche pendant une randonnée. Votre partenaire cherche votre position.",
-        "directive": "Reprenez « derrière mon amie » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « derrière mon amie » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « derrière elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3922,7 +3922,7 @@
         },
         "kind": "transform",
         "cue": "Votre frère habite dans la rue voisine. Votre partenaire demande où vous vivez.",
-        "directive": "Reprenez « près de mon frère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « près de mon frère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « près de lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3940,7 +3940,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur travaille dans le bâtiment voisin. Votre partenaire propose un déjeuner.",
-        "directive": "Reprenez « près de ma sœur » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « près de ma sœur » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « près d’elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3958,7 +3958,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux amis attendent à l’entrée du musée. Votre partenaire vous cherche.",
-        "directive": "Reprenez « près de nos amis » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « près de nos amis » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « près d’eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3976,7 +3976,7 @@
         },
         "kind": "transform",
         "cue": "Vos cousines ont réservé une table à la terrasse. Votre partenaire choisit une place.",
-        "directive": "Reprenez « près de mes cousines » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « près de mes cousines » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « près d’elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -3994,7 +3994,7 @@
         },
         "kind": "transform",
         "cue": "Votre père est déjà installé à table. Votre partenaire organise les places.",
-        "directive": "Reprenez « à côté de mon père » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à côté de mon père » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à côté de lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4012,7 +4012,7 @@
         },
         "kind": "transform",
         "cue": "Votre amie attend son premier rendez-vous médical. Votre partenaire veut la soutenir.",
-        "directive": "Reprenez « à côté de notre amie » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « à côté de notre amie » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « à côté d’elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4030,7 +4030,7 @@
         },
         "kind": "transform",
         "cue": "Pendant une course, vous arrivez avant votre frère. Votre partenaire compare vos résultats.",
-        "directive": "Reprenez « que mon frère » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que mon frère » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « que lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4048,7 +4048,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur et vous avez le même niveau en natation. Votre partenaire cherche un binôme.",
-        "directive": "Reprenez « que ma sœur » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que ma sœur » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « qu’elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4066,7 +4066,7 @@
         },
         "kind": "transform",
         "cue": "Vos voisins partent chaque mois et vous partez une fois par an. Votre partenaire compare vos habitudes.",
-        "directive": "Reprenez « que nos voisins » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que nos voisins » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « qu’eux ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4084,7 +4084,7 @@
         },
         "kind": "transform",
         "cue": "Vos deux amies et vous cuisinez tous les jours. Votre partenaire cherche une idée de repas.",
-        "directive": "Reprenez « que mes amies » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que mes amies » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « qu’elles ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4102,7 +4102,7 @@
         },
         "kind": "transform",
         "cue": "Vous terminez le même texte avant votre collègue. Votre partenaire répartit une lecture.",
-        "directive": "Reprenez « que ma collègue » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que ma collègue » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « qu’elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4120,7 +4120,7 @@
         },
         "kind": "transform",
         "cue": "Votre voisin se lève à cinq heures et vous à sept heures. Votre partenaire compare vos horaires.",
-        "directive": "Reprenez « que mon voisin » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que mon voisin » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « que lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4138,7 +4138,7 @@
         },
         "kind": "transform",
         "cue": "Vous jouez Léa. Un cadeau porte votre nom. Votre partenaire vérifie à qui il est destiné.",
-        "directive": "Reprenez « pour Léa » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour Léa » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour moi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4156,7 +4156,7 @@
         },
         "kind": "transform",
         "cue": "Votre partenaire joue Sami. Vous lui remettez un message qui porte son nom.",
-        "directive": "Reprenez « pour Sami » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour Sami » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour toi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4174,7 +4174,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur et vous êtes invités au spectacle. Votre partenaire vérifie les invitations.",
-        "directive": "Reprenez « pour ma sœur et moi » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour ma sœur et moi » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour nous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4192,7 +4192,7 @@
         },
         "kind": "transform",
         "cue": "Vous vous adressez à une personne qui vient avec son frère. Le formulaire concerne ces deux personnes.",
-        "directive": "Reprenez « pour votre frère et vous » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « pour votre frère et vous » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « pour vous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4210,7 +4210,7 @@
         },
         "kind": "transform",
         "cue": "Vous jouez Léa et vous accueillez la réunion. Votre partenaire demande le lieu.",
-        "directive": "Reprenez « chez Léa » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez Léa » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez moi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4228,7 +4228,7 @@
         },
         "kind": "transform",
         "cue": "Votre partenaire joue Sami et vous l’accompagnez à l’atelier. Répondez-lui directement.",
-        "directive": "Reprenez « avec Sami » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec Sami » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec toi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4246,7 +4246,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur et vous accompagnez le responsable du club. Votre partenaire organise le transport.",
-        "directive": "Reprenez « avec ma sœur et moi » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec ma sœur et moi » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec nous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4264,7 +4264,7 @@
         },
         "kind": "transform",
         "cue": "Vous parlez à une personne accompagnée de sa collègue. Vous préparez la réunion ensemble.",
-        "directive": "Reprenez « avec votre collègue et vous » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « avec votre collègue et vous » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « avec vous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4282,7 +4282,7 @@
         },
         "kind": "transform",
         "cue": "Vous jouez Léa et vous avez la clé. Votre partenaire la cherche.",
-        "directive": "Reprenez « chez Léa » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « chez Léa » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « chez moi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4300,7 +4300,7 @@
         },
         "kind": "transform",
         "cue": "Votre partenaire joue Sami. Vous marchez plus vite que cette personne et vous lui parlez directement.",
-        "directive": "Reprenez « que Sami » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que Sami » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « que toi ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4318,7 +4318,7 @@
         },
         "kind": "transform",
         "cue": "Votre sœur et vous arrivez à neuf heures ; deux amis arrivent à huit heures. Votre partenaire compare les horaires.",
-        "directive": "Reprenez « que ma sœur et moi » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que ma sœur et moi » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « que nous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4336,7 +4336,7 @@
         },
         "kind": "transform",
         "cue": "Vous terminez à seize heures, comme votre partenaire et son frère. Vous vous adressez à votre partenaire.",
-        "directive": "Reprenez « que votre frère et vous » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « que votre frère et vous » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « que vous ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4354,7 +4354,7 @@
         },
         "kind": "transform",
         "cue": "Votre collègue doit apporter le projecteur. Votre partenaire vérifie l’organisation.",
-        "directive": "Reprenez « sur mon collègue » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sur mon collègue » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sur lui ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       },
@@ -4372,7 +4372,7 @@
         },
         "kind": "transform",
         "cue": "Votre voisine doit arroser les plantes pendant votre absence. Votre partenaire prépare le départ.",
-        "directive": "Reprenez « sur notre voisine » par un groupe avec un pronom tonique. Conservez le reste de la phrase.",
+        "directive": "Reprenez « sur notre voisine » par un groupe avec un pronom tonique. Gardez le reste de la phrase.",
         "responseLines": 2,
         "explanation": "Le groupe devient « sur elle ». Conservez les informations, la préposition ou la comparaison, et faites l’élision si nécessaire."
       }
@@ -4398,7 +4398,7 @@
       "scenario-set"
     ],
     "instructions": {
-      "scenario-set": "Préparez puis jouez le dialogue à deux. Reprenez les personnes par des pronoms toniques et répondez à la relance."
+      "scenario-set": "Préparez.\nJouez le dialogue à deux. Reprenez les personnes par des pronoms toniques et répondez à la question suivante."
     },
     "units": [
       {
@@ -4435,7 +4435,7 @@
             "text": "Avec qui prenez-vous le train ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec mon frère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec mon frère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où vous retrouvez-vous ?"
         ],
@@ -4494,7 +4494,7 @@
             "text": "Avec qui préparez-vous l’atelier ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec ma collègue » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec ma collègue » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Qui apporte le matériel ?"
         ],
@@ -4553,7 +4553,7 @@
             "text": "Avec qui présentez-vous le projet ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec nos voisins » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec nos voisins » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Qui prend la parole en premier ?"
         ],
@@ -4612,7 +4612,7 @@
             "text": "Avec qui chantez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec mes amies » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec mes amies » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quand pouvez-vous répéter ?"
         ],
@@ -4671,9 +4671,9 @@
             "text": "Votre frère part-il avec vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sans mon frère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sans mon frère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Pourquoi reste-t-il ici ?"
+          "Pourquoi est-ce qu’il reste ici ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4730,7 +4730,7 @@
             "text": "Attendez-vous votre sœur pour commencer ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sans notre sœur » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sans notre sœur » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Comment l’informez-vous ?"
         ],
@@ -4789,7 +4789,7 @@
             "text": "Vos cousins jouent-ils aujourd’hui ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sans mes cousins » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sans mes cousins » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Qui peut les remplacer ?"
         ],
@@ -4848,9 +4848,9 @@
             "text": "Vos voisines déjeunent-elles avec vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sans nos voisines » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sans nos voisines » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Combien de places faut-il réserver ?"
+          "Combien de places réserver ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -4907,7 +4907,7 @@
             "text": "Où a lieu le repas ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez mon oncle » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez mon oncle » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure arrivez-vous ?"
         ],
@@ -4966,9 +4966,9 @@
             "text": "Où répétez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez ma tante » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez ma tante » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Que faut-il apporter ?"
+          "Qu’est-ce qu’il faut apporter ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5025,7 +5025,7 @@
             "text": "Où laissez-vous votre vélo ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez mes amis » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez mes amis » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quand le récupérez-vous ?"
         ],
@@ -5084,7 +5084,7 @@
             "text": "Où se passe la fête ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez mes amies » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez mes amies » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Que préparez-vous ?"
         ],
@@ -5143,7 +5143,7 @@
             "text": "Pour qui achetez-vous ce livre ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour mon ami » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour mon ami » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi ce livre ?"
         ],
@@ -5202,7 +5202,7 @@
             "text": "Pour qui gardez-vous une place ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour mon amie » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour mon amie » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où voulez-vous vous asseoir ?"
         ],
@@ -5261,7 +5261,7 @@
             "text": "Pour qui préparez-vous ce gâteau ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour nos voisins » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour nos voisins » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quand allez-vous le donner ?"
         ],
@@ -5320,9 +5320,9 @@
             "text": "Pour qui réservez-vous une salle ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour mes collègues » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour mes collègues » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "De quel équipement ont-elles besoin ?"
+          "De quel équipement est-ce qu’elles ont besoin ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5379,7 +5379,7 @@
             "text": "À qui pensez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à mon père » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à mon père » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Comment gardez-vous le contact ?"
         ],
@@ -5438,9 +5438,9 @@
             "text": "À qui pensez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à notre mère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à notre mère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Quand revient-elle ?"
+          "Quand est-ce qu’elle revient ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5497,7 +5497,7 @@
             "text": "À qui pensez-vous aujourd’hui ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à mes cousins » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à mes cousins » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quel message pouvez-vous envoyer ?"
         ],
@@ -5556,9 +5556,9 @@
             "text": "À qui votre ami pense-t-il ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à ses sœurs » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à ses sœurs » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Comment peut-il leur parler ?"
+          "Comment est-ce qu’il peut leur parler ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -5615,7 +5615,7 @@
             "text": "Contre qui jouez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « contre mon frère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « contre mon frère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quand commence le match ?"
         ],
@@ -5674,7 +5674,7 @@
             "text": "Contre qui jouez-vous aux échecs ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « contre ma sœur » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « contre ma sœur » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où jouez-vous ?"
         ],
@@ -5733,7 +5733,7 @@
             "text": "Où êtes-vous par rapport à votre ami ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « devant mon ami » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « devant mon ami » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Près de quelle porte êtes-vous ?"
         ],
@@ -5792,7 +5792,7 @@
             "text": "Où marchez-vous par rapport à votre amie ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « derrière mon amie » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « derrière mon amie » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Pourquoi restez-vous à cet endroit ?"
         ],
@@ -5851,7 +5851,7 @@
             "text": "Habitez-vous loin de votre frère ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « près de mon frère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « près de mon frère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Vous voyez-vous souvent ?"
         ],
@@ -5910,7 +5910,7 @@
             "text": "Travaillez-vous loin de votre sœur ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « près de ma sœur » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « près de ma sœur » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Pouvez-vous déjeuner ensemble ?"
         ],
@@ -5969,9 +5969,9 @@
             "text": "Où attendez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « près de nos amis » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « près de nos amis » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Comment peut-on vous reconnaître ?"
+          "Comment est-ce qu’on peut vous reconnaître ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6028,7 +6028,7 @@
             "text": "Où vous installez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « près de mes cousines » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « près de mes cousines » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Restez-vous dehors ?"
         ],
@@ -6087,7 +6087,7 @@
             "text": "Où vous asseyez-vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à côté de mon père » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à côté de mon père » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où s’assied votre partenaire ?"
         ],
@@ -6146,7 +6146,7 @@
             "text": "Où restez-vous pendant l’attente ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « à côté de notre amie » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « à côté de notre amie » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Comment pouvez-vous la rassurer ?"
         ],
@@ -6205,7 +6205,7 @@
             "text": "Courez-vous aussi vite que votre frère ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que mon frère » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que mon frère » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Vous entraînez-vous ensemble ?"
         ],
@@ -6264,7 +6264,7 @@
             "text": "Nagez-vous aussi bien que votre sœur ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que ma sœur » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que ma sœur » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quand pouvez-vous venir ?"
         ],
@@ -6323,7 +6323,7 @@
             "text": "Voyagez-vous aussi souvent que vos voisins ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que nos voisins » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que nos voisins » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où aimeriez-vous aller ?"
         ],
@@ -6382,7 +6382,7 @@
             "text": "Cuisinez-vous aussi souvent que vos amies ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que mes amies » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que mes amies » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quel plat proposez-vous ?"
         ],
@@ -6441,7 +6441,7 @@
             "text": "Lisez-vous à la même vitesse que votre collègue ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que ma collègue » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que ma collègue » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Comment pouvez-vous l’aider ?"
         ],
@@ -6500,7 +6500,7 @@
             "text": "Vous levez-vous aussi tôt que votre voisin ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que mon voisin » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que mon voisin » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "À quelle heure commence votre travail ?"
         ],
@@ -6559,7 +6559,7 @@
             "text": "Pour qui est ce cadeau ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour Léa » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour Léa » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Voulez-vous l’ouvrir maintenant ?"
         ],
@@ -6618,7 +6618,7 @@
             "text": "Pour qui est ce message ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour Sami » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour Sami » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Qui l’a envoyé ?"
         ],
@@ -6677,7 +6677,7 @@
             "text": "Pour qui est cette invitation ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour ma sœur et moi » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour ma sœur et moi » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Acceptez-vous l’invitation ?"
         ],
@@ -6736,9 +6736,9 @@
             "text": "Pour qui est ce formulaire ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « pour votre frère et vous » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « pour votre frère et vous » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Faut-il remplir toutes les cases ?"
+          "Est-ce qu’il faut remplir toutes les cases ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6795,7 +6795,7 @@
             "text": "Où a lieu la réunion ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez Léa » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez Léa » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Combien de personnes viennent ?"
         ],
@@ -6854,9 +6854,9 @@
             "text": "Avec qui viens-tu à l’atelier ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec Sami » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec Sami » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "À quelle heure part-on ?"
+          "À quelle heure est-ce qu’on part ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -6913,7 +6913,7 @@
             "text": "Avec qui le responsable vient-il ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec ma sœur et moi » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec ma sœur et moi » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Quel moyen de transport choisissez-vous ?"
         ],
@@ -6972,7 +6972,7 @@
             "text": "Avec qui préparez-vous la réunion ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « avec votre collègue et vous » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « avec votre collègue et vous » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Qui apporte les documents ?"
         ],
@@ -7031,9 +7031,9 @@
             "text": "Où est la clé ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « chez Léa » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « chez Léa » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Peut-on venir la chercher ?"
+          "Est-ce qu’on peut venir la chercher ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7090,7 +7090,7 @@
             "text": "Marches-tu à la même vitesse que moi ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que Sami » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que Sami » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Peux-tu ralentir ?"
         ],
@@ -7149,7 +7149,7 @@
             "text": "Vos amis arrivent-ils à la même heure que vous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que ma sœur et moi » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que ma sœur et moi » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Pouvez-vous les rejoindre plus tôt ?"
         ],
@@ -7208,9 +7208,9 @@
             "text": "Terminez-vous à la même heure que nous ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « que votre frère et vous » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « que votre frère et vous » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
-          "Peut-on rentrer ensemble ?"
+          "Est-ce qu’on peut rentrer ensemble ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -7267,7 +7267,7 @@
             "text": "Sur qui comptez-vous pour le projecteur ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sur mon collègue » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sur mon collègue » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Que faites-vous s’il ne peut pas venir ?"
         ],
@@ -7326,7 +7326,7 @@
             "text": "Sur qui comptez-vous pour les plantes ?"
           }
         ],
-        "task": "Personne A : répondez en reprenant « sur notre voisine » avec un pronom tonique. Poursuivez l’échange, puis inversez les rôles.",
+        "task": "Personne A : répondez en reprenant « sur notre voisine » avec un pronom tonique. Poursuivez l’échange.\nÉchangez les rôles.",
         "followUps": [
           "Où laissez-vous les instructions ?"
         ],

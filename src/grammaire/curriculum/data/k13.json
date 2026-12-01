@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le passage signalé puis réécrivez l’énoncé."
+      "correct": "Corrigez la partie indiquée. Réécrivez la phrase."
     },
     "units": [
       {
@@ -3311,7 +3311,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -3324,7 +3324,7 @@
         },
         "kind": "transform",
         "prompt": "Une nouvelle entrée doit ouvrir lundi.\nInformation envisagée : la régie fait deux plans de la gare.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que la régie fasse deux plans de la gare."
         ],
@@ -3341,7 +3341,7 @@
         },
         "kind": "transform",
         "prompt": "La vente de fruits se prépare.\nFait : Lina prend un panier pour le marché.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que Lina prend un panier pour le marché."
         ],
@@ -3358,7 +3358,7 @@
         },
         "kind": "transform",
         "prompt": "Le trottoir change de direction.\nInformation envisagée : les agents ont mis une flèche devant le chantier.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les agents aient mis une flèche devant le chantier."
         ],
@@ -3375,7 +3375,7 @@
         },
         "kind": "transform",
         "prompt": "Une sortie est prévue de l’autre côté.\nFait : Maya a vu la barrière du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que Maya a vu la barrière du pont."
         ],
@@ -3392,7 +3392,7 @@
         },
         "kind": "transform",
         "prompt": "Les horaires du train ont changé.\nFait : les guides sont venus en tram jusqu’à la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les guides soient venus en tram jusqu’à la gare."
         ],
@@ -3409,7 +3409,7 @@
         },
         "kind": "transform",
         "prompt": "Le courrier doit partir aujourd’hui.\nFait : tu lis l’adresse sur l’enveloppe.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que tu lis l’adresse sur l’enveloppe."
         ],
@@ -3426,7 +3426,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat cherche une information.\nInformation envisagée : Nadir a ouvert le dossier des inscriptions.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que Nadir ait ouvert le dossier des inscriptions."
         ],
@@ -3443,7 +3443,7 @@
         },
         "kind": "transform",
         "prompt": "L’accès principal est bloqué.\nFait : les techniciennes sont sorties du bâtiment par la cour.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les techniciennes sont sorties du bâtiment par la cour."
         ],
@@ -3460,7 +3460,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe prépare le tournage.\nInformation envisagée : nous avons écrit la liste des rôles.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que nous ayons écrit la liste des rôles."
         ],
@@ -3477,7 +3477,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves attendent les livres.\nFait : Aya a reçu un carton de livres.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain qu’Aya a reçu un carton de livres."
         ],
@@ -3494,7 +3494,7 @@
         },
         "kind": "transform",
         "prompt": "Le niveau de l’eau augmente.\nFait : les chercheuses sont parties avant la fermeture de la digue.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les chercheuses soient parties avant la fermeture de la digue."
         ],
@@ -3511,7 +3511,7 @@
         },
         "kind": "transform",
         "prompt": "Le stage commence la semaine prochaine.\nFait : vous signez la feuille d’inscription.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que vous signez la feuille d’inscription."
         ],
@@ -3528,7 +3528,7 @@
         },
         "kind": "transform",
         "prompt": "Tout le monde quitte le refuge.\nInformation envisagée : les moniteurs ont éteint les lampes du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les moniteurs aient éteint les lampes du refuge."
         ],
@@ -3545,7 +3545,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe vérifie les retours.\nFait : Daria est revenue avant le dernier train.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que Daria est revenue avant le dernier train."
         ],
@@ -3562,7 +3562,7 @@
         },
         "kind": "transform",
         "prompt": "Le permis est demandé à l’entrée.\nInformation envisagée : tu as remis le permis à l’accueil.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que tu aies remis le permis à l’accueil."
         ],
@@ -3579,7 +3579,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs arrêts se ressemblent.\nFait : vous savez où attendre la navette.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que vous savez où attendre la navette."
         ],
@@ -3596,7 +3596,7 @@
         },
         "kind": "transform",
         "prompt": "L’orage se rapproche.\nInformation envisagée : les campeurs ont un abri pour la nuit.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que les campeurs aient un abri pour la nuit."
         ],
@@ -3613,7 +3613,7 @@
         },
         "kind": "transform",
         "prompt": "Les cours doivent reprendre à l’heure.\nFait : Fatou a réglé l’horloge de la salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que Fatou a réglé l’horloge de la salle."
         ],
@@ -3630,7 +3630,7 @@
         },
         "kind": "transform",
         "prompt": "Un véhicule doit entrer dans la cour.\nInformation envisagée : les ouvrières ont déplacé le poteau devant le portail.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les ouvrières aient déplacé le poteau devant le portail."
         ],
@@ -3647,7 +3647,7 @@
         },
         "kind": "transform",
         "prompt": "Le journal prépare sa page du jour.\nFait : tu as envoyé la photo au journal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que tu as envoyé la photo au journal."
         ],
@@ -3664,7 +3664,7 @@
         },
         "kind": "transform",
         "prompt": "La visite commence tôt.\nInformation envisagée : les bénévoles ont bu un café avant le départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les bénévoles aient bu un café avant le départ."
         ],
@@ -3681,7 +3681,7 @@
         },
         "kind": "transform",
         "prompt": "Personne ne l’a vue au bureau.\nFait : elle perd la clé de la bibliothèque.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain qu’elle perd la clé de la bibliothèque."
         ],
@@ -3698,7 +3698,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit relire ses notes.\nInformation envisagée : nous apportons le cahier de bord.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que nous apportions le cahier de bord."
         ],
@@ -3715,7 +3715,7 @@
         },
         "kind": "transform",
         "prompt": "La mairie ouvre sur rendez-vous.\nFait : la famille a obtenu un rendez-vous au guichet.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que la famille a obtenu un rendez-vous au guichet."
         ],
@@ -3732,7 +3732,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier dure toute la journée.\nInformation envisagée : les collègues ont préparé un repas pour le groupe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les collègues aient préparé un repas pour le groupe."
         ],
@@ -3749,7 +3749,7 @@
         },
         "kind": "transform",
         "prompt": "Deux terrains portent des noms proches.\nFait : tu reconnais le terrain derrière la gare.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que tu reconnais le terrain derrière la gare."
         ],
@@ -3766,7 +3766,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit passer sans escalier.\nInformation envisagée : vous ouvrez la porte latérale.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que vous ouvriez la porte latérale."
         ],
@@ -3783,7 +3783,7 @@
         },
         "kind": "transform",
         "prompt": "Le terrain est très grand.\nFait : le public entend le signal du départ.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que le public entend le signal du départ."
         ],
@@ -3800,7 +3800,7 @@
         },
         "kind": "transform",
         "prompt": "Le spectacle approche.\nFait : ils ont fini les essais des lumières.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette qu’ils aient fini les essais des lumières."
         ],
@@ -3817,7 +3817,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageuses doivent retrouver le groupe.\nFait : elles sont arrivées au bout de la ligne.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident qu’elles sont arrivées au bout de la ligne."
         ],
@@ -3834,7 +3834,7 @@
         },
         "kind": "transform",
         "prompt": "Le départ a été déplacé.\nInformation envisagée : Elena comprend le message de la régie.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute qu’Elena comprenne le message de la régie."
         ],
@@ -3851,7 +3851,7 @@
         },
         "kind": "transform",
         "prompt": "L’accès habituel est fermé.\nFait : nous suivons le chemin du chariot.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que nous suivons le chemin du chariot."
         ],
@@ -3868,7 +3868,7 @@
         },
         "kind": "transform",
         "prompt": "Le train est annoncé pour huit heures.\nInformation envisagée : tu as réglé ta montre sur l’heure de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que tu aies réglé ta montre sur l’heure de la gare."
         ],
@@ -3885,7 +3885,7 @@
         },
         "kind": "transform",
         "prompt": "Une valise est restée sur le quai.\nFait : le chauffeur a attendu le dernier voyageur.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que le chauffeur a attendu le dernier voyageur."
         ],
@@ -3902,7 +3902,7 @@
         },
         "kind": "transform",
         "prompt": "Le service de livraison commence tôt.\nFait : les stagiaires se sont levés avant six heures pour le service.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les stagiaires se soient levés avant six heures pour le service."
         ],
@@ -3919,7 +3919,7 @@
         },
         "kind": "transform",
         "prompt": "Le tournage a lieu dans un musée.\nFait : Zoé est à l’heure au tournage.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que Zoé est à l’heure au tournage."
         ],
@@ -3936,7 +3936,7 @@
         },
         "kind": "transform",
         "prompt": "L’orchestre est prêt.\nInformation envisagée : les régisseurs ont tiré le rideau avant le premier morceau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les régisseurs aient tiré le rideau avant le premier morceau."
         ],
@@ -3953,7 +3953,7 @@
         },
         "kind": "transform",
         "prompt": "La porte est étroite.\nFait : vous vérifiez les mesures du meuble.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que vous vérifiez les mesures du meuble."
         ],
@@ -3970,7 +3970,7 @@
         },
         "kind": "transform",
         "prompt": "La salle est pleine.\nInformation envisagée : elle s’est assise près de la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible qu’elle se soit assise près de la sortie."
         ],
@@ -3987,7 +3987,7 @@
         },
         "kind": "transform",
         "prompt": "L’horaire du repas a été avancé.\nFait : les cuisinières ont servi la soupe avant midi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que les cuisinières ont servi la soupe avant midi."
         ],
@@ -4004,7 +4004,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit suivre un chemin en forêt.\nFait : Noé a retrouvé la boussole du club.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que Noé ait retrouvé la boussole du club."
         ],
@@ -4021,7 +4021,7 @@
         },
         "kind": "transform",
         "prompt": "Le chemin du col est fermé.\nFait : nous descendons par le sentier du refuge.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que nous descendons par le sentier du refuge."
         ],
@@ -4038,7 +4038,7 @@
         },
         "kind": "transform",
         "prompt": "Le contrôle peut se faire sur papier.\nInformation envisagée : tu as imprimé les billets pour le théâtre.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que tu aies imprimé les billets pour le théâtre."
         ],
@@ -4055,7 +4055,7 @@
         },
         "kind": "transform",
         "prompt": "Les vélos restent à l’abri la nuit.\nFait : les cyclistes sont rentrés avant la fermeture du garage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les cyclistes sont rentrés avant la fermeture du garage."
         ],
@@ -4072,7 +4072,7 @@
         },
         "kind": "transform",
         "prompt": "Les jardiniers portent des plantes.\nInformation envisagée : l’élève a tenu la porte pour les jardiniers.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que l’élève ait tenu la porte pour les jardiniers."
         ],
@@ -4089,7 +4089,7 @@
         },
         "kind": "transform",
         "prompt": "Deux cartes montrent le même quartier.\nFait : les jeunes ont choisi les cartes pour le parcours.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que les jeunes ont choisi les cartes pour le parcours."
         ],
@@ -4106,7 +4106,7 @@
         },
         "kind": "transform",
         "prompt": "Les cartons contiennent du matériel de cours.\nInformation envisagée : Inès peut abriter les cartons de la pluie.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite qu’Inès puisse abriter les cartons de la pluie."
         ],
@@ -4123,7 +4123,7 @@
         },
         "kind": "transform",
         "prompt": "La nouvelle sortie donne sur le parc.\nFait : nous disons où se trouve la sortie.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que nous disons où se trouve la sortie."
         ],
@@ -4140,7 +4140,7 @@
         },
         "kind": "transform",
         "prompt": "La barrière doit rester fermée.\nInformation envisagée : l’agent a posé une pancarte près du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que l’agent ait posé une pancarte près du pont."
         ],
@@ -4157,7 +4157,7 @@
         },
         "kind": "transform",
         "prompt": "Deux visiteurs n’ont pas trouvé le bouton.\nFait : vous avez essayé la sonnette à l’entrée.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que vous avez essayé la sonnette à l’entrée."
         ],
@@ -4174,7 +4174,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe accueille de nouveaux visiteurs.\nInformation envisagée : les médiatrices ont lu les consignes à voix haute.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les médiatrices aient lu les consignes à voix haute."
         ],
@@ -4191,7 +4191,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier change son système de prêt.\nFait : Nora a ouvert le casier de prêt avec le nouveau code.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que Nora a ouvert le casier de prêt avec le nouveau code."
         ],
@@ -4208,7 +4208,7 @@
         },
         "kind": "transform",
         "prompt": "Un signal sonore retentit près de l’entrée.\nInformation envisagée : le technicien reconnaît le signal d’alarme du tableau.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que le technicien reconnaisse le signal d’alarme du tableau."
         ],
@@ -4225,7 +4225,7 @@
         },
         "kind": "transform",
         "prompt": "Le grand studio est occupé.\nFait : les musiciens ont pu répéter le duo dans la petite salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que les musiciens ont pu répéter le duo dans la petite salle."
         ],
@@ -4242,7 +4242,7 @@
         },
         "kind": "transform",
         "prompt": "Le stand attend une livraison.\nInformation envisagée : Yara a reçu les cagettes destinées au marché du samedi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute qu’Yara ait reçu les cagettes destinées au marché du samedi."
         ],
@@ -4259,7 +4259,7 @@
         },
         "kind": "transform",
         "prompt": "Le niveau de l’eau monte près de la berge.\nFait : les volontaires sont revenus à l’abri par le chemin du canal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les volontaires sont revenus à l’abri par le chemin du canal."
         ],
@@ -4276,7 +4276,7 @@
         },
         "kind": "transform",
         "prompt": "L’écran de la grande salle est en panne.\nInformation envisagée : nous devons changer de salle pour la projection.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que nous devions changer de salle pour la projection."
         ],
@@ -4293,7 +4293,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier mobile a déplacé son matériel.\nFait : vous savez où retrouver les boîtes à outils.\nIl s’agit de la situation au moment où l’on parle.",
-        "directive": "Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que vous savez où retrouver les boîtes à outils."
         ],
@@ -4310,7 +4310,7 @@
         },
         "kind": "transform",
         "prompt": "Un orage est annoncé pour le quartier.\nFait : la gardienne a fermé les volets de la salle avant l’averse.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que la gardienne ait fermé les volets de la salle avant l’averse."
         ],
@@ -4327,7 +4327,7 @@
         },
         "kind": "transform",
         "prompt": "La rencontre avec le public a lieu dans la grande salle.\nFait : les lectrices sont parvenues à lire leur texte malgré la panne de micro.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que les lectrices sont parvenues à lire leur texte malgré la panne de micro."
         ],
@@ -4356,7 +4356,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -4402,7 +4402,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-plans-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "L’entrée ouvre lundi."
             ],
@@ -4414,7 +4414,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-plans-q3",
-            "prompt": "Quel accès est montré dans le second plan ?",
+            "prompt": "Quelle entrée voit-on sur le deuxième plan ?",
             "answers": [
               "L’accès sans escalier par la place du Marché."
             ],
@@ -4483,7 +4483,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-panier-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Les fruits sont prêts dès huit heures."
             ],
@@ -4495,7 +4495,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-panier-q3",
-            "prompt": "Pour quels fruits les sachets habituels sont-ils trop petits ?",
+            "prompt": "Pour quels fruits est-ce que les sachets habituels sont trop petits ?",
             "answers": [
               "Pour les poires."
             ],
@@ -4507,7 +4507,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-panier-q4",
-            "prompt": "Pourquoi le responsable a-t-il posé les cagettes près du mur ?",
+            "prompt": "Pourquoi est-ce que le responsable a posé les cagettes près du mur ?",
             "answers": [
               "Pour libérer un passage au milieu du stand."
             ],
@@ -4564,7 +4564,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-travaux-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le trottoir opposé reste accessible."
             ],
@@ -4588,7 +4588,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-travaux-q4",
-            "prompt": "Quelles mesures la commune envisage-t-elle si le détour devient trop étroit ?",
+            "prompt": "Quelles mesures est-ce que la commune envisage si le détour devient trop étroit ?",
             "answers": [
               "Déplacer une barrière et publier un nouveau plan."
             ],
@@ -4645,7 +4645,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-pont-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "L’ancien pont est fermé aux vélos."
             ],
@@ -4657,7 +4657,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-pont-q3",
-            "prompt": "Quel matériel le groupe n’a-t-il pas apporté ?",
+            "prompt": "Quel matériel est-ce que le groupe n’a pas apporté ?",
             "answers": [
               "Des cadenas de rechange."
             ],
@@ -4726,7 +4726,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-tournee-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le départ se fera près du kiosque."
             ],
@@ -4738,7 +4738,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-tournee-q3",
-            "prompt": "De quel côté les personnes doivent-elles tourner après la fontaine ?",
+            "prompt": "De quel côté est-ce que les personnes doivent tourner après la fontaine ?",
             "answers": [
               "À gauche."
             ],
@@ -4750,7 +4750,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-tournee-q4",
-            "prompt": "Pourquoi les guides n’ont-ils pas pris l’un des deux cars ?",
+            "prompt": "Pourquoi est-ce que les guides n’ont pas pris l’un des deux cars ?",
             "answers": [
               "Ils étaient réservés pour un autre groupe."
             ],
@@ -4807,7 +4807,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-enveloppe-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le bureau du fond reçoit les courriers jusqu’à midi."
             ],
@@ -4819,7 +4819,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-enveloppe-q3",
-            "prompt": "Où faut-il sonner si le hall est fermé ?",
+            "prompt": "Où sonner si le hall est fermé ?",
             "answers": [
               "À la réception."
             ],
@@ -4831,7 +4831,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-enveloppe-q4",
-            "prompt": "Quelle précision la secrétaire demande-t-elle d’ajouter après le numéro de la porte ?",
+            "prompt": "Quelle précision est-ce que la secrétaire demande d’ajouter après le numéro de la porte ?",
             "answers": [
               "Le nom de la personne responsable."
             ],
@@ -4888,7 +4888,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-dossier-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Les élèves déjà inscrits gardent leur place."
             ],
@@ -4900,7 +4900,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-dossier-q3",
-            "prompt": "Pourquoi Nadir va-t-il redemander l’adresse aux élèves concernés ?",
+            "prompt": "Pourquoi est-ce que Nadir va redemander l’adresse aux élèves concernés ?",
             "answers": [
               "Deux lignes portaient le même code."
             ],
@@ -4969,7 +4969,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-cable-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le courant est revenu dans les bureaux."
             ],
@@ -4981,7 +4981,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-cable-q3",
-            "prompt": "À qui le gardien a-t-il rendu les clés ?",
+            "prompt": "À qui est-ce que le gardien a rendu les clés ?",
             "answers": [
               "Au responsable de la sécurité."
             ],
@@ -4993,7 +4993,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-cable-q4",
-            "prompt": "Que faut-il faire avant de pouvoir rebrancher l’appareil ?",
+            "prompt": "Qu’est-ce qu’il faut faire avant de pouvoir rebrancher l’appareil ?",
             "answers": [
               "Il faut l’examiner."
             ],
@@ -5050,7 +5050,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-liste-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le tournage commencera près de l’escalier."
             ],
@@ -5062,7 +5062,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-liste-q3",
-            "prompt": "Où prendra-t-on les inscriptions pour le lendemain ?",
+            "prompt": "Où est-ce qu’on prendra les inscriptions pour le lendemain ?",
             "answers": [
               "À la petite table."
             ],
@@ -5074,7 +5074,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-liste-q4",
-            "prompt": "Comment le groupe compte-t-il limiter le bruit du couloir pendant l’enregistrement ?",
+            "prompt": "Comment est-ce que le groupe compte limiter le bruit du couloir pendant l’enregistrement ?",
             "answers": [
               "Une seule personne restera près de la porte."
             ],
@@ -5131,7 +5131,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-carton-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Les livres seront prêtés dès vendredi."
             ],
@@ -5143,7 +5143,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-carton-q3",
-            "prompt": "Quand les élèves choisiront-ils leur premier ouvrage ?",
+            "prompt": "Quand est-ce que les élèves choisiront leur premier ouvrage ?",
             "answers": [
               "À la fin de la pause."
             ],
@@ -5155,7 +5155,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-carton-q4",
-            "prompt": "Que doit-on expliquer dans sa recommandation sans dévoiler la fin du livre ?",
+            "prompt": "Qu’est-ce qu’on doit expliquer dans sa recommandation sans dévoiler la fin du livre ?",
             "answers": [
               "Pourquoi on a choisi ce livre."
             ],
@@ -5212,7 +5212,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-digue-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le niveau continue de monter."
             ],
@@ -5224,7 +5224,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-digue-q3",
-            "prompt": "Avec quelles mesures l’équipe comparera-t-elle ses premières notes ?",
+            "prompt": "Avec quelles mesures est-ce que l’équipe comparera ses premières notes ?",
             "answers": [
               "Celles du lendemain matin."
             ],
@@ -5293,7 +5293,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-contrat-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le stage commence lundi."
             ],
@@ -5317,7 +5317,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-contrat-q4",
-            "prompt": "À quel moment les horaires seront-ils expliqués le premier jour ?",
+            "prompt": "À quel moment est-ce que les horaires seront expliqués le premier jour ?",
             "answers": [
               "Avant la pause du matin."
             ],
@@ -5374,7 +5374,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-lampes-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le local à skis reste fermé."
             ],
@@ -5455,7 +5455,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-retour-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Toutes les personnes sont revenues."
             ],
@@ -5467,7 +5467,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-retour-q3",
-            "prompt": "Où deux collègues ont-ils rendu les badges ?",
+            "prompt": "Où est-ce que deux collègues ont rendu les badges ?",
             "answers": [
               "À l’entrée du dépôt."
             ],
@@ -5536,7 +5536,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-permis-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le groupe passera par l’entrée sud."
             ],
@@ -5548,7 +5548,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-permis-q3",
-            "prompt": "Où faut-il laisser son sac avant la visite ?",
+            "prompt": "Où laisser son sac avant la visite ?",
             "answers": [
               "Près de la table."
             ],
@@ -5617,7 +5617,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-horaire-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le bus fait demi-tour derrière le magasin."
             ],
@@ -5629,7 +5629,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-horaire-q3",
-            "prompt": "Quel changement recommande une voyageuse ?",
+            "prompt": "Quel changement conseille une voyageuse ?",
             "answers": [
               "Déplacer le panneau du bon côté de la rue."
             ],
@@ -5698,7 +5698,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-tente-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le pré reste fermé ce matin."
             ],
@@ -5710,7 +5710,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-tente-q3",
-            "prompt": "Où les campeurs ont-ils pris leur petit-déjeuner ?",
+            "prompt": "Où est-ce que les campeurs ont pris leur petit-déjeuner ?",
             "answers": [
               "Dans la petite grange."
             ],
@@ -5779,7 +5779,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-horloge-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Les cours reprennent à neuf heures."
             ],
@@ -5791,7 +5791,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-horloge-q3",
-            "prompt": "Quelle heure servira de référence à Fatou ?",
+            "prompt": "Sur quelle heure Fatou doit-elle se baser ?",
             "answers": [
               "Celle indiquée par le secrétariat."
             ],
@@ -5803,7 +5803,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-horloge-q4",
-            "prompt": "Où peut-on attendre avant l’arrivée du groupe ?",
+            "prompt": "Où est-ce qu’on peut attendre avant l’arrivée du groupe ?",
             "answers": [
               "Dans la salle voisine."
             ],
@@ -5860,7 +5860,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-poteau-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "Le passage piéton reste ouvert."
             ],
@@ -5872,7 +5872,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-poteau-q3",
-            "prompt": "Où le premier chauffeur s’arrêtera-t-il ?",
+            "prompt": "Où est-ce que le premier chauffeur s’arrêtera ?",
             "answers": [
               "À la borne verte."
             ],
@@ -5884,7 +5884,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-poteau-q4",
-            "prompt": "Pourquoi l’accès par le portail est-il important cet après-midi ?",
+            "prompt": "Pourquoi est-ce que l’accès par le portail est important cet après-midi ?",
             "answers": [
               "Deux camionnettes doivent venir livrer le matériel."
             ],
@@ -5941,7 +5941,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-photo-q2",
-            "prompt": "Quelle information le texte présente-t-il comme confirmée ?",
+            "prompt": "Quelle information est sûre dans le texte ?",
             "answers": [
               "La photo paraîtra vendredi."
             ],
@@ -5953,7 +5953,7 @@
           },
           {
             "id": "gram-ex-k13-curriculum-d-b1-photo-q3",
-            "prompt": "De quoi le journal a-t-il besoin pour publier le nom du photographe ?",
+            "prompt": "De quoi est-ce que le journal a besoin pour publier le nom du photographe ?",
             "answers": [
               "De l’accord du photographe."
             ],
@@ -6001,7 +6001,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -6015,7 +6015,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une nouvelle entrée doit ouvrir lundi.\nInformation envisagée : la régie fait deux plans de la gare.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que la régie fasse deux plans de la gare."
         ],
@@ -6047,7 +6047,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La vente de fruits se prépare.\nFait : Lina prend un panier pour le marché.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que Lina prend un panier pour le marché."
         ],
@@ -6079,7 +6079,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le trottoir change de direction.\nInformation envisagée : les agents ont mis une flèche devant le chantier.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les agents aient mis une flèche devant le chantier."
         ],
@@ -6111,7 +6111,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une sortie est prévue de l’autre côté.\nFait : Maya a vu la barrière du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que Maya a vu la barrière du pont."
         ],
@@ -6143,7 +6143,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les horaires du train ont changé.\nFait : les guides sont venus en tram jusqu’à la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les guides soient venus en tram jusqu’à la gare."
         ],
@@ -6175,7 +6175,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le courrier doit partir aujourd’hui.\nFait : tu lis l’adresse sur l’enveloppe.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que tu lis l’adresse sur l’enveloppe."
         ],
@@ -6207,7 +6207,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le secrétariat cherche une information.\nInformation envisagée : Nadir a ouvert le dossier des inscriptions.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que Nadir ait ouvert le dossier des inscriptions."
         ],
@@ -6239,7 +6239,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accès principal est bloqué.\nFait : les techniciennes sont sorties du bâtiment par la cour.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les techniciennes sont sorties du bâtiment par la cour."
         ],
@@ -6271,7 +6271,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe prépare le tournage.\nInformation envisagée : nous avons écrit la liste des rôles.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que nous ayons écrit la liste des rôles."
         ],
@@ -6303,7 +6303,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves attendent les livres.\nFait : Aya a reçu un carton de livres.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain qu’Aya a reçu un carton de livres."
         ],
@@ -6335,7 +6335,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le niveau de l’eau augmente.\nFait : les chercheuses sont parties avant la fermeture de la digue.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les chercheuses soient parties avant la fermeture de la digue."
         ],
@@ -6367,7 +6367,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le stage commence la semaine prochaine.\nFait : vous signez la feuille d’inscription.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que vous signez la feuille d’inscription."
         ],
@@ -6399,7 +6399,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tout le monde quitte le refuge.\nInformation envisagée : les moniteurs ont éteint les lampes du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les moniteurs aient éteint les lampes du refuge."
         ],
@@ -6431,7 +6431,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipe vérifie les retours.\nFait : Daria est revenue avant le dernier train.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que Daria est revenue avant le dernier train."
         ],
@@ -6463,7 +6463,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le permis est demandé à l’entrée.\nInformation envisagée : tu as remis le permis à l’accueil.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que tu aies remis le permis à l’accueil."
         ],
@@ -6495,7 +6495,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs arrêts se ressemblent.\nFait : vous savez où attendre la navette.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que vous savez où attendre la navette."
         ],
@@ -6527,7 +6527,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’orage se rapproche.\nInformation envisagée : les campeurs ont un abri pour la nuit.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que les campeurs aient un abri pour la nuit."
         ],
@@ -6559,7 +6559,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cours doivent reprendre à l’heure.\nFait : Fatou a réglé l’horloge de la salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que Fatou a réglé l’horloge de la salle."
         ],
@@ -6591,7 +6591,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un véhicule doit entrer dans la cour.\nInformation envisagée : les ouvrières ont déplacé le poteau devant le portail.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les ouvrières aient déplacé le poteau devant le portail."
         ],
@@ -6623,7 +6623,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le journal prépare sa page du jour.\nFait : tu as envoyé la photo au journal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que tu as envoyé la photo au journal."
         ],
@@ -6655,7 +6655,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La visite commence tôt.\nInformation envisagée : les bénévoles ont bu un café avant le départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les bénévoles aient bu un café avant le départ."
         ],
@@ -6687,7 +6687,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Personne ne l’a vue au bureau.\nFait : elle perd la clé de la bibliothèque.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain qu’elle perd la clé de la bibliothèque."
         ],
@@ -6719,7 +6719,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit relire ses notes.\nInformation envisagée : nous apportons le cahier de bord.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que nous apportions le cahier de bord."
         ],
@@ -6751,7 +6751,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La mairie ouvre sur rendez-vous.\nFait : la famille a obtenu un rendez-vous au guichet.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que la famille a obtenu un rendez-vous au guichet."
         ],
@@ -6783,7 +6783,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier dure toute la journée.\nInformation envisagée : les collègues ont préparé un repas pour le groupe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les collègues aient préparé un repas pour le groupe."
         ],
@@ -6815,7 +6815,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux terrains portent des noms proches.\nFait : tu reconnais le terrain derrière la gare.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que tu reconnais le terrain derrière la gare."
         ],
@@ -6847,7 +6847,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit passer sans escalier.\nInformation envisagée : vous ouvrez la porte latérale.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que vous ouvriez la porte latérale."
         ],
@@ -6879,7 +6879,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le terrain est très grand.\nFait : le public entend le signal du départ.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que le public entend le signal du départ."
         ],
@@ -6911,7 +6911,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le spectacle approche.\nFait : ils ont fini les essais des lumières.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette qu’ils aient fini les essais des lumières."
         ],
@@ -6943,7 +6943,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageuses doivent retrouver le groupe.\nFait : elles sont arrivées au bout de la ligne.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident qu’elles sont arrivées au bout de la ligne."
         ],
@@ -6975,7 +6975,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le départ a été déplacé.\nInformation envisagée : Elena comprend le message de la régie.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute qu’Elena comprenne le message de la régie."
         ],
@@ -7007,7 +7007,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accès habituel est fermé.\nFait : nous suivons le chemin du chariot.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que nous suivons le chemin du chariot."
         ],
@@ -7039,7 +7039,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le train est annoncé pour huit heures.\nInformation envisagée : tu as réglé ta montre sur l’heure de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que tu aies réglé ta montre sur l’heure de la gare."
         ],
@@ -7071,7 +7071,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une valise est restée sur le quai.\nFait : le chauffeur a attendu le dernier voyageur.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que le chauffeur a attendu le dernier voyageur."
         ],
@@ -7103,7 +7103,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le service de livraison commence tôt.\nFait : les stagiaires se sont levés avant six heures pour le service.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que les stagiaires se soient levés avant six heures pour le service."
         ],
@@ -7135,7 +7135,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le tournage a lieu dans un musée.\nFait : Zoé est à l’heure au tournage.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que Zoé est à l’heure au tournage."
         ],
@@ -7167,7 +7167,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’orchestre est prêt.\nInformation envisagée : les régisseurs ont tiré le rideau avant le premier morceau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que les régisseurs aient tiré le rideau avant le premier morceau."
         ],
@@ -7199,7 +7199,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La porte est étroite.\nFait : vous vérifiez les mesures du meuble.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que vous vérifiez les mesures du meuble."
         ],
@@ -7231,7 +7231,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle est pleine.\nInformation envisagée : elle s’est assise près de la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible qu’elle se soit assise près de la sortie."
         ],
@@ -7263,7 +7263,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’horaire du repas a été avancé.\nFait : les cuisinières ont servi la soupe avant midi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que les cuisinières ont servi la soupe avant midi."
         ],
@@ -7295,7 +7295,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit suivre un chemin en forêt.\nFait : Noé a retrouvé la boussole du club.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que Noé ait retrouvé la boussole du club."
         ],
@@ -7327,7 +7327,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chemin du col est fermé.\nFait : nous descendons par le sentier du refuge.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que nous descendons par le sentier du refuge."
         ],
@@ -7359,7 +7359,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le contrôle peut se faire sur papier.\nInformation envisagée : tu as imprimé les billets pour le théâtre.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que tu aies imprimé les billets pour le théâtre."
         ],
@@ -7391,7 +7391,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les vélos restent à l’abri la nuit.\nFait : les cyclistes sont rentrés avant la fermeture du garage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les cyclistes sont rentrés avant la fermeture du garage."
         ],
@@ -7423,7 +7423,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les jardiniers portent des plantes.\nInformation envisagée : l’élève a tenu la porte pour les jardiniers.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que l’élève ait tenu la porte pour les jardiniers."
         ],
@@ -7455,7 +7455,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux cartes montrent le même quartier.\nFait : les jeunes ont choisi les cartes pour le parcours.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que les jeunes ont choisi les cartes pour le parcours."
         ],
@@ -7487,7 +7487,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cartons contiennent du matériel de cours.\nInformation envisagée : Inès peut abriter les cartons de la pluie.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite qu’Inès puisse abriter les cartons de la pluie."
         ],
@@ -7519,7 +7519,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La nouvelle sortie donne sur le parc.\nFait : nous disons où se trouve la sortie.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que nous disons où se trouve la sortie."
         ],
@@ -7551,7 +7551,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La barrière doit rester fermée.\nInformation envisagée : l’agent a posé une pancarte près du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute que l’agent ait posé une pancarte près du pont."
         ],
@@ -7583,7 +7583,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux visiteurs n’ont pas trouvé le bouton.\nFait : vous avez essayé la sonnette à l’entrée.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que vous avez essayé la sonnette à l’entrée."
         ],
@@ -7615,7 +7615,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe accueille de nouveaux visiteurs.\nInformation envisagée : les médiatrices ont lu les consignes à voix haute.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que les médiatrices aient lu les consignes à voix haute."
         ],
@@ -7647,7 +7647,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier change son système de prêt.\nFait : Nora a ouvert le casier de prêt avec le nouveau code.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que Nora a ouvert le casier de prêt avec le nouveau code."
         ],
@@ -7679,7 +7679,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un signal sonore retentit près de l’entrée.\nInformation envisagée : le technicien reconnaît le signal d’alarme du tableau.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable souhaite que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable souhaite que le technicien reconnaisse le signal d’alarme du tableau."
         ],
@@ -7711,7 +7711,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le grand studio est occupé.\nFait : les musiciens ont pu répéter le duo dans la petite salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que les musiciens ont pu répéter le duo dans la petite salle."
         ],
@@ -7743,7 +7743,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le stand attend une livraison.\nInformation envisagée : Yara a reçu les cagettes destinées au marché du samedi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le groupe doute que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe doute qu’Yara ait reçu les cagettes destinées au marché du samedi."
         ],
@@ -7775,7 +7775,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le niveau de l’eau monte près de la berge.\nFait : les volontaires sont revenus à l’abri par le chemin du canal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Le service confirme que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le service confirme que les volontaires sont revenus à l’abri par le chemin du canal."
         ],
@@ -7807,7 +7807,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’écran de la grande salle est en panne.\nInformation envisagée : nous devons changer de salle pour la projection.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est possible que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est possible que nous devions changer de salle pour la projection."
         ],
@@ -7839,7 +7839,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier mobile a déplacé son matériel.\nFait : vous savez où retrouver les boîtes à outils.\nIl s’agit de la situation au moment où l’on parle.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « On est certain que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est certain que vous savez où retrouver les boîtes à outils."
         ],
@@ -7871,7 +7871,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un orage est annoncé pour le quartier.\nFait : la gardienne a fermé les volets de la salle avant l’averse.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « La personne responsable regrette que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable regrette que la gardienne ait fermé les volets de la salle avant l’averse."
         ],
@@ -7903,7 +7903,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La rencontre avec le public a lieu dans la grande salle.\nFait : les lectrices sont parvenues à lire leur texte malgré la panne de micro.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Conservez les faits et le repère temporel.",
+        "task": "Présentez l’information selon l’expression demandée. Choisissez le mode et le temps appropriés. Reformulez avec « Il est évident que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Il est évident que les lectrices sont parvenues à lire leur texte malgré la panne de micro."
         ],

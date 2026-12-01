@@ -19,7 +19,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -38,7 +38,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-cour-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "La cour était inondée."
             ],
@@ -64,7 +64,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-cour-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La prof a ouvert le préau."
             ],
@@ -76,7 +76,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-cour-q3",
-            "prompt": "Par quelle porte les élèves sont-ils sortis mardi ?",
+            "prompt": "Par quelle porte est-ce que les élèves sont sortis mardi ?",
             "answers": [
               "Par la porte de la cantine."
             ],
@@ -106,7 +106,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-tram-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "La ligne de tram était coupée."
             ],
@@ -132,7 +132,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-tram-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La régie a ajouté un départ à huit heures."
             ],
@@ -174,7 +174,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-porte-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le bouton était trop haut."
             ],
@@ -200,7 +200,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-porte-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La concierge a installé un bouton plus bas."
             ],
@@ -212,7 +212,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-porte-q3",
-            "prompt": "Pendant quelles heures l’entrée latérale est-elle ouverte ?",
+            "prompt": "Pendant quelles heures est-ce que l’entrée latérale est ouverte ?",
             "answers": [
               "De dix heures à seize heures."
             ],
@@ -242,7 +242,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-bibliobus-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le village a prêté une place de stationnement."
             ],
@@ -268,7 +268,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-bibliobus-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le conducteur a préparé un itinéraire plus court."
             ],
@@ -280,7 +280,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-bibliobus-q3",
-            "prompt": "Où les habitants se sont-ils réunis ?",
+            "prompt": "Où est-ce que les habitants se sont réunis ?",
             "answers": [
               "Près du four communal."
             ],
@@ -310,7 +310,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-fuite-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Une fuite a mouillé le plafond."
             ],
@@ -336,7 +336,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-fuite-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Les employés ont sorti les cartons."
             ],
@@ -348,7 +348,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-fuite-q3",
-            "prompt": "Où l’équipe a-t-elle trouvé une flaque ?",
+            "prompt": "Où est-ce que l’équipe a trouvé une flaque ?",
             "answers": [
               "Sous l’étagère du fond."
             ],
@@ -378,7 +378,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-plage-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "La passerelle était fermée."
             ],
@@ -404,7 +404,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-plage-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La commune a posé une flèche au croisement."
             ],
@@ -416,7 +416,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-plage-q3",
-            "prompt": "Vers quelle heure le groupe est-il arrivé du côté du bois ?",
+            "prompt": "Vers quelle heure est-ce que le groupe est arrivé du côté du bois ?",
             "answers": [
               "Vers onze heures."
             ],
@@ -446,7 +446,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-concert-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le public du fond entendait mal."
             ],
@@ -472,7 +472,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-concert-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La régie a fait un essai avant l’ouverture."
             ],
@@ -514,7 +514,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-courrier-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le guichet fermait à seize heures."
             ],
@@ -540,7 +540,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-courrier-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le secrétariat a proposé un rendez-vous à dix-sept heures."
             ],
@@ -552,7 +552,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-courrier-q3",
-            "prompt": "Quel document faut-il apporter ?",
+            "prompt": "Quel document apporter ?",
             "answers": [
               "Sa carte."
             ],
@@ -582,7 +582,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-sacs-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Les sacs étaient presque identiques."
             ],
@@ -608,7 +608,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-sacs-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le club a cousu des étiquettes."
             ],
@@ -650,7 +650,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-fresque-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Des taches sont apparues près de la fresque."
             ],
@@ -676,7 +676,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-fresque-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Une bénévole a fixé une bâche."
             ],
@@ -688,7 +688,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-fresque-q3",
-            "prompt": "Que représente la fresque ?",
+            "prompt": "Qu’est-ce qu’on voit sur la fresque ?",
             "answers": [
               "Le lac en hiver."
             ],
@@ -718,7 +718,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-horaire-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le texte était trop petit."
             ],
@@ -744,7 +744,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-horaire-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La gare a imprimé un nouvel horaire."
             ],
@@ -756,7 +756,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-horaire-q3",
-            "prompt": "À quel moment l’horaire change-t-il ?",
+            "prompt": "Quand est-ce que l’horaire change ?",
             "answers": [
               "Lundi à cinq heures."
             ],
@@ -786,7 +786,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-vitrine-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le musée a reçu une liste d’inventaire."
             ],
@@ -812,7 +812,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-vitrine-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La conservatrice a placé les étiquettes sous les objets."
             ],
@@ -854,7 +854,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-tournoi-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le terrain était détrempé."
             ],
@@ -880,7 +880,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-tournoi-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le club a réservé le gymnase."
             ],
@@ -922,7 +922,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-pique-nique-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le soleil chauffait les bancs."
             ],
@@ -948,7 +948,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-pique-nique-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Une animatrice a déplacé une table."
             ],
@@ -960,7 +960,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-pique-nique-q3",
-            "prompt": "Pourquoi mon amie voulait-elle s’asseoir près des jeux ?",
+            "prompt": "Pourquoi est-ce que mon amie voulait s’asseoir près des jeux ?",
             "answers": [
               "Pour garder les sacs en vue."
             ],
@@ -990,7 +990,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-ascenseur-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "L’ascenseur était en panne."
             ],
@@ -1016,7 +1016,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-ascenseur-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La directrice a annoncé le nouvel accès à l’entrée."
             ],
@@ -1058,7 +1058,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-livres-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "La bibliothèque fermait avant le retour du car."
             ],
@@ -1084,7 +1084,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-livres-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La mairie a fixé une boîte à côté du portail."
             ],
@@ -1126,7 +1126,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-gilets-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Les gilets étaient trop grands."
             ],
@@ -1152,7 +1152,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-gilets-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le guide a classé les gilets par taille."
             ],
@@ -1164,7 +1164,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-gilets-q3",
-            "prompt": "Quel jour le guide travaille-t-il avec ces groupes ?",
+            "prompt": "Quel jour est-ce que le guide travaille avec ces groupes ?",
             "answers": [
               "Le mercredi."
             ],
@@ -1194,7 +1194,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-froid-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Les radiateurs ne fonctionnaient plus."
             ],
@@ -1220,7 +1220,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-froid-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Le gardien a apporté des couvertures."
             ],
@@ -1262,7 +1262,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-piste-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le vent avait emporté une flèche."
             ],
@@ -1288,7 +1288,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-piste-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "Une bénévole a montré le parcours sur un plan."
             ],
@@ -1300,7 +1300,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-piste-q3",
-            "prompt": "De quel endroit la course est-elle partie ?",
+            "prompt": "De quel endroit est-ce que la course est partie ?",
             "answers": [
               "Près du banc vert."
             ],
@@ -1330,7 +1330,7 @@
         "questions": [
           {
             "id": "gram-ex-k3-communication-ce-a2-digue-q1",
-            "prompt": "Quelle raison est donnée après le mot « car » dans le deuxième paragraphe ?",
+            "prompt": "Relisez le deuxième paragraphe. Quelle raison vient après le mot « car » ?",
             "answers": [
               "Le chemin de la digue était barré."
             ],
@@ -1356,7 +1356,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-digue-q2",
-            "prompt": "Quelle autre action a été entreprise pour améliorer la situation ?",
+            "prompt": "Quelle autre action aide à améliorer la situation ?",
             "answers": [
               "La commune a prévenu le club."
             ],
@@ -1368,7 +1368,7 @@
           },
           {
             "id": "gram-ex-k3-communication-ce-a2-digue-q3",
-            "prompt": "Quelle règle s’applique aux chiens près du lac ?",
+            "prompt": "Quelle est la règle pour les chiens près du lac ?",
             "answers": [
               "Ils doivent être tenus en laisse."
             ],
@@ -1404,7 +1404,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -1418,7 +1418,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont pris leur pause sous le préau. La cour était inondée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les élèves ont pris leur pause sous le préau à cause de la pluie."
         ],
@@ -1450,7 +1450,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les voyageurs ont pris la navette, car la ligne de tram était coupée."
         ],
@@ -1482,7 +1482,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont demandé de l’aide. Le bouton était trop haut.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les visiteurs ont demandé de l’aide parce que le bouton était trop haut."
         ],
@@ -1514,7 +1514,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le village a prêté une place de stationnement.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le bibliobus s’est arrêté au hameau grâce au soutien du village."
         ],
@@ -1546,7 +1546,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La bibliothécaire a fermé la réserve. Une fuite a mouillé le plafond.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La bibliothécaire a fermé la réserve, car une fuite a mouillé le plafond."
         ],
@@ -1578,7 +1578,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les familles ont suivi le sentier du bois parce que la passerelle était fermée."
         ],
@@ -1610,7 +1610,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public du fond entendait mal.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le technicien a déplacé un haut-parleur à cause du volume trop faible."
         ],
@@ -1642,7 +1642,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le guichet fermait à seize heures.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi, car le guichet fermait à seize heures."
         ],
@@ -1674,7 +1674,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les moniteurs ont confondu deux affaires. Les sacs étaient presque identiques.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les moniteurs ont confondu deux affaires parce que les sacs étaient presque identiques."
         ],
@@ -1706,7 +1706,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le musée a déplacé un stand à cause des éclaboussures."
         ],
@@ -1738,7 +1738,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Le texte était trop petit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet, car le texte était trop petit."
         ],
@@ -1770,7 +1770,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles ont identifié les objets. Le musée a reçu une liste d’inventaire.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les bénévoles ont identifié les objets grâce à la liste d’inventaire."
         ],
@@ -1802,7 +1802,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le club a déplacé les matchs au gymnase. Le terrain était détrempé.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le club a déplacé les matchs au gymnase à cause de l’eau sur le terrain."
         ],
@@ -1834,7 +1834,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le groupe a mangé sous les arbres, car le soleil chauffait les bancs."
         ],
@@ -1866,7 +1866,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’ascenseur était en panne.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour parce que l’ascenseur était en panne."
         ],
@@ -1898,7 +1898,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a décalé la date de retour. La bibliothèque fermait avant le retour du car.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le personnel a décalé la date de retour à cause de l’horaire de fermeture."
         ],
@@ -1930,7 +1930,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les gilets étaient trop grands.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe, car les gilets étaient trop grands."
         ],
@@ -1962,7 +1962,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement parce que les radiateurs ne fonctionnaient plus."
         ],
@@ -1994,7 +1994,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Le vent avait emporté une flèche.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol à cause du vent."
         ],
@@ -2026,7 +2026,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cyclistes ont contourné le parc. Le chemin de la digue était barré.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les cyclistes ont contourné le parc, car le chemin de la digue était barré."
         ],
@@ -2058,7 +2058,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les techniciens ont coupé l’eau. La conduite devait être changée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les techniciens ont coupé l’eau parce que la conduite devait être changée."
         ],
@@ -2090,7 +2090,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois grâce au don du réparateur."
         ],
@@ -2122,7 +2122,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. De nombreux visiteurs sont arrivés en même temps.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse, car de nombreux visiteurs sont arrivés en même temps."
         ],
@@ -2154,7 +2154,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La guide a imprimé les adresses. Le téléphone de la guide était déchargé.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La guide a imprimé les adresses parce que le téléphone de la guide était déchargé."
         ],
@@ -2186,7 +2186,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Le camion était trop haut.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour à cause de la hauteur du camion."
         ],
@@ -2218,7 +2218,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs, car le soleil avait séché le sol."
         ],
@@ -2250,7 +2250,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les bénévoles avaient préparé la liste en avance.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures grâce à la liste préparée en avance."
         ],
@@ -2282,7 +2282,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La cantine a préparé une autre entrée. Une élève ne mangeait pas d’œufs.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La cantine a préparé une autre entrée à cause d’une allergie aux œufs."
         ],
@@ -2314,7 +2314,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont demandé leur chemin. La salle du haut était difficile à trouver.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les visiteurs ont demandé leur chemin, car la salle du haut était difficile à trouver."
         ],
@@ -2346,7 +2346,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les marcheurs ont pris un autre chemin parce que la tempête avait fait tomber des branches."
         ],
@@ -2378,7 +2378,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageurs ont attendu sous l’abri. La lampe du bord ne fonctionnait plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les voyageurs ont attendu sous l’abri à cause de la panne de la lampe."
         ],
@@ -2410,7 +2410,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipe a inventé un autre trajet. Un escalier bloquait le passage vers la scène.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’équipe a inventé un autre trajet, car un escalier bloquait le passage vers la scène."
         ],
@@ -2442,7 +2442,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La responsable a organisé un bref échange. Plusieurs personnes n’avaient pas reçu le planning.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La responsable a organisé un bref échange parce que plusieurs personnes n’avaient pas reçu le planning."
         ],
@@ -2474,7 +2474,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée à cause de l’averse."
         ],
@@ -2506,7 +2506,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le bureau avait reçu des messages en double.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions, car le bureau avait reçu des messages en double."
         ],
@@ -2538,7 +2538,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les apprentis ont demandé un chariot. Les caisses étaient trop lourdes.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les apprentis ont demandé un chariot parce que les caisses étaient trop lourdes."
         ],
@@ -2570,7 +2570,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les employés ont démonté une armoire. La porte du petit local était étroite.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les employés ont démonté une armoire à cause de l’étroitesse de la porte."
         ],
@@ -2602,7 +2602,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le technicien a préparé une nouvelle copie, car le fichier était dans un format inconnu."
         ],
@@ -2634,7 +2634,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont retiré leur affiche. Le corridor prenait l’humidité.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les élèves ont retiré leur affiche parce que le corridor prenait l’humidité."
         ],
@@ -2666,7 +2666,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La vendeuse a déplacé les paniers. Les fruits étaient restés en plein soleil.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La vendeuse a déplacé les paniers à cause du soleil sur le stand."
         ],
@@ -2698,7 +2698,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. La rue était trop étroite pour le camion.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard, car la rue était trop étroite pour le camion."
         ],
@@ -2730,7 +2730,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le personnel a ouvert le guichet parce que la borne ne lisait plus les billets."
         ],
@@ -2762,7 +2762,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’élève a utilisé un clavier prêté. Le clavier de l’élève ne marchait plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’élève a utilisé un clavier prêté à cause de la panne du clavier."
         ],
@@ -2794,7 +2794,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le serveur a fermé la terrasse. Le vent faisait tomber les gobelets.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le serveur a fermé la terrasse, car le vent faisait tomber les gobelets."
         ],
@@ -2826,7 +2826,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Elle a pris une paire sèche au dépôt. Les gants d’une apprentie avaient pris l’eau.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Elle a pris une paire sèche au dépôt parce que les gants d’une apprentie avaient pris l’eau."
         ],
@@ -2858,7 +2858,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La responsable a ouvert une autre caisse à cause de l’affluence."
         ],
@@ -2890,7 +2890,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les enfants ont reconnu chaque plante. Le groupe a reçu une boîte de graines étiquetée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les enfants ont reconnu chaque plante grâce aux noms écrits sur la boîte."
         ],
@@ -2922,7 +2922,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le club a changé de salle. La salle était trop petite.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le club a changé de salle parce que la salle était trop petite."
         ],
@@ -2954,7 +2954,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une bénévole l’a déplacé dans un coin calme. Le chiot avait peur du bruit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Une bénévole l’a déplacé dans un coin calme à cause du bruit à l’entrée."
         ],
@@ -2986,7 +2986,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les trains sont partis du quai quatre, car le quai principal était en travaux."
         ],
@@ -3018,7 +3018,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. L’affiche était illisible à plusieurs mètres.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours parce que l’affiche était illisible à plusieurs mètres."
         ],
@@ -3050,7 +3050,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le musée a limité les écoutes des originaux. Les bandes magnétiques se détérioraient.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le musée a limité les écoutes des originaux à cause de l’usure des bandes."
         ],
@@ -3082,7 +3082,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Des sacs gênaient le passage.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs, car des sacs gênaient le passage."
         ],
@@ -3114,7 +3114,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les bacs ont été déplacés près du mur parce que le soleil desséchait la terre en surface."
         ],
@@ -3146,7 +3146,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le micro du guichet était en panne.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau à cause de la panne du micro."
         ],
@@ -3178,7 +3178,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a quitté le hall principal. Les machines faisaient trop de bruit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Le groupe a quitté le hall principal, car les machines faisaient trop de bruit."
         ],
@@ -3210,7 +3210,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La classe a reçu une version papier. Le réseau de l’école était inaccessible.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "La classe a reçu une version papier parce que le réseau de l’école était inaccessible."
         ],
@@ -3242,7 +3242,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche à cause du mode d’affichage du prix."
         ],
@@ -3274,7 +3274,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipage a aidé les voyageurs à descendre. La marche du quai était trop haute.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre, car la marche du quai était trop haute."
         ],
@@ -3306,7 +3306,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Plusieurs numéros avaient pris l’eau.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente.",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là.",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux parce que plusieurs numéros avaient pris l’eau."
         ],
@@ -3349,7 +3349,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -3363,7 +3363,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont pris leur pause sous le préau. La cour était inondée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les élèves ont pris leur pause sous le préau à cause de la pluie.\nRéponse possible à la relance : Les élèves ont pris leur pause sous le préau."
         ],
@@ -3395,7 +3395,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les voyageurs ont pris la navette, car la ligne de tram était coupée.\nRéponse possible à la relance : Les voyageurs ont pris la navette."
         ],
@@ -3427,7 +3427,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont demandé de l’aide. Le bouton était trop haut.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les visiteurs ont demandé de l’aide parce que le bouton était trop haut.\nRéponse possible à la relance : Les visiteurs ont demandé de l’aide."
         ],
@@ -3459,7 +3459,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le village a prêté une place de stationnement.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le bibliobus s’est arrêté au hameau grâce au soutien du village.\nRéponse possible à la relance : Le bibliobus s’est arrêté au hameau."
         ],
@@ -3491,7 +3491,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La bibliothécaire a fermé la réserve. Une fuite a mouillé le plafond.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La bibliothécaire a fermé la réserve, car une fuite a mouillé le plafond.\nRéponse possible à la relance : La bibliothécaire a fermé la réserve."
         ],
@@ -3523,7 +3523,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les familles ont suivi le sentier du bois parce que la passerelle était fermée.\nRéponse possible à la relance : Les familles ont suivi le sentier du bois."
         ],
@@ -3555,7 +3555,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public du fond entendait mal.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le technicien a déplacé un haut-parleur à cause du volume trop faible.\nRéponse possible à la relance : Le technicien a déplacé un haut-parleur."
         ],
@@ -3587,7 +3587,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le guichet fermait à seize heures.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi, car le guichet fermait à seize heures.\nRéponse possible à la relance : Plusieurs élèves ont dû revenir mardi."
         ],
@@ -3619,7 +3619,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les moniteurs ont confondu deux affaires. Les sacs étaient presque identiques.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les moniteurs ont confondu deux affaires parce que les sacs étaient presque identiques.\nRéponse possible à la relance : Les moniteurs ont confondu deux affaires."
         ],
@@ -3651,7 +3651,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le musée a déplacé un stand à cause des éclaboussures.\nRéponse possible à la relance : Le musée a déplacé un stand."
         ],
@@ -3683,7 +3683,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Le texte était trop petit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet, car le texte était trop petit.\nRéponse possible à la relance : Des voyageurs ont demandé l’heure au guichet."
         ],
@@ -3715,7 +3715,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bénévoles ont identifié les objets. Le musée a reçu une liste d’inventaire.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les bénévoles ont identifié les objets grâce à la liste d’inventaire.\nRéponse possible à la relance : Les bénévoles ont identifié les objets."
         ],
@@ -3747,7 +3747,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a déplacé les matchs au gymnase. Le terrain était détrempé.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le club a déplacé les matchs au gymnase à cause de l’eau sur le terrain.\nRéponse possible à la relance : Le club a déplacé les matchs au gymnase."
         ],
@@ -3779,7 +3779,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le groupe a mangé sous les arbres, car le soleil chauffait les bancs.\nRéponse possible à la relance : Le groupe a mangé sous les arbres."
         ],
@@ -3811,7 +3811,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’ascenseur était en panne.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La directrice a ouvert l’entrée de la cour parce que l’ascenseur était en panne.\nRéponse possible à la relance : La directrice a ouvert l’entrée de la cour."
         ],
@@ -3843,7 +3843,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a décalé la date de retour. La bibliothèque fermait avant le retour du car.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le personnel a décalé la date de retour à cause de l’horaire de fermeture.\nRéponse possible à la relance : Le personnel a décalé la date de retour."
         ],
@@ -3875,7 +3875,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les gilets étaient trop grands.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe, car les gilets étaient trop grands.\nRéponse possible à la relance : Les enfants ont emprunté ceux d’un autre groupe."
         ],
@@ -3907,7 +3907,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement parce que les radiateurs ne fonctionnaient plus.\nRéponse possible à la relance : L’entraîneuse a déplacé l’échauffement."
         ],
@@ -3939,7 +3939,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Le vent avait emporté une flèche.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol à cause du vent.\nRéponse possible à la relance : Les organisateurs ont ajouté une marque au sol."
         ],
@@ -3971,7 +3971,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les cyclistes ont contourné le parc. Le chemin de la digue était barré.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les cyclistes ont contourné le parc, car le chemin de la digue était barré.\nRéponse possible à la relance : Les cyclistes ont contourné le parc."
         ],
@@ -4003,7 +4003,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les techniciens ont coupé l’eau. La conduite devait être changée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les techniciens ont coupé l’eau parce que la conduite devait être changée.\nRéponse possible à la relance : Les techniciens ont coupé l’eau."
         ],
@@ -4035,7 +4035,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois grâce au don du réparateur.\nRéponse possible à la relance : L’atelier a accueilli deux groupes à la fois."
         ],
@@ -4067,7 +4067,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. De nombreux visiteurs sont arrivés en même temps.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse, car de nombreux visiteurs sont arrivés en même temps.\nRéponse possible à la relance : Les bénévoles ont ouvert une deuxième caisse."
         ],
@@ -4099,7 +4099,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La guide a imprimé les adresses. Le téléphone de la guide était déchargé.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La guide a imprimé les adresses parce que le téléphone de la guide était déchargé.\nRéponse possible à la relance : La guide a imprimé les adresses."
         ],
@@ -4131,7 +4131,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Le camion était trop haut.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour à cause de la hauteur du camion.\nRéponse possible à la relance : Les livreuses ont déposé le colis dans la cour."
         ],
@@ -4163,7 +4163,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les élèves ont rempli deux arrosoirs, car le soleil avait séché le sol.\nRéponse possible à la relance : Les élèves ont rempli deux arrosoirs."
         ],
@@ -4195,7 +4195,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les bénévoles avaient préparé la liste en avance.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures grâce à la liste préparée en avance.\nRéponse possible à la relance : L’accueil a distribué les badges avant neuf heures."
         ],
@@ -4227,7 +4227,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La cantine a préparé une autre entrée. Une élève ne mangeait pas d’œufs.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La cantine a préparé une autre entrée à cause d’une allergie aux œufs.\nRéponse possible à la relance : La cantine a préparé une autre entrée."
         ],
@@ -4259,7 +4259,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont demandé leur chemin. La salle du haut était difficile à trouver.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les visiteurs ont demandé leur chemin, car la salle du haut était difficile à trouver.\nRéponse possible à la relance : Les visiteurs ont demandé leur chemin."
         ],
@@ -4291,7 +4291,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les marcheurs ont pris un autre chemin parce que la tempête avait fait tomber des branches.\nRéponse possible à la relance : Les marcheurs ont pris un autre chemin."
         ],
@@ -4323,7 +4323,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les voyageurs ont attendu sous l’abri. La lampe du bord ne fonctionnait plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les voyageurs ont attendu sous l’abri à cause de la panne de la lampe.\nRéponse possible à la relance : Les voyageurs ont attendu sous l’abri."
         ],
@@ -4355,7 +4355,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipe a inventé un autre trajet. Un escalier bloquait le passage vers la scène.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’équipe a inventé un autre trajet, car un escalier bloquait le passage vers la scène.\nRéponse possible à la relance : L’équipe a inventé un autre trajet."
         ],
@@ -4387,7 +4387,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a organisé un bref échange. Plusieurs personnes n’avaient pas reçu le planning.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La responsable a organisé un bref échange parce que plusieurs personnes n’avaient pas reçu le planning.\nRéponse possible à la relance : La responsable a organisé un bref échange."
         ],
@@ -4419,7 +4419,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée à cause de l’averse.\nRéponse possible à la relance : Les agents les ont étendues dans la salle chauffée."
         ],
@@ -4451,7 +4451,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le bureau avait reçu des messages en double.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le secrétariat a vérifié les inscriptions, car le bureau avait reçu des messages en double.\nRéponse possible à la relance : Le secrétariat a vérifié les inscriptions."
         ],
@@ -4483,7 +4483,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les apprentis ont demandé un chariot. Les caisses étaient trop lourdes.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les apprentis ont demandé un chariot parce que les caisses étaient trop lourdes.\nRéponse possible à la relance : Les apprentis ont demandé un chariot."
         ],
@@ -4515,7 +4515,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les employés ont démonté une armoire. La porte du petit local était étroite.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les employés ont démonté une armoire à cause de l’étroitesse de la porte.\nRéponse possible à la relance : Les employés ont démonté une armoire."
         ],
@@ -4547,7 +4547,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le technicien a préparé une nouvelle copie, car le fichier était dans un format inconnu.\nRéponse possible à la relance : Le technicien a préparé une nouvelle copie."
         ],
@@ -4579,7 +4579,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont retiré leur affiche. Le corridor prenait l’humidité.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les élèves ont retiré leur affiche parce que le corridor prenait l’humidité.\nRéponse possible à la relance : Les élèves ont retiré leur affiche."
         ],
@@ -4611,7 +4611,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La vendeuse a déplacé les paniers. Les fruits étaient restés en plein soleil.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La vendeuse a déplacé les paniers à cause du soleil sur le stand.\nRéponse possible à la relance : La vendeuse a déplacé les paniers."
         ],
@@ -4643,7 +4643,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. La rue était trop étroite pour le camion.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard, car la rue était trop étroite pour le camion.\nRéponse possible à la relance : Le personnel a ramassé les sacs un jour plus tard."
         ],
@@ -4675,7 +4675,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le personnel a ouvert le guichet parce que la borne ne lisait plus les billets.\nRéponse possible à la relance : Le personnel a ouvert le guichet."
         ],
@@ -4707,7 +4707,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’élève a utilisé un clavier prêté. Le clavier de l’élève ne marchait plus.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’élève a utilisé un clavier prêté à cause de la panne du clavier.\nRéponse possible à la relance : L’élève a utilisé un clavier prêté."
         ],
@@ -4739,7 +4739,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le serveur a fermé la terrasse. Le vent faisait tomber les gobelets.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le serveur a fermé la terrasse, car le vent faisait tomber les gobelets.\nRéponse possible à la relance : Le serveur a fermé la terrasse."
         ],
@@ -4771,7 +4771,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Elle a pris une paire sèche au dépôt. Les gants d’une apprentie avaient pris l’eau.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Elle a pris une paire sèche au dépôt parce que les gants d’une apprentie avaient pris l’eau.\nRéponse possible à la relance : Elle a pris une paire sèche au dépôt."
         ],
@@ -4803,7 +4803,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La responsable a ouvert une autre caisse à cause de l’affluence.\nRéponse possible à la relance : La responsable a ouvert une autre caisse."
         ],
@@ -4835,7 +4835,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les enfants ont reconnu chaque plante. Le groupe a reçu une boîte de graines étiquetée.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les enfants ont reconnu chaque plante grâce aux noms écrits sur la boîte.\nRéponse possible à la relance : Les enfants ont reconnu chaque plante."
         ],
@@ -4867,7 +4867,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a changé de salle. La salle était trop petite.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le club a changé de salle parce que la salle était trop petite.\nRéponse possible à la relance : Le club a changé de salle."
         ],
@@ -4899,7 +4899,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une bénévole l’a déplacé dans un coin calme. Le chiot avait peur du bruit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Une bénévole l’a déplacé dans un coin calme à cause du bruit à l’entrée.\nRéponse possible à la relance : Une bénévole l’a déplacé dans un coin calme."
         ],
@@ -4931,7 +4931,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les trains sont partis du quai quatre, car le quai principal était en travaux.\nRéponse possible à la relance : Les trains sont partis du quai quatre."
         ],
@@ -4963,7 +4963,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. L’affiche était illisible à plusieurs mètres.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours parce que l’affiche était illisible à plusieurs mètres.\nRéponse possible à la relance : Des visiteurs ont demandé où commençait le parcours."
         ],
@@ -4995,7 +4995,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le musée a limité les écoutes des originaux. Les bandes magnétiques se détérioraient.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le musée a limité les écoutes des originaux à cause de l’usure des bandes.\nRéponse possible à la relance : Le musée a limité les écoutes des originaux."
         ],
@@ -5027,7 +5027,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Des sacs gênaient le passage.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs, car des sacs gênaient le passage.\nRéponse possible à la relance : Le personnel a demandé aux élèves de ranger leurs sacs."
         ],
@@ -5059,7 +5059,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les bacs ont été déplacés près du mur parce que le soleil desséchait la terre en surface.\nRéponse possible à la relance : Les bacs ont été déplacés près du mur."
         ],
@@ -5091,7 +5091,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le micro du guichet était en panne.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau à cause de la panne du micro.\nRéponse possible à la relance : Les visiteurs ont attendu leur tour près du bureau."
         ],
@@ -5123,7 +5123,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a quitté le hall principal. Les machines faisaient trop de bruit.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Le groupe a quitté le hall principal, car les machines faisaient trop de bruit.\nRéponse possible à la relance : Le groupe a quitté le hall principal."
         ],
@@ -5155,7 +5155,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La classe a reçu une version papier. Le réseau de l’école était inaccessible.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "La classe a reçu une version papier parce que le réseau de l’école était inaccessible.\nRéponse possible à la relance : La classe a reçu une version papier."
         ],
@@ -5187,7 +5187,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche à cause du mode d’affichage du prix.\nRéponse possible à la relance : Plusieurs clients ont demandé combien coûtait une seule pêche."
         ],
@@ -5219,7 +5219,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipage a aidé les voyageurs à descendre. La marche du quai était trop haute.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre, car la marche du quai était trop haute.\nRéponse possible à la relance : L’équipage a aidé les voyageurs à descendre."
         ],
@@ -5251,7 +5251,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Plusieurs numéros avaient pris l’eau.",
-        "task": "Expliquez la raison de la décision à une personne qui n’était pas présente. Relance : « Quelle décision est expliquée ? »",
+        "task": "Dites pourquoi cette décision a été prise. Parlez à une personne qui n’était pas là. Question suivante : « Quelle décision est expliquée ? »",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux parce que plusieurs numéros avaient pris l’eau.\nRéponse possible à la relance : Les élèves ont choisi un autre endroit pour les journaux."
         ],
@@ -5295,8 +5295,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -7121,7 +7121,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -7134,7 +7134,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont pris leur pause sous le préau. La cour était inondée.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont pris leur pause sous le préau à cause de la pluie."
         ],
@@ -7151,7 +7151,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont pris la navette, car la ligne de tram était coupée."
         ],
@@ -7168,7 +7168,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé de l’aide. Le bouton était trop haut.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé de l’aide parce que le bouton était trop haut."
         ],
@@ -7185,7 +7185,7 @@
         },
         "kind": "transform",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le village a prêté une place de stationnement.",
-        "directive": "Reliez les informations avec la construction « grâce au ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « grâce au ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le bibliobus s’est arrêté au hameau grâce au soutien du village."
         ],
@@ -7202,7 +7202,7 @@
         },
         "kind": "transform",
         "prompt": "La bibliothécaire a fermé la réserve. Une fuite a mouillé le plafond.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "La bibliothécaire a fermé la réserve, car une fuite a mouillé le plafond."
         ],
@@ -7219,7 +7219,7 @@
         },
         "kind": "transform",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les familles ont suivi le sentier du bois parce que la passerelle était fermée."
         ],
@@ -7236,7 +7236,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public du fond entendait mal.",
-        "directive": "Reliez les informations avec la construction « à cause du ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause du ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a déplacé un haut-parleur à cause du volume trop faible."
         ],
@@ -7253,7 +7253,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le guichet fermait à seize heures.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi, car le guichet fermait à seize heures."
         ],
@@ -7270,7 +7270,7 @@
         },
         "kind": "transform",
         "prompt": "Les moniteurs ont confondu deux affaires. Les sacs étaient presque identiques.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les moniteurs ont confondu deux affaires parce que les sacs étaient presque identiques."
         ],
@@ -7287,7 +7287,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "directive": "Reliez les informations avec la construction « à cause des ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause des ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a déplacé un stand à cause des éclaboussures."
         ],
@@ -7304,7 +7304,7 @@
         },
         "kind": "transform",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Le texte était trop petit.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet, car le texte était trop petit."
         ],
@@ -7321,7 +7321,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont identifié les objets. Le musée a reçu une liste d’inventaire.",
-        "directive": "Reliez les informations avec la construction « grâce à ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « grâce à ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont identifié les objets grâce à la liste d’inventaire."
         ],
@@ -7338,7 +7338,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a déplacé les matchs au gymnase. Le terrain était détrempé.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a déplacé les matchs au gymnase à cause de l’eau sur le terrain."
         ],
@@ -7355,7 +7355,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a mangé sous les arbres, car le soleil chauffait les bancs."
         ],
@@ -7372,7 +7372,7 @@
         },
         "kind": "transform",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’ascenseur était en panne.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour parce que l’ascenseur était en panne."
         ],
@@ -7389,7 +7389,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a décalé la date de retour. La bibliothèque fermait avant le retour du car.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a décalé la date de retour à cause de l’horaire de fermeture."
         ],
@@ -7406,7 +7406,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont emprunté ceux d’un autre groupe. Les gilets étaient trop grands.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont emprunté ceux d’un autre groupe, car les gilets étaient trop grands."
         ],
@@ -7423,7 +7423,7 @@
         },
         "kind": "transform",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement parce que les radiateurs ne fonctionnaient plus."
         ],
@@ -7440,7 +7440,7 @@
         },
         "kind": "transform",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Le vent avait emporté une flèche.",
-        "directive": "Reliez les informations avec la construction « à cause du ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause du ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol à cause du vent."
         ],
@@ -7457,7 +7457,7 @@
         },
         "kind": "transform",
         "prompt": "Les cyclistes ont contourné le parc. Le chemin de la digue était barré.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les cyclistes ont contourné le parc, car le chemin de la digue était barré."
         ],
@@ -7474,7 +7474,7 @@
         },
         "kind": "transform",
         "prompt": "Les techniciens ont coupé l’eau. La conduite devait être changée.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les techniciens ont coupé l’eau parce que la conduite devait être changée."
         ],
@@ -7491,7 +7491,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "directive": "Reliez les informations avec la construction « grâce au ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « grâce au ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois grâce au don du réparateur."
         ],
@@ -7508,7 +7508,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. De nombreux visiteurs sont arrivés en même temps.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse, car de nombreux visiteurs sont arrivés en même temps."
         ],
@@ -7525,7 +7525,7 @@
         },
         "kind": "transform",
         "prompt": "La guide a imprimé les adresses. Le téléphone de la guide était déchargé.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La guide a imprimé les adresses parce que le téléphone de la guide était déchargé."
         ],
@@ -7542,7 +7542,7 @@
         },
         "kind": "transform",
         "prompt": "Les livreuses ont déposé le colis dans la cour. Le camion était trop haut.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les livreuses ont déposé le colis dans la cour à cause de la hauteur du camion."
         ],
@@ -7559,7 +7559,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs, car le soleil avait séché le sol."
         ],
@@ -7576,7 +7576,7 @@
         },
         "kind": "transform",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les bénévoles avaient préparé la liste en avance.",
-        "directive": "Reliez les informations avec la construction « grâce à ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « grâce à ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures grâce à la liste préparée en avance."
         ],
@@ -7593,7 +7593,7 @@
         },
         "kind": "transform",
         "prompt": "La cantine a préparé une autre entrée. Une élève ne mangeait pas d’œufs.",
-        "directive": "Reliez les informations avec la construction « à cause d’ ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause d’ ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cantine a préparé une autre entrée à cause d’une allergie aux œufs."
         ],
@@ -7610,7 +7610,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé leur chemin. La salle du haut était difficile à trouver.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé leur chemin, car la salle du haut était difficile à trouver."
         ],
@@ -7627,7 +7627,7 @@
         },
         "kind": "transform",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les marcheurs ont pris un autre chemin parce que la tempête avait fait tomber des branches."
         ],
@@ -7644,7 +7644,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont attendu sous l’abri. La lampe du bord ne fonctionnait plus.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont attendu sous l’abri à cause de la panne de la lampe."
         ],
@@ -7661,7 +7661,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a inventé un autre trajet. Un escalier bloquait le passage vers la scène.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a inventé un autre trajet, car un escalier bloquait le passage vers la scène."
         ],
@@ -7678,7 +7678,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a organisé un bref échange. Plusieurs personnes n’avaient pas reçu le planning.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a organisé un bref échange parce que plusieurs personnes n’avaient pas reçu le planning."
         ],
@@ -7695,7 +7695,7 @@
         },
         "kind": "transform",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée à cause de l’averse."
         ],
@@ -7712,7 +7712,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le bureau avait reçu des messages en double.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions, car le bureau avait reçu des messages en double."
         ],
@@ -7729,7 +7729,7 @@
         },
         "kind": "transform",
         "prompt": "Les apprentis ont demandé un chariot. Les caisses étaient trop lourdes.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les apprentis ont demandé un chariot parce que les caisses étaient trop lourdes."
         ],
@@ -7746,7 +7746,7 @@
         },
         "kind": "transform",
         "prompt": "Les employés ont démonté une armoire. La porte du petit local était étroite.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les employés ont démonté une armoire à cause de l’étroitesse de la porte."
         ],
@@ -7763,7 +7763,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a préparé une nouvelle copie, car le fichier était dans un format inconnu."
         ],
@@ -7780,7 +7780,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont retiré leur affiche. Le corridor prenait l’humidité.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont retiré leur affiche parce que le corridor prenait l’humidité."
         ],
@@ -7797,7 +7797,7 @@
         },
         "kind": "transform",
         "prompt": "La vendeuse a déplacé les paniers. Les fruits étaient restés en plein soleil.",
-        "directive": "Reliez les informations avec la construction « à cause du ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause du ». Gardez le lien et le sens des faits.",
         "answers": [
           "La vendeuse a déplacé les paniers à cause du soleil sur le stand."
         ],
@@ -7814,7 +7814,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ramassé les sacs un jour plus tard. La rue était trop étroite pour le camion.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ramassé les sacs un jour plus tard, car la rue était trop étroite pour le camion."
         ],
@@ -7831,7 +7831,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ouvert le guichet parce que la borne ne lisait plus les billets."
         ],
@@ -7848,7 +7848,7 @@
         },
         "kind": "transform",
         "prompt": "L’élève a utilisé un clavier prêté. Le clavier de l’élève ne marchait plus.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’élève a utilisé un clavier prêté à cause de la panne du clavier."
         ],
@@ -7865,7 +7865,7 @@
         },
         "kind": "transform",
         "prompt": "Le serveur a fermé la terrasse. Le vent faisait tomber les gobelets.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le serveur a fermé la terrasse, car le vent faisait tomber les gobelets."
         ],
@@ -7882,7 +7882,7 @@
         },
         "kind": "transform",
         "prompt": "Elle a pris une paire sèche au dépôt. Les gants d’une apprentie avaient pris l’eau.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Elle a pris une paire sèche au dépôt parce que les gants d’une apprentie avaient pris l’eau."
         ],
@@ -7899,7 +7899,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a ouvert une autre caisse à cause de l’affluence."
         ],
@@ -7916,7 +7916,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont reconnu chaque plante. Le groupe a reçu une boîte de graines étiquetée.",
-        "directive": "Reliez les informations avec la construction « grâce aux ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « grâce aux ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont reconnu chaque plante grâce aux noms écrits sur la boîte."
         ],
@@ -7933,7 +7933,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a changé de salle. La salle était trop petite.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a changé de salle parce que la salle était trop petite."
         ],
@@ -7950,7 +7950,7 @@
         },
         "kind": "transform",
         "prompt": "Une bénévole l’a déplacé dans un coin calme. Le chiot avait peur du bruit.",
-        "directive": "Reliez les informations avec la construction « à cause du ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause du ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une bénévole l’a déplacé dans un coin calme à cause du bruit à l’entrée."
         ],
@@ -7967,7 +7967,7 @@
         },
         "kind": "transform",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les trains sont partis du quai quatre, car le quai principal était en travaux."
         ],
@@ -7984,7 +7984,7 @@
         },
         "kind": "transform",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. L’affiche était illisible à plusieurs mètres.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours parce que l’affiche était illisible à plusieurs mètres."
         ],
@@ -8001,7 +8001,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a limité les écoutes des originaux. Les bandes magnétiques se détérioraient.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a limité les écoutes des originaux à cause de l’usure des bandes."
         ],
@@ -8018,7 +8018,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a demandé aux élèves de ranger leurs sacs. Des sacs gênaient le passage.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a demandé aux élèves de ranger leurs sacs, car des sacs gênaient le passage."
         ],
@@ -8035,7 +8035,7 @@
         },
         "kind": "transform",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bacs ont été déplacés près du mur parce que le soleil desséchait la terre en surface."
         ],
@@ -8052,7 +8052,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le micro du guichet était en panne.",
-        "directive": "Reliez les informations avec la construction « à cause de ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause de ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau à cause de la panne du micro."
         ],
@@ -8069,7 +8069,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a quitté le hall principal. Les machines faisaient trop de bruit.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a quitté le hall principal, car les machines faisaient trop de bruit."
         ],
@@ -8086,7 +8086,7 @@
         },
         "kind": "transform",
         "prompt": "La classe a reçu une version papier. Le réseau de l’école était inaccessible.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "La classe a reçu une version papier parce que le réseau de l’école était inaccessible."
         ],
@@ -8103,7 +8103,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "directive": "Reliez les informations avec la construction « à cause du ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « à cause du ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche à cause du mode d’affichage du prix."
         ],
@@ -8120,7 +8120,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipage a aidé les voyageurs à descendre. La marche du quai était trop haute.",
-        "directive": "Reliez les informations avec la construction « car ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « car ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre, car la marche du quai était trop haute."
         ],
@@ -8137,7 +8137,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Plusieurs numéros avaient pris l’eau.",
-        "directive": "Reliez les informations avec la construction « parce que ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « parce que ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux parce que plusieurs numéros avaient pris l’eau."
         ],

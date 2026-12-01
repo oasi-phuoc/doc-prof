@@ -71,7 +71,7 @@ const cabinet: GrammarScenario = {
         support: {
           expediteur: 'Cabinet dentaire',
           sms_recu: 'Si notre ligne est occupée, laissez-nous votre nom et l’horaire que vous souhaitez. Appelez ensuite le secrétariat pour confirmer.',
-          consigne: 'Saluez. Indiquez votre nom et le rendez-vous annulé. Demandez le créneau du matin en précisant le jour et l’heure. Remerciez.\nPour dire l’heure, utilisez « à » comme dans « mardi à 10 heures ».',
+          consigne: 'Saluez. Donnez votre nom et le rendez-vous annulé. Demandez le créneau du matin en précisant le jour et l’heure. Remerciez.\nPour dire l’heure, utilisez « à » comme dans « mardi à 10 heures ».',
           nb_mots: { min: 30, max: 55 },
           reponse_modele: 'Bonjour, je m’appelle Nora Diallo. Mon rendez-vous d’aujourd’hui à 15 h 30 est annulé. Est-ce que je peux prendre le rendez-vous du jeudi 14 à 11 h 15 ? Merci de votre aide. Bonne journée !',
         },
@@ -82,7 +82,7 @@ const cabinet: GrammarScenario = {
       title: 'Production orale · Confirmer par téléphone',
       exercise: {
         ...source, id: `${scenarioId}-po`, competence: 'PO', type_exercice: 'dialogue',
-        consigne: 'Jouez l’appel à deux. Puis échangez les rôles.',
+        consigne: 'Jouez l’appel à deux.\nÉchangez les rôles.',
         support: {
           situation: 'Vous avez envoyé un SMS. Appelez pour confirmer le rendez-vous du matin.\nPersonne qui appelle. Saluez, donnez votre nom, expliquez le motif de l’appel puis redemandez le jour et l’heure.\nSecrétariat. Demandez le nom, confirmez le créneau demandé puis rappelez le document à apporter.',
           repliques_au_corrige: true,

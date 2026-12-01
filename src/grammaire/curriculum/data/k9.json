@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -4166,7 +4166,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -5211,7 +5211,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez le passage signalé puis réécrivez l’énoncé."
+      "correct": "Corrigez la partie indiquée. Réécrivez la phrase."
     },
     "units": [
       {

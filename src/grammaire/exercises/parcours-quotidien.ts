@@ -79,7 +79,7 @@ function dailyScenario(plan: DailyScenario): GrammarScenario {
         title: 'Production orale · Jouer la situation',
         exercise: {
           ...source, id: plan.id + '-po', competence: 'PO', type_exercice: 'dialogue',
-          consigne: 'Jouez la situation à deux. Puis échangez les rôles.',
+          consigne: 'Jouez la situation à deux.\nÉchangez les rôles.',
           support: { ...plan.speak, repliques_au_corrige: true },
           questions: [],
         },
@@ -106,7 +106,7 @@ const metro = dailyScenario({
     track: 'gram-co-se-deplacer-a2-piste_014',
     label: 'Annonce dans le métro',
     questions: [
-      choice('Pourquoi la station Victor Hugo n’est-elle plus desservie ?', 'Il y a des travaux sur la ligne 5.', ['Les bus sont en grève.', 'Le guichet est fermé.']),
+      choice('Pourquoi est-ce que la station Victor Hugo n’est plus desservie ?', 'Il y a des travaux sur la ligne 5.', ['Les bus sont en grève.', 'Le guichet est fermé.']),
       choice('Quel moyen de transport est proposé ?', 'Un bus de remplacement.', ['Un autre métro.', 'Un taxi.']),
     ],
   },
@@ -150,8 +150,8 @@ const immeuble = dailyScenario({
     track: 'gram-co-reglement-immeuble-piste067',
     label: 'Consignes de l’immeuble',
     questions: [
-      choice('Que faut-il mettre sur la boîte aux lettres ?', 'Son nom.', ['Son numéro de téléphone.', 'Son prénom et son âge.']),
-      choice('À partir de quelle heure faut-il éviter le bruit ?', 'Après 22 heures.', ['Après 10 heures.', 'Après 8 heures.']),
+      choice('Qu’est-ce qu’il faut mettre sur la boîte aux lettres ?', 'Son nom.', ['Son numéro de téléphone.', 'Son prénom et son âge.']),
+      choice('À partir de quelle heure éviter le bruit ?', 'Après 22 heures.', ['Après 10 heures.', 'Après 8 heures.']),
     ],
   },
   write: {
@@ -160,7 +160,7 @@ const immeuble = dailyScenario({
     support: {
       expediteur: 'La nouvelle voisine',
       sms_recu: 'Bonjour, je viens d’arriver avec mon vélo. Où dois-je le mettre ? Et comment recevoir mon courrier ?',
-      consigne: 'Souhaitez la bienvenue. Indiquez le local à vélos et dites ce qu’il faut mettre sur la boîte aux lettres. Utilisez « Rangez » ou « Mettez ».',
+      consigne: 'Souhaitez la bienvenue. Donnez le local à vélos et dites ce qu’il faut mettre sur la boîte aux lettres. Utilisez « Rangez » ou « Mettez ».',
       nb_mots: { min: 18, max: 40 },
       reponse_modele: 'Bonjour et bienvenue ! Rangez votre vélo dans le local à vélos, dans la cour. Mettez votre nom sur la boîte aux lettres près de l’entrée.',
     },
@@ -187,7 +187,7 @@ const retour = dailyScenario({
     text: 'Votre commande de smartphone porte la référence VF3367Y. Gardez cette confirmation. Pour une panne, contactez le service après-vente et préparez votre référence.',
     questions: [
       choice('Quelle est la référence de la commande ?', 'VF3367Y.', ['VF3347Y.', 'VT3367Y.']),
-      choice('Qui faut-il contacter en cas de panne ?', 'Le service après-vente.', ['Le facteur.', 'Le fabricant de la coque.']),
+      choice('Qui contacter en cas de panne ?', 'Le service après-vente.', ['Le facteur.', 'Le fabricant de la coque.']),
     ],
   },
   listen: {
@@ -239,7 +239,7 @@ const formation = dailyScenario({
     label: 'Annonce de formation',
     questions: [
       choice('Quel type de formation est proposé ?', 'Une formation diplômante.', ['Un stage sans diplôme.', 'Un cours de loisirs.']),
-      choice('Où peut-on trouver les détails ?', 'Sur le site Internet de l’organisme.', ['À la gare.', 'Dans un message vocal.']),
+      choice('Où est-ce qu’on peut trouver les détails ?', 'Sur le site Internet de l’organisme.', ['À la gare.', 'Dans un message vocal.']),
     ],
   },
   write: {
@@ -291,7 +291,7 @@ const hotel = dailyScenario({
     consigne: 'Écrivez à la réception pour demander deux chambres.',
     support: {
       email_recu: { de: 'Hôtel de la Plage', objet: 'Votre séjour', texte: 'Bonjour. Vous pouvez faire votre demande par courriel. Indiquez les dates, le nombre et le type de chambres.' },
-      consigne: 'Saluez. Demandez une chambre pour chaque personne. Utilisez le type de chambre entendu. Indiquez les dates et écrivez « pour une nuit ». Remerciez.',
+      consigne: 'Saluez. Demandez une chambre pour chaque personne. Utilisez le type de chambre entendu. Donnez les dates et écrivez « pour une nuit ». Remerciez.',
       nb_mots: { min: 18, max: 40 },
       reponse_modele: 'Bonjour, je voudrais réserver deux chambres simples pour une nuit, du 12 au 13 juin. Est-ce possible ? Merci pour votre réponse.',
     },
@@ -405,7 +405,7 @@ const studio = dailyScenario({
     text: 'Studio à louer au rez-de-chaussée.\nPour visiter, appelez Mme Norin, la gardienne.\nAttendez devant l’entrée de l’immeuble.',
     questions: [
       choice('À quel étage se trouve le studio ?', 'Au rez-de-chaussée.', ['Au premier étage.', 'Au deuxième étage.']),
-      choice('Qui faut-il appeler pour visiter le studio ?', 'La gardienne.', ['L’agence.', 'Un voisin.']),
+      choice('Qui appeler pour visiter le studio ?', 'La gardienne.', ['L’agence.', 'Un voisin.']),
     ],
   },
   listen: {
@@ -413,7 +413,7 @@ const studio = dailyScenario({
     label: 'Appel à la gardienne',
     questions: [
       choice('Quand aura lieu la visite ?', 'Demain à 16 heures.', ['Demain à 14 heures.', 'Aujourd’hui à 16 heures.']),
-      choice('Que faut-il apporter pour la visite ?', 'Le dossier complet.', ['Le contrat de location signé.', 'Un reçu de paiement.']),
+      choice('Qu’est-ce qu’il faut apporter pour la visite ?', 'Le dossier complet.', ['Le contrat de location signé.', 'Un reçu de paiement.']),
     ],
   },
   write: {
@@ -447,7 +447,7 @@ const don = dailyScenario({
     title: 'Préparer la collecte de samedi',
     text: 'La collecte a lieu samedi, de 10 heures à midi, à l’atelier.\nVous donnez un vélo, deux chaises et des livres.\nLe vélo a un pneu à changer.',
     questions: [
-      choice('Quelle pièce du vélo faut-il changer ?', 'Un pneu.', ['La chaîne.', 'La selle.']),
+      choice('Quelle pièce du vélo changer ?', 'Un pneu.', ['La chaîne.', 'La selle.']),
       choice('À quel moment pouvez-vous déposer les objets ?', 'Samedi matin.', ['Samedi après-midi.', 'Dimanche matin.']),
     ],
   },
@@ -455,7 +455,7 @@ const don = dailyScenario({
     track: 'gram-co-vie-associative-a2-piste_079',
     label: 'Discussion à propos des dons',
     questions: [
-      choice('Quels objets l’association accepte-t-elle aussi ?', 'Un vélo et des chaises.', ['Un lit et des armoires.', 'Des appareils ménagers et des tables.']),
+      choice('Quels objets est-ce que l’association accepte aussi ?', 'Un vélo et des chaises.', ['Un lit et des armoires.', 'Des appareils ménagers et des tables.']),
       choice('Que fait l’association avant de vendre les objets ?', 'Elle répare les objets.', ['Elle les rapporte chez les gens.', 'Elle les expose dans la rue.']),
     ],
   },
@@ -464,7 +464,7 @@ const don = dailyScenario({
     consigne: 'Écrivez à l’association pour préparer le dépôt.',
     support: {
       email_recu: { de: 'Équipe de la collecte', objet: 'Votre dépôt de samedi', texte: 'Bonjour. Dites-nous à quelle heure vous comptez passer. Précisez quels objets vous allez apporter.' },
-      consigne: 'Proposez une heure. Nommez les objets acceptés et précisez l’état du vélo. Demandez où le déposer. Utilisez « Je vais apporter ».',
+      consigne: 'Proposez une heure. Nommez les objets acceptés et dites clairement l’état du vélo. Demandez où le déposer. Utilisez « Je vais apporter ».',
       nb_mots: { min: 30, max: 60 },
       reponse_modele: 'Bonjour, je vais passer samedi à 11 heures. Je vais apporter un vélo, deux chaises et des livres. Le vélo a un pneu à changer. Pouvez-vous me dire où je peux le déposer dans l’atelier ? Merci.',
     },
@@ -491,15 +491,15 @@ const poste = dailyScenario({
     title: 'Message du centre de formation',
     text: 'Envoyez votre dossier. Il doit arriver cette semaine.\nFaites une copie du dossier.\nGardez la preuve que le centre a reçu votre lettre.',
     questions: [
-      choice('Quand le centre doit-il recevoir le dossier ?', 'Cette semaine.', ['À la fin du mois.', 'La semaine prochaine.']),
-      choice('Que faut-il garder après l’envoi ?', 'Un document qui prouve la réception.', ['Le formulaire vide.', 'Une enveloppe neuve.']),
+      choice('Quand est-ce que le centre doit recevoir le dossier ?', 'Cette semaine.', ['À la fin du mois.', 'La semaine prochaine.']),
+      choice('Qu’est-ce qu’il faut garder après l’envoi ?', 'Un document qui prouve la réception.', ['Le formulaire vide.', 'Une enveloppe neuve.']),
     ],
   },
   listen: {
     track: 'gram-co-demarches-administratives-a2-piste_030',
     label: 'Échange au guichet de la poste',
     questions: [
-      choice('Quel document la personne va-t-elle recevoir ?', 'Un accusé de réception.', ['Une nouvelle enveloppe.', 'Un formulaire d’adresse.']),
+      choice('Quel document est-ce que la personne va recevoir ?', 'Un accusé de réception.', ['Une nouvelle enveloppe.', 'Un formulaire d’adresse.']),
       choice('Que montre ce document ?', 'Que le destinataire a reçu la lettre.', ['Que la lettre attend au guichet.', 'Que la lettre est retournée à l’expéditeur.']),
     ],
   },
@@ -508,7 +508,7 @@ const poste = dailyScenario({
     consigne: 'Écrivez au centre avant votre passage à la poste.',
     support: {
       email_recu: { de: 'Centre de formation', objet: 'Envoi de votre dossier', texte: 'Bonjour. Comment allez-vous envoyer votre dossier ? Pouvez-vous nous transmettre la preuve après la réception ?' },
-      consigne: 'Précisez le type d’envoi entendu. Nommez le document que vous allez recevoir. Demandez à quelle adresse électronique envoyer la photo.',
+      consigne: 'Dites clairement le type d’envoi entendu. Nommez le document que vous allez recevoir. Demandez à quelle adresse électronique envoyer la photo.',
       nb_mots: { min: 30, max: 60 },
       reponse_modele: 'Bonjour, je vais envoyer mon dossier par lettre recommandée. Je recevrai un accusé de réception qui montre que vous avez reçu le dossier. À quelle adresse électronique puis-je envoyer la photo de ce document ? Merci pour votre réponse.',
     },

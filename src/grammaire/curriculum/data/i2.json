@@ -21,7 +21,7 @@
     ],
     "instructions": {
       "choice": "Choisissez le pronom possessif complet qui garde le possesseur et l’objet indiqués.",
-      "gap": "Écrivez le pronom possessif complet, avec sa préposition si nécessaire."
+      "gap": "Écrivez le pronom possessif complet, avec sa préposition si besoin."
     },
     "units": [
       {
@@ -1546,7 +1546,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez en conservant les faits et les référents, selon la reprise demandée."
+      "transform": "Réécrivez avec la reprise demandée. Gardez les faits et les personnes ou les choses dont on parle."
     },
     "units": [
       {
@@ -2471,7 +2471,7 @@
       "correct"
     ],
     "instructions": {
-      "correct": "Corrigez la reprise du complément indiqué et réécrivez la phrase entière."
+      "correct": "Corrigez les mots qui reprennent le complément indiqué. Réécrivez toute la phrase."
     },
     "units": [
       {

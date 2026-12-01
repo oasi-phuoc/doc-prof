@@ -4621,7 +4621,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Présentez le temps du bulletin puis répondez à la relance."
+      "open-oral": "Présentez le temps du bulletin.\nRépondez à la question suivante."
     },
     "units": [
       {
@@ -4638,7 +4638,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Y a-t-il des nuages dans ce bulletin ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Y a-t-il des nuages dans ce bulletin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4674,7 +4674,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4710,7 +4710,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est indiquée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est indiquée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4746,7 +4746,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Pendant quelle partie de la journée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Pendant quelle partie de la journée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4782,7 +4782,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment la neige est-elle annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment la neige est-elle annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4818,7 +4818,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le vent est-il faible ou fort ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le vent est-il faible ou fort ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4854,7 +4854,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Voit-on loin dans ce bulletin ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Voit-on loin dans ce bulletin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4890,7 +4890,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle annoncée pour le moment ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle annoncée pour le moment ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4926,7 +4926,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand l’orage est-il annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand l’orage est-il annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4962,7 +4962,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand le soleil revient-il ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand le soleil revient-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -4998,7 +4998,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le ciel est-il dégagé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le ciel est-il dégagé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5034,7 +5034,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure cette température est-elle prévue ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure cette température est-elle prévue ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5070,7 +5070,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5106,7 +5106,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment de la journée pleut-il ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment de la journée pleut-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5142,7 +5142,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Que montre le symbole ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Que montre le symbole ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5178,7 +5178,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À partir de quelle heure ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À partir de quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5214,7 +5214,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Jusqu’à quelle heure ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Jusqu’à quelle heure ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5250,7 +5250,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle prévue ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle prévue ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5286,7 +5286,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Combien d’orages sont annoncés ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Combien d’orages sont annoncés ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5322,7 +5322,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5358,7 +5358,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle est la couleur du ciel annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle est la couleur du ciel annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5394,7 +5394,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est donnée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est donnée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5430,7 +5430,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Comment le bulletin décrit-il la température ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Comment le bulletin décrit-il la température ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5466,7 +5466,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « S’agit-il de pluie ou de neige ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « S’agit-il de pluie ou de neige ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5502,7 +5502,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel type de précipitations est annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel type de précipitations est annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5538,7 +5538,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le vent est-il fort ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le vent est-il fort ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5574,7 +5574,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment la brume est-elle annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quel moment la brume est-elle annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5610,7 +5610,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle information n’est pas donnée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle information n’est pas donnée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5646,7 +5646,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure est-il annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure est-il annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5682,7 +5682,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Les éclaircies sont-elles au singulier ou au pluriel ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Les éclaircies sont-elles au singulier ou au pluriel ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5718,7 +5718,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où le soleil est-il annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où le soleil est-il annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5754,7 +5754,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel conseil donne le bulletin ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel conseil donne le bulletin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5790,7 +5790,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5826,7 +5826,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel matin est concerné ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel matin est concerné ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5862,7 +5862,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel jour est concerné ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5898,7 +5898,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où le vent est-il annoncé ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où le vent est-il annoncé ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5934,7 +5934,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le brouillard est-il épais ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Le brouillard est-il épais ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -5970,7 +5970,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure les nuages sont-ils annoncés ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure les nuages sont-ils annoncés ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6006,7 +6006,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure le retour est-il prévu ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure le retour est-il prévu ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6042,7 +6042,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand l’éclaircie est-elle annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quand l’éclaircie est-elle annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6078,7 +6078,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Y a-t-il du soleil dans ce bulletin ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Y a-t-il du soleil dans ce bulletin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6114,7 +6114,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Pourquoi le bulletin parle-t-il de mauvais temps ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Pourquoi le bulletin parle-t-il de mauvais temps ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6150,7 +6150,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est donnée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quelle température est donnée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6186,7 +6186,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle forte ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle forte ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6222,7 +6222,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où la neige est-elle annoncée ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Où la neige est-elle annoncée ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6258,7 +6258,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Combien de temps cela dure-t-il selon le bulletin ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Combien de temps cela dure-t-il selon le bulletin ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6294,7 +6294,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure le groupe part-il ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « À quelle heure le groupe part-il ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6330,7 +6330,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle prévue pendant la marche ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « La pluie est-elle prévue pendant la marche ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6366,7 +6366,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel signe apparaît sur le symbole ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Quel signe apparaît sur le symbole ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {
@@ -6402,7 +6402,7 @@
         },
         "kind": "production",
         "mode": "oral",
-        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Qu’arrive-t-il après la pluie ? » Répondez puis échangez les rôles.",
+        "task": "Présentez la météo de ce bulletin. Votre partenaire demande : « Qu’arrive-t-il après la pluie ? » Répondez.\nÉchangez les rôles.",
         "writeLines": 0,
         "rubric": [
           {

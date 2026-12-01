@@ -2,12 +2,13 @@ import { normalizeTheoryBlocks } from '@/francais/grammar-theory'
 import { grammarCoEntries } from '@/grammaire/exercises/co-bank'
 import type { Rng } from '@/math/rng'
 import type { MathItem, PageConfig } from '@/math/types'
+import { tcfBankQuestionKey } from '@/tcf/ce-questions'
 import { tcfExerciseItems } from '@/tcf/generate'
 import { tcfExerciseById } from '@/tcf/loader'
 import { peEvaluation } from '@/tcf/pe-evaluation'
 import type { TcfExercise } from '@/tcf/types'
 import { normalizeLegacySanteBlock, santeActivityByType } from './catalog'
-import { santeSpecialistQuestions, santeTheory } from './content'
+import { santeLinkedPrompts, santeSpecialistQuestions, santeTheory } from './content'
 
 export function santeExerciseForType(typeId: string): TcfExercise | undefined {
   const activity = santeActivityByType.get(typeId)
@@ -19,9 +20,31 @@ export function santeExerciseForType(typeId: string): TcfExercise | undefined {
     ? { ...grammarSource, id: activity.id, questions: santeSpecialistQuestions }
     : tcfExerciseById(activity.sourceId))
   if (!source) return undefined
-  return activity.questionIndexes
+  const filtered = activity.questionIndexes
     ? { ...source, questions: activity.questionIndexes.flatMap((index) => source.questions.slice(index, index + 1)) }
     : source
+  const prompts = santeLinkedPrompts[activity.id]
+  if (!prompts) return filtered
+  if (filtered.type_exercice === 'image_interaction') {
+    return {
+      ...filtered,
+      support: {
+        ...filtered.support,
+        questions: filtered.support.questions.map((prompt) => prompts[prompt] ?? prompt),
+        repliques: filtered.support.repliques.map((reply) => {
+          const texte = reply.locuteur === 'examinateur' ? prompts[reply.texte] : undefined
+          return texte ? { ...reply, texte } : reply
+        }),
+      },
+    }
+  }
+  return {
+    ...filtered,
+    questions: filtered.questions.map((question) => {
+      const enonce = prompts[question.enonce]
+      return enonce ? { ...question, enonce, sourceKey: tcfBankQuestionKey(question) } : question
+    }),
+  }
 }
 
 export function tryGenerateSanteBlock(

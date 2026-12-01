@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -1919,7 +1919,7 @@
         },
         "kind": "transform",
         "prompt": "Une nouvelle entrée doit ouvrir lundi.\nFait : la régie a fait deux plans de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que la régie ait fait deux plans de la gare."
         ],
@@ -1936,7 +1936,7 @@
         },
         "kind": "transform",
         "prompt": "La vente de fruits se prépare.\nFait : Lina a pris un panier pour le marché.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Lina ait pris un panier pour le marché."
         ],
@@ -1953,7 +1953,7 @@
         },
         "kind": "transform",
         "prompt": "Le trottoir change de direction.\nFait : les agents ont mis une flèche devant le chantier.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les agents aient mis une flèche devant le chantier."
         ],
@@ -1970,7 +1970,7 @@
         },
         "kind": "transform",
         "prompt": "Une sortie est prévue de l’autre côté.\nFait : Maya a vu la barrière du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que Maya ait vu la barrière du pont."
         ],
@@ -1987,7 +1987,7 @@
         },
         "kind": "transform",
         "prompt": "Les horaires du train ont changé.\nFait : les guides sont venus en tram jusqu’à la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les guides soient venus en tram jusqu’à la gare."
         ],
@@ -2004,7 +2004,7 @@
         },
         "kind": "transform",
         "prompt": "Le courrier doit partir aujourd’hui.\nFait : tu as lu l’adresse sur l’enveloppe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que tu aies lu l’adresse sur l’enveloppe."
         ],
@@ -2021,7 +2021,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat cherche une information.\nFait : Nadir a ouvert le dossier des inscriptions.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Nadir ait ouvert le dossier des inscriptions."
         ],
@@ -2038,7 +2038,7 @@
         },
         "kind": "transform",
         "prompt": "L’accès principal est bloqué.\nFait : les techniciennes sont sorties du bâtiment par la cour.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les techniciennes soient sorties du bâtiment par la cour."
         ],
@@ -2055,7 +2055,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe prépare le tournage.\nFait : nous avons écrit la liste des rôles.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que nous ayons écrit la liste des rôles."
         ],
@@ -2072,7 +2072,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves attendent les livres.\nFait : Aya a reçu un carton de livres.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’Aya ait reçu un carton de livres."
         ],
@@ -2089,7 +2089,7 @@
         },
         "kind": "transform",
         "prompt": "Le niveau de l’eau augmente.\nFait : les chercheuses sont parties avant la fermeture de la digue.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les chercheuses soient parties avant la fermeture de la digue."
         ],
@@ -2106,7 +2106,7 @@
         },
         "kind": "transform",
         "prompt": "Le stage commence la semaine prochaine.\nFait : vous avez signé la feuille d’inscription.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que vous ayez signé la feuille d’inscription."
         ],
@@ -2123,7 +2123,7 @@
         },
         "kind": "transform",
         "prompt": "Tout le monde quitte le refuge.\nFait : les moniteurs ont éteint les lampes du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les moniteurs aient éteint les lampes du refuge."
         ],
@@ -2140,7 +2140,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe vérifie les retours.\nFait : Daria est revenue avant le dernier train.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que Daria soit revenue avant le dernier train."
         ],
@@ -2157,7 +2157,7 @@
         },
         "kind": "transform",
         "prompt": "Le permis est demandé à l’entrée.\nFait : tu as remis le permis à l’accueil.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que tu aies remis le permis à l’accueil."
         ],
@@ -2174,7 +2174,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs arrêts se ressemblent.\nFait : vous avez su où attendre la navette.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que vous ayez su où attendre la navette."
         ],
@@ -2191,7 +2191,7 @@
         },
         "kind": "transform",
         "prompt": "L’orage se rapproche.\nFait : les campeurs ont eu un abri pour la nuit.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que les campeurs aient eu un abri pour la nuit."
         ],
@@ -2208,7 +2208,7 @@
         },
         "kind": "transform",
         "prompt": "Les cours doivent reprendre à l’heure.\nFait : Fatou a réglé l’horloge de la salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que Fatou ait réglé l’horloge de la salle."
         ],
@@ -2225,7 +2225,7 @@
         },
         "kind": "transform",
         "prompt": "Un véhicule doit entrer dans la cour.\nFait : les ouvrières ont déplacé le poteau devant le portail.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les ouvrières aient déplacé le poteau devant le portail."
         ],
@@ -2242,7 +2242,7 @@
         },
         "kind": "transform",
         "prompt": "Le journal prépare sa page du jour.\nFait : tu as envoyé la photo au journal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que tu aies envoyé la photo au journal."
         ],
@@ -2259,7 +2259,7 @@
         },
         "kind": "transform",
         "prompt": "La visite commence tôt.\nFait : les bénévoles ont bu un café avant le départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les bénévoles aient bu un café avant le départ."
         ],
@@ -2276,7 +2276,7 @@
         },
         "kind": "transform",
         "prompt": "Personne ne l’a vue au bureau.\nFait : elle a perdu la clé de la bibliothèque.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne qu’elle ait perdu la clé de la bibliothèque."
         ],
@@ -2293,7 +2293,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit relire ses notes.\nFait : nous avons apporté le cahier de bord.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que nous ayons apporté le cahier de bord."
         ],
@@ -2310,7 +2310,7 @@
         },
         "kind": "transform",
         "prompt": "La mairie ouvre sur rendez-vous.\nFait : la famille a obtenu un rendez-vous au guichet.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que la famille ait obtenu un rendez-vous au guichet."
         ],
@@ -2327,7 +2327,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier dure toute la journée.\nFait : les collègues ont préparé un repas pour le groupe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les collègues aient préparé un repas pour le groupe."
         ],
@@ -2344,7 +2344,7 @@
         },
         "kind": "transform",
         "prompt": "Deux terrains portent des noms proches.\nFait : tu as reconnu le terrain derrière la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que tu aies reconnu le terrain derrière la gare."
         ],
@@ -2361,7 +2361,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit passer sans escalier.\nFait : vous avez ouvert la porte latérale.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que vous ayez ouvert la porte latérale."
         ],
@@ -2378,7 +2378,7 @@
         },
         "kind": "transform",
         "prompt": "Le terrain est très grand.\nFait : le public a entendu le signal du départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que le public ait entendu le signal du départ."
         ],
@@ -2395,7 +2395,7 @@
         },
         "kind": "transform",
         "prompt": "Le spectacle approche.\nFait : ils ont fini les essais des lumières.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé qu’ils aient fini les essais des lumières."
         ],
@@ -2412,7 +2412,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageuses doivent retrouver le groupe.\nFait : elles sont arrivées au bout de la ligne.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’elles soient arrivées au bout de la ligne."
         ],
@@ -2429,7 +2429,7 @@
         },
         "kind": "transform",
         "prompt": "Le départ a été déplacé.\nFait : Elena a compris le message de la régie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit qu’Elena ait compris le message de la régie."
         ],
@@ -2446,7 +2446,7 @@
         },
         "kind": "transform",
         "prompt": "L’accès habituel est fermé.\nFait : nous avons suivi le chemin du chariot.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous ayons suivi le chemin du chariot."
         ],
@@ -2463,7 +2463,7 @@
         },
         "kind": "transform",
         "prompt": "Le train est annoncé pour huit heures.\nFait : tu as réglé ta montre sur l’heure de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que tu aies réglé ta montre sur l’heure de la gare."
         ],
@@ -2480,7 +2480,7 @@
         },
         "kind": "transform",
         "prompt": "Une valise est restée sur le quai.\nFait : le chauffeur a attendu le dernier voyageur.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que le chauffeur ait attendu le dernier voyageur."
         ],
@@ -2497,7 +2497,7 @@
         },
         "kind": "transform",
         "prompt": "Le service de livraison commence tôt.\nFait : les stagiaires se sont levés avant six heures pour le service.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les stagiaires se soient levés avant six heures pour le service."
         ],
@@ -2514,7 +2514,7 @@
         },
         "kind": "transform",
         "prompt": "Le tournage a lieu dans un musée.\nFait : Zoé a été à l’heure au tournage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que Zoé ait été à l’heure au tournage."
         ],
@@ -2531,7 +2531,7 @@
         },
         "kind": "transform",
         "prompt": "L’orchestre est prêt.\nFait : les régisseurs ont tiré le rideau avant le premier morceau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que les régisseurs aient tiré le rideau avant le premier morceau."
         ],
@@ -2548,7 +2548,7 @@
         },
         "kind": "transform",
         "prompt": "La porte est étroite.\nFait : vous avez vérifié les mesures du meuble.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que vous ayez vérifié les mesures du meuble."
         ],
@@ -2565,7 +2565,7 @@
         },
         "kind": "transform",
         "prompt": "La salle est pleine.\nFait : elle s’est assise près de la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé qu’elle se soit assise près de la sortie."
         ],
@@ -2582,7 +2582,7 @@
         },
         "kind": "transform",
         "prompt": "L’horaire du repas a été avancé.\nFait : les cuisinières ont servi la soupe avant midi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les cuisinières aient servi la soupe avant midi."
         ],
@@ -2599,7 +2599,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe doit suivre un chemin en forêt.\nFait : Noé a retrouvé la boussole du club.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que Noé ait retrouvé la boussole du club."
         ],
@@ -2616,7 +2616,7 @@
         },
         "kind": "transform",
         "prompt": "Le chemin du col est fermé.\nFait : nous sommes descendus par le sentier du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous soyons descendus par le sentier du refuge."
         ],
@@ -2633,7 +2633,7 @@
         },
         "kind": "transform",
         "prompt": "Le contrôle peut se faire sur papier.\nFait : tu as imprimé les billets pour le théâtre.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que tu aies imprimé les billets pour le théâtre."
         ],
@@ -2650,7 +2650,7 @@
         },
         "kind": "transform",
         "prompt": "Les vélos restent à l’abri la nuit.\nFait : les cyclistes sont rentrés avant la fermeture du garage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les cyclistes soient rentrés avant la fermeture du garage."
         ],
@@ -2667,7 +2667,7 @@
         },
         "kind": "transform",
         "prompt": "Les jardiniers portent des plantes.\nFait : l’élève a tenu la porte pour les jardiniers.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que l’élève ait tenu la porte pour les jardiniers."
         ],
@@ -2684,7 +2684,7 @@
         },
         "kind": "transform",
         "prompt": "Deux cartes montrent le même quartier.\nFait : les jeunes ont choisi les cartes pour le parcours.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les jeunes aient choisi les cartes pour le parcours."
         ],
@@ -2701,7 +2701,7 @@
         },
         "kind": "transform",
         "prompt": "Les cartons contiennent du matériel de cours.\nFait : Inès a pu abriter les cartons de la pluie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne qu’Inès ait pu abriter les cartons de la pluie."
         ],
@@ -2718,7 +2718,7 @@
         },
         "kind": "transform",
         "prompt": "La nouvelle sortie donne sur le parc.\nFait : nous avons dit où se trouve la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que nous ayons dit où se trouve la sortie."
         ],
@@ -2735,7 +2735,7 @@
         },
         "kind": "transform",
         "prompt": "La barrière doit rester fermée.\nFait : l’agent a posé une pancarte près du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que l’agent ait posé une pancarte près du pont."
         ],
@@ -2752,7 +2752,7 @@
         },
         "kind": "transform",
         "prompt": "Deux visiteurs n’ont pas trouvé le bouton.\nFait : vous avez essayé la sonnette à l’entrée.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que vous ayez essayé la sonnette à l’entrée."
         ],
@@ -2769,7 +2769,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe accueille de nouveaux visiteurs.\nFait : les médiatrices ont lu les consignes à voix haute.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les médiatrices aient lu les consignes à voix haute."
         ],
@@ -2786,7 +2786,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier change son système de prêt.\nFait : Nora a ouvert le casier de prêt avec le nouveau code.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Nora ait ouvert le casier de prêt avec le nouveau code."
         ],
@@ -2803,7 +2803,7 @@
         },
         "kind": "transform",
         "prompt": "Un signal sonore retentit près de l’entrée.\nFait : le technicien a reconnu le signal d’alarme du tableau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que le technicien ait reconnu le signal d’alarme du tableau."
         ],
@@ -2820,7 +2820,7 @@
         },
         "kind": "transform",
         "prompt": "Le grand studio est occupé.\nFait : les musiciens ont pu répéter le duo dans la petite salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les musiciens aient pu répéter le duo dans la petite salle."
         ],
@@ -2837,7 +2837,7 @@
         },
         "kind": "transform",
         "prompt": "Le stand attend une livraison.\nFait : Yara a reçu les cagettes destinées au marché du samedi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’Yara ait reçu les cagettes destinées au marché du samedi."
         ],
@@ -2854,7 +2854,7 @@
         },
         "kind": "transform",
         "prompt": "Le niveau de l’eau monte près de la berge.\nFait : les volontaires sont revenus à l’abri par le chemin du canal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les volontaires soient revenus à l’abri par le chemin du canal."
         ],
@@ -2871,7 +2871,7 @@
         },
         "kind": "transform",
         "prompt": "L’écran de la grande salle est en panne.\nFait : nous avons dû changer de salle pour la projection.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous ayons dû changer de salle pour la projection."
         ],
@@ -2888,7 +2888,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier mobile a déplacé son matériel.\nFait : vous avez su où retrouver les boîtes à outils.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que vous ayez su où retrouver les boîtes à outils."
         ],
@@ -2905,7 +2905,7 @@
         },
         "kind": "transform",
         "prompt": "Un orage est annoncé pour le quartier.\nFait : la gardienne a fermé les volets de la salle avant l’averse.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que la gardienne ait fermé les volets de la salle avant l’averse."
         ],
@@ -2922,7 +2922,7 @@
         },
         "kind": "transform",
         "prompt": "La rencontre avec le public a lieu dans la grande salle.\nFait : les lectrices sont parvenues à lire leur texte malgré la panne de micro.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "directive": "Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les lectrices soient parvenues à lire leur texte malgré la panne de micro."
         ],
@@ -2951,7 +2951,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -2996,7 +2996,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-plans-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "La régie a fait deux plans de la gare."
             ],
@@ -3008,7 +3008,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-plans-q3",
-            "prompt": "Quel accès est montré dans le second plan ?",
+            "prompt": "Quelle entrée voit-on sur le deuxième plan ?",
             "answers": [
               "L’accès sans escalier par la place du Marché."
             ],
@@ -3064,7 +3064,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-panier-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Lina a pris un panier pour le marché."
             ],
@@ -3076,7 +3076,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-panier-q3",
-            "prompt": "Pour quels fruits les sachets habituels sont-ils trop petits ?",
+            "prompt": "Pour quels fruits est-ce que les sachets habituels sont trop petits ?",
             "answers": [
               "Pour les poires."
             ],
@@ -3132,7 +3132,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-travaux-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les agents ont mis une flèche devant le chantier."
             ],
@@ -3200,7 +3200,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-pont-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Maya a vu la barrière du pont."
             ],
@@ -3212,7 +3212,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-pont-q3",
-            "prompt": "Quel matériel le groupe n’a-t-il pas apporté ?",
+            "prompt": "Quel matériel est-ce que le groupe n’a pas apporté ?",
             "answers": [
               "Des cadenas de rechange."
             ],
@@ -3268,7 +3268,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-tournee-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les guides sont venus en tram jusqu’à la gare."
             ],
@@ -3280,7 +3280,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-tournee-q3",
-            "prompt": "De quel côté les personnes doivent-elles tourner après la fontaine ?",
+            "prompt": "De quel côté est-ce que les personnes doivent tourner après la fontaine ?",
             "answers": [
               "À gauche."
             ],
@@ -3336,7 +3336,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-enveloppe-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "La personne à qui le message s’adresse a lu l’adresse."
             ],
@@ -3348,7 +3348,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-enveloppe-q3",
-            "prompt": "Où faut-il sonner si le hall est fermé ?",
+            "prompt": "Où sonner si le hall est fermé ?",
             "answers": [
               "À la réception."
             ],
@@ -3404,7 +3404,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-dossier-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Nadir a ouvert le dossier des inscriptions."
             ],
@@ -3416,7 +3416,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-dossier-q3",
-            "prompt": "Pourquoi Nadir va-t-il redemander l’adresse aux élèves concernés ?",
+            "prompt": "Pourquoi est-ce que Nadir va redemander l’adresse aux élèves concernés ?",
             "answers": [
               "Deux lignes portaient le même code."
             ],
@@ -3472,7 +3472,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-cable-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les techniciennes sont sorties du bâtiment par la cour."
             ],
@@ -3484,7 +3484,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-cable-q3",
-            "prompt": "À qui le gardien a-t-il rendu les clés ?",
+            "prompt": "À qui est-ce que le gardien a rendu les clés ?",
             "answers": [
               "Au responsable de la sécurité."
             ],
@@ -3540,7 +3540,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-liste-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Le groupe a écrit la liste des rôles."
             ],
@@ -3552,7 +3552,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-liste-q3",
-            "prompt": "Où prendra-t-on les inscriptions pour le lendemain ?",
+            "prompt": "Où est-ce qu’on prendra les inscriptions pour le lendemain ?",
             "answers": [
               "À la petite table."
             ],
@@ -3608,7 +3608,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-carton-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Aya a reçu un carton de livres."
             ],
@@ -3620,7 +3620,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-carton-q3",
-            "prompt": "Quand les élèves choisiront-ils leur premier ouvrage ?",
+            "prompt": "Quand est-ce que les élèves choisiront leur premier ouvrage ?",
             "answers": [
               "À la fin de la pause."
             ],
@@ -3676,7 +3676,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-digue-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les chercheuses sont parties avant la fermeture de la digue."
             ],
@@ -3688,7 +3688,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-digue-q3",
-            "prompt": "Avec quelles mesures l’équipe comparera-t-elle ses premières notes ?",
+            "prompt": "Avec quelles mesures est-ce que l’équipe comparera ses premières notes ?",
             "answers": [
               "Celles du lendemain matin."
             ],
@@ -3744,7 +3744,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-contrat-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "La personne destinataire a signé la feuille d’inscription."
             ],
@@ -3812,7 +3812,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-lampes-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les moniteurs ont éteint les lampes du refuge."
             ],
@@ -3880,7 +3880,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-retour-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Daria est revenue avant le dernier train."
             ],
@@ -3892,7 +3892,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-retour-q3",
-            "prompt": "Où deux collègues ont-ils rendu les badges ?",
+            "prompt": "Où est-ce que deux collègues ont rendu les badges ?",
             "answers": [
               "À l’entrée du dépôt."
             ],
@@ -3948,7 +3948,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-permis-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "La personne destinataire a remis le permis à l’accueil."
             ],
@@ -3960,7 +3960,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-permis-q3",
-            "prompt": "Où faut-il laisser son sac avant la visite ?",
+            "prompt": "Où laisser son sac avant la visite ?",
             "answers": [
               "Près de la table."
             ],
@@ -4016,7 +4016,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-horaire-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les voyageurs ont su où attendre la navette."
             ],
@@ -4028,7 +4028,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-horaire-q3",
-            "prompt": "Quel changement recommande une voyageuse ?",
+            "prompt": "Quel changement conseille une voyageuse ?",
             "answers": [
               "Déplacer le panneau du bon côté de la rue."
             ],
@@ -4084,7 +4084,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-tente-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les campeurs ont eu un abri pour la nuit."
             ],
@@ -4096,7 +4096,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-tente-q3",
-            "prompt": "Où les campeurs ont-ils pris leur petit-déjeuner ?",
+            "prompt": "Où est-ce que les campeurs ont pris leur petit-déjeuner ?",
             "answers": [
               "Dans la petite grange."
             ],
@@ -4152,7 +4152,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-horloge-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Fatou a réglé l’horloge de la salle."
             ],
@@ -4164,7 +4164,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-horloge-q3",
-            "prompt": "Quelle heure servira de référence à Fatou ?",
+            "prompt": "Sur quelle heure Fatou doit-elle se baser ?",
             "answers": [
               "Celle indiquée par le secrétariat."
             ],
@@ -4220,7 +4220,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-poteau-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "Les ouvrières ont déplacé le poteau devant le portail."
             ],
@@ -4232,7 +4232,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-poteau-q3",
-            "prompt": "Où le premier chauffeur s’arrêtera-t-il ?",
+            "prompt": "Où est-ce que le premier chauffeur s’arrêtera ?",
             "answers": [
               "À la borne verte."
             ],
@@ -4288,7 +4288,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-photo-q2",
-            "prompt": "Quel fait est déjà accompli au moment de la réaction ?",
+            "prompt": "Qu’est-ce qui s’est déjà passé avant la réaction ?",
             "answers": [
               "La personne destinataire a envoyé la photo au journal."
             ],
@@ -4300,7 +4300,7 @@
           },
           {
             "id": "gram-ex-k12-curriculum-d-b1-photo-q3",
-            "prompt": "De quoi le journal a-t-il besoin pour publier le nom du photographe ?",
+            "prompt": "De quoi est-ce que le journal a besoin pour publier le nom du photographe ?",
             "answers": [
               "De l’accord du photographe."
             ],
@@ -4336,7 +4336,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -4350,7 +4350,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une nouvelle entrée doit ouvrir lundi.\nFait : la régie a fait deux plans de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que la régie ait fait deux plans de la gare."
         ],
@@ -4382,7 +4382,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La vente de fruits se prépare.\nFait : Lina a pris un panier pour le marché.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Lina ait pris un panier pour le marché."
         ],
@@ -4414,7 +4414,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le trottoir change de direction.\nFait : les agents ont mis une flèche devant le chantier.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les agents aient mis une flèche devant le chantier."
         ],
@@ -4446,7 +4446,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une sortie est prévue de l’autre côté.\nFait : Maya a vu la barrière du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que Maya ait vu la barrière du pont."
         ],
@@ -4478,7 +4478,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les horaires du train ont changé.\nFait : les guides sont venus en tram jusqu’à la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les guides soient venus en tram jusqu’à la gare."
         ],
@@ -4510,7 +4510,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le courrier doit partir aujourd’hui.\nFait : tu as lu l’adresse sur l’enveloppe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que tu aies lu l’adresse sur l’enveloppe."
         ],
@@ -4542,7 +4542,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le secrétariat cherche une information.\nFait : Nadir a ouvert le dossier des inscriptions.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Nadir ait ouvert le dossier des inscriptions."
         ],
@@ -4574,7 +4574,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accès principal est bloqué.\nFait : les techniciennes sont sorties du bâtiment par la cour.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les techniciennes soient sorties du bâtiment par la cour."
         ],
@@ -4606,7 +4606,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe prépare le tournage.\nFait : nous avons écrit la liste des rôles.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que nous ayons écrit la liste des rôles."
         ],
@@ -4638,7 +4638,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves attendent les livres.\nFait : Aya a reçu un carton de livres.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’Aya ait reçu un carton de livres."
         ],
@@ -4670,7 +4670,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le niveau de l’eau augmente.\nFait : les chercheuses sont parties avant la fermeture de la digue.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les chercheuses soient parties avant la fermeture de la digue."
         ],
@@ -4702,7 +4702,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le stage commence la semaine prochaine.\nFait : vous avez signé la feuille d’inscription.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que vous ayez signé la feuille d’inscription."
         ],
@@ -4734,7 +4734,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Tout le monde quitte le refuge.\nFait : les moniteurs ont éteint les lampes du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que les moniteurs aient éteint les lampes du refuge."
         ],
@@ -4766,7 +4766,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipe vérifie les retours.\nFait : Daria est revenue avant le dernier train.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que Daria soit revenue avant le dernier train."
         ],
@@ -4798,7 +4798,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le permis est demandé à l’entrée.\nFait : tu as remis le permis à l’accueil.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que tu aies remis le permis à l’accueil."
         ],
@@ -4830,7 +4830,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs arrêts se ressemblent.\nFait : vous avez su où attendre la navette.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que vous ayez su où attendre la navette."
         ],
@@ -4862,7 +4862,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’orage se rapproche.\nFait : les campeurs ont eu un abri pour la nuit.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que les campeurs aient eu un abri pour la nuit."
         ],
@@ -4894,7 +4894,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cours doivent reprendre à l’heure.\nFait : Fatou a réglé l’horloge de la salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que Fatou ait réglé l’horloge de la salle."
         ],
@@ -4926,7 +4926,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un véhicule doit entrer dans la cour.\nFait : les ouvrières ont déplacé le poteau devant le portail.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les ouvrières aient déplacé le poteau devant le portail."
         ],
@@ -4958,7 +4958,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le journal prépare sa page du jour.\nFait : tu as envoyé la photo au journal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que tu aies envoyé la photo au journal."
         ],
@@ -4990,7 +4990,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La visite commence tôt.\nFait : les bénévoles ont bu un café avant le départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les bénévoles aient bu un café avant le départ."
         ],
@@ -5022,7 +5022,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Personne ne l’a vue au bureau.\nFait : elle a perdu la clé de la bibliothèque.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne qu’elle ait perdu la clé de la bibliothèque."
         ],
@@ -5054,7 +5054,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit relire ses notes.\nFait : nous avons apporté le cahier de bord.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que nous ayons apporté le cahier de bord."
         ],
@@ -5086,7 +5086,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La mairie ouvre sur rendez-vous.\nFait : la famille a obtenu un rendez-vous au guichet.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que la famille ait obtenu un rendez-vous au guichet."
         ],
@@ -5118,7 +5118,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier dure toute la journée.\nFait : les collègues ont préparé un repas pour le groupe.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les collègues aient préparé un repas pour le groupe."
         ],
@@ -5150,7 +5150,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux terrains portent des noms proches.\nFait : tu as reconnu le terrain derrière la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que tu aies reconnu le terrain derrière la gare."
         ],
@@ -5182,7 +5182,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit passer sans escalier.\nFait : vous avez ouvert la porte latérale.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que vous ayez ouvert la porte latérale."
         ],
@@ -5214,7 +5214,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le terrain est très grand.\nFait : le public a entendu le signal du départ.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que le public ait entendu le signal du départ."
         ],
@@ -5246,7 +5246,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le spectacle approche.\nFait : ils ont fini les essais des lumières.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé qu’ils aient fini les essais des lumières."
         ],
@@ -5278,7 +5278,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageuses doivent retrouver le groupe.\nFait : elles sont arrivées au bout de la ligne.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’elles soient arrivées au bout de la ligne."
         ],
@@ -5310,7 +5310,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le départ a été déplacé.\nFait : Elena a compris le message de la régie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit qu’Elena ait compris le message de la régie."
         ],
@@ -5342,7 +5342,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accès habituel est fermé.\nFait : nous avons suivi le chemin du chariot.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous ayons suivi le chemin du chariot."
         ],
@@ -5374,7 +5374,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le train est annoncé pour huit heures.\nFait : tu as réglé ta montre sur l’heure de la gare.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que tu aies réglé ta montre sur l’heure de la gare."
         ],
@@ -5406,7 +5406,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une valise est restée sur le quai.\nFait : le chauffeur a attendu le dernier voyageur.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que le chauffeur ait attendu le dernier voyageur."
         ],
@@ -5438,7 +5438,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le service de livraison commence tôt.\nFait : les stagiaires se sont levés avant six heures pour le service.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les stagiaires se soient levés avant six heures pour le service."
         ],
@@ -5470,7 +5470,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le tournage a lieu dans un musée.\nFait : Zoé a été à l’heure au tournage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que Zoé ait été à l’heure au tournage."
         ],
@@ -5502,7 +5502,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’orchestre est prêt.\nFait : les régisseurs ont tiré le rideau avant le premier morceau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que les régisseurs aient tiré le rideau avant le premier morceau."
         ],
@@ -5534,7 +5534,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La porte est étroite.\nFait : vous avez vérifié les mesures du meuble.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que vous ayez vérifié les mesures du meuble."
         ],
@@ -5566,7 +5566,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle est pleine.\nFait : elle s’est assise près de la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé qu’elle se soit assise près de la sortie."
         ],
@@ -5598,7 +5598,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’horaire du repas a été avancé.\nFait : les cuisinières ont servi la soupe avant midi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les cuisinières aient servi la soupe avant midi."
         ],
@@ -5630,7 +5630,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe doit suivre un chemin en forêt.\nFait : Noé a retrouvé la boussole du club.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que Noé ait retrouvé la boussole du club."
         ],
@@ -5662,7 +5662,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chemin du col est fermé.\nFait : nous sommes descendus par le sentier du refuge.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous soyons descendus par le sentier du refuge."
         ],
@@ -5694,7 +5694,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le contrôle peut se faire sur papier.\nFait : tu as imprimé les billets pour le théâtre.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que tu aies imprimé les billets pour le théâtre."
         ],
@@ -5726,7 +5726,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les vélos restent à l’abri la nuit.\nFait : les cyclistes sont rentrés avant la fermeture du garage.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les cyclistes soient rentrés avant la fermeture du garage."
         ],
@@ -5758,7 +5758,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les jardiniers portent des plantes.\nFait : l’élève a tenu la porte pour les jardiniers.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que l’élève ait tenu la porte pour les jardiniers."
         ],
@@ -5790,7 +5790,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux cartes montrent le même quartier.\nFait : les jeunes ont choisi les cartes pour le parcours.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les jeunes aient choisi les cartes pour le parcours."
         ],
@@ -5822,7 +5822,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cartons contiennent du matériel de cours.\nFait : Inès a pu abriter les cartons de la pluie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne qu’Inès ait pu abriter les cartons de la pluie."
         ],
@@ -5854,7 +5854,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La nouvelle sortie donne sur le parc.\nFait : nous avons dit où se trouve la sortie.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que nous ayons dit où se trouve la sortie."
         ],
@@ -5886,7 +5886,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La barrière doit rester fermée.\nFait : l’agent a posé une pancarte près du pont.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que l’agent ait posé une pancarte près du pont."
         ],
@@ -5918,7 +5918,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Deux visiteurs n’ont pas trouvé le bouton.\nFait : vous avez essayé la sonnette à l’entrée.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que vous ayez essayé la sonnette à l’entrée."
         ],
@@ -5950,7 +5950,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe accueille de nouveaux visiteurs.\nFait : les médiatrices ont lu les consignes à voix haute.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les médiatrices aient lu les consignes à voix haute."
         ],
@@ -5982,7 +5982,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier change son système de prêt.\nFait : Nora a ouvert le casier de prêt avec le nouveau code.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que Nora ait ouvert le casier de prêt avec le nouveau code."
         ],
@@ -6014,7 +6014,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un signal sonore retentit près de l’entrée.\nFait : le technicien a reconnu le signal d’alarme du tableau.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que le technicien ait reconnu le signal d’alarme du tableau."
         ],
@@ -6046,7 +6046,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le grand studio est occupé.\nFait : les musiciens ont pu répéter le duo dans la petite salle.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que les musiciens aient pu répéter le duo dans la petite salle."
         ],
@@ -6078,7 +6078,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le stand attend une livraison.\nFait : Yara a reçu les cagettes destinées au marché du samedi.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce qu’Yara ait reçu les cagettes destinées au marché du samedi."
         ],
@@ -6110,7 +6110,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le niveau de l’eau monte près de la berge.\nFait : les volontaires sont revenus à l’abri par le chemin du canal.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « Le groupe se réjouit que ». Gardez les faits et le repère de temps.",
         "answers": [
           "Le groupe se réjouit que les volontaires soient revenus à l’abri par le chemin du canal."
         ],
@@ -6142,7 +6142,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’écran de la grande salle est en panne.\nFait : nous avons dû changer de salle pour la projection.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On s’étonne que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On s’étonne que nous ayons dû changer de salle pour la projection."
         ],
@@ -6174,7 +6174,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier mobile a déplacé son matériel.\nFait : vous avez su où retrouver les boîtes à outils.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « La personne responsable apprécie que ». Gardez les faits et le repère de temps.",
         "answers": [
           "La personne responsable apprécie que vous ayez su où retrouver les boîtes à outils."
         ],
@@ -6206,7 +6206,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Un orage est annoncé pour le quartier.\nFait : la gardienne a fermé les volets de la salle avant l’averse.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On est soulagé que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On est soulagé que la gardienne ait fermé les volets de la salle avant l’averse."
         ],
@@ -6238,7 +6238,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La rencontre avec le public a lieu dans la grande salle.\nFait : les lectrices sont parvenues à lire leur texte malgré la panne de micro.\nL’action est antérieure à la réaction ou à l’annonce.",
-        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Employez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Conservez les faits et le repère temporel.",
+        "task": "Décrivez la réaction indiquée à un membre de votre groupe. Utilisez le subjonctif passé pour le fait accompli. Reformulez avec « On ne s’attendait pas à ce que ». Gardez les faits et le repère de temps.",
         "answers": [
           "On ne s’attendait pas à ce que les lectrices soient parvenues à lire leur texte malgré la panne de micro."
         ],

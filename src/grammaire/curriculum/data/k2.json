@@ -19,7 +19,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document et répondez aux questions."
+      "document-set": "Lisez un document à la fois. Répondez à ses questions."
     },
     "units": [
       {
@@ -65,7 +65,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-cour-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Offrir un abri aux élèves."
             ],
@@ -77,7 +77,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-cour-q3",
-            "prompt": "Par quelle porte les élèves sont-ils sortis mardi ?",
+            "prompt": "Par quelle porte est-ce que les élèves sont sortis mardi ?",
             "answers": [
               "Par la porte de la cantine."
             ],
@@ -134,7 +134,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-tram-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Réduire l’attente."
             ],
@@ -203,7 +203,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-porte-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Faciliter l’accès."
             ],
@@ -215,7 +215,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-porte-q3",
-            "prompt": "Pendant quelles heures l’entrée latérale est-elle ouverte ?",
+            "prompt": "Pendant quelles heures est-ce que l’entrée latérale est ouverte ?",
             "answers": [
               "De dix heures à seize heures."
             ],
@@ -272,7 +272,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-bibliobus-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Desservir le hameau à temps."
             ],
@@ -284,7 +284,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-bibliobus-q3",
-            "prompt": "Où les habitants se sont-ils réunis ?",
+            "prompt": "Où est-ce que les habitants se sont réunis ?",
             "answers": [
               "Près du four communal."
             ],
@@ -341,7 +341,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-fuite-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Protéger les documents."
             ],
@@ -353,7 +353,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-fuite-q3",
-            "prompt": "Où l’équipe a-t-elle trouvé une flaque ?",
+            "prompt": "Où est-ce que l’équipe a trouvé une flaque ?",
             "answers": [
               "Sous l’étagère du fond."
             ],
@@ -410,7 +410,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-plage-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Guider les familles."
             ],
@@ -422,7 +422,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-plage-q3",
-            "prompt": "Vers quelle heure le groupe est-il arrivé du côté du bois ?",
+            "prompt": "Vers quelle heure est-ce que le groupe est arrivé du côté du bois ?",
             "answers": [
               "Vers onze heures."
             ],
@@ -479,7 +479,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-concert-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Vérifier le son au dernier rang."
             ],
@@ -548,7 +548,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-courrier-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Recevoir les élèves après les cours."
             ],
@@ -560,7 +560,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-courrier-q3",
-            "prompt": "Quel document faut-il apporter ?",
+            "prompt": "Quel document apporter ?",
             "answers": [
               "Sa carte."
             ],
@@ -617,7 +617,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-sacs-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Rendre chaque sac à la bonne personne."
             ],
@@ -686,7 +686,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-fresque-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Éviter de nouvelles taches."
             ],
@@ -698,7 +698,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-fresque-q3",
-            "prompt": "Que représente la fresque ?",
+            "prompt": "Qu’est-ce qu’on voit sur la fresque ?",
             "answers": [
               "Le lac en hiver."
             ],
@@ -755,7 +755,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-horaire-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Rendre les heures lisibles de loin."
             ],
@@ -767,7 +767,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-horaire-q3",
-            "prompt": "À quel moment l’horaire change-t-il ?",
+            "prompt": "Quand est-ce que l’horaire change ?",
             "answers": [
               "Lundi à cinq heures."
             ],
@@ -824,7 +824,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-vitrine-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Indiquer l’origine des objets."
             ],
@@ -893,7 +893,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-tournoi-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Jouer même en cas de pluie."
             ],
@@ -962,7 +962,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-pique-nique-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Trouver de l’ombre."
             ],
@@ -974,7 +974,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-pique-nique-q3",
-            "prompt": "Pourquoi mon amie voulait-elle s’asseoir près des jeux ?",
+            "prompt": "Pourquoi est-ce que mon amie voulait s’asseoir près des jeux ?",
             "answers": [
               "Pour garder les sacs en vue."
             ],
@@ -1031,7 +1031,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-ascenseur-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Informer les familles."
             ],
@@ -1100,7 +1100,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-livres-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Permettre les retours le soir."
             ],
@@ -1169,7 +1169,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-gilets-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Trouver rapidement un gilet adapté."
             ],
@@ -1181,7 +1181,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-gilets-q3",
-            "prompt": "Quel jour le guide travaille-t-il avec ces groupes ?",
+            "prompt": "Quel jour est-ce que le guide travaille avec ces groupes ?",
             "answers": [
               "Le mercredi."
             ],
@@ -1238,7 +1238,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-froid-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Éviter que les joueurs aient froid."
             ],
@@ -1307,7 +1307,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-piste-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Éviter les erreurs au croisement."
             ],
@@ -1319,7 +1319,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-piste-q3",
-            "prompt": "De quel endroit la course est-elle partie ?",
+            "prompt": "De quel endroit est-ce que la course est partie ?",
             "answers": [
               "Près du banc vert."
             ],
@@ -1376,7 +1376,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-digue-q2",
-            "prompt": "Quel objectif est indiqué ?",
+            "prompt": "Quel est le but de l’action ?",
             "answers": [
               "Faciliter le trajet des cyclistes."
             ],
@@ -1388,7 +1388,7 @@
           },
           {
             "id": "gram-ex-k2-communication-ce-b1-digue-q3",
-            "prompt": "Quelle règle s’applique aux chiens près du lac ?",
+            "prompt": "Quelle est la règle pour les chiens près du lac ?",
             "answers": [
               "Ils doivent être tenus en laisse."
             ],
@@ -1424,7 +1424,7 @@
       "open-written"
     ],
     "instructions": {
-      "open-written": "Rédigez une réponse adaptée à la situation."
+      "open-written": "Lisez la situation. Écrivez une réponse qui convient."
     },
     "units": [
       {
@@ -1438,7 +1438,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause sous le préau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "La cour était inondée. Par conséquent, les élèves ont pris leur pause sous le préau."
         ],
@@ -1470,7 +1470,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les voyageurs ont pris la navette. En effet, la ligne de tram était coupée."
         ],
@@ -1502,7 +1502,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.\nAutre information : Le bouton était trop haut.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse."
         ],
@@ -1534,7 +1534,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le conducteur a préparé un itinéraire plus court.\nAutre information : Le village a prêté une place de stationnement.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le bibliobus s’est arrêté au hameau. De plus, le conducteur a préparé un itinéraire plus court."
         ],
@@ -1566,7 +1566,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Une fuite a mouillé le plafond. La bibliothécaire a fermé la réserve.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Une fuite a mouillé le plafond. Par conséquent, la bibliothécaire a fermé la réserve."
         ],
@@ -1598,7 +1598,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les familles ont suivi le sentier du bois. En effet, la passerelle était fermée."
         ],
@@ -1630,7 +1630,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public des premiers rangs entendait bien.\nAutre information : Le public du fond entendait mal.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Le technicien a déplacé un haut-parleur. En revanche, le public des premiers rangs entendait bien."
         ],
@@ -1662,7 +1662,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le secrétariat a proposé un rendez-vous à dix-sept heures.\nAutre information : Le guichet fermait à seize heures.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. De plus, le secrétariat a proposé un rendez-vous à dix-sept heures."
         ],
@@ -1694,7 +1694,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les sacs étaient presque identiques. Les moniteurs ont confondu deux affaires.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Les sacs étaient presque identiques. Par conséquent, les moniteurs ont confondu deux affaires."
         ],
@@ -1726,7 +1726,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Le musée a déplacé un stand. En effet, des taches sont apparues près de la fresque."
         ],
@@ -1758,7 +1758,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.\nAutre information : Le texte était trop petit.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -1790,7 +1790,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles ont identifié les objets. La conservatrice a placé les étiquettes sous les objets.\nAutre information : Le musée a reçu une liste d’inventaire.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Les bénévoles ont identifié les objets. De plus, la conservatrice a placé les étiquettes sous les objets."
         ],
@@ -1822,7 +1822,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le terrain était détrempé. Le club a déplacé les matchs au gymnase.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Le terrain était détrempé. Par conséquent, le club a déplacé les matchs au gymnase."
         ],
@@ -1854,7 +1854,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Le groupe a mangé sous les arbres. En effet, le soleil chauffait les bancs."
         ],
@@ -1886,7 +1886,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.\nAutre information : L’ascenseur était en panne.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking."
         ],
@@ -1918,7 +1918,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a décalé la date de retour. La mairie a fixé une boîte à côté du portail.\nAutre information : La bibliothèque fermait avant le retour du car.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le personnel a décalé la date de retour. De plus, la mairie a fixé une boîte à côté du portail."
         ],
@@ -1950,7 +1950,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les gilets étaient trop grands. Les enfants ont emprunté ceux d’un autre groupe.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Les gilets étaient trop grands. Par conséquent, les enfants ont emprunté ceux d’un autre groupe."
         ],
@@ -1982,7 +1982,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement. En effet, les radiateurs ne fonctionnaient plus."
         ],
@@ -2014,7 +2014,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Les marcheurs disposaient déjà d’un plan.\nAutre information : Le vent avait emporté une flèche.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol. En revanche, les marcheurs disposaient déjà d’un plan."
         ],
@@ -2046,7 +2046,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les cyclistes ont contourné le parc. La commune a prévenu le club.\nAutre information : Le chemin de la digue était barré.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Les cyclistes ont contourné le parc. De plus, la commune a prévenu le club."
         ],
@@ -2078,7 +2078,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La conduite devait être changée. Les techniciens ont coupé l’eau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "La conduite devait être changée. Par conséquent, les techniciens ont coupé l’eau."
         ],
@@ -2110,7 +2110,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois. En effet, le réparateur a donné dix pinces."
         ],
@@ -2142,7 +2142,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.\nAutre information : De nombreux visiteurs sont arrivés en même temps.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée."
         ],
@@ -2174,7 +2174,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La guide a imprimé les adresses. La guide a copié les numéros sur une feuille.\nAutre information : Le téléphone de la guide était déchargé.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "La guide a imprimé les adresses. De plus, la guide a copié les numéros sur une feuille."
         ],
@@ -2206,7 +2206,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le camion était trop haut. Les livreuses ont déposé le colis dans la cour.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Le camion était trop haut. Par conséquent, les livreuses ont déposé le colis dans la cour."
         ],
@@ -2238,7 +2238,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En effet, le soleil avait séché le sol."
         ],
@@ -2270,7 +2270,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les badges des journalistes ont été préparés à part.\nAutre information : Les bénévoles avaient préparé la liste en avance.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures. En revanche, les badges des journalistes ont été préparés à part."
         ],
@@ -2302,7 +2302,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La cantine a préparé une autre entrée. La cantine a gardé une entrée à part.\nAutre information : Une élève ne mangeait pas d’œufs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "La cantine a préparé une autre entrée. De plus, la cantine a gardé une entrée à part."
         ],
@@ -2334,7 +2334,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La salle du haut était difficile à trouver. Les visiteurs ont demandé leur chemin.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "La salle du haut était difficile à trouver. Par conséquent, les visiteurs ont demandé leur chemin."
         ],
@@ -2366,7 +2366,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En effet, la tempête avait fait tomber des branches."
         ],
@@ -2398,7 +2398,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les voyageurs ont attendu sous l’abri. Les personnes au guichet avaient assez de lumière.\nAutre information : La lampe du bord ne fonctionnait plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les voyageurs ont attendu sous l’abri. En revanche, les personnes au guichet avaient assez de lumière."
         ],
@@ -2430,7 +2430,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipe a inventé un autre trajet. Les responsables ont emprunté une rampe.\nAutre information : Un escalier bloquait le passage vers la scène.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "L’équipe a inventé un autre trajet. De plus, les responsables ont emprunté une rampe."
         ],
@@ -2462,7 +2462,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. La responsable a organisé un bref échange.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Plusieurs personnes n’avaient pas reçu le planning. Par conséquent, la responsable a organisé un bref échange."
         ],
@@ -2494,7 +2494,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée. En effet, la pluie a mouillé les serviettes."
         ],
@@ -2526,7 +2526,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.\nAutre information : Le bureau avait reçu des messages en double.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place."
         ],
@@ -2558,7 +2558,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les apprentis ont demandé un chariot. Le responsable a déplacé le chariot près du camion.\nAutre information : Les caisses étaient trop lourdes.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Les apprentis ont demandé un chariot. De plus, le responsable a déplacé le chariot près du camion."
         ],
@@ -2590,7 +2590,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La porte du petit local était étroite. Les employés ont démonté une armoire.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "La porte du petit local était étroite. Par conséquent, les employés ont démonté une armoire."
         ],
@@ -2622,7 +2622,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En effet, le fichier était dans un format inconnu."
         ],
@@ -2654,7 +2654,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont retiré leur affiche. Le panneau de bois n’était pas abîmé.\nAutre information : Le corridor prenait l’humidité.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les élèves ont retiré leur affiche. En revanche, le panneau de bois n’était pas abîmé."
         ],
@@ -2686,7 +2686,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La vendeuse a déplacé les paniers. Une commerçante a monté un parasol.\nAutre information : Les fruits étaient restés en plein soleil.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "La vendeuse a déplacé les paniers. De plus, une commerçante a monté un parasol."
         ],
@@ -2718,7 +2718,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La rue était trop étroite pour le camion. Le personnel a ramassé les sacs un jour plus tard.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "La rue était trop étroite pour le camion. Par conséquent, le personnel a ramassé les sacs un jour plus tard."
         ],
@@ -2750,7 +2750,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Le personnel a ouvert le guichet. En effet, la borne ne lisait plus les billets."
         ],
@@ -2782,7 +2782,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’élève a utilisé un clavier prêté. Les autres élèves ont gardé leur matériel.\nAutre information : Le clavier de l’élève ne marchait plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "L’élève a utilisé un clavier prêté. En revanche, les autres élèves ont gardé leur matériel."
         ],
@@ -2814,7 +2814,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le serveur a fermé la terrasse. Le serveur a ouvert une petite salle.\nAutre information : Le vent faisait tomber les gobelets.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le serveur a fermé la terrasse. De plus, le serveur a ouvert une petite salle."
         ],
@@ -2846,7 +2846,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. Elle a pris une paire sèche au dépôt.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Les gants d’une apprentie avaient pris l’eau. Par conséquent, elle a pris une paire sèche au dépôt."
         ],
@@ -2878,7 +2878,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "La responsable a ouvert une autre caisse. En effet, la boutique avait reçu beaucoup de clients."
         ],
@@ -2910,7 +2910,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.\nAutre information : Le groupe a reçu une boîte de graines étiquetée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -2942,7 +2942,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le club a changé de salle. L’accueil a cherché une salle plus grande.\nAutre information : La salle était trop petite.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le club a changé de salle. De plus, l’accueil a cherché une salle plus grande."
         ],
@@ -2974,7 +2974,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le chiot avait peur du bruit. Une bénévole l’a déplacé dans un coin calme.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Le chiot avait peur du bruit. Par conséquent, une bénévole l’a déplacé dans un coin calme."
         ],
@@ -3006,7 +3006,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les trains sont partis du quai quatre. En effet, le quai principal était en travaux."
         ],
@@ -3038,7 +3038,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. Le groupe guidé avait reçu un plan lisible.\nAutre information : L’affiche était illisible à plusieurs mètres.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours. En revanche, le groupe guidé avait reçu un plan lisible."
         ],
@@ -3070,7 +3070,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le musée a limité les écoutes des originaux. Une archiviste a numérisé les cassettes.\nAutre information : Les bandes magnétiques se détérioraient.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le musée a limité les écoutes des originaux. De plus, une archiviste a numérisé les cassettes."
         ],
@@ -3102,7 +3102,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Des sacs gênaient le passage. Le personnel a demandé aux élèves de ranger leurs sacs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Des sacs gênaient le passage. Par conséquent, le personnel a demandé aux élèves de ranger leurs sacs."
         ],
@@ -3134,7 +3134,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Les bacs ont été déplacés près du mur. En effet, le soleil desséchait la terre en surface."
         ],
@@ -3166,7 +3166,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le numéro du guichet voisin s’affichait à l’écran.\nAutre information : Le micro du guichet était en panne.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau. En revanche, le numéro du guichet voisin s’affichait à l’écran."
         ],
@@ -3198,7 +3198,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le groupe a quitté le hall principal. La guide a distribué des protections auditives.\nAutre information : Les machines faisaient trop de bruit.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Le groupe a quitté le hall principal. De plus, la guide a distribué des protections auditives."
         ],
@@ -3230,7 +3230,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Le réseau de l’école était inaccessible. La classe a reçu une version papier.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent.",
         "answers": [
           "Le réseau de l’école était inaccessible. Par conséquent, la classe a reçu une version papier."
         ],
@@ -3262,7 +3262,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait.",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche. En effet, le prix était affiché seulement par kilo."
         ],
@@ -3294,7 +3294,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.\nAutre information : La marche du quai était trop haute.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -3326,7 +3326,7 @@
         "kind": "production",
         "mode": "written",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Deux élèves ont déplacé la boîte sous le porche.\nAutre information : Plusieurs numéros avaient pris l’eau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence.",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux. De plus, deux élèves ont déplacé la boîte sous le porche."
         ],
@@ -3369,7 +3369,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Répondez à l’oral puis répondez à la relance."
+      "open-oral": "Répondez à l’oral. Répondez à la question suivante."
     },
     "units": [
       {
@@ -3383,7 +3383,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause sous le préau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La cour était inondée. Par conséquent, les élèves ont pris leur pause sous le préau.\nRéponse possible à la relance : La cour était inondée."
         ],
@@ -3415,7 +3415,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les voyageurs ont pris la navette. En effet, la ligne de tram était coupée.\nRéponse possible à la relance : La ligne de tram était coupée."
         ],
@@ -3447,7 +3447,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.\nAutre information : Le bouton était trop haut.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse.\nRéponse possible à la relance : Le bouton était trop haut."
         ],
@@ -3479,7 +3479,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le conducteur a préparé un itinéraire plus court.\nAutre information : Le village a prêté une place de stationnement.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le bibliobus s’est arrêté au hameau. De plus, le conducteur a préparé un itinéraire plus court.\nRéponse possible à la relance : Le village a prêté une place de stationnement."
         ],
@@ -3511,7 +3511,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Une fuite a mouillé le plafond. La bibliothécaire a fermé la réserve.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Une fuite a mouillé le plafond. Par conséquent, la bibliothécaire a fermé la réserve.\nRéponse possible à la relance : Une fuite a mouillé le plafond."
         ],
@@ -3543,7 +3543,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les familles ont suivi le sentier du bois. En effet, la passerelle était fermée.\nRéponse possible à la relance : La passerelle était fermée."
         ],
@@ -3575,7 +3575,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public des premiers rangs entendait bien.\nAutre information : Le public du fond entendait mal.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le technicien a déplacé un haut-parleur. En revanche, le public des premiers rangs entendait bien.\nRéponse possible à la relance : Le public du fond entendait mal."
         ],
@@ -3607,7 +3607,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le secrétariat a proposé un rendez-vous à dix-sept heures.\nAutre information : Le guichet fermait à seize heures.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. De plus, le secrétariat a proposé un rendez-vous à dix-sept heures.\nRéponse possible à la relance : Le guichet fermait à seize heures."
         ],
@@ -3639,7 +3639,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les sacs étaient presque identiques. Les moniteurs ont confondu deux affaires.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les sacs étaient presque identiques. Par conséquent, les moniteurs ont confondu deux affaires.\nRéponse possible à la relance : Les sacs étaient presque identiques."
         ],
@@ -3671,7 +3671,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le musée a déplacé un stand. En effet, des taches sont apparues près de la fresque.\nRéponse possible à la relance : Des taches sont apparues près de la fresque."
         ],
@@ -3703,7 +3703,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.\nAutre information : Le texte était trop petit.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire.\nRéponse possible à la relance : Le texte était trop petit."
         ],
@@ -3735,7 +3735,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bénévoles ont identifié les objets. La conservatrice a placé les étiquettes sous les objets.\nAutre information : Le musée a reçu une liste d’inventaire.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les bénévoles ont identifié les objets. De plus, la conservatrice a placé les étiquettes sous les objets.\nRéponse possible à la relance : Le musée a reçu une liste d’inventaire."
         ],
@@ -3767,7 +3767,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le terrain était détrempé. Le club a déplacé les matchs au gymnase.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le terrain était détrempé. Par conséquent, le club a déplacé les matchs au gymnase.\nRéponse possible à la relance : Le terrain était détrempé."
         ],
@@ -3799,7 +3799,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le groupe a mangé sous les arbres. En effet, le soleil chauffait les bancs.\nRéponse possible à la relance : Le soleil chauffait les bancs."
         ],
@@ -3831,7 +3831,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.\nAutre information : L’ascenseur était en panne.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking.\nRéponse possible à la relance : L’ascenseur était en panne."
         ],
@@ -3863,7 +3863,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a décalé la date de retour. La mairie a fixé une boîte à côté du portail.\nAutre information : La bibliothèque fermait avant le retour du car.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le personnel a décalé la date de retour. De plus, la mairie a fixé une boîte à côté du portail.\nRéponse possible à la relance : La bibliothèque fermait avant le retour du car."
         ],
@@ -3895,7 +3895,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les gilets étaient trop grands. Les enfants ont emprunté ceux d’un autre groupe.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les gilets étaient trop grands. Par conséquent, les enfants ont emprunté ceux d’un autre groupe.\nRéponse possible à la relance : Les gilets étaient trop grands."
         ],
@@ -3927,7 +3927,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement. En effet, les radiateurs ne fonctionnaient plus.\nRéponse possible à la relance : Les radiateurs ne fonctionnaient plus."
         ],
@@ -3959,7 +3959,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Les marcheurs disposaient déjà d’un plan.\nAutre information : Le vent avait emporté une flèche.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol. En revanche, les marcheurs disposaient déjà d’un plan.\nRéponse possible à la relance : Le vent avait emporté une flèche."
         ],
@@ -3991,7 +3991,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les cyclistes ont contourné le parc. La commune a prévenu le club.\nAutre information : Le chemin de la digue était barré.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les cyclistes ont contourné le parc. De plus, la commune a prévenu le club.\nRéponse possible à la relance : Le chemin de la digue était barré."
         ],
@@ -4023,7 +4023,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La conduite devait être changée. Les techniciens ont coupé l’eau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La conduite devait être changée. Par conséquent, les techniciens ont coupé l’eau.\nRéponse possible à la relance : La conduite devait être changée."
         ],
@@ -4055,7 +4055,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois. En effet, le réparateur a donné dix pinces.\nRéponse possible à la relance : Le réparateur a donné dix pinces."
         ],
@@ -4087,7 +4087,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.\nAutre information : De nombreux visiteurs sont arrivés en même temps.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée.\nRéponse possible à la relance : De nombreux visiteurs sont arrivés en même temps."
         ],
@@ -4119,7 +4119,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La guide a imprimé les adresses. La guide a copié les numéros sur une feuille.\nAutre information : Le téléphone de la guide était déchargé.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La guide a imprimé les adresses. De plus, la guide a copié les numéros sur une feuille.\nRéponse possible à la relance : Le téléphone de la guide était déchargé."
         ],
@@ -4151,7 +4151,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le camion était trop haut. Les livreuses ont déposé le colis dans la cour.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le camion était trop haut. Par conséquent, les livreuses ont déposé le colis dans la cour.\nRéponse possible à la relance : Le camion était trop haut."
         ],
@@ -4183,7 +4183,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En effet, le soleil avait séché le sol.\nRéponse possible à la relance : Le soleil avait séché le sol."
         ],
@@ -4215,7 +4215,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les badges des journalistes ont été préparés à part.\nAutre information : Les bénévoles avaient préparé la liste en avance.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures. En revanche, les badges des journalistes ont été préparés à part.\nRéponse possible à la relance : Les bénévoles avaient préparé la liste en avance."
         ],
@@ -4247,7 +4247,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La cantine a préparé une autre entrée. La cantine a gardé une entrée à part.\nAutre information : Une élève ne mangeait pas d’œufs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La cantine a préparé une autre entrée. De plus, la cantine a gardé une entrée à part.\nRéponse possible à la relance : Une élève ne mangeait pas d’œufs."
         ],
@@ -4279,7 +4279,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La salle du haut était difficile à trouver. Les visiteurs ont demandé leur chemin.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La salle du haut était difficile à trouver. Par conséquent, les visiteurs ont demandé leur chemin.\nRéponse possible à la relance : La salle du haut était difficile à trouver."
         ],
@@ -4311,7 +4311,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En effet, la tempête avait fait tomber des branches.\nRéponse possible à la relance : La tempête avait fait tomber des branches."
         ],
@@ -4343,7 +4343,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les voyageurs ont attendu sous l’abri. Les personnes au guichet avaient assez de lumière.\nAutre information : La lampe du bord ne fonctionnait plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les voyageurs ont attendu sous l’abri. En revanche, les personnes au guichet avaient assez de lumière.\nRéponse possible à la relance : La lampe du bord ne fonctionnait plus."
         ],
@@ -4375,7 +4375,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipe a inventé un autre trajet. Les responsables ont emprunté une rampe.\nAutre information : Un escalier bloquait le passage vers la scène.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’équipe a inventé un autre trajet. De plus, les responsables ont emprunté une rampe.\nRéponse possible à la relance : Un escalier bloquait le passage vers la scène."
         ],
@@ -4407,7 +4407,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. La responsable a organisé un bref échange.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Plusieurs personnes n’avaient pas reçu le planning. Par conséquent, la responsable a organisé un bref échange.\nRéponse possible à la relance : Plusieurs personnes n’avaient pas reçu le planning."
         ],
@@ -4439,7 +4439,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée. En effet, la pluie a mouillé les serviettes.\nRéponse possible à la relance : La pluie a mouillé les serviettes."
         ],
@@ -4471,7 +4471,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.\nAutre information : Le bureau avait reçu des messages en double.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place.\nRéponse possible à la relance : Le bureau avait reçu des messages en double."
         ],
@@ -4503,7 +4503,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les apprentis ont demandé un chariot. Le responsable a déplacé le chariot près du camion.\nAutre information : Les caisses étaient trop lourdes.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les apprentis ont demandé un chariot. De plus, le responsable a déplacé le chariot près du camion.\nRéponse possible à la relance : Les caisses étaient trop lourdes."
         ],
@@ -4535,7 +4535,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La porte du petit local était étroite. Les employés ont démonté une armoire.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La porte du petit local était étroite. Par conséquent, les employés ont démonté une armoire.\nRéponse possible à la relance : La porte du petit local était étroite."
         ],
@@ -4567,7 +4567,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En effet, le fichier était dans un format inconnu.\nRéponse possible à la relance : Le fichier était dans un format inconnu."
         ],
@@ -4599,7 +4599,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont retiré leur affiche. Le panneau de bois n’était pas abîmé.\nAutre information : Le corridor prenait l’humidité.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les élèves ont retiré leur affiche. En revanche, le panneau de bois n’était pas abîmé.\nRéponse possible à la relance : Le corridor prenait l’humidité."
         ],
@@ -4631,7 +4631,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La vendeuse a déplacé les paniers. Une commerçante a monté un parasol.\nAutre information : Les fruits étaient restés en plein soleil.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La vendeuse a déplacé les paniers. De plus, une commerçante a monté un parasol.\nRéponse possible à la relance : Les fruits étaient restés en plein soleil."
         ],
@@ -4663,7 +4663,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La rue était trop étroite pour le camion. Le personnel a ramassé les sacs un jour plus tard.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La rue était trop étroite pour le camion. Par conséquent, le personnel a ramassé les sacs un jour plus tard.\nRéponse possible à la relance : La rue était trop étroite pour le camion."
         ],
@@ -4695,7 +4695,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le personnel a ouvert le guichet. En effet, la borne ne lisait plus les billets.\nRéponse possible à la relance : La borne ne lisait plus les billets."
         ],
@@ -4727,7 +4727,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’élève a utilisé un clavier prêté. Les autres élèves ont gardé leur matériel.\nAutre information : Le clavier de l’élève ne marchait plus.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’élève a utilisé un clavier prêté. En revanche, les autres élèves ont gardé leur matériel.\nRéponse possible à la relance : Le clavier de l’élève ne marchait plus."
         ],
@@ -4759,7 +4759,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le serveur a fermé la terrasse. Le serveur a ouvert une petite salle.\nAutre information : Le vent faisait tomber les gobelets.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le serveur a fermé la terrasse. De plus, le serveur a ouvert une petite salle.\nRéponse possible à la relance : Le vent faisait tomber les gobelets."
         ],
@@ -4791,7 +4791,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. Elle a pris une paire sèche au dépôt.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les gants d’une apprentie avaient pris l’eau. Par conséquent, elle a pris une paire sèche au dépôt.\nRéponse possible à la relance : Les gants d’une apprentie avaient pris l’eau."
         ],
@@ -4823,7 +4823,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "La responsable a ouvert une autre caisse. En effet, la boutique avait reçu beaucoup de clients.\nRéponse possible à la relance : La boutique avait reçu beaucoup de clients."
         ],
@@ -4855,7 +4855,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.\nAutre information : Le groupe a reçu une boîte de graines étiquetée.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage.\nRéponse possible à la relance : Le groupe a reçu une boîte de graines étiquetée."
         ],
@@ -4887,7 +4887,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le club a changé de salle. L’accueil a cherché une salle plus grande.\nAutre information : La salle était trop petite.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le club a changé de salle. De plus, l’accueil a cherché une salle plus grande.\nRéponse possible à la relance : La salle était trop petite."
         ],
@@ -4919,7 +4919,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le chiot avait peur du bruit. Une bénévole l’a déplacé dans un coin calme.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le chiot avait peur du bruit. Par conséquent, une bénévole l’a déplacé dans un coin calme.\nRéponse possible à la relance : Le chiot avait peur du bruit."
         ],
@@ -4951,7 +4951,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les trains sont partis du quai quatre. En effet, le quai principal était en travaux.\nRéponse possible à la relance : Le quai principal était en travaux."
         ],
@@ -4983,7 +4983,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. Le groupe guidé avait reçu un plan lisible.\nAutre information : L’affiche était illisible à plusieurs mètres.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours. En revanche, le groupe guidé avait reçu un plan lisible.\nRéponse possible à la relance : L’affiche était illisible à plusieurs mètres."
         ],
@@ -5015,7 +5015,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le musée a limité les écoutes des originaux. Une archiviste a numérisé les cassettes.\nAutre information : Les bandes magnétiques se détérioraient.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le musée a limité les écoutes des originaux. De plus, une archiviste a numérisé les cassettes.\nRéponse possible à la relance : Les bandes magnétiques se détérioraient."
         ],
@@ -5047,7 +5047,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Des sacs gênaient le passage. Le personnel a demandé aux élèves de ranger leurs sacs.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Des sacs gênaient le passage. Par conséquent, le personnel a demandé aux élèves de ranger leurs sacs.\nRéponse possible à la relance : Des sacs gênaient le passage."
         ],
@@ -5079,7 +5079,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les bacs ont été déplacés près du mur. En effet, le soleil desséchait la terre en surface.\nRéponse possible à la relance : Le soleil desséchait la terre en surface."
         ],
@@ -5111,7 +5111,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le numéro du guichet voisin s’affichait à l’écran.\nAutre information : Le micro du guichet était en panne.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau. En revanche, le numéro du guichet voisin s’affichait à l’écran.\nRéponse possible à la relance : Le micro du guichet était en panne."
         ],
@@ -5143,7 +5143,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le groupe a quitté le hall principal. La guide a distribué des protections auditives.\nAutre information : Les machines faisaient trop de bruit.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le groupe a quitté le hall principal. De plus, la guide a distribué des protections auditives.\nRéponse possible à la relance : Les machines faisaient trop de bruit."
         ],
@@ -5175,7 +5175,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Le réseau de l’école était inaccessible. La classe a reçu une version papier.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Présentez la conséquence du fait précédent. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Le réseau de l’école était inaccessible. Par conséquent, la classe a reçu une version papier.\nRéponse possible à la relance : Le réseau de l’école était inaccessible."
         ],
@@ -5207,7 +5207,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Justifiez la décision par le deuxième fait. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche. En effet, le prix était affiché seulement par kilo.\nRéponse possible à la relance : Le prix était affiché seulement par kilo."
         ],
@@ -5239,7 +5239,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.\nAutre information : La marche du quai était trop haute.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Mettez les deux faits en contraste. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe.\nRéponse possible à la relance : La marche du quai était trop haute."
         ],
@@ -5271,7 +5271,7 @@
         "kind": "production",
         "mode": "oral",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Deux élèves ont déplacé la boîte sous le porche.\nAutre information : Plusieurs numéros avaient pris l’eau.",
-        "task": "Présentez les deux informations à un membre du groupe et employez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Relance : « Quel fait explique la décision ? »",
+        "task": "Présentez les deux informations à un membre du groupe et utilisez un connecteur adapté à leur relation. Ajoutez un autre fait sans le présenter comme une conséquence. Question suivante : « Quel fait explique la décision ? »",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux. De plus, deux élèves ont déplacé la boîte sous le porche.\nRéponse possible à la relance : Plusieurs numéros avaient pris l’eau."
         ],
@@ -5315,8 +5315,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -7142,8 +7142,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez la forme ou l’expression qui correspond à la consigne.",
-      "gap": "Complétez selon la situation et la consigne."
+      "choice": "Lisez la consigne. Choisissez la bonne forme ou la bonne expression.",
+      "gap": "Lisez la situation et la consigne. Complétez."
     },
     "units": [
       {
@@ -10673,7 +10673,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Réécrivez le texte selon la consigne."
+      "transform": "Lisez la consigne. Réécrivez le texte."
     },
     "units": [
       {
@@ -10686,7 +10686,7 @@
         },
         "kind": "transform",
         "prompt": "La cour était inondée. Les élèves ont pris leur pause sous le préau.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cour était inondée. Par conséquent, les élèves ont pris leur pause sous le préau."
         ],
@@ -10703,7 +10703,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont pris la navette. La ligne de tram était coupée.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont pris la navette. En effet, la ligne de tram était coupée."
         ],
@@ -10720,7 +10720,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont demandé de l’aide. La porte arrière avait une sonnette basse.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont demandé de l’aide. En revanche, la porte arrière avait une sonnette basse."
         ],
@@ -10737,7 +10737,7 @@
         },
         "kind": "transform",
         "prompt": "Le bibliobus s’est arrêté au hameau. Le conducteur a préparé un itinéraire plus court.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le bibliobus s’est arrêté au hameau. De plus, le conducteur a préparé un itinéraire plus court."
         ],
@@ -10754,7 +10754,7 @@
         },
         "kind": "transform",
         "prompt": "Une fuite a mouillé le plafond. La bibliothécaire a fermé la réserve.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Une fuite a mouillé le plafond. Par conséquent, la bibliothécaire a fermé la réserve."
         ],
@@ -10771,7 +10771,7 @@
         },
         "kind": "transform",
         "prompt": "Les familles ont suivi le sentier du bois. La passerelle était fermée.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les familles ont suivi le sentier du bois. En effet, la passerelle était fermée."
         ],
@@ -10788,7 +10788,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a déplacé un haut-parleur. Le public des premiers rangs entendait bien.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a déplacé un haut-parleur. En revanche, le public des premiers rangs entendait bien."
         ],
@@ -10805,7 +10805,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs élèves ont dû revenir mardi. Le secrétariat a proposé un rendez-vous à dix-sept heures.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs élèves ont dû revenir mardi. De plus, le secrétariat a proposé un rendez-vous à dix-sept heures."
         ],
@@ -10822,7 +10822,7 @@
         },
         "kind": "transform",
         "prompt": "Les sacs étaient presque identiques. Les moniteurs ont confondu deux affaires.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les sacs étaient presque identiques. Par conséquent, les moniteurs ont confondu deux affaires."
         ],
@@ -10839,7 +10839,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a déplacé un stand. Des taches sont apparues près de la fresque.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a déplacé un stand. En effet, des taches sont apparues près de la fresque."
         ],
@@ -10856,7 +10856,7 @@
         },
         "kind": "transform",
         "prompt": "Des voyageurs ont demandé l’heure au guichet. Les personnes qui utilisaient l’application ont vu le nouvel horaire.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des voyageurs ont demandé l’heure au guichet. En revanche, les personnes qui utilisaient l’application ont vu le nouvel horaire."
         ],
@@ -10873,7 +10873,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont identifié les objets. La conservatrice a placé les étiquettes sous les objets.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont identifié les objets. De plus, la conservatrice a placé les étiquettes sous les objets."
         ],
@@ -10890,7 +10890,7 @@
         },
         "kind": "transform",
         "prompt": "Le terrain était détrempé. Le club a déplacé les matchs au gymnase.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le terrain était détrempé. Par conséquent, le club a déplacé les matchs au gymnase."
         ],
@@ -10907,7 +10907,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a mangé sous les arbres. Le soleil chauffait les bancs.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a mangé sous les arbres. En effet, le soleil chauffait les bancs."
         ],
@@ -10924,7 +10924,7 @@
         },
         "kind": "transform",
         "prompt": "La directrice a ouvert l’entrée de la cour. L’entrée principale était plus proche du parking.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "La directrice a ouvert l’entrée de la cour. En revanche, l’entrée principale était plus proche du parking."
         ],
@@ -10941,7 +10941,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a décalé la date de retour. La mairie a fixé une boîte à côté du portail.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a décalé la date de retour. De plus, la mairie a fixé une boîte à côté du portail."
         ],
@@ -10958,7 +10958,7 @@
         },
         "kind": "transform",
         "prompt": "Les gilets étaient trop grands. Les enfants ont emprunté ceux d’un autre groupe.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les gilets étaient trop grands. Par conséquent, les enfants ont emprunté ceux d’un autre groupe."
         ],
@@ -10975,7 +10975,7 @@
         },
         "kind": "transform",
         "prompt": "L’entraîneuse a déplacé l’échauffement. Les radiateurs ne fonctionnaient plus.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’entraîneuse a déplacé l’échauffement. En effet, les radiateurs ne fonctionnaient plus."
         ],
@@ -10992,7 +10992,7 @@
         },
         "kind": "transform",
         "prompt": "Les organisateurs ont ajouté une marque au sol. Les marcheurs disposaient déjà d’un plan.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les organisateurs ont ajouté une marque au sol. En revanche, les marcheurs disposaient déjà d’un plan."
         ],
@@ -11009,7 +11009,7 @@
         },
         "kind": "transform",
         "prompt": "Les cyclistes ont contourné le parc. La commune a prévenu le club.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les cyclistes ont contourné le parc. De plus, la commune a prévenu le club."
         ],
@@ -11026,7 +11026,7 @@
         },
         "kind": "transform",
         "prompt": "La conduite devait être changée. Les techniciens ont coupé l’eau.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "La conduite devait être changée. Par conséquent, les techniciens ont coupé l’eau."
         ],
@@ -11043,7 +11043,7 @@
         },
         "kind": "transform",
         "prompt": "L’atelier a accueilli deux groupes à la fois. Le réparateur a donné dix pinces.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’atelier a accueilli deux groupes à la fois. En effet, le réparateur a donné dix pinces."
         ],
@@ -11060,7 +11060,7 @@
         },
         "kind": "transform",
         "prompt": "Les bénévoles ont ouvert une deuxième caisse. La caisse de la buvette est restée fermée.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bénévoles ont ouvert une deuxième caisse. En revanche, la caisse de la buvette est restée fermée."
         ],
@@ -11077,7 +11077,7 @@
         },
         "kind": "transform",
         "prompt": "La guide a imprimé les adresses. La guide a copié les numéros sur une feuille.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "La guide a imprimé les adresses. De plus, la guide a copié les numéros sur une feuille."
         ],
@@ -11094,7 +11094,7 @@
         },
         "kind": "transform",
         "prompt": "Le camion était trop haut. Les livreuses ont déposé le colis dans la cour.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le camion était trop haut. Par conséquent, les livreuses ont déposé le colis dans la cour."
         ],
@@ -11111,7 +11111,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont rempli deux arrosoirs. Le soleil avait séché le sol.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont rempli deux arrosoirs. En effet, le soleil avait séché le sol."
         ],
@@ -11128,7 +11128,7 @@
         },
         "kind": "transform",
         "prompt": "L’accueil a distribué les badges avant neuf heures. Les badges des journalistes ont été préparés à part.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’accueil a distribué les badges avant neuf heures. En revanche, les badges des journalistes ont été préparés à part."
         ],
@@ -11145,7 +11145,7 @@
         },
         "kind": "transform",
         "prompt": "La cantine a préparé une autre entrée. La cantine a gardé une entrée à part.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "La cantine a préparé une autre entrée. De plus, la cantine a gardé une entrée à part."
         ],
@@ -11162,7 +11162,7 @@
         },
         "kind": "transform",
         "prompt": "La salle du haut était difficile à trouver. Les visiteurs ont demandé leur chemin.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "La salle du haut était difficile à trouver. Par conséquent, les visiteurs ont demandé leur chemin."
         ],
@@ -11179,7 +11179,7 @@
         },
         "kind": "transform",
         "prompt": "Les marcheurs ont pris un autre chemin. La tempête avait fait tomber des branches.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les marcheurs ont pris un autre chemin. En effet, la tempête avait fait tomber des branches."
         ],
@@ -11196,7 +11196,7 @@
         },
         "kind": "transform",
         "prompt": "Les voyageurs ont attendu sous l’abri. Les personnes au guichet avaient assez de lumière.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les voyageurs ont attendu sous l’abri. En revanche, les personnes au guichet avaient assez de lumière."
         ],
@@ -11213,7 +11213,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipe a inventé un autre trajet. Les responsables ont emprunté une rampe.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipe a inventé un autre trajet. De plus, les responsables ont emprunté une rampe."
         ],
@@ -11230,7 +11230,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs personnes n’avaient pas reçu le planning. La responsable a organisé un bref échange.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs personnes n’avaient pas reçu le planning. Par conséquent, la responsable a organisé un bref échange."
         ],
@@ -11247,7 +11247,7 @@
         },
         "kind": "transform",
         "prompt": "Les agents les ont étendues dans la salle chauffée. La pluie a mouillé les serviettes.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les agents les ont étendues dans la salle chauffée. En effet, la pluie a mouillé les serviettes."
         ],
@@ -11264,7 +11264,7 @@
         },
         "kind": "transform",
         "prompt": "Le secrétariat a vérifié les inscriptions. Le groupe du soir avait rempli une feuille sur place.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le secrétariat a vérifié les inscriptions. En revanche, le groupe du soir avait rempli une feuille sur place."
         ],
@@ -11281,7 +11281,7 @@
         },
         "kind": "transform",
         "prompt": "Les apprentis ont demandé un chariot. Le responsable a déplacé le chariot près du camion.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les apprentis ont demandé un chariot. De plus, le responsable a déplacé le chariot près du camion."
         ],
@@ -11298,7 +11298,7 @@
         },
         "kind": "transform",
         "prompt": "La porte du petit local était étroite. Les employés ont démonté une armoire.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "La porte du petit local était étroite. Par conséquent, les employés ont démonté une armoire."
         ],
@@ -11315,7 +11315,7 @@
         },
         "kind": "transform",
         "prompt": "Le technicien a préparé une nouvelle copie. Le fichier était dans un format inconnu.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le technicien a préparé une nouvelle copie. En effet, le fichier était dans un format inconnu."
         ],
@@ -11332,7 +11332,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont retiré leur affiche. Le panneau de bois n’était pas abîmé.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont retiré leur affiche. En revanche, le panneau de bois n’était pas abîmé."
         ],
@@ -11349,7 +11349,7 @@
         },
         "kind": "transform",
         "prompt": "La vendeuse a déplacé les paniers. Une commerçante a monté un parasol.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "La vendeuse a déplacé les paniers. De plus, une commerçante a monté un parasol."
         ],
@@ -11366,7 +11366,7 @@
         },
         "kind": "transform",
         "prompt": "La rue était trop étroite pour le camion. Le personnel a ramassé les sacs un jour plus tard.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "La rue était trop étroite pour le camion. Par conséquent, le personnel a ramassé les sacs un jour plus tard."
         ],
@@ -11383,7 +11383,7 @@
         },
         "kind": "transform",
         "prompt": "Le personnel a ouvert le guichet. La borne ne lisait plus les billets.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le personnel a ouvert le guichet. En effet, la borne ne lisait plus les billets."
         ],
@@ -11400,7 +11400,7 @@
         },
         "kind": "transform",
         "prompt": "L’élève a utilisé un clavier prêté. Les autres élèves ont gardé leur matériel.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’élève a utilisé un clavier prêté. En revanche, les autres élèves ont gardé leur matériel."
         ],
@@ -11417,7 +11417,7 @@
         },
         "kind": "transform",
         "prompt": "Le serveur a fermé la terrasse. Le serveur a ouvert une petite salle.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le serveur a fermé la terrasse. De plus, le serveur a ouvert une petite salle."
         ],
@@ -11434,7 +11434,7 @@
         },
         "kind": "transform",
         "prompt": "Les gants d’une apprentie avaient pris l’eau. Elle a pris une paire sèche au dépôt.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les gants d’une apprentie avaient pris l’eau. Par conséquent, elle a pris une paire sèche au dépôt."
         ],
@@ -11451,7 +11451,7 @@
         },
         "kind": "transform",
         "prompt": "La responsable a ouvert une autre caisse. La boutique avait reçu beaucoup de clients.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "La responsable a ouvert une autre caisse. En effet, la boutique avait reçu beaucoup de clients."
         ],
@@ -11468,7 +11468,7 @@
         },
         "kind": "transform",
         "prompt": "Les enfants ont reconnu chaque plante. Les adultes utilisaient déjà un cahier de jardinage.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les enfants ont reconnu chaque plante. En revanche, les adultes utilisaient déjà un cahier de jardinage."
         ],
@@ -11485,7 +11485,7 @@
         },
         "kind": "transform",
         "prompt": "Le club a changé de salle. L’accueil a cherché une salle plus grande.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le club a changé de salle. De plus, l’accueil a cherché une salle plus grande."
         ],
@@ -11502,7 +11502,7 @@
         },
         "kind": "transform",
         "prompt": "Le chiot avait peur du bruit. Une bénévole l’a déplacé dans un coin calme.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le chiot avait peur du bruit. Par conséquent, une bénévole l’a déplacé dans un coin calme."
         ],
@@ -11519,7 +11519,7 @@
         },
         "kind": "transform",
         "prompt": "Les trains sont partis du quai quatre. Le quai principal était en travaux.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les trains sont partis du quai quatre. En effet, le quai principal était en travaux."
         ],
@@ -11536,7 +11536,7 @@
         },
         "kind": "transform",
         "prompt": "Des visiteurs ont demandé où commençait le parcours. Le groupe guidé avait reçu un plan lisible.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des visiteurs ont demandé où commençait le parcours. En revanche, le groupe guidé avait reçu un plan lisible."
         ],
@@ -11553,7 +11553,7 @@
         },
         "kind": "transform",
         "prompt": "Le musée a limité les écoutes des originaux. Une archiviste a numérisé les cassettes.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le musée a limité les écoutes des originaux. De plus, une archiviste a numérisé les cassettes."
         ],
@@ -11570,7 +11570,7 @@
         },
         "kind": "transform",
         "prompt": "Des sacs gênaient le passage. Le personnel a demandé aux élèves de ranger leurs sacs.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Des sacs gênaient le passage. Par conséquent, le personnel a demandé aux élèves de ranger leurs sacs."
         ],
@@ -11587,7 +11587,7 @@
         },
         "kind": "transform",
         "prompt": "Les bacs ont été déplacés près du mur. Le soleil desséchait la terre en surface.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les bacs ont été déplacés près du mur. En effet, le soleil desséchait la terre en surface."
         ],
@@ -11604,7 +11604,7 @@
         },
         "kind": "transform",
         "prompt": "Les visiteurs ont attendu leur tour près du bureau. Le numéro du guichet voisin s’affichait à l’écran.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les visiteurs ont attendu leur tour près du bureau. En revanche, le numéro du guichet voisin s’affichait à l’écran."
         ],
@@ -11621,7 +11621,7 @@
         },
         "kind": "transform",
         "prompt": "Le groupe a quitté le hall principal. La guide a distribué des protections auditives.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le groupe a quitté le hall principal. De plus, la guide a distribué des protections auditives."
         ],
@@ -11638,7 +11638,7 @@
         },
         "kind": "transform",
         "prompt": "Le réseau de l’école était inaccessible. La classe a reçu une version papier.",
-        "directive": "Reliez les informations avec la construction « Par conséquent ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « Par conséquent ». Gardez le lien et le sens des faits.",
         "answers": [
           "Le réseau de l’école était inaccessible. Par conséquent, la classe a reçu une version papier."
         ],
@@ -11655,7 +11655,7 @@
         },
         "kind": "transform",
         "prompt": "Plusieurs clients ont demandé combien coûtait une seule pêche. Le prix était affiché seulement par kilo.",
-        "directive": "Reliez les informations avec la construction « En effet ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En effet ». Gardez le lien et le sens des faits.",
         "answers": [
           "Plusieurs clients ont demandé combien coûtait une seule pêche. En effet, le prix était affiché seulement par kilo."
         ],
@@ -11672,7 +11672,7 @@
         },
         "kind": "transform",
         "prompt": "L’équipage a aidé les voyageurs à descendre. Le ponton voisin était déjà équipé d’une rampe.",
-        "directive": "Reliez les informations avec la construction « En revanche ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « En revanche ». Gardez le lien et le sens des faits.",
         "answers": [
           "L’équipage a aidé les voyageurs à descendre. En revanche, le ponton voisin était déjà équipé d’une rampe."
         ],
@@ -11689,7 +11689,7 @@
         },
         "kind": "transform",
         "prompt": "Les élèves ont choisi un autre endroit pour les journaux. Deux élèves ont déplacé la boîte sous le porche.",
-        "directive": "Reliez les informations avec la construction « De plus ». Conservez le lien et le sens des faits.",
+        "directive": "Reliez les informations avec la construction « De plus ». Gardez le lien et le sens des faits.",
         "answers": [
           "Les élèves ont choisi un autre endroit pour les journaux. De plus, deux élèves ont déplacé la boîte sous le porche."
         ],

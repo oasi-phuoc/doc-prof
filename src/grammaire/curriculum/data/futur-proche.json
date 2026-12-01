@@ -20,8 +20,8 @@
       "gap"
     ],
     "instructions": {
-      "choice": "Choisissez le groupe verbal qui respecte le sujet et la construction demandée.",
-      "gap": "Complétez avec le groupe verbal entier selon le verbe et la construction indiqués."
+      "choice": "Regardez le sujet. Choisissez le groupe verbal avec la construction demandée.",
+      "gap": "Regardez le verbe donné. Écrivez tout le groupe verbal avec la construction demandée."
     },
     "units": [
       {
@@ -1906,7 +1906,7 @@
       "document-set"
     ],
     "instructions": {
-      "document-set": "Lisez chaque document puis répondez aux trois questions à partir des faits du texte."
+      "document-set": "Lisez chaque document.\nRépondez aux trois questions à partir des faits du texte."
     },
     "units": [
       {
@@ -1951,7 +1951,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-repas-q2",
-            "prompt": "Quand la préparation est-elle prévue ?",
+            "prompt": "Quand est-ce que la préparation est prévue ?",
             "answers": [
               "Ce soir."
             ],
@@ -2032,7 +2032,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-bus-q2",
-            "prompt": "Quelle est la destination ?",
+            "prompt": "Où va la personne ?",
             "answers": [
               "L’école."
             ],
@@ -2087,7 +2087,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-lettre-q1",
-            "prompt": "Que va-t-elle écrire ?",
+            "prompt": "Qu’est-ce qu’elle va écrire ?",
             "answers": [
               "Une lettre."
             ],
@@ -2113,7 +2113,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-lettre-q2",
-            "prompt": "À qui la lettre est-elle destinée ?",
+            "prompt": "Pour qui est la lettre ?",
             "answers": [
               "À son amie."
             ],
@@ -2139,7 +2139,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-lettre-q3",
-            "prompt": "Quand postera-t-elle la lettre ?",
+            "prompt": "Quand est-ce qu’elle postera la lettre ?",
             "answers": [
               "Demain."
             ],
@@ -2194,7 +2194,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-course-q2",
-            "prompt": "À quel moment ira-t-il courir ?",
+            "prompt": "À quel moment est-ce qu’il ira courir ?",
             "answers": [
               "Après le cours."
             ],
@@ -2220,7 +2220,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-course-q3",
-            "prompt": "Où son ami l’attendra-t-il ?",
+            "prompt": "Où est-ce que son ami l’attendra ?",
             "answers": [
               "À l’entrée du parc."
             ],
@@ -2249,7 +2249,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-bibliotheque-q1",
-            "prompt": "Quel lieu le groupe visitera-t-il ?",
+            "prompt": "Quel lieu est-ce que le groupe visitera ?",
             "answers": [
               "La bibliothèque."
             ],
@@ -2275,7 +2275,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-bibliotheque-q2",
-            "prompt": "Quel type de livres cherche-t-il ?",
+            "prompt": "Quel type de livres est-ce qu’il cherche ?",
             "answers": [
               "Des livres de cuisine."
             ],
@@ -2356,7 +2356,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-appel-q2",
-            "prompt": "Pour quel jour souhaitez-vous un rendez-vous ?",
+            "prompt": "Pour quel jour voulez-vous un rendez-vous ?",
             "answers": [
               "Lundi."
             ],
@@ -2382,7 +2382,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-appel-q3",
-            "prompt": "Pourquoi le carnet est-il ouvert ?",
+            "prompt": "Pourquoi est-ce que le carnet est ouvert ?",
             "answers": [
               "Pour noter l’heure."
             ],
@@ -2437,7 +2437,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-match-q2",
-            "prompt": "Chez qui se retrouveront-ils ?",
+            "prompt": "Chez qui est-ce qu’ils se retrouveront ?",
             "answers": [
               "Chez leur voisin."
             ],
@@ -2492,7 +2492,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-visite-q1",
-            "prompt": "Quel lieu vont-elles visiter ?",
+            "prompt": "Quel lieu est-ce qu’elles vont visiter ?",
             "answers": [
               "Le musée."
             ],
@@ -2518,7 +2518,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-visite-q2",
-            "prompt": "Que veulent-elles voir ?",
+            "prompt": "Qu’est-ce qu’elles veulent voir ?",
             "answers": [
               "Les peintures."
             ],
@@ -2573,7 +2573,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-pain-q1",
-            "prompt": "Quel achat la personne annonce-t-elle ?",
+            "prompt": "Quel achat est-ce que la personne annonce ?",
             "answers": [
               "Du pain."
             ],
@@ -2599,7 +2599,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-pain-q2",
-            "prompt": "Dans quel commerce ira-t-elle ?",
+            "prompt": "Dans quel commerce est-ce qu’elle ira ?",
             "answers": [
               "À la boulangerie."
             ],
@@ -2625,7 +2625,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-pain-q3",
-            "prompt": "Combien de croissants prendra-t-elle ?",
+            "prompt": "Combien de croissants est-ce qu’elle prendra ?",
             "answers": [
               "Deux."
             ],
@@ -2735,7 +2735,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-train-q1",
-            "prompt": "Quel transport prendra-t-elle ?",
+            "prompt": "Quel transport est-ce qu’elle prendra ?",
             "answers": [
               "Le train."
             ],
@@ -2787,7 +2787,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-train-q3",
-            "prompt": "Qui retrouvera-t-elle à l’arrivée ?",
+            "prompt": "Qui est-ce qu’elle retrouvera à l’arrivée ?",
             "answers": [
               "Son frère."
             ],
@@ -2868,7 +2868,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-courses-q3",
-            "prompt": "Quel objet le groupe prendra-t-il ?",
+            "prompt": "Quel objet est-ce que le groupe prendra ?",
             "answers": [
               "Un panier."
             ],
@@ -2897,7 +2897,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-football-q1",
-            "prompt": "Quel sport pratiqueront-ils ?",
+            "prompt": "Quel sport est-ce qu’ils pratiqueront ?",
             "answers": [
               "Le football."
             ],
@@ -2923,7 +2923,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-football-q2",
-            "prompt": "Dans quel lieu joueront-ils ?",
+            "prompt": "Dans quel lieu est-ce qu’ils joueront ?",
             "answers": [
               "Au stade."
             ],
@@ -2949,7 +2949,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-football-q3",
-            "prompt": "Comment rentreront-ils ?",
+            "prompt": "Comment est-ce qu’ils rentreront ?",
             "answers": [
               "À pied."
             ],
@@ -3004,7 +3004,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-natation-q2",
-            "prompt": "À quel moment iront-elles ?",
+            "prompt": "À quel moment est-ce qu’elles iront ?",
             "answers": [
               "Après l’école."
             ],
@@ -3030,7 +3030,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-natation-q3",
-            "prompt": "À quelle heure leur père les retrouvera-t-il ?",
+            "prompt": "À quelle heure est-ce que leur père les retrouvera ?",
             "answers": [
               "À dix-sept heures."
             ],
@@ -3085,7 +3085,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-inscription-q2",
-            "prompt": "Quel cours le groupe a-t-il choisi ?",
+            "prompt": "Quel cours est-ce que le groupe a choisi ?",
             "answers": [
               "Le français."
             ],
@@ -3221,7 +3221,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-affiche-q1",
-            "prompt": "Quel support le groupe préparera-t-il ?",
+            "prompt": "Quel support est-ce que le groupe préparera ?",
             "answers": [
               "Une affiche."
             ],
@@ -3302,7 +3302,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-mairie-q1",
-            "prompt": "Que demanderont-elles ?",
+            "prompt": "Qu’est-ce qu’elles demanderont ?",
             "answers": [
               "Un formulaire."
             ],
@@ -3328,7 +3328,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-mairie-q2",
-            "prompt": "À quel service iront-elles ?",
+            "prompt": "À quel service est-ce qu’elles iront ?",
             "answers": [
               "À la mairie."
             ],
@@ -3383,7 +3383,7 @@
         "questions": [
           {
             "id": "gram-ex-futur-proche-communication-ce-valise-q1",
-            "prompt": "Quel objet la personne préparera-t-elle ?",
+            "prompt": "Quel objet est-ce que la personne préparera ?",
             "answers": [
               "Sa valise."
             ],
@@ -3409,7 +3409,7 @@
           },
           {
             "id": "gram-ex-futur-proche-communication-ce-valise-q2",
-            "prompt": "Quand partira-t-elle ?",
+            "prompt": "Quand est-ce qu’elle partira ?",
             "answers": [
               "Demain."
             ],
@@ -3568,7 +3568,7 @@
         "answers": [
           "Ce soir, je vais préparer une soupe."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3600,7 +3600,7 @@
         "answers": [
           "Demain, tu vas prendre le bus."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3632,7 +3632,7 @@
         "answers": [
           "Cet après-midi, elle va écrire une lettre."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3664,7 +3664,7 @@
         "answers": [
           "Après le cours, il va courir au parc."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3696,7 +3696,7 @@
         "answers": [
           "Demain, nous allons aller à la bibliothèque."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3728,7 +3728,7 @@
         "answers": [
           "Dans cinq minutes, vous allez téléphoner au médecin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3760,7 +3760,7 @@
         "answers": [
           "Ce soir, ils vont regarder le match."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3792,7 +3792,7 @@
         "answers": [
           "Samedi, elles vont visiter le musée."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3824,7 +3824,7 @@
         "answers": [
           "Je vais acheter du pain à la boulangerie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3856,7 +3856,7 @@
         "answers": [
           "Avant le dîner, tu vas ranger ta chambre."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3888,7 +3888,7 @@
         "answers": [
           "Demain, elle va prendre le train."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3920,7 +3920,7 @@
         "answers": [
           "À midi, il va déjeuner à la cantine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3952,7 +3952,7 @@
         "answers": [
           "Ce matin, nous allons faire les courses."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -3984,7 +3984,7 @@
         "answers": [
           "Après le travail, vous allez poster les lettres."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4016,7 +4016,7 @@
         "answers": [
           "Dimanche, ils vont jouer au football."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4048,7 +4048,7 @@
         "answers": [
           "Après l’école, elles vont nager à la piscine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4080,7 +4080,7 @@
         "answers": [
           "Avant la pause, je vais finir mon devoir."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4112,7 +4112,7 @@
         "answers": [
           "Pendant la promenade, tu vas prendre une photo."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4144,7 +4144,7 @@
         "answers": [
           "Elle va faire un gâteau."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4176,7 +4176,7 @@
         "answers": [
           "Demain matin, il va réparer son vélo."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4208,7 +4208,7 @@
         "answers": [
           "Cet après-midi, nous allons nous inscrire au cours."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4240,7 +4240,7 @@
         "answers": [
           "Demain, vous allez partir à huit heures."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4272,7 +4272,7 @@
         "answers": [
           "Ce soir, ils vont arroser les fleurs."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4304,7 +4304,7 @@
         "answers": [
           "Vendredi, elles vont voir l’exposition."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4336,7 +4336,7 @@
         "answers": [
           "Je vais envoyer un message à mon frère."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4368,7 +4368,7 @@
         "answers": [
           "Demain, tu vas te lever à sept heures."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4400,7 +4400,7 @@
         "answers": [
           "Pendant le trajet, elle va lire un roman."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4432,7 +4432,7 @@
         "answers": [
           "Après le repas, il va sortir marcher."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4464,7 +4464,7 @@
         "answers": [
           "Nous allons préparer une affiche."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4496,7 +4496,7 @@
         "answers": [
           "Samedi, vous allez regarder un film."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4528,7 +4528,7 @@
         "answers": [
           "Ils vont mettre la table."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4560,7 +4560,7 @@
         "answers": [
           "Demain, elles vont demander un formulaire."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4592,7 +4592,7 @@
         "answers": [
           "Pendant la pause, je vais boire un verre d’eau."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4624,7 +4624,7 @@
         "answers": [
           "Après l’exercice, tu vas ouvrir la fenêtre."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4656,7 +4656,7 @@
         "answers": [
           "Cet après-midi, elle va aider sa voisine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4688,7 +4688,7 @@
         "answers": [
           "Pendant sa pause, il va écouter une chanson."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4720,7 +4720,7 @@
         "answers": [
           "Dimanche matin, nous allons nettoyer le garage."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4752,7 +4752,7 @@
         "answers": [
           "À dix heures, vous allez attendre les visiteurs."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4784,7 +4784,7 @@
         "answers": [
           "Ce soir, ils vont cuisiner ensemble."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4816,7 +4816,7 @@
         "answers": [
           "Samedi, elles vont danser à la fête."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4848,7 +4848,7 @@
         "answers": [
           "Ce soir, je vais préparer ma valise."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4880,7 +4880,7 @@
         "answers": [
           "Pendant l’atelier, tu vas dessiner une maison."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4912,7 +4912,7 @@
         "answers": [
           "Vendredi soir, elle va assister au concert."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4944,7 +4944,7 @@
         "answers": [
           "Après le travail, il va éteindre l’ordinateur."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -4976,7 +4976,7 @@
         "answers": [
           "Après la visite, nous allons rentrer à pied."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5008,7 +5008,7 @@
         "answers": [
           "Vous allez apporter un carnet au musée."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5040,7 +5040,7 @@
         "answers": [
           "Dimanche, ils vont recevoir leurs amis."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5072,7 +5072,7 @@
         "answers": [
           "Elles vont chercher un cadeau."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5104,7 +5104,7 @@
         "answers": [
           "Dimanche, je vais marcher au bord du lac."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5136,7 +5136,7 @@
         "answers": [
           "À quinze heures, tu vas retrouver ton amie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5168,7 +5168,7 @@
         "answers": [
           "Ce soir, nous allons placer la boîte à livres près de l’arrêt."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5200,7 +5200,7 @@
         "answers": [
           "Je vais demander de l’aide à mon voisin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5232,7 +5232,7 @@
         "answers": [
           "Samedi, les enfants vont essayer les patins du club."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5264,7 +5264,7 @@
         "answers": [
           "Tu vas remplir trois petits bocaux."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5296,7 +5296,7 @@
         "answers": [
           "Nous allons nous retrouver près de la fontaine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5328,7 +5328,7 @@
         "answers": [
           "Aïcha va prendre son parapluie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5360,7 +5360,7 @@
         "answers": [
           "Ce soir, je vais écrire un mot de remerciement."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5392,7 +5392,7 @@
         "answers": [
           "Les élèves vont ranger les photos dans un classeur vert."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5424,7 +5424,7 @@
         "answers": [
           "Les enfants vont se laver les mains avant le goûter."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5456,7 +5456,7 @@
         "answers": [
           "Nous allons emporter le repas dans des boîtes."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.",
         "writeLines": 4,
         "rubric": [
           {
@@ -5496,7 +5496,7 @@
       "open-oral"
     ],
     "instructions": {
-      "open-oral": "Annoncez le projet puis répondez à la relance de votre partenaire."
+      "open-oral": "Annoncez le projet.\nRépondez à la question suivante de votre partenaire."
     },
     "units": [
       {
@@ -5513,7 +5513,7 @@
         "answers": [
           "Ce soir, je vais préparer une soupe.\nRéponse à la relance : Une soupe."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel plat préparez-vous ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel plat préparez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5545,7 +5545,7 @@
         "answers": [
           "Demain, tu vas prendre le bus.\nRéponse à la relance : À l’école."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour aller où ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour aller où ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5577,7 +5577,7 @@
         "answers": [
           "Cet après-midi, elle va écrire une lettre.\nRéponse à la relance : Pour son amie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour qui est la lettre ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour qui est la lettre ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5609,7 +5609,7 @@
         "answers": [
           "Après le cours, il va courir au parc.\nRéponse à la relance : Au parc."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5641,7 +5641,7 @@
         "answers": [
           "Demain, nous allons aller à la bibliothèque.\nRéponse à la relance : La bibliothèque."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu visiterez-vous ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu visiterez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5673,7 +5673,7 @@
         "answers": [
           "Dans cinq minutes, vous allez téléphoner au médecin.\nRéponse à la relance : Le médecin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Qui appelez-vous ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Qui appelez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5705,7 +5705,7 @@
         "answers": [
           "Ce soir, ils vont regarder le match.\nRéponse à la relance : Chez leur voisin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Chez qui ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Chez qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5737,7 +5737,7 @@
         "answers": [
           "Samedi, elles vont visiter le musée.\nRéponse à la relance : Le musée."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel lieu visiteront-elles ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel lieu visiteront-elles ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5769,7 +5769,7 @@
         "answers": [
           "Je vais acheter du pain à la boulangerie.\nRéponse à la relance : À la boulangerie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel commerce ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel commerce ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5801,7 +5801,7 @@
         "answers": [
           "Avant le dîner, tu vas ranger ta chambre.\nRéponse à la relance : Ma chambre."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quelle pièce ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quelle pièce ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5833,7 +5833,7 @@
         "answers": [
           "Demain, elle va prendre le train.\nRéponse à la relance : Lyon."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Vers quelle ville ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Vers quelle ville ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5865,7 +5865,7 @@
         "answers": [
           "À midi, il va déjeuner à la cantine.\nRéponse à la relance : À la cantine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5897,7 +5897,7 @@
         "answers": [
           "Ce matin, nous allons faire les courses.\nRéponse à la relance : Au marché."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où ferez-vous les courses ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où ferez-vous les courses ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5929,7 +5929,7 @@
         "answers": [
           "Après le travail, vous allez poster les lettres.\nRéponse à la relance : Après le travail."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quand ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quand ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5961,7 +5961,7 @@
         "answers": [
           "Dimanche, ils vont jouer au football.\nRéponse à la relance : Au stade."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -5993,7 +5993,7 @@
         "answers": [
           "Après l’école, elles vont nager à la piscine.\nRéponse à la relance : À la piscine."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6025,7 +6025,7 @@
         "answers": [
           "Avant la pause, je vais finir mon devoir.\nRéponse à la relance : Avant la pause."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Avant quel moment ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Avant quel moment ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6057,7 +6057,7 @@
         "answers": [
           "Pendant la promenade, tu vas prendre une photo.\nRéponse à la relance : Le pont."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Que montrera la photo ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Que montrera la photo ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6089,7 +6089,7 @@
         "answers": [
           "Elle va faire un gâteau.\nRéponse à la relance : L’anniversaire de sa sœur."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quel événement ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6121,7 +6121,7 @@
         "answers": [
           "Demain matin, il va réparer son vélo.\nRéponse à la relance : Son vélo."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel objet ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel objet ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6153,7 +6153,7 @@
         "answers": [
           "Cet après-midi, nous allons nous inscrire au cours.\nRéponse à la relance : Au cours de français."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel cours ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel cours ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6185,7 +6185,7 @@
         "answers": [
           "Demain, vous allez partir à huit heures.\nRéponse à la relance : À huit heures."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quelle heure ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6217,7 +6217,7 @@
         "answers": [
           "Ce soir, ils vont arroser les fleurs.\nRéponse à la relance : Sur le balcon."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où sont les fleurs ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où sont les fleurs ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6249,7 +6249,7 @@
         "answers": [
           "Vendredi, elles vont voir l’exposition.\nRéponse à la relance : Une exposition de photos."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel type d’exposition ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel type d’exposition ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6281,7 +6281,7 @@
         "answers": [
           "Je vais envoyer un message à mon frère.\nRéponse à la relance : À mon frère."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À qui envoyez-vous le message ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À qui envoyez-vous le message ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6313,7 +6313,7 @@
         "answers": [
           "Demain, tu vas te lever à sept heures.\nRéponse à la relance : Pour le cours."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle activité ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6345,7 +6345,7 @@
         "answers": [
           "Pendant le trajet, elle va lire un roman.\nRéponse à la relance : Dans le train."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel transport ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel transport ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6377,7 +6377,7 @@
         "answers": [
           "Après le repas, il va sortir marcher.\nRéponse à la relance : Pour marcher."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle activité ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6409,7 +6409,7 @@
         "answers": [
           "Nous allons préparer une affiche.\nRéponse à la relance : Pour la fête de l’école."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quel événement ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6441,7 +6441,7 @@
         "answers": [
           "Samedi, vous allez regarder un film.\nRéponse à la relance : À la maison."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6473,7 +6473,7 @@
         "answers": [
           "Ils vont mettre la table.\nRéponse à la relance : L’arrivée des invités."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Avant quel événement ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Avant quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6505,7 +6505,7 @@
         "answers": [
           "Demain, elles vont demander un formulaire.\nRéponse à la relance : À la mairie."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel service ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel service ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6537,7 +6537,7 @@
         "answers": [
           "Pendant la pause, je vais boire un verre d’eau.\nRéponse à la relance : De l’eau."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quelle boisson ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quelle boisson ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6569,7 +6569,7 @@
         "answers": [
           "Après l’exercice, tu vas ouvrir la fenêtre.\nRéponse à la relance : Pour aérer."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle raison ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle raison ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6601,7 +6601,7 @@
         "answers": [
           "Cet après-midi, elle va aider sa voisine.\nRéponse à la relance : Pour porter les courses."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quelle tâche ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quelle tâche ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6633,7 +6633,7 @@
         "answers": [
           "Pendant sa pause, il va écouter une chanson.\nRéponse à la relance : Pendant sa pause."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel moment ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6665,7 +6665,7 @@
         "answers": [
           "Dimanche matin, nous allons nettoyer le garage.\nRéponse à la relance : Le matin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel moment de la journée ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment de la journée ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6697,7 +6697,7 @@
         "answers": [
           "À dix heures, vous allez attendre les visiteurs.\nRéponse à la relance : Devant l’entrée."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6729,7 +6729,7 @@
         "answers": [
           "Ce soir, ils vont cuisiner ensemble.\nRéponse à la relance : Chez leur ami."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Chez qui ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Chez qui ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6761,7 +6761,7 @@
         "answers": [
           "Samedi, elles vont danser à la fête.\nRéponse à la relance : À la fête."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel événement ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel événement ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6793,7 +6793,7 @@
         "answers": [
           "Ce soir, je vais préparer ma valise.\nRéponse à la relance : Demain."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quand partez-vous ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quand partez-vous ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6825,7 +6825,7 @@
         "answers": [
           "Pendant l’atelier, tu vas dessiner une maison.\nRéponse à la relance : Une maison."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Que représentera le dessin ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Que représentera le dessin ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6857,7 +6857,7 @@
         "answers": [
           "Vendredi soir, elle va assister au concert.\nRéponse à la relance : Le concert de l’école."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel concert ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel concert ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6889,7 +6889,7 @@
         "answers": [
           "Après le travail, il va éteindre l’ordinateur.\nRéponse à la relance : Après le travail."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel moment ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel moment ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6921,7 +6921,7 @@
         "answers": [
           "Après la visite, nous allons rentrer à pied.\nRéponse à la relance : Après la visite."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Après quelle activité ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Après quelle activité ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6953,7 +6953,7 @@
         "answers": [
           "Vous allez apporter un carnet au musée.\nRéponse à la relance : Pour prendre des notes."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pour quoi faire ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pour quoi faire ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -6985,7 +6985,7 @@
         "answers": [
           "Dimanche, ils vont recevoir leurs amis.\nRéponse à la relance : À midi."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quelle heure ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quelle heure ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7017,7 +7017,7 @@
         "answers": [
           "Elles vont chercher un cadeau.\nRéponse à la relance : Dans la boutique du centre."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Dans quelle boutique ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Dans quelle boutique ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7049,7 +7049,7 @@
         "answers": [
           "Dimanche, je vais marcher au bord du lac.\nRéponse à la relance : Au bord du lac."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Au bord de quel lieu ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Au bord de quel lieu ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7081,7 +7081,7 @@
         "answers": [
           "À quinze heures, tu vas retrouver ton amie.\nRéponse à la relance : Devant la gare."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel endroit ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel endroit ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7113,7 +7113,7 @@
         "answers": [
           "Ce soir, nous allons placer la boîte à livres près de l’arrêt.\nRéponse à la relance : Près de l’arrêt de bus."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Où sera la boîte ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Où sera la boîte ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7145,7 +7145,7 @@
         "answers": [
           "Je vais demander de l’aide à mon voisin.\nRéponse à la relance : Mon voisin."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Qui peut vous aider ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Qui peut vous aider ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7177,7 +7177,7 @@
         "answers": [
           "Samedi, les enfants vont essayer les patins du club.\nRéponse à la relance : Ils sont au club."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À qui sont les patins ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À qui sont les patins ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7209,7 +7209,7 @@
         "answers": [
           "Tu vas remplir trois petits bocaux.\nRéponse à la relance : Trois."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Combien de bocaux ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Combien de bocaux ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7241,7 +7241,7 @@
         "answers": [
           "Nous allons nous retrouver près de la fontaine.\nRéponse à la relance : Sur le banc."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « À quel endroit près de la fontaine ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « À quel endroit près de la fontaine ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7273,7 +7273,7 @@
         "answers": [
           "Aïcha va prendre son parapluie.\nRéponse à la relance : Il pleut."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi prend-elle un parapluie ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi prend-elle un parapluie ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7305,7 +7305,7 @@
         "answers": [
           "Ce soir, je vais écrire un mot de remerciement.\nRéponse à la relance : Un mot de remerciement."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Quel genre de mot ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Quel genre de mot ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7337,7 +7337,7 @@
         "answers": [
           "Les élèves vont ranger les photos dans un classeur vert.\nRéponse à la relance : Il est vert."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « De quelle couleur est le classeur ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « De quelle couleur est le classeur ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7369,7 +7369,7 @@
         "answers": [
           "Les enfants vont se laver les mains avant le goûter.\nRéponse à la relance : Leurs mains sont sales."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Pourquoi ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Pourquoi ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7401,7 +7401,7 @@
         "answers": [
           "Nous allons emporter le repas dans des boîtes.\nRéponse à la relance : Le repas."
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Puis répondez à la relance : « Que mettez-vous dans les boîtes ? »",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète.\nRépondez à la question suivante : « Que mettez-vous dans les boîtes ? »",
         "writeLines": 0,
         "rubric": [
           {
@@ -7441,7 +7441,7 @@
       "transform"
     ],
     "instructions": {
-      "transform": "Reformulez selon la consigne en conservant les faits, les rôles et les repères temporels."
+      "transform": "Respectez la consigne. Dites la même chose avec d’autres mots. Gardez les faits, les rôles et les repères de temps."
     },
     "units": [
       {
@@ -7455,7 +7455,7 @@
         "kind": "transform",
         "prompt": "Ce soir, je prépare une soupe.",
         "cue": "Le repas est décidé pour ce soir. La personne qui parle prépare une soupe. Verbe ciblé : préparer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, je vais préparer une soupe."
         ],
@@ -7473,7 +7473,7 @@
         "kind": "transform",
         "prompt": "Demain, tu prends le bus.",
         "cue": "Tu as choisi le bus pour aller à l’école demain. Verbe ciblé : prendre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, tu vas prendre le bus."
         ],
@@ -7491,7 +7491,7 @@
         "kind": "transform",
         "prompt": "Cet après-midi, elle écrit une lettre.",
         "cue": "Elle a prévu d’écrire une lettre à son amie cet après-midi. Verbe ciblé : écrire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Cet après-midi, elle va écrire une lettre."
         ],
@@ -7509,7 +7509,7 @@
         "kind": "transform",
         "prompt": "Après le cours, il court au parc.",
         "cue": "Il a décidé de courir au parc après le cours. Verbe ciblé : courir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après le cours, il va courir au parc."
         ],
@@ -7527,7 +7527,7 @@
         "kind": "transform",
         "prompt": "Demain, nous allons à la bibliothèque.",
         "cue": "Notre groupe a prévu une visite à la bibliothèque demain. Rôle : nous. Verbe ciblé : aller.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, nous allons aller à la bibliothèque."
         ],
@@ -7545,7 +7545,7 @@
         "kind": "transform",
         "prompt": "Dans cinq minutes, vous téléphonez au médecin.",
         "cue": "Vous avez décidé de téléphoner au médecin dans cinq minutes. Verbe ciblé : téléphoner.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Dans cinq minutes, vous allez téléphoner au médecin."
         ],
@@ -7563,7 +7563,7 @@
         "kind": "transform",
         "prompt": "Ce soir, ils regardent le match.",
         "cue": "Ils ont prévu de regarder le match chez leur voisin ce soir. Verbe ciblé : regarder.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, ils vont regarder le match."
         ],
@@ -7581,7 +7581,7 @@
         "kind": "transform",
         "prompt": "Samedi, elles visitent le musée.",
         "cue": "Elles ont décidé de visiter le musée samedi. Verbe ciblé : visiter.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Samedi, elles vont visiter le musée."
         ],
@@ -7599,7 +7599,7 @@
         "kind": "transform",
         "prompt": "J’achète du pain à la boulangerie.",
         "cue": "La personne qui parle a décidé d’acheter du pain à la boulangerie maintenant. Verbe ciblé : acheter.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Je vais acheter du pain à la boulangerie."
         ],
@@ -7617,7 +7617,7 @@
         "kind": "transform",
         "prompt": "Avant le dîner, tu ranges ta chambre.",
         "cue": "Tu as prévu de ranger ta chambre avant le dîner. Verbe ciblé : ranger.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Avant le dîner, tu vas ranger ta chambre."
         ],
@@ -7635,7 +7635,7 @@
         "kind": "transform",
         "prompt": "Demain, elle prend le train.",
         "cue": "Elle a choisi le train pour aller à Lyon demain. Verbe ciblé : prendre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, elle va prendre le train."
         ],
@@ -7653,7 +7653,7 @@
         "kind": "transform",
         "prompt": "À midi, il déjeune à la cantine.",
         "cue": "Il a prévu de déjeuner à la cantine à midi. Verbe ciblé : déjeuner.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "À midi, il va déjeuner à la cantine."
         ],
@@ -7671,7 +7671,7 @@
         "kind": "transform",
         "prompt": "Ce matin, nous faisons les courses.",
         "cue": "Nous avons prévu de faire les courses au marché ce matin. Verbe ciblé : faire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce matin, nous allons faire les courses."
         ],
@@ -7689,7 +7689,7 @@
         "kind": "transform",
         "prompt": "Après le travail, vous postez les lettres.",
         "cue": "Vous avez décidé de poster les lettres après le travail. Verbe ciblé : poster.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après le travail, vous allez poster les lettres."
         ],
@@ -7707,7 +7707,7 @@
         "kind": "transform",
         "prompt": "Dimanche, ils jouent au football.",
         "cue": "Ils ont choisi de jouer au football au stade dimanche. Verbe ciblé : jouer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Dimanche, ils vont jouer au football."
         ],
@@ -7725,7 +7725,7 @@
         "kind": "transform",
         "prompt": "Après l’école, elles nagent à la piscine.",
         "cue": "Elles ont prévu de nager à la piscine après l’école. Verbe ciblé : nager.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après l’école, elles vont nager à la piscine."
         ],
@@ -7743,7 +7743,7 @@
         "kind": "transform",
         "prompt": "Avant la pause, je finis mon devoir.",
         "cue": "La personne qui parle a décidé de finir son devoir avant la pause. Verbe ciblé : finir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Avant la pause, je vais finir mon devoir."
         ],
@@ -7761,7 +7761,7 @@
         "kind": "transform",
         "prompt": "Pendant la promenade, tu prends une photo.",
         "cue": "Tu as prévu de prendre une photo du pont pendant la promenade. Verbe ciblé : prendre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Pendant la promenade, tu vas prendre une photo."
         ],
@@ -7779,7 +7779,7 @@
         "kind": "transform",
         "prompt": "Elle fait un gâteau.",
         "cue": "Elle a décidé de faire un gâteau pour l’anniversaire de sa sœur. Verbe ciblé : faire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Elle va faire un gâteau."
         ],
@@ -7797,7 +7797,7 @@
         "kind": "transform",
         "prompt": "Demain matin, il répare son vélo.",
         "cue": "Il a prévu de réparer son vélo demain matin. Verbe ciblé : réparer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain matin, il va réparer son vélo."
         ],
@@ -7815,7 +7815,7 @@
         "kind": "transform",
         "prompt": "Cet après-midi, nous nous inscrivons au cours.",
         "cue": "Nous avons décidé de nous inscrire au cours de français cet après-midi. Verbe ciblé : s’inscrire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Cet après-midi, nous allons nous inscrire au cours."
         ],
@@ -7833,7 +7833,7 @@
         "kind": "transform",
         "prompt": "Demain, vous partez à huit heures.",
         "cue": "Vous avez prévu de partir à huit heures demain. Verbe ciblé : partir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, vous allez partir à huit heures."
         ],
@@ -7851,7 +7851,7 @@
         "kind": "transform",
         "prompt": "Ce soir, ils arrosent les fleurs.",
         "cue": "Ils ont décidé d’arroser les fleurs sur le balcon ce soir. Verbe ciblé : arroser.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, ils vont arroser les fleurs."
         ],
@@ -7869,7 +7869,7 @@
         "kind": "transform",
         "prompt": "Vendredi, elles voient l’exposition.",
         "cue": "Elles ont prévu de voir l’exposition de photos vendredi. Verbe ciblé : voir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Vendredi, elles vont voir l’exposition."
         ],
@@ -7887,7 +7887,7 @@
         "kind": "transform",
         "prompt": "J’envoie un message à mon frère.",
         "cue": "La personne qui parle a décidé d’envoyer un message à son frère maintenant. Verbe ciblé : envoyer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Je vais envoyer un message à mon frère."
         ],
@@ -7905,7 +7905,7 @@
         "kind": "transform",
         "prompt": "Demain, tu te lèves à sept heures.",
         "cue": "Tu as prévu de te lever à sept heures demain pour le cours. Verbe ciblé : se lever.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, tu vas te lever à sept heures."
         ],
@@ -7923,7 +7923,7 @@
         "kind": "transform",
         "prompt": "Pendant le trajet, elle lit un roman.",
         "cue": "Elle a choisi de lire un roman pendant le trajet en train. Verbe ciblé : lire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Pendant le trajet, elle va lire un roman."
         ],
@@ -7941,7 +7941,7 @@
         "kind": "transform",
         "prompt": "Après le repas, il sort marcher.",
         "cue": "Il a décidé de sortir après le repas pour marcher. Verbe ciblé : sortir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après le repas, il va sortir marcher."
         ],
@@ -7959,7 +7959,7 @@
         "kind": "transform",
         "prompt": "Nous préparons une affiche.",
         "cue": "Nous avons prévu de préparer une affiche pour la fête de l’école. Verbe ciblé : préparer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Nous allons préparer une affiche."
         ],
@@ -7977,7 +7977,7 @@
         "kind": "transform",
         "prompt": "Samedi, vous regardez un film.",
         "cue": "Vous avez choisi de regarder un film à la maison samedi. Verbe ciblé : regarder.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Samedi, vous allez regarder un film."
         ],
@@ -7995,7 +7995,7 @@
         "kind": "transform",
         "prompt": "Ils mettent la table.",
         "cue": "Ils ont décidé de mettre la table avant l’arrivée des invités. Verbe ciblé : mettre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ils vont mettre la table."
         ],
@@ -8013,7 +8013,7 @@
         "kind": "transform",
         "prompt": "Demain, elles demandent un formulaire.",
         "cue": "Elles ont prévu de demander un formulaire à la mairie demain. Verbe ciblé : demander.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Demain, elles vont demander un formulaire."
         ],
@@ -8031,7 +8031,7 @@
         "kind": "transform",
         "prompt": "Pendant la pause, je bois un verre d’eau.",
         "cue": "La personne qui parle a prévu de boire un verre d’eau pendant la pause. Verbe ciblé : boire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Pendant la pause, je vais boire un verre d’eau."
         ],
@@ -8049,7 +8049,7 @@
         "kind": "transform",
         "prompt": "Après l’exercice, tu ouvres la fenêtre.",
         "cue": "Tu as décidé d’ouvrir la fenêtre après l’exercice pour aérer. Verbe ciblé : ouvrir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après l’exercice, tu vas ouvrir la fenêtre."
         ],
@@ -8067,7 +8067,7 @@
         "kind": "transform",
         "prompt": "Cet après-midi, elle aide sa voisine.",
         "cue": "Elle a prévu d’aider sa voisine à porter les courses cet après-midi. Verbe ciblé : aider.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Cet après-midi, elle va aider sa voisine."
         ],
@@ -8085,7 +8085,7 @@
         "kind": "transform",
         "prompt": "Pendant sa pause, il écoute une chanson.",
         "cue": "Il a décidé d’écouter une chanson pendant sa pause. Verbe ciblé : écouter.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Pendant sa pause, il va écouter une chanson."
         ],
@@ -8103,7 +8103,7 @@
         "kind": "transform",
         "prompt": "Dimanche matin, nous nettoyons le garage.",
         "cue": "Nous avons prévu de nettoyer le garage dimanche matin. Verbe ciblé : nettoyer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Dimanche matin, nous allons nettoyer le garage."
         ],
@@ -8121,7 +8121,7 @@
         "kind": "transform",
         "prompt": "À dix heures, vous attendez les visiteurs.",
         "cue": "Vous avez prévu d’attendre les visiteurs devant l’entrée à dix heures. Verbe ciblé : attendre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "À dix heures, vous allez attendre les visiteurs."
         ],
@@ -8139,7 +8139,7 @@
         "kind": "transform",
         "prompt": "Ce soir, ils cuisinent ensemble.",
         "cue": "Ils ont décidé de cuisiner ensemble chez leur ami ce soir. Verbe ciblé : cuisiner.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, ils vont cuisiner ensemble."
         ],
@@ -8157,7 +8157,7 @@
         "kind": "transform",
         "prompt": "Samedi, elles dansent à la fête.",
         "cue": "Elles ont choisi de danser à la fête samedi. Verbe ciblé : danser.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Samedi, elles vont danser à la fête."
         ],
@@ -8175,7 +8175,7 @@
         "kind": "transform",
         "prompt": "Ce soir, je prépare ma valise.",
         "cue": "La personne qui parle a prévu de préparer sa valise ce soir pour partir demain. Verbe ciblé : préparer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, je vais préparer ma valise."
         ],
@@ -8193,7 +8193,7 @@
         "kind": "transform",
         "prompt": "Pendant l’atelier, tu dessines une maison.",
         "cue": "Tu as décidé de dessiner une maison pendant l’atelier. Verbe ciblé : dessiner.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Pendant l’atelier, tu vas dessiner une maison."
         ],
@@ -8211,7 +8211,7 @@
         "kind": "transform",
         "prompt": "Vendredi soir, elle assiste au concert.",
         "cue": "Elle a prévu d’assister au concert de l’école vendredi soir. Verbe ciblé : assister.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Vendredi soir, elle va assister au concert."
         ],
@@ -8229,7 +8229,7 @@
         "kind": "transform",
         "prompt": "Après le travail, il éteint l’ordinateur.",
         "cue": "Il a décidé d’éteindre l’ordinateur après le travail. Verbe ciblé : éteindre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après le travail, il va éteindre l’ordinateur."
         ],
@@ -8247,7 +8247,7 @@
         "kind": "transform",
         "prompt": "Après la visite, nous rentrons à pied.",
         "cue": "Nous avons choisi de rentrer à pied après la visite. Verbe ciblé : rentrer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Après la visite, nous allons rentrer à pied."
         ],
@@ -8265,7 +8265,7 @@
         "kind": "transform",
         "prompt": "Vous apportez un carnet au musée.",
         "cue": "Vous avez décidé d’apporter un carnet pour prendre des notes au musée. Verbe ciblé : apporter.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Vous allez apporter un carnet au musée."
         ],
@@ -8283,7 +8283,7 @@
         "kind": "transform",
         "prompt": "Dimanche, ils reçoivent leurs amis.",
         "cue": "Ils ont prévu de recevoir leurs amis dimanche à midi. Verbe ciblé : recevoir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Dimanche, ils vont recevoir leurs amis."
         ],
@@ -8301,7 +8301,7 @@
         "kind": "transform",
         "prompt": "Elles cherchent un cadeau.",
         "cue": "Elles ont décidé de chercher un cadeau dans la boutique du centre. Verbe ciblé : chercher.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Elles vont chercher un cadeau."
         ],
@@ -8319,7 +8319,7 @@
         "kind": "transform",
         "prompt": "Dimanche, je marche au bord du lac.",
         "cue": "La personne qui parle a prévu de marcher au bord du lac dimanche. Verbe ciblé : marcher.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Dimanche, je vais marcher au bord du lac."
         ],
@@ -8337,7 +8337,7 @@
         "kind": "transform",
         "prompt": "À quinze heures, tu retrouves ton amie.",
         "cue": "Tu as prévu de retrouver ton amie devant la gare à quinze heures. Verbe ciblé : retrouver.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "À quinze heures, tu vas retrouver ton amie."
         ],
@@ -8355,7 +8355,7 @@
         "kind": "transform",
         "prompt": "Ce soir, nous plaçons la boîte à livres près de l’arrêt.",
         "cue": "Votre équipe a choisi un endroit pour la boîte à livres. Elle sera près de l’arrêt de bus dès ce soir. Verbe ciblé : placer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, nous allons placer la boîte à livres près de l’arrêt."
         ],
@@ -8373,7 +8373,7 @@
         "kind": "transform",
         "prompt": "Je demande de l’aide à mon voisin.",
         "cue": "La tondeuse ne démarre plus. Vous avez décidé de demander de l’aide à votre voisin. Verbe ciblé : demander.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Je vais demander de l’aide à mon voisin."
         ],
@@ -8391,7 +8391,7 @@
         "kind": "transform",
         "prompt": "Samedi, les enfants essaient les patins du club.",
         "cue": "Le club prête des patins samedi. Les deux enfants ont décidé de venir à la patinoire. Verbe ciblé : essayer.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Samedi, les enfants vont essayer les patins du club."
         ],
@@ -8409,7 +8409,7 @@
         "kind": "transform",
         "prompt": "Tu remplis trois petits bocaux avec la confiture.",
         "cue": "Tu as fait de la confiture. Tu as décidé de la verser dans trois petits bocaux. Verbe ciblé : remplir.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Tu vas remplir trois petits bocaux."
         ],
@@ -8427,7 +8427,7 @@
         "kind": "transform",
         "prompt": "Nous nous retrouvons près de la fontaine.",
         "cue": "Vous parlez de votre rendez-vous. Vous avez choisi le banc près de la fontaine comme lieu de rencontre. Verbe ciblé : se retrouver.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Nous allons nous retrouver près de la fontaine."
         ],
@@ -8445,7 +8445,7 @@
         "kind": "transform",
         "prompt": "Aïcha prend son parapluie avant de sortir.",
         "cue": "Aïcha voit la pluie. Elle a décidé de prendre son parapluie avant de sortir. Verbe ciblé : prendre.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Aïcha va prendre son parapluie."
         ],
@@ -8463,7 +8463,7 @@
         "kind": "transform",
         "prompt": "Ce soir, j’écris un mot de remerciement.",
         "cue": "Vous avez reçu un cadeau. Vous avez décidé d’envoyer un petit mot à la personne ce soir. Verbe ciblé : écrire.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Ce soir, je vais écrire un mot de remerciement."
         ],
@@ -8481,7 +8481,7 @@
         "kind": "transform",
         "prompt": "Les élèves rangent les photos dans un classeur vert.",
         "cue": "Les élèves ont choisi de mettre les photos de la sortie dans un classeur vert. Verbe ciblé : ranger.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Les élèves vont ranger les photos dans un classeur vert."
         ],
@@ -8499,7 +8499,7 @@
         "kind": "transform",
         "prompt": "Les enfants se lavent les mains avant le goûter.",
         "cue": "Les enfants ont fini de jardiner. Ils vont passer au lavabo avant le goûter. Verbe ciblé : se laver.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Les enfants vont se laver les mains avant le goûter."
         ],
@@ -8517,7 +8517,7 @@
         "kind": "transform",
         "prompt": "Nous emportons le repas dans des boîtes.",
         "cue": "Vous préparez une sortie avec des amis. Vous avez décidé d’emporter le repas dans des boîtes. Verbe ciblé : emporter.",
-        "directive": "Employez le futur proche : aller au présent + infinitif.",
+        "directive": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif.",
         "answers": [
           "Nous allons emporter le repas dans des boîtes."
         ],
@@ -8583,7 +8583,7 @@
             "text": "Quel est votre projet pour ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel plat préparez-vous ?"
         ],
@@ -8638,7 +8638,7 @@
             "text": "Quel est ton projet pour demain ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour aller où ?"
         ],
@@ -8693,7 +8693,7 @@
             "text": "Quel est son projet cet après-midi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour qui est la lettre ?"
         ],
@@ -8748,7 +8748,7 @@
             "text": "Que fera-t-il après le cours ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -8803,7 +8803,7 @@
             "text": "Quel est votre projet pour demain ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel lieu visiterez-vous ?"
         ],
@@ -8858,7 +8858,7 @@
             "text": "Quelle est votre prochaine action ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Qui appelez-vous ?"
         ],
@@ -8913,7 +8913,7 @@
             "text": "Quel est leur programme ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Chez qui ?"
         ],
@@ -8968,9 +8968,9 @@
             "text": "Quel est leur projet pour samedi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Quel lieu visiteront-elles ?"
+          "Quel lieu est-ce qu’elles visiteront ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -9023,7 +9023,7 @@
             "text": "Que comptez-vous acheter ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel commerce ?"
         ],
@@ -9078,7 +9078,7 @@
             "text": "Que comptes-tu faire avant le dîner ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle pièce ?"
         ],
@@ -9133,7 +9133,7 @@
             "text": "Comment se déplacera-t-elle demain ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Vers quelle ville ?"
         ],
@@ -9188,7 +9188,7 @@
             "text": "Quel est son programme à midi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -9243,7 +9243,7 @@
             "text": "Quel est votre projet ce matin ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Où ferez-vous les courses ?"
         ],
@@ -9298,7 +9298,7 @@
             "text": "Quelle démarche avez-vous prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quand ?"
         ],
@@ -9353,7 +9353,7 @@
             "text": "Quelle activité ont-ils prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -9408,7 +9408,7 @@
             "text": "Que feront-elles après l’école ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -9463,7 +9463,7 @@
             "text": "Que comptez-vous terminer ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Avant quel moment ?"
         ],
@@ -9518,7 +9518,7 @@
             "text": "Quel est ton projet pendant la promenade ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Que montrera la photo ?"
         ],
@@ -9573,7 +9573,7 @@
             "text": "Que prévoit-elle de préparer ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel événement ?"
         ],
@@ -9628,7 +9628,7 @@
             "text": "Que prévoit-il pour demain matin ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel objet ?"
         ],
@@ -9683,7 +9683,7 @@
             "text": "Quelle démarche avez-vous prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel cours ?"
         ],
@@ -9738,7 +9738,7 @@
             "text": "Quel est votre projet de départ ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quelle heure ?"
         ],
@@ -9793,7 +9793,7 @@
             "text": "Que comptent-ils faire ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Où sont les fleurs ?"
         ],
@@ -9848,7 +9848,7 @@
             "text": "Quelle sortie ont-elles prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel type d’exposition ?"
         ],
@@ -9903,7 +9903,7 @@
             "text": "Quelle est votre prochaine action ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À qui envoyez-vous le message ?"
         ],
@@ -9958,7 +9958,7 @@
             "text": "Quelle heure de lever as-tu prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle activité ?"
         ],
@@ -10013,7 +10013,7 @@
             "text": "Que lira-t-elle pendant le trajet ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel transport ?"
         ],
@@ -10068,7 +10068,7 @@
             "text": "Que compte-t-il faire après le repas ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle activité ?"
         ],
@@ -10123,7 +10123,7 @@
             "text": "Quel support préparez-vous ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quel événement ?"
         ],
@@ -10178,7 +10178,7 @@
             "text": "Quel est votre programme de samedi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quel lieu ?"
         ],
@@ -10233,7 +10233,7 @@
             "text": "Quelle préparation feront-ils ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Avant quel événement ?"
         ],
@@ -10288,7 +10288,7 @@
             "text": "Quelle démarche ont-elles prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel service ?"
         ],
@@ -10343,7 +10343,7 @@
             "text": "Quelle est votre intention pour la pause ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quelle boisson ?"
         ],
@@ -10398,7 +10398,7 @@
             "text": "Que comptes-tu faire après l’exercice ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle raison ?"
         ],
@@ -10453,7 +10453,7 @@
             "text": "Qui compte-t-elle aider ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quelle tâche ?"
         ],
@@ -10508,7 +10508,7 @@
             "text": "Que compte-t-il écouter ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel moment ?"
         ],
@@ -10563,7 +10563,7 @@
             "text": "Quelle tâche avez-vous prévue dimanche ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel moment de la journée ?"
         ],
@@ -10618,7 +10618,7 @@
             "text": "Quel est votre programme à dix heures ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel endroit ?"
         ],
@@ -10673,7 +10673,7 @@
             "text": "Quel est leur programme ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Chez qui ?"
         ],
@@ -10728,7 +10728,7 @@
             "text": "Que feront-elles samedi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel événement ?"
         ],
@@ -10783,7 +10783,7 @@
             "text": "Que comptez-vous préparer ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quand partez-vous ?"
         ],
@@ -10838,7 +10838,7 @@
             "text": "Quel est ton projet à l’atelier ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Que représentera le dessin ?"
         ],
@@ -10893,7 +10893,7 @@
             "text": "Quelle sortie a-t-elle prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel concert ?"
         ],
@@ -10948,7 +10948,7 @@
             "text": "Quelle sera sa prochaine action ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel moment ?"
         ],
@@ -11003,7 +11003,7 @@
             "text": "Comment comptez-vous rentrer ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Après quelle activité ?"
         ],
@@ -11058,7 +11058,7 @@
             "text": "Qu’avez-vous prévu d’apporter ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pour quoi faire ?"
         ],
@@ -11113,7 +11113,7 @@
             "text": "Quel est leur programme de dimanche ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quelle heure ?"
         ],
@@ -11168,7 +11168,7 @@
             "text": "Que vont-elles chercher ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Dans quelle boutique ?"
         ],
@@ -11223,7 +11223,7 @@
             "text": "Quelle sortie avez-vous prévue ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Au bord de quel lieu ?"
         ],
@@ -11278,7 +11278,7 @@
             "text": "Quel rendez-vous as-tu prévu ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel endroit ?"
         ],
@@ -11333,7 +11333,7 @@
             "text": "Qu’est-ce que votre équipe va faire ce soir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Où sera la boîte ?"
         ],
@@ -11388,7 +11388,7 @@
             "text": "Que comptez-vous faire ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Qui peut vous aider ?"
         ],
@@ -11443,7 +11443,7 @@
             "text": "Que vont faire les enfants samedi ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À qui sont les patins ?"
         ],
@@ -11498,7 +11498,7 @@
             "text": "Que vas-tu faire avec la confiture ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Combien de bocaux ?"
         ],
@@ -11553,7 +11553,7 @@
             "text": "Où est prévu votre rendez-vous ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "À quel endroit près de la fontaine ?"
         ],
@@ -11608,9 +11608,9 @@
             "text": "Qu’est-ce qu’Aïcha va faire avant de sortir ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
-          "Pourquoi prend-elle un parapluie ?"
+          "Pourquoi est-ce qu’elle prend un parapluie ?"
         ],
         "writeLines": 0,
         "rubric": [
@@ -11663,7 +11663,7 @@
             "text": "Que voulez-vous faire après avoir reçu le cadeau ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Quel genre de mot ?"
         ],
@@ -11718,7 +11718,7 @@
             "text": "Qu’allez-vous dire du projet des élèves ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "De quelle couleur est le classeur ?"
         ],
@@ -11773,7 +11773,7 @@
             "text": "Que vont faire les enfants avant le goûter ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Pourquoi ?"
         ],
@@ -11828,7 +11828,7 @@
             "text": "Comment votre groupe prévoit-il de transporter le repas ?"
           }
         ],
-        "task": "Employez le futur proche : aller au présent + infinitif. Formulez une phrase complète. Répondez ensuite à la relance. Échangez les rôles.",
+        "task": "Utilisez le futur proche. Écrivez aller au présent, puis le verbe à l’infinitif. Faites une phrase complète. Répondez ensuite à la question suivante. Échangez les rôles.",
         "followUps": [
           "Que mettez-vous dans les boîtes ?"
         ],
