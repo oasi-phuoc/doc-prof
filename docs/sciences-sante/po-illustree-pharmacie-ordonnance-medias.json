@@ -1,0 +1,312 @@
+{
+  "lot": "pharmacie-ordonnance",
+  "date": "2026-12-01",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-pharmacie-ordonnance-01",
+      "niveau": "A1",
+      "titre": "Remettre une ordonnance",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-01.webp",
+          "alt": "Une cliente entre avec une enveloppe.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a07252cd978d8eb11a295a74361f44ec17ef430b497ef292b396c24ece347129"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-02.webp",
+          "alt": "Elle tend la feuille au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9f6dcbfb7d2a5b5de3023cf49d14db7279dbfaa3d9a8318d245245b3249eef7f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-03.webp",
+          "alt": "La pharmacienne vérifie la feuille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "071c3d821d4c27c107c92696003240d41c6eb7040a2241266e6c38b57b3543d2"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-04.webp",
+          "alt": "Elle lui remet un sac fermé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5e0a3270dd92bc65c67476199d315f62c511ee2af8e06a53fbc9367b6e6b1944"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-02",
+      "niveau": "A1",
+      "titre": "Donner aussi la carte d’assurance",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-01.webp",
+          "alt": "Un client présente la feuille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6b88d8d36c2825ae44673d8a9e3ab6c91d273b1b39c3879779e3eb29644fae5a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-02.webp",
+          "alt": "Le pharmacien montre l’emplacement de la carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c6a23fd6edbbdca02be8a00318134fbbfa26e4c54edb55226dfe21722a1efc81"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-03.webp",
+          "alt": "Le client sort sa carte sans texte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b7f182f5c4be79bf8fcae7124ea4c7a5d19d0eefc225bce5add59444c17974a5"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-04.webp",
+          "alt": "Le pharmacien lui rend la carte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "90da1815f87e0c9b478b62429ae128ffdbe24fa457fb5a08b14df83572769304"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-03",
+      "niveau": "A1",
+      "titre": "Retirer une commande déjà préparée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-01.webp",
+          "alt": "Un usager arrive avec une carte de retrait.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "ec721eed944b20ecbfdfd8a1028f8d912c649b1d6a0c5f0c78c83c5ce134ac4a"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-02.webp",
+          "alt": "Il donne son nom de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a3b1f95eea3f10d17b852c29cc906b409ebc524c83473f7abcfe0ffac75fcae7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-03.webp",
+          "alt": "La pharmacienne prend un petit sac derrière elle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d2de18d006ab48c9bbc2b7efdc092e22ae0435b823977b2f1e0fd06d3361e254"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-04.webp",
+          "alt": "Elle lui montre le sac au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c56c4aa2d214eb201e3061aaa6ec25ccad0a8aa66d6901055eef7a5d8cb9a387"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-04",
+      "niveau": "A1",
+      "titre": "Venir avec une ordonnance sur le téléphone",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-01.webp",
+          "alt": "Une jeune femme ouvre le document fictif sur son mobile.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1230b32be9c018503f00d037989010b0929b93ace98ecd5cf1ce105a26ecd1a5"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-02.webp",
+          "alt": "Elle le montre à l’employé.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "54a35291421a40637cb122ae80012cc828cbb734fa919724137c748a94dc1b54"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-03.webp",
+          "alt": "Il lui indique comment tenir l’écran.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f22f4dc116b43b9cd3b01770fd38e5bdde6b54d907a4f9365095fd6b3f6e4764"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-04.webp",
+          "alt": "Elle présente à nouveau le téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3aebb3739684a44f46603634a2bf5bbea25d93d06529f80abd009aac0ae22e85"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-05",
+      "niveau": "A1",
+      "titre": "Revenir pour une boîte manquante",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-01.webp",
+          "alt": "Un homme tend la feuille au comptoir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "99faef1839a720fb2571463db081f4ec383f758a5c3b83286dbc069336a9187e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-02.webp",
+          "alt": "La pharmacienne montre une case vide dans le rayon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "2934a7d2e2b77c5282f03d93868905ba14c0f02927b562467bcbc8472f18e60f"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-03.webp",
+          "alt": "Elle montre son agenda.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b9a60adcc5956cb053a4de32b8cf6e597c186bba93741745f272108ce5ba608d"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-04.webp",
+          "alt": "L’homme marque le jour de retour dans son carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "7c92a1927ca36f72292b9802a852a9ce7e7370e50f103ee8276fd1ee3143a036"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-06",
+      "niveau": "A2",
+      "titre": "Présenter la feuille et demander une précision",
+      "source": {
+        "type": "reemploi",
+        "banque": "src/tcf/content/a1-a2/po.json",
+        "exercice": "tcf-a1a2-po-img-pharmacie-ordonnance"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+          "alt": "Dans la pharmacie, une cliente tend la feuille à la pharmacienne derrière le comptoir, face à face.",
+          "largeur": 1448,
+          "hauteur": 1086,
+          "sha256": "5412b1a8df89c8e9ce8781118b55843b40772d2c3eb04b9190e8ef3d16334800"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-07",
+      "niveau": "A2",
+      "titre": "Boîte indisponible, organiser le retrait",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-07.webp",
+          "alt": "Une cliente regarde une étagère avec une case vide pendant que le pharmacien consulte son écran.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f4f4a9c36b0d2086f3f9042a9281cdceff615ede84cd691a6d17fc8ced6f791f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-08",
+      "niveau": "A2",
+      "titre": "Retirer pour une personne accompagnée",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-08.webp",
+          "alt": "Une personne tend une enveloppe en présence de sa mère. La pharmacienne les écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9ac084afb44c94ced59af732a38ff92ff184036c132d76fe39592f80be270b84"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-09",
+      "niveau": "A2",
+      "titre": "Faire vérifier une différence entre deux boîtes",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-09.webp",
+          "alt": "Le pharmacien et le client comparent deux boîtes fermées sur le comptoir, à côté de la feuille fictive.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "23224aecd89c8aa1e9aeab01591cf36d122ade0d5df3514f3ad5f923a82126ad"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-pharmacie-ordonnance-10",
+      "niveau": "A2",
+      "titre": "Demander une consigne sous forme écrite",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-10.webp",
+          "alt": "Une cliente sort un carnet pendant que la pharmacienne tient la notice fictive et un stylo.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "827a12f1a8dea8e33f9fedf50875e2731f14641eebc6db9e3120be5ce60a2b04"
+        }
+      ]
+    }
+  ]
+}

@@ -206,3 +206,18 @@ Pour les scènes de rendez-vous, de consultation et d’accueil, comparez les qu
 | `ss-po-pharmacie-ordonnance-08` · A2 | Retirer pour une personne accompagnée | Une personne tend une enveloppe en présence de sa mère. La pharmacienne les écoute | Dites pour qui vous venez et demandez ce que vous devez présenter. | — |
 | `ss-po-pharmacie-ordonnance-09` · A2 | Faire vérifier une différence entre deux boîtes | Le pharmacien et le client comparent deux boîtes fermées sur le comptoir, à côté de la feuille fictive | Signalez une différence et demandez à la personne du rôle de vérifier quel produit correspond à la feuille. | — |
 | `ss-po-pharmacie-ordonnance-10` · A2 | Demander une consigne sous forme écrite | Une cliente sort un carnet pendant que la pharmacienne tient la notice fictive et un stylo | Demandez une explication simple puis demandez que l’information soit notée sur un papier. | — |
+
+**Images prêtes.** Dix sujets, vingt-cinq images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-pharmacie-ordonnance-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Remettre une ordonnance · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-01-04.webp) |
+| Donner aussi la carte d’assurance · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-02-04.webp) |
+| Retirer une commande déjà préparée · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-03-04.webp) |
+| Venir avec une ordonnance sur le téléphone · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-04-04.webp) |
+| Revenir pour une boîte manquante · A1 | [1](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-01.webp) · [2](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-02.webp) · [3](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-03.webp) · [4](../../public/lib/images/sante/po/a1/ss-po-pharmacie-ordonnance-05-04.webp) |
+| Présenter la feuille et demander une précision · A2 | [1](../../public/lib/images/tcf/po/a2/pharmacie-ordonnance.webp) |
+| Boîte indisponible, organiser le retrait · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-07.webp) |
+| Retirer pour une personne accompagnée · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-08.webp) |
+| Faire vérifier une différence entre deux boîtes · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-09.webp) |
+| Demander une consigne sous forme écrite · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-pharmacie-ordonnance-10.webp) |
