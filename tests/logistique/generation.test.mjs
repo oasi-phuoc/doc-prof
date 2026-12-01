@@ -1996,7 +1996,7 @@ test('les longues listes A5 se poursuivent en gardant chaque entrée entière', 
   assert.deepEqual(fragments.flatMap(({ theoryBlock }) => theoryBlock.items), list.items)
 })
 
-function validateHistoricalLot(prior, lot, count) {
+function validateHistoricalLot(prior, lot, count, expectedDiplomas = () => ['AFP', 'CFC']) {
   const archived = logistiquePublications.find(({ revision }) => revision === `logistique-ancienne-banque-${prior}`)
   const revision = `logistique-ancienne-banque-${lot}`
   const publication = logistiquePublications.find((entry) => entry.revision === revision)
@@ -2009,7 +2009,7 @@ function validateHistoricalLot(prior, lot, count) {
   for (const unit of units) {
     assert(!publishedIds.has(unit.id), unit.id)
     assert.notEqual(unit.wording.normal, unit.wording.falc, unit.id)
-    assert.deepEqual(unit.approvedFor, ['AFP', 'CFC'])
+    assert.deepEqual(unit.approvedFor, expectedDiplomas(unit.module), unit.id)
     const presentation = unit.table?.presentation ?? unit.photoTask?.presentation ?? unit.visualExercise?.presentation ??
       (unit.choice?.kind === 'multiple' ? 'qcm-multiple' : unit.options ? 'qcm' : unit.numberedAnswers ? 'lignes-numerotees' : undefined)
     for (const diploma of unit.approvedFor) {
@@ -2117,4 +2117,19 @@ test('le lot v084 garde les quatorze mouvements du registre et trois schémas in
     [1850, 4700], [6250, 21700], [5900, 20700], [12100, 12300],
     [17500, 18200], [10000, 11000],
   ])
+})
+
+test('le lot v085 distingue les parcours de préparation et les réseaux de distribution', () => {
+  const units = validateHistoricalLot('v084', 'v085', 71, (code) => code === '604' ? ['CFC'] : ['AFP', 'CFC'])
+  const get = (reference) => units.find(({ id }) => id.includes(`pdf-${reference}-`))
+  assert.equal(get('0679').table.rows.length, 13)
+  assert.match(get('0680').answer, /16,575 h/)
+  assert.equal(get('0703').table.rows.length, 14)
+  assert(!get('0710'))
+  assert.match(get('0708').answer, /sans entrer dans un stock intermédiaire/)
+  assert.equal(new Set(['0693','0694','0695','0696','0697','0704','0731','0732']
+    .map((id) => get(id).photoTask.image.src)).size, 8)
+  const page = { ...config('CFC', '604', 'verification'), logistiqueWordingMode: 'falc', logistiquePresentation: 'decrire-photo' }
+  const [item] = generateLogistique(page, 43, [get('0731')]).items
+  assert.equal(item.prompt, get('0731').wording.falc)
 })

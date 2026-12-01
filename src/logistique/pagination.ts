@@ -293,10 +293,12 @@ export function splitLogistiquePages(
       if (table && (table.presentation === 'processus-a-completer' || table.presentation === 'tableau-donnees') &&
           table.rows.length > 4 && height(item, a5, fontScale) > budget(0, a5 ? Math.min(fontScale, 1) : fontScale) - 70) {
         const middle = Math.ceil(table.rows.length / 2)
-        return [
-          { item, sourceIndex, subquestionRange: { start: 0, end: middle }, isLast: false },
-          { item, sourceIndex, subquestionRange: { start: middle, end: table.rows.length }, isLast: true },
-        ]
+        const size = a5 && table.presentation === 'tableau-donnees' ? Math.min(middle, 5) : middle
+        return Array.from({ length: Math.ceil(table.rows.length / size) }, (_, index) => {
+          const start = index * size
+          const end = Math.min(start + size, table.rows.length)
+          return { item, sourceIndex, subquestionRange: { start, end }, isLast: end === table.rows.length }
+        })
       }
       if (a5 && pairCount >= 4 && (pairCount > 4 || height(item, true, fontScale) > budget(0, Math.min(fontScale, 1.25)) - 55)) {
         const middle = Math.ceil(pairCount / 2)
