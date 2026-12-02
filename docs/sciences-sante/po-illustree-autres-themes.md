@@ -243,6 +243,21 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-sante-mentale-09` · A2 | Exprimer un besoin après un déménagement | Dans une salle commune, une personne tient une boîte de déménagement et parle avec un voisin | Décrivez le ressenti du personnage fictif et demandez vers qui il peut se tourner. | — |
 | `ss-po-sante-mentale-10` · A2 | Refaire le point après une semaine | Un personnage apporte un carnet à une personne ressource dans le même bureau | Dites ce qui a changé pour le personnage et proposez la suite de l’échange. | — |
 
+**Images prêtes.** Dix sujets, 10 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-sante-mentale-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Un premier créneau au point d’écoute · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-01.webp) |
+| Commencer une conversation en privé · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-02.webp) |
+| Parler à un adulte de confiance · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-03.webp) |
+| Reporter un échange à un meilleur moment · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-04.webp) |
+| Clarifier le rôle d’une personne ressource · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-05.webp) |
+| Dire qu’on préfère écrire d’abord · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-06.webp) |
+| Accompagner quelqu’un jusqu’à l’accueil · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-07.webp) |
+| Savoir qui sera présent · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-08.webp) |
+| Exprimer un besoin après un déménagement · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-09.webp) |
+| Refaire le point après une semaine · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-sante-mentale-10.webp) |
+
 <a id="bien-etre"></a>
 
 ## Bien-être et mal-être

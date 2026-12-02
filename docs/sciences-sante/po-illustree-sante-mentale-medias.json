@@ -1,0 +1,190 @@
+{
+  "lot": "sante-mentale",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-sante-mentale-01",
+      "niveau": "A2",
+      "titre": "Un premier créneau au point d’écoute",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-01.webp",
+          "alt": "Une étudiante parle à un agent d’accueil qui montre un agenda à couvert sur son bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "cc04531182fb3bd7bfa4be64119b64b2e46932333ec8991876804b8666497c48"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-02",
+      "niveau": "A2",
+      "titre": "Commencer une conversation en privé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-02.webp",
+          "alt": "Deux jeunes restent près d’une porte ouverte à l’écart du couloir. L’une montre un banc tranquille.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8f44609e7f11d71bcafa08296da1b26d1f910c300965d554e2fff723ab33d2b5"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-03",
+      "niveau": "A2",
+      "titre": "Parler à un adulte de confiance",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-03.webp",
+          "alt": "Une personne s’assoit face à une adulte dans une salle tranquille du centre.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "85fa41c8b64490d15548e762f6eef15a7b6b1c48074718a0a9acfe2e98361ade"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-04",
+      "niveau": "A2",
+      "titre": "Reporter un échange à un meilleur moment",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-04.webp",
+          "alt": "Une adulte et un jeune consultent deux créneaux autour d’une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "15729807b6687c8ab90ccf4dfc300103f7c4966c5cd1b61a3771bb4833c7b146"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-05",
+      "niveau": "A2",
+      "titre": "Clarifier le rôle d’une personne ressource",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-05.webp",
+          "alt": "Une médiatrice montre deux pictogrammes de service à un nouveau venu.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3edf92af9c97082222d863d5f7e8b948d6ec878eb22dbd76431dbdfb712a70b9"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-06",
+      "niveau": "A2",
+      "titre": "Dire qu’on préfère écrire d’abord",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-06.webp",
+          "alt": "À un bureau, une jeune personne tient un carnet fermé et discute avec une conseillère.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "732336fdf71b9933d3fa386891fd31af407c30042288056cf6dc794f326807fe"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-07",
+      "niveau": "A2",
+      "titre": "Accompagner quelqu’un jusqu’à l’accueil",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-07.webp",
+          "alt": "Deux amis sont assis près d’un point d’accueil où une personne consulte un planning.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f682b55bb5e48018b9de35fd167872a2946b8a7ff7e3c94ebe0ee668849c55a8"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-08",
+      "niveau": "A2",
+      "titre": "Savoir qui sera présent",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-08.webp",
+          "alt": "Un jeune et une intervenante regardent deux chaises vides dans la salle d’accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4f228ec78fb0f7c316ce3b2109deec305d694ea98da805ded82489bd76b52742"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-09",
+      "niveau": "A2",
+      "titre": "Exprimer un besoin après un déménagement",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-09.webp",
+          "alt": "Dans une salle commune, une personne tient une boîte de déménagement et parle avec un voisin.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "6c8654313f9bd5c5c84cbba3e9546fcd89207d505c618074ff4f3ab3def41eaf"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-sante-mentale-10",
+      "niveau": "A2",
+      "titre": "Refaire le point après une semaine",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-sante-mentale-10.webp",
+          "alt": "Un personnage apporte un carnet à une personne ressource dans le même bureau.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1c316e35b6d843ce8069af8555879fc1f97e38534c8ec4619d02fd17ca3beeb3"
+        }
+      ]
+    }
+  ]
+}
