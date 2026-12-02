@@ -1,0 +1,430 @@
+{
+  "lot": "b1",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "gram-po-b1-01",
+      "niveau": "A1",
+      "titre": "Deux arrivées au club de dessin",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-01-01.webp",
+          "alt": "Un adulte arrive avec un ami.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "054b8428a8b35c0c2790f45e1a64f649728cb83beffbfdf2d88d2ed4cf7fba3e"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-01-02.webp",
+          "alt": "Il lui parle près d’un chevalet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b3fadeed82651c3b5a661339d04b79fe9145cc9ff8d4a1640326c9afec02c0c3"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-01-03.webp",
+          "alt": "La responsable accueille le nouvel inscrit.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d5107be2aaa0c7c39fb81480cb6c577cffb8594b18d5ef6cfd76687576e62897"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-01-04.webp",
+          "alt": "Il lui pose une question.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3e588b675250c9443faecdfde1dc7ca25e275bfaf9c54627828a413c90246cde"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-02",
+      "niveau": "A1",
+      "titre": "Premier jour dans un atelier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-02-01.webp",
+          "alt": "Une apprentie entre avec un badge vierge.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b6457a048765446dbdb6d9d4e1a0f79dcd377535fb03027a91c02d42d2266929"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-02-02.webp",
+          "alt": "Elle salue le responsable.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "85910bb35e757e884e9ace7e7163173a8393de90c5dfa887f33e270dcf9558c2"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-02-03.webp",
+          "alt": "Un collègue lui tend une chaise.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5659bb389c99203d54187ab4a512e6fe3968046be06be745002d118470223819"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-02-04.webp",
+          "alt": "Ils préparent la table ensemble.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eb8db49860ce6f2d599fcee13f61b564df408088e5f9cc9792b56b0758481f81"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-03",
+      "niveau": "A1",
+      "titre": "Une voisine et son enfant dans l’escalier",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-03-01.webp",
+          "alt": "Un habitant sort avec un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8c4584165d6d43360eff3fbe1fab84f03139255c6effb840d131214cc8438818"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-03-02.webp",
+          "alt": "Il croise sa voisine adulte.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "242d3c59d33fac03ab4f498a628e57f815df5e145d3ce627a923a9d40acd1cb0"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-03-03.webp",
+          "alt": "L’enfant de la voisine le salue.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a7a57059481c924dc1b692c6db32525c8e53a9133724a80552ba01f477975d44"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-03-04.webp",
+          "alt": "Il tient la porte aux deux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9128f353bb697881ab03302e4c9cc625cc8172541fa1fe8ae160dbc25c8f966e"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-04",
+      "niveau": "A1",
+      "titre": "Dire qu’on peut se tutoyer",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-04-01.webp",
+          "alt": "Deux bénévoles se rencontrent devant des cartons.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "514dcb79f27c388985da3b7904f6b64f75125e48b24315a1c6fd93f7188b980b"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-04-02.webp",
+          "alt": "L’un montre une étiquette de rôle.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "de9a94beb175f1137e4168bcd24525f3fc9b53eb400f446524b9292d9ff111c7"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-04-03.webp",
+          "alt": "Ils échangent un sourire et un geste d’accord.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1f5d0300cf0c820b5ad0454cddd273c4eb42b87b0cef77c157eddff03ec975d7"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-04-04.webp",
+          "alt": "Ils montent ensemble une table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "618a0c4864f3222fad281347f6b576c8a1033cce85acb0892d88cbf04f8176cf"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-05",
+      "niveau": "A1",
+      "titre": "Un téléphone prêté à un ami",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-05-01.webp",
+          "alt": "Deux amies s’installent au café.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1dd66f361c488bfe226f0ff6a75b2eb341373daba13563ddbc2bc79968f5991c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-05-02.webp",
+          "alt": "L’une cherche son téléphone.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "b0f3e5adcdb44672df9c4dd0371773df714939bfff396e224e4e7071dd568e65"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-05-03.webp",
+          "alt": "L’autre lui tend le sien.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "eed6e033d468e853267ecdb06931c9e4759cdea8cdde29dd5fb758094a9c245f"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-05-04.webp",
+          "alt": "La première le lui rend avant de partir.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "68dca0f503e6cc7a67667a5ce1e1c8b7fd4f6b0b2e4026ab497db2cc39bfbbd4"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-06",
+      "niveau": "A1",
+      "titre": "Demander une place libre à une inconnue",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-06-01.webp",
+          "alt": "Une personne cherche une place dans le train.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9bb3a71392fc6fb7929c5e4efe21893f8ac6fe0ca23059261dc20f6404f7835c"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-06-02.webp",
+          "alt": "Elle voit un siège avec un sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "60bebbf322c5eebdb24dabc933a46c85e4058739aa4a65e5674961c7df5e11bf"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-06-03.webp",
+          "alt": "Elle parle à la voyageuse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1af0fc8df104cfa2af3b8d5ec3f24d44f3039050ea27d57e36d1ac88483545a3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-06-04.webp",
+          "alt": "La voyageuse déplace le sac.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "68cbc6e7ac927bb522ca0dec55e6d17c0a1ac35c0efc0d63ea7a7b725a4cc1d5"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-07",
+      "niveau": "A1",
+      "titre": "Un groupe de camarades au portail",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-07-01.webp",
+          "alt": "Une élève rejoint deux camarades.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "16c2b13318e32d98bfbd01298319d495030e6d4b1efc0372b12bc18a18362c38"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-07-02.webp",
+          "alt": "Elle s’adresse à l’une.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "93ce6f32caa5c168fa278512927f83d77f5dcf054a37ab92dd5b25dfc0781d19"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-07-03.webp",
+          "alt": "Elle se tourne vers les deux.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4ba3d40e5b4b8424e571cf624e39668f69ca364eff64edc4f9252f590003ebb3"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-07-04.webp",
+          "alt": "Le groupe entre dans la cour.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "3d8d6960e264a074cee2cccae059afed03f5258ba16531a305af8a1a2e02e66f"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-08",
+      "niveau": "A1",
+      "titre": "Une première réservation par téléphone",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-08-01.webp",
+          "alt": "Un client sort son carnet.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "11c7dcfb357b031170b0a5d0f9db575bd11365970d74fd8592d6e96199ec4844"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-08-02.webp",
+          "alt": "Il appelle un accueil.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "bb52d4213e2c4bd1c6c71abe4273512aca20ee709fd694ffadd8c859b7f7906d"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-08-03.webp",
+          "alt": "Il note la réponse.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "4a15a57432a0a64710e238b00884925da7827cd267e5bb96bea63a60d0a95221"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-08-04.webp",
+          "alt": "Il termine l’appel.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a449143fc2ea6bd7f397d89828d7f444218123875133282c8b1d3afa38740131"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-09",
+      "niveau": "A1",
+      "titre": "Un parent et un entraîneur",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-09-01.webp",
+          "alt": "Un enfant pose son ballon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "8830e2d9992ed5f0e34c8266c5f8162eeba45892424a7d1da4c3e485382cc3fd"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-09-02.webp",
+          "alt": "Son parent salue l’entraîneur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a01337bb1abb879aa1fe219779e11aaa1f772aeadd047ca97e075f8afd4fd70b"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-09-03.webp",
+          "alt": "Le parent se tourne vers l’enfant.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1aa8531eac66cb083e0937c202222ba23ad050110ff6937f088a8ee409b33e6b"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-09-04.webp",
+          "alt": "L’entraîneur indique le terrain.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "07da6de95fc6cd20065018a9545b0f682d0945cebd02df572648d305c9a3f313"
+        }
+      ]
+    },
+    {
+      "id": "gram-po-b1-10",
+      "niveau": "A1",
+      "titre": "Prêter un crayon en cours",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-10-01.webp",
+          "alt": "Une personne ne trouve plus de crayon.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b67f89e3891b92c2f3176441edf9c0feefd3de8c2a7e0a71d522aefb69dfafb"
+        },
+        {
+          "ordre": 2,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-10-02.webp",
+          "alt": "Elle demande à son camarade.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "25b19bde04eb118bc559e6eb1d1fc7b533f9ba645ce843077d5285b8ddfd57ab"
+        },
+        {
+          "ordre": 3,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-10-03.webp",
+          "alt": "L’enseignante arrive près de la table.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "f938d934a900b8102cb69fca4309dd49a212a124fbbdede302c6d24d5ecc6bc1"
+        },
+        {
+          "ordre": 4,
+          "src": "/lib/images/grammaire/po/a1/gram-po-b1-10-04.webp",
+          "alt": "La personne lui pose une autre question.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1de0e9bd90ae67214f0a74926fe0290aa31370734b1adea31df142183cb396c5"
+        }
+      ]
+    }
+  ]
+}

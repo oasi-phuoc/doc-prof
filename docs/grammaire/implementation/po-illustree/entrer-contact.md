@@ -15,15 +15,56 @@ En A1, chaque ligne donne quatre fichiers à produire ou à vérifier dans l’o
 | ID · niveau | Situation | Images à produire ou à reprendre | Action à jouer | Réemploi à vérifier |
 | --- | --- | --- | --- | --- |
 | `gram-po-b1-01` · A1 | Deux arrivées au club de dessin | 1. Un adulte arrive avec un ami<br>2. Il lui parle près d’un chevalet<br>3. La responsable accueille le nouvel inscrit<br>4. Il lui pose une question | Appelez l’ami « tu » et adressez-vous à la responsable avec « vous ». | — |
-| `gram-po-b1-02` · A1 | Premier jour dans un atelier | 1. Une apprentie entre avec un badge vierge<br>2. Elle salue le responsable<br>3. Une collègue lui tend une chaise<br>4. Toutes deux se mettent à préparer la table | Jouez l’accueil et choisissez le registre indiqué sur chaque rôle. | — |
-| `gram-po-b1-03` · A1 | Un voisin et sa fille dans l’escalier | 1. Un habitant sort avec un sac<br>2. Il croise sa voisine adulte<br>3. La fille de la voisine le salue<br>4. Il tient la porte aux deux | Posez une question à l’adulte, puis une autre à l’enfant. | — |
+| `gram-po-b1-02` · A1 | Premier jour dans un atelier | 1. Une apprentie entre avec un badge vierge<br>2. Elle salue le responsable<br>3. Un collègue lui tend une chaise<br>4. Ils préparent la table ensemble | Jouez l’accueil et choisissez le registre indiqué sur chaque rôle. | — |
+| `gram-po-b1-03` · A1 | Une voisine et son enfant dans l’escalier | 1. Un habitant sort avec un sac<br>2. Il croise sa voisine adulte<br>3. L’enfant de la voisine le salue<br>4. Il tient la porte aux deux | Posez une question à l’adulte, puis une autre à l’enfant. | — |
 | `gram-po-b1-04` · A1 | Dire qu’on peut se tutoyer | 1. Deux bénévoles se rencontrent devant des cartons<br>2. L’un montre une étiquette de rôle<br>3. Ils échangent un sourire et un geste d’accord<br>4. Ils montent ensemble une table | Proposez « On peut se dire tu ? » et reprenez la présentation. | — |
-| `gram-po-b1-05` · A1 | Un téléphone prêté à un ami | 1. Deux amis s’installent au café<br>2. L’un cherche son téléphone<br>3. L’autre lui tend le sien<br>4. Le premier le lui rend avant de partir | Demandez et rendez le téléphone en tutoyant votre ami. | — |
+| `gram-po-b1-05` · A1 | Un téléphone prêté à un ami | 1. Deux amies s’installent au café<br>2. L’une cherche son téléphone<br>3. L’autre lui tend le sien<br>4. La première le lui rend avant de partir | Demandez et rendez le téléphone en tutoyant votre amie. | — |
 | `gram-po-b1-06` · A1 | Demander une place libre à une inconnue | 1. Une personne cherche une place dans le train<br>2. Elle voit un siège avec un sac<br>3. Elle parle à la voyageuse<br>4. La voyageuse déplace le sac | Demandez poliment si la place est libre. | — |
 | `gram-po-b1-07` · A1 | Un groupe de camarades au portail | 1. Une élève rejoint deux camarades<br>2. Elle s’adresse à l’une<br>3. Elle se tourne vers les deux<br>4. Le groupe entre dans la cour | Employez « tu » pour une personne et « vous » pour le groupe. | — |
 | `gram-po-b1-08` · A1 | Une première réservation par téléphone | 1. Un client sort son carnet<br>2. Il appelle un accueil<br>3. Il note la réponse<br>4. Il termine l’appel | Demandez une information à la personne de l’accueil en la vouvoyant. | — |
 | `gram-po-b1-09` · A1 | Un parent et un entraîneur | 1. Un enfant pose son ballon<br>2. Son parent salue l’entraîneur<br>3. Le parent se tourne vers l’enfant<br>4. L’entraîneur indique le terrain | Demandez à chacun où aller en adaptant tu ou vous. | — |
-| `gram-po-b1-10` · A1 | Prêter un crayon en cours | 1. Une personne ne trouve plus de crayon<br>2. Elle demande à son amie<br>3. L’enseignante arrive près de la table<br>4. La personne lui pose une autre question | Faites deux demandes brèves avec le bon pronom. | — |
+| `gram-po-b1-10` · A1 | Prêter un crayon en cours | 1. Une personne ne trouve plus de crayon<br>2. Elle demande à son camarade<br>3. L’enseignante arrive près de la table<br>4. La personne lui pose une autre question | Faites deux demandes brèves avec le bon pronom. | — |
+
+**Correspondances avec la banque A1.** Les lignes ci-dessous permettent de rapprocher les nouvelles séries des [sujets de production et des scénarios en place](../../../../src/grammaire/curriculum/data/b1.json).
+
+| Série illustrée | Entrées de la banque | Apport à conserver |
+| --- | --- | --- |
+| `gram-po-b1-01` · Deux arrivées au club de dessin | `b1-a1-production-037`, `b1-a1-scenario-037` · Une première visite au club | Le même arrivant tutoie son ami, puis vouvoie la responsable. |
+| `gram-po-b1-06` · Demander une place libre à une inconnue | `b1-a1-production-005`, `b1-a1-scenario-005` · La place dans le bus | La série donne des indices sur le siège, le sac et la réponse de la voyageuse. Rattacher ces images à la situation existante au moment de son enrichissement. |
+| `gram-po-b1-09` · Un parent et un entraîneur | `b1-a1-production-008`, `b1-a1-scenario-008` · Le ballon du club | Le parent vouvoie l’entraîneur puis tutoie son enfant dans le même lieu. |
+| `gram-po-b1-10` · Prêter un crayon en cours | `b1-a1-production-003`, `b1-a1-scenario-003` · Un stylo oublié | L’apprenant demande d’abord un crayon à son camarade puis adresse une autre question à l’enseignante. |
+
+**Cartes de rôle et réponses modèles.** Les cartes donnent le lien entre les personnes et le registre convenu. Les élèves peuvent formuler autrement les demandes et les réponses.
+
+| Sujet | Information sur les rôles | Échange possible |
+| --- | --- | --- |
+| `gram-po-b1-01` | Vous connaissez votre ami. Vous rencontrez la responsable pour la première fois. Demandez où poser votre sac. | « Tu connais la salle ? » Puis « Bonjour, où est-ce que je peux poser mon sac, s’il vous plaît ? » La responsable répond « Vous pouvez le poser ici. » |
+| `gram-po-b1-02` | Vous vouvoyez la personne responsable. Votre collègue vous propose de vous tutoyer. | « Bonjour, vous êtes responsable de l’atelier ? » Puis « Merci. Tu veux que je prépare la table ? » |
+| `gram-po-b1-03` | Vous vouvoyez votre voisine et vous tutoyez son enfant, qui va à l’école. | « Vous sortez aussi ? » Puis « Tu vas à l’école ? » L’enfant répond « Oui, j’y vais avec maman. » |
+| `gram-po-b1-04` | Vous vous rencontrez à l’accueil des bénévoles. Vous commencez par vous vouvoyer. Si l’autre accepte, vous passez à « tu ». | « On peut se tutoyer ? » « Oui, bien sûr. » « Tu veux monter la table avec moi ? » |
+| `gram-po-b1-05` | Vous tutoyez votre amie. Vous cherchez votre téléphone. Vous rendez le sien après votre appel. | « Tu peux me prêter ton téléphone ? » « Oui, tiens. » « Merci. Voilà ton téléphone. » |
+| `gram-po-b1-06` | Vous vouvoyez la voyageuse. Le sac est à elle et elle accepte de le déplacer. | « Excusez-moi, cette place est libre ? » « Oui, je prends mon sac. » « Merci, je peux m’asseoir ici ? » |
+| `gram-po-b1-07` | Vous tutoyez vos camarades. Vous posez d’abord une question à une seule personne, puis aux deux. | « Tu as ton sac ? » Puis « Vous entrez avec moi ? » Les deux répondent « Oui, on y va. » |
+| `gram-po-b1-08` | Vous appelez un accueil pour réserver une place à l’atelier du samedi. Vous vouvoyez la personne au téléphone. | « Bonjour, vous avez encore une place pour samedi ? » « Oui, à dix heures. » « Merci, je réserve pour dix heures. » |
+| `gram-po-b1-09` | Vous accompagnez votre enfant au terrain. Vous vouvoyez l’entraîneur et tutoyez votre enfant. | « Bonjour, vous pouvez nous montrer le terrain ? » Puis « Tu prends ton ballon ? » |
+| `gram-po-b1-10` | Vous tutoyez votre camarade et vouvoyez l’enseignante. Vous avez besoin d’un crayon et d’une précision sur la page. | « Tu me prêtes ton crayon ? » Puis « Madame, vous pouvez me dire à quelle page on travaille ? » |
+
+**Critères d’observation.** L’élève s’adresse à la bonne personne, emploie le registre de sa carte et formule une demande compréhensible. Pour le « vous » pluriel, vérifier que les deux camarades sont les destinataires.
+
+**Images prêtes.** Dix sujets, 40 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-b1-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Deux arrivées au club de dessin · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-01-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-01-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-01-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-01-04.webp) |
+| Premier jour dans un atelier · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-02-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-02-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-02-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-02-04.webp) |
+| Une voisine et son enfant dans l’escalier · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-03-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-03-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-03-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-03-04.webp) |
+| Dire qu’on peut se tutoyer · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-04-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-04-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-04-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-04-04.webp) |
+| Un téléphone prêté à un ami · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-05-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-05-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-05-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-05-04.webp) |
+| Demander une place libre à une inconnue · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-06-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-06-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-06-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-06-04.webp) |
+| Un groupe de camarades au portail · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-07-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-07-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-07-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-07-04.webp) |
+| Une première réservation par téléphone · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-08-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-08-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-08-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-08-04.webp) |
+| Un parent et un entraîneur · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-09-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-09-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-09-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-09-04.webp) |
+| Prêter un crayon en cours · A1 | [1](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-10-01.webp) · [2](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-10-02.webp) · [3](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-10-03.webp) · [4](../../../../public/lib/images/grammaire/po/a1/gram-po-b1-10-04.webp) |
 
 <a id="b2"></a>
 
