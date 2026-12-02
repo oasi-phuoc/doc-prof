@@ -1,0 +1,28 @@
+# Banque historique de logistique · Lot v098
+
+Le lot couvre les 300 références 1205 à 1504. Il publie 163 exercices indépendants et quatre études de cas. Les cas reprennent 72 références et 65 références supplémentaires sont reliées à un exercice équivalent. L’index indique le module de la notion, le module dans lequel l’exercice est proposé et l’étape exacte lorsque la référence appartient à un cas.
+
+| Références | Activité ou thème | Module de publication |
+|---|---|---|
+| 1205–1216 | Rappels de factures en recommandé, puis envoi vers l’Allemagne | 605 |
+| 1217–1292 et 1317–1322 | Suivi, dépôt, remise, procuration et tri postal. Le cas court de Julien est conservé à la référence 1243. | 605, 606, 613, 614 et 616 |
+| 1293–1316 | Cas suivi de stage en distribution à Fribourg, depuis la préparation de la tournée jusqu’au bilan au guichet | 616 |
+| 1323–1406 | Route, rail, passages douaniers, véhicules et RPLP | 606, 607 et 610 |
+| 1407–1441 | Cas suivi des livraisons vers Verbier et Locarno, avec itinéraires de remplacement, RPLP, avarie et passage vers l’Italie | 610 |
+| 1442–1504 | Navigation sur le Rhin, fret maritime et aérien | 608, 609 et 610 |
+
+Les questions sont proposées en FALC pour l’AFP et en vocabulaire professionnel pour le CFC. Chaque exercice et chaque étape d’un cas a son niveau de Bloom et un barème détaillé. Les listes ont un emplacement numéroté par élément, avec deux colonnes quand les réponses sont courtes. Les définitions et les explications disposent de deux et trois lignes. Les calculs conservent la grille et valent deux points, partagés entre la démarche et le résultat. Le mode Libre permet d’ajuster les espaces de réponse.
+
+Les dix occurrences de visuels dans le PDF sont couvertes par cinq fichiers individuels. La carte des huit passages douaniers a été redessinée à partir d’un fond géographique public. Les questions qui utilisaient les mêmes repères renvoient à cette carte. Les deux types d’attelage disposent chacun d’un gabarit élève et d’un dessin corrigé. [Natural Earth · Fond cartographique](https://www.naturalearthdata.com/about/terms-of-use/) · [OFDF · Points de passage](https://www.bazg.admin.ch/en/terms-of-use-activ-app)
+
+## Corrections de fond
+
+- Le Recommandé Suisse prévoit une signature ou une autorisation de distribution. Le barème distingue la perte, l’avarie et la distribution incorrecte selon les conditions générales. Le corrigé distingue aussi la consultation du suivi et le délai d’une demande de recherche. [La Poste · Recommandé Suisse](https://www.post.ch/fr/expedier-des-lettres/recommande/recommande-suisse) · [La Poste · Conditions générales](https://www.post.ch/fr/-/media/post/agb/agb-postdienstleistungen-gk.pdf?la=fr) · [La Poste · Demande de recherche](https://customer-service.post.ch/public/e/l/nachforschung?lang=en)
+- L’exercice CN 22 distingue la valeur marchande de la masse. Une expédition de petites marchandises peut utiliser ce formulaire jusqu’à CHF 1 000 et 2 kg, selon les conditions de l’offre. Le corrigé aborde la facture commerciale, le CN 23 et la lettre de voiture selon le type d’envoi. [La Poste · Documents internationaux](https://www.post.ch/fr/expedier-des-colis/declaration-et-dedouanement/documents-daccompagnement-international)
+- Les quatre exercices de RPLP conservent les taux du PDF comme données d’exercice. Les résultats arrondis au centime sont CHF 11,33, CHF 11,07, CHF 294,69 et CHF 427,03. Le corrigé sépare aussi le contrôle de sécurité du chargement avant le départ et la détermination de la responsabilité en cas d’avarie. [OFDF · Calcul de la RPLP](https://www.bazg.admin.ch/fr/calcul-de-la-rplp) · [Fedlex · Loi sur la circulation routière](https://www.fedlex.admin.ch/eli/cc/1959/679_705_685/fr) · [Fedlex · Code des obligations](https://www.fedlex.admin.ch/eli/cc/27/317_321_377/fr)
+- Les trois tunnels de base de la NLFA figurent au corrigé. Le train-autos Kandersteg–Goppenstein utilise le tunnel ferroviaire de faîte du Lötschberg. Les statistiques distinguent les tonnes du fret transalpin des autres indicateurs et donnent la part ferroviaire de 68,6 % en 2025. [OFT · NLFA](https://www.bav.admin.ch/dam/bav/fr/dokumente/verkehrstraeger/eisenbahn/ceneri/flyer-neat.pdf.download.pdf/Flyer%20La%20NLFA.pdf) · [BLS · Train-autos du Lötschberg](https://www.bls.ch/fr/fahren/autoverlad/kandersteg-goppenstein) · [OFT · Résultats 2025](https://www.bav.admin.ch/fr/newnsb/pAzo0IO4kxRefXD7Hdnrf)
+- Les statistiques navales et aériennes utilisent des références datées. Les taux sans période vérifiable sont présentés comme des données d’exercice. Le cours emploie les termes « Bill of Lading » et « Air Waybill » et précise la portée du connaissement négociable. [OSNM · Liste des navires au 1er avril 2025](https://www.schweizerischesseeschifffahrtsamt.eda.admin.ch/fr/navigation-commerciale) · [CCNR · Acte de Mannheim](https://www.ccr-zkr.org/fondements-juridiques) · [Ports rhénans suisses · Bilan 2023](https://port-of-switzerland.ch/wp-content/uploads/2024/05/FR_FactsFigures_2023_SRH_KUCK-UCK_Webdokument.pdf) · [IATA · Air Waybill](https://www.iata.org/en/publications/newsletters/iata-knowledge-hub/air-cargo-tariffs-and-rules-what-you-need-to-know)
+
+Les quatre cas contiennent respectivement 12, 8, 24 et 29 étapes. Les 95 tests de génération passent. Les 32 exports vérifiés couvrent les quatre cas et quatre exercices individuels pour les deux diplômes en A4 et en double A5. Le test en mode Libre vérifie les réglages des colonnes et du nombre de lignes d’une sous-question d’un cas.
+
+La banque couvre 1 453 références sur 2 619. Il reste 1 165 références à reprendre. La référence 710 est sans énoncé. [Index du lot v098](banque-historique-index-v098.csv) · [Lot précédent](banque-historique-v097.md)

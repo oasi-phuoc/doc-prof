@@ -2360,3 +2360,29 @@ test('le lot postal v097 publie les corrigés d’adressage et numérote les rep
   assert.equal(find(1188).answer, 'Nora Dumas\nCase postale\n1951 Sion')
   assert.match(find(1204).answer, /adresse de Verbier se trouve dans une zone desservie/)
 })
+
+test('le lot v098 conserve les quatre cas, leurs réponses et leurs barèmes en AFP et en CFC', () => {
+  const units = validateHistoricalLot('v097', 'v098', 167)
+  const cases = units.filter(({ kind }) => kind === 'situation')
+  assert.deepEqual(cases.map(({ table }) => table.questions.length), [12, 8, 24, 29])
+  assert.deepEqual(cases.map(({ table }) => table.questions.reduce((total, { points }) => total + points, 0)), [17.5, 9.5, 29.5, 44.5])
+  for (const { table } of cases) {
+    assert.equal(table.supportOnce, true)
+    assert(table.questions.every(({ assessment }) => assessment?.bloom && assessment.criteria.length))
+  }
+  const [rappels, , stage, transport] = cases
+  assert.equal(rappels.table.questions[6].responseLines.ordered, true)
+  assert.equal(rappels.table.questions[6].responseLines.answers.length, 6)
+  assert.equal(stage.table.questions[11].responseLines.linesPerAnswer, 2)
+  const calculs = transport.table.questions.filter(({ kind }) => kind === 'calcul')
+  assert.deepEqual(calculs.map(({ points, answer }) => [points, answer]), [
+    [2, 'CHF 294,69 au centime.'], [2, 'CHF 427,03 au centime.'],
+  ])
+  assert.equal(transport.table.questions[1].responseLines.answers.length, 8)
+  for (const index of [13, 14]) {
+    const { figure } = transport.table.questions[index]
+    assert.notEqual(figure.src, figure.correctionSrc)
+    assert(existsSync(root + '/public' + figure.correctionSrc))
+  }
+  assert(units.filter(({ kind }) => kind !== 'situation').every(({ assessment }) => assessment?.points && assessment.criteria))
+})

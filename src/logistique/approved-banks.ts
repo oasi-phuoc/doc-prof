@@ -363,6 +363,11 @@ import { ancienneBanquePrestationsPostalesV095 } from './banks/ancienne-banque-p
 import { restitutionSixBV095 } from './banks/restitution-logistique-v095'
 import { casAvecEspacesDeReponseV096 } from './banks/ancienne-banque-reponses-cas-v096'
 import { ancienneBanqueAdressagePostalV097 } from './banks/ancienne-banque-adressage-postal-v097'
+import { distributionPostaleV098 } from './banks/ancienne-banque-distribution-postale-v098'
+import { navigationEtAirV098 } from './banks/ancienne-banque-navigation-et-air-v098'
+import { casPostauxV098 } from './banks/ancienne-banque-poste-cas-v098'
+import { carteDouaniereV098, casTraficCombineV098 } from './banks/ancienne-banque-trafic-combine-v098'
+import { transportsTerrestresV098 } from './banks/ancienne-banque-transports-terrestres-v098'
 import { reviewLogistiquePrompts } from './banks/relecture-formulations'
 import { illustrateLogistiqueLists } from './banks/theory-list-illustrations'
 import { module804 as guidedDigital804 } from './banks/module-804-v004.generated.ts'
@@ -1192,6 +1197,12 @@ const ancienneBanqueV097Publication: LogistiquePublication = {
   units: [...ancienneBanqueV096Publication.units, ...ancienneBanqueAdressagePostalV097],
 }
 
+const ancienneBanqueV098Publication: LogistiquePublication = {
+  revision: 'logistique-ancienne-banque-v098',
+  units: [...ancienneBanqueV097Publication.units, ...casPostauxV098, ...distributionPostaleV098,
+    ...transportsTerrestresV098, carteDouaniereV098, casTraficCombineV098, ...navigationEtAirV098],
+}
+
 export const logistiquePublications: readonly LogistiquePublication[] = [
   { revision: 'logistique-initiale', units: [] },
   { revision: 'logistique-105-v001', units: module105 },
@@ -1368,6 +1379,7 @@ export const logistiquePublications: readonly LogistiquePublication[] = [
   ancienneBanqueV095Publication,
   ancienneBanqueV096Publication,
   ancienneBanqueV097Publication,
+  ancienneBanqueV098Publication,
 ]
 
 export const currentLogistiquePublication = logistiquePublications[logistiquePublications.length - 1]!
