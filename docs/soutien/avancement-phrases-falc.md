@@ -68,12 +68,14 @@ Dans la banque F, « cerf-volant » et « chou-fleur » regroupent chacun 60 phr
 
 ## Relecture à poursuivre
 
+La banque [J](../../src/francais/soutien/phrases/j.json) est en cours. Les 240 phrases de « bijou » à « jambe » ont été relues, soit 80 phrases par niveau. Il reste 900 phrases, à partir de « jambon ».
+
 - [ ] **Voyelles** — `y`.
 - [ ] **Consonnes** — `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **13 410 phrases dans 11 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **13 170 phrases dans 11 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
