@@ -154,6 +154,9 @@ export function countLessonPhonemeInText(text: string, bank: SoutienVowelBank): 
     }
     return n
   }
+  if (bank.id === 'c-s') {
+    return lessonPhonemeSegmentsFromGraphemes(text, bank.graphemes).filter(({ hit }) => hit).length
+  }
   // Consonnes / complexes : compter les graphèmes (longs d’abord).
   const needles = [...bank.graphemes].sort((a, b) => b.length - a.length)
   const lower = text.toLowerCase()
@@ -217,6 +220,7 @@ export function lessonPhonemeSegmentsFromGraphemes(
 
   // Découpe par graphèmes (longs d’abord), sinon caractère par caractère.
   const needles = [...graphemes].filter(Boolean).sort((a, b) => b.length - a.length)
+  const softC = needles.includes('c') && needles.includes('ç')
   if (needles.length === 0) return [{ text, hit: false }]
   const out: Array<{ text: string; hit: boolean }> = []
   let i = 0
@@ -224,6 +228,8 @@ export function lessonPhonemeSegmentsFromGraphemes(
     const restLower = text.slice(i).toLowerCase()
     let matched: string | null = null
     for (const g of needles) {
+      // « c’est » garde le même son. « carte » et « chaise » travaillent d’autres sons.
+      if (g === 'c' && softC && !/^c[’']?[eéèêëiîïyÿ]/u.test(restLower)) continue
       if (restLower.startsWith(g.toLowerCase())) {
         matched = text.slice(i, i + g.length)
         break

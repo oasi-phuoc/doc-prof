@@ -8,7 +8,7 @@ const { buildPage, buildWorksheets } = load(root + '/src/math/generate.ts')
 const { createRng } = load(root + '/src/math/rng.ts')
 const { buildSoutienSeriesPages } = load(root + '/src/francais/soutien/series.ts')
 const { soutienBankById } = load(root + '/src/francais/soutien/banks.ts')
-const { wordHasLessonSound } = load(root + '/src/francais/soutien/phoneme.ts')
+const { lessonPhonemeSegmentsFromGraphemes, wordHasLessonSound } = load(root + '/src/francais/soutien/phoneme.ts')
 const { countSoundInPhrase } = load(root + '/src/francais/soutien/gen-kind-helpers.ts')
 const { parseFicheRecipe } = load(root + '/src/fiches/recipe.ts')
 const { buildType10DetsFromWords, pluralizeFrNoun } = load(root + '/src/francais/soutien/det-plurals.ts')
@@ -49,6 +49,16 @@ test('les activités partagées réutilisent les mêmes sources en Alphabétisat
   const pages = [page('mots', 9), page('souligner-maj', 12), page('relier', 12),
     page('completer', 12), page('lettres-phrase', 8), page('determinants', 8)]
   assertDependencies(buildWorksheets(pages, 28), 'alpha-y', true)
+})
+
+test('le son /s/ de la lettre C est compté et surligné sans les C de « coupe » et « chaise »', () => {
+  const bank = soutienBankById('c-s')
+  const sentence = 'Cécile coupe ce citron sur une chaise. C’est pour François.'
+  const segments = lessonPhonemeSegmentsFromGraphemes(sentence, bank.graphemes)
+  assert.deepEqual(segments.filter(({ hit }) => hit).map(({ text }) => text), ['C', 'c', 'c', 'c', 'C', 'ç'])
+  assert.equal(segments.map(({ text }) => text).join(''), sentence)
+  assert.equal(countSoundInPhrase(sentence, bank), 6)
+  assert.equal(countSoundInPhrase('Ça reste un succès.', bank), 2)
 })
 
 test('un nom ne figure qu’une fois par nombre, même avec plusieurs phrases de la banque', () => {
