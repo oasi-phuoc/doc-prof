@@ -1,9 +1,5 @@
 import { useState, type Dispatch, type SetStateAction } from 'react'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'
-import { buildAlphaSeriesPages } from '@/alphabetisation/series'
-import { alphaFicheTitle, resolveAlphaSelection } from '@/alphabetisation/themes'
-import { buildSoutienSeriesPages, soutienFicheTitle } from '@/francais/soutien/series'
-import { resolveSoutienSelection } from '@/francais/soutien/themes'
 import {
   isCalligraphieType,
   reshuffleCalliContent,
@@ -29,7 +25,6 @@ import type {
   PreviewMode,
   WorksheetPage,
 } from '@/math/types'
-import type { InstitutionalHeader } from '@/components/math/PrintDocumentChrome'
 import { hasFlatRegeneration, isIndependentListProfile, liveEditorProfile } from '@/components/generator/libre/profiles'
 import { hasLockedItems, rerollFlatActivity, worksheetActivityIds } from '@/components/generator/libre/flat-items'
 import { clearLibreContentFreeze } from '@/components/generator/page-helpers'
@@ -50,7 +45,6 @@ export type UseGenerateActionsParams = {
   setEvalMode: Dispatch<SetStateAction<boolean>>
   setSheetIndex: Dispatch<SetStateAction<number>>
   setBlockIndex: Dispatch<SetStateAction<number>>
-  setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
   setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
   pageIndex: number
   safeBlockIndex: number
@@ -76,7 +70,6 @@ export function useGenerateActions({
   setEvalMode,
   setSheetIndex,
   setBlockIndex,
-  setInstitutional,
   setLibreSnapshot,
   pageIndex,
   safeBlockIndex,
@@ -202,48 +195,6 @@ export function useGenerateActions({
     setBlockIndex(0)
     const domain = pages[pageIndex]?.domain ?? pages[0]?.domain ?? 'tpf'
     setPages(buildTpfFamilyTestPages(domain, nextSeed))
-  }
-
-  /** Soutien FR : Générer prépare les 12 fiches du son sélectionné. */
-  function drawSoutienSeries() {
-    const sel = resolveSoutienSelection(activeBlock.topic, activeBlock.exerciseType)
-    if (!sel) {
-      generate()
-      return
-    }
-    const nextSeed = randomSeed()
-    setSeed(nextSeed)
-    setMode('student')
-    setEvalMode(false)
-    setSheetIndex(0)
-    setBlockIndex(0)
-    setInstitutional((current) => ({
-      ...current,
-      course: 'Français',
-      documentTitle: soutienFicheTitle(sel.letter),
-    }))
-    setPages(buildSoutienSeriesPages(sel.sound.bankId, sel.theme.id))
-  }
-
-  /** Alphabétisation : Générer prépare toutes les fiches de la leçon / du son. */
-  function drawAlphaSeries() {
-    const sel = resolveAlphaSelection(activeBlock.topic, activeBlock.exerciseType)
-    if (!sel) {
-      generate()
-      return
-    }
-    const nextSeed = randomSeed()
-    setSeed(nextSeed)
-    setMode('student')
-    setEvalMode(false)
-    setSheetIndex(0)
-    setBlockIndex(0)
-    setInstitutional((current) => ({
-      ...current,
-      course: 'Français',
-      documentTitle: alphaFicheTitle(sel.letter),
-    }))
-    setPages(buildAlphaSeriesPages(sel.sound.bankId, sel.theme.id))
   }
 
   function redrawEvaluationBlock(blockIndex: number, nextSeed: number): boolean {
@@ -495,8 +446,6 @@ export function useGenerateActions({
   return {
     validateManual,
     drawTcfTest,
-    drawSoutienSeries,
-    drawAlphaSeries,
     generate,
     regenerateBlock,
     logistiqueDrawUnavailable: logistiqueDrawWarning?.page === pageIndex && logistiqueDrawWarning.block === safeBlockIndex &&

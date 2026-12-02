@@ -55,8 +55,7 @@ export type ResultPanelProps = {
   downloadActiveSoutienMotsAudio: () => void | Promise<void>
   downloadActiveSoutienPhrases: () => void
   drawTcfTest?: () => void
-  drawSoutienSeries: () => void
-  drawAlphaSeries: () => void
+  drawReadingSeries: () => void
   generate: () => void
   printAll: (includesCorrections: boolean, capture: (studentOnly: boolean) => () => void) => Promise<void>
   printCorrections: boolean
@@ -133,8 +132,7 @@ export function ResultPanel({
   downloadActiveSoutienMotsAudio,
   downloadActiveSoutienPhrases,
   drawTcfTest,
-  drawSoutienSeries,
-  drawAlphaSeries,
+  drawReadingSeries,
   generate,
   printAll,
   printCorrections,
@@ -503,11 +501,9 @@ export function ResultPanel({
                     onClick={
                       isTcf
                         ? drawTcfTest
-                        : isSoutienFr
-                          ? drawSoutienSeries
-                          : isAlphabetisation
-                            ? drawAlphaSeries
-                            : generate
+                        : isSoutienFr || isAlphabetisation
+                          ? drawReadingSeries
+                          : generate
                     }
                     aria-label={
                       isTcf

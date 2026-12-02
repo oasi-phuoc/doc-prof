@@ -12,6 +12,7 @@ import {
 } from '@/access'
 import { typeMenuChoicesForBlock } from '@/components/generator/generator-derived'
 import { applyType, isOralComprehensionExercise, isProblemExercise } from '@/components/generator/page-helpers'
+import { readingSeries, type ReadingSeriesSelection } from '@/components/generator/reading-series'
 import {
   defaultPage,
   exerciseTypeById,
@@ -45,15 +46,8 @@ import { frTopicFromCalliTopic } from '@/calligraphie/topics'
 import { defaultVocabSubgroup } from '@/francais/vocab-learn'
 import { isJeuxType } from '@/jeux/templates'
 import { DEFAULT_GAME_FONT_SIZE } from '@/jeux/font-size'
-import { parseAlphaType } from '@/alphabetisation/kinds'
-import {
-  alphaExerciseTypeId,
-  alphaFicheTitle,
-  alphaThemeById,
-  resolveAlphaSelection,
-} from '@/alphabetisation/themes'
+import { alphaThemeById } from '@/alphabetisation/themes'
 import { parseSoutienType } from '@/francais/soutien/kinds'
-import { soutienFicheTitle } from '@/francais/soutien/series'
 import {
   resolveSoutienSelection,
   soutienExerciseTypeId,
@@ -87,10 +81,7 @@ export type UsePageNavigationParams = {
   pageExerciseBlocks: ExerciseBlock[]
   spacingForType: (type: string) => SpacingPreferences
   worksheets: WorksheetPage[]
-  soutienSelection:
-    | ReturnType<typeof resolveSoutienSelection>
-    | ReturnType<typeof resolveAlphaSelection>
-  soutienParsed: ReturnType<typeof parseSoutienType> | ReturnType<typeof parseAlphaType>
+  soutienSelection: ReadingSeriesSelection | null
   updatePage: (patch: Partial<PageConfig>) => void
   setPages: Dispatch<SetStateAction<PageConfig[]>>
   setSheetIndex: Dispatch<SetStateAction<number>>
@@ -100,6 +91,7 @@ export type UsePageNavigationParams = {
   setMode: Dispatch<SetStateAction<PreviewMode>>
   setInstitutional: Dispatch<SetStateAction<InstitutionalHeader>>
   setSeed: Dispatch<SetStateAction<number>>
+  setLibreSnapshot: Dispatch<SetStateAction<PageConfig[] | null>>
 }
 
 export function usePageNavigation({
@@ -113,7 +105,6 @@ export function usePageNavigation({
   spacingForType,
   worksheets,
   soutienSelection,
-  soutienParsed,
   updatePage,
   setPages,
   setSheetIndex,
@@ -123,7 +114,32 @@ export function usePageNavigation({
   setMode,
   setInstitutional,
   setSeed,
+  setLibreSnapshot,
 }: UsePageNavigationParams) {
+  function loadReadingSeries(series: NonNullable<ReturnType<typeof readingSeries>>) {
+    setSeed(randomSeed())
+    setSheetIndex(0)
+    setBlockIndex(0)
+    setEvalMode(false)
+    setMode('student')
+    setLibreSnapshot(null)
+    setInstitutional((current) => ({ ...current, course: 'Français', documentTitle: series.title }))
+    setPages(series.pages)
+  }
+
+  function selectReadingSeries(selection: ReadingSeriesSelection): boolean {
+    const series = readingSeries(activePage.domain, selection)
+    if (!series) return false
+    if (pages.some((page) => pageBlocks(page).some(hasLockedItems)) &&
+        !window.confirm('Remplacer la fiche et ses questions verrouillées ?')) return true
+    loadReadingSeries(series)
+    return true
+  }
+
+  function drawReadingSeries(): boolean {
+    return soutienSelection ? selectReadingSeries(soutienSelection) : false
+  }
+
   function loadTpfFamilySeries(domain: Domain) {
     const nextSeed = randomSeed()
     setSeed(nextSeed)
@@ -314,12 +330,14 @@ export function usePageNavigation({
 
   function changeDomain(next: Domain, diploma?: LogistiqueDiploma) {
     if (!accountCanAccessDomain(accessAccount, next)) return
+    const reading = readingSeries(next)
+    if (reading && next === activePage.domain) return
     const currentDiploma = logistiqueType(activeBlock.exerciseType)?.diploma
     if (isLogistiqueDomain(next) && next === activePage.domain && (!diploma || diploma === currentDiploma)) return
     const switchesLogistics = isLogistiqueDomain(next) || isLogistiqueDomain(activePage.domain)
     const leavesAssessment = isTpmDomain(activePage.domain) || isTcmCscDomain(activePage.domain) ||
       isTcmCfrDomain(activePage.domain) || isTpfFamilyDomain(activePage.domain)
-    const replacesDocument = switchesLogistics || leavesAssessment || isTpmDomain(next) || isTcmCscDomain(next) ||
+    const replacesDocument = reading != null || switchesLogistics || leavesAssessment || isTpmDomain(next) || isTcmCscDomain(next) ||
       isTcmCfrDomain(next) || isTpfFamilyDomain(next)
     const replacedPages = replacesDocument ? pages : [activePage]
     if (accountCanAccessDomain(accessAccount, activePage.domain)) {
@@ -376,6 +394,10 @@ export function usePageNavigation({
       loadTpfFamilySeries(next)
       return
     }
+    if (reading) {
+      loadReadingSeries(reading)
+      return
+    }
     const type = next === LOGISTIQUE_EVALUATION_DOMAIN
       ? logistiqueEvaluationType(diploma ?? currentDiploma ?? 'AFP', activeBlock.exerciseType)
       : firstTypeFor(next)
@@ -387,8 +409,6 @@ export function usePageNavigation({
     }
     if (
       next === 'français' ||
-      next === 'alphabetisation' ||
-      next === 'soutien-fr' ||
       next === 'gattegno' ||
       next === 'grammaire' ||
       next === 'vocabulaire' ||
@@ -415,32 +435,10 @@ export function usePageNavigation({
       next === 'société' ||
       next === 'jeux' ||
       next === 'calligraphie' ||
-      next === 'soutien-fr' ||
-      next === 'alphabetisation' ||
       next === 'grammaire'
     ) {
       setEvalMode(false)
       setMode('student')
-    }
-    if (next === 'soutien-fr') {
-      const sel = resolveSoutienSelection(type.topic, type.id)
-      if (sel) {
-        setInstitutional((current) => ({
-          ...current,
-          course: 'Français',
-          documentTitle: soutienFicheTitle(sel.letter),
-        }))
-      }
-    }
-    if (next === 'alphabetisation') {
-      const sel = resolveAlphaSelection(type.topic, type.id)
-      if (sel) {
-        setInstitutional((current) => ({
-          ...current,
-          course: 'Français',
-          documentTitle: alphaFicheTitle(sel.letter),
-        }))
-      }
     }
   }
 
@@ -510,67 +508,12 @@ export function usePageNavigation({
       })
       return
     }
-    if (activePage.domain === 'soutien-fr') {
-      const parsed = parseSoutienType(activeBlock.exerciseType)
-      const kind = parsed?.kind ?? 'mots'
-      const theme = soutienThemeById(topic)
-      const firstLetter = theme?.letters[0]
-      const firstSound = firstLetter?.sounds[0]
-      const nextId = firstSound
-        ? soutienExerciseTypeId(firstSound.bankId, kind)
-        : `soutien-a-${kind}`
-      const type = exerciseTypeById[nextId] ?? firstTypeFor('soutien-fr', topic)
-      if (firstLetter) {
-        setInstitutional((current) => ({
-          ...current,
-          course: 'Français',
-          documentTitle: soutienFicheTitle(firstLetter),
-        }))
-      }
-      // Changer de thème : première lettre, repartir de la banque.
-      updatePage({
-        topic,
-        ...applyType(type, {
-          ...activeBlock,
-          topic,
-          soutienMotsLibre: false,
-          soutienMotsEntries: undefined,
-          soutienCompleterLibre: false,
-          soutienCompleterEntries: undefined,
-        }),
-      })
-      return
-    }
-    if (activePage.domain === 'alphabetisation') {
-      const parsed = parseAlphaType(activeBlock.exerciseType)
-      const theme = alphaThemeById(topic)
-      const firstLetter = theme?.letters[0]
-      const firstSound = firstLetter?.sounds[0]
-      const preferredKind = parsed?.kind ?? 'mots'
-      const candidateId = firstSound
-        ? alphaExerciseTypeId(firstSound.bankId, preferredKind)
-        : undefined
-      const type =
-        (candidateId ? exerciseTypeById[candidateId] : undefined) ??
-        firstTypeFor('alphabetisation', topic)
-      if (firstLetter) {
-        setInstitutional((current) => ({
-          ...current,
-          course: 'Français',
-          documentTitle: alphaFicheTitle(firstLetter),
-        }))
-      }
-      updatePage({
-        topic,
-        ...applyType(type, {
-          ...activeBlock,
-          topic,
-          soutienMotsLibre: false,
-          soutienMotsEntries: undefined,
-          soutienCompleterLibre: false,
-          soutienCompleterEntries: undefined,
-        }),
-      })
+    if (activePage.domain === 'soutien-fr' || activePage.domain === 'alphabetisation') {
+      if (topic === soutienSelection?.theme.id) return
+      const theme = activePage.domain === 'soutien-fr' ? soutienThemeById(topic) : alphaThemeById(topic)
+      const letter = theme?.letters[0]
+      const sound = letter?.sounds[0]
+      if (theme && letter && sound) selectReadingSeries({ theme, letter, sound })
       return
     }
     if (activePage.domain === 'grammaire') {
@@ -613,66 +556,16 @@ export function usePageNavigation({
   }
 
   function changeSoutienLetter(letterId: string) {
-    if (!soutienSelection) return
-    const letter = soutienSelection.theme.letters.find((l) => l.id === letterId)
-    if (!letter) return
-    const sound = letter.sounds[0]!
-    const kind = soutienParsed?.kind ?? 'mots'
-    const isAlpha = activePage.domain === 'alphabetisation'
-    const nextId = isAlpha
-      ? alphaExerciseTypeId(sound.bankId, kind)
-      : soutienExerciseTypeId(sound.bankId, kind)
-    const type =
-      exerciseTypeById[nextId] ??
-      (isAlpha ? firstTypeFor('alphabetisation', soutienSelection.theme.id) : undefined)
-    if (!type) return
-    setInstitutional((current) => ({
-      ...current,
-      course: 'Français',
-      documentTitle: isAlpha ? alphaFicheTitle(letter) : soutienFicheTitle(letter),
-    }))
-    updatePage({
-      topic: soutienSelection.theme.id,
-      ...applyType(type, {
-        ...activeBlock,
-        topic: soutienSelection.theme.id,
-        soutienMotsLibre: false,
-        soutienMotsEntries: undefined,
-        soutienCompleterLibre: false,
-        soutienCompleterEntries: undefined,
-      }),
-    })
+    if (!soutienSelection || letterId === soutienSelection.letter.id) return
+    const letter = soutienSelection.theme.letters.find((entry) => entry.id === letterId)
+    const sound = letter?.sounds[0]
+    if (letter && sound) selectReadingSeries({ theme: soutienSelection.theme, letter, sound })
   }
 
   function changeSoutienSound(soundId: string) {
-    if (!soutienSelection) return
-    const sound = soutienSelection.letter.sounds.find((s) => s.id === soundId)
-    if (!sound) return
-    const kind = soutienParsed?.kind ?? 'mots'
-    const isAlpha = activePage.domain === 'alphabetisation'
-    const nextId = isAlpha
-      ? alphaExerciseTypeId(sound.bankId, kind)
-      : soutienExerciseTypeId(sound.bankId, kind)
-    const type = exerciseTypeById[nextId]
-    if (!type) return
-    setInstitutional((current) => ({
-      ...current,
-      course: 'Français',
-      documentTitle: isAlpha
-        ? alphaFicheTitle(soutienSelection.letter)
-        : soutienFicheTitle(soutienSelection.letter),
-    }))
-    updatePage({
-      topic: soutienSelection.theme.id,
-      ...applyType(type, {
-        ...activeBlock,
-        topic: soutienSelection.theme.id,
-        soutienMotsLibre: false,
-        soutienMotsEntries: undefined,
-        soutienCompleterLibre: false,
-        soutienCompleterEntries: undefined,
-      }),
-    })
+    if (!soutienSelection || soundId === soutienSelection.sound.id) return
+    const sound = soutienSelection.letter.sounds.find((entry) => entry.id === soundId)
+    if (sound) selectReadingSeries({ ...soutienSelection, sound })
   }
 
   return {
@@ -684,6 +577,7 @@ export function usePageNavigation({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
+    drawReadingSeries,
     changeGramSubtheme,
   }
 }

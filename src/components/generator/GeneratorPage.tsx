@@ -76,6 +76,7 @@ import { useLibreHistory } from '@/components/generator/libre/useLibreHistory'
 import type { LibreRevision } from '@/components/generator/libre/history'
 import { usePageConfig } from '@/components/generator/usePageConfig'
 import { usePageNavigation } from '@/components/generator/usePageNavigation'
+import { readingSeries } from '@/components/generator/reading-series'
 import {
   DEFAULT_INSTITUTIONAL,
   type InstitutionalHeader,
@@ -123,10 +124,11 @@ export function GeneratorPage({
   const allowedDomains = useMemo(() => domainsForAccount(accessAccount), [accessAccount])
   const firstAllowedDomain = allowedDomains[0] ?? 'algèbre'
   const [openedFiche] = useState(readStagedFiche)
-  const initial = defaultPage(
+  const [initial] = useState(() => defaultPage(
     accountCanAccessDomain(accessAccount, 'algèbre') ? 'algèbre' : firstAllowedDomain,
-  )
-  const [pages, setPages] = useState<PageConfig[]>(() => openedFiche?.recipe.pages ?? [{
+  ))
+  const [initialSeries] = useState(() => openedFiche ? null : readingSeries(initial.domain))
+  const [pages, setPages] = useState<PageConfig[]>(() => openedFiche?.recipe.pages ?? initialSeries?.pages ?? [{
     ...initial, ...readSpacingPreferences(spacingPreferenceKey(draftOwner, initial.domain, initial.exerciseType, 'a4-portrait')),
   }])
   const initialDomain = openedFiche?.recipe.pages[0]?.domain ?? initial.domain
@@ -138,7 +140,9 @@ export function GeneratorPage({
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() =>
     openedFiche
       ? { ...DEFAULT_INSTITUTIONAL, ...openedFiche.recipe.institutional }
-      : DEFAULT_INSTITUTIONAL,
+      : initialSeries
+        ? { ...DEFAULT_INSTITUTIONAL, course: 'Français', documentTitle: initialSeries.title }
+        : DEFAULT_INSTITUTIONAL,
   )
   const [evalMode, setEvalMode] = useState(() => openedFiche?.recipe.evalMode ?? (initialDomain === LOGISTIQUE_EVALUATION_DOMAIN))
   const mathAssessment = useMemo(() => mathAssessmentFormat(pages, evalMode), [pages, evalMode])
@@ -505,6 +509,7 @@ export function GeneratorPage({
     changeTopic,
     changeSoutienLetter,
     changeSoutienSound,
+    drawReadingSeries,
     changeGramSubtheme,
   } = usePageNavigation({
     accessAccount,
@@ -517,7 +522,6 @@ export function GeneratorPage({
     spacingForType,
     worksheets,
     soutienSelection: ctx.soutienSelection,
-    soutienParsed: ctx.soutienParsed,
     updatePage,
     setPages,
     setSheetIndex,
@@ -527,6 +531,7 @@ export function GeneratorPage({
     setMode,
     setInstitutional,
     setSeed,
+    setLibreSnapshot,
   })
 
   const audio = useGeneratorAudio({
@@ -544,8 +549,6 @@ export function GeneratorPage({
   const {
     validateManual,
     drawTcfTest,
-    drawSoutienSeries,
-    drawAlphaSeries,
     generate,
     regenerateBlock,
     logistiqueDrawUnavailable,
@@ -558,7 +561,6 @@ export function GeneratorPage({
     setEvalMode,
     setSheetIndex,
     setBlockIndex,
-    setInstitutional,
     setLibreSnapshot,
     pageIndex,
     safeBlockIndex,
@@ -968,8 +970,7 @@ export function GeneratorPage({
     downloadActiveSoutienMotsAudio: audio.downloadActiveSoutienMotsAudio,
     downloadActiveSoutienPhrases: audio.downloadActiveSoutienPhrases,
     drawTcfTest: frenchAssessment?.custom ? undefined : drawTcfTest,
-    drawSoutienSeries,
-    drawAlphaSeries,
+    drawReadingSeries: () => { if (!drawReadingSeries()) generate() },
     generate,
     printAll,
     printCorrections,
