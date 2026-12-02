@@ -469,7 +469,7 @@
             "Tristan répare l’appareil de son voisin tout de suite.",
             "Antoine teste cet appareil avant de tout ranger dans le placard.",
             "Thomas trouve que cet appareil est trop bruyant pour le salon.",
-            "Nathan branche l’appareil tout près de la fenêtre du couloir.",
+            "Nathan branche l’appareil et teste la prise près de la fenêtre.",
             "Mathilde tient l’appareil entre ses mains et attend le résultat.",
             "Victor range tous ses outils et cet appareil dans le tiroir.",
             "Étienne attend que l’appareil termine tout son cycle de lavage.",
@@ -485,7 +485,7 @@
             "Quand Tristan branche l’appareil, il attend trente secondes et vérifie tout le tableau.",
             "Antoine teste cet appareil avant de tout ranger, car il tient à son matériel.",
             "Thomas trouve que cet appareil est trop lourd et il préfère utiliser son petit modèle.",
-            "Nathan branche l’appareil tout près de la fenêtre, mais il tarde à démarrer.",
+            "Tania branche l’appareil puis tourne le bouton pour tester la température du four de Tina.",
             "Mathilde tient l’appareil entre ses mains et note tout dans son petit carnet.",
             "Victor range tous ses outils et cet appareil dans le tiroir, puis il ferme tout.",
             "Étienne attend que l’appareil termine tout son cycle, puis il retire le linge tiède.",
@@ -908,7 +908,7 @@
             "Tristan photographie une autruche très haute au zoo de la ville.",
             "Antoine tend du maïs à l’autruche à travers la grille.",
             "Thomas trouve que l’autruche court très vite sur ses grandes pattes.",
-            "Nathan regarde l’autruche picorer tout le sable du parc.",
+            "Tess regarde l’autruche picorer pendant que Tina dessine son enclos.",
             "Mathilde ramasse une plume d’autruche tout près de la clôture.",
             "Victor dessine une autruche tout en couleurs pour son atelier.",
             "Étienne attend devant l’autruche pour la photographier tout seul."
@@ -925,8 +925,8 @@
             "Quand Tristan photographie l’autruche, elle tourne la tête et le regarde très fixement.",
             "Antoine tend du maïs à l’autruche, qui picore tout de suite avec son bec.",
             "Thomas trouve que l’autruche court très vite et tient tête à tous les chevaux.",
-            "Nathan regarde l’autruche picorer tout le sable, puis il tourne la page du guide.",
-            "Mathilde ramasse une plume d’autruche tout près de la clôture et la range.",
+            "Tess tourne la page du guide pour noter ce que mange l’autruche devant elle.",
+            "Mathilde trouve une plume d’autruche près de la clôture et la rapporte à Tina.",
             "Victor dessine une autruche tout en couleurs et la présente à toute la classe."
           ]
         }
@@ -1274,7 +1274,7 @@
           "number": "sing",
           "sentences": [
             "Tatiana coupe la betterave pour Tom et Tess dans la cuisine.",
-            "Arthur épluche la betterave tout seul avant de la râper.",
+            "Tess lave la betterave avec Tania avant de la râper.",
             "Natacha cuit la betterave pendant trente minutes dans l’eau.",
             "Gaëtan trouve que la betterave est trop sucrée pour sa salade.",
             "Juliette tient la betterave tout contre elle et la coupe en tranches.",
@@ -1327,7 +1327,7 @@
           "number": "sing",
           "sentences": [
             "Tatiana pousse la bicyclette de Tom et de Tess dans la rue.",
-            "Arthur répare sa bicyclette tout seul dans le garage de la maison.",
+            "Arthur teste le frein de sa bicyclette avant le trajet de demain.",
             "Natacha prend sa bicyclette très tôt pour traverser tout le parc.",
             "Gaëtan trouve que sa bicyclette est trop lourde pour la montée.",
             "Juliette tient sa bicyclette tout près de la porte du garage.",
@@ -1946,7 +1946,7 @@
           "level": "a1",
           "number": "sing",
           "sentences": [
-            "Nathan salue tout le monde.",
+            "Nathan retrouve tout le monde.",
             "Martin attend tout le monde tôt.",
             "Kate salue tout le monde.",
             "Juliette remercie tout le monde.",
@@ -1963,7 +1963,7 @@
           "number": "sing",
           "sentences": [
             "Natalie trouve que tout le monde est très gentil ici.",
-            "Nathan salue tout le monde en traversant la cour de l’école.",
+            "Nathan montre à Tina où tout le monde attend ce matin.",
             "Martin attend tout le monde devant la porte du théâtre.",
             "Kate tend la main à tout le monde avec un grand sourire.",
             "Juliette remercie tout le monde pour cette très belle fête.",
@@ -2483,7 +2483,7 @@
             "Mathieu visite la tour Eiffel.",
             "Tom situe la tour Eiffel.",
             "Tatiana filme la tour Eiffel.",
-            "Tina découpe la tour Eiffel.",
+            "Tina décore sa tour Eiffel miniature.",
             "Victor atteint la tour Eiffel.",
             "Tess colorie la tour Eiffel."
           ]
