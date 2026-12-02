@@ -1,7 +1,7 @@
 import type { WorksheetBlock, WorksheetPage } from '@/math/types'
 import { splitTcfAudioQuestionPages } from '@/tcf/audio-question-pages'
 import { headingForSlice } from '@/math/page-break-heading'
-import { santePracticeForType } from './catalog'
+import { SANTE_TOPICS, santeActivityForType } from './catalog'
 
 function withSantePageBreaks(block: WorksheetBlock): WorksheetBlock {
   const supportIndex = block.items.findIndex((item) => item.tcf?.kind === 'support')
@@ -24,9 +24,14 @@ function withSantePageBreaks(block: WorksheetBlock): WorksheetBlock {
 /** Une activité Santé garde son document et ses questions même si elle s’étend sur deux feuilles. */
 export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, fontScale = 1 } = {}): WorksheetPage[] {
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
-    const block = withSantePageBreaks({ ...source, sourceBlockIndex })
-    const page = { ...worksheet, blocks: [block], items: block.items }
-    const practice = santePracticeForType(source.exerciseType)
+    const activity = santeActivityForType(source.exerciseType)
+    const practice = activity?.practice
+    const bodyVocabulary = activity && practice?.kind === 'vocabulaire' && practice.anatomy === 'corps'
+    const topic = bodyVocabulary && SANTE_TOPICS.find(({ id }) => id === `sante-${activity.topic}`)
+    const block = withSantePageBreaks({ ...source, sourceBlockIndex, title: bodyVocabulary ? activity.label : source.title })
+    const page = { ...worksheet, blocks: [block], items: block.items,
+      title: topic ? `${topic.label} (${activity.level})` : worksheet.title,
+    }
     if (practice && block.items.length > 1) {
       const combined = block.items.some(({ santePractice }) => santePractice?.kind === 'draw' ||
         santePractice?.kind === 'choice' && Boolean(santePractice.audio || santePractice.passage))

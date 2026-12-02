@@ -33,7 +33,7 @@ import { LOGISTIQUE_BANKS, LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/dom
 import { logistiqueEligibleCount } from '@/logistique/generate'
 import { LogistiqueEvaluationFields } from './LogistiqueEvaluationFields'
 import { exerciseTypeById } from '@/math/catalog'
-import { santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
+import { santeActivityByType, santeActivityLevel, santeLevelsForTopic } from '@/sante/catalog'
 import { AcmActivityPicker } from '@/acm/AcmActivityPicker'
 import {
   centeredOrigin,
@@ -181,9 +181,9 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
       .filter(item => item.grammar?.readingPart?.kind === 'question').length
     : undefined
   const santeLevels = activePage.domain === 'santé' ? santeLevelsForTopic(activeBlock.topic) : []
-  const santeLevel = santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0]
+  const santeLevel = santeLevels.length === 1 ? santeLevels[0] : santeActivityLevel(activeBlock.exerciseType) ?? santeLevels[0]
   const visibleTypeChoices = santeLevel
-    ? typeChoices.filter((type) => santeActivityLevel(type.id) === santeLevel)
+    ? typeChoices.filter((type) => type.id === activeBlock.exerciseType || santeActivityLevel(type.id) === santeLevel)
     : typeChoices
   const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
   const shownTcf = isTcf && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
@@ -365,11 +365,11 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                   value={soutienSelection?.theme.id ?? activeBlock.topic}
                   onChange={changeTopic}
                 >
-                  {available.map((topic) => (
-                    <option value={topic.id} key={topic.id}>
-                      {topic.label}
-                    </option>
-                  ))}
+                  {available.map((topic) => {
+                    const levels = santeLevel ? santeLevelsForTopic(topic.id) : []
+                    const level = levels.length === 1 ? levels[0] : topic.id === activeBlock.topic ? santeLevel : undefined
+                    return <option value={topic.id} key={topic.id}>{level ? `${topic.label} (${level})` : topic.label}</option>
+                  })}
                 </SelectBox>
               )}
               {(isSoutienFr || isAlphabetisation) && soutienSelection && soutienSelection.theme.letters.length > 1 ? (
@@ -494,7 +494,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 />
               ) : null}
               {isPhraseDomain&&activeBlock.exerciseType.endsWith('-images')&&<PhraseImageLabelControls labels={activeBlock.phraseImageLabels} shown={activeBlock.phraseImageShownCategories} onLabels={phraseImageLabels=>updatePage({phraseImageLabels})} onShown={phraseImageShownCategories=>updatePage({phraseImageShownCategories})}/>}
-              {santeLevels.length > 0 ? (
+              {santeLevels.length > 1 ? (
                 <div className="mode-toggle-block">
                   <b>Niveau</b>
                   <div className={`mode-toggle is-${santeLevels.length}`} role="group" aria-label="Niveau">
@@ -591,7 +591,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     const pending = logisticsDomain && logistiqueEligibleCount(type.id) === 0
                     return (
                       <option value={type.id} key={type.id} disabled={pending && isLogistiqueReferenceType(type.id)}>
-                        {tcfMenuLabel(type.id, tcfNiveau) ?? type.label}{pending ? ' (à compléter)' : ''}
+                        {tcfMenuLabel(type.id, tcfNiveau) ?? santeActivityByType.get(type.id)?.label ?? type.label}{pending ? ' (à compléter)' : ''}
                       </option>
                     )
                   })}

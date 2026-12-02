@@ -55,7 +55,6 @@ import {
 } from '@/components/math/PrintDocumentChrome'
 import {
   sheetTotalPoints as computeSheetTotalPoints,
-  topicsForDomain,
   typeMenuChoicesForBlock,
 } from '@/components/generator/generator-derived'
 import { deriveBlockContext } from '@/components/generator/generator-block-context'
@@ -81,7 +80,7 @@ import {
   DEFAULT_INSTITUTIONAL,
   type InstitutionalHeader,
 } from '@/components/math/PrintDocumentChrome'
-import { defaultPage, exerciseTypeById } from '@/math/catalog'
+import { defaultPage, exerciseTypeById, topicsForDomain } from '@/math/catalog'
 import { joinCalliLines } from '@/calligraphie/defaults'
 import { isSocieteCoType } from '@/societe/types'
 import { isPhraseLibreEditable } from '@/francais/PhraseLibreEditor'

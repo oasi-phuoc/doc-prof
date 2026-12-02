@@ -39,10 +39,10 @@ function plainChoices(values: readonly string[], answer: string, rng: Rng): Sant
   return shuffle(rng, values.map((value) => ({ value, correct: value === answer })))
 }
 
-function vocabulary(terms: readonly AnatomyTerm[]): MathItem[] {
+function vocabulary(terms: readonly AnatomyTerm[], cardsPerPage: number): MathItem[] {
   const cards: MathItem[] = []
-  for (let start = 0; start < terms.length; start += 6) {
-    const vocabEntries = terms.slice(start, start + 6).map((term) => ({
+  for (let start = 0; start < terms.length; start += cardsPerPage) {
+    const vocabEntries = terms.slice(start, start + cardsPerPage).map((term) => ({
       id: term.id, label: anatomyLabel(term), imageSrc: term.image, audioSrc: term.audio,
     }))
     cards.push({
@@ -109,7 +109,7 @@ function anatomyExercises(activity: SantePracticeActivity, topic: AnatomyTopic, 
   const terms = select(rng, activity.kind === 'genre' || activity.kind === 'articles' ? concepts : pool, count)
   switch (activity.kind) {
     case 'vocabulaire':
-      return vocabulary(pool)
+      return vocabulary(pool, topic === 'corps' ? 12 : 6)
     case 'relier':
       return [match(terms.map((term) => ({ image: glossaryImage(term) })), terms.map((term) => anatomyLabel(term)), rng)]
     case 'genre': {

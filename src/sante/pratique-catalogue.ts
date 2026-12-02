@@ -1,4 +1,4 @@
-import type { SanteActivity } from './types'
+import type { SanteActivity, SanteLevel } from './types'
 import type { AnatomyTopic } from './anatomie'
 import type { SantePracticeKind } from './pratique-types'
 
@@ -37,15 +37,16 @@ const painActivities: readonly Entry[] = [
   ['mal-scene', 'Décrire une douleur illustrée', 'Écrivez une phrase avec « avoir mal » pour chaque personne de l’image.', 6],
 ]
 
-const topics: readonly AnatomyTopic[] = ['corps', 'visage', 'organes']
+export const santeAnatomyLevels: Record<AnatomyTopic, SanteLevel> = { corps: 'A1', visage: 'A1', organes: 'A2' }
 
 export const santePracticeActivities: SanteActivity[] = [
-  ...topics.flatMap((topic) => (['A1', 'A2'] as const).flatMap((level) =>
-    [...anatomyActivities, ...(topic === 'visage' ? [verbs] : [])].map(([kind, label, instruction, defaultCount]) => ({
+  ...(Object.keys(santeAnatomyLevels) as AnatomyTopic[]).flatMap((topic) => {
+    const level = santeAnatomyLevels[topic]
+    return [...anatomyActivities, ...(topic === 'visage' ? [verbs] : [])].map(([kind, label, instruction, defaultCount]) => ({
       id: topic === 'corps' && kind === 'vocabulaire' && level === 'A1' ? 'corps-theorie-a1' : `${topic}-${kind}-${level.toLowerCase()}`,
       topic, label, level, instruction, practice: { kind, anatomy: topic, defaultCount },
-    })),
-  )),
+    }))
+  }),
   ...(['A1', 'A2'] as const).flatMap((level) =>
     painActivities.map(([kind, label, instruction, defaultCount]) => ({
       id: `douleurs-${kind}-${level.toLowerCase()}`, topic: 'douleurs', label, level, instruction,

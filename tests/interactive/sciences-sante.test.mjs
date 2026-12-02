@@ -7,6 +7,8 @@ import { createServer } from 'vite'
 let server
 let catalog
 let defaultPage
+let topicsForDomain
+let activeDomains
 let buildPage
 let buildWorksheets
 let validateTcfExercise
@@ -16,7 +18,7 @@ let applyType
 
 before(async () => {
   server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' })
-  const [sante, math, generate, validator, anatomy, passages, pageHelpers] = await Promise.all([
+  const [sante, math, generate, validator, anatomy, passages, pageHelpers, access] = await Promise.all([
     server.ssrLoadModule('/src/sante/catalog.ts'),
     server.ssrLoadModule('/src/math/catalog.ts'),
     server.ssrLoadModule('/src/math/generate.ts'),
@@ -24,9 +26,12 @@ before(async () => {
     server.ssrLoadModule('/src/sante/anatomie.ts'),
     server.ssrLoadModule('/src/sante/anatomie-textes.ts'),
     server.ssrLoadModule('/src/components/generator/page-helpers.ts'),
+    server.ssrLoadModule('/src/access.ts'),
   ])
   catalog = sante
   defaultPage = math.defaultPage
+  topicsForDomain = math.topicsForDomain
+  activeDomains = access.ACTIVE_DOMAIN_OPTIONS
   buildPage = generate.buildPage
   buildWorksheets = generate.buildWorksheets
   validateTcfExercise = validator.validateTcfExercise
@@ -36,6 +41,30 @@ before(async () => {
 })
 
 after(() => server?.close())
+
+test('le domaine s’ouvre sur le premier thème et les douze cartes du corps tiennent sur une fiche', async () => {
+  for (const { id } of activeDomains) {
+    const page = defaultPage(id)
+    assert.equal(page.topic, topicsForDomain(id, page.exerciseType)[0]?.id, id)
+  }
+  const config = defaultPage('santé')
+  assert.equal(config.topic, 'sante-corps')
+  assert.equal(catalog.SANTE_TOPICS[2].label, 'Organes et tissus')
+  for (const exerciseType of [config.exerciseType, 'sante-corps-vocabulaire-a2', 'sante-corps-theorie-a2']) {
+    for (const a5 of [false, true]) {
+      const pages = buildWorksheets([{ ...config, exerciseType }], 42, 1, { a5 })
+      assert.equal(pages.length, 1)
+      assert.equal(pages[0].title, 'Parties du corps (A1)')
+      const [item] = pages[0].items
+      assert.equal(item.vocabCols * item.vocabRows, 12)
+      assert.deepEqual(item.vocabEntries.map(({ id }) => id), anatomyVocabulary.corps.map(({ id }) => id))
+      for (const { imageSrc, audioSrc } of item.vocabEntries) {
+        await access(join('public', imageSrc))
+        await access(join('public', audioSrc))
+      }
+    }
+  }
+})
 
 test('Sciences et santé has all four competencies at every selectable topic and level', async () => {
   const { SANTE_TOPICS, SANTE_EXERCISE_TYPES, santeLevelsForTopic, santeActivityByType } = catalog
@@ -77,16 +106,17 @@ test('Sciences et santé has all four competencies at every selectable topic and
 test('l’anatomie garde les médias, les valeurs par défaut et les corrigés dans les trois sous-thèmes', async () => {
   for (const [family, terms] of Object.entries(anatomyVocabulary)) {
     const topic = 'sante-' + family
-    assert.deepEqual(catalog.santeLevelsForTopic(topic), ['A1', 'A2'])
+    const level = family === 'organes' ? 'A2' : 'A1'
+    assert.deepEqual(catalog.santeLevelsForTopic(topic), [level])
     assert.equal(anatomyTexts[family].length, 10)
     for (const term of terms) {
       assert.equal(new Set(term.definitions).size, 3)
       await access(join('public', term.image))
       if (term.audio) await access(join('public', term.audio))
     }
-    for (const level of ['a1', 'a2']) {
+    {
       const draw = (kind, seed = 29) => {
-        const id = `${topic}-${kind}-${level}`
+        const id = `${topic}-${kind}-${level.toLowerCase()}`
         const type = catalog.SANTE_EXERCISE_TYPES.find((type) => type.id === id)
         const page = { ...defaultPage('santé'), ...applyType(type), topic, exerciseType: id }
         return buildPage(page, seed).items.map((item) => item.santePractice)

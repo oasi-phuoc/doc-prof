@@ -28,15 +28,14 @@ import { GRAMMAIRE_EXERCISE_TYPES, GRAMMAIRE_TOPICS } from '@/grammaire/catalog'
 import { defaultEntriesFor } from '@/jeux/defaults'
 import { entriesToText } from '@/jeux/parse'
 import { JEUX_LIBRE_TOPIC, isJeuxTopicId, jeuxTopicsFromFr } from '@/jeux/topics'
-import { ACM_DEFAULT_TOPIC, ACM_EXERCISE_TYPES, ACM_TOPICS } from '@/acm/catalog'
+import { ACM_EXERCISE_TYPES, ACM_TOPICS } from '@/acm/catalog'
 import { TPF_PLACEMENT_TYPES, tpfPlacementTask } from '@/tcf/tpf-placement'
 import { logistiqueEligibleCount } from '@/logistique/generate'
-import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueType, logistiqueTypes } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueType, logistiqueTypeForDomain, logistiqueTypes } from '@/logistique/catalog'
 import { LOGIQUE_EXERCISE_TYPES, LOGIQUE_TOPICS } from '@/logique/catalog'
-import { SANTE_DEFAULT_TOPIC, SANTE_EXERCISE_TYPES, SANTE_TOPICS } from '@/sante/catalog'
+import { SANTE_EXERCISE_TYPES, SANTE_TOPICS } from '@/sante/catalog'
 import { SCHOOL_EXERCISE_TYPES, SCHOOL_TOPICS } from '@/vie-scolaire/catalog'
-import { VIE_SCOLAIRE_FIRST_TOPIC } from '@/vie-scolaire/types'
-import { SOCIETE_EXERCISE_TYPES, SOCIETE_FIRST_TOPIC, SOCIETE_TOPICS } from '@/societe/catalog'
+import { SOCIETE_EXERCISE_TYPES, SOCIETE_TOPICS } from '@/societe/catalog'
 import {
   TCF_EXERCISE_TYPES,
   TCF_TOPICS,
@@ -130,6 +129,17 @@ export const tpmTopics = [
   ...algebraTopics,
   ...geometryTopics,
 ]
+
+/** Ordre des thèmes dans le générateur, y compris à l’ouverture d’un domaine. */
+export function topicsForDomain(domain: Domain, currentType?: string): Topic[] {
+  if (isTpfFamilyDomain(domain)) return tcfTopics
+  if (domain === 'tpm') return tpmTopics
+  if (domain === 'français') return algebraTopics
+  const topicDomain = domain === LOGISTIQUE_EVALUATION_DOMAIN
+    ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
+    : domain
+  return topics.filter((topic) => topic.domain === topicDomain)
+}
 
 const t = (
   id: string,
@@ -1086,59 +1096,20 @@ export function isDraftPadExercise(typeId: string): boolean {
 }
 
 export function firstTypeFor(domain: Domain, topic?: string, track?: FrenchTrack): ExerciseType {
+  const firstTopic = topicsForDomain(domain)[0]!.id
+  const selectedTopic = topic ?? firstTopic
   if (domain === LOGISTIQUE_EVALUATION_DOMAIN) {
-    return logistiqueTypes.find((type) => type.topic === topic && !isLogistiqueReferenceType(type.id) && logistiqueEligibleCount(type.id) > 0)
+    return logistiqueTypes.find((type) => type.topic === selectedTopic && !isLogistiqueReferenceType(type.id) && logistiqueEligibleCount(type.id) > 0)
       ?? logistiqueTypes.find((type) => type.diploma === 'AFP' && type.kind === 'maths')!
   }
   if (isLogistiqueDomain(domain)) {
-    const types = logistiqueTypes.filter((type) => type.domain === domain && (topic === undefined || type.topic === topic))
+    const types = logistiqueTypes.filter((type) => type.domain === domain && type.topic === selectedTopic)
     return types.find((type) => logistiqueEligibleCount(type.id) > 0)
       ?? types[0] ?? logistiqueTypes.find((type) => type.domain === domain)!
   }
-  if (topic) {
-    const list = typesForTopic(topic, track)
-    const tpfType = domain === 'tpf' ? list.find((type) => tpfPlacementTask(type.id)) : undefined
-    if (tpfType) return tpfType
-    if (list[0]) return list[0]
-    const any = typesForTopic(topic)
-    if (any[0]) return any[0]
-  }
-  if (domain === 'vie-scolaire') return typesForTopic(VIE_SCOLAIRE_FIRST_TOPIC)[0]!
-  const fallbackTopic =
-    domain === 'algèbre' || domain === 'tpm' || domain === 'français'
-        ? 'addition'
-        : domain === 'géométrie'
-          ? 'aires'
-          : domain === 'gattegno'
-            ? 'phrase-simple'
-            : domain === 'grammaire'
-              ? 'gram-entrer-contact'
-              : domain === 'vocabulaire'
-                ? 'vocabulaire-a-venir'
-                : domain === 'société'
-                  ? SOCIETE_FIRST_TOPIC
-                  : domain === 'santé'
-                    ? SANTE_DEFAULT_TOPIC
-                    : domain === 'acm'
-                      ? ACM_DEFAULT_TOPIC
-                      : domain === 'logique'
-                        ? 'logique-suite-graphique'
-                        : domain === 'tcm-csc'
-                        ? 'tcm-csc-test'
-                        : domain === 'tcm-cfr'
-                          ? 'tcm-cfr-info'
-                          : domain === 'jeux'
-                            ? JEUX_LIBRE_TOPIC
-                            : domain === 'calligraphie'
-                              ? CALLI_LIBRE_TOPIC
-                              : domain === 'soutien-fr'
-                                ? 'soutien-voyelles'
-                                : domain === 'alphabetisation'
-                                  ? 'alpha-voyelles'
-                                  : isTpfFamilyDomain(domain)
-                                    ? 'tcf-info'
-                                    : 'addition'
-  return typesForTopic(fallbackTopic)[0]!
+  const list = typesForTopic(selectedTopic, track)
+  const tpfType = domain === 'tpf' ? list.find((type) => tpfPlacementTask(type.id)) : undefined
+  return tpfType ?? list[0] ?? typesForTopic(selectedTopic)[0] ?? typesForTopic(firstTopic)[0]!
 }
 
 export function defaultPage(domain: Domain = 'algèbre'): PageConfigLike {

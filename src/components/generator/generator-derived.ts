@@ -1,30 +1,9 @@
 import { LOGISTIQUE_EVALUATION_DOMAIN } from '@/logistique/domains'
-import { SCHOOL_TOPICS } from '@/vie-scolaire/catalog'
 import { grammarScenarios } from '@/grammaire/exercises/parcours'
-import {
-  algebraTopics,
-  calligraphieTopics,
-  exerciseTypeById,
-  geometryTopics,
-  gattegnoTopics,
-  grammaireTopics,
-  jeuxTopics,
-  alphabetisationTopics,
-  logiqueTopics,
-  santeTopics,
-  societeTopics,
-  soutienFrTopics,
-  acmTopics,
-  tcmCscTopics,
-  tcmCfrTopics,
-  tcfTopics,
-  tpmTopics,
-  typesForTopic,
-  vocabulaireTopics,
-} from '@/math/catalog'
+import { exerciseTypeById, typesForTopic } from '@/math/catalog'
 import { isTpfFamilyDomain } from '@/tcf/catalog'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
-import { blockPointsTotal, isTpmDomain } from '@/tpm/test'
+import { blockPointsTotal } from '@/tpm/test'
 import {
   ALPHA_LETTER_KINDS,
   ALPHA_SPECIAL_KINDS,
@@ -54,54 +33,8 @@ import { grammarSkillMenuChoices } from '@/grammaire/exercises/skill-banks'
 import { COORD_LETTER_MAX, COORD_SHAPES } from '@/math/coord-reperage'
 import { TRANSFORM_MAX_POINTS } from '@/math/coord-transformations'
 import { MATH_THEORY_PREFIX } from '@/math/theory-lessons'
-import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTopics, logistiqueTypeChoices, logistiqueTypeForDomain } from '@/logistique/catalog'
+import { isLogistiqueDomain, isLogistiqueReferenceType, logistiqueTypeChoices } from '@/logistique/catalog'
 import type { Domain, ExerciseBlock, WorksheetPage } from '@/math/types'
-
-/** Thèmes du sélecteur selon le domaine actif. */
-export function topicsForDomain(domain: Domain, currentType?: string) {
-  if (domain === 'vie-scolaire') return SCHOOL_TOPICS
-  if (isLogistiqueDomain(domain)) {
-    const source = domain === LOGISTIQUE_EVALUATION_DOMAIN
-      ? logistiqueTypeForDomain(currentType ?? '', domain)?.domain ?? 'logistique-afp'
-      : domain
-    return logistiqueTopics.filter((topic) => topic.domain === source)
-  }
-  return domain === 'algèbre'
-    ? algebraTopics
-    : domain === 'géométrie'
-      ? geometryTopics
-      : domain === 'gattegno'
-        ? gattegnoTopics
-        : domain === 'grammaire'
-          ? grammaireTopics
-          : domain === 'vocabulaire'
-            ? vocabulaireTopics
-            : domain === 'société'
-              ? societeTopics
-              : domain === 'santé'
-                ? santeTopics
-                : domain === 'acm'
-                  ? acmTopics
-                  : domain === 'tcm-csc'
-                    ? tcmCscTopics
-                    : domain === 'tcm-cfr'
-                      ? tcmCfrTopics
-                      : domain === 'jeux'
-                        ? jeuxTopics
-                        : domain === 'calligraphie'
-                          ? calligraphieTopics
-                          : domain === 'soutien-fr'
-                            ? soutienFrTopics
-                            : domain === 'alphabetisation'
-                              ? alphabetisationTopics
-                              : domain === 'logique'
-                                ? logiqueTopics
-                                : isTpmDomain(domain)
-                                  ? tpmTopics
-                                  : isTpfFamilyDomain(domain)
-                                    ? tcfTopics
-                                    : algebraTopics
-}
 
 /** Types d’exercice proposés pour le bloc actif. */
 export function typeChoicesForBlock(

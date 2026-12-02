@@ -1,20 +1,18 @@
 import type { ExerciseBlock, ExerciseType, Topic } from '@/math/types'
 import { santeSequenceActivities } from './sequences'
-import { santePracticeActivities } from './pratique-catalogue'
+import { santeAnatomyLevels, santePracticeActivities } from './pratique-catalogue'
+import type { AnatomyTopic } from './anatomie'
 import type { SanteActivity, SanteLevel } from './types'
 
 export const SANTE_DOMAIN = 'santé' as const
-export const SANTE_DEFAULT_TOPIC = 'sante-soins'
-const DEFAULT_TYPE = 'sante-soins-theorie-a1'
-
 export const SANTE_TOPICS: Topic[] = [
   { id: 'sante-corps', label: 'Parties du corps', domain: SANTE_DOMAIN },
   { id: 'sante-visage', label: 'Parties du visage', domain: SANTE_DOMAIN },
-  { id: 'sante-organes', label: 'Les organes', domain: SANTE_DOMAIN },
+  { id: 'sante-organes', label: 'Organes et tissus', domain: SANTE_DOMAIN },
   { id: 'sante-douleurs', label: 'Blessures et douleurs', domain: SANTE_DOMAIN },
   { id: 'sante-maladies', label: 'Maladies, virus et symptômes', domain: SANTE_DOMAIN },
   { id: 'sante-specialistes', label: 'Spécialistes de la santé', domain: SANTE_DOMAIN },
-  { id: SANTE_DEFAULT_TOPIC, label: 'Chez le médecin et à la pharmacie', domain: SANTE_DOMAIN },
+  { id: 'sante-soins', label: 'Chez le médecin et à la pharmacie', domain: SANTE_DOMAIN },
   { id: 'sante-hygiene', label: 'Hygiène corporelle', domain: SANTE_DOMAIN },
   { id: 'sante-alimentation', label: 'Alimentation et habitudes alimentaires', domain: SANTE_DOMAIN },
   { id: 'sante-sante-mentale', label: 'Santé mentale', domain: SANTE_DOMAIN },
@@ -68,6 +66,19 @@ export const santeActivityByType = new Map(
   activities.map((activity) => [`sante-${activity.id}`, activity]),
 )
 
+function santeAnatomyType(typeId: string): string {
+  const match = /^sante-(corps|visage|organes)-([a-z-]+)-a[12]$/.exec(typeId)
+  if (!match || santeActivityByType.has(typeId)) return typeId
+  const topic = match[1] as AnatomyTopic
+  const kind = topic === 'corps' && match[2] === 'vocabulaire' ? 'theorie' : match[2]
+  const current = `sante-${topic}-${kind}-${santeAnatomyLevels[topic].toLowerCase()}`
+  return santeActivityByType.get(current)?.practice ? current : typeId
+}
+
+export function santeActivityForType(typeId: string): SanteActivity | undefined {
+  return santeActivityByType.get(santeAnatomyType(typeId))
+}
+
 export function isSanteTheoryType(typeId: string): boolean {
   return /-theorie-(?:a1|a2|b1)$/.test(typeId) && santeActivityByType.has(typeId) && !santeActivityByType.get(typeId)?.practice
 }
@@ -88,28 +99,29 @@ export const SANTE_EXERCISE_TYPES: ExerciseType[] = Array.from(santeActivityByTy
 }))
 
 export function normalizeLegacySanteBlock<T extends ExerciseBlock>(block: T): T {
-  if (block.exerciseType === 'sante-corps-theorie-a2') {
-    return { ...block, exerciseType: 'sante-corps-vocabulaire-a2' }
-  }
+  const type = santeAnatomyType(block.exerciseType)
+  if (type !== block.exerciseType) return { ...block, exerciseType: type }
   if (block.exerciseType !== 'sante-placeholder') return block
   return {
     ...block,
-    topic: SANTE_DEFAULT_TOPIC,
-    exerciseType: DEFAULT_TYPE,
+    topic: 'sante-soins',
+    exerciseType: 'sante-soins-theorie-a1',
     count: 1,
     columns: 1,
   }
 }
 
 export function santePracticeForType(typeId: string) {
-  return santeActivityByType.get(typeId)?.practice
+  return santeActivityForType(typeId)?.practice
 }
 
 export function santeLevelsForTopic(topic: string): SanteLevel[] {
+  const anatomyLevel = santeAnatomyLevels[topic.slice(6) as AnatomyTopic]
+  if (anatomyLevel) return [anatomyLevel]
   const levels = activities.filter((activity) => `sante-${activity.topic}` === topic).map((activity) => activity.level)
   return Array.from(new Set(levels)).sort()
 }
 
 export function santeActivityLevel(type: string): SanteLevel | undefined {
-  return santeActivityByType.get(type)?.level
+  return santeActivityForType(type)?.level
 }
