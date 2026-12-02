@@ -59,10 +59,20 @@ Les 41 banques passent le contrôle du format, des niveaux, du mot cible et des 
 
 ## Relecture à poursuivre
 
+La banque [PH](../../src/francais/soutien/phrases/ph.json) est en cours. Les 240 phrases pour « alphabet », « amphibie », « appareil », « appareil photo », « biographie », « buffet », « café » et « cerf » ont été relues, soit 80 phrases à chaque niveau. Il reste 780 phrases dans cette banque.
+
 - [ ] **Voyelles** — `y`.
 - [ ] **Consonnes** — `f`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] **Sons complexes** — `ou`, `ph`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **16 800 phrases dans 14 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **16 560 phrases dans 14 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+
+## Mots et mise en évidence des sons
+
+À traiter après la relecture des banques de phrases.
+
+- [ ] Revoir la sélection des mots pour le son E. Retenir « e », « eu » et « œu » lorsqu’ils notent le son travaillé et se prononcent à l’intérieur du mot. Écarter « é » et le e final muet des correspondances de ce son.
+- [ ] Revoir les mots et les phrases de Soutien français et d’Alphabétisation. Vérifier que seuls les graphèmes qui transcrivent le son travaillé apparaissent en gras et en couleur.
+- [ ] Contrôler les textes et les fiches générés dans les deux domaines, dans l’aperçu et à l’impression. Vérifier les graphies ambiguës dans les mots isolés et en contexte.
