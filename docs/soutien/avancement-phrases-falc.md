@@ -65,12 +65,14 @@ Dans la banque OU, les entrées de « chou-fleur », « boucles d’oreilles » 
 
 ## Relecture à poursuivre
 
+La banque [F](../../src/francais/soutien/phrases/f.json) est en cours. Les 240 phrases des huit premières entrées ont été relues, soit 80 par niveau. La relecture reprend à la seconde série « chou-fleur ». Il reste 960 phrases dans cette banque.
+
 - [ ] **Voyelles** — `y`.
 - [ ] **Consonnes** — `f`, `j`, `k`, `q`, `s-s`, `s-z`, `t`, `v`, `w`, `x-ks`, `z`.
 - [ ] Vérifier le compteur pour les autres lettres à plusieurs prononciations, notamment G, S et X.
 - [ ] Vérifier les phrases de repli et les phrases générées pour la remise en ordre, y compris les combinaisons de réglages du type 13.
 
-Il reste **14 610 phrases dans 12 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
+Il reste **14 370 phrases dans 12 banques partagées** sur les 25 177 phrases inventoriées. Ce décompte porte sur les entrées chargées par le générateur dans `phrases`. [Chargement des banques](../../src/francais/soutien/phrases-data.ts)
 
 ## Mots et mise en évidence des sons
 
