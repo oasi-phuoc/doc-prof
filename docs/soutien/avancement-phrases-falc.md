@@ -32,11 +32,16 @@ Les fichiers d’une lettre ou d’un son sont communs aux exercices de Soutien 
 
 Les 15 récits du thème « Les phrases » ont aussi été relus. Les 80 phrases servent à la lecture et à la remise en ordre. Les identifiants, les titres et les niveaux des récits sont conservés. [Récits d’Alphabétisation](../../src/alphabetisation/data/stories.ts)
 
+## Génération des séries
+
+Soutien français et Alphabétisation s’ouvrent sur la série de la lettre A et du son /a/. Un changement de lettre ou de son génère immédiatement toutes les pages de la série choisie et affiche sa première page. Une fiche enregistrée se rouvre avec sa propre sélection et ses pages.
+
 ## Vérifications
 
 ```sh
 node scripts/check-soutien-phrases.mjs a an au b c-k c-s ch d eu g-g g-j gn ill in l m n oi p r
 node --test tests/soutien/shared-words.test.mjs
+node tests/soutien/series-browser.mjs
 ```
 
 Le script vérifie la présence du mot cible, les doublons, la longueur et le compteur de la leçon. Le compteur et le surlignage distinguent le C prononcé /k/ du C prononcé /s/. Ils tiennent aussi compte du C muet dans des mots comme « blanc ». La banque `eu` est accessible dans la banque commune. Son phonème se vérifie à la lecture, car le catalogue actuel ne propose pas de leçon dédiée. [Critères des phrases](../../.claude/skills/soutien-phrases/SKILL.md)

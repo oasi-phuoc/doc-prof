@@ -1,8 +1,7 @@
 import { buildAlphaSeriesPages } from '@/alphabetisation/series'
-import { alphaFicheTitle, alphaThemeById } from '@/alphabetisation/themes'
+import { alphaFicheTitle, findAlphaByBankId } from '@/alphabetisation/themes'
 import { buildSoutienSeriesPages, soutienFicheTitle } from '@/francais/soutien/series'
-import { soutienThemeById, type SoutienLetterOption, type SoutienSoundOption } from '@/francais/soutien/themes'
-import { topicsForDomain } from '@/math/catalog'
+import { findSoutienByBankId, type SoutienLetterOption, type SoutienSoundOption } from '@/francais/soutien/themes'
 import type { Domain, PageConfig } from '@/math/types'
 
 export type ReadingSeriesSelection = {
@@ -17,16 +16,10 @@ export function readingSeries(domain: Domain, selection?: ReadingSeriesSelection
 } | null {
   if (domain !== 'alphabetisation' && domain !== 'soutien-fr') return null
   const alpha = domain === 'alphabetisation'
-  if (!selection) {
-    const topic = topicsForDomain(domain)[0]?.id
-    const theme = topic && (alpha ? alphaThemeById(topic) : soutienThemeById(topic))
-    if (!theme) return null
-    const letter = theme.letters[0]
-    const sound = letter?.sounds[0]
-    if (!letter || !sound) return null
-    selection = { theme, letter, sound }
-  }
+  // Les deux domaines de lecture s’ouvrent sur A, quel que soit l’ordre des thèmes.
+  const chosen = selection ?? (alpha ? findAlphaByBankId('a') : findSoutienByBankId('a'))
+  if (!chosen) return null
   const buildPages = alpha ? buildAlphaSeriesPages : buildSoutienSeriesPages
   const formatTitle = alpha ? alphaFicheTitle : soutienFicheTitle
-  return { pages: buildPages(selection.sound.bankId, selection.theme.id), title: formatTitle(selection.letter) }
+  return { pages: buildPages(chosen.sound.bankId, chosen.theme.id), title: formatTitle(chosen.letter) }
 }
