@@ -310,7 +310,22 @@ L’ophtalmologue est le médecin qui examine les yeux. L’opticien aide à cho
 | `ss-po-stress-04` · A2 | Clarifier ce qu’il faut apporter | Avant un atelier, une personne tient un sac ouvert près d’un tableau sans texte. L’animateur montre plusieurs objets | Demandez de préciser le matériel et résumez ce qu’il faut apporter. | — |
 | `ss-po-stress-05` · A2 | Parler d’un contrôle à venir | Deux élèves regardent un agenda sur une table de bibliothèque | Expliquez d’où vient la difficulté du personnage et proposez un partage du temps. | — |
 | `ss-po-stress-06` · A2 | Faire une demande avant de parler au groupe | Une personne garde quelques cartes près du pupitre pendant que l’enseignante l’écoute | Demandez si vous pouvez utiliser une carte ou commencer après un camarade. | — |
-| `ss-po-stress-07` · A2 | Se mettre d’accord sur le travail en binôme | Deux collègues étalent des feuilles près de l’heure de départ indiquée dans la fiche | Répartissez les tâches et vérifiez quelle partie se fait en premier. | — |
+| `ss-po-stress-07` · A2 | Se mettre d’accord sur le travail en binôme | Deux collègues étalent des feuilles sur une table. Une horloge est visible au mur | Répartissez les tâches et vérifiez quelle partie se fait en premier. | — |
 | `ss-po-stress-08` · A2 | Prévoir une pause pendant les préparatifs | Deux personnes sont devant une table d’organisation avec plusieurs cartons non étiquetés | Expliquez pourquoi une pause aiderait le personnage et fixez à quel moment la faire. | — |
 | `ss-po-stress-09` · A2 | Dire ce qui s’est mieux passé la seconde fois | Une personne range ses fiches après une répétition devant une amie | Comparez deux essais, nommez une difficulté et choisissez un point à retravailler. | — |
 | `ss-po-stress-10` · A2 | Chercher une solution quand le lieu change | Deux élèves découvrent une salle neuve et discutent près de l’entrée | Décrivez le changement qui inquiète le personnage et proposez de visiter la salle avant l’activité. | — |
+
+**Images prêtes.** Dix sujets, 10 images dans l’ordre du cahier. [Registre des médias, provenance et descriptions](po-illustree-stress-medias.json)
+
+| Sujet | Images |
+| --- | --- |
+| Répéter avant un exposé · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-01.webp) |
+| Demander l’ordre de passage · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-02.webp) |
+| Se préparer à un entretien · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-03.webp) |
+| Clarifier ce qu’il faut apporter · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-04.webp) |
+| Parler d’un contrôle à venir · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-05.webp) |
+| Faire une demande avant de parler au groupe · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-06.webp) |
+| Se mettre d’accord sur le travail en binôme · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-07.webp) |
+| Prévoir une pause pendant les préparatifs · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-08.webp) |
+| Dire ce qui s’est mieux passé la seconde fois · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-09.webp) |
+| Chercher une solution quand le lieu change · A2 | [1](../../public/lib/images/sante/po/a2/ss-po-stress-10.webp) |

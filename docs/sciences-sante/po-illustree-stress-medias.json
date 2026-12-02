@@ -1,0 +1,190 @@
+{
+  "lot": "stress",
+  "date": "2026-12-02",
+  "referencesDeStyle": [
+    "/lib/images/tcf/po/a2/pharmacie-ordonnance.webp",
+    "/lib/images/tcf/qcm-audit/co834-club-musique-dessine.webp"
+  ],
+  "sujets": [
+    {
+      "id": "ss-po-stress-01",
+      "niveau": "A2",
+      "titre": "Répéter avant un exposé",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-01.webp",
+          "alt": "Une élève garde ses fiches à la main devant deux pupitres. Son camarade est assis en face.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "080b6f7494bd43a7887428034710fac3e293fb4c5580f3a9209233ae72fa86e0"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-02",
+      "niveau": "A2",
+      "titre": "Demander l’ordre de passage",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-02.webp",
+          "alt": "Un enseignant tient des fiches de présentation et une personne avec un carnet s’approche.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "5b5dfe9ba8ffdf2bd5fc5a5d9a934c9548351cf8bf8b6a184cd34f687f818785"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-03",
+      "niveau": "A2",
+      "titre": "Se préparer à un entretien",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-03.webp",
+          "alt": "Deux adultes font un entretien blanc dans une petite salle avec une chaise libre et un dossier.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9a09db5a32549afc276ed9d331ddc124e8d576077bf3afd0cb0ab751fb9c09f3"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-04",
+      "niveau": "A2",
+      "titre": "Clarifier ce qu’il faut apporter",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-04.webp",
+          "alt": "Avant un atelier, une personne tient un sac ouvert près d’un tableau sans texte. L’animateur montre plusieurs objets.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "9164d5fdd120d75d626169729f52e8619ceb6412f2519747983203a40ed70f49"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-05",
+      "niveau": "A2",
+      "titre": "Parler d’un contrôle à venir",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-05.webp",
+          "alt": "Deux élèves regardent un agenda sur une table de bibliothèque.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "a7448d77d0ed04a44957fe3998e25e8f8b62debceddd86417cb3085257a753eb"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-06",
+      "niveau": "A2",
+      "titre": "Faire une demande avant de parler au groupe",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-06.webp",
+          "alt": "Une personne garde quelques cartes près du pupitre pendant que l’enseignante l’écoute.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "d47bc5aaeb9d1c4c8dd3db9e21910ac5d2dfaf54cbd87ddf03f9e5a9e3e9298a"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-07",
+      "niveau": "A2",
+      "titre": "Se mettre d’accord sur le travail en binôme",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-07.webp",
+          "alt": "Deux collègues étalent des feuilles sur une table. Une horloge est visible au mur.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "1feffaea6ab93ff5d8d032e5364a8c47f3a3d9184c6dc8e4677b9e6e7ddae5db"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-08",
+      "niveau": "A2",
+      "titre": "Prévoir une pause pendant les préparatifs",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-08.webp",
+          "alt": "Deux personnes sont devant une table d’organisation avec plusieurs cartons non étiquetés.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "c7ba17b38af51f37854fee08fdc2da65bcdea9b74added6f0871317692e6e4a4"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-09",
+      "niveau": "A2",
+      "titre": "Dire ce qui s’est mieux passé la seconde fois",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-09.webp",
+          "alt": "Une personne range ses fiches après une répétition devant une amie.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e8e73efd2c8a05d03c9ce7cdc9b20dac726dee232e331b8f92d757d9926cec4f"
+        }
+      ]
+    },
+    {
+      "id": "ss-po-stress-10",
+      "niveau": "A2",
+      "titre": "Chercher une solution quand le lieu change",
+      "source": {
+        "type": "generation"
+      },
+      "images": [
+        {
+          "ordre": 1,
+          "src": "/lib/images/sante/po/a2/ss-po-stress-10.webp",
+          "alt": "Deux élèves découvrent une salle neuve et discutent près de l’entrée.",
+          "largeur": 1200,
+          "hauteur": 900,
+          "sha256": "e54e238e938913fd50f0f6e4aa05cf4e50ed0fb027f000e778169b0b6fa15c78"
+        }
+      ]
+    }
+  ]
+}
