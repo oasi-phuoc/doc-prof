@@ -54,6 +54,7 @@ export type StagedFiche = {
   name: string
   recipe: FicheRecipe
   notice?: string
+  activity?: { pageIndex: number; blockIndex: number }
 }
 
 const HISTORY_KEY = 'clairfleFiche'
@@ -188,7 +189,15 @@ export function parseStagedFiche(value: unknown): StagedFiche | null {
   if (user ? value.sessionOwner !== user.id : typeof value.sessionOwner === 'string') return null
   const recipe = parseFicheRecipe(value.recipe)
   if (!recipe) return null
-  return { id: value.id, name: value.name, recipe, notice: typeof value.notice === 'string' ? value.notice : undefined }
+  const activity = value.activity
+  const pageIndex = isRecord(activity) ? activity.pageIndex : undefined
+  const blockIndex = isRecord(activity) ? activity.blockIndex : undefined
+  const page = typeof pageIndex === 'number' && Number.isInteger(pageIndex) ? recipe.pages[pageIndex] : undefined
+  const position = page && typeof pageIndex === 'number' && typeof blockIndex === 'number' &&
+    Number.isInteger(blockIndex) && blockIndex >= 0 && blockIndex <= (page.extraBlocks?.length ?? 0)
+    ? { pageIndex, blockIndex } : undefined
+  return { id: value.id, name: value.name, recipe, notice: typeof value.notice === 'string' ? value.notice : undefined,
+    ...(position && { activity: position }) }
 }
 
 export function buildFicheRecipe(input: {

@@ -101,10 +101,12 @@ import {
   pageAsConfig,
   pageBlocks,
   replacePageBlock,
+  setPageBlock,
 } from '@/math/page-model'
 import { createRng, randomSeed } from '@/math/rng'
 import type {
   CoordShape,
+  ExerciseBlock,
   MathItem,
   PageConfig,
   PhraseVerbGroup,
@@ -129,7 +131,8 @@ export function GeneratorPage({
   }])
   const initialDomain = openedFiche?.recipe.pages[0]?.domain ?? initial.domain
   const [sheetIndex, setSheetIndex] = useState(0)
-  const [blockIndex, setBlockIndex] = useState(0)
+  const [blockIndex, setBlockIndex] = useState(() => openedFiche?.activity?.blockIndex ?? 0)
+  const openingActivity = useRef(openedFiche?.activity)
   const [editableHalf, setEditableHalf] = useState<'left' | 'right'>('left')
   const [mode, setMode] = useState<PreviewMode>('student')
   const [institutional, setInstitutional] = useState<InstitutionalHeader>(() =>
@@ -294,6 +297,14 @@ export function GeneratorPage({
       setFooterPanelOpen(false)
     },
   })
+  useLayoutEffect(() => {
+    const target = openingActivity.current
+    if (!target) return
+    const index = worksheets.findIndex((sheet, index) => (sheet.configIndex ?? index) === target.pageIndex)
+    if (index < 0) return
+    openingActivity.current = undefined
+    setSheetIndex(index)
+  }, [worksheets])
   const safeSheetIndex = Math.min(sheetIndex, Math.max(0, worksheets.length - 1))
   const activeSheet = worksheets[safeSheetIndex] ?? worksheets[0]
   const pageIndex = activeSheet?.configIndex ?? Math.min(sheetIndex, Math.max(0, pages.length - 1))
@@ -757,7 +768,7 @@ export function GeneratorPage({
     await libreDraft.finishSave(next, revision)
   }
 
-  async function copyAssessment() {
+  async function copyAssessment(activityPatch?: Partial<ExerciseBlock>) {
     if (!assessment || assessment.custom || !libreMode || copyingAssessment.current || !confirmAppliedOutput('copier')) return
     copyingAssessment.current = true
     try {
@@ -766,9 +777,14 @@ export function GeneratorPage({
       await libreDraft.flush()
       if (!readStagedFiche()) rememberFicheOnHistory({ id: null, name, recipe: original })
       const markCopy = mathAssessment ? markMathAssessmentCopy : markFrenchAssessmentCopy
-      const recipe = { ...original, pages: markCopy(original.pages),
+      const copiedPages = markCopy(original.pages)
+      if (activityPatch && copiedPages[pageIndex]) {
+        copiedPages[pageIndex] = setPageBlock(copiedPages[pageIndex]!, safeBlockIndex, activityPatch)
+      }
+      const recipe = { ...original, pages: copiedPages,
         libreSnapshot: original.libreSnapshot ? markCopy(original.libreSnapshot) : null }
-      stageFicheNavigation({ id: null, name: `${name.slice(0, 56).trimEnd()} — copie personnalisée`, recipe })
+      stageFicheNavigation({ id: null, name: `${name.slice(0, 56).trimEnd()} — copie personnalisée`, recipe,
+        ...(activityPatch && { activity: { pageIndex, blockIndex: safeBlockIndex } }) })
       window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }))
     } catch (error) {
       copyingAssessment.current = false
@@ -830,7 +846,8 @@ export function GeneratorPage({
   const settingsPanelProps = {
     mathAssessment: mathAssessment ? (mathAssessment.custom ? 'custom' : 'standard') as 'custom' | 'standard' : null,
     frenchAssessment: frenchAssessmentStatus,
-    onCopyAssessment: assessment && !assessment.custom && libreMode ? copyAssessment : undefined,
+    onCopyAssessment: assessment && !assessment.custom && libreMode ? () => copyAssessment() : undefined,
+    onChooseAssessmentActivity: frenchAssessmentStatus === 'standard' && libreMode ? copyAssessment : undefined,
     liveCoordQuestions: libreMode && activeProfile === 'questions-de-reperage',
     supportsBlockSpacing: libreMode && (arithmetic || isFigureMeasureProfile(activeProfile)) && !isA5DoubleFormat(sheetFormat),
     spacingPreferenceKey: spacingKey,

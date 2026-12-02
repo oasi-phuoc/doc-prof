@@ -21,6 +21,7 @@ import { grammarEligibleCount } from '@/grammaire/curriculum/generate'
 import { grammarCoThemeForType } from '@/grammaire/exercises/co-themes'
 import { defaultGrammarCoLevel, grammarCoEntries, hasGrammarCoTheme } from '@/grammaire/exercises/co-bank'
 import { grammarSkillGroupForType, grammarSkillSupports, grammarTypeForMenu } from '@/grammaire/exercises/skill-banks'
+import { grammarScenarioFor, grammarScenarios } from '@/grammaire/exercises/parcours'
 import { isNegativePhraseTheme, isPhraseThemeId } from '@/francais/phrase-themes'
 import { phraseSelection } from '@/francais/phrase-options'
 import { ACCESS_DOMAIN_OPTIONS, ACTIVE_DOMAIN_OPTIONS } from '@/access'
@@ -45,6 +46,7 @@ import {
 import { QUAD_SHAPE_LABELS } from '@/math/mesures'
 import { TcfCoAudioSlotsPicker, tcfCoAudioSlotCount } from '@/tcf/co-audio-slots'
 import { TcfBankPicker } from '@/tcf/TcfExerciseEditor'
+import { TcfActivityPicker } from '@/tcf/TcfActivityPicker'
 import { TCF_B1_DOMAIN, tcfMenuLabel, tcfSlotShownInMenu } from '@/tcf/catalog'
 import { TcfTaggedExercisePicker, tcfTaggedSlotKind } from '@/tcf/tagged-picker'
 import { tpfPlacementTask } from '@/tcf/tpf-placement'
@@ -85,6 +87,7 @@ export type DomainThemeTypeFieldsProps = {
   isTpmLike: boolean
   mathAssessment?: 'standard' | 'custom' | null
   frenchAssessment?: 'standard' | 'custom' | null
+  onChooseAssessmentActivity?: (patch: Partial<ExerciseBlock>) => void
   activePage: PageConfig
   changeDomain: (next: Domain, diploma?: LogistiqueDiploma) => void
   allowedDomains: Domain[]
@@ -138,6 +141,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     isTpmLike,
     mathAssessment,
     frenchAssessment,
+    onChooseAssessmentActivity,
     activePage,
     changeDomain,
     allowedDomains,
@@ -181,12 +185,17 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
     ? typeChoices.filter((type) => santeActivityLevel(type.id) === santeLevel)
     : typeChoices
   const showTcfBank = isTcf && (!frenchAssessment || (libreMode && frenchAssessment === 'custom'))
-  const shownTcf = showTcfBank && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
+  const shownTcf = isTcf && libreMode ? tcfExerciseOnConfig(worksheets, pageIndex, safeBlockIndex) ?? activeBlock.tcfExercise : undefined
   function changeTcfSource(patch: Partial<ExerciseBlock>) {
+    const next = libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
+      tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch
+    if (onChooseAssessmentActivity) {
+      onChooseAssessmentActivity(next)
+      return
+    }
     if (libreMode && activeBlock.tcfExercise && !hasTcfLockedQuestions(activeBlock.tcfExercise) &&
         !window.confirm('Remplacer le support et les modifications de cet exercice ?')) return
-    updatePage(libreMode ? { ...patch, tcfFormModes: undefined, tcfPageBreakAfter: undefined,
-      tcfQuestionPageBreakBefore: undefined, tcfQuestionPoints: undefined } : patch)
+    updatePage(next)
   }
   const editableAssociation = shownTcf?.type_exercice === 'association_images' && shownTcf.support.audios?.length ? shownTcf : undefined
   const replaceableTracks = isGroupedTcfAudio(shownTcf) ? shownTcf.support.audios : editableAssociation?.support.audios
@@ -238,6 +247,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
   }
   const grammarCoTheme = grammarCoThemeForType(activeBlock.exerciseType)
   const grammarSkill = isGrammaireDomain ? grammarSkillGroupForType(activeBlock.topic, activeBlock.exerciseType) : undefined
+  const grammarScenario = libreMode && isGrammaireDomain ? grammarScenarioFor(activeBlock.exerciseType) : undefined
   const grammarCoBank = grammarSkill?.skill === 'CO' ? grammarSkillSupports(grammarSkill) : []
   const schoolAudios = vieScolaireAudiosForType(activeBlock.exerciseType)
   const fixedListening = isSocieteCoType(activeBlock.exerciseType) || schoolAudios.length > 0
@@ -321,6 +331,20 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                     </option>
                   ),
                 )}
+              </SelectBox>}
+              {isTcf && libreMode && (showTcfBank || onChooseAssessmentActivity) && <TcfActivityPicker
+                typeId={activeBlock.exerciseType} niveau={tcfNiveau} sameLevel={activePage.domain === TCF_B1_DOMAIN}
+                placement={Boolean(placementTask)} bankId={activeBlock.tcfBankId}
+                firstAudio={activeBlock.tcfAudioSlots?.[0]} exercise={shownTcf}
+                onChange={(patch) => changeTcfSource({ ...clearLibreContentFreeze(), tcfScenario: undefined, ...patch })}
+              />}
+              {libreMode && grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock}
+                label="Activité" onChange={updatePage} />}
+              {grammarScenario && <SelectBox label="Activité" value={grammarScenario.type.id} onChange={(id) => {
+                const next = grammarScenarioFor(id)
+                if (next && canChangeGrammarSupport(activeBlock)) updatePage(applyType(next.type, activeBlock))
+              }}>
+                {grammarScenarios.map(({ type }) => <option key={type.id} value={type.id}>{type.label}</option>)}
               </SelectBox>}
               {dedicatedEvaluation && <SelectBox label="Diplôme" value={logisticsType?.diploma ?? 'AFP'}
                 onChange={(value) => changeDomain(LOGISTIQUE_EVALUATION_DOMAIN, value as LogistiqueDiploma)}>
@@ -604,7 +628,7 @@ export function DomainThemeTypeFields(p: DomainThemeTypeFieldsProps) {
                 </SelectBox>
               )}
               {isGrammaireDomain ? <GrammarLevelControl block={activeBlock} readingQuestionCount={readingQuestionCount} onChange={updatePage}/> : null}
-              {grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
+              {!libreMode && grammarSkill && <GrammarSupportPicker group={grammarSkill} block={activeBlock} onChange={updatePage} />}
               {selectedSchoolAudio && schoolAudios.length > 1 ? (
                 <SelectBox label="Audio" value={selectedSchoolAudio.id}
                   onChange={(grammarCoAudioId) => updatePage({

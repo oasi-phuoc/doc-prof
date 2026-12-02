@@ -48,6 +48,7 @@ export type SettingsPanelProps = {
   mathAssessment: 'standard' | 'custom' | null
   frenchAssessment: 'standard' | 'custom' | null
   onCopyAssessment?: () => void
+  onChooseAssessmentActivity?: (patch: Partial<ExerciseBlock>) => void
   addPage: () => void
   addExerciseOnPage: () => void
   removePage: (configIdx: number) => void
@@ -193,7 +194,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
         Créer une copie personnalisée
       </button>}
       {p.onCopyAssessment && p.frenchAssessment === 'standard' && <small className="muted">
-        Créez une copie pour choisir les supports et les questions du test.
+        Choisir une autre activité ouvre une copie personnalisée.
       </small>}
       <PageStructureTabs
         worksheets={p.worksheets}
@@ -230,6 +231,7 @@ function ActivitySettings(p: SettingsPanelProps & { presentation?: ReactNode }) 
           isTpmLike={p.isTpmLike}
           mathAssessment={p.mathAssessment}
           frenchAssessment={p.frenchAssessment}
+          onChooseAssessmentActivity={p.onChooseAssessmentActivity}
           activePage={p.activePage}
           changeDomain={p.changeDomain}
           allowedDomains={p.allowedDomains}

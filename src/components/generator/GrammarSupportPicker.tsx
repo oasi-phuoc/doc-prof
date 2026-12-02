@@ -50,13 +50,15 @@ export function grammarSupportChange(block: ExerciseBlock, source: GrammarSuppor
 
 export function canChangeGrammarSupport(block: ExerciseBlock): boolean {
   // The shared page updater checks locks when the support is replaced.
-  return hasLockedItems(block) || !(block.libreItems?.length || block.a5RightLibre || block.grammarSnapshot?.editedInLibre || block.tcfExercise) ||
+  return hasLockedItems(block) || !(block.libreItems?.length || block.a5RightLibre || block.grammarSnapshot?.editedInLibre ||
+    block.tcfExercise || Object.keys(block.grammarScenarioExercises ?? {}).length) ||
     window.confirm('Changer de support remplacera les modifications manuelles de cet exercice. Continuer ?')
 }
 
-export function GrammarSupportPicker({ group, block, onChange }: {
+export function GrammarSupportPicker({ group, block, label = labels[group.skill], onChange }: {
   group: GrammarSkillGroup
   block: ExerciseBlock
+  label?: string
   onChange: (patch: Partial<ExerciseBlock>) => void
 }) {
   const options = grammarSkillSupports(group)
@@ -78,7 +80,7 @@ export function GrammarSupportPicker({ group, block, onChange }: {
     }
   }
   return <div className="select-shell">
-    <span id={labelId}>{labels[group.skill]}</span>
+    <span id={labelId}>{label}</span>
     <div className="select-box">
       <select className="select-control" aria-labelledby={labelId} value={current ?? ''} onChange={event => chooseSupport(event.currentTarget.value)}>
         {group.skill !== 'CO' && <option value="">{block.grammarSnapshot?.editedInLibre && !current ? 'Sélection de la fiche' : 'Tirage automatique'}</option>}
