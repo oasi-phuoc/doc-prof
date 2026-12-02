@@ -1,4 +1,7 @@
 .layout-sante-practice .item-content { min-width: 0; width: 100%; }
+.a4-frame.is-continuous { aspect-ratio: auto; height: var(--a4-flow-height); }
+.a4-frame.is-continuous > .worksheet-sheet { height: auto !important; max-height: none !important; overflow: visible !important; }
+.a4-frame.is-continuous .a5-half { height: auto; overflow: visible; }
 .layout-sante-practice p { margin: 0 0 4px; }
 .sante-match { display: grid; row-gap: var(--question-gap, 0px); }
 .sante-match.has-images { row-gap: var(--question-gap, 25px); }
@@ -27,12 +30,12 @@
   text-align: center; background: color-mix(in srgb, var(--purple) 12%, white);
   print-color-adjust: exact; -webkit-print-color-adjust: exact;
 }
-.sante-classification-table td { height: 22px; }
-.sante-gender .sante-classification-table tr + tr td { padding-top: calc(3px + var(--question-gap, 0px)); }
-.sante-number-table .answer-line-field { display: block; width: 100%; }
-.sante-classification-table.sante-number-table td {
-  padding-block: calc(3px + var(--question-gap, 25px) / 2); vertical-align: middle;
+.sante-classification-table td {
+  height: 22px; padding-block: calc(3px + var(--question-gap, 25px) / 2); vertical-align: middle;
 }
+.sante-number-table { table-layout: auto; }
+.sante-number-table :is(td, th):first-child { width: 1%; white-space: nowrap; }
+.sante-number-table .answer-line-field { display: block; width: 100%; }
 .sante-reading-picture { display: flex; justify-content: center; margin: 4px 0 10px; }
 .sante-reading-picture img { display: block; width: auto; max-width: 100%; max-height: 268px; object-fit: contain; }
 .sante-reading-table { width: 100%; table-layout: fixed; border-collapse: collapse; }
@@ -120,8 +123,7 @@
 .a5-half :is(.sante-match-left, .sante-match-right) { min-height: 25px; }
 .a5-half .sante-match-left img { height: 34px; width: 72px; }
 .a5-half .sante-classification-table :is(td, th) { height: 18px; padding: 1px 5px; line-height: 1.25; }
-.a5-half .sante-gender .sante-classification-table tr + tr td { padding-top: calc(1px + var(--question-gap, 0px)); }
-.a5-half .sante-classification-table.sante-number-table td { padding-block: calc(1px + var(--question-gap, 25px) / 2); }
+.a5-half .sante-classification-table td { padding-block: calc(1px + var(--question-gap, 25px) / 2); }
 .a5-half .sante-reading-picture img { max-height: 155px; }
 .a5-half .sante-reading-table td { padding-inline: 4px; }
 .a5-half .sante-reading-scene img { max-width: 88px; }

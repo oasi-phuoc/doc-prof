@@ -90,6 +90,7 @@ test('le domaine s’ouvre sur le premier thème et les douze cartes du corps ti
     assert.deepEqual(face.map(({ items }) => items[0].vocabEntries.length), [12, 5])
     assert.deepEqual(organs.map(({ items }) => items[0].vocabEntries.length), [10])
     assert([...face, ...organs].every(({ items }) => items[0].vocabCols === 3))
+    assert([...face, ...organs].every(({ items }) => items[0].vocabRows === 4))
   }
 })
 
@@ -229,6 +230,20 @@ test('la compréhension écrite propose 25 textes différents et garde les forme
     assert.equal(items.filter(({ tcf }) => tcf.kind === 'qcm').length, 7)
     for (const question of exercise.questions) {
       for (const choice of question.formes.qcm_image?.choix ?? []) await access(join('public', choice.image))
+    }
+  }
+})
+
+test('les activités d’anatomie gardent leurs questions dans le même aperçu', () => {
+  const base = { ...defaultPage('santé'), count: 10, questionGapPx: 32 }
+  for (const [topic, level] of [['corps', 'a1'], ['visage', 'a1'], ['organes', 'a2']]) {
+    for (const kind of ['genre', 'relier', 'singulier', 'definition']) {
+      const config = { ...base, topic: 'sante-' + topic, exerciseType: `sante-${topic}-${kind}-${level}` }
+      const [preview, ...rest] = buildWorksheets([config], 42, 1, { a5: true, santeContinuous: true })
+      assert.equal(rest.length, 0, config.exerciseType)
+      assert.equal(preview.santeContinuous, true, config.exerciseType)
+      assert.deepEqual(preview.items, buildPage(config, 42).items)
+      assert(buildWorksheets([config], 42, 1, { a5: true }).every(({ santeContinuous }) => !santeContinuous))
     }
   }
 })

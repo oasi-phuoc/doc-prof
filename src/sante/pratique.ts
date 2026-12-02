@@ -57,7 +57,7 @@ function vocabulary(terms: readonly AnatomyTerm[], cardsPerPage: number): MathIt
     }))
     cards.push({
       layout: 'vocab-table', vocabEntries, vocabCols: Math.min(3, vocabEntries.length),
-      vocabRows: Math.ceil(vocabEntries.length / 3), noPoints: true, answer: vocabEntries.map(({ label }) => label).join(' · '),
+      vocabRows: Math.ceil(cardsPerPage / 3), noPoints: true, answer: vocabEntries.map(({ label }) => label).join(' · '),
     })
   }
   return cards

@@ -66,6 +66,7 @@ export type ResultPanelProps = {
   previewFrameRef: RefObject<HTMLDivElement | null>
   seed: number
   previewWorksheets: WorksheetPage[]
+  printWorksheets: WorksheetPage[]
   sheetProps: {
     mode: PreviewMode
     institutional: InstitutionalHeader
@@ -85,6 +86,7 @@ export type ResultPanelProps = {
     hideChrome?: boolean
   }
   a5Pairs: A5WorksheetPair[] | null
+  printA5Pairs: A5WorksheetPair[] | null
   previewSheet: WorksheetPage | undefined
   safeSheetIndex: number
   pageExerciseBlocks: ExerciseBlock[]
@@ -143,7 +145,9 @@ export function ResultPanel({
   previewFrameRef,
   seed,
   previewWorksheets,
+  printWorksheets,
   a5Pairs,
+  printA5Pairs,
   sheetProps,
   chromeProps,
   previewSheet,
@@ -189,7 +193,7 @@ export function ResultPanel({
   const logisticsReferenceOnly = renderedSheets.length > 0 && renderedSheets.every((sheet) =>
     isLogistiqueDomain(sheet.domain) && sheet.blocks.every((block) => isLogistiqueReferenceType(block.exerciseType)),
   )
-  const physicalPageCount = a5Pairs?.length ?? previewWorksheets.length
+  const physicalPageCount = printA5Pairs?.length ?? printWorksheets.length
   const acmOnly = previewWorksheets.length > 0 && previewWorksheets.every((sheet) => sheet.domain === 'acm')
   const answersBaseCount = isCalliDomain || isJeuxDomain || logisticsReferenceOnly || acmOnly ? 0 : physicalPageCount
   /** Corrigé PO : une page pour l’interaction, après la dernière feuille. */
@@ -294,8 +298,8 @@ export function ResultPanel({
   function renderPrintSheets(withCorrections: boolean, style?: CSSProperties) {
     return (
       <div className="sheet-stage print-only-sheets" style={style} aria-hidden>
-        {a5Pairs
-          ? a5Pairs.map(({ left, right }, index) => (
+        {printA5Pairs
+          ? printA5Pairs.map(({ left, right }, index) => (
               <DualA5Sheet
                 key={`print-student-a5-${seed}-${index}`}
                 leftPage={left}
@@ -307,21 +311,21 @@ export function ResultPanel({
                 mode="student"
               />
             ))
-          : previewWorksheets.map((page, index) => (
+          : printWorksheets.map((page, index) => (
               <WorksheetSheet
                 key={`print-student-${page.exerciseType}-${seed}-${index}`}
                 page={page}
                 pageNumber={index + 1}
                 sheetIndex={index + 1}
-                total={previewWorksheets.length}
+                total={printWorksheets.length}
                 {...chromeProps}
                 mode="student"
               />
             ))}
         {withCorrections ? (
           <>
-            {a5Pairs
-              ? a5Pairs.map(({ left, right }, index) => (
+            {printA5Pairs
+              ? printA5Pairs.map(({ left, right }, index) => (
                   <DualA5Sheet
                     key={`print-answers-a5-${seed}-${index}`}
                     leftPage={left}
@@ -333,13 +337,13 @@ export function ResultPanel({
                     mode="answers"
                   />
                 ))
-              : previewWorksheets.map((page, index) => (
+              : printWorksheets.map((page, index) => (
                 <Fragment key={`print-answers-${page.exerciseType}-${seed}-${index}`}>
                   <WorksheetSheet
                     page={page}
                     pageNumber={index + 1}
-                    sheetIndex={previewWorksheets.length + index + 1}
-                    total={previewWorksheets.length}
+                    sheetIndex={printWorksheets.length + index + 1}
+                    total={printWorksheets.length}
                     {...chromeProps}
                     mode="answers"
                   />
@@ -571,13 +575,14 @@ export function ResultPanel({
                       const domain = (left ?? right)?.domain
                       return (
                         <A4Frame key={`a5-${activeConfig}-${seed}-${index}`}
-                          ref={stackIndex === 0 ? previewFrameRef : undefined} className="is-landscape">
+                          ref={stackIndex === 0 ? previewFrameRef : undefined}
+                          className={left?.santeContinuous || right?.santeContinuous ? 'is-landscape is-continuous' : 'is-landscape'}>
                           <DualA5Sheet
                             leftPage={left}
                             rightPage={right}
                             pageNumber={index + 1}
                             sheetIndex={index + 1}
-                            total={physicalPageCount}
+                            total={a5Pairs?.length ?? physicalPageCount}
                             settingsTarget={settingsTarget}
                             settingsBlockIndex={settingsBlockIndex}
                             interactiveDraftGrids={pageExerciseBlocks.some((block) => isProblemExercise(block.exerciseType))}
@@ -606,7 +611,7 @@ export function ResultPanel({
                         <A4Frame
                           key={`page-stack-${sheet.exerciseType}-${seed}-${index}`}
                           ref={(showCardStack ? index === activePreviewIndex : stackIdx === 0) ? previewFrameRef : undefined}
-                          className={sheet.cePosterLandscape ? 'is-landscape' : undefined}
+                          className={sheet.santeContinuous ? 'is-continuous' : sheet.cePosterLandscape ? 'is-landscape' : undefined}
                         >
                           {renderEditableSheet(sheet, index)}
                         </A4Frame>
@@ -614,7 +619,7 @@ export function ResultPanel({
                     ) : (
                       <A4Frame
                         ref={previewFrameRef}
-                        className={previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
+                        className={previewSheet?.santeContinuous ? 'is-continuous' : previewSheet?.cePosterLandscape ? 'is-landscape' : undefined}
                         key={`${previewSheet?.exerciseType}-${seed}-${safeSheetIndex}-${pageExerciseBlocks.length}`}
                       >
                         {previewSheet ? renderEditableSheet(previewSheet, safeSheetIndex) : null}

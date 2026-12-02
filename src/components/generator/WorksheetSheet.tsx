@@ -244,10 +244,12 @@ export function WorksheetSheet({
   coordEdit,
 }: WorksheetSheetProps) {
   const isJeuxSheet = page.domain === 'jeux'
+  const anatomyVocabulary = page.domain === 'santé' && page.items.some(({ layout }) => layout === 'vocab-table')
   const realMapPart = page.blocks[0]?.realMapPart
   /** Les mini-fiches A5 ont leur en-tête. La page de questions d’un plan reprend son titre. */
   const showHeader =
-    !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' && (Boolean(asHalf) || forceHeader || pageNumber === 1)
+    !hideChrome && !isJeuxSheet && !page.cePosterSheet && realMapPart !== 'questions' &&
+    (Boolean(asHalf) || forceHeader || pageNumber === 1 || anatomyVocabulary)
   const showFooter = !hideChrome && !isJeuxSheet
   const hasMathTheory = page.items.some((item) => item.mathTheory)
   const compactMathTheoryHeader = Boolean(asHalf) && hasMathTheory

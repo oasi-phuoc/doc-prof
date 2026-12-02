@@ -30,6 +30,11 @@ function syncA4Scale(frame: HTMLElement) {
     sheet?.offsetWidth || (landscape ? A4_LANDSCAPE_WIDTH_PX : A4_PORTRAIT_WIDTH_PX)
   if (layoutW <= 0) return
   const next = width / layoutW
+  if (sheet && frame.classList.contains('is-continuous')) {
+    frame.style.setProperty('--a4-flow-height', `${sheet.offsetHeight * next}px`)
+  } else {
+    frame.style.removeProperty('--a4-flow-height')
+  }
   const prev = Number(frame.style.getPropertyValue('--a4-scale'))
   if (Number.isFinite(prev) && Math.abs(prev - next) < 0.0005) return
   frame.style.setProperty('--a4-scale', String(next))
@@ -65,7 +70,7 @@ export const A4Frame = forwardRef<HTMLDivElement, A4FrameProps>(function A4Frame
       observeSheet()
       run()
     })
-    mo.observe(frame, { childList: true })
+    mo.observe(frame, { childList: true, attributes: true, attributeFilter: ['class'] })
 
     return () => {
       ro.disconnect()

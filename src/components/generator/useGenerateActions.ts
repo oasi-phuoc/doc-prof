@@ -163,7 +163,7 @@ export function useGenerateActions({
         current.map((p, i) => (i !== pageIndex ? p : cleared)),
         seed,
         undefined,
-        { evaluation: evalMode },
+        { evaluation: evalMode, santeContinuous: true },
       )
       const builtBlock = blockItemsForConfig(builtSheets, pageIndex, safeBlockIndex)
       if (!builtBlock || builtBlock.items.length === 0) {

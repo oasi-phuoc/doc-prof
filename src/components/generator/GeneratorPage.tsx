@@ -243,7 +243,8 @@ export function GeneratorPage({
     fontScale: fontSizes.default / DEFAULT_BASE_FONT_SIZE,
     evaluation: evalMode,
   }), [sheetFormat, hideChrome, fontSizes.default, evalMode])
-  const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, logisticsLayout), [pages, seed, pointsPerQuestion, logisticsLayout])
+  const previewLayout = useMemo(() => ({ ...logisticsLayout, santeContinuous: true }), [logisticsLayout])
+  const worksheets = useMemo(() => buildWorksheets(pages, seed, pointsPerQuestion, previewLayout), [pages, seed, pointsPerQuestion, previewLayout])
   const logistiqueItemsOnSheet = useMemo(() =>
     worksheets[0] && isLogistiqueDomain(worksheets[0].domain) ? worksheets.flatMap((sheet) => sheet.items) : undefined,
   [worksheets])
@@ -365,8 +366,8 @@ export function GeneratorPage({
     })
   }, [libreMode, activeBlock.coordLibre, activeProfile, libreSnapshot, pages, sheetFormat])
   const previewWorksheets = useMemo(
-    () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, logisticsLayout) : worksheets),
-    [previewSource, seed, worksheets, pointsPerQuestion, logisticsLayout],
+    () => (previewSource ? buildWorksheets(previewSource, seed, pointsPerQuestion, previewLayout) : worksheets),
+    [previewSource, seed, worksheets, pointsPerQuestion, previewLayout],
   )
   const a5SourcePages = previewSource ?? pages
   const a5LeftWorksheets = useMemo(() => {
@@ -375,21 +376,30 @@ export function GeneratorPage({
       a5SourcePages.map((page) => pageForA5Half(page, 'left')),
       seed,
       pointsPerQuestion,
-      logisticsLayout,
+      previewLayout,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, previewLayout])
   const a5RightWorksheets = useMemo(() => {
     if (!isA5DoubleFormat(sheetFormat)) return null
     return buildWorksheets(
       a5SourcePages.map((page) => pageForA5Half(page, 'right')),
       seed,
       pointsPerQuestion,
-      logisticsLayout,
+      previewLayout,
     )
-  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
+  }, [sheetFormat, a5SourcePages, seed, pointsPerQuestion, previewLayout])
   const previewSheet = previewWorksheets[Math.min(safeSheetIndex, previewWorksheets.length - 1)]
   const a5Pairs = useMemo(() => a5LeftWorksheets && a5RightWorksheets
     ? pairA5Worksheets(a5LeftWorksheets, a5RightWorksheets) : null, [a5LeftWorksheets, a5RightWorksheets])
+  const continuous = previewWorksheets.some(({ santeContinuous }) => santeContinuous)
+  const printWorksheets = useMemo(() => continuous && !a5Pairs
+    ? buildWorksheets(a5SourcePages, seed, pointsPerQuestion, logisticsLayout) : previewWorksheets,
+  [continuous, a5Pairs, a5SourcePages, seed, pointsPerQuestion, logisticsLayout, previewWorksheets])
+  const printA5Pairs = useMemo(() => continuous && a5Pairs
+    ? pairA5Worksheets(
+      buildWorksheets(a5SourcePages.map((page) => pageForA5Half(page, 'left')), seed, pointsPerQuestion, logisticsLayout),
+      buildWorksheets(a5SourcePages.map((page) => pageForA5Half(page, 'right')), seed, pointsPerQuestion, logisticsLayout),
+    ) : a5Pairs, [continuous, a5Pairs, a5SourcePages, seed, pointsPerQuestion, logisticsLayout])
   const halfSheets = editableHalf === 'left' ? a5LeftWorksheets : a5RightWorksheets
   const reservedActivityIds = useMemo(() => worksheetActivityIds(pages), [pages])
   const halfEditor = libreMode && usesIndependentHalves(activeProfile) && halfSheets ? {
@@ -988,6 +998,8 @@ export function GeneratorPage({
     seed,
     previewWorksheets,
     a5Pairs,
+    printWorksheets,
+    printA5Pairs,
     sheetProps,
     chromeProps,
     previewSheet,

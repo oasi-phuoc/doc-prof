@@ -709,7 +709,9 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
   return segments.filter(slice => slice.length > 0)
 }
 
-export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1, logisticsLayout?: LogistiquePageLayout): WorksheetPage[] {
+export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1,
+  logisticsLayout?: LogistiquePageLayout & { santeContinuous?: boolean },
+): WorksheetPage[] {
   let exerciseNo = 1
   const out: WorksheetPage[] = []
   const soutienSources = collectSoutienWords(pages, seed)

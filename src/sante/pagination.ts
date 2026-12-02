@@ -23,7 +23,7 @@ function withSantePageBreaks(block: WorksheetBlock): WorksheetBlock {
 }
 
 /** Une activité Santé garde son document et ses questions même si elle s’étend sur deux feuilles. */
-export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, fontScale = 1 } = {}): WorksheetPage[] {
+export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, fontScale = 1, santeContinuous = false } = {}): WorksheetPage[] {
   const pages = worksheet.blocks.flatMap((source, sourceBlockIndex) => {
     const activity = santeActivityForType(source.exerciseType)
     const practice = activity?.practice
@@ -33,9 +33,14 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
     const reading = bodyGame ? source.items.find(({ tcf }) => tcf?.kind === 'support')?.tcf : undefined
     const level = reading?.kind === 'support' && reading.exercise.niveau === 'A1-A2' ? 'A2' : activity?.level
     const drawing = practice?.kind === 'dessiner'
-    let block = withSantePageBreaks({ ...source, sourceBlockIndex, title: vocabulary && activity ? activity.label : source.title,
+    const base = { ...source, sourceBlockIndex, title: vocabulary && activity ? activity.label : source.title,
       ...(drawing ? { columns: 2 } : {}),
-    })
+    }
+    const title = topic && level ? `${topic.label} (${level})` : worksheet.title
+    if (santeContinuous && !vocabulary && ['corps', 'visage', 'organes'].some((id) => id === activity?.topic)) {
+      return [{ ...worksheet, blocks: [base], items: base.items, title, santeContinuous: true as const }]
+    }
+    let block = withSantePageBreaks(base)
     if (bodyGame && (a5 || (block.questionGapPx ?? 0) > 20 || fontScale > 1.1)) {
       const first = a5 ? 1 : 2
       const step = a5 ? 2 : 3
@@ -59,12 +64,30 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
       }
       block = { ...block, tcfQuestionPageBreakBefore: [...cuts] }
     }
-    const page = { ...worksheet, blocks: [block], items: block.items,
-      title: topic && level ? `${topic.label} (${level})` : worksheet.title,
-    }
+    const page = { ...worksheet, blocks: [block], items: block.items, title }
     if (audioQuestions.length) return splitTcfAudioQuestionPages(page, true) ?? [page]
     const first = block.items[0]
     const table = first?.santePractice
+    if (first && table?.kind === 'gender') {
+      const rowHeight = (a5 ? 34 : 38) * Math.max(1, fontScale) + (block.questionGapPx ?? 25)
+      const capacity = Math.max(1, Math.floor((a5 ? 365 : 570) / rowHeight))
+      const groups: (typeof table.entries[number])[][] = [[]]
+      let totals = { m: 0, f: 0 }
+      for (const entry of table.entries) {
+        if (totals[entry.gender] === capacity) {
+          groups.push([])
+          totals = { m: 0, f: 0 }
+        }
+        groups.at(-1)!.push(entry)
+        totals[entry.gender] += 1
+      }
+      if (groups.length > 1) return groups.map((entries) => {
+        const items = [{ ...first, answer: entries.map(({ label, gender }) => `${label} (${gender})`).join(' · '),
+          santePractice: { ...table, entries },
+        }]
+        return { ...page, items, blocks: [{ ...block, items }] }
+      })
+    }
     if (first && table?.kind === 'match' && table.left.some(({ image }) => image)) {
       const definitions = table.left.every(({ id }) => !id)
       const baseHeight = definitions ? (a5 ? 55 : 65) : (a5 ? 34 : 53)
@@ -136,6 +159,9 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
         })
       }
     }
+    if (vocabulary && block.items.length > 1) {
+      return block.items.map((item) => ({ ...page, items: [item], blocks: [{ ...block, items: [item] }] }))
+    }
     if (practice && block.items.length > 1) {
       const combined = block.items.some(({ santePractice }) =>
         santePractice?.kind === 'choice' && Boolean(santePractice.audio || santePractice.passage))
@@ -143,8 +169,7 @@ export function paginateSanteWorksheet(worksheet: WorksheetPage, { a5 = false, f
         santePractice?.kind === 'image-phrase' ||
         santePractice?.kind === 'line' && santePractice.image ||
         santePractice?.kind === 'choice' && santePractice.choices.some(({ image }) => image))
-      const capacity = practice.kind === 'vocabulaire' ? 1
-        : drawing ? 6 : combined ? (a5 ? 2 : 4) : illustrated ? (a5 ? 3 : 4) : (a5 ? 4 : 8)
+      const capacity = drawing ? 6 : combined ? (a5 ? 2 : 4) : illustrated ? (a5 ? 3 : 4) : (a5 ? 4 : 8)
       const size = drawing ? capacity : Math.max(1, Math.floor(capacity / Math.max(1, fontScale)))
       return Array.from({ length: Math.ceil(block.items.length / size) }, (_, index) => {
         const offset = index * size
