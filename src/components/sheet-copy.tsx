@@ -25,6 +25,7 @@ const EM_ITEM =
   /^\[\[em\]\](\d{1,3}[.)]|\(\d{1,3}\)|[•·]|[-–—])\[\[\/em\]\]\s*([\s\S]*)$/
 const PLAIN_NUM = /^(\d{1,3}[.)]|\(\d{1,3}\))\s+([\s\S]*)$/
 const PLAIN_BULLET = /^([•·]|[-–—])\s+([\s\S]*)$/
+const LITERACY_VERBS = /(?<!\p{L})(associez|cherchez|choisissez|classez|cochez|commence|complétez|comptez|contient|copiez|écoutez|écrivez|entend(?:ez)?|entourez|faites|formez|indiquez|lisez|mettez|nommez|observez|prononcez|regardez|reliez|remettez|répétez|répondez|séparez|soulignez|trouvez|utilisez|vient)(?!\p{L})/giu
 
 /** Ligne qui commence par une puce ou une numérotation (`1.` , `(2)`, `[[em]]3.[[/em]]`). */
 export function parseListLine(line: string): ListLine | null {
@@ -38,15 +39,17 @@ export function parseListLine(line: string): ListLine | null {
 }
 
 /** Marqueurs `[[em]]` et `[[bell]]` dans une consigne ou un texte. */
-function renderInline(text: string): ReactNode {
-  if (!text.includes('[[')) return text
+function renderInline(text: string, boldVerbs = false): ReactNode {
+  const plain = (value: string) => boldVerbs ? value.split(LITERACY_VERBS).map((part, index) =>
+    index % 2 ? <strong key={index}>{part}</strong> : part) : value
+  if (!text.includes('[[')) return plain(text)
   const parts: ReactNode[] = []
   const re = /\[\[em\]\]([\s\S]*?)\[\[\/em\]\]|\[\[b\]\]([\s\S]*?)\[\[\/b\]\]|\[\[c\]\]([\s\S]*?)\[\[\/c\]\]|\[\[bell\]\]/g
   let last = 0
   let match: RegExpExecArray | null
   let key = 0
   while ((match = re.exec(text)) !== null) {
-    if (match.index > last) parts.push(text.slice(last, match.index))
+    if (match.index > last) parts.push(<Fragment key={`text-${key++}`}>{plain(text.slice(last, match.index))}</Fragment>)
     if (match[0] === '[[bell]]') {
       parts.push(<InstructionBellIcon key={`bell-${key++}`} />)
     } else if (match[2] != null) {
@@ -62,7 +65,7 @@ function renderInline(text: string): ReactNode {
     }
     last = match.index + match[0].length
   }
-  if (last < text.length) parts.push(text.slice(last))
+  if (last < text.length) parts.push(<Fragment key={`text-${key++}`}>{plain(text.slice(last))}</Fragment>)
   return <>{parts}</>
 }
 
@@ -70,12 +73,12 @@ function renderInline(text: string): ReactNode {
  * Consigne ou texte : les lignes numérotées ou à puces deviennent une liste
  * à taquet (numéro à droite, texte aligné, retour à la ligne sous le texte).
  */
-export function renderSheetCopy(text: string): ReactNode {
+export function renderSheetCopy(text: string, boldVerbs = false): ReactNode {
   const determinant = 'Complétez avec les déterminants '
   if (text.startsWith(determinant) && !text.includes('[[')) {
     return (
       <>
-        {determinant}
+        {renderInline(determinant, boldVerbs)}
         <span className="det-choice">l’</span>, <span className="det-choice">le</span>,{' '}
         <span className="det-choice">la</span> ou <span className="det-choice">les</span>.
       </>
@@ -83,7 +86,7 @@ export function renderSheetCopy(text: string): ReactNode {
   }
   const lines = text.split('\n')
   const parsed = lines.map(parseListLine)
-  if (!parsed.some(Boolean)) return renderInline(text)
+  if (!parsed.some(Boolean)) return renderInline(text, boldVerbs)
 
   const out: ReactNode[] = []
   let i = 0
@@ -96,7 +99,7 @@ export function renderSheetCopy(text: string): ReactNode {
       if (chunk.trim()) {
         out.push(
           <span className="sheet-copy-line" key={`t-${key++}`}>
-            {renderInline(chunk)}
+            {renderInline(chunk, boldVerbs)}
           </span>,
         )
       }
@@ -112,7 +115,7 @@ export function renderSheetCopy(text: string): ReactNode {
         {items.map((item, j) => (
           <span className="sheet-num-li" key={j}>
             <span className={`sheet-num-marker${item.em ? ' det-choice' : ''}`}>{item.marker}</span>
-            <span className="sheet-num-text">{renderInline(item.rest)}</span>
+            <span className="sheet-num-text">{renderInline(item.rest, boldVerbs)}</span>
           </span>
         ))}
       </span>,

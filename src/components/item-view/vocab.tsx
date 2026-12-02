@@ -1,9 +1,8 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { useEffect, useState, type CSSProperties } from 'react'
-import QRCode from 'qrcode'
+import { type CSSProperties } from 'react'
+import { AudioQr } from './AudioQr'
 import type { MathItem, PreviewMode } from '@/math/types'
 import { displayVocabLabel } from '@/francais/display-vocab-label'
-import { soutienAudioAbsoluteUrl } from '@/francais/soutien/audio'
 import { syllableMatchOrder } from '@/francais/soutien/syllable-match'
 import { highlightThemeLetters } from './highlights'
 import { LogistiqueIllustratedPrompt } from './problems'
@@ -15,35 +14,6 @@ export function VocabTable({ item }: { item: MathItem }) {
   const cells = Array.from({ length: rows * cols }, (_, index) => entries[index] ?? null)
   const themeLetters = item.labels ?? []
   const highlight = themeLetters.length > 0
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => cells.map(() => ''))
-
-  const audioKey = cells.map((e) => e?.audioSrc ?? '').join('|')
-  useEffect(() => {
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 0,
-              width: 72,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey])
 
   return (
     <div
@@ -55,11 +25,7 @@ export function VocabTable({ item }: { item: MathItem }) {
         <div className="vocab-card" key={`card-${index}`}>
           <div className="vocab-card-top">
             <div className="vocab-card-qr">
-              {qrSrcs[index] ? (
-                <WorksheetImage editable={false} src={qrSrcs[index]} alt={entry?.label ? `Audio ${entry.label}` : ''} />
-              ) : (
-                <span className="vocab-card-qr-ph" aria-hidden />
-              )}
+              <AudioQr src={entry?.audioSrc} label={`Audio ${entry?.label ?? index + 1}`} placeholder="vocab-card-qr-ph" />
             </div>
           </div>
           <div className="vocab-card-image">
@@ -313,35 +279,6 @@ export function AudioMatchBlock({ item, mode }: { item: MathItem; mode: PreviewM
   const rows = item.audioMatchRows ?? []
   const graphemes = item.themeGraphemes ?? []
   const show = mode === 'answers'
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => rows.map(() => ''))
-
-  const audioKey = rows.map((r) => r.audioSrc ?? '').join('|')
-  useEffect(() => {
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 1,
-              width: 96,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey])
 
   return (
     <div className="audio-match-block" aria-label="Écouter et relier">
@@ -357,11 +294,7 @@ export function AudioMatchBlock({ item, mode }: { item: MathItem; mode: PreviewM
               <tr key={`am-${index}-${row.listenWord}`}>
                 <td className="audio-match-num">{index + 1}.</td>
                 <td className="audio-match-qr">
-                  {qrSrcs[index] ? (
-                    <WorksheetImage editable={false} src={qrSrcs[index]} alt={`Audio ${index + 1}`} />
-                  ) : (
-                    <span className="audio-match-qr-ph" aria-hidden />
-                  )}
+                  <AudioQr src={row.audioSrc} label={`Audio ${index + 1}`} placeholder="audio-match-qr-ph" />
                 </td>
                 <td className="audio-match-dot" aria-hidden>
                   ●

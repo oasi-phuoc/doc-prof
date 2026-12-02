@@ -210,7 +210,8 @@ export function usePageConfig({
       (count !== undefined || patch.columns !== undefined)) {
       const nextBlock = { ...activeBlock, ...patch, libreItems: undefined }
       const pageSeed = seed + pageIndex * 7919 + safeBlockIndex * 10007
-      const config = pageAsConfig(activeSheet, nextBlock)
+      const source = activeSheet.blocks.find((block, index) => (block.sourceBlockIndex ?? index) === safeBlockIndex)
+      const config = { ...pageAsConfig(activeSheet, nextBlock), ...source?.soutienSourceWords }
       function resizeGrid(previous: MathItem[], localSeed: number) {
         if (editorProfile === 'syllabes-a-relier' && previous[0]?.layout === 'vocab-match') {
           const existing = previous[0]
@@ -265,7 +266,20 @@ export function usePageConfig({
           }
           if (editorProfile === 'syllabes-audio') return keepRows(syllableRows, replaceSyllableRows)
           if (editorProfile === 'sons-a-compter') return keepRows(countSoundRows, replaceCountSoundRows)
-          if (editorProfile === 'determinants') return keepRows(determinantRows, replaceDeterminantRows)
+          if (editorProfile === 'determinants') {
+            const available = determinantRows(item)
+            const rows = determinantRows(retained).slice(0, available.length)
+            const key = (row: (typeof rows)[number]) => row.word && row.number ? `${row.word}:${row.number}` : row.sentence
+            const used = new Set(rows.map(key))
+            for (const row of available) {
+              if (rows.length >= available.length) break
+              const identity = key(row)
+              if (used.has(identity)) continue
+              used.add(identity)
+              rows.push(row)
+            }
+            return replaceDeterminantRows(retained, rows)
+          }
           if (editorProfile === 'lettres-dans-phrase') return keepRows(phraseScrambleRows, replacePhraseScrambleRows)
           return keepRows(gridCells, withGridCells)
         })

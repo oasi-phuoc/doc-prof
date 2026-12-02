@@ -1,8 +1,7 @@
 import { WorksheetImage } from '@/components/WorksheetImage'
-import { Fragment, useEffect, useState, type CSSProperties } from 'react'
-import QRCode from 'qrcode'
+import { Fragment, type CSSProperties } from 'react'
+import { AudioQr } from './AudioQr'
 import type { CountIconToken, MathItem, PreviewMode } from '@/math/types'
-import { soutienAudioAbsoluteUrl } from '@/francais/soutien/audio'
 import { highlightLessonPhonemes, highlightThemeLetters } from './highlights'
 
 export function ReadPhrasesBlock({ item }: { item: MathItem }) {
@@ -402,35 +401,6 @@ export function MarkLetterBlock({ item, mode }: { item: MathItem; mode: PreviewM
 
 export function SyllablePronounceBlock({ item }: { item: MathItem }) {
   const rows = item.syllablePronounceRows ?? []
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => rows.map(() => ''))
-  const audioKey = rows.map((r) => r.audioSrc ?? '').join('|')
-
-  useEffect(() => {
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 0,
-              width: 56,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey])
 
   const cols = Math.max(1, Math.min(2, item.letterGridCols ?? 1))
   return (
@@ -447,11 +417,7 @@ export function SyllablePronounceBlock({ item }: { item: MathItem }) {
         <div className="syllable-pronounce-row" key={`sp-${index}-${row.word}`}>
           <span className="syllable-pronounce-num">{row.index}.</span>
           <div className="syllable-pronounce-qr">
-            {qrSrcs[index] ? (
-              <WorksheetImage editable={false} src={qrSrcs[index]} alt="" />
-            ) : (
-              <span className="audio-order-qr-ph" aria-hidden />
-            )}
+            <AudioQr src={row.audioSrc} label={`Audio ${row.word}`} placeholder="audio-order-qr-ph" />
           </div>
           <div className="syllable-pronounce-cells">
             {row.parts.map((part, pIdx) => (
@@ -472,36 +438,6 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
   const graphemes = item.themeGraphemes ?? []
   const qrOnly = Boolean(item.syllableSoundQrOnly)
   const show = mode === 'answers'
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => rows.map(() => ''))
-  const audioKey = qrOnly ? rows.map((r) => r.audioSrc ?? '').join('|') : ''
-
-  useEffect(() => {
-    if (!qrOnly) return
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 0,
-              width: 72,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey, qrOnly])
 
   return (
     <div className="syllable-sound-block" aria-label="Syllabe du son">
@@ -521,11 +457,7 @@ export function SyllableSoundBlock({ item, mode }: { item: MathItem; mode: Previ
           <div className="syllable-sound-card" key={`ss-${index}-${row.word}`}>
             <div className="syllable-sound-image">
               {qrOnly ? (
-                qrSrcs[index] ? (
-                  <WorksheetImage editable={false} src={qrSrcs[index]} alt="" className="syllable-sound-qr-img" />
-                ) : (
-                  <span className="vocab-card-empty" aria-hidden />
-                )
+                <AudioQr src={row.audioSrc} label={`Audio ${index + 1}`} placeholder="vocab-card-empty" />
               ) : row.imageSrc ? (
                 <WorksheetImage src={row.imageSrc} alt="" />
               ) : (
@@ -583,36 +515,6 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
   const graphemes = item.themeGraphemes ?? []
   const cols = Math.max(1, item.letterGridCols ?? (withImages ? 5 : 3))
   const show = mode === 'answers'
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => audios.map(() => ''))
-  const audioKey = withAudio ? audios.join('|') : ''
-
-  useEffect(() => {
-    if (!withAudio) return
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 0,
-              width: 72,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [withAudio, audioKey])
 
   return (
     <div
@@ -672,11 +574,7 @@ export function ListenCheckBlock({ item, mode }: { item: MathItem; mode: Preview
             >
               {withAudio ? (
                 <span className="listen-check-qr">
-                  {qrSrcs[index] ? (
-                    <WorksheetImage editable={false} src={qrSrcs[index]} alt={`Audio ${index + 1}`} />
-                  ) : (
-                    <span className="listen-check-qr-ph" aria-hidden />
-                  )}
+                  <AudioQr src={audios[index]} label={`Audio ${index + 1}`} placeholder="listen-check-qr-ph" />
                 </span>
               ) : null}
               <span className="listen-check-num">{index + 1}.</span>
@@ -708,34 +606,6 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
   const show = mode === 'answers'
   const paint = (text: string) =>
     graphemes.length ? highlightThemeLetters(text, graphemes) : text
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => rows.map(() => ''))
-  const audioKey = rows.map((r) => r.audioSrc ?? '').join('|')
-  useEffect(() => {
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 0,
-              width: 72,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey])
   return (
     <div className="syllable-complete-block" aria-label="Compléter les mots">
       {item.prompt ? <p className="column-prompt">{item.prompt}</p> : null}
@@ -770,11 +640,7 @@ export function SyllableCompleteBlock({ item, mode }: { item: MathItem; mode: Pr
                 ) : null}
               </div>
               <div className="syllable-complete-qr">
-                {qrSrcs[index] ? (
-                  <WorksheetImage editable={false} src={qrSrcs[index]} alt={row.word ? `Audio ${row.word}` : ''} />
-                ) : (
-                  <span className="syllable-complete-qr-ph" aria-hidden />
-                )}
+                <AudioQr src={row.audioSrc} label={`Audio ${row.word}`} placeholder="syllable-complete-qr-ph" />
               </div>
             </div>
           )
@@ -791,35 +657,6 @@ export function AudioOrderBlock({ item, mode }: { item: MathItem; mode: PreviewM
   const clips = data?.clips ?? []
   const slots = data?.slots ?? []
   const modeKind = data?.mode ?? 'words'
-  const [qrSrcs, setQrSrcs] = useState<string[]>(() => clips.map(() => ''))
-
-  const audioKey = clips.map((c) => c.audioSrc ?? '').join('|')
-  useEffect(() => {
-    let cancelled = false
-    const srcs = audioKey.split('|')
-    const run = async () => {
-      const next = await Promise.all(
-        srcs.map(async (audioSrc) => {
-          if (!audioSrc) return ''
-          try {
-            return await QRCode.toDataURL(soutienAudioAbsoluteUrl(audioSrc), {
-              margin: 1,
-              width: 96,
-              errorCorrectionLevel: 'M',
-              color: { dark: '#111111', light: '#ffffff' },
-            })
-          } catch {
-            return ''
-          }
-        }),
-      )
-      if (!cancelled) setQrSrcs(next)
-    }
-    void run()
-    return () => {
-      cancelled = true
-    }
-  }, [audioKey])
 
   if (!data) return null
 
@@ -835,11 +672,7 @@ export function AudioOrderBlock({ item, mode }: { item: MathItem; mode: PreviewM
           <div className="audio-order-qr-cell" key={`ao-qr-${index}-${clip.word}`}>
             <span className="audio-order-qr-num">{index + 1}</span>
             <div className="audio-order-qr">
-              {qrSrcs[index] ? (
-                <WorksheetImage editable={false} src={qrSrcs[index]} alt={`Audio ${index + 1}`} />
-              ) : (
-                <span className="audio-order-qr-ph" aria-hidden />
-              )}
+              <AudioQr src={clip.audioSrc} label={`Audio ${index + 1}`} placeholder="audio-order-qr-ph" />
             </div>
           </div>
         ))}

@@ -282,6 +282,7 @@ function buildSingleBlock(
     excludeWords: config.soutienExcludeWords,
     type1Words: config.soutienType1Words,
     type5Words: config.soutienType5Words,
+    type5Articles: config.soutienType5Articles,
     level: config.soutienLevel,
   })
   if (soutien) {
@@ -306,6 +307,7 @@ function buildSingleBlock(
       excludeWords: config.soutienExcludeWords,
       type1Words: config.soutienType1Words,
       type5Words: config.soutienType5Words,
+      type5Articles: config.soutienType5Articles,
       level: config.soutienLevel,
     },
   )
@@ -461,13 +463,20 @@ export function buildPage(
   startExercise = 1,
   worksheetSeed = seed,
   logistiqueEvaluation = true,
+  soutienSources = collectSoutienWords([config], seed),
 ): WorksheetPage {
   // CE « Lire des instructions » : 1 document = 1 exercice (pas 2 docs dans le même).
   const page = expandTcfInstructionDocuments(config, seed)
   const blocksIn = pageBlocks(page)
   let exerciseCursor = startExercise
   const built: WorksheetBlock[] = blocksIn.map((block, index) => {
-    const single = pageAsConfig(page, block)
+    const source = soutienSources.get(soutienSourceKey(page, block.exerciseType))
+    const soutienSourceWords = source && {
+      ...(source.type1 && { soutienType1Words: [...source.type1] }),
+      ...(source.type5 && { soutienType5Words: Object.keys(source.type5), soutienType5Articles: source.type5 }),
+      soutienExcludeWords: [...(source.type1 ?? []), ...Object.keys(source.type5 ?? {})],
+    }
+    const single = { ...pageAsConfig(page, block), ...soutienSourceWords }
     if (!logistiqueEvaluation && isLogistiqueDomain(page.domain) && page.domain !== LOGISTIQUE_EVALUATION_DOMAIN) {
       single.logistiqueSelection = undefined
       single.logistiqueEvaluation = undefined
@@ -596,6 +605,7 @@ export function buildPage(
       questionGapPx: block.questionGapPx,
       columnGapPx: block.columnGapPx,
       exerciseType: block.exerciseType,
+      soutienSourceWords,
       pointsPerQuestion: block.pointsPerQuestion,
       givens: libreGivens ?? result.givens,
       document: result.document,
@@ -636,54 +646,45 @@ export function buildPage(
   }
 }
 
-/** Mots déjà tirés en types 1 (vocab) et 5 (compléter) sur toute la série. */
-function collectSoutienReservedWords(pages: PageConfig[], seed: number): {
-  reserved: string[]
-  type1Words: string[]
-  type5Words: string[]
-} {
-  const reserved = new Set<string>()
-  const type1Words: string[] = []
-  const type1Seen = new Set<string>()
-  const type5Words: string[] = []
-  const type5Seen = new Set<string>()
+function soutienSourceKey(page: PageConfig, exerciseType: string): string {
+  const activity = parseSoutienType(exerciseType) ?? parseAlphaType(exerciseType)
+  return `${page.domain}:${activity?.bankId ?? ''}`
+}
+
+/** Uniquement les mots affichés dans les exercices sources de la même leçon. */
+function collectSoutienWords(pages: PageConfig[], seed: number) {
+  const sources = new Map<string, { type1?: Set<string>; type5?: Record<string, string> }>()
   pages.forEach((page, pageIndex) => {
+    if (page.domain !== 'soutien-fr' && page.domain !== 'alphabetisation') return
     const pageSeed = seed + pageIndex * 7919
     pageBlocks(page).forEach((block, blockIndex) => {
       const kind =
         parseSoutienType(block.exerciseType)?.kind ??
         parseAlphaType(block.exerciseType)?.kind
       if (kind !== 'mots' && kind !== 'completer') return
+      const key = soutienSourceKey(page, block.exerciseType)
+      const source = sources.get(key) ?? {}
+      sources.set(key, source)
       const single = pageAsConfig(page, block)
       const local = block.contentSeed ?? 0
       const result = buildSingleBlock(single, pageSeed + blockIndex * 10007 + local, seed)
-      for (const item of result.items) {
-        if (kind === 'mots' && item.layout === 'vocab-table') {
-          for (const entry of item.vocabEntries ?? []) {
-            const label = entry.label?.trim()
-            if (!label) continue
-            reserved.add(label.toLowerCase())
-            if (!type1Seen.has(label.toLowerCase())) {
-              type1Seen.add(label.toLowerCase())
-              type1Words.push(label)
-            }
-          }
+      const items = block.libreItems?.length ? block.libreItems : result.items
+      if (kind === 'mots') {
+        source.type1 ??= new Set()
+        for (const entry of items.flatMap(({ vocabEntries }) => vocabEntries ?? [])) {
+          const word = entry.label?.trim().toLowerCase()
+          if (word) source.type1.add(word)
         }
-        if (kind === 'completer' && item.layout === 'syllable-complete') {
-          for (const row of item.syllableCompletes ?? []) {
-            const word = row.word?.trim()
-            if (!word) continue
-            reserved.add(word.toLowerCase())
-            if (!type5Seen.has(word.toLowerCase())) {
-              type5Seen.add(word.toLowerCase())
-              type5Words.push(word)
-            }
-          }
-        }
+        return
+      }
+      source.type5 ??= Object.create(null) as Record<string, string>
+      for (const row of items.flatMap(({ syllableCompletes }) => syllableCompletes ?? [])) {
+        const word = row.word?.trim().toLowerCase()
+        if (word) source.type5[word] ??= row.article
       }
     })
   })
-  return { reserved: [...reserved], type1Words, type5Words }
+  return sources
 }
 
 function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextPage = true): MathItem[][] {
@@ -702,19 +703,9 @@ function theoryPageSlices(items: MathItem[], breaks?: boolean[], continueOnNextP
 export function buildWorksheets(pages: PageConfig[], seed: number, defaultPoints = 1, logisticsLayout?: LogistiquePageLayout): WorksheetPage[] {
   let exerciseNo = 1
   const out: WorksheetPage[] = []
-  const { reserved, type1Words, type5Words } = collectSoutienReservedWords(pages, seed)
-  const pagesWithExclude =
-    reserved.length > 0 || type1Words.length > 0 || type5Words.length > 0
-      ? pages.map((page) => ({
-          ...page,
-          soutienExcludeWords: reserved.length > 0 ? reserved : page.soutienExcludeWords,
-          soutienType1Words: type1Words.length > 0 ? type1Words : page.soutienType1Words,
-          soutienType5Words: type5Words.length > 0 ? type5Words : page.soutienType5Words,
-        }))
-      : pages
-
-  pagesWithExclude.forEach((page, index) => {
-    const worksheet = buildPage(page, seed + index * 7919, exerciseNo, seed, logisticsLayout?.evaluation)
+  const soutienSources = collectSoutienWords(pages, seed)
+  pages.forEach((page, index) => {
+    const worksheet = buildPage(page, seed + index * 7919, exerciseNo, seed, logisticsLayout?.evaluation, soutienSources)
     const scoredBlocks = worksheet.blocks.filter((block) => !isUnnumberedExercise(block.exerciseType))
     if (scoredBlocks.length) {
       exerciseNo = Math.max(...scoredBlocks.map((block) => block.exerciseIndex)) + 1

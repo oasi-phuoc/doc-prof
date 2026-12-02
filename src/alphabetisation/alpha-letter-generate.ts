@@ -35,8 +35,9 @@ function soulignerWords(
   rng: Rng,
   count: number,
   upper: boolean,
+  fromVocabulary?: readonly string[],
 ): AlphaBatch {
-  const pool = shuffle(rng, type1Words(bank, rng, Math.max(count, 12))).slice(0, count)
+  const pool = shuffle(rng, [...(fromVocabulary ?? type1Words(bank, rng, 9))]).slice(0, count)
   const letter = upper ? bank.letterUpper : bank.letterLower
   const words = pool.map((w) => {
     const d = displayVocabLabel(w)
@@ -318,9 +319,9 @@ export function generateAlphaLetterKind(
       }
     }
     case 'souligner-maj':
-      return soulignerWords(bank, rng, Math.min(16, n), true)
+      return soulignerWords(bank, rng, Math.min(16, n), true, options?.type1Words)
     case 'souligner-min':
-      return soulignerWords(bank, rng, Math.min(16, n), false)
+      return soulignerWords(bank, rng, Math.min(16, n), false, options?.type1Words)
     case 'syllabe-son-qr': {
       const cols = Math.max(1, Math.min(3, Math.round(options?.columns ?? 3) || 3))
       const need = Math.max(1, Math.min(18, n))
@@ -370,6 +371,10 @@ export function generateAlphaLetterKind(
     case 'syllabes-prononcer':
       return syllabesPrononcer(bank, rng, Math.min(16, n), options?.columns ?? 2)
     case 'mots':
+    case 'relier':
+    case 'completer':
+    case 'lettres-phrase':
+    case 'determinants':
     case 'ecouter':
     case 'ecouter-image':
     case 'syllabe-son':
@@ -386,7 +391,7 @@ export function generateAlphaLetterKind(
             : kind === 'mots'
               ? (alphaCols ?? 3)
               : options?.columns,
-        alphaVocabCount: kind === 'mots' ? Math.max(1, Math.min(16, n)) : options?.alphaVocabCount,
+        alphaVocabCount: kind === 'mots' ? Math.max(1, Math.min(16, n)) : kind === 'relier' ? 9 : options?.alphaVocabCount,
       }
       return genKind(soutienKind, bank, n, rng, difficulty, merged)
     }

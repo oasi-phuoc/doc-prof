@@ -15,6 +15,7 @@ import {
 } from './phrase-scramble-build'
 import {
   compoundsForType1Words,
+  countLessonPhonemeInText,
   lessonSoundGraphemes,
   lessonWordsBySound,
   lessonWordsForText,
@@ -178,8 +179,7 @@ export function genKind(
        */
       const want = Math.max(1, Math.min(SOUTIEN_SYLLABLE_PAIR_MAX, n))
       const colCount = options?.columns === 1 ? 1 : 2
-      // Tirage type 1 élargi, puis composés seulement sur ces mots (pas d’autres).
-      const type1 = type1Words(bank, rng, Math.max(16, want))
+      const type1 = options?.type1Words ?? type1Words(bank, rng, options?.alphaVocabCount ?? 16)
       const pool = compoundsForType1Words(bank, type1)
       const compounds = shuffle(rng, pool).slice(0, Math.min(want, pool.length))
       const mid = colCount === 2 ? Math.ceil(compounds.length / 2) : compounds.length
@@ -465,38 +465,38 @@ export function genKind(
       const exclude = new Set(
         (options?.excludeWords ?? []).map((w) => displayVocabLabel(w).toLowerCase()),
       )
+      const isTarget = (raw: string) => {
+        const word = displayVocabLabel(raw)
+        // Dans « voyage » ou « joyeux », Y ne note pas la voyelle /i/.
+        return isSoutienType1Word(raw) && (bank.id !== 'y' || /y(?![aeiouàâäéèêëîïôöùûüœæ])/iu.test(word)) &&
+          wordHasLessonSound(raw, bank) && wordHasLessonLetter(word, bank) && countLessonPhonemeInText(word, bank) > 0
+      }
       type ScrambleRow = { sentence: string; word: string; letters: string }
       const byWord = new Map<string, ScrambleRow[]>()
+      const enoughNewWords = () => [...byWord.keys()].filter((word) => !exclude.has(word)).length >= want
       /** Fichier `phrases/<son>.json` du son de la fiche uniquement. */
       const curatedRows = soutienPhrasesForSonOrAll(bank.id, options?.level)
       for (const row of curatedRows) {
-        if (!isSoutienType1Word(row.word)) continue
-        if (exclude.has(displayVocabLabel(row.word).toLowerCase())) continue
+        if (!isTarget(row.word)) continue
         const scramble: ScrambleRow = { sentence: row.sentence, word: row.word, letters: '' }
         const key = displayVocabLabel(row.word).toLowerCase()
         const list = byWord.get(key) ?? []
         list.push(scramble)
         byWord.set(key, list)
       }
-      if (byWord.size < want) {
-        const fromBank = bank.scrambles.filter(
-          (row) =>
-            isSoutienType1Word(row.word) &&
-            !exclude.has(displayVocabLabel(row.word).toLowerCase()),
-        )
+      if (!enoughNewWords()) {
+        const fromBank = bank.scrambles.filter(({ word }) => isTarget(word))
         for (const row of shuffle(rng, fromBank)) {
-          if (byWord.size >= want) break
+          if (enoughNewWords()) break
           const key = displayVocabLabel(row.word).toLowerCase()
           if (byWord.has(key)) continue
           byWord.set(key, [row])
         }
       }
-      if (byWord.size < want) {
-        const extraWords = type1WordPool(bank).filter(
-          (w) => !exclude.has(displayVocabLabel(w).toLowerCase()),
-        )
+      if (!enoughNewWords()) {
+        const extraWords = type1WordPool(bank).filter(isTarget)
         for (const raw of shuffle(rng, extraWords)) {
-          if (byWord.size >= want) break
+          if (enoughNewWords()) break
           const key = displayVocabLabel(raw).toLowerCase()
           if (byWord.has(key)) continue
           const phrases = buildPhrasesForWord(raw, bank.sound, byWord.size)
@@ -512,7 +512,7 @@ export function genKind(
         }
       }
       const wordKeys = shuffle(rng, [...byWord.keys()])
-      const chosenKeys = wordKeys.slice(0, Math.min(want, wordKeys.length))
+      const chosenKeys = [...wordKeys.filter((word) => !exclude.has(word)), ...wordKeys.filter((word) => exclude.has(word))].slice(0, want)
       const rows = chosenKeys
         .map((key) => {
           const variants = byWord.get(key) ?? []
@@ -521,7 +521,7 @@ export function genKind(
         })
         .filter((row): row is NonNullable<typeof row> => Boolean(row))
       return {
-        instruction: 'Écrivez le mot correct à l’aide des lettres.',
+        instruction: `Écrivez le mot à l’aide des lettres. Le mot contient « ${bank.letterUpper} ». On entend ${bank.sound}.`,
         preferredColumns: 1,
         items: [
           {
@@ -566,14 +566,10 @@ export function genKind(
       const articleByWord = new Map(
         bank.completes.map((c) => [displayVocabLabel(c.word).toLowerCase(), c.article as string]),
       )
-      const fromType5 = (options?.type5Words ?? []).filter((w) => w.trim())
-      const poolWords =
-        fromType5.length > 0
-          ? fromType5.map((word) => ({
-              word,
-              article: articleByWord.get(displayVocabLabel(word).toLowerCase()),
-            }))
-          : bank.completes.map((c) => ({ word: c.word, article: c.article as string }))
+      const poolWords = options?.type5Words != null
+        ? options.type5Words.map((word) => ({ word, article: options.type5Articles?.[word.toLowerCase()] ??
+          articleByWord.get(displayVocabLabel(word).toLowerCase()) }))
+        : genKind('completer', bank, 12, rng, _difficulty, options).items[0]?.syllableCompletes ?? []
       /** Type 10 : phrases du son de la fiche (mot type 5) ; repli tous sons si vide. */
       const bankPhrases = soutienPhrasesForSonOrAll(bank.id, options?.level)
       const rows = buildType10DetsFromWords(poolWords, rng, want, bankPhrases)
@@ -583,10 +579,7 @@ export function genKind(
         items: [
           {
             layout: 'determinant-fill',
-            determinantFills: rows.map((row) => ({
-              parts: row.parts,
-              sentence: row.sentence,
-            })),
+            determinantFills: rows,
             answer: rows.map((row) => row.sentence).join(' · '),
             themeGraphemes: [...bank.graphemes],
           },

@@ -67,7 +67,7 @@ export const SOUTIEN_KINDS = [
     id: 'lettres-phrase',
     label: '9 · Mot dans la phrase',
     description:
-      '8 phrases ; fichier phrases/<son>.json ; hors mots types 1 et 5 ; image obligatoire.',
+      '8 phrases ; mots portant la lettre et le son de la leçon ; nouveaux mots en priorité.',
     instruction: 'Écrivez le mot correct à l’aide des lettres.',
     preferredColumns: 1 as const,
   },
@@ -75,7 +75,7 @@ export const SOUTIEN_KINDS = [
     id: 'determinants',
     label: '10 · Déterminants',
     description:
-      '8 phrases ; mots type 5 dans banque 9+12 ; trait sur det ([sing]/[plur]) ; ≥ 5 sing. / ≥ 2 plur.',
+      '8 phrases ; mots de l’exercice 5 ; au plus une occurrence au singulier et une au pluriel.',
     instruction: 'Complétez avec les déterminants l’, le, la ou les.',
     preferredColumns: 1 as const,
   },

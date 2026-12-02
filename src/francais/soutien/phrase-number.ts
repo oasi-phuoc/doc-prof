@@ -20,12 +20,14 @@ function escapeRe(s: string): string {
 export function findDetBeforeNoun(
   sentence: string,
   noun: string,
+  plural?: string,
 ): { det: string; nounForm: string; index: number; end: number } | null {
   const label = displayVocabLabel(noun).trim()
   if (!label || !sentence.trim()) return null
   const n = escapeRe(label)
+  const forms = plural == null ? `${n}s?` : `${n}|${escapeRe(plural)}`
   const re = new RegExp(
-    `(?:^|[\\s«"'‘’(])(?:(([Ll]['’])(${n}s?))|(([Ll]es|[Ll]e|[Ll]a|[Uu]ne|[Uu]n|[Dd]es))\\s+(${n}s?))(?![\\p{L}])`,
+    `(?:^|[\\s«"'‘’(])(?:(([Ll]['’])(${forms}))|(([Ll]es|[Ll]e|[Ll]a|[Uu]ne|[Uu]n|[Dd]es))\\s+(${forms}))(?![\\p{L}])`,
     'iu',
   )
   const m = re.exec(sentence)

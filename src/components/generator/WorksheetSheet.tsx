@@ -511,7 +511,7 @@ export function WorksheetSheet({
                   </div>
                   {mode==='answers' && hasMathAudioPrompts(block.exerciseType) && <MathExerciseAudio block={block}/>}
                   {instructionText ? (
-                    <p className="exercise-instruction">{renderSheetCopy(instructionText)}</p>
+                    <p className="exercise-instruction">{renderSheetCopy(instructionText, isSoutienFr || isAlphabetisation)}</p>
                   ) : null}
                   {cscCopy?.example ? <p className="csc-decompose-example">{cscCopy.example}</p> : null}
                   {block.exerciseType === 'addition-decompose' ? <DecomposeExample op="+" /> : null}

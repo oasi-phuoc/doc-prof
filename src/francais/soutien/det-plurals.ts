@@ -20,6 +20,7 @@ export type DetNumber = 'singular' | 'plural'
 export type Type10DetRow = {
   parts: Array<{ blank: string } | { t: string }>
   sentence: string
+  word: string
   number: DetNumber
 }
 
@@ -28,11 +29,14 @@ export function pluralizeFrNoun(raw: string): string {
   const word = displayVocabLabel(raw).trim()
   if (!word) return word
   const lower = word.toLocaleLowerCase('fr-FR')
+  const irregular: Record<string, string> = { œil: 'yeux', ail: 'aulx', ciel: 'cieux', monsieur: 'messieurs' }
+  if (Object.hasOwn(irregular, lower)) return irregular[lower]!
   if (/[sxz]$/i.test(lower)) return word
-  if (/al$/i.test(lower) && lower.length > 3) {
+  if (/al$/i.test(lower) && !/^(bal|carnaval|chacal|festival|récital|régal|cal)$/i.test(lower)) {
     return `${word.slice(0, -2)}aux`
   }
-  if (/(eau|au|eu)$/i.test(lower)) return `${word}x`
+  if (/(eau|au|eu)$/i.test(lower) && !/^(bleu|pneu|landau|émeu)$/i.test(lower)) return `${word}x`
+  if (/^(bijou|caillou|chou|genou|hibou|joujou|pou)$/i.test(lower)) return `${word}x`
   return `${word}s`
 }
 
@@ -42,7 +46,7 @@ function startsWithVowelSound(word: string): boolean {
     .toLocaleLowerCase('fr-FR')
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
-  return /^[aeiouy]/.test(w)
+  return /^[aeiou]/.test(w) || /^h(?:omme|otel|opital|eure|iver|istoire|orloge|uile|abitude|abit)/.test(w)
 }
 
 /** Article défini singulier (Le / La / L’) depuis Un / Une du type 5. */
@@ -125,10 +129,11 @@ export function buildSingularDetForWord(
 ): Type10DetRow {
   const noun = displayVocabLabel(word).toLocaleLowerCase('fr-FR')
   const art = definiteSingularArticle(word, indef)
-  const sentence = pick(rng, [...SINGULAR_TEMPLATES])(noun, art)
+  const sentence = pick(rng, [...SINGULAR_TEMPLATES])(noun, art).replace(/^L’ /, 'L’')
   return {
     parts: splitBlank(sentence, art),
     sentence,
+    word: noun,
     number: 'singular',
   }
 }
@@ -139,6 +144,7 @@ export function buildPluralDetForWord(word: string, rng: Rng): Type10DetRow {
   return {
     parts: splitBlank(sentence, 'Les'),
     sentence,
+    word: displayVocabLabel(word).toLocaleLowerCase('fr-FR'),
     number: 'plural',
   }
 }
@@ -173,7 +179,7 @@ export function type10RowFromBankPhrase(
   word: string,
   indef: string = 'Un',
 ): Type10DetRow | null {
-  const hit = findDetBeforeNoun(sentence, word)
+  const hit = findDetBeforeNoun(sentence, word, pluralizeFrNoun(word))
   if (!hit) return null
   const numTag = numberFromDet(hit.det, hit.nounForm, word)
   const blank = toDefiniteDet(hit.det, word, indef, numTag)
@@ -186,39 +192,14 @@ export function type10RowFromBankPhrase(
   return {
     parts: splitBlankAt(full, blank, blankIndex),
     sentence: full,
+    word: displayVocabLabel(word).toLocaleLowerCase('fr-FR'),
     number: numTag === 'plur' ? 'plural' : 'singular',
   }
 }
 
-function collectBankHits(
-  words: readonly Type10Word[],
-  phrases: readonly SoutienLevelPhrase[],
-): { singular: Type10DetRow[]; plural: Type10DetRow[] } {
-  const singular: Type10DetRow[] = []
-  const plural: Type10DetRow[] = []
-  const seen = new Set<string>()
-
-  for (const w of words) {
-    const indef = w.article ?? 'Un'
-    for (const phrase of phrases) {
-      const row = type10RowFromBankPhrase(phrase.sentence, w.word, indef)
-      if (!row) continue
-      const tagged = phrase.number
-      if (tagged === 'plur' && row.number !== 'plural') continue
-      if (tagged === 'sing' && row.number !== 'singular') continue
-      const sig = `${row.number}|${row.sentence}`
-      if (seen.has(sig)) continue
-      seen.add(sig)
-      if (row.number === 'plural') plural.push(row)
-      else singular.push(row)
-    }
-  }
-  return { singular, plural }
-}
-
 /**
  * Construit les phrases type 10 :
- * mots type 5 → phrases banque 9+12 → trait sur le déterminant du mot.
+ * un seul emploi de chaque nom au singulier et au pluriel.
  */
 export function buildType10DetsFromWords(
   words: readonly Type10Word[],
@@ -236,50 +217,43 @@ export function buildType10DetsFromWords(
   }
   if (unique.length === 0 || want <= 0) return []
 
-  const { singular: needS, plural: needP } = type10NumberCounts(want, rng)
-  const { singular: bankS, plural: bankP } = collectBankHits(unique, bankPhrases)
-  const poolS = shuffle(rng, bankS)
-  const poolP = shuffle(rng, bankP)
+  const count = Math.min(want, unique.length * 2)
+  const requested = type10NumberCounts(count, rng)
+  const singular = Math.max(count - unique.length, Math.min(unique.length, requested.singular))
+  const numbers = [...Array<DetNumber>(singular).fill('singular'), ...Array<DetNumber>(count - singular).fill('plural')]
+  const wordsAtNumber = { singular: shuffle(rng, unique), plural: shuffle(rng, unique) }
   const rows: Type10DetRow[] = []
+  const usedWords = new Set<string>()
   const usedSentences = new Set<string>()
-
-  const takeBank = (pool: Type10DetRow[], n: number) => {
-    for (const hit of pool) {
-      if (rows.length >= want) break
-      if (n <= 0) break
-      if (usedSentences.has(hit.sentence)) continue
-      usedSentences.add(hit.sentence)
-      rows.push(hit)
-      n -= 1
+  const forms = [...new Set(unique.flatMap(({ word }) => [word, pluralizeFrNoun(word)]))]
+    .sort((left, right) => right.length - left.length)
+    .map((form) => form.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+  const sourceWords = new RegExp(`(?<!\\p{L})(?:${forms.join('|')})(?!\\p{L})`, 'giu')
+  const usable = (row: Type10DetRow) => !usedSentences.has(row.sentence) && [...row.sentence.matchAll(sourceWords)].length === 1
+  for (const number of shuffle(rng, numbers)) {
+    const pool = wordsAtNumber[number]
+    const untouched = pool.findIndex(({ word }) => !usedWords.has(word.toLowerCase()))
+    const { word, article = 'Un' } = pool.splice(Math.max(0, untouched), 1)[0]!
+    usedWords.add(word.toLowerCase())
+    const candidates = bankPhrases.flatMap((phrase) => {
+      if (phrase.number && phrase.number !== (number === 'singular' ? 'sing' : 'plur')) return []
+      const found = type10RowFromBankPhrase(phrase.sentence, word, article)
+      return found?.number === number && usable(found) ? [found] : []
+    })
+    let row = candidates.length ? pick(rng, candidates) : number === 'singular'
+      ? buildSingularDetForWord(word, article, rng) : buildPluralDetForWord(word, rng)
+    if (!usable(row)) {
+      const noun = number === 'plural' ? pluralizeFrNoun(word) : word
+      const determiner = (number === 'plural' ? 'Les' : definiteSingularArticle(word, article)).toLowerCase()
+      const expression = determiner.endsWith('’') ? `${determiner}${noun}` : `${determiner} ${noun}`
+      row = type10RowFromBankPhrase(`Voici ${expression}.`, word, article) ?? row
     }
-    return n
+    if (usable(row)) {
+      rows.push(row)
+      usedSentences.add(row.sentence)
+    }
   }
-
-  let leftS = takeBank(poolS, needS)
-  let leftP = takeBank(poolP, needP)
-
-  const wordPool = shuffle(rng, unique)
-  let wi = 0
-  while (leftS > 0) {
-    const w = wordPool[wi % wordPool.length]!
-    wi += 1
-    const row = buildSingularDetForWord(w.word, w.article ?? 'Un', rng)
-    if (usedSentences.has(row.sentence)) continue
-    usedSentences.add(row.sentence)
-    rows.push(row)
-    leftS -= 1
-  }
-  while (leftP > 0) {
-    const w = wordPool[wi % wordPool.length]!
-    wi += 1
-    const row = buildPluralDetForWord(w.word, rng)
-    if (usedSentences.has(row.sentence)) continue
-    usedSentences.add(row.sentence)
-    rows.push(row)
-    leftP -= 1
-  }
-
-  return shuffle(rng, rows).slice(0, want)
+  return shuffle(rng, rows)
 }
 
 /** @deprecated utiliser buildType10DetsFromWords */

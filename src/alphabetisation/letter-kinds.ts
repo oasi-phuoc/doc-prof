@@ -3,7 +3,9 @@
  * Ordre = apparition chronologique sur la fiche (pages 1 → 9).
  * Les kinds `ecouter`, `syllabe-son`, `associer-*` réutilisent le générateur Soutien FR.
  */
-import type { SoutienKindId } from '@/francais/soutien/kinds'
+import { SOUTIEN_KINDS, type SoutienKindId } from '@/francais/soutien/kinds'
+
+const sharedLetterKinds = ['relier', 'completer', 'lettres-phrase', 'determinants'] as const
 
 export const ALPHA_LETTER_KINDS = [
   {
@@ -115,6 +117,10 @@ export const ALPHA_LETTER_KINDS = [
     instruction: 'Écoutez et classez les images dans l’ordre.',
     preferredColumns: 1 as const,
   },
+  ...sharedLetterKinds.map((id) => {
+    const type = SOUTIEN_KINDS.find((candidate) => candidate.id === id)!
+    return { ...type, id, label: type.label.replace(/^\d+ · /, '') }
+  }),
 ] as const
 
 export type AlphaLetterKindId = (typeof ALPHA_LETTER_KINDS)[number]['id']
@@ -127,6 +133,10 @@ export const ALPHA_KIND_TO_SOUTIEN: Partial<Record<AlphaLetterKindId, SoutienKin
   'syllabe-son': 'syllabe-son',
   'associer-audio': 'associer-audio',
   'associer-image': 'associer-image',
+  relier: 'relier',
+  completer: 'completer',
+  'lettres-phrase': 'lettres-phrase',
+  determinants: 'determinants',
 }
 
 export function isAlphaLetterKind(kind: string): kind is AlphaLetterKindId {
